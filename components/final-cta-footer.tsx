@@ -1,3 +1,5 @@
+import { RunnerGame } from "./runner-game"
+
 export function FinalCTA() {
   return (
     <section className="relative py-32 px-6 border-t border-hairline overflow-hidden">
@@ -148,20 +150,26 @@ export function Footer() {
         </div>
 
         {/* Bottom row */}
-        <div className="border-t border-hairline pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <p className="text-xs text-muted-foreground font-mono">
-              &copy; 2025 AI Agentship. All rights reserved.
+        <div className="border-t border-hairline pt-8 flex flex-col gap-8">
+          {/* Game */}
+          <RunnerGame />
+          
+          {/* Copyright */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="text-xs text-muted-foreground font-mono">
+                &copy; 2025 AI Agentship. All rights reserved.
+              </p>
+              <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
+              <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
+              <a href="https://chat.aiagentship.com" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+                chat.aiagentship.com
+              </a>
+            </div>
+            <p className="text-xs font-mono text-muted-foreground/50">
+              AI-native · Agentic Era · Operational Intelligence
             </p>
-            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
-            <a href="https://chat.aiagentship.com" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-              chat.aiagentship.com
-            </a>
           </div>
-          <p className="text-xs font-mono text-muted-foreground/50">
-            AI-native · Agentic Era · Operational Intelligence
-          </p>
         </div>
       </div>
     </footer>
