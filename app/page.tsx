@@ -1,0 +1,37 @@
+import { Navbar } from "@/components/navbar"
+import { Hero } from "@/components/hero"
+import { TrustBar } from "@/components/trust-bar"
+import { ProblemSection } from "@/components/problem-section"
+import { SolutionSection } from "@/components/solution-section"
+import { WorkspacesSection } from "@/components/workspaces-section"
+import { EcosystemSection } from "@/components/ecosystem-section"
+import { ServicesSection } from "@/components/services-section"
+import { ProcessSection } from "@/components/process-section"
+import { CaseStudiesSection } from "@/components/case-studies-section"
+import { DifferentiationSection } from "@/components/differentiation-section"
+import { InsightsSection, SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
+import { FinalCTA, Footer } from "@/components/final-cta-footer"
+
+export default function Home() {
+  return (
+    <main>
+      <Navbar />
+      <Hero />
+      <TrustBar />
+      <ProblemSection />
+      <SolutionSection />
+      <WorkspacesSection />
+      <EcosystemSection />
+      <ServicesSection />
+      <ProcessSection />
+      <CaseStudiesSection />
+      <DifferentiationSection />
+      <InsightsSection />
+      <SocialSection />
+      <TechStackSection />
+      <FAQSection />
+      <FinalCTA />
+      <Footer />
+    </main>
+  )
+}
