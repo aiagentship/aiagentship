@@ -36,16 +36,28 @@ const PROTOCOL_LAYERS = [
     capabilities: ["Tool access", "Data retrieval", "System integration", "Context injection"],
   },
   {
-    protocol: "ACP",
-    name: "Agent Communication Protocol",
-    description: "The coordination layer that enables multi-agent workflows. ACP infrastructure allows your AI agents to communicate, delegate, and collaborate across complex operational tasks.",
-    capabilities: ["Agent-to-agent comms", "Task delegation", "Workflow orchestration", "State synchronization"],
+    protocol: "A2A",
+    name: "Agent-to-Agent Protocol",
+    description: "The coordination layer that enables multi-agent workflows. A2A infrastructure allows your AI agents to communicate, delegate tasks, and collaborate across complex operational environments.",
+    capabilities: ["Agent communication", "Task delegation", "Workflow orchestration", "State synchronization"],
   },
   {
     protocol: "UCP",
-    name: "Unified Context Protocol",
-    description: "The memory layer that maintains agent context across sessions, tools, and team members. UCP systems build persistent operational intelligence that compounds over time.",
-    capabilities: ["Session persistence", "Cross-tool memory", "Knowledge graphs", "Institutional memory"],
+    name: "Universal Commerce Protocol",
+    description: "The commerce layer that enables agents to understand and execute transaction workflows. UCP systems allow agents to process orders, manage inventory, and handle commerce operations autonomously.",
+    capabilities: ["Order processing", "Inventory coordination", "Commerce execution", "Transaction management"],
+  },
+  {
+    protocol: "AP2",
+    name: "Agent Payments Protocol",
+    description: "The fintech layer that enables autonomous payment execution and financial workflows. AP2 allows agents to validate payments, process transfers, and manage financial operations securely.",
+    capabilities: ["Payment execution", "Financial workflows", "Transaction validation", "Secure settlement"],
+  },
+  {
+    protocol: "ADK",
+    name: "Agent Development Kit",
+    description: "The development layer that gives you tools to build, deploy, and manage custom agents. ADK provides SDKs, frameworks, and utilities for rapid agent development and integration.",
+    capabilities: ["SDK frameworks", "Agent scaffolding", "Testing tools", "Deployment utilities"],
   },
 ]
 
@@ -90,33 +102,33 @@ export function EcosystemSection() {
               Protocol Infrastructure
             </p>
             <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-              The Three Layers of Agentic Infrastructure
+              Five Protocols Powering Agentic Operations
             </h3>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-3">
             {PROTOCOL_LAYERS.map((layer, i) => (
               <div
                 key={i}
                 className="border border-hairline rounded-sm bg-card hover:bg-surface transition-colors flex flex-col"
               >
-                <div className="p-5 flex flex-col gap-4 flex-1">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 border-2 border-foreground/40 rounded-sm flex items-center justify-center">
+                <div className="p-4 flex flex-col gap-3 flex-1">
+                  <div className="flex items-start gap-2">
+                    <div className="w-8 h-8 border-2 border-foreground/40 rounded-sm flex items-center justify-center flex-shrink-0">
                       <span className="text-xs font-mono font-bold text-foreground">{layer.protocol}</span>
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-foreground">{layer.name}</p>
+                      <p className="text-xs font-semibold text-foreground leading-tight">{layer.name}</p>
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed flex-1">{layer.description}</p>
                 </div>
-                <div className="border-t border-hairline px-5 py-4 bg-surface/50">
-                  <div className="flex flex-wrap gap-2">
+                <div className="border-t border-hairline px-4 py-3 bg-surface/50">
+                  <div className="flex flex-wrap gap-1">
                     {layer.capabilities.map((cap) => (
                       <span
                         key={cap}
-                        className="text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-[2px] px-2 py-1"
+                        className="text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-[2px] px-1.5 py-0.5"
                       >
                         {cap}
                       </span>
