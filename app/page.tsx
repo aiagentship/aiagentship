@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { TrustBar } from "@/components/trust-bar"
+import { AboutSection } from "@/components/about-section"
 import { ProblemSection } from "@/components/problem-section"
 import { SolutionSection } from "@/components/solution-section"
 import { WorkspacesSection } from "@/components/workspaces-section"
@@ -18,6 +19,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <TrustBar />
+      <AboutSection />
       <ProblemSection />
       <SolutionSection />
       <WorkspacesSection />

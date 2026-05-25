@@ -4,14 +4,12 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 
 const navLinks = [
-  { label: "Systems", href: "#systems" },
+  { label: "About", href: "#about" },
   { label: "Workspaces", href: "#workspaces" },
-  { label: "Infrastructure", href: "#infrastructure" },
+  { label: "Ecosystem", href: "#infrastructure" },
   { label: "Services", href: "#services" },
-  { label: "AI Ecosystem", href: "#ecosystem" },
   { label: "Case Studies", href: "#case-studies" },
   { label: "Insights", href: "#insights" },
-  { label: "About", href: "#about" },
 ]
 
 export function Navbar() {

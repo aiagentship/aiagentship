@@ -1,112 +1,239 @@
-const TOOLS = [
+const AI_TOOLS = [
+  { name: "Claude", category: "LLM" },
+  { name: "GPT-4", category: "LLM" },
+  { name: "Gemini", category: "LLM" },
+  { name: "Llama", category: "Open Source" },
+  { name: "Mistral", category: "Open Source" },
   { name: "Claude Code", category: "AI Coding" },
-  { name: "Codex", category: "AI Dev" },
-  { name: "Cursor", category: "IDE" },
+  { name: "Cursor", category: "AI IDE" },
   { name: "Windsurf", category: "AI IDE" },
-  { name: "Zed", category: "Editor" },
-  { name: "VS Code", category: "Editor" },
-  { name: "OpenCode", category: "CLI" },
-  { name: "Kilo Code", category: "AI Dev" },
-  { name: "Kimi", category: "AI" },
-  { name: "Hermes", category: "AI" },
-  { name: "OpenClaw", category: "Agent" },
-  { name: "Z.ai", category: "AI" },
+  { name: "v0", category: "AI Dev" },
+  { name: "Bolt", category: "AI Dev" },
+  { name: "Lovable", category: "AI Dev" },
+  { name: "Replit Agent", category: "AI Dev" },
 ]
 
-const INFRA_CAPABILITIES = [
+const OPERATIONAL_TOOLS = [
+  { name: "Notion", category: "Workspace" },
+  { name: "ClickUp", category: "PM" },
+  { name: "Linear", category: "PM" },
+  { name: "Slack", category: "Comms" },
+  { name: "Discord", category: "Comms" },
+  { name: "Airtable", category: "Database" },
+  { name: "Google Workspace", category: "Suite" },
+  { name: "Figma", category: "Design" },
+  { name: "GitHub", category: "Dev" },
+  { name: "Vercel", category: "Deploy" },
+  { name: "Supabase", category: "Backend" },
+  { name: "Zapier", category: "Automation" },
+]
+
+const PROTOCOL_LAYERS = [
   {
-    title: "MCP Systems",
-    description: "Model Context Protocol infrastructure for connecting AI agents to your operational data and tooling.",
-    tag: "Infrastructure",
+    protocol: "MCP",
+    name: "Model Context Protocol",
+    description: "The infrastructure layer that connects AI models to your operational data, tools, and systems. We build MCP servers that give your agents access to everything they need to operate.",
+    capabilities: ["Tool access", "Data retrieval", "System integration", "Context injection"],
   },
   {
-    title: "ACP Integrations",
-    description: "Agent Communication Protocol layers that coordinate multi-agent workflows across your environment.",
-    tag: "Orchestration",
+    protocol: "ACP",
+    name: "Agent Communication Protocol",
+    description: "The coordination layer that enables multi-agent workflows. ACP infrastructure allows your AI agents to communicate, delegate, and collaborate across complex operational tasks.",
+    capabilities: ["Agent-to-agent comms", "Task delegation", "Workflow orchestration", "State synchronization"],
   },
   {
-    title: "UCP Infrastructure",
-    description: "Unified Context Protocol systems that maintain agent memory and state across sessions and tools.",
-    tag: "Memory",
+    protocol: "UCP",
+    name: "Unified Context Protocol",
+    description: "The memory layer that maintains agent context across sessions, tools, and team members. UCP systems build persistent operational intelligence that compounds over time.",
+    capabilities: ["Session persistence", "Cross-tool memory", "Knowledge graphs", "Institutional memory"],
   },
-  {
-    title: "API Orchestration",
-    description: "Custom API layers that connect AI agents to internal and external operational systems.",
-    tag: "Integration",
-  },
-  {
-    title: "Custom Agent Tooling",
-    description: "Bespoke tools built specifically for your AI agents — operational functions, data retrievers, and executors.",
-    tag: "Custom Build",
-  },
-  {
-    title: "AI Dev Workspaces",
-    description: "End-to-end development environments configured for agentic workflows, from IDE setup to deployment.",
-    tag: "Environment",
-  },
+]
+
+const ECOSYSTEM_STATS = [
+  { value: "50+", label: "Supported integrations" },
+  { value: "3", label: "Protocol layers" },
+  { value: "12+", label: "AI models supported" },
+  { value: "∞", label: "Custom tool potential" },
 ]
 
 export function EcosystemSection() {
   return (
     <section id="infrastructure" className="relative py-24 px-6 border-t border-hairline bg-surface/20">
-      <div className="mx-auto max-w-7xl flex flex-col gap-16">
+      <div className="mx-auto max-w-7xl flex flex-col gap-20">
         {/* Header */}
-        <div className="max-w-2xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            AI Agent Ecosystem
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Built for the Modern AI Agent Ecosystem
-          </h2>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            AI Agentship operates at the intersection of AI development environments and operational systems — building the infrastructure that powers the next generation of AI-native businesses.
-          </p>
-        </div>
-
-        {/* Tool grid */}
-        <div className="flex flex-col gap-4">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
-            Supported AI Tooling Ecosystem
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {TOOLS.map((tool) => (
-              <div
-                key={tool.name}
-                className="flex items-center gap-2 border border-hairline rounded-sm px-3 py-2 bg-card hover:bg-surface hover:border-foreground/30 transition-colors group"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-foreground/30 group-hover:bg-foreground/60 transition-colors" />
-                <span className="text-xs font-medium text-foreground/80 group-hover:text-foreground transition-colors">{tool.name}</span>
-                <span className="text-xs font-mono text-muted-foreground">{tool.category}</span>
+        <div className="grid lg:grid-cols-2 gap-12 items-end">
+          <div>
+            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+              AI Agent Ecosystem
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
+              Built for the Modern AI Agent Ecosystem
+            </h2>
+            <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
+              AI Agentship operates at the intersection of AI development environments and operational systems. We build the infrastructure that powers AI-native businesses — connecting models, tools, and protocols into unified operational environments.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4">
+            {ECOSYSTEM_STATS.map((stat) => (
+              <div key={stat.label} className="border border-hairline rounded-sm p-4 bg-card text-center">
+                <p className="text-2xl font-semibold text-foreground tabular-nums">{stat.value}</p>
+                <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Infra capabilities */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {INFRA_CAPABILITIES.map((cap, i) => (
-            <div
-              key={i}
-              className="border border-hairline rounded-sm p-5 bg-card hover:bg-surface transition-colors flex flex-col gap-3"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-semibold text-foreground">{cap.title}</p>
-                <span className="text-xs font-mono text-muted-foreground border border-hairline rounded-[2px] px-1.5 py-0.5 flex-shrink-0">
-                  {cap.tag}
-                </span>
+        {/* Protocol layers */}
+        <div className="flex flex-col gap-6">
+          <div>
+            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-2">
+              Protocol Infrastructure
+            </p>
+            <h3 className="text-2xl font-semibold tracking-tight text-foreground">
+              The Three Layers of Agentic Infrastructure
+            </h3>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            {PROTOCOL_LAYERS.map((layer, i) => (
+              <div
+                key={i}
+                className="border border-hairline rounded-sm bg-card hover:bg-surface transition-colors flex flex-col"
+              >
+                <div className="p-5 flex flex-col gap-4 flex-1">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 border-2 border-foreground/40 rounded-sm flex items-center justify-center">
+                      <span className="text-xs font-mono font-bold text-foreground">{layer.protocol}</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">{layer.name}</p>
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed flex-1">{layer.description}</p>
+                </div>
+                <div className="border-t border-hairline px-5 py-4 bg-surface/50">
+                  <div className="flex flex-wrap gap-2">
+                    {layer.capabilities.map((cap) => (
+                      <span
+                        key={cap}
+                        className="text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-[2px] px-2 py-1"
+                      >
+                        {cap}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">{cap.description}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* Tool grids */}
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* AI Tools */}
+          <div className="flex flex-col gap-4">
+            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+              AI Models & Dev Tools We Integrate
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {AI_TOOLS.map((tool) => (
+                <div
+                  key={tool.name}
+                  className="flex items-center gap-2 border border-hairline rounded-sm px-3 py-2 bg-card hover:bg-surface hover:border-foreground/30 transition-colors group"
+                >
+                  <div className="w-1.5 h-1.5 rounded-full bg-foreground/30 group-hover:bg-foreground/60 transition-colors" />
+                  <span className="text-xs font-medium text-foreground/80 group-hover:text-foreground transition-colors">{tool.name}</span>
+                  <span className="text-xs font-mono text-muted-foreground">{tool.category}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+
+          {/* Operational Tools */}
+          <div className="flex flex-col gap-4">
+            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+              Operational Tools We Connect
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {OPERATIONAL_TOOLS.map((tool) => (
+                <div
+                  key={tool.name}
+                  className="flex items-center gap-2 border border-hairline rounded-sm px-3 py-2 bg-card hover:bg-surface hover:border-foreground/30 transition-colors group"
+                >
+                  <div className="w-1.5 h-1.5 rounded-full bg-foreground/30 group-hover:bg-foreground/60 transition-colors" />
+                  <span className="text-xs font-medium text-foreground/80 group-hover:text-foreground transition-colors">{tool.name}</span>
+                  <span className="text-xs font-mono text-muted-foreground">{tool.category}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Architecture visualization */}
+        <div className="border border-hairline rounded-sm bg-card overflow-hidden">
+          <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
+            <span className="text-xs font-mono text-muted-foreground">Agentic Infrastructure Architecture</span>
+            <div className="flex gap-1">
+              <div className="w-2 h-2 rounded-full bg-foreground/10" />
+              <div className="w-2 h-2 rounded-full bg-foreground/10" />
+              <div className="w-2 h-2 rounded-full bg-foreground/10" />
+            </div>
+          </div>
+
+          <div className="p-8 flex flex-col items-center gap-6">
+            {/* Top layer - AI Models */}
+            <div className="flex flex-col items-center gap-2 w-full">
+              <span className="text-xs font-mono text-muted-foreground">AI Models</span>
+              <div className="flex flex-wrap justify-center gap-2">
+                {["Claude", "GPT-4", "Gemini", "Llama"].map((model) => (
+                  <div key={model} className="border border-hairline rounded-[3px] px-3 py-1.5 text-xs font-mono text-muted-foreground bg-surface">
+                    {model}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Connector */}
+            <div className="flex items-center gap-3 w-full max-w-md">
+              <div className="h-px flex-1 bg-hairline" />
+              <span className="text-xs font-mono text-foreground/40">MCP / ACP / UCP</span>
+              <div className="h-px flex-1 bg-hairline" />
+            </div>
+
+            {/* Middle layer - AI Agentship */}
+            <div className="border-2 border-foreground/60 rounded-sm px-8 py-4 text-center bg-foreground/5">
+              <p className="text-sm font-semibold text-foreground">AI Agentship Infrastructure</p>
+              <p className="text-xs font-mono text-muted-foreground mt-1">Orchestration · Context · Memory · Coordination</p>
+            </div>
+
+            {/* Connector */}
+            <div className="flex items-center gap-3 w-full max-w-md">
+              <div className="h-px flex-1 bg-hairline" />
+              <span className="text-xs font-mono text-foreground/40">integrates with</span>
+              <div className="h-px flex-1 bg-hairline" />
+            </div>
+
+            {/* Bottom layer - Operational Tools */}
+            <div className="flex flex-col items-center gap-2 w-full">
+              <div className="flex flex-wrap justify-center gap-2">
+                {["Notion", "Slack", "GitHub", "Airtable", "Linear", "Zapier"].map((tool) => (
+                  <div key={tool} className="border border-hairline rounded-[3px] px-3 py-1.5 text-xs font-mono text-muted-foreground bg-surface">
+                    {tool}
+                  </div>
+                ))}
+              </div>
+              <span className="text-xs font-mono text-muted-foreground">Your Existing Stack</span>
+            </div>
+          </div>
         </div>
 
         {/* Reference links */}
-        <div className="border-t border-hairline pt-8 flex flex-wrap gap-6 items-center">
-          <p className="text-xs font-mono text-muted-foreground">Referenced in the ecosystem:</p>
+        <div className="border-t border-hairline pt-8 flex flex-wrap gap-6 items-center justify-center">
+          <p className="text-xs font-mono text-muted-foreground">Learn more about the ecosystem:</p>
           {[
-            { label: "Paperclip", href: "https://paperclip.ing" },
-            { label: "CTO.new", href: "https://cto.new" },
-            { label: "OpenClaw", href: "https://github.com/openclaw/openclaw" },
+            { label: "MCP Specification", href: "https://modelcontextprotocol.io" },
+            { label: "Anthropic", href: "https://anthropic.com" },
+            { label: "OpenAI", href: "https://openai.com" },
           ].map((link) => (
             <a
               key={link.label}
