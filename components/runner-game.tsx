@@ -17,6 +17,12 @@ type Obstacle = {
   height: number
 }
 
+type Coin = {
+  x: number
+  y: number
+  collected: boolean
+}
+
 export function RunnerGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [gameState, setGameState] = useState<"idle" | "playing" | "gameover">("idle")
@@ -25,8 +31,10 @@ export function RunnerGame() {
 
   const playerRef = useRef({ y: GROUND_Y - 30, vy: 0, isJumping: false })
   const obstaclesRef = useRef<Obstacle[]>([])
+  const coinsRef = useRef<Coin[]>([])
   const frameRef = useRef(0)
   const lastSpawnRef = useRef(0)
+  const lastCoinSpawnRef = useRef(0)
   const animationRef = useRef<number>()
 
   const jump = useCallback(() => {
@@ -39,8 +47,10 @@ export function RunnerGame() {
   const startGame = useCallback(() => {
     playerRef.current = { y: GROUND_Y - 30, vy: 0, isJumping: false }
     obstaclesRef.current = []
+    coinsRef.current = []
     frameRef.current = 0
     lastSpawnRef.current = 0
+    lastCoinSpawnRef.current = 0
     setScore(0)
     setGameState("playing")
   }, [])
@@ -214,13 +224,30 @@ export function RunnerGame() {
           lastSpawnRef.current = frameRef.current
         }
 
+        // Spawn coins
+        if (frameRef.current - lastCoinSpawnRef.current > 40) {
+          const coin: Coin = {
+            x: GAME_WIDTH,
+            y: 50 + Math.random() * 40,
+            collected: false,
+          }
+          coinsRef.current.push(coin)
+          lastCoinSpawnRef.current = frameRef.current
+        }
+
         // Update obstacles
         obstaclesRef.current = obstaclesRef.current.filter((obs) => {
           obs.x -= OBSTACLE_SPEED
           return obs.x > -50
         })
 
-        // Collision detection
+        // Update coins
+        coinsRef.current = coinsRef.current.filter((coin) => {
+          coin.x -= OBSTACLE_SPEED
+          return coin.x > -20 && !coin.collected
+        })
+
+        // Collision detection with obstacles
         const playerBox = {
           x: 60,
           y: playerRef.current.y,
@@ -248,9 +275,30 @@ export function RunnerGame() {
           }
         }
 
-        // Update score
-        if (frameRef.current % 5 === 0) {
-          setScore((prev) => prev + 1)
+        // Coin collection detection
+        for (const coin of coinsRef.current) {
+          if (coin.collected) continue
+          
+          const coinBox = {
+            x: coin.x - 10,
+            y: coin.y - 10,
+            width: 20,
+            height: 20,
+          }
+
+          // Player center is around x:70, y: playerRef.current.y + 15
+          const playerCenterX = 70
+          const playerCenterY = playerRef.current.y + 15
+
+          if (
+            playerCenterX > coinBox.x &&
+            playerCenterX < coinBox.x + coinBox.width &&
+            playerCenterY > coinBox.y &&
+            playerCenterY < coinBox.y + coinBox.height
+          ) {
+            coin.collected = true
+            setScore((prev) => prev + 10)
+          }
         }
       }
 
@@ -268,11 +316,11 @@ export function RunnerGame() {
       // Draw player (banana)
       drawBanana(ctx, 70, playerRef.current.y + 15, 25)
 
-      // Draw floating coins for decoration
-      if (gameState === "playing") {
-        drawMoneyCoin(ctx, 100, 40, frameRef.current)
-        drawMoneyCoin(ctx, 150, 50, frameRef.current + 20)
-        drawMoneyCoin(ctx, 200, 35, frameRef.current + 40)
+      // Draw collectible coins
+      for (const coin of coinsRef.current) {
+        if (!coin.collected) {
+          drawMoneyCoin(ctx, coin.x, coin.y, frameRef.current)
+        }
       }
 
       // Draw score
