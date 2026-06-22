@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react"
 
-const GAME_WIDTH = 800
+const GAME_WIDTH = 1000
 const GAME_HEIGHT = 150
 const GROUND_Y = 120
 const GRAVITY = 0.8

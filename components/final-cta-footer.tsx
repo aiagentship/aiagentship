@@ -153,19 +153,6 @@ export function Footer() {
 
         {/* Bottom row */}
         <div className="border-t border-hairline pt-8 flex flex-col gap-8">
-          {/* Logo and tagline */}
-          <div className="flex items-center gap-3">
-            <img 
-              src="/logo.png" 
-              alt="AI Agentship" 
-              className="w-8 h-8 rounded-sm"
-            />
-            <div>
-              <p className="text-xs font-semibold text-foreground">AI Agentship</p>
-              <p className="text-xs text-muted-foreground">Ship OS · AI-native Era</p>
-            </div>
-          </div>
-
           {/* Game */}
           <RunnerGame />
           
