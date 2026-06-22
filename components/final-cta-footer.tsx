@@ -158,7 +158,7 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4">
               <p className="text-xs text-muted-foreground font-mono">
-                &copy; 2025 AI Agentship. All rights reserved.
+                &copy; 2026 AI Agentship. All rights reserved.
               </p>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
@@ -167,7 +167,7 @@ export function Footer() {
               </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              AI-native · Agentic Era · Operational Intelligence
+              AI-native Era · Ship OS · Operational Intelligence
             </p>
           </div>
         </div>

@@ -90,7 +90,7 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-muted-foreground font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-foreground/50 inline-block" />
-              AGENTIC ERA — 2025
+AI-NATIVE ERA — 2026
             </span>
           </div>
 
