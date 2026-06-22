@@ -107,9 +107,11 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1 flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 border border-foreground/20 rounded-sm flex items-center justify-center">
-                <div className="w-2.5 h-2.5 bg-foreground rounded-[2px]" />
-              </div>
+              <img 
+                src="/logo.png" 
+                alt="AI Agentship" 
+                className="w-6 h-6 rounded-sm"
+              />
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
