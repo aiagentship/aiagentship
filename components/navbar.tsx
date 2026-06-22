@@ -5,6 +5,7 @@ import Link from "next/link"
 
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "AI Agent OS", href: "#ship-os" },
   { label: "Workspaces", href: "#workspaces" },
   { label: "Ecosystem", href: "#infrastructure" },
   { label: "Services", href: "#services" },

@@ -10,6 +10,8 @@ const CASE_STUDIES = [
       { metric: "3 hrs", label: "Weekly meetings eliminated" },
     ],
     industry: "Marketing Agency",
+    modules: ["Flow", "Portal"],
+    moduleLabel: "Full AI Agent OS",
   },
   {
     client: "Creative Production Studio",
@@ -22,6 +24,8 @@ const CASE_STUDIES = [
       { metric: "Zero", label: "Manual onboarding handoffs" },
     ],
     industry: "Creative Agency",
+    modules: ["Brain"],
+    moduleLabel: "Brain Module",
   },
   {
     client: "AI-Native Consulting Firm",
@@ -34,6 +38,8 @@ const CASE_STUDIES = [
       { metric: "2 wks", label: "Implementation timeline" },
     ],
     industry: "AI Consulting",
+    modules: ["Brain", "Portal", "Flow", "Rev"],
+    moduleLabel: "Full AI Agent OS",
   },
 ]
 
@@ -66,6 +72,21 @@ export function CaseStudiesSection() {
                     <span className="text-xs text-muted-foreground">{cs.size}</span>
                   </div>
                   <h3 className="text-sm font-semibold text-foreground">{cs.client}</h3>
+                  <div className="flex flex-col gap-2">
+                    <span className="inline-flex w-fit items-center text-xs font-mono text-foreground border border-foreground/30 rounded-[2px] px-1.5 py-0.5">
+                      {cs.moduleLabel}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {cs.modules.map((m) => (
+                        <span
+                          key={m}
+                          className="text-xs font-mono text-muted-foreground bg-surface border border-hairline rounded-[2px] px-1.5 py-0.5"
+                        >
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                   <div>
                     <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5">Challenge</p>
                     <p className="text-xs text-muted-foreground leading-relaxed">{cs.challenge}</p>
