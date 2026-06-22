@@ -33,10 +33,12 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-14">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-6 h-6 border border-foreground/20 rounded-sm flex items-center justify-center group-hover:border-foreground/60 transition-colors">
-            <div className="w-2.5 h-2.5 bg-foreground rounded-[2px]" />
-          </div>
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <img 
+            src="/logo.png" 
+            alt="AI Agentship" 
+            className="w-7 h-7 rounded-sm"
+          />
           <span className="text-sm font-semibold tracking-tight text-foreground">
             AI Agentship
           </span>
