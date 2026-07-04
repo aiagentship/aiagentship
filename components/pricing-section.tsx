@@ -37,7 +37,7 @@ const PRICING_TIERS = [
     highlighted: true,
   },
   {
-    name: "People OS",
+    name: "Ship OS",
     price: "$5,000",
     period: "/month",
     description: "Complete agentic enterprise",
@@ -52,7 +52,7 @@ const PRICING_TIERS = [
       "Weekly strategy calls + quarterly reviews",
       "Priority support + continuous optimization",
     ],
-    cta: "Deploy People OS",
+    cta: "Deploy Ship OS",
     highlighted: false,
   },
 ]

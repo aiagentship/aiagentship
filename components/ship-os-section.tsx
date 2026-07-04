@@ -148,12 +148,6 @@ export function ShipOsSection() {
 
         {/* Pricing tiers */}
         <div className="flex flex-col gap-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-3">Productized Business Model</p>
-            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Pick your agentic operations tier. Scale as you grow.
-            </h3>
-          </div>
           <div className="grid md:grid-cols-3 gap-4">
             {TIERS.map((tier) => (
               <div
