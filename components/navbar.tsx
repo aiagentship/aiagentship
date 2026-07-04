@@ -5,12 +5,10 @@ import Link from "next/link"
 
 const navLinks = [
   { label: "About", href: "#about" },
+  { label: "How It Works", href: "#solution" },
+  { label: "Pricing", href: "#pricing" },
   { label: "AI Agent OS", href: "#ship-os" },
-  { label: "Workspaces", href: "#workspaces" },
-  { label: "Ecosystem", href: "#infrastructure" },
-  { label: "Services", href: "#services" },
   { label: "Case Studies", href: "#case-studies" },
-  { label: "Insights", href: "#insights" },
 ]
 
 export function Navbar() {

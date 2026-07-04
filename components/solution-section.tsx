@@ -1,24 +1,24 @@
 const INTEGRATIONS = [
-  "Notion", "ClickUp", "Slack", "Airtable",
-  "Google Workspace", "Jotform AI", "Zapier", "Make",
+  "Your CRM", "Stripe/Payments", "Email", "Slack",
+  "Landing Pages", "Database", "Chat APIs", "Auth",
 ]
 
 const CAPABILITIES = [
   {
-    title: "Operational Intelligence",
-    description: "Real-time visibility into delivery pipelines, team coordination, and workflow bottlenecks.",
+    title: "Agent Integration",
+    description: "Your agents connect to your frontend, backend, database, and payment systems. They become operational.",
   },
   {
-    title: "Agent Orchestration",
-    description: "AI agents that route, escalate, and execute tasks across your entire tool stack.",
+    title: "Agentic Workflows",
+    description: "Multi-step agent workflows (lead qualification, onboarding, revenue ops) with human handoff when needed.",
   },
   {
-    title: "Conversational Interfaces",
-    description: "Natural language operational interfaces that replace status meetings and manual queries.",
+    title: "Agentic Landing Pages",
+    description: "Landing pages that interact with agents. Leads talk to agents. Agents qualify and route automatically.",
   },
   {
-    title: "Workflow Automation",
-    description: "AI-driven automation that eliminates repetitive coordination, reporting, and handoffs.",
+    title: "AOPs + Job Skills",
+    description: "Agent Operating Procedures and job skill frameworks so agents know what to do, when, and how.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                The AI Operational Layer
+                Build Agentic Departments
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                AI Agentship installs an intelligent operational system on top of your existing tools. We don&apos;t replace your stack — we add the intelligence layer that makes it function as a unified, AI-native operational environment.
+                We build agents, workflows, and agentic landing pages that integrate directly into your business. Agents connect to your CRM, payments, database, and frontend. Your department goes agentic.
               </p>
             </div>
 
@@ -75,7 +75,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">AI Operational Layer — Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">Agentic Department — Architecture</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -86,8 +86,8 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-foreground/80 rounded-sm px-6 py-3 text-sm font-semibold text-foreground bg-foreground/5 text-center">
-                  AI Operational Layer
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Orchestration · Intelligence · Memory</div>
+                  AI Agents + Workflows
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">AOPs · Job Skills · Integration Layer</div>
                 </div>
 
                 {/* Connector lines */}
@@ -118,10 +118,10 @@ export function SolutionSection() {
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Unified Command Center",
-                    "AI Coordination Agents",
-                    "Operational Memory",
-                    "Workflow Intelligence",
+                    "Agentic Landing Pages",
+                    "Lead Qualification Agents",
+                    "Revenue Workflow Automation",
+                    "People Ops Automation",
                   ].map((output) => (
                     <div
                       key={output}
@@ -135,7 +135,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-xs text-muted-foreground text-center font-mono">
-              No rip-and-replace. Additive intelligence on top of your current stack.
+              Agents integrate into your business. Your department goes agentic.
             </p>
           </div>
         </div>

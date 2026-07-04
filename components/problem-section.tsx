@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Scattered communication",
-    detail: "Teams operate across Slack, email, docs, and DMs with no unified layer.",
+    label: "Manual revenue workflows",
+    detail: "Lead routing, follow-ups, and qualification happen in spreadsheets and email chains.",
   },
   {
-    label: "Disconnected tools",
-    detail: "ClickUp, Notion, Airtable, and CRMs siloed — no data flows between them.",
+    label: "People-ops is broken",
+    detail: "Recruiting, onboarding, and offboarding are manual, slow, and inconsistent.",
   },
   {
-    label: "Coordination overload",
-    detail: "Managers spending 60%+ of time on status updates and manual routing.",
+    label: "No standard procedures",
+    detail: "AOPs (Agent Operating Procedures) don't exist — every person does things differently.",
   },
   {
-    label: "Onboarding bottlenecks",
-    detail: "SOPs buried in docs no one reads. New hires take weeks to reach velocity.",
+    label: "Agent integration chaos",
+    detail: "You built AI agents but they don't talk to your backend, frontend, or team.",
   },
   {
-    label: "Delivery delays",
-    detail: "No operational intelligence to surface blockers before they become crises.",
+    label: "Agentic landing pages",
+    detail: "Your landing pages are static. Agents can't interact with your revenue funnel.",
   },
   {
-    label: "Repetitive operational work",
-    detail: "Manual reporting, follow-ups, and handoffs eating delivery capacity.",
+    label: "Department silos",
+    detail: "Sales, ops, and people operations run separately with no agentic coordination.",
   },
   {
-    label: "AI tooling complexity",
-    detail: "Dozens of AI tools with no orchestration layer — chaos, not leverage.",
+    label: "Workflows not agentic",
+    detail: "Processes are manual or RPA-based — not true agent-driven intelligence.",
   },
   {
-    label: "No operational visibility",
-    detail: "Leadership flying blind with no real-time view of team execution state.",
+    label: "No job skills framework",
+    detail: "Agents lack clear roles, skills, and guidelines for operating your business.",
   },
 ]
 
@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Problem
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Modern Businesses Are Operationally Fragmented
+            Your Departments Aren&apos;t Agentic Yet
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            The average agency runs on 12+ disconnected tools. AI is making it worse — not better — without an operational intelligence layer to bind it all together.
+            Most teams are still manual. People do the work. AI tools exist but don&apos;t integrate into your actual operations, revenue funnels, or workflows.
           </p>
         </div>
 
@@ -72,10 +72,10 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Current State — Operational Fragmentation
+            Current State — Manual + Unconnected AI
           </p>
           <div className="flex flex-wrap justify-center gap-4 items-center">
-            {["Slack", "ClickUp", "Notion", "Airtable", "Email", "Zapier", "CRM", "Drive"].map((tool) => (
+            {["Revenue Ops", "People Ops", "Sales Agents", "Workflows", "Landing Pages", "Integrations", "AOPs", "Skills"].map((tool) => (
               <div
                 key={tool}
                 className="border border-hairline rounded-sm px-3 py-1.5 text-xs font-mono text-muted-foreground bg-card"
@@ -86,7 +86,7 @@ export function ProblemSection() {
             <div className="w-full flex justify-center">
               <div className="flex items-center gap-2 text-muted-foreground/50 text-xs font-mono mt-2">
                 <div className="h-px w-16 bg-foreground/10" />
-                No operational layer — isolated, unorchestrated
+                Agents exist but aren&apos;t integrated into business operations
                 <div className="h-px w-16 bg-foreground/10" />
               </div>
             </div>

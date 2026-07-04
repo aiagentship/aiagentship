@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "Welcome to AI Agentship. I'm your operational AI advisor. What business system can I help you build today?",
+    text: "Hey. I'm the AI Agent Operator. We build AI-native systems for your business. What department or operation needs to go agentic?",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "We're a 30-person marketing agency. Our ops are completely fragmented — Slack, Notion, ClickUp, email. Nothing talks to each other.",
+    text: "Our sales and revenue team is manual chaos. Lots of back-and-forth, spreadsheets, Slack updates, no real-time visibility.",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "That's the most common operational problem we solve. We'd build you a unified AI operational workspace — a command center that orchestrates all your tools, surfaces real-time delivery status, and routes coordination automatically.",
+    text: "Perfect entry point. We'd build you an agentic revenue operation — agentic landing pages, workflows, and agents that handle lead routing, qualification, and follow-ups automatically. Your team focuses on closing.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "How long does implementation take?",
+    text: "How does pricing work?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "Typically 2–4 weeks for a full operational layer. We start with an audit, map your workflow gaps, then architect the system. Want to schedule an Operational Audit?",
+    text: "We're productized services. You pick a department (revenue, ops, people) and tier (Starter, Growth, Scale). $1000–$3000/month depending on scope. Want to see packages?",
     delay: 5800,
   },
 ]
@@ -96,10 +96,10 @@ AI-NATIVE ERA — 2026
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              AI Systems for the Agentic Era
+              The AI Agent Operator
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We build AI-powered operational workspaces, conversational systems, and agentic infrastructure for agencies, consulting firms, and AI-native businesses.
+              We turn your departments into agentic operations. We build agents, agentic landing pages, workflows, and AOPs so your team can focus on high-value work.
             </p>
           </div>
 
@@ -130,9 +130,9 @@ AI-NATIVE ERA — 2026
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "50+", label: "Operational Systems Built" },
-              { value: "3–6 wk", label: "Average Implementation" },
-              { value: "100%", label: "AI-Native Architecture" },
+              { value: "$1000", label: "Starting at / month" },
+              { value: "2–3 wk", label: "Go-live timeline" },
+              { value: "3", label: "Service tiers" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-foreground tracking-tight">{stat.value}</span>
