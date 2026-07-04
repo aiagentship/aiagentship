@@ -53,7 +53,7 @@ const TIERS = [
   {
     name: "Company OS",
     builds: "We build Brain OS",
-    description: "Company knowledge base with searchable docs, SOPs, and tribal knowledge.",
+    description: "Internal knowledge operating system. Agents aggregate company docs, SOPs, tribal knowledge into a searchable, intelligent knowledge base. Your team gets instant answers without searching through five different tools.",
     outcome: "Your team finds answers in seconds",
     modules: ["Brain"],
     level: "Entry-level tier",
@@ -62,17 +62,17 @@ const TIERS = [
   {
     name: "Client OS",
     builds: "We build Portal OS",
-    description: "Client-facing AI portal with automated updates, Q&A, and live status.",
+    description: "Client-facing AI operating system. Agents answer client questions, provide live project status, handle documentation Q&A. Reduces client support overhead by 60%+. Clients feel like they have a dedicated support team.",
     outcome: "Clients stop asking 'what's the status?'",
     modules: ["Brain", "Portal"],
     level: "Mid-tier",
     featured: true,
   },
   {
-    name: "Ship OS",
+    name: "Productized OS",
     builds: "We build all modules",
-    description: "The full AI Agent Operating System — Brain, Portal, Flow, and Rev working as one.",
-    outcome: "The complete system that runs your agency",
+    description: "The complete agentic operating system for your entire business. Brain handles knowledge. Portal handles clients. Flow automates delivery. Rev runs revenue ops. All four systems integrate seamlessly. This is your competitive advantage—a fully agentic business.",
+    outcome: "The complete agentic system that runs your business",
     modules: ["Brain", "Portal", "Flow", "Rev"],
     level: "Full suite",
     featured: false,
@@ -143,6 +143,69 @@ export function ShipOsSection() {
                 <p className="text-xs text-muted-foreground leading-relaxed">{s.description}</p>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* What you get */}
+        <div className="flex flex-col gap-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-3">What you get</p>
+            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
+              Three ways to build your agentic operating system
+            </h3>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="border border-hairline rounded-sm p-6 bg-card">
+              <h4 className="text-lg font-semibold text-foreground mb-3">Company OS</h4>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Agents index all company docs and SOPs</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Searchable knowledge base trained on your business</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Team asks questions instead of searching</span>
+                </li>
+              </ul>
+            </div>
+            <div className="border border-hairline rounded-sm p-6 bg-card">
+              <h4 className="text-lg font-semibold text-foreground mb-3">Client OS</h4>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Everything from Company OS plus client portal</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Live project status and automated updates</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Clients get 24/7 support without overhead</span>
+                </li>
+              </ul>
+            </div>
+            <div className="border border-hairline rounded-sm p-6 bg-card">
+              <h4 className="text-lg font-semibold text-foreground mb-3">Productized OS</h4>
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Everything from Client OS plus workflow + revenue ops</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Agents coordinate delivery and handle revenue ops</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <span className="text-foreground mt-0.5">→</span>
+                  <span>Your complete operating system. Your competitive advantage.</span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
