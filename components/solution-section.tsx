@@ -1,24 +1,24 @@
 const INTEGRATIONS = [
-  "Your CRM", "Stripe/Payments", "Email", "Slack",
-  "Landing Pages", "Database", "Chat APIs", "Auth",
+  "HRIS", "Payroll", "ATS", "Slack",
+  "Email", "Database", "Analytics", "Compliance",
 ]
 
 const CAPABILITIES = [
   {
-    title: "Agent Integration",
-    description: "Your agents connect to your frontend, backend, database, and payment systems. They become operational.",
+    title: "Systems Integration",
+    description: "We connect your HRIS, payroll, ATS, and communication tools. Your systems talk to each other through agents.",
   },
   {
     title: "Agentic Workflows",
-    description: "Multi-step agent workflows (lead qualification, onboarding, revenue ops) with human handoff when needed.",
-  },
-  {
-    title: "Agentic Landing Pages",
-    description: "Landing pages that interact with agents. Leads talk to agents. Agents qualify and route automatically.",
+    description: "Multi-step agent workflows for recruitment, onboarding, offboarding, performance management, and learning.",
   },
   {
     title: "AOPs + Job Skills",
-    description: "Agent Operating Procedures and job skill frameworks so agents know what to do, when, and how.",
+    description: "Agent Operating Procedures and skill frameworks so agents understand people ops rules, exceptions, and escalations.",
+  },
+  {
+    title: "Manager Intelligence",
+    description: "Agents surface insights to managers—hiring recommendations, onboarding progress, performance alerts.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Build Agentic Departments
+                Make People Ops Agentic
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We build agents, workflows, and agentic landing pages that integrate directly into your business. Agents connect to your CRM, payments, database, and frontend. Your department goes agentic.
+                We integrate your people systems and build agents that handle recruitment, onboarding, payroll, compliance, and learning. Your team becomes agent operators, not process executors.
               </p>
             </div>
 
@@ -118,10 +118,10 @@ export function SolutionSection() {
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Agentic Landing Pages",
-                    "Lead Qualification Agents",
-                    "Revenue Workflow Automation",
-                    "People Ops Automation",
+                    "Recruitment Agents",
+                    "Onboarding Workflows",
+                    "Compliance Automation",
+                    "Learning Agents",
                   ].map((output) => (
                     <div
                       key={output}
@@ -135,7 +135,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-xs text-muted-foreground text-center font-mono">
-              Agents integrate into your business. Your department goes agentic.
+              Systems integrated. Workflows agentic. People focused on strategy.
             </p>
           </div>
         </div>

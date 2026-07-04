@@ -2,57 +2,57 @@
 
 const PRICING_TIERS = [
   {
-    name: "Starter",
+    name: "Company OS",
     price: "$1,000",
     period: "/month",
-    description: "Entry-level agentic operations",
+    description: "Single department agentic operations",
     features: [
-      "1 agentic workflow or landing page",
-      "Up to 2 agents with basic integration",
-      "Simple AOPs (Agent Operating Procedures)",
-      "Email + Slack integration",
-      "Basic job skills framework",
-      "2 weeks implementation",
+      "1 agentic workflow (recruitment, onboarding, or learning)",
+      "1 department integration (HRIS, ATS, or Payroll)",
+      "Up to 5 system integrations",
+      "Basic AOPs + job skills framework",
+      "2-3 weeks implementation",
       "Monthly check-ins",
+      "Slack + Email automation",
     ],
-    cta: "Start Agentic",
+    cta: "Start Company OS",
     highlighted: false,
   },
   {
-    name: "Growth",
+    name: "Agent OS",
     price: "$2,000",
     period: "/month",
-    description: "Full department agentic operations",
+    description: "Multi-department agentic operations",
     features: [
-      "Up to 3 agentic workflows or landing pages",
-      "Up to 5 agents with deep integrations",
-      "Advanced AOPs with decision trees",
-      "CRM + payments + database integration",
-      "Comprehensive job skills + tutorials",
-      "Custom landing page agent interactions",
-      "3 weeks implementation",
+      "3 agentic workflows (recruitment, onboarding, compliance)",
+      "3 departments (HRIS, ATS, Payroll, Learning)",
+      "Up to 20 system integrations",
+      "Advanced AOPs with escalation rules",
+      "Manager intelligence dashboard",
+      "Performance alerts + insights",
+      "3-4 weeks implementation",
       "Bi-weekly strategy calls",
     ],
-    cta: "Scale with Growth",
+    cta: "Upgrade to Agent OS",
     highlighted: true,
   },
   {
-    name: "Scale",
-    price: "$3,000",
+    name: "Ship OS",
+    price: "$5,000",
     period: "/month",
-    description: "Multi-department agentic enterprise",
+    description: "Full people operations automation",
     features: [
-      "Unlimited agentic workflows",
-      "10+ agents with full orchestration",
-      "Enterprise AOPs + workflow automation",
-      "Full tech stack integration (custom APIs)",
-      "Advanced AI agent capabilities",
-      "Agentic landing pages + conversion agents",
+      "All agentic workflows (recruitment, onboarding, offboarding, learning, compliance)",
+      "All departments fully integrated",
+      "Full tech stack integration (unlimited connections)",
+      "Enterprise AOPs with custom rules",
+      "Complete HR analytics + reporting",
+      "Executive dashboards + insights",
       "4 weeks implementation + optimization",
-      "Weekly strategy + quarterly reviews",
-      "Priority support",
+      "Weekly strategy calls + quarterly business reviews",
+      "Priority support + optimization reviews",
     ],
-    cta: "Go Enterprise",
+    cta: "Deploy Ship OS",
     highlighted: false,
   },
 ]
@@ -68,10 +68,10 @@ export function PricingSection() {
             Productized Services
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Agentic Operations, Starting at $1000/month
+            Agentic People Operations
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Pick a department. Pick a tier. We build agents, workflows, and AOPs that connect to your business.
+            Turn your people operations into agentic workflows. System integrations. Agent operators. Starting at $1,000/month.
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            All packages include implementation, AOPs, job skills framework, and agent integrations. Custom enterprise pricing available.
+            All packages include systems integration, implementation, AOPs, job skills, and ongoing support. Custom enterprise solutions available.
           </p>
         </div>
       </div>

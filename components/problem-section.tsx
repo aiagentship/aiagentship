@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Manual revenue workflows",
-    detail: "Lead routing, follow-ups, and qualification happen in spreadsheets and email chains.",
+    label: "Recruitment is manual",
+    detail: "JD screening, candidate communication, and interview scheduling happen on spreadsheets.",
   },
   {
-    label: "People-ops is broken",
-    detail: "Recruiting, onboarding, and offboarding are manual, slow, and inconsistent.",
+    label: "Onboarding takes weeks",
+    detail: "New hires get lost in docs and video tutorials. No intelligent guidance system.",
   },
   {
-    label: "No standard procedures",
-    detail: "AOPs (Agent Operating Procedures) don't exist — every person does things differently.",
+    label: "Payroll & compliance chaos",
+    detail: "Manual data entry, spreadsheet audits, and scattered compliance tracking.",
   },
   {
-    label: "Agent integration chaos",
-    detail: "You built AI agents but they don't talk to your backend, frontend, or team.",
+    label: "No learning infrastructure",
+    detail: "Training is one-time. No continuous learning or skill development workflows.",
   },
   {
-    label: "Agentic landing pages",
-    detail: "Your landing pages are static. Agents can't interact with your revenue funnel.",
+    label: "People analytics hidden",
+    detail: "Performance data is scattered across HRIS, email, and manager notes.",
   },
   {
-    label: "Department silos",
-    detail: "Sales, ops, and people operations run separately with no agentic coordination.",
+    label: "Offboarding is risky",
+    detail: "No systematic process to handle access, knowledge transfer, or exit interviews.",
   },
   {
-    label: "Workflows not agentic",
-    detail: "Processes are manual or RPA-based — not true agent-driven intelligence.",
+    label: "Manager burnout",
+    detail: "Managers spend 50%+ time on admin instead of coaching and strategy.",
   },
   {
-    label: "No job skills framework",
-    detail: "Agents lack clear roles, skills, and guidelines for operating your business.",
+    label: "Systems not integrated",
+    detail: "Your HRIS, payroll, and communication tools don't talk to each other.",
   },
 ]
 
@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Problem
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Your Departments Aren&apos;t Agentic Yet
+            People Operations Is Still Manual
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Most teams are still manual. People do the work. AI tools exist but don&apos;t integrate into your actual operations, revenue funnels, or workflows.
+            Your HRIS, payroll, ATS, and communication tools exist in silos. Processes are repetitive, error-prone, and slow. Your team does the ops. Agents should.
           </p>
         </div>
 
@@ -72,10 +72,10 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Current State — Manual + Unconnected AI
+            Current State — Siloed People Operations
           </p>
           <div className="flex flex-wrap justify-center gap-4 items-center">
-            {["Revenue Ops", "People Ops", "Sales Agents", "Workflows", "Landing Pages", "Integrations", "AOPs", "Skills"].map((tool) => (
+            {["HRIS", "Payroll", "ATS", "Learning", "Compliance", "Analytics", "Comms", "Performance"].map((tool) => (
               <div
                 key={tool}
                 className="border border-hairline rounded-sm px-3 py-1.5 text-xs font-mono text-muted-foreground bg-card"
@@ -86,7 +86,7 @@ export function ProblemSection() {
             <div className="w-full flex justify-center">
               <div className="flex items-center gap-2 text-muted-foreground/50 text-xs font-mono mt-2">
                 <div className="h-px w-16 bg-foreground/10" />
-                Agents exist but aren&apos;t integrated into business operations
+                Systems isolated. Workflows manual. No agent coordination.
                 <div className="h-px w-16 bg-foreground/10" />
               </div>
             </div>

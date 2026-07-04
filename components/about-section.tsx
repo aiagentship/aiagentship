@@ -157,10 +157,10 @@ export function AboutSection() {
               Our Core Belief
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Agentic Operations is the Future of Business Optimization
+              The Future of People Operations is Agentic
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Traditional optimization focuses on processes. Agentic optimization focuses on intelligence. When AI agents understand your operations — when they can coordinate, execute, and learn — you unlock a level of efficiency that process automation can never achieve. Building agentic operations isn&apos;t just an upgrade. It&apos;s a fundamental shift in how businesses run.
+              Recruitment, onboarding, payroll, compliance, learning—most of people ops is rule-based, repetitive, and slow. AI agents excel here. We turn your people operations into agentic workflows so your team becomes agent operators, not process executors. People focus on strategy and culture. Agents handle the ops.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[
