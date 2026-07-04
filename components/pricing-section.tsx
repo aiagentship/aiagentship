@@ -37,7 +37,7 @@ const PRICING_TIERS = [
     highlighted: true,
   },
   {
-    name: "Ship OS",
+    name: "People OS",
     price: "$5,000",
     period: "/month",
     description: "Complete agentic enterprise",
@@ -52,7 +52,7 @@ const PRICING_TIERS = [
       "Weekly strategy calls + quarterly reviews",
       "Priority support + continuous optimization",
     ],
-    cta: "Deploy Ship OS",
+    cta: "Deploy People OS",
     highlighted: false,
   },
 ]
@@ -65,7 +65,7 @@ export function PricingSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            Productized Services
+            Productized Business Model
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
             Build Agentic Operations
