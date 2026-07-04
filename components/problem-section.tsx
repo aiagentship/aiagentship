@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Recruitment is manual",
-    detail: "JD screening, candidate communication, and interview scheduling happen on spreadsheets.",
+    label: "Sales teams manually qualify leads",
+    detail: "Lead routing, follow-ups, and qualification happen in spreadsheets and email.",
   },
   {
-    label: "Onboarding takes weeks",
-    detail: "New hires get lost in docs and video tutorials. No intelligent guidance system.",
+    label: "Finance manually processes invoices",
+    detail: "Invoice data entry, expense approval, and reconciliation are all manual.",
   },
   {
-    label: "Payroll & compliance chaos",
-    detail: "Manual data entry, spreadsheet audits, and scattered compliance tracking.",
+    label: "HR screens resumes by hand",
+    detail: "JD screening, candidate communication, and interview scheduling on spreadsheets.",
   },
   {
-    label: "No learning infrastructure",
-    detail: "Training is one-time. No continuous learning or skill development workflows.",
+    label: "Engineering triages tickets manually",
+    detail: "Ticket routing, priority assignment, and team distribution are all rule-based.",
   },
   {
-    label: "People analytics hidden",
-    detail: "Performance data is scattered across HRIS, email, and manager notes.",
+    label: "Customer success lacks automation",
+    detail: "Onboarding flows, health scores, and churn detection are completely manual.",
   },
   {
-    label: "Offboarding is risky",
-    detail: "No systematic process to handle access, knowledge transfer, or exit interviews.",
+    label: "Support escalates without intelligence",
+    detail: "No smart routing. Tickets bounce between agents instead of getting solved.",
   },
   {
-    label: "Manager burnout",
-    detail: "Managers spend 50%+ time on admin instead of coaching and strategy.",
+    label: "Operations coordinates by email",
+    detail: "Process workflows, vendor management, and compliance tracking are siloed.",
   },
   {
-    label: "Systems not integrated",
-    detail: "Your HRIS, payroll, and communication tools don't talk to each other.",
+    label: "Every department has silos",
+    detail: "Your CRM doesn't talk to your HRIS. Your HRIS doesn't talk to your ATS.",
   },
 ]
 
@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Problem
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Your Operations Aren&apos;t Agentic Yet
+            Most Departments Are Still Manual
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Most departments run on manual workflows. Systems are siloed. Processes are repetitive, error-prone, and slow. Your team does the work. Agents should. We start with people operations—then apply agentic patterns to every department.
+            Sales, finance, HR, engineering, customer success, support, operations—every department runs on manual, rule-based workflows. Systems are siloed. Processes are repetitive, error-prone, and slow. Your team does the work. Agents should.
           </p>
         </div>
 
@@ -72,21 +72,21 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Current State — Siloed People Operations
+            Current State — Siloed Departments, Manual Workflows
           </p>
           <div className="flex flex-wrap justify-center gap-4 items-center">
-            {["HRIS", "Payroll", "ATS", "Learning", "Compliance", "Analytics", "Comms", "Performance"].map((tool) => (
+            {["Sales", "Finance", "HR", "Engineering", "Customer Success", "Support", "Operations", "Analytics"].map((dept) => (
               <div
-                key={tool}
+                key={dept}
                 className="border border-hairline rounded-sm px-3 py-1.5 text-xs font-mono text-muted-foreground bg-card"
               >
-                {tool}
+                {dept}
               </div>
             ))}
             <div className="w-full flex justify-center">
               <div className="flex items-center gap-2 text-muted-foreground/50 text-xs font-mono mt-2">
                 <div className="h-px w-16 bg-foreground/10" />
-                Systems isolated. Workflows manual. No agent coordination.
+                All departments manual. All workflows rule-based. No intelligent automation.
                 <div className="h-px w-16 bg-foreground/10" />
               </div>
             </div>

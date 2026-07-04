@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Build Agentic Operations
+                Agentic Operations for Every Department
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We integrate your systems and build agents that automate rule-based workflows. We start with people operations as the template—then apply the same pattern to any department. Your team becomes agent operators.
+                We integrate your systems and build agents that automate rule-based workflows across every department. Sales, finance, HR, engineering, operations—same pattern, infinite scale. Your team becomes agent operators.
               </p>
             </div>
 

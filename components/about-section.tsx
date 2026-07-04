@@ -157,10 +157,10 @@ export function AboutSection() {
               Our Core Belief
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Just Like People Operations
+              Rule-Based Work Belongs to Agents
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Think of people operations. Most of it is rule-based, repetitive, and scalable—recruitment, onboarding, payroll, compliance, learning. That&apos;s where AI agents excel. The same pattern applies to every department. We build agentic operations—systems where agents handle the ops, and people focus on strategy. Your team becomes agent operators.
+              Every department has repetitive, rule-based workflows. People operations. Sales operations. Finance. Engineering. Customer success. Most of these are perfect for AI agents—scalable, consistent, 24/7. We build agentic operations so people focus on strategy, creativity, and relationships. Agents handle the ops.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[
