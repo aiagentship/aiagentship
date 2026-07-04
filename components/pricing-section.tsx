@@ -2,34 +2,34 @@
 
 const PRICING_TIERS = [
   {
-    name: "Company OS",
+    name: "AI OS",
     price: "$1,000",
     period: "/month",
-    description: "Single department agentic operations",
+    description: "Single workflow agentic operations",
     features: [
-      "1 agentic workflow (recruitment, onboarding, or learning)",
-      "1 department integration (HRIS, ATS, or Payroll)",
+      "1 agentic workflow (people ops, revenue, or operations)",
+      "1 department integration",
       "Up to 5 system integrations",
       "Basic AOPs + job skills framework",
       "2-3 weeks implementation",
       "Monthly check-ins",
-      "Slack + Email automation",
+      "System integration included",
     ],
-    cta: "Start Company OS",
+    cta: "Start AI OS",
     highlighted: false,
   },
   {
     name: "Agent OS",
     price: "$2,000",
     period: "/month",
-    description: "Multi-department agentic operations",
+    description: "Multi-workflow agentic operations",
     features: [
-      "3 agentic workflows (recruitment, onboarding, compliance)",
-      "3 departments (HRIS, ATS, Payroll, Learning)",
+      "3 agentic workflows across departments",
+      "3 departments fully integrated",
       "Up to 20 system integrations",
       "Advanced AOPs with escalation rules",
-      "Manager intelligence dashboard",
-      "Performance alerts + insights",
+      "Intelligence dashboards + alerts",
+      "Performance insights + reporting",
       "3-4 weeks implementation",
       "Bi-weekly strategy calls",
     ],
@@ -40,17 +40,17 @@ const PRICING_TIERS = [
     name: "Ship OS",
     price: "$5,000",
     period: "/month",
-    description: "Full people operations automation",
+    description: "Complete agentic enterprise",
     features: [
-      "All agentic workflows (recruitment, onboarding, offboarding, learning, compliance)",
+      "All agentic workflows (unlimited)",
       "All departments fully integrated",
       "Full tech stack integration (unlimited connections)",
       "Enterprise AOPs with custom rules",
-      "Complete HR analytics + reporting",
+      "Complete analytics + reporting",
       "Executive dashboards + insights",
       "4 weeks implementation + optimization",
-      "Weekly strategy calls + quarterly business reviews",
-      "Priority support + optimization reviews",
+      "Weekly strategy calls + quarterly reviews",
+      "Priority support + continuous optimization",
     ],
     cta: "Deploy Ship OS",
     highlighted: false,
@@ -68,10 +68,10 @@ export function PricingSection() {
             Productized Services
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Agentic People Operations
+            Build Agentic Operations
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Turn your people operations into agentic workflows. System integrations. Agent operators. Starting at $1,000/month.
+            Productized services for agentic workflows. We start with people operations as the template, then scale to any department. System integrations. Agent operators. Starting at $1,000/month.
           </p>
         </div>
 

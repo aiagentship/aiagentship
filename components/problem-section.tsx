@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Problem
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            People Operations Is Still Manual
+            Your Operations Aren&apos;t Agentic Yet
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Your HRIS, payroll, ATS, and communication tools exist in silos. Processes are repetitive, error-prone, and slow. Your team does the ops. Agents should.
+            Most departments run on manual workflows. Systems are siloed. Processes are repetitive, error-prone, and slow. Your team does the work. Agents should. We start with people operations—then apply agentic patterns to every department.
           </p>
         </div>
 

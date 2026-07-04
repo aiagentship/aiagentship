@@ -96,10 +96,10 @@ AI-NATIVE ERA — 2026
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              The AI Agent Operator
+              Build Agentic Operations
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We turn your departments into agentic operations. We build agents, agentic landing pages, workflows, and AOPs so your team can focus on high-value work.
+              We build agents, workflows, and integrations that turn your departments into agentic operations. Your team becomes agent operators. We start with people operations—then apply the same pattern everywhere.
             </p>
           </div>
 

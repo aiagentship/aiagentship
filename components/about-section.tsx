@@ -157,10 +157,10 @@ export function AboutSection() {
               Our Core Belief
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              The Future of People Operations is Agentic
+              Just Like People Operations
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Recruitment, onboarding, payroll, compliance, learning—most of people ops is rule-based, repetitive, and slow. AI agents excel here. We turn your people operations into agentic workflows so your team becomes agent operators, not process executors. People focus on strategy and culture. Agents handle the ops.
+              Think of people operations. Most of it is rule-based, repetitive, and scalable—recruitment, onboarding, payroll, compliance, learning. That&apos;s where AI agents excel. The same pattern applies to every department. We build agentic operations—systems where agents handle the ops, and people focus on strategy. Your team becomes agent operators.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[
