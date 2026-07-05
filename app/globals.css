@@ -4,34 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* AI Agentship — dark-first, pure black & white with zinc neutrals */
-  --background: oklch(0.08 0 0);
-  --foreground: oklch(0.97 0 0);
-  --card: oklch(0.11 0 0);
-  --card-foreground: oklch(0.97 0 0);
-  --popover: oklch(0.11 0 0);
-  --popover-foreground: oklch(0.97 0 0);
-  --primary: oklch(0.97 0 0);
-  --primary-foreground: oklch(0.08 0 0);
-  --secondary: oklch(0.16 0 0);
-  --secondary-foreground: oklch(0.97 0 0);
-  --muted: oklch(0.16 0 0);
-  --muted-foreground: oklch(0.55 0 0);
-  --accent: oklch(0.22 0 0);
-  --accent-foreground: oklch(0.97 0 0);
+  /* AI Agentship — Anthropic Orange & Pampas */
+  --background: #FAF9F5;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #ffffff;
+  --primary-foreground: #1a1a1a;
+  --secondary: #f0ede7;
+  --secondary-foreground: #1a1a1a;
+  --muted: #e8e5df;
+  --muted-foreground: #6b6b6b;
+  --accent: #DE7356;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.22 0 0);
-  --input: oklch(0.18 0 0);
-  --ring: oklch(0.5 0 0);
+  --border: #e8e5df;
+  --input: #f0ede7;
+  --ring: #DE7356;
   --radius: 0.375rem;
 
   /* Custom tokens */
-  --surface: oklch(0.13 0 0);
-  --surface-hover: oklch(0.17 0 0);
-  --hairline: oklch(0.25 0 0);
-  --text-dim: oklch(0.45 0 0);
-  --text-subtle: oklch(0.65 0 0);
+  --surface: #f0ede7;
+  --surface-hover: #e8e5df;
+  --hairline: #ddd9d0;
+  --text-dim: #888888;
+  --text-subtle: #aaaaaa;
 }
 
 @theme inline {
