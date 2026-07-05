@@ -62,7 +62,7 @@ const TIERS = [
   {
     name: "Client OS",
     builds: "We build Portal OS",
-    description: "We provide our clients access to a Client Portal where they see their deliverables, project progress, and live updates in real-time. AI Agents manage the portal, answer their questions, and keep everything organized. Your clients have full visibility while agents handle coordination and delivery updates.",
+    description: "We provide our clients access to a Client Portal where they see their deliverables, project progress, and live updates in real-time. AI Agents manage the portal, answer their questions, and keep everything organized. Your clients have complete visibility—they always know what's being delivered and when.",
     outcome: "Clients stop asking 'what's the status?'",
     modules: ["Brain", "Portal"],
     level: "Mid-tier",
