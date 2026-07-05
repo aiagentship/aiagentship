@@ -15,7 +15,7 @@ const PRICING_TIERS = [
       "Monthly check-ins",
       "System integration included",
     ],
-    cta: "Start AI OS",
+    cta: "Get AI OS",
     highlighted: false,
   },
   {
@@ -33,7 +33,7 @@ const PRICING_TIERS = [
       "3-4 weeks implementation",
       "Bi-weekly strategy calls",
     ],
-    cta: "Upgrade to Agent OS",
+    cta: "Get Agent OS",
     highlighted: true,
   },
   {
@@ -52,7 +52,7 @@ const PRICING_TIERS = [
       "Weekly strategy calls + quarterly reviews",
       "Priority support + continuous optimization",
     ],
-    cta: "Deploy Ship OS",
+    cta: "Get Ship OS",
     highlighted: false,
   },
 ]
@@ -133,8 +133,8 @@ export function PricingSection() {
                   rel="noopener noreferrer"
                   className={`w-full py-2.5 rounded-sm font-medium text-sm transition-colors text-center inline-flex items-center justify-center ${
                     tier.highlighted
-                      ? "bg-foreground text-background hover:bg-foreground/90"
-                      : "border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40"
+                      ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                      : "bg-accent text-accent-foreground hover:bg-accent/90"
                   }`}
                 >
                   {tier.cta}
