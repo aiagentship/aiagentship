@@ -108,7 +108,7 @@ AI-NATIVE ERA — 2026
               href="https://chat.aiagentship.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 bg-foreground text-background font-semibold text-sm px-6 py-3 rounded-sm hover:bg-foreground/90 transition-colors"
+              className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />

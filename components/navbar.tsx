@@ -61,11 +61,11 @@ export function Navbar() {
             href="https://chat.aiagentship.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:flex items-center gap-2 bg-foreground text-background text-xs font-semibold px-4 py-2 rounded-sm hover:bg-foreground/90 transition-colors"
+            className="hidden sm:flex items-center gap-2 bg-accent text-accent-foreground text-xs font-semibold px-4 py-2 rounded-sm hover:bg-accent/90 transition-colors"
           >
             <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/60 opacity-75" />
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-background/80" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/60 opacity-75" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-foreground/80" />
             </span>
             Chat with AI Agent
           </a>
@@ -109,7 +109,7 @@ export function Navbar() {
               href="https://chat.aiagentship.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 flex items-center justify-center gap-2 bg-foreground text-background text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-foreground/90 transition-colors"
+              className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
             >
               Chat with AI Agent
             </a>

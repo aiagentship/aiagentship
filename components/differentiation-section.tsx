@@ -94,7 +94,7 @@ export function DifferentiationSection() {
             href="https://chat.aiagentship.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 flex items-center gap-2 bg-foreground text-background text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-foreground/90 transition-colors"
+            className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
           >
             Book Operational Audit
           </a>

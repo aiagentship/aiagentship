@@ -209,7 +209,7 @@ export function ShipOsSection() {
             href="https://chat.aiagentship.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 inline-flex items-center gap-2 bg-foreground text-background rounded-sm px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
+            className="flex-shrink-0 inline-flex items-center gap-2 bg-accent text-accent-foreground rounded-sm px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
           >
             Chat with AI Agent
           </a>

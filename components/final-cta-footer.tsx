@@ -20,11 +20,11 @@ export function FinalCTA() {
               href="https://chat.aiagentship.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 bg-foreground text-background font-semibold text-sm px-6 py-3 rounded-sm hover:bg-foreground/90 transition-colors"
+              className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
               Chat with AI Agent
             </a>
@@ -79,9 +79,9 @@ export function FinalCTA() {
             <div className="flex-1 h-8 bg-input rounded-[3px] border border-hairline flex items-center px-3">
               <span className="text-xs text-text-dim">Start your operational audit...</span>
             </div>
-            <button className="w-8 h-8 bg-foreground rounded-[3px] flex items-center justify-center hover:bg-foreground/90 transition-colors flex-shrink-0">
+            <button className="w-8 h-8 bg-accent rounded-[3px] flex items-center justify-center hover:bg-accent/90 transition-colors flex-shrink-0">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 7h10M8 3l4 4-4 4" stroke="oklch(0.08 0 0)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M2 7h10M8 3l4 4-4 4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           </div>
@@ -125,7 +125,7 @@ export function Footer() {
                   placeholder="your@email.com"
                   className="flex-1 h-8 bg-input border border-hairline rounded-[3px] px-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 min-w-0"
                 />
-                <button className="h-8 px-3 bg-foreground text-background text-xs font-medium rounded-[3px] hover:bg-foreground/90 transition-colors flex-shrink-0">
+                <button className="h-8 px-3 bg-accent text-accent-foreground text-xs font-medium rounded-[3px] hover:bg-accent/90 transition-colors flex-shrink-0">
                   Join
                 </button>
               </div>

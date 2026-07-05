@@ -139,7 +139,7 @@ export function WorkspacesSection() {
               href="https://chat.aiagentship.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-foreground text-background text-sm font-semibold px-6 py-3 rounded-sm hover:bg-foreground/90 transition-colors"
+              className="flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
             >
               Open AI Workspace
             </a>
