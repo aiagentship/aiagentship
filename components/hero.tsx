@@ -82,7 +82,7 @@ export function Hero() {
       {/* Grid background */}
       <div className="absolute inset-0 grid-dot-bg opacity-40 pointer-events-none" />
       {/* Subtle vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,oklch(0.25_0_0/0.3),transparent)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(222,115,86,0.1),transparent)] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl w-full px-6 py-20 grid lg:grid-cols-2 gap-16 items-center">
         {/* Left */}
@@ -181,9 +181,9 @@ AI-NATIVE ERA — 2026
               <div className="flex-1 h-8 bg-input rounded-sm border border-hairline flex items-center px-3">
                 <span className="text-xs text-text-dim animate-pulse">Describe your operational challenge...</span>
               </div>
-              <button className="w-8 h-8 bg-foreground rounded-sm flex items-center justify-center hover:bg-foreground/90 transition-colors flex-shrink-0">
+              <button className="w-8 h-8 bg-accent rounded-sm flex items-center justify-center hover:bg-accent/90 transition-colors flex-shrink-0">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 7h10M8 3l4 4-4 4" stroke="oklch(0.08 0 0)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M2 7h10M8 3l4 4-4 4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             </div>

@@ -4,7 +4,7 @@ export function FinalCTA() {
   return (
     <section className="relative py-32 px-6 border-t border-hairline overflow-hidden">
       <div className="absolute inset-0 grid-dot-bg opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,oklch(0.18_0_0/0.5),transparent)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgba(222,115,86,0.1),transparent)] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-7xl grid lg:grid-cols-2 gap-16 items-center">
         {/* Left */}

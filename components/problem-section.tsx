@@ -36,7 +36,7 @@ const PAIN_POINTS = [
 export function ProblemSection() {
   return (
     <section id="systems" className="relative py-24 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,oklch(0.18_0_0/0.6),transparent)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(222,115,86,0.1),transparent)] pointer-events-none" />
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="max-w-2xl mb-16">

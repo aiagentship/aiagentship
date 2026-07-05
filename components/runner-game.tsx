@@ -60,22 +60,22 @@ export function RunnerGame() {
     ctx.translate(x, y)
     
     // Banana body - curved shape
-    ctx.fillStyle = "#fafafa"
+    ctx.fillStyle = "#DE7356"
     ctx.beginPath()
     ctx.ellipse(0, 0, size * 0.8, size * 0.35, -0.3, 0, Math.PI * 2)
     ctx.fill()
     
     // Banana outline
-    ctx.strokeStyle = "#3f3f3f"
+    ctx.strokeStyle = "#1a1a1a"
     ctx.lineWidth = 2
     ctx.stroke()
     
     // Stem
-    ctx.fillStyle = "#3f3f3f"
+    ctx.fillStyle = "#1a1a1a"
     ctx.fillRect(size * 0.6, -size * 0.15, size * 0.15, size * 0.1)
     
     // Face - simple dot eyes
-    ctx.fillStyle = "#0a0a0a"
+    ctx.fillStyle = "#1a1a1a"
     ctx.beginPath()
     ctx.arc(-size * 0.2, -size * 0.05, 2, 0, Math.PI * 2)
     ctx.arc(size * 0.1, -size * 0.08, 2, 0, Math.PI * 2)
@@ -93,8 +93,8 @@ export function RunnerGame() {
     ctx.translate(0, floatY)
     
     // Coin circle
-    ctx.fillStyle = "#fafafa"
-    ctx.strokeStyle = "#3f3f3f"
+    ctx.fillStyle = "#DE7356"
+    ctx.strokeStyle = "#1a1a1a"
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.arc(0, 0, 8, 0, Math.PI * 2)
@@ -102,7 +102,7 @@ export function RunnerGame() {
     ctx.stroke()
     
     // Dollar sign
-    ctx.fillStyle = "#0a0a0a"
+    ctx.fillStyle = "#FAF9F5"
     ctx.font = "bold 10px monospace"
     ctx.textAlign = "center"
     ctx.textBaseline = "middle"
@@ -113,11 +113,11 @@ export function RunnerGame() {
 
   const drawTree = (ctx: CanvasRenderingContext2D, x: number, height: number) => {
     // Trunk
-    ctx.fillStyle = "#2a2a2a"
+    ctx.fillStyle = "#1a1a1a"
     ctx.fillRect(x + 8, GROUND_Y - height, 8, height)
     
     // Foliage - triangular
-    ctx.fillStyle = "#3f3f3f"
+    ctx.fillStyle = "#DE7356"
     ctx.beginPath()
     ctx.moveTo(x, GROUND_Y - height + 10)
     ctx.lineTo(x + 12, GROUND_Y - height - 25)
@@ -134,8 +134,8 @@ export function RunnerGame() {
   }
 
   const drawRock = (ctx: CanvasRenderingContext2D, x: number, width: number, height: number) => {
-    ctx.fillStyle = "#2a2a2a"
-    ctx.strokeStyle = "#3f3f3f"
+    ctx.fillStyle = "#1a1a1a"
+    ctx.strokeStyle = "#DE7356"
     ctx.lineWidth = 2
     
     ctx.beginPath()
@@ -149,8 +149,8 @@ export function RunnerGame() {
   }
 
   const drawCactus = (ctx: CanvasRenderingContext2D, x: number, height: number) => {
-    ctx.fillStyle = "#2a2a2a"
-    ctx.strokeStyle = "#3f3f3f"
+    ctx.fillStyle = "#1a1a1a"
+    ctx.strokeStyle = "#DE7356"
     ctx.lineWidth = 2
     
     // Main stem
@@ -177,11 +177,11 @@ export function RunnerGame() {
 
     const gameLoop = () => {
       // Clear
-      ctx.fillStyle = "#0a0a0a"
+      ctx.fillStyle = "#FAF9F5"
       ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT)
 
       // Ground line
-      ctx.strokeStyle = "#2a2a2a"
+      ctx.strokeStyle = "#DE7356"
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(0, GROUND_Y)
@@ -190,7 +190,7 @@ export function RunnerGame() {
 
       // Dashed line pattern
       ctx.setLineDash([4, 8])
-      ctx.strokeStyle = "#1a1a1a"
+      ctx.strokeStyle = "#e8e5df"
       ctx.beginPath()
       ctx.moveTo(0, GROUND_Y + 10)
       ctx.lineTo(GAME_WIDTH, GROUND_Y + 10)
@@ -324,33 +324,33 @@ export function RunnerGame() {
       }
 
       // Draw score
-      ctx.fillStyle = "#fafafa"
+      ctx.fillStyle = "#1a1a1a"
       ctx.font = "bold 12px monospace"
       ctx.textAlign = "right"
       ctx.fillText(`SCORE: ${score}`, GAME_WIDTH - 20, 25)
-      ctx.fillStyle = "#6a6a6a"
+      ctx.fillStyle = "#DE7356"
       ctx.fillText(`HI: ${highScore}`, GAME_WIDTH - 20, 42)
 
       // Draw game state overlays
       if (gameState === "idle") {
-        ctx.fillStyle = "#fafafa"
+        ctx.fillStyle = "#1a1a1a"
         ctx.font = "bold 14px monospace"
         ctx.textAlign = "center"
         ctx.fillText("PRESS SPACE OR CLICK TO START", GAME_WIDTH / 2, GAME_HEIGHT / 2)
         ctx.font = "11px monospace"
-        ctx.fillStyle = "#6a6a6a"
+        ctx.fillStyle = "#DE7356"
         ctx.fillText("Help the banana collect coins and avoid obstacles", GAME_WIDTH / 2, GAME_HEIGHT / 2 + 20)
       }
 
       if (gameState === "gameover") {
-        ctx.fillStyle = "rgba(10, 10, 10, 0.8)"
+        ctx.fillStyle = "rgba(250, 249, 245, 0.8)"
         ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT)
-        ctx.fillStyle = "#fafafa"
+        ctx.fillStyle = "#1a1a1a"
         ctx.font = "bold 16px monospace"
         ctx.textAlign = "center"
         ctx.fillText("GAME OVER", GAME_WIDTH / 2, GAME_HEIGHT / 2 - 10)
         ctx.font = "12px monospace"
-        ctx.fillStyle = "#6a6a6a"
+        ctx.fillStyle = "#DE7356"
         ctx.fillText(`Final Score: ${score} | Press SPACE to retry`, GAME_WIDTH / 2, GAME_HEIGHT / 2 + 15)
       }
 
