@@ -53,7 +53,7 @@ const TIERS = [
   {
     name: "Company OS",
     builds: "We build Brain OS",
-    description: "Internal knowledge operating system. Agents aggregate company docs, SOPs, tribal knowledge into a searchable, intelligent knowledge base. Your team gets instant answers without searching through five different tools.",
+    description: "We equip your AI Agents with the skills, knowledge, and prompts they need to operate your business. Your agents become intelligent, contextual, and autonomous. This is the foundation—giving your agents the brain and operational intelligence to handle rule-based work at scale.",
     outcome: "Your team finds answers in seconds",
     modules: ["Brain"],
     level: "Entry-level tier",
@@ -62,7 +62,7 @@ const TIERS = [
   {
     name: "Client OS",
     builds: "We build Portal OS",
-    description: "Client-facing AI operating system. Agents answer client questions, provide live project status, handle documentation Q&A. Reduces client support overhead by 60%+. Clients feel like they have a dedicated support team.",
+    description: "We give your clients direct access to a portal managed by AI Agents. Agents handle the entire project—answering questions, providing live status updates, managing documentation, and coordinating workflows. Your team maintains control through intelligent agent oversight. Clients always know what's happening.",
     outcome: "Clients stop asking 'what's the status?'",
     modules: ["Brain", "Portal"],
     level: "Mid-tier",
@@ -71,7 +71,7 @@ const TIERS = [
   {
     name: "Productized OS",
     builds: "We build all modules",
-    description: "The complete agentic operating system for your entire business. Brain handles knowledge. Portal handles clients. Flow automates delivery. Rev runs revenue ops. All four systems integrate seamlessly. This is your competitive advantage—a fully agentic business.",
+    description: "We design and build complete agentic operating systems scaled to your pricing tier. This is both digital products—software systems, dashboards, workflows—and technology integration services. We integrate your entire tech stack, automate cross-department operations, and turn your business into an agentic organization. This is productized: repeatable, scalable, measurable.",
     outcome: "The complete agentic system that runs your business",
     modules: ["Brain", "Portal", "Flow", "Rev"],
     level: "Full suite",
