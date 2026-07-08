@@ -18,16 +18,16 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Built on Agents, Not Humans",
-    description: "Your operations run on AI agents. Sales agents. Support agents. Hiring agents. Each one specialized. Each one autonomous. They work 24/7 at machine speed.",
+    title: "Systems Built for Scale",
+    description: "AI agents integrated into your stack. Each specialized for its role. Running 24/7 autonomously. As operations grow, agents scale infinitely—no new team members needed.",
   },
   {
-    title: "Integrated Into Your Stack",
-    description: "Agents connect directly to your CRM, database, email, Slack. No chat interfaces. No manual handoff. Pure automation from data → decision → action.",
+    title: "Speed as Competitive Advantage",
+    description: "Agents execute in milliseconds. Your systems move 100X faster than manual workflows. Real-time operations. Instant decisions. First-mover advantage in your market.",
   },
   {
     title: "Proof, Not Theory",
-    description: "I built this for myself first. Everything I show you, I've tested and validated. This isn't consulting—it's showing you exactly how I run my company.",
+    description: "I built this for myself first. Everything I show you, I've tested and validated in production. This isn't consulting—it's showing you exactly how I run my company.",
   },
 ]
 
@@ -47,10 +47,10 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis is simple: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I don't hire employees. I architect AI agents. They handle everything—sales, support, hiring, operations. I coordinate them and drive strategy.
+              My thesis is simple: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I architect AI systems that execute 24/7. Agents handle everything—sales, support, operations. I coordinate them and drive strategy.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Now I help tech founders build the same thing. Small team. AI agents doing operations. <span className="text-foreground font-medium">100X faster. Always executing. Scaling without hiring</span>. That's your competitive advantage.
+              Now I help tech founders build the same thing. Integrated agent systems. Autonomous operations. <span className="text-foreground font-medium">100X faster execution. Infinitely scalable infrastructure</span>. That's your competitive advantage.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
@@ -156,10 +156,10 @@ export function AboutSection() {
               The Thesis
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              AI Agents Are Operational Infrastructure
+              Speed and Scale Are Systems Problems
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Not chatbots. Not interfaces. Agents are systems that live inside your stack and execute autonomously. They integrate with your databases, CRM, email, Slack. They move data and execute workflows 24/7. That's where they become your competitive advantage.
+              Operations live inside your stack. Agents integrate with your CRM, database, email, workflows. They execute autonomously 24/7. They scale infinitely. As your company grows, your systems grow with you. That's how you build a competitive advantage.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[

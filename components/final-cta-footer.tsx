@@ -13,7 +13,7 @@ export function FinalCTA() {
             Join the AI Agentship Community
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Learn how to build AI-Native Companies that move 100X faster. Get access to my playbook, MCP blueprints, and weekly direct guidance. Stop managing operations. Start building strategy. Join tech founders scaling with agents.
+            Scale your systems 100X faster. Get access to my playbook, MCP blueprints, agent workflows, and direct guidance. Learn how I built autonomous operations. Join tech founders building AI-Native Companies.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -93,10 +93,10 @@ export function FinalCTA() {
 
       {/* Community benefits extended section */}
       <div className="mt-16 border border-hairline rounded-sm bg-card p-8 text-center">
-        <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Direct Access</p>
-        <p className="text-lg text-foreground font-medium mb-2">You're building something important</p>
+        <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Why This Matters</p>
+        <p className="text-lg text-foreground font-medium mb-2">Speed and scale are competitive advantages</p>
         <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-          AI-Native Companies aren't a theory. They're the future. I'm proof. You get direct access to me, my playbook, and a community of tech founders doing the same thing. We're all building our operations on agents.
+          AI-Native Companies move 100X faster. I've built it. Now you get direct access to my systems, my playbook, and a community of tech founders doing the same. We're all scaling with integrated agent architecture.
         </p>
       </div>
     </section>

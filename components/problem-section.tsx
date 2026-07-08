@@ -12,8 +12,8 @@ const PAIN_POINTS = [
     detail: "Top engineers and operators stuck on qualification, routing, and admin instead of building.",
   },
   {
-    label: "Growing means hiring",
-    detail: "Double your revenue = double your team. New hires take weeks to be productive. You fall behind.",
+    label: "Operations bottleneck growth",
+    detail: "Double your revenue = your operations load doubles. Manual processes don't scale. You become your own constraint.",
   },
   {
     label: "Systems are disconnected",

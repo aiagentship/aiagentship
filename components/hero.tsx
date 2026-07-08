@@ -5,17 +5,17 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "My company runs on AI agents. No employees. Sales agents handle leads. Support agents resolve tickets. Hiring agents screen candidates. Everything runs 24/7 at machine speed.",
+    text: "My company runs on AI agents. Sales agents handle leads. Support agents resolve tickets. Operations run 24/7 at machine speed. My systems execute faster than my team ever could.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "How does that actually work?",
+    text: "How does that scale?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "Agents integrate directly into our systems—CRM, database, email. They move data, execute workflows, and escalate when needed. No chat UIs. Pure operations at 100X speed.",
+    text: "Agents integrate directly into systems—CRM, database, email. They move data, execute workflows, escalate when needed. As I grow, I add agents, not people. Operations scale infinitely.",
     delay: 2600,
   },
   {
@@ -25,7 +25,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Yes. I show tech founders how to scale operations with agents. Smaller team. Faster execution. Your competitive advantage. Let's build an AI-Native Company.",
+    text: "Yes. I show tech founders how to scale operations 100X faster with integrated agent systems. That's your competitive advantage. Let's build an AI-Native Company.",
     delay: 5800,
   },
 ]
@@ -99,7 +99,7 @@ AI-NATIVE ERA — 2026
               AI Operations at Machine Speed
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I help founders build AI-Native Companies that move at 100X the speed. AI agents handle operations 24/7. Your small team coordinates strategy and growth. That's how you scale without hiring. I'm building this for myself. Now I'm showing digital and tech founders how to do the same.
+              I help digital and tech founders scale operations at 100X speed with integrated agent systems. AI agents execute 24/7. Your team drives strategy. That's how you build a competitive advantage. I'm building this for myself. Now I'm showing founders how to do the same.
             </p>
           </div>
 
