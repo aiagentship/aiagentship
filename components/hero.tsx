@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "My company runs on AI agents. Sales agents handle leads. Support agents resolve tickets. Operations run 24/7 at machine speed. My systems execute faster than my team ever could.",
+    text: "Real AI operations aren't about pretty interfaces. They're structured knowledge, complex workflows, and integrations that let agents execute autonomously.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "How does that scale?",
+    text: "So what does that actually look like?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "Agents integrate directly into systems—CRM, database, email. They move data, execute workflows, escalate when needed. As I grow, I add agents, not people. Operations scale infinitely.",
+    text: "Your Company Brain contains the knowledge agents need. Decision trees. Business rules. Knowledge. Agents access it and execute workflows across integrated systems—CRM, database, email, Slack.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "Can you help us build that?",
+    text: "How do we build that for our company?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "Yes. I show tech founders how to scale operations 100X faster with integrated agent systems. That's your competitive advantage. Let's build an AI-Native Company.",
+    text: "I help founder-led companies build it. Company Brain. Agent OS. Everything needed to become AI-Native. Operations run 24/7 at machine speed. That's your competitive advantage.",
     delay: 5800,
   },
 ]
@@ -96,10 +96,10 @@ AI-NATIVE ERA — 2026
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              AI Operations at Machine Speed
+              Build Your AI-Native Company
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I help digital and tech founders scale operations at 100X speed with integrated agent systems. AI agents execute 24/7. Your team drives strategy. That's how you build a competitive advantage. I'm building this for myself. Now I'm showing founders how to do the same.
+              I build the Company Brain and AI Agent OS for founder-led companies. The infrastructure that turns operations autonomous. Structured knowledge. Complex workflows. Integrated systems. Everything your agents need to execute 24/7 at machine speed. I'm building this for myself. Now I'm showing founders how to become AI-Native.
             </p>
           </div>
 

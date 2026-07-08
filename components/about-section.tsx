@@ -18,16 +18,16 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Systems Built for Scale",
-    description: "AI agents integrated into your stack. Each specialized for its role. Running 24/7 autonomously. As operations grow, agents scale infinitely—no new team members needed.",
+    title: "Knowledge Into Infrastructure",
+    description: "Your Company Brain is structured knowledge agents can use. Decision trees. Business rules. Workflows. Agents access it and execute autonomously across your integrated systems.",
   },
   {
-    title: "Speed as Competitive Advantage",
-    description: "Agents execute in milliseconds. Your systems move 100X faster than manual workflows. Real-time operations. Instant decisions. First-mover advantage in your market.",
+    title: "Operations as Code",
+    description: "Complex workflows defined once. Executed perfectly every time. Agents orchestrate them 24/7 at machine speed. No manual coordination. No human bottlenecks.",
   },
   {
     title: "Proof, Not Theory",
-    description: "I built this for myself first. Everything I show you, I've tested and validated in production. This isn't consulting—it's showing you exactly how I run my company.",
+    description: "I built this for myself first. Everything I show you, I've tested and validated. This isn't consulting—it's showing you exactly how I run my company with AI agents.",
   },
 ]
 
@@ -43,22 +43,22 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Build for AI Agents, Not Humans
+                I Build the Company Brain and AI Agent OS
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis is simple: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I architect AI systems that execute 24/7. Agents handle everything—sales, support, operations. I coordinate them and drive strategy.
+              My thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I run my company on AI agents. The Company Brain contains the knowledge, workflows, and business logic. The Agent OS executes them 24/7 across integrated systems. Operations run autonomously.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Now I help tech founders build the same thing. Integrated agent systems. Autonomous operations. <span className="text-foreground font-medium">100X faster execution. Infinitely scalable infrastructure</span>. That's your competitive advantage.
+              Now I help founder-led companies build the same infrastructure. <span className="text-foreground font-medium">Structured knowledge. Complex workflows. Integrated agents. Everything needed to become AI-Native</span>. That's competitive advantage.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founders building AI-native service companies and applications</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Technology companies leveraging AI agents for competitive advantage</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> B2B companies transforming operations to be agentic</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams who want to scale agentic operations and move faster</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founder-led companies ready to become AI-Native</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Tech and non-tech founders building agentic operations</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operators who want operations to run 24/7 autonomously</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Companies ready to leverage AI as operational infrastructure</p>
               </div>
             </div>
           </div>
@@ -156,10 +156,10 @@ export function AboutSection() {
               The Thesis
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Speed and Scale Are Systems Problems
+              Real AI Operations Aren't About Pretty Interfaces
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Operations live inside your stack. Agents integrate with your CRM, database, email, workflows. They execute autonomously 24/7. They scale infinitely. As your company grows, your systems grow with you. That's how you build a competitive advantage.
+              Real AI operations are about <span className="text-foreground font-medium">structured knowledge agents can use, complex workflows agents can execute, and integrations that connect agents to your tools</span>. That's the Company Brain and Agent OS. Agents access them 24/7 and drive operations autonomously. That's how you scale.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[

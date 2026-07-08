@@ -67,7 +67,7 @@ export function Navbar() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/60 opacity-75" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-accent-foreground/80" />
             </span>
-            Chat with AI Agent
+            Join the Community
           </a>
 
           {/* Mobile hamburger */}
@@ -111,7 +111,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              Chat with AI Agent
+              Join the Community
             </a>
           </nav>
         </div>

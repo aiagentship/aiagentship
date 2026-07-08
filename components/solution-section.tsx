@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Agents for Every Operation",
-    description: "Sales agents. Support agents. Hiring agents. Finance agents. Each one specialized for its job. They work together at machine speed.",
+    title: "Company Brain—Your Operational Knowledge",
+    description: "Structured decision trees. Business rules. Workflows. Everything agents need to execute independently.",
   },
   {
-    title: "Direct Integration Into Your Stack",
-    description: "Agents connect to your CRM, database, email, Slack—whatever tools you use. They move data and execute without manual handoff.",
+    title: "Agent OS—Autonomous Execution Layer",
+    description: "Agents integrate with your CRM, database, email, Slack. They execute workflows 24/7 without human coordination.",
   },
   {
-    title: "24/7 Autonomous Operations",
-    description: "Agents never sleep. Leads routed instantly. Tickets resolved while you sleep. Workflows running continuously at machine speed.",
+    title: "Real-Time Automation",
+    description: "Leads routed instantly. Tickets resolved automatically. Workflows execute in milliseconds. No manual handoff.",
   },
   {
-    title: "Agents Don't Get Tired",
-    description: "Add an agent instead of hiring a person. No training needed. No management overhead. Infinite scalability at zero marginal cost.",
+    title: "Infinitely Scalable Operations",
+    description: "Add agents, not people. Operations scale with revenue. No coordination overhead. No training needed.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Build Your AI-Native Company
+                Build the Company Brain and Agent OS
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                AI agents live inside your systems. Sales agents route and qualify leads. Support agents resolve tickets. Hiring agents screen candidates. Finance agents process invoices. Everything runs 24/7 at machine speed. Your small team coordinates and drives growth. No hiring needed. No operational bottlenecks. That's what an AI-Native Company looks like.
+                The Company Brain contains your knowledge, business rules, and workflows. The Agent OS executes them 24/7 across integrated systems. Sales agents route leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. Everything autonomous. Your team focuses on strategy and growth. That's an AI-Native Company.
               </p>
             </div>
 

@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Everything is manual",
-    detail: "Lead qualification, onboarding, support, invoicing. Hours of work every single day.",
+    label: "Every founder becomes an operator",
+    detail: "You spend 60% of your time on operations. Lead routing, customer onboarding, team coordination.",
   },
   {
-    label: "No operations at night",
-    detail: "Leads arrive at midnight. Tickets pile up. Revenue slips away while your team sleeps.",
+    label: "Operations have no night shift",
+    detail: "Leads cool off overnight. Tickets escalate while you sleep. Revenue leaks 24/7.",
   },
   {
-    label: "Your best people do repetitive work",
-    detail: "Top engineers and operators stuck on qualification, routing, and admin instead of building.",
+    label: "Your team is stuck in execution",
+    detail: "Engineers and operators trapped doing manual workflows instead of building and innovating.",
   },
   {
-    label: "Operations bottleneck growth",
-    detail: "Double your revenue = your operations load doubles. Manual processes don't scale. You become your own constraint.",
+    label: "Growth hits a wall at operations",
+    detail: "2X revenue needs 2X operations work. Manual processes don't scale. You become the constraint.",
   },
   {
-    label: "Systems are disconnected",
-    detail: "CRM, database, email, Slack. None of them work together. Data lives in spreadsheets.",
+    label: "Your tools don't work together",
+    detail: "CRM, database, email, Slack, analytics—everything manual. No intelligent data flow.",
   },
   {
-    label: "You're managing instead of leading",
-    detail: "Most of your time goes to operations instead of strategy, product, and growth.",
+    label: "Knowledge lives in people, not systems",
+    detail: "Business rules, decision trees, workflows live in your head. Scaling requires cloning yourself.",
   },
   {
-    label: "Your competitors are faster",
-    detail: "Some are running on AI agents. Millisecond operations. You're still on human speed.",
+    label: "Competitors are getting smarter faster",
+    detail: "Some companies automate everything. Operations run at machine speed. You're still moving manually.",
   },
   {
-    label: "Adding tools adds chaos",
-    detail: "Each new tool = more integration work, more training, more coordination overhead.",
+    label: "Scaling means complexity",
+    detail: "Each new tool adds friction. Each new team member adds coordination overhead.",
   },
 ]
 
@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Reality
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Operations Move at Human Speed
+            You're a Founder Operating Like a Manager
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Your team handles everything manually. Leads, tickets, onboarding, support. Each task takes hours. Meanwhile, your best people are stuck on repetitive work. An AI-Native Company is built from the ground up on agentic operations. It's not about replacing humans—it's about amplifying them. Agents do the operations. Your team drives strategy and growth.
+            Manual operations consume your time. Lead qualification, ticket routing, onboarding, invoicing. You're stuck managing instead of leading. Your team is stuck executing instead of building. An AI-Native Company automates these operations entirely. Not replacing your team—amplifying them. Agents handle the execution. Your team drives strategy, product, and growth.
           </p>
         </div>
 
