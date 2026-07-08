@@ -10,7 +10,7 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Join the AI Agentship Community
+            Join the AI-Native Founders
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
             Scale your systems 100X faster. Get access to my playbook, MCP blueprints, agent workflows, and direct guidance. Learn how I built autonomous operations. Join tech founders building AI-Native Companies.

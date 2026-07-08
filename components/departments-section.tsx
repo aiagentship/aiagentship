@@ -158,12 +158,12 @@ export function DepartmentsSection() {
             Start with one department. Scale to the entire organization.
           </p>
           <a
-            href="https://chat.aiagentship.com"
+            href="https://whop.com/joined/ai-agentship-com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-accent-foreground rounded-sm text-sm font-semibold hover:bg-accent/90 transition-colors"
           >
-            Chat with AI Agent Operator
+            Book Operational Audit
           </a>
         </div>
       </div>
