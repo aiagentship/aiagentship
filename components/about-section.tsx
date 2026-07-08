@@ -18,16 +18,16 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Knowledge Into Infrastructure",
-    description: "Your Company Brain is structured knowledge agents can use. Decision trees. Business rules. Workflows. Agents access it and execute autonomously across your integrated systems.",
+    title: "Structured Knowledge for Swarms",
+    description: "Your Company Brain is structured knowledge your agent swarm needs. Decision trees. Business rules. Workflows. Every agent accesses it and executes intelligently across your integrated systems.",
   },
   {
-    title: "Operations as Code",
-    description: "Complex workflows defined once. Executed perfectly every time. Agents orchestrate them 24/7 at machine speed. No manual coordination. No human bottlenecks.",
+    title: "Orchestration at Scale",
+    description: "Agent swarms coordinate 24/7 autonomously. Multiple agents working in parallel. Workflows execute seamlessly. No manual orchestration. No operator bottlenecks.",
   },
   {
     title: "Proof, Not Theory",
-    description: "I built this for myself first. Everything I show you, I've tested and validated. This isn't consulting—it's showing you exactly how I run my company with AI agents.",
+    description: "I built this for myself first using orchestrated agent swarms. Everything I show you, I've tested and validated. This is how I run my company. That's your playbook.",
   },
 ]
 
@@ -47,18 +47,18 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I run my company on AI agents. The Company Brain contains the knowledge, workflows, and business logic. The Agent OS executes them 24/7 across integrated systems. Operations run autonomously.
+              My thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I run my company on orchestrated agent swarms. The Company Brain contains knowledge and workflows. The Agent OS orchestrates them 24/7 across integrated systems. Operations run autonomously.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Now I help founder-led companies build the same infrastructure. <span className="text-foreground font-medium">Structured knowledge. Complex workflows. Integrated agents. Everything needed to become AI-Native</span>. That's competitive advantage.
+              Now I help operator-led companies build the same. <span className="text-foreground font-medium">Orchestrate agent swarms. Command autonomous operations. Scale without friction</span>. Operators focus on optimization. Agents handle execution. That's competitive advantage.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founder-led companies ready to become AI-Native</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Tech and non-tech founders building agentic operations</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operators who want operations to run 24/7 autonomously</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Companies ready to leverage AI as operational infrastructure</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operator-led companies scaling autonomous operations</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operators building agent swarm infrastructure</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Tech founders with operational scale challenges</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Companies ready for 100X operational efficiency</p>
               </div>
             </div>
           </div>
@@ -156,10 +156,10 @@ export function AboutSection() {
               The Thesis
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Real AI Operations Aren't About Pretty Interfaces
+              Agents Will Do the Vast Majority of Technical Work
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Real AI operations are about <span className="text-foreground font-medium">structured knowledge agents can use, complex workflows agents can execute, and integrations that connect agents to your tools</span>. That's the Company Brain and Agent OS. Agents access them 24/7 and drive operations autonomously. That's how you scale.
+              Real AI operations aren't about pretty interfaces. They're about <span className="text-foreground font-medium">structured knowledge, complex workflows, and integrated systems that let agent swarms execute autonomously</span>. Agents orchestrate themselves. They work in parallel. They scale infinitely. That's how operators compete at 100X speed.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[

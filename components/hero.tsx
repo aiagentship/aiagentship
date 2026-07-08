@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "Real AI operations aren't about pretty interfaces. They're structured knowledge, complex workflows, and integrations that let agents execute autonomously.",
+    text: "Agents will do the vast majority of technical work. Real AI operations aren't about pretty interfaces. They're structured knowledge, complex workflows, and integrations that let agent swarms execute autonomously.",
     delay: 0,
   },
   {
@@ -15,17 +15,17 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Your Company Brain contains the knowledge agents need. Decision trees. Business rules. Knowledge. Agents access it and execute workflows across integrated systems—CRM, database, email, Slack.",
+    text: "Your Company Brain contains the knowledge your agent swarm needs. Decision trees. Business rules. Workflows. Your agents access it and execute across integrated systems—CRM, database, email, Slack.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "How do we build that for our company?",
+    text: "How do we orchestrate agent swarms?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "I help founder-led companies build it. Company Brain. Agent OS. Everything needed to become AI-Native. Operations run 24/7 at machine speed. That's your competitive advantage.",
+    text: "I help operator-led companies build it. Company Brain. Agent OS. Infrastructure to orchestrate agent swarms at scale. Operations run 24/7 at machine speed. That's competitive advantage.",
     delay: 5800,
   },
 ]
@@ -96,10 +96,10 @@ AI-NATIVE ERA — 2026
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build Your AI-Native Company
+              The AI Agent OS for Operator-Led AI-Native Companies
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I build the Company Brain and AI Agent OS for founder-led companies. The infrastructure that turns operations autonomous. Structured knowledge. Complex workflows. Integrated systems. Everything your agents need to execute 24/7 at machine speed. I'm building this for myself. Now I'm showing founders how to become AI-Native.
+              I run a one-person AI service company. No employees. Just agent swarms. I build the Company Brain and AI Agent OS—the foundational infrastructure that allows operators to orchestrate agent swarms and run operations autonomously at 100X the speed. Structured knowledge. Complex workflows. Integrated systems.
             </p>
           </div>
 

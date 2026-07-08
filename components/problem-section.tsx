@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Every founder becomes an operator",
-    detail: "You spend 60% of your time on operations. Lead routing, customer onboarding, team coordination.",
+    label: "Operators spend 80% coordinating",
+    detail: "Manual workflow orchestration consumes all your operator bandwidth. Lead routing, ticket triage, customer coordination.",
   },
   {
-    label: "Operations have no night shift",
-    detail: "Leads cool off overnight. Tickets escalate while you sleep. Revenue leaks 24/7.",
+    label: "Operations have no 24/7 execution",
+    detail: "Leads cool off overnight. Tickets escalate while your team sleeps. Revenue opportunities missed continuously.",
   },
   {
-    label: "Your team is stuck in execution",
-    detail: "Engineers and operators trapped doing manual workflows instead of building and innovating.",
+    label: "Agent swarms aren't orchestrated",
+    detail: "You have tools and systems but no unified command center. No intelligent orchestration. No coordinated execution.",
   },
   {
-    label: "Growth hits a wall at operations",
-    detail: "2X revenue needs 2X operations work. Manual processes don't scale. You become the constraint.",
+    label: "Growth multiplies manual work",
+    detail: "2X operations load means 2X operator time. Manual processes don't scale. Your operators become bottlenecks.",
   },
   {
-    label: "Your tools don't work together",
-    detail: "CRM, database, email, Slack, analytics—everything manual. No intelligent data flow.",
+    label: "Knowledge stays in operator heads",
+    detail: "Business rules, decision trees, workflows aren't captured. Scaling requires cloning your best operators.",
   },
   {
-    label: "Knowledge lives in people, not systems",
-    detail: "Business rules, decision trees, workflows live in your head. Scaling requires cloning yourself.",
+    label: "Tools execute in silos",
+    detail: "Your systems don't talk to each other. No intelligent data flow. Everything requires manual handoff.",
   },
   {
-    label: "Competitors are getting smarter faster",
-    detail: "Some companies automate everything. Operations run at machine speed. You're still moving manually.",
+    label: "Competitors have automated operations",
+    detail: "Some run everything on orchestrated agent swarms. 24/7 autonomous execution. You're still manual.",
   },
   {
-    label: "Scaling means complexity",
-    detail: "Each new tool adds friction. Each new team member adds coordination overhead.",
+    label: "Scaling adds coordination chaos",
+    detail: "Each new tool adds complexity. Each new workflow needs manual orchestration. Management overhead explodes.",
   },
 ]
 
@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Reality
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            You're a Founder Operating Like a Manager
+            You're Manually Orchestrating What Should Run Autonomously
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Manual operations consume your time. Lead qualification, ticket routing, onboarding, invoicing. You're stuck managing instead of leading. Your team is stuck executing instead of building. An AI-Native Company automates these operations entirely. Not replacing your team—amplifying them. Agents handle the execution. Your team drives strategy, product, and growth.
+            Operators spend 80% of their time coordinating manual workflows. Lead qualification, ticket routing, onboarding, invoicing—all manual. Your best operators are stuck executing instead of optimizing. An AI-Native Company runs on orchestrated agent swarms. Not replacing your team—amplifying them. Agent swarms handle execution. Your operators drive strategy and optimization.
           </p>
         </div>
 

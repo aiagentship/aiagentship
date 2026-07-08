@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Company Brain—Your Operational Knowledge",
-    description: "Structured decision trees. Business rules. Workflows. Everything agents need to execute independently.",
+    title: "Company Brain—Operational Knowledge",
+    description: "Structured decision trees. Business rules. Workflows. Everything your agent swarm needs to execute independently and intelligently.",
   },
   {
-    title: "Agent OS—Autonomous Execution Layer",
-    description: "Agents integrate with your CRM, database, email, Slack. They execute workflows 24/7 without human coordination.",
+    title: "Agent OS—Orchestration Layer",
+    description: "Coordinate your agent swarm across CRM, database, email, Slack. Agents execute workflows 24/7 autonomously. No manual orchestration needed.",
   },
   {
-    title: "Real-Time Automation",
-    description: "Leads routed instantly. Tickets resolved automatically. Workflows execute in milliseconds. No manual handoff.",
+    title: "Swarm Coordination",
+    description: "Multiple agents working together at machine speed. Data flows intelligently. Workflows execute in parallel. Everything synchronized.",
   },
   {
-    title: "Infinitely Scalable Operations",
-    description: "Add agents, not people. Operations scale with revenue. No coordination overhead. No training needed.",
+    title: "Autonomous 24/7 Operations",
+    description: "Agent swarms never sleep. Leads routed instantly. Workflows execute continuously. Operators freed to optimize and scale.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Build the Company Brain and Agent OS
+                Orchestrate Agent Swarms at Scale
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                The Company Brain contains your knowledge, business rules, and workflows. The Agent OS executes them 24/7 across integrated systems. Sales agents route leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. Everything autonomous. Your team focuses on strategy and growth. That's an AI-Native Company.
+                The Company Brain gives your agent swarm the knowledge and workflows they need. The Agent OS orchestrates them 24/7 across integrated systems. Multiple agents working in parallel. Sales agents qualify leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. All autonomous. Your operators focus on strategy and optimization. That's an AI-Native Company.
               </p>
             </div>
 
