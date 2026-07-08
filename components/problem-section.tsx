@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Growing your team means growing costs",
-    detail: "Each new hire = salary, benefits, onboarding time, management overhead.",
+    label: "Operations move at human speed",
+    detail: "Manual workflows, email coordination, sequential processing. Your competitors are moving 100X faster with AI.",
   },
   {
-    label: "Rule-based work wastes senior talent",
-    detail: "Your best people handle repetitive tasks—qualification, data entry, scheduling.",
+    label: "Data silos kill decision making",
+    detail: "CRM doesn't talk to your database. Your database doesn't talk to ops. Data bottlenecks = speed kills.",
   },
   {
-    label: "Manual processes don't scale",
-    detail: "Add $2M in revenue, add 3 people in ops. Add $10M, add 10 people. It never ends.",
+    label: "No 24/7 execution",
+    detail: "Leads come in at 3 AM. Support tickets escalate overnight. Your team sleeps while opportunities cool.",
   },
   {
-    label: "Coordination happens at the speed of email",
-    detail: "Sales, support, ops, finance—all waiting on responses instead of acting.",
+    label: "Rule-based work consumes engineering resources",
+    detail: "Your best engineers fix bugs while managing lead qualification and customer onboarding workflows.",
   },
   {
-    label: "No 24/7 operations",
-    detail: "Your team sleeps. Customers don't. Leads cool off. Problems accumulate.",
+    label: "Context switching between tools",
+    detail: "Jumping between Slack, CRM, database, analytics, email. Each context switch costs 10+ minutes.",
   },
   {
-    label: "Context switching kills productivity",
-    detail: "Switching between tools, updating spreadsheets, jumping between systems.",
+    label: "Scaling means hiring, hiring means slowdown",
+    detail: "New hire = 4-6 week onboarding. Meanwhile, operations pile up. You grow slower than the market.",
   },
   {
-    label: "Onboarding new team members takes weeks",
-    detail: "New hire = 3-4 weeks to productivity. Meanwhile, work piles up.",
+    label: "Integration overhead kills progress",
+    detail: "Each new system = weeks of manual integration. Your tech stack becomes your bottleneck.",
   },
   {
-    label: "You're grinding instead of scaling",
-    detail: "Working 60+ hour weeks running operations instead of building strategy.",
+    label: "You're managing operations instead of building",
+    detail: "Founders spend 60% of time managing processes instead of strategy, product, and growth.",
   },
 ]
 
@@ -41,13 +41,13 @@ export function ProblemSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            The Reality
+            The Bottleneck
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            You Can't Hire Your Way to Scale
+            Human Operations Can't Match Market Speed
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Growing revenue means growing headcount. Which means growing costs, context switching, onboarding time, and management overhead. But AI agents don't get tired, make mistakes on repetitive work, or need management. They scale infinitely. Your team should focus on relationships, strategy, and creativity—not spreadsheets.
+            For tech companies, operational speed is competitive advantage. Your competitors run on AI agents. They process leads, route support tickets, and qualify deals in milliseconds. Your team is processing them in hours. AI agents scale infinitely, execute 24/7, and integrate directly into your stack. Your team should focus on strategy and growth—not operational bottlenecks.
           </p>
         </div>
 
@@ -72,26 +72,41 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            The Growth Trap
+            Speed Comparison
           </p>
-          <div className="flex flex-wrap justify-center gap-4 items-center">
-            <div className="border border-hairline rounded-sm px-4 py-2 text-sm font-semibold text-foreground bg-card">
-              Revenue: $1M
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="flex flex-col gap-4">
+              <p className="text-xs font-medium text-foreground/60">Traditional Operations</p>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-32 h-1.5 bg-foreground/20 rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Lead routing: hours</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-40 h-1.5 bg-foreground/20 rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Data sync: days</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-36 h-1.5 bg-foreground/20 rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Issue resolution: hours</span>
+                </div>
+              </div>
             </div>
-            <div className="text-muted-foreground text-xs">→ 5 people</div>
-            <div className="border border-hairline rounded-sm px-4 py-2 text-sm font-semibold text-foreground bg-card">
-              Revenue: $5M
-            </div>
-            <div className="text-muted-foreground text-xs">→ 15 people</div>
-            <div className="border border-hairline rounded-sm px-4 py-2 text-sm font-semibold text-foreground bg-card">
-              Revenue: $10M
-            </div>
-            <div className="text-muted-foreground text-xs">→ 25+ people</div>
-            <div className="w-full flex justify-center">
-              <div className="flex items-center gap-2 text-muted-foreground/50 text-xs font-mono mt-4">
-                <div className="h-px w-20 bg-foreground/10" />
-                This is the normal path. But it doesn't have to be yours.
-                <div className="h-px w-20 bg-foreground/10" />
+            <div className="flex flex-col gap-4">
+              <p className="text-xs font-medium text-accent">Agentic Operations</p>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-1.5 bg-accent rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Lead routing: milliseconds</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-1.5 bg-accent rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Data sync: real-time</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-1.5 bg-accent rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Issue resolution: instant</span>
+                </div>
               </div>
             </div>
           </div>

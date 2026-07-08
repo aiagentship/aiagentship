@@ -18,16 +18,16 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "You Get the Blueprint",
-    description: "I share exactly how I built my AI-Native Company. Same architecture, same agent structure, same integration patterns. You're building from a proven template.",
+    title: "Multi-Agent Architecture",
+    description: "I design org charts for AI. Scraper agents pass data to analysts. Analysts trigger execution agents. No chat UIs. No human bottlenecks. Pure agent-to-agent coordination at machine speed.",
   },
   {
-    title: "Agent Operators, Not Replacements",
-    description: "Your team becomes agent operators—coordinating AI agents, making judgment calls, handling relationships. Agents handle the operations.",
+    title: "Direct System Integration",
+    description: "Agents plug directly into your production stack via MCP and agentic workflows. Your CRM, database, payment systems—agents move data and execute autonomously across all your tools.",
   },
   {
-    title: "Proof Over Promise",
-    description: "I don't consult on theory. I built this for myself first. Everything I recommend, I've tested and validated in my own company.",
+    title: "100X Speed Execution",
+    description: "Operations run autonomously 24/7. Processing millions of data points and executing workflows at machine speed—100X faster than human-operated processes.",
   },
 ]
 
@@ -43,24 +43,23 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                AI Operations Architect
+                I Build for AI Agents, Not Humans
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              I run AI Agentship as a one-person company. Zero full-time employees. Just AI departments handling sales, support, operations, and delivery. I'm not selling you a theory—I'm living proof that <span className="text-foreground font-medium">AI-Native Companies actually work</span>.
+              I run AI Agentship on a single thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. No employees. No human operations. Just AI departments running everything. I don't hire humans—I architect agents. LLMs give agents the brain. I build the workspace for AI to execute.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Now I help founders like you build the same. Small teams of agent operators working alongside AI agents. No massive hiring. No headcount chaos. Just AI departments scaled to your business. That's how modern companies win.
+              Now I help tech founders build the same. Small teams of 3-10 "agent operators" working alongside multi-agent systems. <span className="text-foreground font-medium">Move at 100X speed</span>. Scale operations without scaling headcount. That's competitive advantage for technology companies.
             </p>
-            <div className="flex flex-wrap gap-3 mt-2">
-              {["Workspace Architecture", "Agent Infrastructure", "Operational Design", "AI Integration"].map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs font-mono text-foreground/60 border border-hairline rounded-sm px-3 py-1.5 bg-card"
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
+              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founders building AI-native service companies and applications</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Technology companies leveraging AI agents for competitive advantage</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> B2B companies transforming operations to be agentic</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams who want to scale agentic operations and move faster</p>
+              </div>
             </div>
           </div>
 
@@ -154,22 +153,22 @@ export function AboutSection() {
         <div className="border border-hairline rounded-sm bg-card p-8 sm:p-10">
           <div className="max-w-3xl mx-auto text-center flex flex-col gap-6">
             <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
-              Our Core Belief
+              The Thesis
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Rule-Based Work Belongs to Agents
+              Agents Work Best Deeply Integrated Into Your Stack
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Every department has repetitive, rule-based workflows. People operations. Sales operations. Finance. Engineering. Customer success. Most of these are perfect for AI agents—scalable, consistent, 24/7. We build agentic operations so people focus on strategy, creativity, and relationships. Agents handle the ops.
+              AI agents aren't chatbots. They're operational infrastructure. Agents work best when they're directly integrated into your databases, CRMs, and production systems. That's where they execute at machine speed. No chat UIs. No human middlemen. Agents → Action → Results in milliseconds. That's competitive advantage for tech companies.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[
-                { metric: "10x", label: "Faster decision routing" },
-                { metric: "24/7", label: "Operational coverage" },
-                { metric: "∞", label: "Scalable coordination" },
+                { metric: "100X", label: "Operational speed" },
+                { metric: "24/7", label: "Autonomous execution" },
+                { metric: "∞", label: "Scalable agents" },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <p className="text-3xl font-semibold text-foreground tabular-nums">{stat.metric}</p>
+                  <p className="text-3xl font-semibold text-accent tabular-nums">{stat.metric}</p>
                   <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
                 </div>
               ))}

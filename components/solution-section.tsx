@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Agent Architecture",
-    description: "AI agents specialized for each department. Sales agents, support agents, hiring agents, finance agents—each with deep operational knowledge.",
+    title: "Multi-Agent Architecture",
+    description: "AI agents designed for each operation—scraper agents, analyst agents, execution agents. No chat UIs. No human bottlenecks. Agent → Agent → Action at machine speed.",
   },
   {
-    title: "Intelligent Workflows",
-    description: "Rule-based workflows become agent-driven. Lead qualification, ticket resolution, invoice approval, candidate screening—all 24/7 with zero human involvement on routine work.",
+    title: "Direct System Integration",
+    description: "Agents plug directly into your production stack using MCP (Model Context Protocol). Database access, CRM integration, real-time data flows. Your agents move data and execute seamlessly.",
   },
   {
-    title: "System Integration",
-    description: "Your agents live inside your tech stack. CRM, ATS, HRIS, payment systems, documentation—agents move data and execute across all your tools.",
+    title: "Autonomous 24/7 Execution",
+    description: "Operations run continuously. Leads routed in milliseconds. Tickets resolved instantly. Workflows execute autonomously, processing millions of data points per day at machine speed.",
   },
   {
-    title: "Knowledge & Judgment",
-    description: "Agents learn your business logic. Who's high-intent? What makes a qualified lead? When do we escalate? Agents apply your rules consistently, always.",
+    title: "Agentic Scalability",
+    description: "No hiring needed. Add agents, not people. Each agent costs nothing to scale. Your operational capacity grows infinitely without management overhead.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Build an AI-Native Company
+                Agentic Operations at Machine Speed
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                AI agents handle the operations. Your small team focuses on strategy and growth. Sales agents route leads and qualify deals. Support agents resolve tickets 24/7. Hiring agents screen resumes and schedule interviews. Finance agents approve invoices and reconcile accounts. You scale revenue without scaling headcount. That's an AI-Native Company.
+                I build multi-agent systems that execute 100X faster than human operations. AI agents live inside your tech stack—directly integrated with your CRM, database, and production systems. Agents route leads, qualify deals, resolve support tickets, and manage onboarding 24/7. Your team coordinates agents and focuses on strategy. That's agentic operations.
               </p>
             </div>
 

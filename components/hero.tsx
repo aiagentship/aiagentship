@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "I'm running my entire company on AI agents. Zero employees. Just AI departments. Want to know how you can build the same?",
+    text: "I don't build for humans. I build for AI agents. My entire company runs on multi-agent workflows. Operations happen at machine speed—100X faster than human processes.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "How are you actually doing this with zero employees?",
+    text: "How is that possible? What does your tech company actually do?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "AI agents handle everything—sales ops, customer support, hiring, onboarding, finance. Small team of agent operators + AI agents working in parallel = 10x output without 10x headcount.",
+    text: "Agents handle everything. Sales agents route and qualify deals. Support agents resolve tickets 24/7. Hiring agents screen and schedule. Operations run autonomously. Small team coordinates. We move at machine speed.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "Can you help us build that for our company?",
+    text: "Can you build this for technology companies like ours?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "That's exactly what I do. I help founders build AI-Native Companies. Let's talk about how your business runs today and where agents can multiply your impact.",
+    text: "That's exactly what I do. I build agentic operations for tech companies. Multi-agent architectures. Direct integration into your stack. Your team scales operations with AI—not headcount.",
     delay: 5800,
   },
 ]
@@ -96,10 +96,10 @@ AI-NATIVE ERA — 2026
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build Your AI-Native Company
+              AI Operations at Machine Speed
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I run my business with zero employees—just AI departments. I'm proof it works. Now I help founders like you build AI-Native Companies. Small teams of agent operators working alongside AI to 10x output without 10x-ing headcount.
+              I build for AI agents, not humans. My company runs on multi-agent workflows processing millions of data points and executing operations 100X faster than traditional processes. Now I help tech founders build the same. Scale operations with agentic systems. Move at unprecedented speed.
             </p>
           </div>
 
@@ -130,9 +130,9 @@ AI-NATIVE ERA — 2026
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "1", label: "Founder-led" },
-              { value: "0", label: "Full-time employees" },
-              { value: "10x", label: "Output multiplier" },
+              { value: "100X", label: "Operation speed" },
+              { value: "24/7", label: "Autonomous execution" },
+              { value: "∞", label: "Scalable agents" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-foreground tracking-tight">{stat.value}</span>

@@ -10,10 +10,10 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Ready to Build Your AI-Native Company?
+            Scale Your Tech Company at Machine Speed
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Join the community of founders building agent-driven operations. Get direct access to my playbook, case studies, and the exact framework I used to scale without hiring.
+            AI agents integrated directly into your stack. Multi-agent architecture. Autonomous 24/7 execution. 100X faster operations. Join the community of tech founders building agentic operations and moving at unprecedented speed.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -115,7 +115,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              AI-Native Operating System for founders and their teams.
+              Agentic operations for technology companies. Build for AI agents, not humans.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -169,7 +169,7 @@ export function Footer() {
               </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              Build AI-Native Companies · Agent Operators · Zero Headcount Growth
+              100X Speed · Multi-Agent Architecture · Agentic Scaling
             </p>
           </div>
         </div>
