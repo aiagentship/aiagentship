@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Sales teams manually qualify leads",
-    detail: "Lead routing, follow-ups, and qualification happen in spreadsheets and email.",
+    label: "Growing your team means growing costs",
+    detail: "Each new hire = salary, benefits, onboarding time, management overhead.",
   },
   {
-    label: "Finance manually processes invoices",
-    detail: "Invoice data entry, expense approval, and reconciliation are all manual.",
+    label: "Rule-based work wastes senior talent",
+    detail: "Your best people handle repetitive tasks—qualification, data entry, scheduling.",
   },
   {
-    label: "HR screens resumes by hand",
-    detail: "JD screening, candidate communication, and interview scheduling on spreadsheets.",
+    label: "Manual processes don't scale",
+    detail: "Add $2M in revenue, add 3 people in ops. Add $10M, add 10 people. It never ends.",
   },
   {
-    label: "Engineering triages tickets manually",
-    detail: "Ticket routing, priority assignment, and team distribution are all rule-based.",
+    label: "Coordination happens at the speed of email",
+    detail: "Sales, support, ops, finance—all waiting on responses instead of acting.",
   },
   {
-    label: "Customer success lacks automation",
-    detail: "Onboarding flows, health scores, and churn detection are completely manual.",
+    label: "No 24/7 operations",
+    detail: "Your team sleeps. Customers don't. Leads cool off. Problems accumulate.",
   },
   {
-    label: "Support escalates without intelligence",
-    detail: "No smart routing. Tickets bounce between agents instead of getting solved.",
+    label: "Context switching kills productivity",
+    detail: "Switching between tools, updating spreadsheets, jumping between systems.",
   },
   {
-    label: "Operations coordinates by email",
-    detail: "Process workflows, vendor management, and compliance tracking are siloed.",
+    label: "Onboarding new team members takes weeks",
+    detail: "New hire = 3-4 weeks to productivity. Meanwhile, work piles up.",
   },
   {
-    label: "Every department has silos",
-    detail: "Your CRM doesn't talk to your HRIS. Your HRIS doesn't talk to your ATS.",
+    label: "You're grinding instead of scaling",
+    detail: "Working 60+ hour weeks running operations instead of building strategy.",
   },
 ]
 
@@ -41,13 +41,13 @@ export function ProblemSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            The Problem
+            The Reality
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Most Departments Are Still Manual
+            You Can't Hire Your Way to Scale
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Sales, finance, HR, engineering, customer success, support, operations—every department runs on manual, rule-based workflows. Systems are siloed. Processes are repetitive, error-prone, and slow. Your team does the work. Agents should.
+            Growing revenue means growing headcount. Which means growing costs, context switching, onboarding time, and management overhead. But AI agents don't get tired, make mistakes on repetitive work, or need management. They scale infinitely. Your team should focus on relationships, strategy, and creativity—not spreadsheets.
           </p>
         </div>
 
@@ -72,22 +72,26 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Current State — Siloed Departments, Manual Workflows
+            The Growth Trap
           </p>
           <div className="flex flex-wrap justify-center gap-4 items-center">
-            {["Sales", "Finance", "HR", "Engineering", "Customer Success", "Support", "Operations", "Analytics"].map((dept) => (
-              <div
-                key={dept}
-                className="border border-hairline rounded-sm px-3 py-1.5 text-xs font-mono text-muted-foreground bg-card"
-              >
-                {dept}
-              </div>
-            ))}
+            <div className="border border-hairline rounded-sm px-4 py-2 text-sm font-semibold text-foreground bg-card">
+              Revenue: $1M
+            </div>
+            <div className="text-muted-foreground text-xs">→ 5 people</div>
+            <div className="border border-hairline rounded-sm px-4 py-2 text-sm font-semibold text-foreground bg-card">
+              Revenue: $5M
+            </div>
+            <div className="text-muted-foreground text-xs">→ 15 people</div>
+            <div className="border border-hairline rounded-sm px-4 py-2 text-sm font-semibold text-foreground bg-card">
+              Revenue: $10M
+            </div>
+            <div className="text-muted-foreground text-xs">→ 25+ people</div>
             <div className="w-full flex justify-center">
-              <div className="flex items-center gap-2 text-muted-foreground/50 text-xs font-mono mt-2">
-                <div className="h-px w-16 bg-foreground/10" />
-                All departments manual. All workflows rule-based. No intelligent automation.
-                <div className="h-px w-16 bg-foreground/10" />
+              <div className="flex items-center gap-2 text-muted-foreground/50 text-xs font-mono mt-4">
+                <div className="h-px w-20 bg-foreground/10" />
+                This is the normal path. But it doesn't have to be yours.
+                <div className="h-px w-20 bg-foreground/10" />
               </div>
             </div>
           </div>

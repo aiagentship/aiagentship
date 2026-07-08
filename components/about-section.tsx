@@ -18,16 +18,16 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "We Build With You",
-    description: "Not for you. Agentic workspace partners means we work alongside your team, transferring knowledge and building capacity as we go.",
+    title: "You Get the Blueprint",
+    description: "I share exactly how I built my AI-Native Company. Same architecture, same agent structure, same integration patterns. You're building from a proven template.",
   },
   {
-    title: "Operations-First Thinking",
-    description: "Every workspace we build starts with your operational reality — not generic templates or off-the-shelf solutions.",
+    title: "Agent Operators, Not Replacements",
+    description: "Your team becomes agent operators—coordinating AI agents, making judgment calls, handling relationships. Agents handle the operations.",
   },
   {
-    title: "Long-Term Partnership",
-    description: "We don't disappear after deployment. Ongoing optimization, support, and evolution as your operations scale.",
+    title: "Proof Over Promise",
+    description: "I don't consult on theory. I built this for myself first. Everything I recommend, I've tested and validated in my own company.",
   },
 ]
 
@@ -40,17 +40,17 @@ export function AboutSection() {
           <div className="flex flex-col gap-6">
             <div>
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-                Who We Are
+                Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Agentic Workspace Partners
+                AI Operations Architect
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              AI Agentship is not a typical AI consultancy. We are <span className="text-foreground font-medium">agentic workspace partners</span> — specialists in building the operational environments where humans and AI agents work together to run businesses.
+              I run AI Agentship as a one-person company. Zero full-time employees. Just AI departments handling sales, support, operations, and delivery. I'm not selling you a theory—I'm living proof that <span className="text-foreground font-medium">AI-Native Companies actually work</span>.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              We believe that <span className="text-foreground font-medium">building agentic operations is the single most effective way to optimize how modern businesses run</span>. Not incremental automation. Not chatbot add-ons. Full operational transformation through intelligent, AI-native workspaces.
+              Now I help founders like you build the same. Small teams of agent operators working alongside AI agents. No massive hiring. No headcount chaos. Just AI departments scaled to your business. That's how modern companies win.
             </p>
             <div className="flex flex-wrap gap-3 mt-2">
               {["Workspace Architecture", "Agent Infrastructure", "Operational Design", "AI Integration"].map((tag) => (

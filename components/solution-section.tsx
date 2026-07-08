@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Systems Integration",
-    description: "We connect your HRIS, payroll, ATS, and communication tools. Your systems talk to each other through agents.",
+    title: "Agent Architecture",
+    description: "AI agents specialized for each department. Sales agents, support agents, hiring agents, finance agents—each with deep operational knowledge.",
   },
   {
-    title: "Agentic Workflows",
-    description: "Multi-step agent workflows for recruitment, onboarding, offboarding, performance management, and learning.",
+    title: "Intelligent Workflows",
+    description: "Rule-based workflows become agent-driven. Lead qualification, ticket resolution, invoice approval, candidate screening—all 24/7 with zero human involvement on routine work.",
   },
   {
-    title: "AOPs + Job Skills",
-    description: "Agent Operating Procedures and skill frameworks so agents understand people ops rules, exceptions, and escalations.",
+    title: "System Integration",
+    description: "Your agents live inside your tech stack. CRM, ATS, HRIS, payment systems, documentation—agents move data and execute across all your tools.",
   },
   {
-    title: "Manager Intelligence",
-    description: "Agents surface insights to managers—hiring recommendations, onboarding progress, performance alerts.",
+    title: "Knowledge & Judgment",
+    description: "Agents learn your business logic. Who's high-intent? What makes a qualified lead? When do we escalate? Agents apply your rules consistently, always.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Agentic Operations for Every Department
+                Build an AI-Native Company
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We integrate your systems and build agents that automate rule-based workflows across every department. Sales, finance, HR, engineering, operations—same pattern, infinite scale. Your team becomes agent operators.
+                AI agents handle the operations. Your small team focuses on strategy and growth. Sales agents route leads and qualify deals. Support agents resolve tickets 24/7. Hiring agents screen resumes and schedule interviews. Finance agents approve invoices and reconcile accounts. You scale revenue without scaling headcount. That's an AI-Native Company.
               </p>
             </div>
 

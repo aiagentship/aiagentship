@@ -10,14 +10,14 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Your Business Doesn&apos;t Need More Tools. It Needs Operational Intelligence.
+            Ready to Build Your AI-Native Company?
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Build AI-native operational systems, conversational workspaces, and agentic infrastructure with AI Agentship.
+            Join the community of founders building agent-driven operations. Get direct access to my playbook, case studies, and the exact framework I used to scale without hiring.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://chat.aiagentship.com"
+              href="https://whop.com/joined/ai-agentship-com/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Chat with AI Agent
+              Join the Community
             </a>
             <a
               href="#systems"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Explore AI Systems
+              Learn More
             </a>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              AI-native operational infrastructure for the agentic era.
+              AI-Native Operating System for founders and their teams.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -164,12 +164,12 @@ export function Footer() {
               </p>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
-              <a href="https://chat.aiagentship.com" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                chat.aiagentship.com
+              <a href="https://whop.com/joined/ai-agentship-com/" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+                Join AI Agentship
               </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              AI-native Era · Ship OS · Operational Intelligence
+              Build AI-Native Companies · Agent Operators · Zero Headcount Growth
             </p>
           </div>
         </div>

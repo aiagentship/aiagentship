@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "Hey. I'm the AI Agent Operator. We build AI-native systems for your business. What department or operation needs to go agentic?",
+    text: "I'm running my entire company on AI agents. Zero employees. Just AI departments. Want to know how you can build the same?",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "Our sales and revenue team is manual chaos. Lots of back-and-forth, spreadsheets, Slack updates, no real-time visibility.",
+    text: "How are you actually doing this with zero employees?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "Perfect entry point. We'd build you an agentic revenue operation — agentic landing pages, workflows, and agents that handle lead routing, qualification, and follow-ups automatically. Your team focuses on closing.",
+    text: "AI agents handle everything—sales ops, customer support, hiring, onboarding, finance. Small team of agent operators + AI agents working in parallel = 10x output without 10x headcount.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "How does pricing work?",
+    text: "Can you help us build that for our company?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "We're productized services. You pick a department (revenue, ops, people) and tier (Starter, Growth, Scale). $1000–$3000/month depending on scope. Want to see packages?",
+    text: "That's exactly what I do. I help founders build AI-Native Companies. Let's talk about how your business runs today and where agents can multiply your impact.",
     delay: 5800,
   },
 ]
@@ -96,16 +96,16 @@ AI-NATIVE ERA — 2026
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Agentic Operations for Every Department
+              Build Your AI-Native Company
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We build agents and workflows that automate rule-based operations across your entire organization. Sales, ops, engineering, finance, people—every department becomes agentic.
+              I run my business with zero employees—just AI departments. I'm proof it works. Now I help founders like you build AI-Native Companies. Small teams of agent operators working alongside AI to 10x output without 10x-ing headcount.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://chat.aiagentship.com"
+              href="https://whop.com/joined/ai-agentship-com/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -114,7 +114,7 @@ AI-NATIVE ERA — 2026
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-              Chat with AI Agent
+              Join the Community
             </a>
             <a
               href="#systems"
@@ -130,9 +130,9 @@ AI-NATIVE ERA — 2026
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "$1000", label: "Starting at / month" },
-              { value: "2–3 wk", label: "Go-live timeline" },
-              { value: "3", label: "Service tiers" },
+              { value: "1", label: "Founder-led" },
+              { value: "0", label: "Full-time employees" },
+              { value: "10x", label: "Output multiplier" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-foreground tracking-tight">{stat.value}</span>

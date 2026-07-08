@@ -58,7 +58,7 @@ export function Navbar() {
         {/* CTA */}
         <div className="flex items-center gap-3">
           <a
-            href="https://chat.aiagentship.com"
+            href="https://whop.com/joined/ai-agentship-com/"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-2 bg-accent text-accent-foreground text-xs font-semibold px-4 py-2 rounded-sm hover:bg-accent/90 transition-colors"
@@ -106,7 +106,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="https://chat.aiagentship.com"
+              href="https://whop.com/joined/ai-agentship-com/"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
