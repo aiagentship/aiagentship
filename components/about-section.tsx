@@ -18,16 +18,16 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Multi-Agent Architecture",
-    description: "I design org charts for AI. Scraper agents pass data to analysts. Analysts trigger execution agents. No chat UIs. No human bottlenecks. Pure agent-to-agent coordination at machine speed.",
+    title: "Built on Agents, Not Humans",
+    description: "Your operations run on AI agents. Sales agents. Support agents. Hiring agents. Each one specialized. Each one autonomous. They work 24/7 at machine speed.",
   },
   {
-    title: "Direct System Integration",
-    description: "Agents plug directly into your production stack via MCP and agentic workflows. Your CRM, database, payment systems—agents move data and execute autonomously across all your tools.",
+    title: "Integrated Into Your Stack",
+    description: "Agents connect directly to your CRM, database, email, Slack. No chat interfaces. No manual handoff. Pure automation from data → decision → action.",
   },
   {
-    title: "100X Speed Execution",
-    description: "Operations run autonomously 24/7. Processing millions of data points and executing workflows at machine speed—100X faster than human-operated processes.",
+    title: "Proof, Not Theory",
+    description: "I built this for myself first. Everything I show you, I've tested and validated. This isn't consulting—it's showing you exactly how I run my company.",
   },
 ]
 
@@ -47,10 +47,10 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              I run AI Agentship on a single thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. No employees. No human operations. Just AI departments running everything. I don't hire humans—I architect agents. LLMs give agents the brain. I build the workspace for AI to execute.
+              My thesis is simple: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I don't hire employees. I architect AI agents. They handle everything—sales, support, hiring, operations. I coordinate them and drive strategy.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Now I help tech founders build the same. Small teams of 3-10 "agent operators" working alongside multi-agent systems. <span className="text-foreground font-medium">Move at 100X speed</span>. Scale operations without scaling headcount. That's competitive advantage for technology companies.
+              Now I help tech founders build the same thing. Small team. AI agents doing operations. <span className="text-foreground font-medium">100X faster. Always executing. Scaling without hiring</span>. That's your competitive advantage.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
@@ -156,10 +156,10 @@ export function AboutSection() {
               The Thesis
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Agents Work Best Deeply Integrated Into Your Stack
+              AI Agents Are Operational Infrastructure
             </h3>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              AI agents aren't chatbots. They're operational infrastructure. Agents work best when they're directly integrated into your databases, CRMs, and production systems. That's where they execute at machine speed. No chat UIs. No human middlemen. Agents → Action → Results in milliseconds. That's competitive advantage for tech companies.
+              Not chatbots. Not interfaces. Agents are systems that live inside your stack and execute autonomously. They integrate with your databases, CRM, email, Slack. They move data and execute workflows 24/7. That's where they become your competitive advantage.
             </p>
             <div className="flex flex-wrap justify-center gap-6 pt-4">
               {[

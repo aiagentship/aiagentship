@@ -10,10 +10,10 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Scale Your Tech Company at Machine Speed
+            Join the AI Agentship Community
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            AI agents integrated directly into your stack. Multi-agent architecture. Autonomous 24/7 execution. 100X faster operations. Join the community of tech founders building agentic operations and moving at unprecedented speed.
+            Learn how to build AI-Native Companies that move 100X faster. Get access to my playbook, MCP blueprints, and weekly direct guidance. Stop managing operations. Start building strategy. Join tech founders scaling with agents.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -37,59 +37,73 @@ export function FinalCTA() {
           </div>
         </div>
 
-        {/* Right — Final chat preview */}
-        <div className="border border-hairline rounded-sm bg-card overflow-hidden shadow-2xl">
-          <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-foreground/60" />
-              <span className="text-xs font-mono text-muted-foreground">chat.aiagentship.com</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground/30" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-foreground/60" />
-              </span>
-              <span className="text-xs font-mono text-muted-foreground">Online</span>
-            </div>
-          </div>
-          <div className="p-5 flex flex-col gap-3">
-            <div className="flex gap-2.5">
-              <div className="w-6 h-6 rounded-sm bg-foreground/10 border border-hairline flex items-center justify-center flex-shrink-0">
-                <div className="w-2 h-2 rounded-[2px] bg-foreground/60" />
+        {/* Right — Community benefits */}
+        <div className="flex flex-col gap-6">
+          <div className="border border-hairline rounded-sm bg-card p-6 space-y-4">
+            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside the Community</p>
+            <div className="space-y-3">
+              <div className="flex items-start gap-3">
+                <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-foreground font-medium">Behind-the-scenes of AI departments</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">See how I structure and operate my agents</p>
+                </div>
               </div>
-              <div className="bg-surface border border-hairline rounded-sm px-3 py-2 text-xs text-foreground/80 leading-relaxed max-w-[80%]">
-                Welcome. I&apos;m the AI Agentship operational advisor. What does your team&apos;s current workflow look like, and where are the biggest friction points?
+              <div className="flex items-start gap-3">
+                <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-foreground font-medium">MCP workflow templates and blueprints</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Copy-paste agentic workflows for your ops</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-foreground font-medium">Weekly Q&A sessions</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Direct access to me. Real questions. Real answers.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-foreground font-medium">Resources on building AI-Native operations</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Everything you need to scale with agents</p>
+                </div>
               </div>
             </div>
-            <div className="flex justify-end">
-              <div className="bg-foreground/8 border border-hairline rounded-sm px-3 py-2 text-xs text-foreground/70 leading-relaxed max-w-[80%]">
-                We&apos;re a 45-person dev agency. Delivery visibility is non-existent and our PM workflow is completely manual.
-              </div>
-            </div>
-            <div className="flex gap-2.5">
-              <div className="w-6 h-6 rounded-sm bg-foreground/10 border border-hairline flex items-center justify-center flex-shrink-0">
-                <div className="w-2 h-2 rounded-[2px] bg-foreground/60" />
-              </div>
-              <div className="bg-surface border border-hairline rounded-sm px-3 py-2 text-xs text-foreground/80 leading-relaxed max-w-[80%]">
-                That&apos;s exactly what our AI Delivery Coordination System solves. Let&apos;s map your current workflow and I&apos;ll show you what an AI operational layer would look like for a 45-person dev agency.
-              </div>
-            </div>
-          </div>
-          <div className="border-t border-hairline px-4 py-3 flex items-center gap-2">
-            <div className="flex-1 h-8 bg-input rounded-[3px] border border-hairline flex items-center px-3">
-              <span className="text-xs text-text-dim">Start your operational audit...</span>
-            </div>
-            <button className="w-8 h-8 bg-accent rounded-[3px] flex items-center justify-center hover:bg-accent/90 transition-colors flex-shrink-0">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 7h10M8 3l4 4-4 4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
           </div>
         </div>
+      </div>
+
+      {/* Community benefits extended section */}
+      <div className="mt-16 border border-hairline rounded-sm bg-card p-8 text-center">
+        <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Direct Access</p>
+        <p className="text-lg text-foreground font-medium mb-2">You're building something important</p>
+        <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+          AI-Native Companies aren't a theory. They're the future. I'm proof. You get direct access to me, my playbook, and a community of tech founders doing the same thing. We're all building our operations on agents.
+        </p>
       </div>
     </section>
   )
 }
+
+
 
 const FOOTER_NAV = {
   Systems: ["AI Workspaces", "Agentic Infrastructure", "Operational AI", "Command Centers", "AI Memory Systems"],

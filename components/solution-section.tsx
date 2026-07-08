@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Multi-Agent Architecture",
-    description: "AI agents designed for each operation—scraper agents, analyst agents, execution agents. No chat UIs. No human bottlenecks. Agent → Agent → Action at machine speed.",
+    title: "Agents for Every Operation",
+    description: "Sales agents. Support agents. Hiring agents. Finance agents. Each one specialized for its job. They work together at machine speed.",
   },
   {
-    title: "Direct System Integration",
-    description: "Agents plug directly into your production stack using MCP (Model Context Protocol). Database access, CRM integration, real-time data flows. Your agents move data and execute seamlessly.",
+    title: "Direct Integration Into Your Stack",
+    description: "Agents connect to your CRM, database, email, Slack—whatever tools you use. They move data and execute without manual handoff.",
   },
   {
-    title: "Autonomous 24/7 Execution",
-    description: "Operations run continuously. Leads routed in milliseconds. Tickets resolved instantly. Workflows execute autonomously, processing millions of data points per day at machine speed.",
+    title: "24/7 Autonomous Operations",
+    description: "Agents never sleep. Leads routed instantly. Tickets resolved while you sleep. Workflows running continuously at machine speed.",
   },
   {
-    title: "Agentic Scalability",
-    description: "No hiring needed. Add agents, not people. Each agent costs nothing to scale. Your operational capacity grows infinitely without management overhead.",
+    title: "Agents Don't Get Tired",
+    description: "Add an agent instead of hiring a person. No training needed. No management overhead. Infinite scalability at zero marginal cost.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Agentic Operations at Machine Speed
+                Build Your AI-Native Company
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                I build multi-agent systems that execute 100X faster than human operations. AI agents live inside your tech stack—directly integrated with your CRM, database, and production systems. Agents route leads, qualify deals, resolve support tickets, and manage onboarding 24/7. Your team coordinates agents and focuses on strategy. That's agentic operations.
+                AI agents live inside your systems. Sales agents route and qualify leads. Support agents resolve tickets. Hiring agents screen candidates. Finance agents process invoices. Everything runs 24/7 at machine speed. Your small team coordinates and drives growth. No hiring needed. No operational bottlenecks. That's what an AI-Native Company looks like.
               </p>
             </div>
 

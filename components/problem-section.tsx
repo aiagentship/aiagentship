@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Operations move at human speed",
-    detail: "Manual workflows, email coordination, sequential processing. Your competitors are moving 100X faster with AI.",
+    label: "Everything is manual",
+    detail: "Lead qualification, onboarding, support, invoicing. Hours of work every single day.",
   },
   {
-    label: "Data silos kill decision making",
-    detail: "CRM doesn't talk to your database. Your database doesn't talk to ops. Data bottlenecks = speed kills.",
+    label: "No operations at night",
+    detail: "Leads arrive at midnight. Tickets pile up. Revenue slips away while your team sleeps.",
   },
   {
-    label: "No 24/7 execution",
-    detail: "Leads come in at 3 AM. Support tickets escalate overnight. Your team sleeps while opportunities cool.",
+    label: "Your best people do repetitive work",
+    detail: "Top engineers and operators stuck on qualification, routing, and admin instead of building.",
   },
   {
-    label: "Rule-based work consumes engineering resources",
-    detail: "Your best engineers fix bugs while managing lead qualification and customer onboarding workflows.",
+    label: "Growing means hiring",
+    detail: "Double your revenue = double your team. New hires take weeks to be productive. You fall behind.",
   },
   {
-    label: "Context switching between tools",
-    detail: "Jumping between Slack, CRM, database, analytics, email. Each context switch costs 10+ minutes.",
+    label: "Systems are disconnected",
+    detail: "CRM, database, email, Slack. None of them work together. Data lives in spreadsheets.",
   },
   {
-    label: "Scaling means hiring, hiring means slowdown",
-    detail: "New hire = 4-6 week onboarding. Meanwhile, operations pile up. You grow slower than the market.",
+    label: "You're managing instead of leading",
+    detail: "Most of your time goes to operations instead of strategy, product, and growth.",
   },
   {
-    label: "Integration overhead kills progress",
-    detail: "Each new system = weeks of manual integration. Your tech stack becomes your bottleneck.",
+    label: "Your competitors are faster",
+    detail: "Some are running on AI agents. Millisecond operations. You're still on human speed.",
   },
   {
-    label: "You're managing operations instead of building",
-    detail: "Founders spend 60% of time managing processes instead of strategy, product, and growth.",
+    label: "Adding tools adds chaos",
+    detail: "Each new tool = more integration work, more training, more coordination overhead.",
   },
 ]
 
@@ -41,13 +41,13 @@ export function ProblemSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            The Bottleneck
+            The Reality
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Human Operations Can't Match Market Speed
+            Operations Move at Human Speed
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            For tech companies, operational speed is competitive advantage. Your competitors run on AI agents. They process leads, route support tickets, and qualify deals in milliseconds. Your team is processing them in hours. AI agents scale infinitely, execute 24/7, and integrate directly into your stack. Your team should focus on strategy and growth—not operational bottlenecks.
+            Your team handles everything manually. Leads, tickets, onboarding, support. Each task takes hours. Meanwhile, your best people are stuck on repetitive work. An AI-Native Company is built from the ground up on agentic operations. It's not about replacing humans—it's about amplifying them. Agents do the operations. Your team drives strategy and growth.
           </p>
         </div>
 

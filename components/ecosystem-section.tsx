@@ -4,13 +4,13 @@ const AI_TOOLS = [
   { name: "Gemini", category: "LLM" },
   { name: "Llama", category: "Open Source" },
   { name: "Mistral", category: "Open Source" },
-  { name: "Claude Code", category: "AI Coding" },
+  { name: "OpenClaw", category: "Agentic Framework" },
+  { name: "Hermes", category: "Agent Protocol" },
+  { name: "CrewAI", category: "Agent Orchestration" },
+  { name: "LangGraph", category: "Agent Workflows" },
+  { name: "AutoGen", category: "Multi-Agent" },
   { name: "Cursor", category: "AI IDE" },
   { name: "Windsurf", category: "AI IDE" },
-  { name: "v0", category: "AI Dev" },
-  { name: "Bolt", category: "AI Dev" },
-  { name: "Lovable", category: "AI Dev" },
-  { name: "Replit Agent", category: "AI Dev" },
 ]
 
 const OPERATIONAL_TOOLS = [

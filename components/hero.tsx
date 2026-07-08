@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "I don't build for humans. I build for AI agents. My entire company runs on multi-agent workflows. Operations happen at machine speed—100X faster than human processes.",
+    text: "My company runs on AI agents. No employees. Sales agents handle leads. Support agents resolve tickets. Hiring agents screen candidates. Everything runs 24/7 at machine speed.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "How is that possible? What does your tech company actually do?",
+    text: "How does that actually work?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "Agents handle everything. Sales agents route and qualify deals. Support agents resolve tickets 24/7. Hiring agents screen and schedule. Operations run autonomously. Small team coordinates. We move at machine speed.",
+    text: "Agents integrate directly into our systems—CRM, database, email. They move data, execute workflows, and escalate when needed. No chat UIs. Pure operations at 100X speed.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "Can you build this for technology companies like ours?",
+    text: "Can you help us build that?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "That's exactly what I do. I build agentic operations for tech companies. Multi-agent architectures. Direct integration into your stack. Your team scales operations with AI—not headcount.",
+    text: "Yes. I show tech founders how to scale operations with agents. Smaller team. Faster execution. Your competitive advantage. Let's build an AI-Native Company.",
     delay: 5800,
   },
 ]
@@ -99,7 +99,7 @@ AI-NATIVE ERA — 2026
               AI Operations at Machine Speed
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I build for AI agents, not humans. My company runs on multi-agent workflows processing millions of data points and executing operations 100X faster than traditional processes. Now I help tech founders build the same. Scale operations with agentic systems. Move at unprecedented speed.
+              I help founders build AI-Native Companies that move at 100X the speed. AI agents handle operations 24/7. Your small team coordinates strategy and growth. That's how you scale without hiring. I'm building this for myself. Now I'm showing digital and tech founders how to do the same.
             </p>
           </div>
 
