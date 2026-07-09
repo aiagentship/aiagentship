@@ -147,62 +147,60 @@ export function ShipOsSection() {
           </div>
           
           {/* Workflow diagram */}
-          <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-0 lg:gap-2">
-            {WORKFLOW_TIERS.map((tier, index) => (
-              <div key={tier.name} className="flex-1 flex flex-col items-stretch gap-0">
-                {/* Tier card */}
-                <div className="rounded-t-sm lg:rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4">
-                  <div className="flex flex-col gap-2">
-                    <h4 className="text-lg font-semibold text-foreground">{tier.name}</h4>
-                    <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
-                  <div className="pt-3 border-t border-hairline mt-auto">
-                    <p className="text-sm text-foreground font-medium">{tier.outcome}</p>
-                  </div>
-                </div>
-
-                {/* Arrow connector - only show between items */}
-                {index < WORKFLOW_TIERS.length - 1 && (
-                  <div className="hidden lg:flex items-center justify-end">
-                    <div className="flex-shrink-0 lg:rotate-90 lg:ml-2">
-                      <svg
-                        className="w-6 h-6 text-muted-foreground"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M13 7l5 5m0 0l-5 5m5-5H6"
-                        />
-                      </svg>
+          <div className="space-y-4">
+            {/* Desktop view - horizontal layout */}
+            <div className="hidden lg:grid lg:grid-cols-3 gap-4">
+              {WORKFLOW_TIERS.map((tier, index) => (
+                <div key={tier.name} className="flex flex-col gap-4">
+                  <div className="rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4 h-full">
+                    <div className="flex flex-col gap-2">
+                      <h4 className="text-lg font-semibold text-foreground">{tier.name}</h4>
+                      <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
+                    <div className="pt-3 border-t border-hairline mt-auto">
+                      <p className="text-sm text-foreground font-medium">{tier.outcome}</p>
                     </div>
                   </div>
-                )}
+                  
+                  {/* Arrow between cards */}
+                  {index < WORKFLOW_TIERS.length - 1 && (
+                    <div className="flex justify-center -mx-6 px-2">
+                      <svg className="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
 
-                {/* Mobile arrow */}
-                {index < WORKFLOW_TIERS.length - 1 && (
-                  <div className="flex lg:hidden items-center justify-center h-8">
-                    <svg
-                      className="w-6 h-6 text-muted-foreground"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13 7l5 5m0 0l-5 5m5-5H6"
-                      />
-                    </svg>
+            {/* Mobile view - vertical layout */}
+            <div className="lg:hidden space-y-4">
+              {WORKFLOW_TIERS.map((tier, index) => (
+                <div key={tier.name}>
+                  <div className="rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4">
+                    <div className="flex flex-col gap-2">
+                      <h4 className="text-lg font-semibold text-foreground">{tier.name}</h4>
+                      <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
+                    <div className="pt-3 border-t border-hairline">
+                      <p className="text-sm text-foreground font-medium">{tier.outcome}</p>
+                    </div>
                   </div>
-                )}
-              </div>
-            ))}
+                  
+                  {/* Arrow between cards on mobile */}
+                  {index < WORKFLOW_TIERS.length - 1 && (
+                    <div className="flex justify-center py-2">
+                      <svg className="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Footer description */}
