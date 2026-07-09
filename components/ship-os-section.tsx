@@ -49,33 +49,24 @@ const STEPS = [
   },
 ]
 
-const TIERS = [
+const WORKFLOW_TIERS = [
   {
     name: "Company OS",
-    builds: "We build Brain OS",
-    description: "We equip your AI Agents with the skills, knowledge, and prompts they need to operate your business. Your agents become intelligent, contextual, and autonomous. This is the foundation—giving your agents the brain and operational intelligence to handle rule-based work at scale.",
-    outcome: "Your team finds answers in seconds",
-    modules: ["Brain"],
-    level: "Entry-level tier",
-    featured: false,
+    description: "Your company's brain, encoded for AI agents",
+    details: "Knowledge Architecture, AOPs, Decision Trees, and Organizational Memory System for your agents to execute autonomously",
+    outcome: "Structured intelligence for agent operations",
   },
   {
-    name: "Client OS",
-    builds: "We build Portal OS",
-    description: "We provide our clients access to a Client Portal where they see their deliverables, project progress, and live updates in real-time. AI Agents manage the portal, answer their questions, and keep everything organized. Our clients have complete visibility—they always know what's being delivered and when.",
-    outcome: "Clients stop asking 'what's the status?'",
-    modules: ["Brain", "Portal"],
-    level: "Mid-tier",
-    featured: true,
+    name: "Workspace OS",
+    description: "Your operational workspace for humans and AI agents",
+    details: "Complete workspace infrastructure with Project Management, Client Portal, Team Collaboration, and integrated Dashboards",
+    outcome: "Unified operations center",
   },
   {
-    name: "Productized OS",
-    builds: "We build all modules",
-    description: "We design and build complete agentic operating systems scaled to your pricing tier. This is both digital products—software systems, dashboards, workflows—and technology integration services. We integrate your entire tech stack, automate cross-department operations, and turn your business into an agentic organization. This is productized: repeatable, scalable, measurable.",
-    outcome: "The complete agentic system that runs your business",
-    modules: ["Brain", "Portal", "Flow", "Rev"],
-    level: "Full suite",
-    featured: false,
+    name: "Workflow OS",
+    description: "Your agentic operations integrated with agent swarms",
+    details: "Agent Swarm Deployment, 100+ integrations, Workflow Automation, and continuous Agent Orchestration",
+    outcome: "Autonomous operations at scale",
   },
 ]
 
@@ -146,7 +137,7 @@ export function ShipOsSection() {
           </div>
         </div>
 
-        {/* Service access tiers */}
+        {/* Service access tiers - Workflow */}
         <div className="flex flex-col gap-8">
           <div className="max-w-2xl">
             <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-3">How clients access our services</p>
@@ -154,46 +145,71 @@ export function ShipOsSection() {
               Productized Business Model
             </h3>
           </div>
-          <div className="grid md:grid-cols-3 gap-4">
-            {TIERS.map((tier) => (
-              <div
-                key={tier.name}
-                className={`rounded-sm border flex flex-col gap-5 p-6 transition-colors ${
-                  tier.featured
-                    ? "border-foreground/40 bg-surface"
-                    : "border-hairline bg-card hover:bg-surface"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">{tier.level}</span>
-                  {tier.featured && (
-                    <span className="text-xs font-mono text-foreground border border-foreground/40 rounded-[2px] px-1.5 py-0.5">
-                      Popular
-                    </span>
-                  )}
+          
+          {/* Workflow diagram */}
+          <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-0 lg:gap-2">
+            {WORKFLOW_TIERS.map((tier, index) => (
+              <div key={tier.name} className="flex-1 flex flex-col items-stretch gap-0">
+                {/* Tier card */}
+                <div className="rounded-t-sm lg:rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4">
+                  <div className="flex flex-col gap-2">
+                    <h4 className="text-lg font-semibold text-foreground">{tier.name}</h4>
+                    <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
+                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
+                  <div className="pt-3 border-t border-hairline mt-auto">
+                    <p className="text-sm text-foreground font-medium">{tier.outcome}</p>
+                  </div>
                 </div>
-                <div className="flex flex-col gap-1">
-                  <h4 className="text-xl font-semibold text-foreground">{tier.name}</h4>
-                  <p className="text-xs font-mono text-muted-foreground">{tier.builds}</p>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{tier.description}</p>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {tier.modules.map((m) => (
-                    <span
-                      key={m}
-                      className="text-xs font-mono text-foreground/70 bg-background border border-hairline rounded-[2px] px-2 py-0.5"
+                {/* Arrow connector - only show between items */}
+                {index < WORKFLOW_TIERS.length - 1 && (
+                  <div className="hidden lg:flex items-center justify-end">
+                    <div className="flex-shrink-0 lg:rotate-90 lg:ml-2">
+                      <svg
+                        className="w-6 h-6 text-muted-foreground"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M13 7l5 5m0 0l-5 5m5-5H6"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                )}
+
+                {/* Mobile arrow */}
+                {index < WORKFLOW_TIERS.length - 1 && (
+                  <div className="flex lg:hidden items-center justify-center h-8">
+                    <svg
+                      className="w-6 h-6 text-muted-foreground"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
                     >
-                      {m}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-auto pt-4 border-t border-hairline">
-                  <p className="text-sm text-foreground font-medium leading-snug">{tier.outcome}</p>
-                </div>
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 7l5 5m0 0l-5 5m5-5H6"
+                      />
+                    </svg>
+                  </div>
+                )}
               </div>
             ))}
+          </div>
+
+          {/* Footer description */}
+          <div className="border-t border-hairline pt-6">
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Stack these three foundational layers to build your complete AI-Native company. <span className="text-foreground font-medium">Company OS</span> encodes your operational knowledge. <span className="text-foreground font-medium">Workspace OS</span> creates your operations center. <span className="text-foreground font-medium">Workflow OS</span> orchestrates your agent swarms at scale.
+            </p>
           </div>
         </div>
 
