@@ -88,6 +88,9 @@ export function DepartmentsSection() {
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Departments
           </p>
+          <p className="text-sm text-accent font-semibold mb-4">
+            Building Systems for Agents and Humans
+          </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
             Agentic Operations for <span className="text-accent">Every Department</span>
           </h2>
