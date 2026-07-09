@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+
 const DEPARTMENTS = [
   {
     name: "Leadership",
@@ -70,90 +72,101 @@ const DEPARTMENTS = [
 ]
 
 export function DepartmentsSection() {
+  const [hoveredDept, setHoveredDept] = useState<number | null>(null)
+
   return (
     <section id="departments" className="py-16 sm:py-20 lg:py-24 border-t border-hairline">
       <div className="container mx-auto max-w-7xl px-6">
         {/* Header */}
-        <div className="max-w-2xl mb-16 text-center mx-auto">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+        <div className="max-w-2xl mb-12 text-center mx-auto">
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Departments
           </p>
-          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Agentic Operations for Every Department
+          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
+            Agentic Operations for <span className="text-accent">Every Department</span>
           </h2>
-          <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
+          <p className="text-base text-muted-foreground leading-relaxed text-pretty">
             Every department has rule-based, repetitive workflows. Every department benefits from agentic operations. We build agents for 11 core organizational functions.
           </p>
         </div>
 
-        {/* Departments Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+        {/* Departments Grid - Staggered Rich Design */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-16">
           {DEPARTMENTS.map((dept, i) => (
             <div
               key={i}
-              className="border border-hairline rounded-sm bg-card hover:bg-surface transition-colors p-5 flex flex-col gap-4"
+              onMouseEnter={() => setHoveredDept(i)}
+              onMouseLeave={() => setHoveredDept(null)}
+              className={`group relative rounded-lg border transition-all duration-300 overflow-hidden cursor-pointer ${
+                hoveredDept === i
+                  ? 'border-accent bg-surface shadow-lg scale-105'
+                  : 'border-hairline bg-card hover:border-accent/50'
+              } ${i % 2 === 0 && i < DEPARTMENTS.length - 1 ? 'lg:mb-8' : ''}`}
+              style={{
+                transform: hoveredDept === i ? 'translateY(-4px)' : 'translateY(0)',
+              }}
             >
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">{dept.icon}</span>
-                <div className="flex-1">
-                  <h3 className="text-sm font-semibold text-foreground">{dept.name}</h3>
+              {/* Gradient accent line */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent/40 to-accent/0"></div>
+
+              {/* Content */}
+              <div className="p-5 flex flex-col gap-4 h-full">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3 flex-1">
+                    <span className="text-3xl transform group-hover:scale-110 transition-transform">{dept.icon}</span>
+                    <div className="flex-1">
+                      <h3 className="text-sm font-semibold text-accent">{dept.name}</h3>
+                      <div className="h-1 w-8 bg-accent/20 mt-1 rounded-full group-hover:w-full transition-all duration-300"></div>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex flex-col gap-2 flex-1">
-                <p className="text-xs text-muted-foreground font-mono tracking-widest uppercase">
-                  Agentic Workflows
-                </p>
-                <ul className="flex flex-col gap-1.5">
-                  {dept.workflows.map((workflow, j) => (
-                    <li key={j} className="text-xs text-muted-foreground leading-relaxed">
-                      • {workflow}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                {/* Workflows */}
+                <div className="flex flex-col gap-2 flex-1">
+                  <p className="text-xs text-muted-foreground font-mono tracking-wider uppercase opacity-60 group-hover:opacity-100 transition-opacity">
+                    Workflows
+                  </p>
+                  <ul className="flex flex-col gap-1.5">
+                    {dept.workflows.map((workflow, j) => (
+                      <li
+                        key={j}
+                        className="text-xs text-muted-foreground leading-relaxed opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                        style={{
+                          transitionDelay: `${j * 50}ms`,
+                        }}
+                      >
+                        <span className="text-accent">›</span> {workflow}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="border-t border-hairline pt-3">
-                <p className="text-xs text-foreground/70 leading-relaxed italic">
-                  {dept.benefit}
-                </p>
+                {/* Benefit Badge */}
+                <div className="pt-3 border-t border-hairline/50 mt-auto">
+                  <p className="text-xs text-foreground/70 leading-relaxed font-medium group-hover:text-accent transition-colors">
+                    {dept.benefit}
+                  </p>
+                </div>
+
+                {/* Hover indicator */}
+                <div className="h-0.5 w-0 bg-accent rounded-full group-hover:w-full transition-all duration-300 mt-2"></div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Tree Diagram */}
-        <div className="mt-16 border border-hairline rounded-sm bg-card p-8">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Organizational Structure — AI Native
+        {/* Summary statement */}
+        <div className="border-l-2 border-accent pl-6 py-4 mb-12 max-w-3xl mx-auto">
+          <p className="text-sm text-foreground font-medium mb-2">
+            All departments integrated. All workflows agentic.
           </p>
-          <div className="font-mono text-sm text-foreground/70 space-y-2 whitespace-pre-wrap break-words">
-            <div>
-              <span className="text-foreground font-semibold">AI Native Organization</span>
-            </div>
-            <div className="ml-4">
-              <div>├── Leadership (Strategic Decisions)</div>
-              <div>├── Product (Feature Management)</div>
-              <div>├── Engineering (Code + Deployment)</div>
-              <div>├── Design (Component Systems)</div>
-              <div>├── Marketing (Campaign Automation)</div>
-              <div>├── Sales (Revenue Operations)</div>
-              <div>├── Customer Success (Retention)</div>
-              <div>├── Support (Ticket Intelligence)</div>
-              <div>├── Operations (Process Automation)</div>
-              <div>├── Finance (Accounting Automation)</div>
-              <div>└── People (HR Automation)</div>
-            </div>
-            <div className="mt-4 pt-4 border-t border-foreground/10">
-              <div className="text-xs text-muted-foreground">
-                All departments integrated. All workflows agentic. All people are agent operators.
-              </div>
-            </div>
-          </div>
+          <p className="text-sm text-muted-foreground">
+            Your entire organization runs on orchestrated agent swarms—from strategic decisions to day-to-day execution. No manual handoffs. No operational bottlenecks. Just autonomous operations at scale.
+          </p>
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-12 text-center">
+        <div className="text-center">
           <p className="text-sm text-muted-foreground mb-6">
             Start with one department. Scale to the entire organization.
           </p>
