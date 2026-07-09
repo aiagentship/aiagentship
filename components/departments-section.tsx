@@ -96,67 +96,81 @@ export function DepartmentsSection() {
           </p>
         </div>
 
-        {/* Departments Grid - Staggered Rich Design */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-16">
+        {/* Departments Grid - Equal Height Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16 auto-rows-fr">
           {DEPARTMENTS.map((dept, i) => (
             <div
               key={i}
               onMouseEnter={() => setHoveredDept(i)}
               onMouseLeave={() => setHoveredDept(null)}
-              className={`group relative rounded-lg border transition-all duration-300 overflow-hidden cursor-pointer ${
+              className={`group relative rounded-lg border overflow-hidden transition-all duration-300 cursor-pointer flex flex-col ${
                 hoveredDept === i
-                  ? 'border-accent bg-surface shadow-lg scale-105'
-                  : 'border-hairline bg-card hover:border-accent/50'
-              } ${i % 2 === 0 && i < DEPARTMENTS.length - 1 ? 'lg:mb-8' : ''}`}
-              style={{
-                transform: hoveredDept === i ? 'translateY(-4px)' : 'translateY(0)',
-              }}
+                  ? 'border-accent bg-surface shadow-xl'
+                  : 'border-hairline bg-card'
+              }`}
             >
-              {/* Gradient accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent/40 to-accent/0"></div>
+              {/* Top gradient accent bar - expands on hover */}
+              <div className={`absolute top-0 left-0 right-0 h-1 transition-all duration-300 ${
+                hoveredDept === i 
+                  ? 'bg-gradient-to-r from-accent to-accent/40' 
+                  : 'bg-gradient-to-r from-accent/40 to-accent/0'
+              }`}></div>
 
               {/* Content */}
-              <div className="p-5 flex flex-col gap-4 h-full">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-3 flex-1">
-                    <span className="text-3xl transform group-hover:scale-110 transition-transform">{dept.icon}</span>
-                    <div className="flex-1">
-                      <h3 className="text-sm font-semibold text-accent">{dept.name}</h3>
-                      <div className="h-1 w-8 bg-accent/20 mt-1 rounded-full group-hover:w-full transition-all duration-300"></div>
-                    </div>
+              <div className="p-5 flex flex-col gap-4 flex-1">
+                {/* Header with icon and title */}
+                <div className="flex items-start gap-3">
+                  <span className={`text-3xl transition-all duration-300 ${
+                    hoveredDept === i ? 'scale-125 translate-y-0' : 'scale-100'
+                  }`}>{dept.icon}</span>
+                  <div className="flex-1 min-w-0">
+                    <h3 className={`text-sm font-semibold transition-colors duration-300 ${
+                      hoveredDept === i ? 'text-accent' : 'text-accent'
+                    }`}>{dept.name}</h3>
+                    <div className={`h-1 mt-2 bg-accent/30 rounded-full transition-all duration-300 ${
+                      hoveredDept === i ? 'w-full' : 'w-6'
+                    }`}></div>
                   </div>
                 </div>
 
-                {/* Workflows */}
-                <div className="flex flex-col gap-2 flex-1">
-                  <p className="text-xs text-muted-foreground font-mono tracking-wider uppercase opacity-60 group-hover:opacity-100 transition-opacity">
+                {/* Workflows - visible on hover */}
+                <div className={`flex flex-col gap-2 transition-all duration-300 ${
+                  hoveredDept === i ? 'opacity-100 visible' : 'opacity-0 invisible absolute'
+                }`}>
+                  <p className="text-xs text-muted-foreground font-mono tracking-wider uppercase font-semibold">
                     Workflows
                   </p>
                   <ul className="flex flex-col gap-1.5">
                     {dept.workflows.map((workflow, j) => (
                       <li
                         key={j}
-                        className="text-xs text-muted-foreground leading-relaxed opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                        className="text-xs text-muted-foreground leading-relaxed transition-all duration-300"
                         style={{
-                          transitionDelay: `${j * 50}ms`,
+                          transitionDelay: hoveredDept === i ? `${j * 40}ms` : '0ms',
                         }}
                       >
-                        <span className="text-accent">›</span> {workflow}
+                        <span className="text-accent font-semibold">›</span> {workflow}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Benefit Badge */}
-                <div className="pt-3 border-t border-hairline/50 mt-auto">
-                  <p className="text-xs text-foreground/70 leading-relaxed font-medium group-hover:text-accent transition-colors">
+                {/* Benefit - always visible but changes style on hover */}
+                <div className={`pt-3 border-t transition-all duration-300 mt-auto ${
+                  hoveredDept === i ? 'border-accent/40' : 'border-hairline/50'
+                }`}>
+                  <p className={`text-xs leading-relaxed font-medium transition-colors duration-300 ${
+                    hoveredDept === i ? 'text-accent' : 'text-foreground/70'
+                  }`}>
                     {dept.benefit}
                   </p>
                 </div>
-
-                {/* Hover indicator */}
-                <div className="h-0.5 w-0 bg-accent rounded-full group-hover:w-full transition-all duration-300 mt-2"></div>
               </div>
+
+              {/* Bottom accent line - appears on hover */}
+              <div className={`h-0.5 bg-gradient-to-r from-accent/40 via-accent to-accent/40 transition-all duration-300 ${
+                hoveredDept === i ? 'opacity-100' : 'opacity-0'
+              }`}></div>
             </div>
           ))}
         </div>
