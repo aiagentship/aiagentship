@@ -135,7 +135,7 @@ AI-NATIVE ERA — 2026
               { value: "∞", label: "Scalable agents" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
-                <span className="text-xl font-semibold text-foreground tracking-tight">{stat.value}</span>
+                <span className="text-xl font-semibold text-accent tracking-tight">{stat.value}</span>
                 <span className="text-xs text-muted-foreground">{stat.label}</span>
               </div>
             ))}

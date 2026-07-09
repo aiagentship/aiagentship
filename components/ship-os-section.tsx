@@ -147,60 +147,19 @@ export function ShipOsSection() {
           </div>
           
           {/* Workflow diagram */}
-          <div className="space-y-4">
-            {/* Desktop view - horizontal layout */}
-            <div className="hidden lg:grid lg:grid-cols-3 gap-4">
-              {WORKFLOW_TIERS.map((tier, index) => (
-                <div key={tier.name} className="flex flex-col gap-4">
-                  <div className="rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4 h-full">
-                    <div className="flex flex-col gap-2">
-                      <h4 className="text-lg font-semibold text-foreground">{tier.name}</h4>
-                      <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
-                    <div className="pt-3 border-t border-hairline mt-auto">
-                      <p className="text-sm text-foreground font-medium">{tier.outcome}</p>
-                    </div>
-                  </div>
-                  
-                  {/* Arrow between cards */}
-                  {index < WORKFLOW_TIERS.length - 1 && (
-                    <div className="flex justify-center -mx-6 px-2">
-                      <svg className="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                      </svg>
-                    </div>
-                  )}
+          <div className="grid md:grid-cols-3 gap-4">
+            {WORKFLOW_TIERS.map((tier) => (
+              <div key={tier.name} className="rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <h4 className="text-lg font-semibold text-accent">{tier.name}</h4>
+                  <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
                 </div>
-              ))}
-            </div>
-
-            {/* Mobile view - vertical layout */}
-            <div className="lg:hidden space-y-4">
-              {WORKFLOW_TIERS.map((tier, index) => (
-                <div key={tier.name}>
-                  <div className="rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4">
-                    <div className="flex flex-col gap-2">
-                      <h4 className="text-lg font-semibold text-foreground">{tier.name}</h4>
-                      <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
-                    <div className="pt-3 border-t border-hairline">
-                      <p className="text-sm text-foreground font-medium">{tier.outcome}</p>
-                    </div>
-                  </div>
-                  
-                  {/* Arrow between cards on mobile */}
-                  {index < WORKFLOW_TIERS.length - 1 && (
-                    <div className="flex justify-center py-2">
-                      <svg className="w-6 h-6 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                      </svg>
-                    </div>
-                  )}
+                <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
+                <div className="pt-3 border-t border-hairline mt-auto">
+                  <p className="text-sm text-accent font-medium">{tier.outcome}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
 
           {/* Footer description */}

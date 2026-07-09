@@ -53,7 +53,7 @@ export function SolutionSection() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-foreground">{cap.title}</p>
+                    <p className="text-sm font-medium text-accent">{cap.title}</p>
                     <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{cap.description}</p>
                   </div>
                 </div>

@@ -88,7 +88,7 @@ export function PricingSection() {
                     <span className="text-xs font-mono text-foreground">Most Popular</span>
                   </div>
                 )}
-                <h3 className="text-lg font-semibold text-foreground">{tier.name}</h3>
+                <h3 className="text-lg font-semibold text-accent">{tier.name}</h3>
                 <p className="text-xs text-muted-foreground mt-1">{tier.description}</p>
                 <div className="mt-4 flex items-baseline gap-1">
                   <span className="text-3xl font-bold text-foreground">{tier.price}</span>

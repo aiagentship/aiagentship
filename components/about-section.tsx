@@ -78,7 +78,7 @@ export function AboutSection() {
                     <span className="text-xs font-mono text-foreground/60">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-foreground">{principle.title}</p>
+                    <p className="text-sm font-semibold text-accent">{principle.title}</p>
                     <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{principle.description}</p>
                   </div>
                 </div>
@@ -128,7 +128,7 @@ export function AboutSection() {
                         </svg>
                       )}
                     </div>
-                    <h4 className="text-sm font-semibold text-foreground">{ws.name}</h4>
+                    <h4 className="text-sm font-semibold text-accent">{ws.name}</h4>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed flex-1">{ws.description}</p>
                 </div>
