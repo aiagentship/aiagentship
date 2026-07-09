@@ -2,57 +2,51 @@
 
 const PRICING_TIERS = [
   {
-    name: "AI OS",
-    price: "$1,000",
-    period: "/month",
-    description: "Single workflow agentic operations",
+    name: "Company OS",
+    price: "$2,500",
+    period: "one-time setup",
+    description: "Your company's brain, encoded for AI agents",
     features: [
-      "1 agentic workflow (people ops, revenue, or operations)",
-      "1 department integration",
-      "Up to 5 system integrations",
-      "Basic AOPs + job skills framework",
-      "2-3 weeks implementation",
-      "Monthly check-ins",
-      "System integration included",
+      "Knowledge Architecture (5 deliverables)",
+      "AOPs and Skills Files (up to 10 files)",
+      "Decision Trees (up to 15 trees)",
+      "Organizational Memory System",
+      "90-minute walkthrough session",
     ],
-    cta: "Get AI OS",
+    cta: "Get Started",
     highlighted: false,
   },
   {
-    name: "Agent OS",
-    price: "$2,000",
-    period: "/month",
-    description: "Multi-workflow agentic operations",
+    name: "Workspace OS",
+    price: "$8,000",
+    period: "one-time setup",
+    description: "Your operational workspace, built for humans and AI agents",
     features: [
-      "3 agentic workflows across departments",
-      "3 departments fully integrated",
-      "Up to 20 system integrations",
-      "Advanced AOPs with escalation rules",
-      "Intelligence dashboards + alerts",
-      "Performance insights + reporting",
-      "3-4 weeks implementation",
-      "Bi-weekly strategy calls",
+      "Core Workspace Structure",
+      "Project Management System",
+      "Client Portal",
+      "Team Collaboration System",
+      "Document Management",
+      "Dashboards & Reporting",
+      "2-hour training session",
     ],
-    cta: "Get Agent OS",
+    cta: "Get Started",
     highlighted: true,
   },
   {
-    name: "Ship OS",
-    price: "$5,000",
-    period: "/month",
-    description: "Complete agentic enterprise",
+    name: "Workflow OS",
+    price: "$12,000",
+    period: "one-time setup",
+    description: "Your agentic operations, integrated with AI agent swarms",
     features: [
-      "All agentic workflows (unlimited)",
-      "All departments fully integrated",
-      "Full tech stack integration (unlimited connections)",
-      "Enterprise AOPs with custom rules",
-      "Complete analytics + reporting",
-      "Executive dashboards + insights",
-      "4 weeks implementation + optimization",
-      "Weekly strategy calls + quarterly reviews",
-      "Priority support + continuous optimization",
+      "Agent Swarm Deployment",
+      "100+ Tools Integrations",
+      "Workflow Automation (up to 15 workflows)",
+      "Agent Orchestration",
+      "Monitoring & Optimization",
+      "45 days of post-deployment support",
     ],
-    cta: "Get Ship OS",
+    cta: "Get Started",
     highlighted: false,
   },
 ]
@@ -65,13 +59,13 @@ export function PricingSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            Productized Business Model
+            Build Your AI-Native Foundation
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Build Agentic Operations
+            Orchestrate Agent Swarms at Scale
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Productized services for agentic workflows. We start with people operations as the template, then scale to any department. System integrations. Agent operators. Starting at $1,000/month.
+            Three foundational layers to build your AI-Native company. From structured knowledge to orchestrated operations. Everything your agent swarms need to execute autonomously.
           </p>
         </div>
 
@@ -147,7 +141,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            All packages include systems integration, implementation, AOPs, job skills, and ongoing support. Custom enterprise solutions available.
+            Stack these tiers to build your complete AI-Native foundation. Company OS provides the brain. Workspace OS builds your operations center. Workflow OS orchestrates your agent swarms.
           </p>
         </div>
       </div>
