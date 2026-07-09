@@ -69,6 +69,12 @@ const DEPARTMENTS = [
     workflows: ["Recruitment automation", "Onboarding agents", "Compliance workflows"],
     benefit: "Agentic HR—agents handle hiring, learning, payroll coordination"
   },
+  {
+    name: "Agent Ops",
+    icon: "🤖",
+    workflows: ["Agent swarm orchestration", "Performance monitoring", "Workflow optimization"],
+    benefit: "Monitor and optimize your entire agent infrastructure"
+  },
 ]
 
 export function DepartmentsSection() {
@@ -86,7 +92,7 @@ export function DepartmentsSection() {
             Agentic Operations for <span className="text-accent">Every Department</span>
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every department has rule-based, repetitive workflows. Every department benefits from agentic operations. We build agents for 11 core organizational functions.
+            Every department has rule-based, repetitive workflows. Every department benefits from agentic operations. We build agents for 12 core organizational functions.
           </p>
         </div>
 
