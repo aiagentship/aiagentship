@@ -30,14 +30,14 @@ export function SolutionSection() {
           {/* Left */}
           <div className="flex flex-col gap-8">
             <div>
-              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+              <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Orchestrate Agent Swarms at Scale
+                Project Management Built for Agents and Humans
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                The Company Brain gives your agent swarm the knowledge and workflows they need. The Agent OS orchestrates them 24/7 across integrated systems. Multiple agents working in parallel. Sales agents qualify leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. All autonomous. Your operators focus on strategy and optimization. That's an AI-Native Company.
+                The Company Brain gives your agent swarm the knowledge and workflows they need. The Agent OS becomes the shared project management layer—agents and humans plan, execute, and track the same work 24/7 across integrated systems. Sales agents qualify leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. All autonomous, all visible. Your operators focus on strategy and optimization. That's an AI-Native Company.
               </p>
             </div>
 

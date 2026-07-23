@@ -3,8 +3,7 @@
 const PRICING_TIERS = [
   {
     name: "Company OS",
-    price: "$2,500",
-    period: "one-time setup",
+    layer: "Layer 01 — The Foundation",
     description: "Your company's brain, encoded for AI agents",
     features: [
       "Knowledge Architecture (5 deliverables)",
@@ -13,14 +12,13 @@ const PRICING_TIERS = [
       "Organizational Memory System",
       "90-minute walkthrough session",
     ],
-    cta: "Get Started",
+    cta: "Book a Call",
     highlighted: false,
   },
   {
     name: "Workspace OS",
-    price: "$8,000",
-    period: "one-time setup",
-    description: "Your operational workspace, built for humans and AI agents",
+    layer: "Layer 02 — The Operations Layer",
+    description: "Your project management workspace, built for humans and AI agents",
     features: [
       "Core Workspace Structure",
       "Project Management System",
@@ -30,13 +28,12 @@ const PRICING_TIERS = [
       "Dashboards & Reporting",
       "2-hour training session",
     ],
-    cta: "Get Started",
+    cta: "Book a Call",
     highlighted: true,
   },
   {
     name: "Workflow OS",
-    price: "$12,000",
-    period: "one-time setup",
+    layer: "Layer 03 — The Orchestration Layer",
     description: "Your agentic operations, integrated with AI agent swarms",
     features: [
       "Agent Swarm Deployment",
@@ -46,7 +43,7 @@ const PRICING_TIERS = [
       "Monitoring & Optimization",
       "45 days of post-deployment support",
     ],
-    cta: "Get Started",
+    cta: "Book a Call",
     highlighted: false,
   },
 ]
@@ -58,14 +55,14 @@ export function PricingSection() {
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Build Your AI-Native Foundation
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Orchestrate Agent Swarms at Scale
+            Your Project Management Layer for Agents and Humans
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three foundational layers to build your AI-Native company. From structured knowledge to orchestrated operations. Everything your agent swarms need to execute autonomously.
+            Three stacked layers that turn your company into an AI-Native project management system. From structured knowledge to a shared workspace to full agent orchestration—where agents and humans plan, execute, and track work together.
           </p>
         </div>
 
@@ -90,9 +87,10 @@ export function PricingSection() {
                 )}
                 <h3 className="text-lg font-semibold text-accent">{tier.name}</h3>
                 <p className="text-xs text-muted-foreground mt-1">{tier.description}</p>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-3xl font-bold text-foreground">{tier.price}</span>
-                  <span className="text-xs text-muted-foreground">{tier.period}</span>
+                <div className="mt-4">
+                  <span className="inline-block text-xs font-mono tracking-wider uppercase text-foreground border border-hairline rounded-[2px] px-2 py-1 bg-surface">
+                    {tier.layer}
+                  </span>
                 </div>
               </div>
 
@@ -141,7 +139,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            Stack these tiers to build your complete AI-Native foundation. Company OS provides the brain. Workspace OS builds your operations center. Workflow OS orchestrates your agent swarms.
+            Every engagement is scoped to your operations. Company OS provides the brain. Workspace OS builds your project management center. Workflow OS orchestrates your agent swarms. Book a call to scope the layers you need.
           </p>
         </div>
       </div>

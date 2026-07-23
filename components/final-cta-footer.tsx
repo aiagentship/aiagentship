@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Agentic operations for technology companies. Build for AI agents, not humans.
+              AI-Native project management for AI agents and humans. Plan, execute, and orchestrate agentic work.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>

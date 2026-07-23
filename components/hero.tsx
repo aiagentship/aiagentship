@@ -88,18 +88,18 @@ export function Hero() {
         {/* Left */}
         <div className="flex flex-col gap-8">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-muted-foreground font-mono tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-foreground/50 inline-block" />
-AI-NATIVE ERA — 2026
+            <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
+AI-NATIVE PROJECT MANAGEMENT
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              The AI Agent OS for Operator-Led AI-Native Companies
+              AI-Native Project Management for <span className="text-accent">AI Agents</span> and Humans
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I run a one-person AI service company. No employees. Just agent swarms. I build the Company Brain and AI Agent OS—the foundational infrastructure that allows operators to orchestrate agent swarms and run operations autonomously at 100X the speed. Structured knowledge. Complex workflows. Integrated systems.
+              I run a one-person AI service company. No employees. Just agent swarms. I build the Company Brain and AI Agent OS—the project management layer where AI agents and humans plan, execute, and track the same work. Operators orchestrate agent swarms and run operations autonomously at 100X the speed. Structured knowledge. Agentic workflows. Integrated systems.
             </p>
           </div>
 
