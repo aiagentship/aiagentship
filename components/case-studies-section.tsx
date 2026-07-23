@@ -11,7 +11,7 @@ const CASE_STUDIES = [
     ],
     industry: "Marketing Agency",
     modules: ["Flow", "Portal"],
-    moduleLabel: "Full AI Agent OS",
+    moduleLabel: "Full Project OS",
   },
   {
     client: "Creative Production Studio",
@@ -39,7 +39,7 @@ const CASE_STUDIES = [
     ],
     industry: "AI Consulting",
     modules: ["Brain", "Portal", "Flow", "Rev"],
-    moduleLabel: "Full AI Agent OS",
+    moduleLabel: "Full Project OS",
   },
 ]
 

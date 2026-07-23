@@ -35,7 +35,7 @@ const STEPS = [
   {
     step: "01",
     title: "Audit & Architect",
-    description: "We map your agency's operations, tools, and workflows — then design the AI Agent OS architecture around how you actually work.",
+    description: "We map your agency's operations, tools, and workflows — then design the Project OS architecture around how you actually work.",
   },
   {
     step: "02",
@@ -80,10 +80,10 @@ export function ShipOsSection() {
             How We Operate
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            AI Agent OS
+            Project OS
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We operate our entire business using AI Agent OS. Brain handles knowledge. Portal handles clients. Flow automates delivery. Rev runs revenue operations. This is how we run. This is how clients access our services.
+            We operate our entire business using Project OS—and we build it directly into your projects. Brain handles knowledge. Portal handles clients. Flow automates delivery. Rev runs revenue operations. This is how we run. This is how clients access our services.
           </p>
         </div>
 
@@ -173,7 +173,7 @@ export function ShipOsSection() {
         {/* CTA */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-hairline rounded-sm bg-card p-8">
           <div className="max-w-xl">
-            <h3 className="text-xl font-semibold text-foreground">Ready to ship your AI Agent OS?</h3>
+                <h3 className="text-xl font-semibold text-foreground">Ready to build Project OS into your projects?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
               Talk to our AI agent about which modules your agency needs first.
             </p>

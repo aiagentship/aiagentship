@@ -43,11 +43,11 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Build the Company Brain and AI Agent OS
+                I Build the Company Brain and Project OS
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I run my company on orchestrated agent swarms. The Company Brain contains knowledge and workflows. The Agent OS orchestrates them 24/7 across integrated systems. Operations run autonomously.
+              My thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I run my company on orchestrated agent swarms. The Company Brain contains knowledge and workflows. The Project OS orchestrates them 24/7 across integrated systems, built into every project I deliver. Operations run autonomously.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               Now I help operator-led companies build the same. <span className="text-foreground font-medium">Orchestrate agent swarms. Command autonomous operations. Scale without friction</span>. Operators focus on optimization. Agents handle execution. That's competitive advantage.

@@ -9,7 +9,7 @@ const CAPABILITIES = [
     description: "Structured decision trees. Business rules. Workflows. Everything your agent swarm needs to execute independently and intelligently.",
   },
   {
-    title: "Agent OS—Orchestration Layer",
+    title: "Project OS—Orchestration Layer",
     description: "Coordinate your agent swarm across CRM, database, email, Slack. Agents execute workflows 24/7 autonomously. No manual orchestration needed.",
   },
   {
@@ -37,7 +37,7 @@ export function SolutionSection() {
                 Project Management Built for Agents and Humans
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                The Company Brain gives your agent swarm the knowledge and workflows they need. The Agent OS becomes the shared project management layer—agents and humans plan, execute, and track the same work 24/7 across integrated systems. Sales agents qualify leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. All autonomous, all visible. Your operators focus on strategy and optimization. That's an AI-Native Company.
+                The Company Brain gives your agent swarm the knowledge and workflows they need. The Project OS becomes the shared project management layer we build into your projects—agents and humans plan, execute, and track the same work 24/7 across integrated systems. Sales agents qualify leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. All autonomous, all visible. Your operators focus on strategy and optimization. That's an AI-Native Company.
               </p>
             </div>
 

@@ -25,7 +25,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "I help operator-led companies build it. Company Brain. Agent OS. Infrastructure to orchestrate agent swarms at scale. Operations run 24/7 at machine speed. That's competitive advantage.",
+    text: "I help operator-led companies build it. Company Brain. Project OS. Infrastructure to orchestrate agent swarms at scale, built into your projects. Operations run 24/7 at machine speed. That's competitive advantage.",
     delay: 5800,
   },
 ]
@@ -99,7 +99,7 @@ AI-NATIVE PROJECT MANAGEMENT
               AI-Native Project Management for <span className="text-accent">AI Agents</span> and Humans
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I run a one-person AI service company. No employees. Just agent swarms. I build the Company Brain and AI Agent OS—the project management layer where AI agents and humans plan, execute, and track the same work. Operators orchestrate agent swarms and run operations autonomously at 100X the speed. Structured knowledge. Agentic workflows. Integrated systems.
+              I run a one-person AI service company. No employees. Just agent swarms. I build the Project OS directly into your projects—the AI-Native project management layer where AI agents and humans plan, execute, and track the same work. We architect it around how you actually operate, so your agent swarms run 24/7 at 100X the speed. Structured knowledge. Agentic workflows. Integrated systems.
             </p>
           </div>
 
