@@ -89,13 +89,13 @@ export function DepartmentsSection() {
             Departments
           </p>
           <p className="text-sm text-accent font-semibold mb-4">
-            Building Systems for Agents and Humans
+            Project Management for Agents and Humans
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
-            Agentic Operations for <span className="text-accent">Every Department</span>
+            Agentic Projects for <span className="text-accent">Every Department</span>
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every department has rule-based, repetitive workflows. Every department benefits from agentic operations. We build agents for 12 core organizational functions.
+            Every department runs on rule-based, repetitive workflows. We build the Project OS into each one—so agents and humans plan, execute, and track work together across 12 core organizational functions.
           </p>
         </div>
 
@@ -181,17 +181,17 @@ export function DepartmentsSection() {
         {/* Summary statement */}
         <div className="border-l-2 border-accent pl-6 py-4 mb-12 max-w-3xl mx-auto">
           <p className="text-sm text-foreground font-medium mb-2">
-            All departments integrated. All workflows agentic.
+            Every department, one Project OS. All work agentic.
           </p>
           <p className="text-sm text-muted-foreground">
-            Your entire organization runs on orchestrated agent swarms—from strategic decisions to day-to-day execution. No manual handoffs. No operational bottlenecks. Just autonomous operations at scale.
+            Every project runs on orchestrated agent swarms—from strategic decisions to day-to-day execution—with agents and humans working the same plan. No manual handoffs. No operational bottlenecks. Just autonomous projects at scale.
           </p>
         </div>
 
         {/* Bottom CTA */}
         <div className="text-center">
           <p className="text-sm text-muted-foreground mb-6">
-            Start with one department. Scale to the entire organization.
+            Start with one department&apos;s projects. Scale to the entire organization.
           </p>
           <a
             href="https://whop.com/joined/ai-agentship-com/"
