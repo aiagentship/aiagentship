@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "Agents will do the vast majority of technical work. Real AI operations aren't about pretty interfaces. They're structured knowledge, complex workflows, and integrations that let agent swarms execute autonomously.",
+    text: "Raw AI hallucinates, wastes tokens, and breaks automations. The problem isn't the model—it's the missing knowledge layer between your agents and your tools.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "So what does that actually look like?",
+    text: "So how do we make our agents reliable?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "Your Company Brain contains the knowledge your agent swarm needs. Decision trees. Business rules. Workflows. Your agents access it and execute across integrated systems—CRM, database, email, Slack.",
+    text: "We structure your AOPs, rules, and decision trees into a secure Knowledge System. Your agents read from it before they act—no guessing, no drift, no wasted context.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "How do we orchestrate agent swarms?",
+    text: "And that connects to our actual tools?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "I help operator-led companies build it. Company Brain. Project OS. Infrastructure to orchestrate agent swarms at scale, built into your projects. Operations run 24/7 at machine speed. That's competitive advantage.",
+    text: "Exactly. The Knowledge System sits between your agents and your tools—CRM, database, email, Slack. That's what turns raw AI into reliable Operator Agents running real workflows.",
     delay: 5800,
   },
 ]
@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI-NATIVE PROJECT MANAGEMENT
+KNOWLEDGE SYSTEMS FOR AGENT OPERATIONS
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              AI-Native Project Management for <span className="text-accent">AI Agents</span> and Humans
+              The <span className="text-accent">Knowledge Layer</span> Between AI Agents and Your Tools
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              I run a one-person AI service company. No employees. Just agent swarms. I build the Project OS directly into your projects—the AI-Native project management layer where AI agents and humans plan, execute, and track the same work. We architect it around how you actually operate, so your agent swarms run 24/7 at 100X the speed. Structured knowledge. Agentic workflows. Integrated systems.
+              Stop agent hallucinations, token waste, and broken automations. We structure your AOPs and rules into a secure Knowledge System that turns raw AI into reliable Operator Agents for your business—so your agents operate reliably on real operational workflows.
             </p>
           </div>
 
@@ -130,9 +130,9 @@ AI-NATIVE PROJECT MANAGEMENT
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "100X", label: "Operation speed" },
-              { value: "24/7", label: "Autonomous execution" },
-              { value: "∞", label: "Scalable agents" },
+              { value: "0", label: "Hallucinated actions" },
+              { value: "100%", label: "Rule-grounded agents" },
+              { value: "24/7", label: "Reliable operations" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-accent tracking-tight">{stat.value}</span>

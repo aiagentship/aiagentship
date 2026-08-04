@@ -1,33 +1,33 @@
 const WORKSPACE_TYPES = [
   {
-    name: "Notion Workspaces",
-    description: "Fully configured operational environments built inside Notion — databases, dashboards, automations, and AI integrations that transform Notion into an intelligent command center.",
-    features: ["Database architecture", "Workflow automation", "AI agent integration", "Template systems"],
+    name: "AOP Knowledge Base",
+    description: "Your Agentic Operating Procedures, business rules, and decision trees structured into a machine-readable knowledge base agents read before every action — no guessing, no drift, no hallucinated steps.",
+    features: ["Structured AOPs", "Business rules engine", "Decision trees", "Version control"],
   },
   {
-    name: "Control Plane Workspaces",
-    description: "Centralized operational dashboards that connect all your tools into a unified control interface — real-time visibility, agent orchestration, and cross-platform intelligence.",
-    features: ["Multi-tool integration", "Real-time monitoring", "Agent coordination", "Decision routing"],
+    name: "Agent-Tool Gateway",
+    description: "The secure layer between your agents and your tools. It governs what agents can access and do across CRM, database, email, and Slack — every call grounded in your knowledge base.",
+    features: ["MCP / API layer", "Access governance", "Grounded tool calls", "Audit trails"],
   },
   {
-    name: "Custom Workspaces",
-    description: "Bespoke operational environments designed from the ground up for your specific workflows — proprietary interfaces, custom agent tooling, and infrastructure tailored to your operations.",
-    features: ["Custom architecture", "Proprietary tooling", "White-label options", "Full ownership"],
+    name: "Custom Knowledge Systems",
+    description: "Bespoke knowledge infrastructure designed from the ground up for your operations — proprietary schemas, custom retrieval, and grounding tuned to your specific workflows.",
+    features: ["Custom schema", "Retrieval tuning", "White-label options", "Full ownership"],
   },
 ]
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Structured Knowledge for Swarms",
-    description: "Your Company Brain is structured knowledge your agent swarm needs. Decision trees. Business rules. Workflows. Every agent accesses it and executes intelligently across your integrated systems.",
+    title: "Knowledge Before Automation",
+    description: "Raw AI hallucinates because it has no grounding. We structure your AOPs, rules, and decision trees into a Knowledge System your agents read before they act—so every action is grounded in how your business actually works.",
   },
   {
-    title: "Orchestration at Scale",
-    description: "Agent swarms coordinate 24/7 autonomously. Multiple agents working in parallel. Workflows execute seamlessly. No manual orchestration. No operator bottlenecks.",
+    title: "The Layer Between Agents and Tools",
+    description: "Your agents don't touch your tools blindly. The Knowledge System sits in the middle—governing what agents know, decide, and do across CRM, database, email, and Slack. Reliable operations, not guesswork.",
   },
   {
     title: "Proof, Not Theory",
-    description: "I built this for myself first using orchestrated agent swarms. Everything I show you, I've tested and validated. This is how I run my company. That's your playbook.",
+    description: "I built this for myself first. Everything I show you, I've tested and validated running my own Operator Agents. This is the exact knowledge layer I run my company on. That's your playbook.",
   },
 ]
 
@@ -43,22 +43,22 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Build the Company Brain and Project OS
+                I Build the Knowledge Layer for Agent Operations
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">agents will do the vast majority of technical work</span>. I run my company on orchestrated agent swarms. The Company Brain contains knowledge and workflows. The Project OS orchestrates them 24/7 across integrated systems, built into every project I deliver. Operations run autonomously.
+              My thesis: <span className="text-foreground font-medium">the model was never the problem—the missing knowledge layer was</span>. Raw AI hallucinates, wastes tokens, and breaks automations because it has no grounding. I structure your AOPs and rules into a secure Knowledge System that sits between your agents and your tools.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              Now I help operator-led companies build the same. <span className="text-foreground font-medium">Orchestrate agent swarms. Command autonomous operations. Scale without friction</span>. Operators focus on optimization. Agents handle execution. That's competitive advantage.
+              That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operator-led companies scaling autonomous operations</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operators building agent swarm infrastructure</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Tech founders with operational scale challenges</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Companies ready for 100X operational efficiency</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Operator-led companies deploying AI agents on real workflows</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams whose automations break from hallucinations and drift</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founders burning tokens on unreliable, ungrounded AI</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Businesses ready to make their agents dependable</p>
               </div>
             </div>
           </div>
@@ -94,10 +94,10 @@ export function AboutSection() {
               What We Build
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Workspace Types
+              Knowledge System Types
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl">
-              Every organization has different operational needs. We build three types of agentic workspaces — each optimized for different contexts, budgets, and ownership models.
+              Every organization grounds its agents differently. We build three layers of the Knowledge System — each optimized for different contexts, tool stacks, and ownership models.
             </p>
           </div>
 

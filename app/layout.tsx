@@ -16,23 +16,23 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'AI Agentship — AI-Native Project Management for AI Agents',
+  title: 'AI Agentship — Knowledge Systems for Agent Operations',
   description:
-    'The AI-Native project management layer where AI agents and humans plan, execute, and track work together. Structured knowledge, agentic workflows, and orchestration for operator-led AI-Native companies.',
+    'We build the knowledge layer between AI agents and your tools. Stop hallucinations, token waste, and broken automations. We structure your AOPs and rules into a secure Knowledge System that turns raw AI into reliable Operator Agents.',
   keywords: [
-    'AI-native project management',
-    'project management for AI agents',
-    'agentic infrastructure',
-    'agent orchestration',
-    'AI workspaces',
-    'AI agents',
-    'operational intelligence',
+    'knowledge systems for AI agents',
+    'agent operations',
+    'AOPs',
+    'agent grounding',
+    'stop AI hallucinations',
+    'operator agents',
     'MCP systems',
+    'reliable AI automation',
   ],
   openGraph: {
-    title: 'AI Agentship — AI-Native Project Management for AI Agents',
+    title: 'AI Agentship — Knowledge Systems for Agent Operations',
     description:
-      'The project management layer built for agents and humans. Plan, execute, and orchestrate agentic work at 100X speed with AI Agentship.',
+      'The knowledge layer between AI agents and your tools. We structure your AOPs and rules into a secure Knowledge System that turns raw AI into reliable Operator Agents.',
     type: 'website',
   },
   generator: 'v0.app',
