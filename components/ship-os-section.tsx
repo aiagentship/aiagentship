@@ -5,68 +5,68 @@ const MODULES = [
     icon: Brain,
     name: "Brain",
     os: "Knowledge OS",
-    tagline: "Your team finds answers in seconds, not hours",
-    points: ["Company knowledge base", "Searchable docs & SOPs", "Tribal knowledge captured"],
+    tagline: "Agents read from structured knowledge before they act",
+    points: ["AOPs & business rules", "Decision trees & logic", "Grounding layer"],
   },
   {
     icon: MessagesSquare,
     name: "Portal",
-    os: "Client OS",
-    tagline: "Clients stop asking 'what's the status?'",
-    points: ["Client-facing AI portal", "Automated updates & Q&A", "Live status visibility"],
+    os: "Visibility Layer",
+    tagline: "Full visibility into what agents know and do",
+    points: ["Agent decision logs", "Audit trails & compliance", "Real-time monitoring"],
   },
   {
     icon: Workflow,
     name: "Flow",
-    os: "Delivery OS",
-    tagline: "Delivery runs itself",
-    points: ["Project coordination", "Workflow automation", "Blocker surfacing agents"],
+    os: "Operations Layer",
+    tagline: "Orchestrate agents reliably across tools",
+    points: ["Tool integration", "Workflow automation", "Grounded execution"],
   },
   {
     icon: TrendingUp,
     name: "Rev",
-    os: "Revenue OS",
-    tagline: "Revenue operations on autopilot",
-    points: ["Sales pipeline", "Reporting & forecasts", "Automated rev ops"],
+    os: "Specialized Systems",
+    tagline: "Custom knowledge systems for complex operations",
+    points: ["Domain-specific schemas", "Advanced retrieval", "Multi-agent coordination"],
   },
 ]
 
 const STEPS = [
   {
     step: "01",
-    title: "Audit & Architect",
-    description: "We map your agency's operations, tools, and workflows — then design the Project OS architecture around how you actually work.",
+    title: "Audit & Structure",
+    description: "We map your operations and rules — then structure them into a Knowledge System that governs how your agents operate reliably.",
   },
   {
     step: "02",
-    title: "Build & Deploy",
-    description: "We ship your modules — Brain, Portal, Flow, Rev — wired into your existing stack with production-grade agentic infrastructure.",
+    title: "Build & Connect",
+    description: "We deploy the Knowledge System into your agent infrastructure — wired into your tools with production-grade grounding and governance.",
   },
   {
     step: "03",
-    title: "Operate & Evolve",
-    description: "Your OS runs your agency. We continuously optimize agents, expand coverage, and scale the system as you grow.",
+    title: "Operate & Optimize",
+    description: "Your agents run on the Knowledge System. We continuously optimize coverage, expand tool access, and evolve the system as you scale.",
   },
 ]
 
 const WORKFLOW_TIERS = [
   {
-    name: "Company OS",
-    description: "Your company's brain, encoded for AI agents",
-    details: "Knowledge Architecture, AOPs, Decision Trees, and Organizational Memory System for your agents to execute autonomously",
-    outcome: "Structured intelligence for agent operations",
+    name: "Knowledge Layer",
+    description: "AOPs and business rules grounding your agents",
+    details: "Structured Knowledge Architecture, Decision Trees, Business Rules, and Organizational Memory that agents read before acting",
+    outcome: "Grounded, rule-based agent operations",
   },
   {
-    name: "Workspace OS",
-    description: "Your operational workspace for humans and AI agents",
-    details: "Complete workspace infrastructure with Project Management, Client Portal, Team Collaboration, and integrated Dashboards",
-    outcome: "Unified operations center",
+    name: "Agent-Tool Gateway",
+    description: "The layer between agents and your tools",
+    details: "Governance layer managing what agents can access and do, with audit trails and compliance logging across all integrations",
+    outcome: "Controlled, auditable agent execution",
   },
   {
-    name: "Workflow OS",
-    description: "Your agentic operations integrated with agent swarms",
-    details: "Agent Swarm Deployment, 100+ integrations, Workflow Automation, and continuous Agent Orchestration",
-    outcome: "Autonomous operations at scale",
+    name: "Custom Systems",
+    description: "Specialized knowledge infrastructure for your domain",
+    details: "Proprietary schemas, advanced retrieval, multi-agent coordination, and white-label customization built for your operations",
+    outcome: "Autonomous operations at machine scale",
   },
 ]
 
@@ -76,14 +76,14 @@ export function ShipOsSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-16">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
-            How We Operate
+          <p className="text-xs font-mono tracking-widest uppercase text-accent font-semibold">
+            How We Build Knowledge Systems
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Project OS
+            Knowledge Systems for Agent Operations
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We operate our entire business using Project OS—and we build it directly into your projects. Brain handles knowledge. Portal handles clients. Flow automates delivery. Rev runs revenue operations. This is how we run. This is how clients access our services.
+            We structure knowledge systems for our own operations—and we build them directly into your agent infrastructure. Brain handles knowledge grounding. Portal handles client visibility. Flow automates operations. Rev runs revenue agents. This is how we run. This is how your agents operate reliably.
           </p>
         </div>
 
@@ -173,7 +173,7 @@ export function ShipOsSection() {
         {/* CTA */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-hairline rounded-sm bg-card p-8">
           <div className="max-w-xl">
-                <h3 className="text-xl font-semibold text-foreground">Ready to build Project OS into your projects?</h3>
+                <h3 className="text-xl font-semibold text-foreground">Ready to build Knowledge Systems into your agents?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
               Talk to our AI agent about which modules your agency needs first.
             </p>

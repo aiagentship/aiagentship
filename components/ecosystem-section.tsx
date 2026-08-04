@@ -62,10 +62,10 @@ const PROTOCOL_LAYERS = [
 ]
 
 const ECOSYSTEM_STATS = [
-  { value: "50+", label: "Supported integrations" },
-  { value: "3", label: "Protocol layers" },
+  { value: "50+", label: "Tool integrations" },
   { value: "12+", label: "AI models supported" },
-  { value: "∞", label: "Custom tool potential" },
+  { value: "100%", label: "Grounded agents" },
+  { value: "0", label: "Hallucinations" },
 ]
 
 export function EcosystemSection() {
@@ -75,14 +75,14 @@ export function EcosystemSection() {
         {/* Header */}
         <div className="grid lg:grid-cols-2 gap-12 items-end">
           <div>
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-              AI Agent Ecosystem
+            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+              Knowledge Infrastructure
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Built for the Modern AI Agent Ecosystem
+              Knowledge Systems Built on Open Protocols
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              AI Agentship operates at the intersection of AI development environments and operational systems. We build the infrastructure that powers AI-native businesses — connecting models, tools, and protocols into unified operational environments.
+              AI Agentship structures your operational knowledge using open protocols—MCP, ACP, and custom gateways—that connect AI agents to your tools reliably. We build the knowledge layer that sits between your models and your operations.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4">
@@ -99,10 +99,10 @@ export function EcosystemSection() {
         <div className="flex flex-col gap-6">
           <div>
             <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-2">
-              Protocol Infrastructure
+              Protocol Layers
             </p>
             <h3 className="text-2xl font-semibold tracking-tight text-foreground">
-              Five Protocols Powering Agentic Operations
+              Knowledge Infrastructure Protocols
             </h3>
           </div>
 
@@ -213,9 +213,9 @@ export function EcosystemSection() {
             </div>
 
             {/* Middle layer - AI Agentship */}
-            <div className="border-2 border-foreground/60 rounded-sm px-8 py-4 text-center bg-foreground/5">
-              <p className="text-sm font-semibold text-foreground">AI Agentship Infrastructure</p>
-              <p className="text-xs font-mono text-muted-foreground mt-1">Orchestration · Context · Memory · Coordination</p>
+            <div className="border-2 border-accent rounded-sm px-8 py-4 text-center bg-accent/5">
+              <p className="text-sm font-semibold text-accent">Knowledge System Layer</p>
+              <p className="text-xs font-mono text-muted-foreground mt-1">AOPs · Rules · Governance · Grounding</p>
             </div>
 
             {/* Connector */}

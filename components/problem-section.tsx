@@ -1,35 +1,35 @@
 const PAIN_POINTS = [
   {
-    label: "Operators spend 80% coordinating",
-    detail: "Manual workflow orchestration consumes all your operator bandwidth. Lead routing, ticket triage, customer coordination.",
+    label: "Agents hallucinate on your workflows",
+    detail: "Raw AI makes ungrounded decisions. It fabricates data. It takes actions not authorized by your rules. Your automations produce garbage.",
   },
   {
-    label: "Operations have no 24/7 execution",
-    detail: "Leads cool off overnight. Tickets escalate while your team sleeps. Revenue opportunities missed continuously.",
+    label: "Token waste on guessing",
+    detail: "Your agents burn through tokens because they have no grounding. They re-read context, second-guess themselves, and waste compute on uncertainty.",
   },
   {
-    label: "Agent swarms aren't orchestrated",
-    detail: "You have tools and systems but no unified command center. No intelligent orchestration. No coordinated execution.",
+    label: "Broken automations break trust",
+    detail: "One hallucinated action breaks your entire workflow. Customers get wrong data. Orders ship wrong. Your team manually fixes every failure.",
   },
   {
-    label: "Growth multiplies manual work",
-    detail: "2X operations load means 2X operator time. Manual processes don't scale. Your operators become bottlenecks.",
+    label: "No visibility into agent decisions",
+    detail: "Why did the agent do that? You have no audit trail. No decision log. No way to understand or control agent behavior.",
   },
   {
-    label: "Knowledge stays in operator heads",
-    detail: "Business rules, decision trees, workflows aren't captured. Scaling requires cloning your best operators.",
+    label: "Rules drift over time",
+    detail: "Your AOPs and business rules live in code or in operator heads. They drift. Agents operate on stale logic. Compliance breaks.",
   },
   {
-    label: "Tools execute in silos",
-    detail: "Your systems don't talk to each other. No intelligent data flow. Everything requires manual handoff.",
+    label: "Tool access is uncontrolled",
+    detail: "Agents can access any tool, any data. No governance. No access control. Major security and compliance risk.",
   },
   {
-    label: "Competitors have automated operations",
-    detail: "Some run everything on orchestrated agent swarms. 24/7 autonomous execution. You're still manual.",
+    label: "Building knowledge systems is hard",
+    detail: "Structuring AOPs, rules, and decision trees takes months. You need custom code. It's fragile. Updates break things.",
   },
   {
-    label: "Scaling adds coordination chaos",
-    detail: "Each new tool adds complexity. Each new workflow needs manual orchestration. Management overhead explodes.",
+    label: "Scaling multiplies the problem",
+    detail: "Each new workflow, each new tool, each new agent multiplies hallucinations and token waste. Your costs explode faster than your savings.",
   },
 ]
 
@@ -40,14 +40,14 @@ export function ProblemSection() {
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="max-w-2xl mb-16">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             The Reality
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            You're Manually Orchestrating What Should Run Autonomously
+            Raw AI Breaks on Real Workflows
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Operators spend 80% of their time coordinating manual workflows. Lead qualification, ticket routing, onboarding, invoicing—all manual. Your best operators are stuck executing instead of optimizing. An AI-Native Company runs on orchestrated agent swarms. Not replacing your team—amplifying them. Agent swarms handle execution. Your operators drive strategy and optimization.
+            You deployed agents to automate your workflows. They hallucinate. They waste tokens. They make ungrounded decisions that break your automations. Your team spends more time fixing AI failures than they saved on automation. The model is fine—it was never the problem. The missing knowledge layer was.
           </p>
         </div>
 
@@ -72,40 +72,40 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Speed Comparison
+            Agent Reliability Comparison
           </p>
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-medium text-foreground/60">Traditional Operations</p>
+              <p className="text-xs font-medium text-foreground/60">Raw AI Agents</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-32 h-1.5 bg-foreground/20 rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Lead routing: hours</span>
+                  <div className="w-40 h-1.5 bg-red-500/30 rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Hallucination rate: high</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-40 h-1.5 bg-foreground/20 rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Data sync: days</span>
+                  <div className="w-36 h-1.5 bg-red-500/30 rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Token waste: 60%+</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-36 h-1.5 bg-foreground/20 rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Issue resolution: hours</span>
+                  <div className="w-32 h-1.5 bg-red-500/30 rounded-full"></div>
+                  <span className="text-xs text-muted-foreground">Broken automations: frequent</span>
                 </div>
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-medium text-accent">Agentic Operations</p>
+              <p className="text-xs font-medium text-accent">Knowledge-Grounded Agents</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Lead routing: milliseconds</span>
+                  <span className="text-xs text-muted-foreground">Hallucination rate: near zero</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Data sync: real-time</span>
+                  <span className="text-xs text-muted-foreground">Token efficiency: 10X+</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Issue resolution: instant</span>
+                  <span className="text-xs text-muted-foreground">Reliable operations: 24/7</span>
                 </div>
               </div>
             </div>

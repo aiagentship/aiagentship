@@ -86,16 +86,16 @@ export function DepartmentsSection() {
         {/* Header */}
         <div className="max-w-2xl mb-12 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            Departments
+            Use Cases
           </p>
           <p className="text-sm text-accent font-semibold mb-4">
-            Project Management for Agents and Humans
+            Knowledge Systems for Agent Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
-            Agentic Projects for <span className="text-accent">Every Department</span>
+            Knowledge Layers for <span className="text-accent">Every Operation</span>
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every department runs on rule-based, repetitive workflows. We build the Project OS into each one—so agents and humans plan, execute, and track work together across 12 core organizational functions.
+            Every department runs on rules and procedures. We structure those rules into Knowledge Systems that govern how your agents operate—so they stay grounded, compliant, and effective across 12 core organizational functions.
           </p>
         </div>
 
@@ -181,17 +181,17 @@ export function DepartmentsSection() {
         {/* Summary statement */}
         <div className="border-l-2 border-accent pl-6 py-4 mb-12 max-w-3xl mx-auto">
           <p className="text-sm text-foreground font-medium mb-2">
-            Every department, one Project OS. All work agentic.
+            Every operation needs grounding. Every agent needs knowledge.
           </p>
           <p className="text-sm text-muted-foreground">
-            Every project runs on orchestrated agent swarms—from strategic decisions to day-to-day execution—with agents and humans working the same plan. No manual handoffs. No operational bottlenecks. Just autonomous projects at scale.
+            Your agents operate reliably when they read from a structured Knowledge System before they act—grounded in your rules, compliant with your policies, aligned with your operational reality. That's how you turn raw AI into trusted Operator Agents across every function.
           </p>
         </div>
 
         {/* Bottom CTA */}
         <div className="text-center">
           <p className="text-sm text-muted-foreground mb-6">
-            Start with one department&apos;s projects. Scale to the entire organization.
+            Start with one operation. Build knowledge systems for all of them.
           </p>
           <a
             href="https://whop.com/joined/ai-agentship-com/"

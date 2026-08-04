@@ -2,44 +2,44 @@ const CASE_STUDIES = [
   {
     client: "Full-Service Marketing Agency",
     size: "28 employees",
-    challenge: "Delivery coordination across 40+ active clients required daily manual status syncs. Team spending 15+ hours/week on operational overhead.",
-    solution: "Built an AI operational command center with automated delivery tracking, client update agents, and a conversational status interface.",
+    challenge: "AI agents deployed for delivery coordination were hallucinating—wrong client names, incorrect status updates, accessing unauthorized data. Manual fixes burned more time than automation saved.",
+    solution: "Built a Knowledge System encoding their operational rules and data access policies. Agents now read from the knowledge layer before every action—no hallucinations, full governance.",
     results: [
-      { metric: "68%", label: "Reduction in coordination time" },
-      { metric: "40+", label: "Client workflows automated" },
-      { metric: "3 hrs", label: "Weekly meetings eliminated" },
+      { metric: "100%", label: "Hallucinations eliminated" },
+      { metric: "15 hrs", label: "Weekly time freed (operations)" },
+      { metric: "Zero", label: "Manual agent intervention" },
     ],
     industry: "Marketing Agency",
-    modules: ["Flow", "Portal"],
-    moduleLabel: "Full Project OS",
+    modules: ["Brain", "Gateway"],
+    moduleLabel: "Knowledge System",
   },
   {
     client: "Creative Production Studio",
     size: "15 employees",
-    challenge: "Onboarding new clients took 2+ weeks. SOPs were scattered across Notion, Google Drive, and team memory — inconsistently applied.",
-    solution: "Deployed an AI knowledge and SOP infrastructure with conversational onboarding agents and automated workflow initialization.",
+    challenge: "Agents used for onboarding were applying inconsistent rules. Some onboarding workflows skipped compliance steps. No visibility into why agents made certain decisions.",
+    solution: "Structured all onboarding rules and compliance requirements into a Knowledge System. Agents now execute from structured decision trees with full audit trails.",
     results: [
-      { metric: "4 days", label: "Client onboarding (from 14)" },
-      { metric: "100%", label: "SOP compliance achieved" },
-      { metric: "Zero", label: "Manual onboarding handoffs" },
+      { metric: "100%", label: "Compliance on every execution" },
+      { metric: "3x", label: "Faster onboarding" },
+      { metric: "Full", label: "Audit trail + traceability" },
     ],
     industry: "Creative Agency",
-    modules: ["Brain"],
-    moduleLabel: "Brain Module",
+    modules: ["Brain", "Audit"],
+    moduleLabel: "Knowledge System",
   },
   {
     client: "AI-Native Consulting Firm",
     size: "12 employees",
-    challenge: "Technical founders spending 30% of time on internal operational tasks. No unified system connecting their AI tooling to business operations.",
-    solution: "Architected a full MCP/ACP infrastructure connecting Claude Code, Cursor, and internal systems to a unified agentic operational layer.",
+    challenge: "Agents using Claude Code were making unauthorized changes to client systems. Token costs were high due to constant context re-reading and hallucination recovery.",
+    solution: "Built a proprietary Knowledge System with strict governance rules. Agents read their authorization boundaries and required data access patterns before every operation.",
     results: [
-      { metric: "30%", label: "Engineering time reclaimed" },
-      { metric: "8 agents", label: "Active operational agents" },
-      { metric: "2 wks", label: "Implementation timeline" },
+      { metric: "10x", label: "Token efficiency gain" },
+      { metric: "Zero", label: "Unauthorized operations" },
+      { metric: "98%", label: "First-execution success rate" },
     ],
     industry: "AI Consulting",
-    modules: ["Brain", "Portal", "Flow", "Rev"],
-    moduleLabel: "Full Project OS",
+    modules: ["Brain", "Gateway", "Audit"],
+    moduleLabel: "Custom Knowledge System",
   },
 ]
 
@@ -49,11 +49,11 @@ export function CaseStudiesSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
               Case Studies
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Operational Intelligence in Practice
+              Knowledge Systems in Practice
             </h2>
           </div>
         </div>

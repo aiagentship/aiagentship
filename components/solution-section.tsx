@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Company Brain—Operational Knowledge",
-    description: "Structured decision trees. Business rules. Workflows. Everything your agent swarm needs to execute independently and intelligently.",
+    title: "Structured AOPs & Rules",
+    description: "We encode your Agentic Operating Procedures and business rules into a machine-readable knowledge base. No ambiguity. No interpretation. Pure grounding.",
   },
   {
-    title: "Project OS—Orchestration Layer",
-    description: "Coordinate your agent swarm across CRM, database, email, Slack. Agents execute workflows 24/7 autonomously. No manual orchestration needed.",
+    title: "Agent-Tool Gateway",
+    description: "Every agent call to your tools goes through the knowledge layer. It governs what agents can do, validates decisions, and prevents hallucinated actions.",
   },
   {
-    title: "Swarm Coordination",
-    description: "Multiple agents working together at machine speed. Data flows intelligently. Workflows execute in parallel. Everything synchronized.",
+    title: "Zero Hallucinations",
+    description: "Agents read from the knowledge system before they act. Every decision is rule-grounded. Every action is authorized. No fabrication.",
   },
   {
-    title: "Autonomous 24/7 Operations",
-    description: "Agent swarms never sleep. Leads routed instantly. Workflows execute continuously. Operators freed to optimize and scale.",
+    title: "100% Token Efficiency",
+    description: "No context re-reading. No uncertainty loops. Agents know what to do before they think. 10X token savings. Reliable operations at machine speed.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Project Management Built for Agents and Humans
+                The Knowledge System: Grounding AI in Your Reality
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                The Company Brain gives your agent swarm the knowledge and workflows they need. The Project OS becomes the shared project management layer we build into your projects—agents and humans plan, execute, and track the same work 24/7 across integrated systems. Sales agents qualify leads. Support agents resolve tickets. Operations agents manage workflows. Finance agents process invoices. All autonomous, all visible. Your operators focus on strategy and optimization. That's an AI-Native Company.
+                We structure your AOPs, rules, and decision trees into a Knowledge System that sits between your agents and your tools. Your agents read from it before every action—no hallucinations, no guessing, no drift. They access CRM, database, email, and Slack through this grounded layer. Sales agents qualify leads reliably. Support agents resolve tickets without errors. Operations agents execute flawlessly. All rule-based. All auditable. That's reliable agent operations.
               </p>
             </div>
 
@@ -75,7 +75,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Agentic Department — Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">Knowledge System Architecture</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -85,9 +85,9 @@ export function SolutionSection() {
 
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
-                <div className="border-2 border-foreground/80 rounded-sm px-6 py-3 text-sm font-semibold text-foreground bg-foreground/5 text-center">
-                  AI Agents + Workflows
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">AOPs · Job Skills · Integration Layer</div>
+                <div className="border-2 border-accent rounded-sm px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
+                  Knowledge System
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">AOPs · Rules · Decision Trees · Governance</div>
                 </div>
 
                 {/* Connector lines */}
@@ -112,20 +112,20 @@ export function SolutionSection() {
                 {/* Output row */}
                 <div className="flex items-center gap-3 w-full">
                   <div className="h-px flex-1 bg-hairline" />
-                  <span className="text-xs font-mono text-muted-foreground">delivers</span>
+                  <span className="text-xs font-mono text-muted-foreground">enables</span>
                   <div className="h-px flex-1 bg-hairline" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Recruitment Agents",
-                    "Onboarding Workflows",
-                    "Compliance Automation",
-                    "Learning Agents",
+                    "Reliable Agents",
+                    "Zero Hallucinations",
+                    "Grounded Decisions",
+                    "Auditable Operations",
                   ].map((output) => (
                     <div
                       key={output}
-                      className="border border-foreground/20 rounded-[3px] px-3 py-2 text-xs text-foreground/70 text-center bg-foreground/5"
+                      className="border border-accent/20 rounded-[3px] px-3 py-2 text-xs text-accent/70 text-center bg-accent/5"
                     >
                       {output}
                     </div>
@@ -135,7 +135,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-xs text-muted-foreground text-center font-mono">
-              Systems integrated. Workflows agentic. People focused on strategy.
+              Knowledge layer governs all agent actions. Reliable operations run 24/7.
             </p>
           </div>
         </div>

@@ -1,44 +1,44 @@
 const INSIGHTS = [
   {
-    category: "Operational AI",
-    title: "Why Most AI Automations Fail at Scale",
-    excerpt: "The problem isn't the AI model — it's the lack of an operational layer beneath it. Here's what changes when you build systems instead of shortcuts.",
+    category: "Knowledge Systems",
+    title: "Why AI Agents Hallucinate: The Missing Grounding Layer",
+    excerpt: "The problem isn't the model — it's the lack of grounding. Discover why agents fail without Knowledge Systems and how to build the grounding layer that stops hallucinations.",
     readTime: "6 min read",
     date: "May 2025",
   },
   {
-    category: "Agentic Infrastructure",
-    title: "MCP Systems: The Missing Layer in AI-Native Operations",
-    excerpt: "Model Context Protocol is the nervous system of agentic infrastructure. We explain what it is, why it matters, and how to actually build it.",
+    category: "Agent Reliability",
+    title: "From Raw AI to Grounded Operations: Building Trust in Agent Decisions",
+    excerpt: "Learn how Knowledge Systems transform unreliable agents into trustworthy operators. AOPs, decision trees, and audit trails that ensure every agent action is grounded.",
     readTime: "8 min read",
     date: "May 2025",
   },
   {
-    category: "AI Workspaces",
-    title: "Building a Conversational Operational Interface for Your Agency",
-    excerpt: "A step-by-step breakdown of how we architect the conversational layer that lets teams interact with their entire operational stack through natural language.",
+    category: "Token Efficiency",
+    title: "10X Token Savings: How Knowledge Systems Cut Agent Costs",
+    excerpt: "Agents waste tokens guessing without grounding. Discover how structured Knowledge Systems cut token costs by 90% while improving reliability.",
+    readTime: "7 min read",
+    date: "Apr 2025",
+  },
+  {
+    category: "Compliance & Audit",
+    title: "Auditable Agent Operations: Knowledge Systems as Compliance Infrastructure",
+    excerpt: "Every agent action tracked. Every decision logged. How Knowledge Systems provide the audit trail your regulated operations require.",
     readTime: "10 min read",
     date: "Apr 2025",
   },
   {
-    category: "Agent Orchestration",
-    title: "Multi-Agent Coordination in Production: What We've Learned",
-    excerpt: "Running multiple AI agents across complex operational workflows requires more than prompting. Here's the coordination architecture we've developed.",
-    readTime: "12 min read",
-    date: "Apr 2025",
-  },
-  {
-    category: "AI Dev Environments",
-    title: "Cursor, Windsurf, Claude Code — Choosing the Right Agentic IDE Stack",
-    excerpt: "A practical comparison of the current AI-native development environment ecosystem, and how we configure them for agentic operational workflows.",
-    readTime: "7 min read",
+    category: "MCP & Governance",
+    title: "MCP for Agent Governance: Controlled Tool Access Through Knowledge Layers",
+    excerpt: "Model Context Protocol connects agents to tools. Knowledge Systems govern what they can do. How to architect secure, compliant agent access.",
+    readTime: "9 min read",
     date: "Mar 2025",
   },
   {
-    category: "Operational Intelligence",
-    title: "The Agentic Era Business Model: Operators vs. Builders",
-    excerpt: "As AI agents take over operational execution, the new competitive advantage is operational intelligence infrastructure — not just AI access.",
-    readTime: "5 min read",
+    category: "Operational AI",
+    title: "The Knowledge-Grounded Agent: Operating at Machine Scale",
+    excerpt: "Reliable operations at scale require grounded agents. Learn how Knowledge Systems enable 24/7 autonomous operations across your entire business.",
+    readTime: "12 min read",
     date: "Mar 2025",
   },
 ]
@@ -48,7 +48,7 @@ const SOCIAL_LINKS = [
     label: "X / Twitter",
     handle: "@aiagentship",
     href: "https://x.com/aiagentship",
-    description: "Building in public. AI systems, agentic workflows, operational architecture.",
+    description: "Knowledge Systems, grounded agents, and reliable operations. Building in public.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M12.6 2h2.4L9.6 7.8 15.6 14h-3.7L8.2 9.8 4 14H1.6l5.8-6.2L1.6 2h3.8l3.4 4.5L12.6 2Zm-.9 10.8h1.3L4.4 3.3H3L11.7 12.8Z" />
@@ -59,7 +59,7 @@ const SOCIAL_LINKS = [
     label: "LinkedIn",
     handle: "AI Agentship",
     href: "https://linkedin.com/company/aiagentship",
-    description: "Operational AI insights and company updates.",
+    description: "Knowledge system architectures and agent operations insights.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M3.3 5.4H1V14h2.3V5.4ZM2.1 4.3a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6ZM15 14h-2.3V9.8c0-.9 0-2-1.3-2-1.3 0-1.5 1-1.5 2V14H7.7V5.4H10v1.2h0a2.6 2.6 0 0 1 2.4-1.3c2.5 0 3 1.7 3 3.8V14Z" />
@@ -70,7 +70,7 @@ const SOCIAL_LINKS = [
     label: "GitHub",
     handle: "aiagentship",
     href: "https://github.com/aiagentship",
-    description: "Open-source operational tooling and agent libraries.",
+    description: "Knowledge system SDKs, MCP servers, and agent frameworks.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M8 1.3A6.7 6.7 0 0 0 1.3 8c0 3 1.9 5.4 4.5 6.3.3.1.4-.2.4-.3v-1.1C4.5 13.3 4 12 4 12c-.3-.7-.7-.9-.7-.9-.6-.4 0-.4 0-.4.6 0 1 .7 1 .7.6 1 1.5.7 1.9.5 0-.4.2-.7.4-.8-1.4-.2-2.9-.7-2.9-3.1 0-.7.2-1.2.6-1.7 0-.1-.3-.8.1-1.6 0 0 .5-.2 1.7.6a5.9 5.9 0 0 1 3.1 0c1.1-.8 1.6-.6 1.6-.6.4.8.1 1.5.1 1.6.4.5.6 1 .6 1.7 0 2.4-1.5 2.9-2.9 3.1.2.2.4.6.4 1.2v1.8c0 .2.1.4.4.3A6.7 6.7 0 0 0 8 1.3Z" />
@@ -81,7 +81,7 @@ const SOCIAL_LINKS = [
     label: "YouTube",
     handle: "AI Agentship",
     href: "https://youtube.com/@aiagentship",
-    description: "System walkthroughs and agentic workspace deep-dives.",
+    description: "Knowledge system architecture and grounded agent operations.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M15.3 4.5a1.9 1.9 0 0 0-1.3-1.3C12.7 3 8 3 8 3s-4.7 0-6 .2A1.9 1.9 0 0 0 .7 4.5 19.5 19.5 0 0 0 .5 8c0 1.2.1 2.4.2 3.5A1.9 1.9 0 0 0 2 12.8C3.3 13 8 13 8 13s4.7 0 6-.2a1.9 1.9 0 0 0 1.3-1.3c.1-1.1.2-2.3.2-3.5 0-1.2-.1-2.4-.2-3.5ZM6.4 10.1V5.9L10.3 8l-3.9 2.1Z" />
@@ -107,36 +107,40 @@ const TECH_STACK = [
 
 const FAQS = [
   {
-    q: "What is an AI operational workspace?",
-    a: "An AI operational workspace is a unified environment where your team and AI agents work together. It combines your existing tools, adds a conversational interface, and installs AI agents that coordinate, route, and execute operational tasks — giving you full visibility and intelligence across your operations.",
+    q: "What is a Knowledge System?",
+    a: "A Knowledge System is the layer that sits between your AI agents and your tools. It contains your AOPs, business rules, and decision trees encoded in a machine-readable format. Agents read from the Knowledge System before every action — so they stay grounded, compliant, and reliable.",
   },
   {
-    q: "How do AI agents integrate into operations?",
-    a: "We build agents that connect to your existing tools via MCP, ACP, and custom API integrations. These agents operate as active participants in your workflows — routing tasks, surfacing blockers, updating records, and communicating updates — without requiring your team to change how they work.",
+    q: "Why do agents hallucinate?",
+    a: "Raw AI agents hallucinate because they have no grounding. They guess at rules, make up data, and take actions that aren't authorized. A Knowledge System solves this by giving agents the ground truth about your operations before they act.",
+  },
+  {
+    q: "How much does this cost compared to raw AI?",
+    a: "Knowledge Systems save money. You get 10X token efficiency (agents don't waste tokens guessing), zero wasted time fixing hallucinated actions, and reliable first-execution success rates. The infrastructure investment pays back in weeks, not months.",
   },
   {
     q: "What kinds of businesses do you work with?",
-    a: "Primarily agencies (marketing, creative, web, SEO, video, development), consulting firms, and AI-native startups. We specialize in operationally complex service businesses with 5–100 employees that are ready to build AI-native infrastructure.",
+    a: "Primarily agencies (marketing, creative, web, SEO, development), consulting firms, and AI-native startups. We specialize in operationally complex service businesses with 5–100 employees that deploy agents and need them to be reliable.",
   },
   {
-    q: "What is MCP/ACP/UCP infrastructure?",
-    a: "MCP (Model Context Protocol) connects AI agents to your data and tools. ACP (Agent Communication Protocol) enables multi-agent coordination. UCP (Unified Context Protocol) maintains persistent memory and context across sessions. Together, they form the communication and intelligence backbone of your agentic operational system.",
+    q: "How do you structure AOPs into a Knowledge System?",
+    a: "We audit your operations, document every rule and decision tree, and structure them into schemas that agents can query. The Knowledge System becomes your single source of truth for how work should be done — and agents enforce it automatically.",
   },
   {
-    q: "Can AI Agentship integrate with existing tools?",
-    a: "Yes — this is core to what we do. We add an intelligent layer on top of your current stack (Notion, ClickUp, Slack, Airtable, Google Workspace, CRMs, etc.). We don't replace your tools. We make them AI-native.",
+    q: "Can you integrate with our existing tools?",
+    a: "Yes — this is core to what we do. We add the Knowledge System layer on top of your current stack (Notion, ClickUp, Slack, Airtable, CRMs, databases, etc.) via MCP and API gateways. We don't replace your tools. We govern access to them.",
   },
   {
-    q: "Do you support AI-native development environments?",
-    a: "Absolutely. We set up and configure agentic development environments using Cursor, Windsurf, Claude Code, Zed, VS Code, and other AI-native IDEs. We build the MCP systems and custom tooling that connect these environments to your operational systems.",
+    q: "Do agents need compliance auditing?",
+    a: "Absolutely — especially for regulated industries. Every agent decision is logged and traceable to your business rules. The Knowledge System becomes your compliance infrastructure.",
   },
   {
     q: "How long does implementation take?",
-    a: "A full AI operational system typically takes 3–6 weeks end-to-end — from audit to deployment. Simple conversational workspace setups can be operational in 1–2 weeks. We scope every engagement specifically to your needs.",
+    a: "Foundation Knowledge Systems typically take 3–5 weeks end-to-end — from audit to deployment. We scope every engagement specifically to your operations and agent complexity.",
   },
   {
-    q: "Do you provide ongoing support?",
-    a: "Yes. We offer optimization and scaling engagements post-deployment. As your operations evolve and your AI tooling ecosystem expands, we extend and refine your systems continuously.",
+    q: "Do you provide ongoing optimization?",
+    a: "Yes. We offer post-deployment optimization and scaling engagements. As your operations evolve and agents take on new functions, we expand and refine your Knowledge System continuously.",
   },
 ]
 
@@ -146,9 +150,9 @@ export function InsightsSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Insights</p>
+            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Insights</p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Building in the Agentic Era
+              Building Knowledge Systems for Agents
             </h2>
           </div>
         </div>
@@ -185,12 +189,12 @@ export function SocialSection() {
     <section className="relative py-24 px-6 border-t border-hairline bg-surface/20">
       <div className="mx-auto max-w-7xl flex flex-col gap-10">
         <div className="max-w-xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Community</p>
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Community</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
-            Follow the Build
+            Follow the Journey
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We build in public. Follow the evolution of AI Agentship — operational systems, agentic infrastructure, and the tools we&apos;re building along the way.
+            We build Knowledge Systems in public. Follow how we architect grounded agents, deploy reliable operations, and scale agent infrastructure across real businesses.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -226,12 +230,12 @@ export function TechStackSection() {
     <section className="relative py-24 px-6 border-t border-hairline">
       <div className="mx-auto max-w-7xl flex flex-col gap-10">
         <div className="max-w-xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Tech Stack</p>
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Tech Stack</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
-            Powered by Modern AI Infrastructure
+            Built on Proven Foundations
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We build with the best tools in the AI and operational stack — connecting them into coherent systems that actually work.
+            We build Knowledge Systems on top of your existing stack — connecting it all through MCP, governance layers, and intelligent orchestration.
           </p>
         </div>
 

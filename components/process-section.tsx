@@ -1,44 +1,44 @@
 const STEPS = [
   {
     number: "01",
-    title: "Operational Audit",
-    description: "We map your current tool stack, workflow patterns, coordination costs, and AI readiness. A full operational diagnosis before we build anything.",
+    title: "Operations Audit",
+    description: "We map your current operations, rules, and workflows. We identify where agents hallucinate and what grounding they need to operate reliably.",
     duration: "1–2 days",
   },
   {
     number: "02",
-    title: "Workflow Mapping",
-    description: "Every operational workflow documented — from client intake to delivery. We identify fragmentation points, repetitive work, and AI leverage opportunities.",
-    duration: "2–3 days",
+    title: "Rules & AOPs Structuring",
+    description: "Every business rule, AOP, and decision tree documented and structured into a machine-readable knowledge base. The ground truth for agent operations.",
+    duration: "2–4 days",
   },
   {
     number: "03",
-    title: "AI System Architecture",
-    description: "We design your AI operational layer — which agents, which integrations, which memory systems, and how they all connect.",
+    title: "Knowledge System Design",
+    description: "We architect how your agents access knowledge — schemas, retrieval patterns, governance layers, and tool gateways.",
     duration: "3–5 days",
   },
   {
     number: "04",
-    title: "Workspace Setup",
-    description: "We build your conversational operational workspace — command center, AI dashboards, and the interfaces your team will use daily.",
-    duration: "5–7 days",
-  },
-  {
-    number: "05",
-    title: "Operational Integrations",
-    description: "Every tool in your stack — Notion, ClickUp, Slack, Airtable, CRMs — integrated into the AI operational layer.",
+    title: "Agent-Tool Connections",
+    description: "We wire your knowledge system between agents and tools through MCP, API gateways, or custom integrations with access control.",
     duration: "3–5 days",
   },
   {
+    number: "05",
+    title: "Compliance & Audit Setup",
+    description: "Full audit trails, compliance logging, and decision tracking so every agent action is grounded and traceable.",
+    duration: "2–3 days",
+  },
+  {
     number: "06",
-    title: "AI Workflow Deployment",
-    description: "All automations, agent workflows, and intelligence systems deployed to production. Your team begins operating AI-native.",
+    title: "Deployment & Testing",
+    description: "Knowledge system deployed to production with full monitoring. Agents test grounded decision-making before autonomous operation.",
     duration: "2–3 days",
   },
   {
     number: "07",
     title: "Optimization & Scaling",
-    description: "Ongoing system refinement based on real usage patterns. New workflows added as your operations evolve.",
+    description: "Ongoing system refinement based on real agent operations. Knowledge base expanded as your operations evolve.",
     duration: "Ongoing",
   },
 ]
@@ -48,14 +48,14 @@ export function ProcessSection() {
     <section className="relative py-24 px-6 border-t border-hairline bg-surface/20">
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="max-w-2xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How AI Agentship Works
+            How We Build Knowledge Systems
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            A structured, systems-first approach to building your AI operational infrastructure. No guesswork. No generic templates.
+            A structured approach to structuring your operations into grounded knowledge systems that make agents reliable. No guesswork. No generic templates.
           </p>
         </div>
 

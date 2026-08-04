@@ -79,11 +79,11 @@ export function ServicesSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
               Services
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Everything Your Business Needs to Go AI-Native
+              Everything You Need for Reliable Agent Operations
             </h2>
           </div>
           <a

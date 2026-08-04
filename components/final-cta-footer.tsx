@@ -10,10 +10,10 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Join the AI-Native Founders
+            Join Founders Building Knowledge Systems
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Scale your systems 100X faster. Get access to AI-Native playbook, MCP blueprints, agent workflows, and direct guidance. Learn how to build autonomous operations. Join AI-Native founders building AI-Native Companies.
+            Get access to Knowledge System architectures, MCP blueprints, grounded agent patterns, and direct guidance. Learn how to build reliable agent operations. Join founders deploying Knowledge Systems in production.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -49,8 +49,8 @@ export function FinalCTA() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-sm text-foreground font-medium">Behind-the-scenes of AI departments</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">See how I structure and operate my agents</p>
+                  <p className="text-sm text-foreground font-medium">Knowledge System architectures</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">See how I structure grounding for agents</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -60,8 +60,8 @@ export function FinalCTA() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-sm text-foreground font-medium">MCP workflow templates and blueprints</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">Copy-paste agentic workflows for your ops</p>
+                  <p className="text-sm text-foreground font-medium">MCP & governance blueprints</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Copy-paste grounded agent patterns</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -82,8 +82,8 @@ export function FinalCTA() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-sm text-foreground font-medium">Resources on building AI-Native operations</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">Everything you need to scale with agents</p>
+                  <p className="text-sm text-foreground font-medium">Resources on grounded agent operations</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">Everything you need to scale agents reliably</p>
                 </div>
               </div>
             </div>
@@ -92,11 +92,11 @@ export function FinalCTA() {
       </div>
 
       {/* Community benefits extended section */}
-      <div className="mt-16 border border-hairline rounded-sm bg-card p-8 text-center">
-        <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">Why This Matters</p>
-        <p className="text-lg text-foreground font-medium mb-2">Speed and scale are competitive advantages</p>
+      <div className="mt-16 border border-accent/20 rounded-sm bg-accent/[0.03] p-8 text-center">
+        <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Why This Matters</p>
+        <p className="text-lg text-foreground font-medium mb-2">Grounded agents at scale are the new competitive advantage</p>
         <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-          AI-Native Companies move 100X faster. I've built it. Now you get direct access to my systems, my playbook, and a community of AI-Native founders doing the same. We're all scaling with integrated agent architecture.
+          Reliable agent operations at scale require Knowledge Systems. I've built it. Now you get direct access to my architectures, my patterns, and a community of founders deploying grounded agents across their businesses. We're all scaling with trustworthy operations.
         </p>
       </div>
     </section>
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              AI-Native project management for AI agents and humans. Plan, execute, and orchestrate agentic work.
+              Knowledge Systems for agent operations. Grounded, reliable, and auditable. Build autonomous operations at scale.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -183,7 +183,7 @@ export function Footer() {
               </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              100X Speed · Multi-Agent Architecture · Agentic Scaling
+              Grounded Agents · Knowledge Systems · Reliable Operations at Scale
             </p>
           </div>
         </div>

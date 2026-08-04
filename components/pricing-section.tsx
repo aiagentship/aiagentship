@@ -2,46 +2,44 @@
 
 const PRICING_TIERS = [
   {
-    name: "Company OS",
-    layer: "Layer 01 — The Foundation",
-    description: "Your company's brain, encoded for AI agents",
+    name: "Foundation Knowledge System",
+    layer: "Layer 01 — Grounding",
+    description: "Structure your AOPs and rules into a secure, machine-readable knowledge base",
     features: [
-      "Knowledge Architecture (5 deliverables)",
-      "AOPs and Skills Files (up to 10 files)",
-      "Decision Trees (up to 15 trees)",
-      "Organizational Memory System",
-      "90-minute walkthrough session",
+      "Knowledge Architecture Design",
+      "AOPs & Decision Trees Structuring",
+      "Business Rules Encoding",
+      "Governance Framework Setup",
+      "90-minute handoff session",
     ],
     cta: "Book a Call",
     highlighted: false,
   },
   {
-    name: "Workspace OS",
-    layer: "Layer 02 — The Operations Layer",
-    description: "Your project management workspace, built for humans and AI agents",
+    name: "Agent-Tool Gateway",
+    layer: "Layer 02 — The Knowledge Layer",
+    description: "Connect your knowledge system between agents and tools with governance",
     features: [
-      "Core Workspace Structure",
-      "Project Management System",
-      "Client Portal",
-      "Team Collaboration System",
-      "Document Management",
-      "Dashboards & Reporting",
-      "2-hour training session",
+      "Knowledge Base Integration",
+      "MCP / API Gateway Setup",
+      "Access Control & Governance",
+      "Tool Integration (up to 8 tools)",
+      "Audit Trail & Compliance Logging",
+      "2-hour training & setup",
     ],
     cta: "Book a Call",
     highlighted: true,
   },
   {
-    name: "Workflow OS",
-    layer: "Layer 03 — The Orchestration Layer",
-    description: "Your agentic operations, integrated with AI agent swarms",
+    name: "Custom Knowledge Infrastructure",
+    layer: "Layer 03 — Specialized Systems",
+    description: "Build proprietary knowledge systems for complex, high-stakes operations",
     features: [
-      "Agent Swarm Deployment",
-      "100+ Tools Integrations",
-      "Workflow Automation (up to 15 workflows)",
-      "Agent Orchestration",
-      "Monitoring & Optimization",
-      "45 days of post-deployment support",
+      "Custom Schema Design",
+      "Advanced Retrieval Optimization",
+      "Multi-agent Coordination Layer",
+      "100+ Tool Integrations",
+      "60 days optimization & support",
     ],
     cta: "Book a Call",
     highlighted: false,
@@ -56,13 +54,13 @@ export function PricingSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            Build Your AI-Native Foundation
+            Build Reliable Agent Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Your Project Management Layer for Agents and Humans
+            Knowledge System Packages
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three stacked layers that turn your company into an AI-Native project management system. From structured knowledge to a shared workspace to full agent orchestration—where agents and humans plan, execute, and track work together.
+            Three layers of knowledge infrastructure—from structuring your AOPs to connecting agents to tools to building custom systems. Each layer grounds your agents deeper, making them more reliable and more autonomous.
           </p>
         </div>
 
@@ -139,7 +137,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            Every engagement is scoped to your operations. Company OS provides the brain. Workspace OS builds your project management center. Workflow OS orchestrates your agent swarms. Book a call to scope the layers you need.
+            Every engagement is scoped to your operations and agent complexity. Stack the layers you need—from foundational grounding to tool integration to custom systems. Book a call to find your path to reliable agents.
           </p>
         </div>
       </div>

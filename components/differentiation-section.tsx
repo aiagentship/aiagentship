@@ -1,38 +1,38 @@
 const COMPARISON_ROWS = [
   {
-    aspect: "What they deliver",
-    others: "Generic chatbots and disconnected automations",
-    us: "AI-native operational systems and agentic infrastructure",
+    aspect: "Agent Foundation",
+    others: "Raw AI models with prompt chains",
+    us: "Grounded agents with structured Knowledge Systems",
   },
   {
-    aspect: "Architecture",
-    others: "Shallow wrappers over existing AI APIs",
-    us: "Purpose-built MCP / ACP / UCP operational layers",
+    aspect: "Hallucination Problem",
+    others: "Accept hallucinations, build recovery workflows",
+    us: "Eliminate hallucinations with grounded rules",
   },
   {
-    aspect: "Integration depth",
-    others: "Random tool connections with no orchestration",
-    us: "Unified intelligent layer across your entire stack",
+    aspect: "Tool Access",
+    others: "Agents have open access to all tools and data",
+    us: "Governed access through knowledge layer with compliance audit",
   },
   {
-    aspect: "Operational output",
-    others: "Task automation with no business context",
-    us: "Workflow intelligence with full operational memory",
+    aspect: "Token Efficiency",
+    others: "Agents burn tokens re-reading context and guessing",
+    us: "10X+ token savings through structured knowledge lookup",
   },
   {
-    aspect: "Team experience",
-    others: "New tools your team has to learn and maintain",
-    us: "Conversational interfaces on top of what you already use",
+    aspect: "Compliance & Audit",
+    others: "Black box decisions, no visibility or trace",
+    us: "Every decision logged and traceable to business rules",
   },
   {
-    aspect: "AI ecosystem",
-    others: "Locked to one AI model or single-vendor approach",
-    us: "Multi-agent, multi-model, multi-tool agentic architecture",
+    aspect: "Scaling",
+    others: "More agents = more hallucinations and costs",
+    us: "Reliable scaling with consistent knowledge foundation",
   },
   {
-    aspect: "Business positioning",
-    others: "Hype-driven AI services with unclear ROI",
-    us: "Operational intelligence with measurable execution outcomes",
+    aspect: "Business Impact",
+    others: "Automation theater with uncertain outcomes",
+    us: "Measurable, grounded, rule-based operations at scale",
   },
 ]
 
@@ -41,14 +41,14 @@ export function DifferentiationSection() {
     <section className="relative py-24 px-6 border-t border-hairline bg-surface/20">
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="max-w-2xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-            Why AI Agentship
+          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+            Why We&apos;re Different
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Not Another AI Automation Agency
+            We Ground Agents, We Don&apos;t Just Chain Prompts
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Most &quot;AI agencies&quot; build surface-level automations. We build the operational infrastructure underneath — the systems that make AI agents actually useful for running a business.
+            Most AI agencies build surface-level automations with raw models. We build Knowledge Systems that give agents the grounding they need to operate reliably—structured rules, governed tool access, and full compliance oversight.
           </p>
         </div>
 
@@ -85,10 +85,10 @@ export function DifferentiationSection() {
         </div>
 
         {/* Bottom callout */}
-        <div className="border border-foreground/10 rounded-sm p-6 bg-foreground/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="border border-accent/20 rounded-sm p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">Ready to build the real thing?</p>
-            <p className="text-xs text-muted-foreground mt-1">Start with an Operational Audit. We&apos;ll map exactly what your business needs.</p>
+            <p className="text-sm font-semibold text-foreground">Ready to ground your agents?</p>
+            <p className="text-xs text-muted-foreground mt-1">Start with an Operations Audit. We&apos;ll map your rules and show you where agents need grounding.</p>
           </div>
           <a
             href="https://chat.aiagentship.com"
@@ -96,7 +96,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
           >
-            Book Operational Audit
+            Start Building Knowledge Systems
           </a>
         </div>
       </div>
