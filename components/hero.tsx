@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "Raw AI hallucinates, wastes tokens, and breaks automations. The problem isn't the model—it's the missing knowledge layer between your agents and your tools.",
+    text: "AI agents won't become useful because models get smarter. They become useful because they learn how your organization actually works.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "So how do we make our agents reliable?",
+    text: "But we're already using GPT-4. Isn't that smart enough?",
     delay: 1200,
   },
   {
     role: "agent" as const,
-    text: "We structure your agent rules, business rules, and decision trees into a secure Knowledge System. Your agents read from it before they act—no guessing, no drift, no wasted context.",
+    text: "Models keep upgrading, but agents still hallucinate on your operations. They need training on your agent rules, workflows, and decision trees—encoded in a Knowledge System.",
     delay: 2600,
   },
   {
     role: "user" as const,
-    text: "And that connects to our actual tools?",
+    text: "So we teach them how we work before they execute?",
     delay: 4400,
   },
   {
     role: "agent" as const,
-    text: "Exactly. The Knowledge System sits between your agents and your tools—CRM, database, email, Slack. That's what turns raw AI into reliable Operator Agents running real workflows.",
+    text: "Exactly. Your agents read from the Knowledge System before every action. That's what turns raw AI into reliable Operator Agents running real, grounded workflows.",
     delay: 5800,
   },
 ]

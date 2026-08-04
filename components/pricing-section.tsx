@@ -60,7 +60,7 @@ export function PricingSection() {
             Knowledge System Packages
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three layers of knowledge infrastructure—from structuring your agent rules to connecting agents to tools to building custom systems. Each layer makes your agents more reliable, controlled, and autonomous.
+            Three layers of agent training—from teaching your agents your business rules to making them operate across your entire tool ecosystem to building specialized knowledge systems for complex operations. Each layer trains your agents deeper.
           </p>
         </div>
 

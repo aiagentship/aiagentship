@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                The Knowledge System: Grounding AI in Your Reality
+                The Knowledge System: Training AI on How You Work
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We structure your agent rules, business rules, and decision trees into a Knowledge System that sits between your agents and your tools. Your agents read from it before every action—no hallucinations, no guessing, no drift. They access CRM, database, email, and Slack through this grounded layer. Sales agents qualify leads reliably. Support agents resolve tickets without errors. Operations agents execute flawlessly. All rule-based. All auditable. That's reliable agent operations.
+                We teach your agents how your organization actually operates. We structure your agent rules, business rules, and decision trees into a Knowledge System that sits between your agents and your tools. Your agents read from it before every action—no hallucinations, no guessing, no drift. They access CRM, database, email, and Slack through this trained layer. Sales agents qualify leads reliably. Support agents resolve tickets without errors. Operations agents execute flawlessly. All grounded in how you actually work.
               </p>
             </div>
 

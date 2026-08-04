@@ -47,7 +47,7 @@ export function ProblemSection() {
             Raw AI Breaks on Real Workflows
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            You deployed agents to automate your workflows. They hallucinate. They waste tokens. They make ungrounded decisions that break your automations. Your team spends more time fixing AI failures than they saved on automation. The model is fine—it was never the problem. The missing knowledge layer was.
+            You deployed agents to automate your workflows. They hallucinate. They waste tokens. They make ungrounded decisions that break your automations. Your team spends more time fixing AI failures than they saved on automation. The model is fine—it was never the problem. Your agents were never trained on how your organization actually works. AI agents won't become useful because models get smarter. They become useful because they learn how your business operates.
           </p>
         </div>
 

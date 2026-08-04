@@ -1,15 +1,15 @@
 const INSIGHTS = [
   {
     category: "Knowledge Systems",
-    title: "Why AI Agents Hallucinate: The Missing Grounding Layer",
-    excerpt: "The problem isn't the model — it's the lack of grounding. Discover why agents fail without Knowledge Systems and how to build the grounding layer that stops hallucinations.",
+    title: "Why Smarter Models Don't Fix Agent Hallucinations",
+    excerpt: "AI agents won't become useful because models get smarter—they become useful because they're trained on how your organization works. Learn why Knowledge Systems beat model upgrades.",
     readTime: "6 min read",
     date: "May 2025",
   },
   {
-    category: "Agent Reliability",
-    title: "From Raw AI to Grounded Operations: Building Trust in Agent Decisions",
-    excerpt: "Learn how Knowledge Systems transform unreliable agents into trustworthy operators. agent rules, decision trees, and audit trails that ensure every agent action is grounded.",
+    category: "Agent Training",
+    title: "Training Your Agents: From Raw AI to Reliable Operations",
+    excerpt: "Discover how to teach your agents your business rules before they execute. agent rules, decision trees, and grounding that transform unreliable AI into trained Operator Agents.",
     readTime: "8 min read",
     date: "May 2025",
   },

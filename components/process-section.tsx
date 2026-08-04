@@ -52,10 +52,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Build Knowledge Systems
+            How We Train Your Agents
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            A structured approach to structuring your operations into grounded knowledge systems that make agents reliable. No guesswork. No generic templates.
+            We audit how your organization operates, then teach your agents to execute that way reliably. Every step is designed to turn raw AI into trained Operator Agents that work without hallucinating or drifting.
           </p>
         </div>
 

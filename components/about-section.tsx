@@ -47,7 +47,7 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">the model was never the problem—the missing knowledge layer was</span>. Raw AI hallucinates, wastes tokens, and breaks automations because it has no grounding. I structure your agent rules and business rules into a secure Knowledge System that sits between your agents and your tools.
+              My thesis: <span className="text-foreground font-medium">AI agents won't become useful because models get smarter—they'll become useful because they learn how your organization actually works</span>. Models keep upgrading and changing, but knowledge systems create stable, reliable execution. Raw AI hallucinates because it has no training on your operations. I structure your agent rules and business rules into a secure Knowledge System that teaches your agents how to execute reliably.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.

@@ -80,10 +80,10 @@ export function ShipOsSection() {
             How We Build Knowledge Systems
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Knowledge Systems for Agent Operations
+            Training Your Agents on How You Work
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We structure knowledge systems for our own operations—and we build them directly into your agent infrastructure. Brain handles knowledge grounding. Portal handles client visibility. Flow automates operations. Rev runs revenue agents. This is how we run. This is how your agents operate reliably.
+            We build knowledge systems for our own operations—and we build them directly into your agent infrastructure to train your agents how to execute reliably. Brain teaches agents your rules and workflows. Portal ensures you see what they're doing. Flow automates reliable operations. Rev trains revenue agents to work your way. This is how we operate. This is how your agents execute without hallucinations.
           </p>
         </div>
 
