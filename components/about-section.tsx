@@ -1,11 +1,11 @@
 const WORKSPACE_TYPES = [
   {
-    name: "AOP Knowledge Base",
-    description: "Your Agentic Operating Procedures, business rules, and decision trees structured into a machine-readable knowledge base agents read before every action — no guessing, no drift, no hallucinated steps.",
-    features: ["Structured AOPs", "Business rules engine", "Decision trees", "Version control"],
+    name: "Agent Rules Knowledge Base",
+    description: "Your business rules and Agent Rules structured into a machine-readable knowledge base agents read before every action — no guessing, no drift, no hallucinated steps.",
+    features: ["Structured Agent Rules", "Business rules engine", "Decision trees", "Version control"],
   },
   {
-    name: "Agent-Tool Gateway",
+    name: "AgentOps Integration Layer",
     description: "The secure layer between your agents and your tools. It governs what agents can access and do across CRM, database, email, and Slack — every call grounded in your knowledge base.",
     features: ["MCP / API layer", "Access governance", "Grounded tool calls", "Audit trails"],
   },
@@ -19,7 +19,7 @@ const WORKSPACE_TYPES = [
 const PARTNER_PRINCIPLES = [
   {
     title: "Knowledge Before Automation",
-    description: "Raw AI hallucinates because it has no grounding. We structure your AOPs, rules, and decision trees into a Knowledge System your agents read before they act—so every action is grounded in how your business actually works.",
+    description: "Raw AI hallucinates because it has no grounding. We structure your Agent Rules and decision trees into a Knowledge System your agents read before they act—so every action is grounded in how your business actually works.",
   },
   {
     title: "The Layer Between Agents and Tools",
@@ -47,7 +47,7 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">the model was never the problem—the missing knowledge layer was</span>. Raw AI hallucinates, wastes tokens, and breaks automations because it has no grounding. I structure your AOPs and rules into a secure Knowledge System that sits between your agents and your tools.
+              My thesis: <span className="text-foreground font-medium">the model was never the problem—the missing knowledge layer was</span>. Raw AI hallucinates, wastes tokens, and breaks automations because it has no grounding. I structure your Agent Rules and business rules into a secure Knowledge System that sits between your agents and your tools.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.

@@ -7,8 +7,8 @@ const STEPS = [
   },
   {
     number: "02",
-    title: "Rules & AOPs Structuring",
-    description: "Every business rule, AOP, and decision tree documented and structured into a machine-readable knowledge base. The ground truth for agent operations.",
+    title: "Rules & Agent Rules Structuring",
+    description: "Every business rule and Agent Rule and decision tree documented and structured into a machine-readable knowledge base. The ground truth for agent operations.",
     duration: "2–4 days",
   },
   {
@@ -19,7 +19,7 @@ const STEPS = [
   },
   {
     number: "04",
-    title: "Agent-Tool Connections",
+    title: "AgentOps Integration Layer Setup",
     description: "We wire your knowledge system between agents and tools through MCP, API gateways, or custom integrations with access control.",
     duration: "3–5 days",
   },

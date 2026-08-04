@@ -6,7 +6,7 @@ const MODULES = [
     name: "Brain",
     os: "Knowledge OS",
     tagline: "Agents read from structured knowledge before they act",
-    points: ["AOPs & business rules", "Decision trees & logic", "Grounding layer"],
+    points: ["Agent Rules & business rules", "Decision trees & logic", "Grounding layer"],
   },
   {
     icon: MessagesSquare,
@@ -18,7 +18,7 @@ const MODULES = [
   {
     icon: Workflow,
     name: "Flow",
-    os: "Operations Layer",
+    os: "AgentOps Integration",
     tagline: "Orchestrate agents reliably across tools",
     points: ["Tool integration", "Workflow automation", "Grounded execution"],
   },
@@ -52,12 +52,12 @@ const STEPS = [
 const WORKFLOW_TIERS = [
   {
     name: "Knowledge Layer",
-    description: "AOPs and business rules grounding your agents",
+    description: "Agent Rules and business rules grounding your agents",
     details: "Structured Knowledge Architecture, Decision Trees, Business Rules, and Organizational Memory that agents read before acting",
     outcome: "Grounded, rule-based agent operations",
   },
   {
-    name: "Agent-Tool Gateway",
+    name: "AgentOps Integration Layer",
     description: "The layer between agents and your tools",
     details: "Governance layer managing what agents can access and do, with audit trails and compliance logging across all integrations",
     outcome: "Controlled, auditable agent execution",

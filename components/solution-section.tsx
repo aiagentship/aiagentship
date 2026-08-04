@@ -5,11 +5,11 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Structured AOPs & Rules",
-    description: "We encode your Agentic Operating Procedures and business rules into a machine-readable knowledge base. No ambiguity. No interpretation. Pure grounding.",
+    title: "Structured Agent Rules",
+    description: "We encode your business rules and Agent Rules into a machine-readable knowledge base. No ambiguity. No interpretation. Pure grounding.",
   },
   {
-    title: "Agent-Tool Gateway",
+    title: "AgentOps Integration Layer",
     description: "Every agent call to your tools goes through the knowledge layer. It governs what agents can do, validates decisions, and prevents hallucinated actions.",
   },
   {
@@ -37,7 +37,7 @@ export function SolutionSection() {
                 The Knowledge System: Grounding AI in Your Reality
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We structure your AOPs, rules, and decision trees into a Knowledge System that sits between your agents and your tools. Your agents read from it before every action—no hallucinations, no guessing, no drift. They access CRM, database, email, and Slack through this grounded layer. Sales agents qualify leads reliably. Support agents resolve tickets without errors. Operations agents execute flawlessly. All rule-based. All auditable. That's reliable agent operations.
+                We structure your Agent Rules, business rules, and decision trees into a Knowledge System that sits between your agents and your tools. Your agents read from it before every action—no hallucinations, no guessing, no drift. They access CRM, database, email, and Slack through this grounded layer. Sales agents qualify leads reliably. Support agents resolve tickets without errors. Operations agents execute flawlessly. All rule-based. All auditable. That's reliable agent operations.
               </p>
             </div>
 
@@ -87,7 +87,7 @@ export function SolutionSection() {
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-sm px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
                   Knowledge System
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">AOPs · Rules · Decision Trees · Governance</div>
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Agent Rules · Guardrails · Decision Trees · Governance</div>
                 </div>
 
                 {/* Connector lines */}

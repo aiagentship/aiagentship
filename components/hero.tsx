@@ -15,7 +15,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "We structure your AOPs, rules, and decision trees into a secure Knowledge System. Your agents read from it before they act—no guessing, no drift, no wasted context.",
+    text: "We structure your Agent Rules, rules, and decision trees into a secure Knowledge System. Your agents read from it before they act—no guessing, no drift, no wasted context.",
     delay: 2600,
   },
   {
@@ -99,7 +99,7 @@ KNOWLEDGE SYSTEMS FOR AGENT OPERATIONS
               The <span className="text-accent">Knowledge Layer</span> Between AI Agents and Your Tools
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Stop agent hallucinations, token waste, and broken automations. We structure your AOPs and rules into a secure Knowledge System that turns raw AI into reliable Operator Agents for your business—so your agents operate reliably on real operational workflows.
+              Stop agent hallucinations, token waste, and broken automations. We structure your Agent Rules and business rules into a secure Knowledge System that turns raw AI into reliable Operator Agents for your business—so your agents operate reliably on real operational workflows.
             </p>
           </div>
 

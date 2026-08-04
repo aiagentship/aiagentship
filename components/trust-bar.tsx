@@ -1,6 +1,6 @@
 const TRUST_ITEMS = [
   "Knowledge Systems",
-  "Structured AOPs",
+  "Structured Agent Rules",
   "Business Rules Engines",
   "Decision Trees",
   "Agent Grounding",
@@ -10,7 +10,7 @@ const TRUST_ITEMS = [
   "Token Efficiency",
   "Operational Memory",
   "Knowledge Systems",
-  "Structured AOPs",
+  "Structured Agent Rules",
   "Business Rules Engines",
   "Decision Trees",
   "Agent Grounding",

@@ -3,12 +3,12 @@
 const PRICING_TIERS = [
   {
     name: "Foundation Knowledge System",
-    layer: "Layer 01 — Grounding",
-    description: "Structure your AOPs and rules into a secure, machine-readable knowledge base",
+    layer: "Layer 01 — The Brain",
+    description: "Structure your Agent Rules and business rules into a secure, machine-readable knowledge base",
     features: [
       "Knowledge Architecture Design",
-      "AOPs & Decision Trees Structuring",
-      "Business Rules Encoding",
+      "Agent Rules & Decision Trees Structuring",
+      "Business Rules & Guardrails Encoding",
       "Governance Framework Setup",
       "90-minute handoff session",
     ],
@@ -16,13 +16,13 @@ const PRICING_TIERS = [
     highlighted: false,
   },
   {
-    name: "Agent-Tool Gateway",
-    layer: "Layer 02 — The Knowledge Layer",
-    description: "Connect your knowledge system between agents and tools with governance",
+    name: "AgentOps Integration Layer",
+    layer: "Layer 02 — The Nervous System",
+    description: "Connect your knowledge system between agents and tools with strict governance",
     features: [
-      "Knowledge Base Integration",
+      "Vector/Graph Knowledge Base Integration",
       "MCP / API Gateway Setup",
-      "Access Control & Governance",
+      "Access Control & Tool Governance",
       "Tool Integration (up to 8 tools)",
       "Audit Trail & Compliance Logging",
       "2-hour training & setup",
@@ -32,10 +32,10 @@ const PRICING_TIERS = [
   },
   {
     name: "Custom Knowledge Infrastructure",
-    layer: "Layer 03 — Specialized Systems",
+    layer: "Layer 03 — The Enterprise Engine",
     description: "Build proprietary knowledge systems for complex, high-stakes operations",
     features: [
-      "Custom Schema Design",
+      "Custom Schema & Graph Design",
       "Advanced Retrieval Optimization",
       "Multi-agent Coordination Layer",
       "100+ Tool Integrations",
@@ -60,7 +60,7 @@ export function PricingSection() {
             Knowledge System Packages
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three layers of knowledge infrastructure—from structuring your AOPs to connecting agents to tools to building custom systems. Each layer grounds your agents deeper, making them more reliable and more autonomous.
+            Three layers of knowledge infrastructure—from structuring your Agent Rules to connecting agents to tools to building custom systems. Each layer grounds your agents deeper, making them more reliable and more autonomous.
           </p>
         </div>
 

@@ -215,7 +215,7 @@ export function EcosystemSection() {
             {/* Middle layer - AI Agentship */}
             <div className="border-2 border-accent rounded-sm px-8 py-4 text-center bg-accent/5">
               <p className="text-sm font-semibold text-accent">Knowledge System Layer</p>
-              <p className="text-xs font-mono text-muted-foreground mt-1">AOPs · Rules · Governance · Grounding</p>
+              <p className="text-xs font-mono text-muted-foreground mt-1">Agent Rules · Guardrails · Governance · Grounding</p>
             </div>
 
             {/* Connector */}

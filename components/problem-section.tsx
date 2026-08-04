@@ -17,7 +17,7 @@ const PAIN_POINTS = [
   },
   {
     label: "Rules drift over time",
-    detail: "Your AOPs and business rules live in code or in operator heads. They drift. Agents operate on stale logic. Compliance breaks.",
+    detail: "Your Agent Rules and business rules live in code or in operator heads. They drift. Agents operate on stale logic. Compliance breaks.",
   },
   {
     label: "Tool access is uncontrolled",
@@ -25,7 +25,7 @@ const PAIN_POINTS = [
   },
   {
     label: "Building knowledge systems is hard",
-    detail: "Structuring AOPs, rules, and decision trees takes months. You need custom code. It's fragile. Updates break things.",
+    detail: "Structuring Agent Rules, rules, and decision trees takes months. You need custom code. It's fragile. Updates break things.",
   },
   {
     label: "Scaling multiplies the problem",

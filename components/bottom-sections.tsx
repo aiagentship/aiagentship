@@ -9,7 +9,7 @@ const INSIGHTS = [
   {
     category: "Agent Reliability",
     title: "From Raw AI to Grounded Operations: Building Trust in Agent Decisions",
-    excerpt: "Learn how Knowledge Systems transform unreliable agents into trustworthy operators. AOPs, decision trees, and audit trails that ensure every agent action is grounded.",
+    excerpt: "Learn how Knowledge Systems transform unreliable agents into trustworthy operators. Agent Rules, decision trees, and audit trails that ensure every agent action is grounded.",
     readTime: "8 min read",
     date: "May 2025",
   },
@@ -108,7 +108,7 @@ const TECH_STACK = [
 const FAQS = [
   {
     q: "What is a Knowledge System?",
-    a: "A Knowledge System is the layer that sits between your AI agents and your tools. It contains your AOPs, business rules, and decision trees encoded in a machine-readable format. Agents read from the Knowledge System before every action — so they stay grounded, compliant, and reliable.",
+    a: "A Knowledge System is the layer that sits between your AI agents and your tools. It contains your Agent Rules, business rules, and decision trees encoded in a machine-readable format. Agents read from the Knowledge System before every action — so they stay grounded, compliant, and reliable.",
   },
   {
     q: "Why do agents hallucinate?",
@@ -123,8 +123,8 @@ const FAQS = [
     a: "Primarily agencies (marketing, creative, web, SEO, development), consulting firms, and AI-native startups. We specialize in operationally complex service businesses with 5–100 employees that deploy agents and need them to be reliable.",
   },
   {
-    q: "How do you structure AOPs into a Knowledge System?",
-    a: "We audit your operations, document every rule and decision tree, and structure them into schemas that agents can query. The Knowledge System becomes your single source of truth for how work should be done — and agents enforce it automatically.",
+    q: "How do you structure Agent Rules into a Knowledge System?",
+    a: "We audit your operations, document every Agent Rule and decision tree, and structure them into schemas that agents can query. The Knowledge System becomes your single source of truth for how work should be done — and agents enforce it automatically.",
   },
   {
     q: "Can you integrate with our existing tools?",
