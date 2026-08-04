@@ -82,7 +82,7 @@ export function EcosystemSection() {
               Knowledge Systems Built on Open Protocols
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              AI Agentship structures your operational knowledge using open protocols—MCP, ACP, and custom gateways—that connect AI agents to your tools reliably. We build the knowledge layer that sits between your models and your operations.
+              AI Agentship builds Knowledge Systems using open protocols—MCP, APIs, and custom gateways—that connect your agents to your tools safely and predictably. The Knowledge System is the thinking layer your agents read from before every action.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4">
@@ -215,7 +215,7 @@ export function EcosystemSection() {
             {/* Middle layer - AI Agentship */}
             <div className="border-2 border-accent rounded-sm px-8 py-4 text-center bg-accent/5">
               <p className="text-sm font-semibold text-accent">Knowledge System Layer</p>
-              <p className="text-xs font-mono text-muted-foreground mt-1">Agent Rules · Guardrails · Governance · Grounding</p>
+              <p className="text-xs font-mono text-muted-foreground mt-1">agent rules · Guardrails · Governance · Grounding</p>
             </div>
 
             {/* Connector */}

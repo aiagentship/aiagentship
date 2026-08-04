@@ -7,8 +7,8 @@ const STEPS = [
   },
   {
     number: "02",
-    title: "Rules & Agent Rules Structuring",
-    description: "Every business rule and Agent Rule and decision tree documented and structured into a machine-readable knowledge base. The ground truth for agent operations.",
+    title: "Rules & agent rules Structuring",
+    description: "Every business rule and agent rule and decision tree documented and structured into a machine-readable knowledge base. The ground truth for agent operations.",
     duration: "2–4 days",
   },
   {

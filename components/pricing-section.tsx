@@ -4,10 +4,10 @@ const PRICING_TIERS = [
   {
     name: "Foundation Knowledge System",
     layer: "Layer 01 — The Brain",
-    description: "Structure your Agent Rules and business rules into a secure, machine-readable knowledge base",
+    description: "Structure your agent rules and business rules into a secure, machine-readable knowledge base",
     features: [
       "Knowledge Architecture Design",
-      "Agent Rules & Decision Trees Structuring",
+      "agent rules & Decision Trees Structuring",
       "Business Rules & Guardrails Encoding",
       "Governance Framework Setup",
       "90-minute handoff session",
@@ -60,7 +60,7 @@ export function PricingSection() {
             Knowledge System Packages
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three layers of knowledge infrastructure—from structuring your Agent Rules to connecting agents to tools to building custom systems. Each layer grounds your agents deeper, making them more reliable and more autonomous.
+            Three layers of knowledge infrastructure—from structuring your agent rules to connecting agents to tools to building custom systems. Each layer makes your agents more reliable, controlled, and autonomous.
           </p>
         </div>
 

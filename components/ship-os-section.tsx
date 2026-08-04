@@ -6,7 +6,7 @@ const MODULES = [
     name: "Brain",
     os: "Knowledge OS",
     tagline: "Agents read from structured knowledge before they act",
-    points: ["Agent Rules & business rules", "Decision trees & logic", "Grounding layer"],
+    points: ["agent rules & business rules", "Decision trees & logic", "Grounding layer"],
   },
   {
     icon: MessagesSquare,
@@ -52,7 +52,7 @@ const STEPS = [
 const WORKFLOW_TIERS = [
   {
     name: "Knowledge Layer",
-    description: "Agent Rules and business rules grounding your agents",
+    description: "agent rules and business rules grounding your agents",
     details: "Structured Knowledge Architecture, Decision Trees, Business Rules, and Organizational Memory that agents read before acting",
     outcome: "Grounded, rule-based agent operations",
   },
