@@ -16,25 +16,28 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'AI Agentship — Knowledge Systems for Agent Operations',
+  metadataBase: new URL('https://aiagentship.com'),
+  title: 'AI Agentship — Train AI Agents on How Your Organization Works',
   description:
-    'We build the knowledge layer between AI agents and your tools. Stop hallucinations, token waste, and broken automations. We structure your AOPs and rules into a secure Knowledge System that turns raw AI into reliable Operator Agents.',
+    'AI agents become useful when they learn how organizations operate. AI Agentship builds governed Knowledge Systems that turn raw AI into reliable Operator Agents.',
   keywords: [
-    'knowledge systems for AI agents',
-    'agent operations',
-    'AOPs',
-    'agent grounding',
-    'stop AI hallucinations',
-    'operator agents',
+    'AI agent training',
+    'organizational knowledge systems',
+    'AgentOps governance',
+    'reliable Operator Agents',
+    'agent workflows',
+    'AI automation governance',
     'MCP systems',
-    'reliable AI automation',
   ],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'AI Agentship — Knowledge Systems for Agent Operations',
+    title: 'AI Agentship — Train AI Agents on How Your Organization Works',
     description:
-      'The knowledge layer between AI agents and your tools. We structure your AOPs and rules into a secure Knowledge System that turns raw AI into reliable Operator Agents.',
+      'Models keep changing. Knowledge Systems make execution reliable. Train AI agents on your rules, workflows, and decision trees.',
     type: 'website',
+    url: 'https://aiagentship.com/',
   },
+  robots: { index: true, follow: true },
   generator: 'v0.app',
 }
 

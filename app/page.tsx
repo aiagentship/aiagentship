@@ -15,10 +15,12 @@ import { CaseStudiesSection } from "@/components/case-studies-section"
 import { DifferentiationSection } from "@/components/differentiation-section"
 import { InsightsSection, SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
+import { WebMcpRegistration } from "@/components/webmcp-registration"
 
 export default function Home() {
   return (
     <main>
+      <WebMcpRegistration />
       <Navbar />
       <Hero />
       <TrustBar />
