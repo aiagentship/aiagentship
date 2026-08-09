@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Use Cases", href: "#departments" },
   { label: "Packages", href: "#pricing" },
   { label: "Case Studies", href: "#case-studies" },
+  { label: "For Agents", href: "/agents.txt" },
 ]
 
 export function Navbar() {
