@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 
 export function GET() {
-  const body = [
+  const body: string[] = [
     '# AI Agentship',
     '',
     'AI Agentship trains AI agents on how organizations work. We build governed Knowledge Systems that encode agent rules, business rules, workflows, and decision trees so Operator Agents execute real work reliably.',

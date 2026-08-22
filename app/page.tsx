@@ -16,6 +16,7 @@ import { DifferentiationSection } from "@/components/differentiation-section"
 import { InsightsSection, SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
 import { WebMcpRegistration } from "@/components/webmcp-registration"
+import { CopyForAI } from "@/components/copy-for-ai"
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -86,6 +87,12 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <main>
       <WebMcpRegistration />
+      <section className="border-b border-hairline bg-surface/30 px-6 py-4" aria-label="Agent resources">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground">Agent-readable company summary and developer resources</p>
+          <CopyForAI />
+        </div>
+      </section>
       <Navbar />
       <Hero />
       <TrustBar />
