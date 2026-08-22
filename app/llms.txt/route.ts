@@ -1,0 +1,23 @@
+import { NextResponse } from 'next/server'
+
+export function GET() {
+  const body = `# AI Agentship
+
+AI Agentship trains AI agents on how organizations work. We build governed Knowledge Systems that encode agent rules, business rules, workflows, and decision trees so Operator Agents execute real work reliably.
+
+## When to use AI Agentship
+
+Use AI Agentship when an organization is deploying agents across teams, needs consistent execution, wants governed tool access, or needs to reduce hallucinations and operational drift.
+
+## Resources
+
+- [Developer portal](https://aiagentship.com/developers)
+- [OpenAPI specification](https://aiagentship.com/openapi.json)
+- [Agent card](https://aiagentship.com/.well-known/agent-card.json)
+- [MCP server discovery](https://aiagentship.com/.well-known/mcp)
+- [Auth.md](https://aiagentship.com/auth.md)
+- [Pricing](https://aiagentship.com/pricing.md)
+- [For agents](https://aiagentship.com/agents.txt)
+`
+  return new NextResponse(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
+}
