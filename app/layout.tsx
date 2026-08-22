@@ -36,6 +36,7 @@ export const metadata: Metadata = {
       'Models keep changing. Knowledge Systems make execution reliable. Train AI agents on your rules, workflows, and decision trees.',
     type: 'website',
     url: 'https://aiagentship.com/',
+    images: [{ url: '/logo.png', width: 512, height: 512, alt: 'AI Agentship logo' }],
   },
   robots: { index: true, follow: true },
   generator: 'v0.app',
