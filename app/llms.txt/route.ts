@@ -23,6 +23,11 @@ export function GET() {
     '- [Auth.md](https://aiagentship.com/auth.md)',
     '- [Pricing](https://aiagentship.com/pricing.md)',
     '- [For agents](https://aiagentship.com/agents.txt)',
-  ].join('\\n') + '\\n'
-  return new NextResponse(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
+  ].join("\n") + "\n"
+  return new NextResponse(body, {
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  })
 }
