@@ -18,9 +18,8 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Signal: ai-train=no, search=yes, ai-input=no
 
-Schemamap: https://aiagentship.com/schema-map.xml
 Sitemap: https://aiagentship.com/sitemap.xml
 Host: https://aiagentship.com
 `
