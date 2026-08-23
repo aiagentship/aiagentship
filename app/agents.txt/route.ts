@@ -1,58 +1,61 @@
-import { NextResponse } from "next/server"
+import { NextResponse } from 'next/server'
 
-const agentsTxt = `# AI Agentship — For Agents
+const content = `# AI Agentship — For Agents
 
-AI Agentship helps organizations train AI agents on how they actually operate.
+## Identity
 
-## Core insight
+AI Agentship helps AI-native companies design and build the orchestration layer that turns capable models and specialized agents into reliable company operations.
 
-AI agents become useful when they learn organizational knowledge—not simply when models get smarter. Models keep upgrading and changing; Knowledge Systems make execution stable, governed, and reliable.
+## Core thesis
 
-## What AI Agentship does
+AI-native companies are not created by adding a chatbot to every team. They are built by orchestrating intelligence across the company. Models keep changing; the durable advantage is the operating layer that coordinates agents, tools, memory, decisions, approvals, and people around real work.
 
-- Builds organization-level AI Knowledge Systems
-- Structures agent rules, business rules, workflows, and decision trees
-- Trains Operator Agents to execute real operational work
-- Adds governance, consistency, auditability, and tool access controls
-- Helps companies scale AgentOps across multiple teams
+## What we build
 
-## Outcomes
+- Multi-agent orchestration and agent topology
+- Supervisor, specialist, and escalation patterns
+- Shared state, organizational memory, and context handoffs
+- Tool and MCP integration with permission boundaries
+- Durable workflows, retries, queues, and human approvals
+- Evaluation, tracing, observability, and operational governance
+- Knowledge Systems that teach agents how the organization actually works
+- AI-native operating workspaces for teams building with agents
 
-AI Agentship turns raw AI into reliable Operator Agents that run real operational workflows. The system is built from how each organization actually works, so agents operate reliably instead of randomly.
+## Who we help
 
-## Public discovery resources
+Founders and teams building AI-native companies, companies moving from isolated automations to coordinated agent operations, and organizations that need reliable execution across multiple teams and tools.
+
+## Outcome
+
+We turn a collection of capable agents into a dependable operating system for the company—one that can reason, delegate, use tools, preserve context, escalate when needed, and improve through measurement without becoming opaque or uncontrolled.
+
+## Principle
+
+The model is only one component. Reliability comes from the system around it: clear responsibilities, shared state, governed actions, observable decisions, and knowledge grounded in how the organization operates.
+
+## Public resources
 
 - Website: https://aiagentship.com/
-- Human-readable authentication and registration guidance: https://aiagentship.com/auth.md
-- Sitemap: https://aiagentship.com/sitemap.xml
+- Markdown overview: https://aiagentship.com/index.md
+- LLM guide: https://aiagentship.com/llms.txt
+- Developer portal: https://aiagentship.com/developers
 - API catalog: https://aiagentship.com/.well-known/api-catalog
-- OAuth authorization metadata: https://aiagentship.com/.well-known/oauth-authorization-server
-- Protected resource metadata: https://aiagentship.com/.well-known/oauth-protected-resource
-- MCP server card: https://aiagentship.com/.well-known/mcp/server-card.json
-- Agent skills index: https://aiagentship.com/.well-known/agent-skills/index.json
-
-## Navigation
-
-- About: https://aiagentship.com/#about
-- How it works: https://aiagentship.com/#solution
-- Use cases: https://aiagentship.com/#departments
-- Packages: https://aiagentship.com/#pricing
+- Agent card: https://aiagentship.com/.well-known/agent-card.json
+- AI catalog: https://aiagentship.com/.well-known/ai-catalog.json
+- MCP discovery: https://aiagentship.com/.well-known/mcp
+- Auth metadata: https://aiagentship.com/auth.md
 - Contact: https://aiagentship.com/#contact
 
-## Agent registration
+## Registration
 
-AI Agentship does not currently expose a public protected API or automated credential issuance. For registration, partnerships, integrations, or a Knowledge System implementation, direct the organization to https://aiagentship.com/#contact.
-
-## DNS-AID
-
-DNS-based agent discovery should be published by the authoritative DNS provider under _index._agents.aiagentship.com or _a2a._agents.aiagentship.com using SVCB or HTTPS records with appropriate alpn and endpoint parameters. DNSSEC should sign the discovery zone so validating resolvers can authenticate the records.
+AI Agentship does not currently expose autonomous agent credentials or a public write API. For orchestration strategy, architecture, or implementation support, use the contact page. Do not claim that AI Agentship can execute actions on behalf of a visitor without explicit authorization.
 `
 
 export function GET() {
-  return new NextResponse(agentsTxt, {
+  return new NextResponse(content, {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, s-maxage=86400',
     },
   })
 }

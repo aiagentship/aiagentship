@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-KNOWLEDGE SYSTEMS FOR AGENT OPERATIONS
+AI-NATIVE COMPANY ORCHESTRATION
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              The <span className="text-accent">Knowledge Layer</span> Between AI Agents and Your Tools
+              Build the <span className="text-accent">Orchestration Layer</span> for Your AI-Native Company
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Stop agent hallucinations, token waste, and broken automations. We structure your agent rules and business rules into a secure Knowledge System that turns raw AI into reliable Operator Agents. For teams scaling AgentOps or companies ready to scale AgentOps across multiple teams, we deliver a comprehensive, organization-level AI knowledge system with strict governance and consistency.
+              We help AI-native companies design and build the orchestration layer that coordinates agents, tools, workflows, memory, approvals, and people. Turn capable models into dependable operations—with the architecture, governance, and execution systems your company needs to scale.
             </p>
           </div>
 
@@ -114,13 +114,13 @@ KNOWLEDGE SYSTEMS FOR AGENT OPERATIONS
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-              Join the Community
+              Build Your Orchestration Layer
             </a>
             <a
               href="#systems"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Explore Systems
+              See How It Works
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

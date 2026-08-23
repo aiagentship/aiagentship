@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aiagentship.com'),
-  title: 'AI Agentship — Train AI Agents on How Your Organization Works',
+  title: 'AI Agentship — Build the Orchestration Layer for AI-Native Companies',
   description:
-    'AI agents become useful when they learn how organizations operate. AI Agentship builds governed Knowledge Systems that turn raw AI into reliable Operator Agents.',
+    'AI Agentship helps AI-native companies build orchestration systems that coordinate agents, tools, memory, approvals, and human work into reliable operations.',
   keywords: [
     'AI agent training',
     'organizational knowledge systems',
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'AI Agentship — Train AI Agents on How Your Organization Works',
+    title: 'AI Agentship — Build the Orchestration Layer for AI-Native Companies',
     description:
-      'Models keep changing. Knowledge Systems make execution reliable. Train AI agents on your rules, workflows, and decision trees.',
+      'Models keep changing. Orchestration makes execution reliable. Coordinate agents, tools, memory, approvals, and people around real company workflows.',
     type: 'website',
     url: 'https://aiagentship.com/',
   },

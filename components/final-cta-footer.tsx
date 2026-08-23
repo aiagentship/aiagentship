@@ -10,10 +10,10 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Join Founders Building Knowledge Systems
+            Build the Operating System for Your AI-Native Company
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Get access to Knowledge System architectures, MCP blueprints, grounded agent patterns, and direct guidance. Learn how to build reliable agent operations. Join founders deploying Knowledge Systems in production.
+            Get direct guidance on agent architecture, orchestration patterns, tool boundaries, durable workflows, and operational governance. Build the system that lets specialized agents work together—and lets your company see, approve, and improve what they do.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -94,7 +94,7 @@ export function FinalCTA() {
       {/* Community benefits extended section */}
       <div className="mt-16 border border-accent/20 rounded-sm bg-accent/[0.03] p-8 text-center">
         <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Why This Matters</p>
-        <p className="text-lg text-foreground font-medium mb-2">Grounded agents at scale are the new competitive advantage</p>
+        <p className="text-lg text-foreground font-medium mb-2">Orchestration is the operating system of an AI-native company</p>
         <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
           Reliable agent operations at scale require Knowledge Systems. I've built it. Now you get direct access to my architectures, my patterns, and a community of founders deploying grounded agents across their businesses. We're all scaling with trustworthy operations.
         </p>

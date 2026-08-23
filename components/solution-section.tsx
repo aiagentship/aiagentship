@@ -9,8 +9,8 @@ const CAPABILITIES = [
     description: "We encode your business rules and agent rules into a machine-readable knowledge base. No ambiguity. No interpretation. Pure grounding.",
   },
   {
-    title: "AgentOps Integration Layer",
-    description: "Every agent call to your tools goes through the knowledge layer. It governs what agents can do, validates decisions, and prevents hallucinated actions.",
+    title: "Orchestration Integration Layer",
+    description: "Every agent call moves through a governed coordination layer. It routes tasks, validates decisions, controls tool access, and keeps the full workflow observable.",
   },
   {
     title: "Zero Hallucinations",
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                The Knowledge System: Training AI on How You Work
+                The Orchestration Layer: Turning Agents into a Company
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We teach your agents how your organization actually operates. We structure your agent rules, business rules, and decision trees into a Knowledge System that sits between your agents and your tools. Your agents read from it before every action—no hallucinations, no guessing, no drift. They access CRM, database, email, and Slack through this trained layer. Sales agents qualify leads reliably. Support agents resolve tickets without errors. Operations agents execute flawlessly. All grounded in how you actually work.
+                We design the orchestration layer that turns a collection of agents into an operating system for your company. A supervisor routes work to specialist agents; shared state and organizational knowledge keep every handoff coherent; permissions, approvals, tracing, and evaluation keep execution observable and governed. Your agents can reason, delegate, use tools, and escalate—without losing control of the work.
               </p>
             </div>
 

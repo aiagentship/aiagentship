@@ -13,14 +13,14 @@ const STEPS = [
   },
   {
     number: "03",
-    title: "Knowledge System Design",
-    description: "We architect how your agents access knowledge — schemas, retrieval patterns, governance layers, and tool gateways.",
+    title: "Orchestration Architecture",
+    description: "We design the agent topology, delegation model, shared state, memory, evaluation loops, and governance boundaries your company needs.",
     duration: "3–5 days",
   },
   {
     number: "04",
-    title: "AgentOps Integration Layer Setup",
-    description: "We wire your knowledge system between agents and tools through MCP, API gateways, or custom integrations with access control.",
+    title: "Tools, State, and Approvals",
+    description: "We connect tools, memory, APIs, MCP servers, approval paths, and durable workflows without losing control of execution.",
     duration: "3–5 days",
   },
   {
@@ -52,10 +52,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Train Your Agents
+            How We Build Your Orchestration Layer
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We audit how your organization operates, then teach your agents to execute that way reliably. Every step is designed to turn raw AI into trained Operator Agents that work without hallucinating or drifting.
+            We map the work before we automate it. Then we design the agent topology, connect tools and memory, define approval paths, and measure execution in production. The result is orchestration that can scale without becoming opaque or fragile.
           </p>
         </div>
 

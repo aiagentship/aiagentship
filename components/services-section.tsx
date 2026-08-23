@@ -1,8 +1,8 @@
 const SERVICES = [
   {
-    title: "AI Operational Workspaces",
-    description: "End-to-end operational environments where teams and AI agents work in unified command centers.",
-    outcomes: ["Unified tool orchestration", "Real-time delivery visibility", "AI-powered coordination"],
+    title: "AI-Native Operating Systems",
+    description: "End-to-end orchestration environments where teams and specialized agents coordinate work through shared state, tools, and approvals.",
+    outcomes: ["Multi-agent coordination", "Shared state and memory", "Human-in-the-loop control"],
     category: "Workspace",
   },
   {
@@ -19,7 +19,7 @@ const SERVICES = [
   },
   {
     title: "AI-native Development Workspaces",
-    description: "Developer environments configured for agentic workflows with Claude Code, Cursor, Windsurf, and MCP systems.",
+    description: "Developer environments configured for agentic workflows, durable execution, evaluations, tool use, and MCP systems.",
     outcomes: ["Agentic IDE setup", "MCP infrastructure", "Agent tooling libraries"],
     category: "Dev Environment",
   },
@@ -83,7 +83,7 @@ export function ServicesSection() {
               Services
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Everything You Need for Reliable Agent Operations
+              Everything You Need to Build AI-Native Operations
             </h2>
           </div>
           <a
