@@ -105,7 +105,7 @@ AI-NATIVE CLIENT DELIVERY
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://whop.com/joined/ai-agentship-com/"
+              href="https://chat.aiagentship.com"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"

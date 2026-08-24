@@ -17,7 +17,7 @@ export function FinalCTA() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://whop.com/joined/ai-agentship-com/"
+              href="https://chat.aiagentship.com"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -26,7 +26,7 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Join the Community
+              Build your client delivery system
             </a>
             <a
               href="#systems"
@@ -40,7 +40,7 @@ export function FinalCTA() {
         {/* Right — Community benefits */}
         <div className="flex flex-col gap-6">
           <div className="border border-hairline rounded-sm bg-card p-6 space-y-4">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside the Community</p>
+              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside the orchestration layer</p>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -95,8 +95,8 @@ export function FinalCTA() {
       <div className="mt-16 border border-accent/20 rounded-sm bg-accent/[0.03] p-8 text-center">
         <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Why This Matters</p>
         <p className="text-lg text-foreground font-medium mb-2">Orchestration is the operating system of an AI-native company</p>
-        <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-          Reliable agent operations at scale require Knowledge Systems. I've built it. Now you get direct access to my architectures, my patterns, and a community of founders deploying grounded agents across their businesses. We're all scaling with trustworthy operations.
+              <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+          AI-native client delivery requires more than prompts and isolated automations. We design the orchestration system that coordinates agents, tools, skills, shared context, and human decisions around the work your clients actually need.
         </p>
       </div>
     </section>
@@ -178,9 +178,9 @@ export function Footer() {
               </p>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
-              <a href="https://whop.com/joined/ai-agentship-com/" target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                Join AI Agentship
-              </a>
+<a href="/developers" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+                  Orchestration resources
+                </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
               Grounded Agents · Knowledge Systems · Reliable Operations at Scale
