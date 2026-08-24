@@ -77,7 +77,7 @@ export function ShipOsSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
           <p className="text-xs font-mono tracking-widest uppercase text-accent font-semibold">
-            How We Build Knowledge Systems
+            How We Build Your Orchestration System
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
             Training Your Agents on How You Work

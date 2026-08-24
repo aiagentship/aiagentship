@@ -2,9 +2,9 @@
 
 const PRICING_TIERS = [
   {
-    name: "Foundation Knowledge System",
-    layer: "Layer 01 — The Brain",
-    description: "Structure your agent rules and business rules into a secure, machine-readable knowledge base",
+    name: "Orchestration Foundation",
+    layer: "Layer 01 — The Intelligence Layer",
+    description: "Map your client delivery system and encode the knowledge agents need to coordinate work reliably",
     features: [
       "Knowledge Architecture Design",
       "agent rules & Decision Trees Structuring",
@@ -31,9 +31,9 @@ const PRICING_TIERS = [
     highlighted: true,
   },
   {
-    name: "Custom Knowledge Infrastructure",
-    layer: "Layer 03 — The Enterprise Engine",
-    description: "Build proprietary knowledge systems for complex, high-stakes operations",
+    name: "Custom Orchestration Infrastructure",
+    layer: "Layer 03 — The Company Operating System",
+    description: "Build a proprietary orchestration system for complex, high-stakes client delivery",
     features: [
       "Custom Schema & Graph Design",
       "Advanced Retrieval Optimization",
@@ -57,10 +57,10 @@ export function PricingSection() {
             Build Reliable Agent Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Knowledge System Packages
+            Orchestration Systems for Client Delivery
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three layers of agent training—from teaching your agents your business rules to making them operate across your entire tool ecosystem to building specialized knowledge systems for complex operations. Each layer trains your agents deeper.
+            Three layers for building an AI-native delivery system—from mapping how your company works, to equipping agents with MCP-connected tools and skills, to orchestrating complex client work with approvals, shared state, and production oversight.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            Every engagement is scoped to your operations and agent complexity. Stack the layers you need—from foundational grounding to tool integration to custom systems. Book a call to find your path to reliable agents.
+            Every engagement is scoped to your client delivery model and orchestration complexity. Start with the foundation, add the tools and skills your agents need, then extend into a coordinated operating system for delivery at scale.
           </p>
         </div>
       </div>

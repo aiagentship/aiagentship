@@ -76,13 +76,13 @@ export function EcosystemSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-end">
           <div>
             <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-              Knowledge Infrastructure
+              Orchestration Infrastructure
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Knowledge Systems Built on Open Protocols
+              The Infrastructure That Makes Agent Teams Work
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              AI Agentship builds Knowledge Systems using open protocols—MCP, APIs, and custom gateways—that connect your agents to your tools safely and predictably. The Knowledge System is the thinking layer your agents read from before every action.
+              Knowledge is built into the orchestration system—not kept apart as a static repository. We connect agents, MCP tools, skills, memory, approvals, and observability into one operating layer that coordinates client delivery safely and predictably. Your agents know what to do, which tools to use, when to collaborate, and when a person needs to decide.
             </p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4">
