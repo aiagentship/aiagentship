@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                The Orchestration Layer: Turning Agents into a Company
+                The Orchestration Layer: Turning Agents into a Delivery Team
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We design the orchestration layer that turns a collection of agents into an operating system for your company. A supervisor routes work to specialist agents; shared state and organizational knowledge keep every handoff coherent; permissions, approvals, tracing, and evaluation keep execution observable and governed. Your agents can reason, delegate, use tools, and escalate—without losing control of the work.
+                We design the orchestration layer that turns a collection of agents into a coordinated client delivery team. A lead agent routes work to specialists; MCP-connected tools and shared context keep every handoff coherent; skills, approvals, tracing, and evaluation keep execution observable and governed. Your agents can reason, delegate, use tools, collaborate, and escalate—so they dynamically deliver client work without losing control.
               </p>
             </div>
 

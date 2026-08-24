@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "AI agents won't become useful because models get smarter. They become useful because they learn how your organization actually works.",
+    text: "AI-native client delivery does not come from adding more automations. It comes from orchestrating agents that can understand the work, choose the right tools, and collaborate toward the outcome.",
     delay: 0,
   },
   {
@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI-NATIVE COMPANY ORCHESTRATION
+AI-NATIVE CLIENT DELIVERY
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build the <span className="text-accent">Orchestration Layer</span> for Your AI-Native Company
+              Build the <span className="text-accent">Orchestration Layer</span> for AI-Native Client Delivery
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We help AI-native companies design and build the orchestration layer that coordinates agents, tools, workflows, memory, approvals, and people. Turn capable models into dependable operations—with the architecture, governance, and execution systems your company needs to scale.
+              We help service providers build AI-Native Client Delivery systems. We design the orchestration layer that equips agents with the right MCP-connected tools, specialized skills, and collaborative workflows—so they can dynamically deliver client work with precision, not just follow rigid automation scripts.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ AI-NATIVE COMPANY ORCHESTRATION
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-              Build Your Orchestration Layer
+              Build Your Client Delivery System
             </a>
             <a
               href="#systems"

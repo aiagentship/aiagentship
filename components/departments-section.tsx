@@ -89,13 +89,13 @@ export function DepartmentsSection() {
             Use Cases
           </p>
           <p className="text-sm text-accent font-semibold mb-4">
-            Knowledge Systems for Agent Operations
+            Agent Orchestration for Client Delivery
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
-            Knowledge Layers for <span className="text-accent">Every Operation</span>
+            Orchestrated Agent Teams for <span className="text-accent">Every Engagement</span>
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every department runs on rules and procedures. We structure those rules into Knowledge Systems that govern how your agents operate—so they stay grounded, compliant, and effective across 12 core organizational functions.
+            Every service engagement requires judgment, coordination, and accountable execution. We orchestrate specialized agents around the way your team delivers client work—connecting the right tools, skills, context, and human approvals across 12 core functions.
           </p>
         </div>
 
@@ -181,7 +181,7 @@ export function DepartmentsSection() {
         {/* Summary statement */}
         <div className="border-l-2 border-accent pl-6 py-4 mb-12 max-w-3xl mx-auto">
           <p className="text-sm text-foreground font-medium mb-2">
-            Every operation needs grounding. Every agent needs knowledge.
+            Every engagement needs coordination. Every agent needs a role.
           </p>
           <p className="text-sm text-muted-foreground">
             Your agents operate reliably when they read from a structured Knowledge System before they act—grounded in your rules, compliant with your policies, aligned with your operational reality. That's how you turn raw AI into trusted Operator Agents across every function.
@@ -191,7 +191,7 @@ export function DepartmentsSection() {
         {/* Bottom CTA */}
         <div className="text-center">
           <p className="text-sm text-muted-foreground mb-6">
-            Start with one operation. Build knowledge systems for all of them.
+            Start with one delivery workflow. Orchestrate the system around every engagement.
           </p>
           <a
             href="https://whop.com/joined/ai-agentship-com/"

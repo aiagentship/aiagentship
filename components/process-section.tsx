@@ -55,7 +55,7 @@ export function ProcessSection() {
             How We Build Your Orchestration Layer
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We map the work before we automate it. Then we design the agent topology, connect tools and memory, define approval paths, and measure execution in production. The result is orchestration that can scale without becoming opaque or fragile.
+            We map how client work moves through your business before we automate anything. Then we design the agent team, equip it with MCP-connected tools and skills, define collaboration and approval paths, and measure delivery in production. The result is an orchestration layer that adapts to the work instead of trapping your team in rigid scripts.
           </p>
         </div>
 

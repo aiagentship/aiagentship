@@ -43,11 +43,11 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Build the Orchestration Layer for AI-Native Companies
+                I Build AI-Native Client Delivery Systems
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">AI-native companies will not be built by adding a chatbot to every team—they will be built by orchestrating intelligence across the company</span>. Models keep upgrading and changing. The durable advantage is the operating layer that coordinates agents, tools, memory, decisions, and people around real work. I help founders turn that layer into a system they can understand, govern, and improve.
+              My thesis: <span className="text-foreground font-medium">AI-native service companies will not be built by adding a chatbot to every team—they will be built by orchestrating intelligence across the delivery system</span>. Models keep upgrading and changing. The durable advantage is the operating layer that coordinates agents, tools, memory, decisions, and people around real work. I help founders turn that layer into a system they can understand, govern, and improve.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.
@@ -55,7 +55,7 @@ export function AboutSection() {
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> AI-native companies coordinating agents across real workflows</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Service providers building AI-native client delivery</p>
                 <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams whose automations break from hallucinations and drift</p>
                 <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founders burning tokens on unreliable, ungrounded AI</p>
                 <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Businesses ready to make their agents dependable</p>
@@ -94,10 +94,10 @@ export function AboutSection() {
               What We Build
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Knowledge System Types
+              Orchestration Systems We Build
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl">
-              Every organization grounds its agents differently. We build three layers of the Knowledge System — each optimized for different contexts, tool stacks, and ownership models.
+              Every service provider orchestrates delivery differently. We build the systems that connect your agent team to the right context, tools, skills, and human decisions—optimized for your clients, workflows, and ownership model.
             </p>
           </div>
 

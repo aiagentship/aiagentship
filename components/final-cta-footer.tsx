@@ -10,10 +10,10 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Build the Operating System for Your AI-Native Company
+            Build Your AI-Native Client Delivery System
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Get direct guidance on agent architecture, orchestration patterns, tool boundaries, durable workflows, and operational governance. Build the system that lets specialized agents work together—and lets your company see, approve, and improve what they do.
+            Build the orchestration layer for client delivery: design the agentic workflows, equip agents with MCP-connected tools and skills, and establish the human governance that keeps dynamic execution precise, visible, and accountable.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -49,8 +49,8 @@ export function FinalCTA() {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-sm text-foreground font-medium">Knowledge System architectures</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">See how I structure grounding for agents</p>
+                  <p className="text-sm text-foreground font-medium">Agent orchestration architectures</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">See how agent teams coordinate real client work</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Knowledge Systems for agent operations. Grounded, reliable, and auditable. Build autonomous operations at scale.
+              Agent orchestration for AI-native client delivery. Equip agents with tools, skills, collaborative workflows, and human governance to deliver work reliably at scale.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>

@@ -42,7 +42,7 @@ const SERVICES = [
     category: "Delivery",
   },
   {
-    title: "MCP / ACP / API Infrastructure",
+    title: "MCP Tooling & Agent Infrastructure",
     description: "Low-level infrastructure for AI agent communication, context sharing, and tool access.",
     outcomes: ["Production-grade MCP servers", "ACP coordination layers", "Custom API bridges"],
     category: "Infrastructure",
@@ -80,10 +80,10 @@ export function ServicesSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-              Services
+What We Build
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Everything You Need to Build AI-Native Operations
+              Everything You Need to Build AI-Native Client Delivery
             </h2>
           </div>
           <a
