@@ -56,23 +56,28 @@ const structuredData = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is a Knowledge System?",
-          acceptedAnswer: { "@type": "Answer", text: "A Knowledge System is the layer between AI agents and tools. It contains agent rules, business rules, and decision trees in a machine-readable format so agents can stay grounded, compliant, and reliable." },
+          name: "What is agent orchestration?",
+          acceptedAnswer: { "@type": "Answer", text: "Agent orchestration is the system that coordinates specialized AI agents, tools, skills, shared state, approvals, and people across a complete client-delivery workflow." },
         },
         {
           "@type": "Question",
-          name: "Why do agents hallucinate?",
-          acceptedAnswer: { "@type": "Answer", text: "AI agents hallucinate when they lack grounding in an organization's rules and operations. A Knowledge System gives agents the operational truth they need before they act." },
+          name: "Why isn't adding an agent to every task enough?",
+          acceptedAnswer: { "@type": "Answer", text: "Standalone agents create fragmented work and unreliable handoffs. AI-native service companies become effective when agents are orchestrated across the full delivery system with shared context, defined responsibilities, and human oversight." },
         },
         {
           "@type": "Question",
-          name: "How do you train agents on an organization's operations?",
-          acceptedAnswer: { "@type": "Answer", text: "We audit how the organization works, document its agent rules and decision trees, and encode them into schemas that agents can query before executing workflows." },
+          name: "What do you build into the orchestration layer?",
+          acceptedAnswer: { "@type": "Answer", text: "We design agent roles, collaborative workflows, MCP-connected tools, specialized skills, shared memory, approvals, escalation paths, and observability for reliable client delivery." },
         },
         {
           "@type": "Question",
-          name: "Can AI Agentship integrate with existing tools?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. AI Agentship adds a governed Knowledge System layer to existing tools such as Notion, ClickUp, Slack, Airtable, CRMs, databases, MCP servers, and APIs." },
+          name: "Do humans remain involved?",
+          acceptedAnswer: { "@type": "Answer", text: "Yes. Human-in-the-loop governance is designed into the workflow so people review decisions, approve sensitive actions, resolve exceptions, and maintain accountability for client outcomes." },
+        },
+        {
+          "@type": "Question",
+          name: "Can you work with our existing tools?",
+          acceptedAnswer: { "@type": "Answer", text: "Yes. We orchestrate across existing CRMs, project management, communication, documents, databases, and internal systems using MCP and APIs where appropriate." },
         },
       ],
     },

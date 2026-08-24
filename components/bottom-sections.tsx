@@ -107,40 +107,40 @@ const TECH_STACK = [
 
 const FAQS = [
   {
-    q: "What is a Knowledge System?",
-    a: "A Knowledge System is the layer that sits between your AI agents and your tools. It contains your agent rules, business rules, and decision trees encoded in a machine-readable format. Agents read from the Knowledge System before every action — so they stay grounded, compliant, and reliable.",
+    q: "What is agent orchestration?",
+    a: "Agent orchestration is the system that coordinates specialized AI agents, tools, skills, shared state, approvals, and people across a complete client-delivery workflow. It gives each agent a clear role while managing how work moves between them.",
   },
   {
-    q: "Why do agents hallucinate?",
-    a: "Raw AI agents hallucinate because they have no grounding. They guess at rules, make up data, and take actions that aren't authorized. A Knowledge System solves this by giving agents the ground truth about your operations before they act.",
+    q: "Why isn't adding an agent to every task enough?",
+    a: "Standalone agents create fragmented work, duplicated context, and unreliable handoffs. AI-native service companies become effective when agents are orchestrated across the full delivery system—with shared context, defined responsibilities, and human oversight where judgment matters.",
   },
   {
-    q: "How much does this cost compared to raw AI?",
-    a: "Knowledge Systems save money. You get 10X token efficiency (agents don't waste tokens guessing), zero wasted time fixing hallucinated actions, and reliable first-execution success rates. The infrastructure investment pays back in weeks, not months.",
+    q: "Who do you help build AI-native client delivery systems?",
+    a: "We help agencies, consultancies, studios, and other service providers that want to deliver client work through coordinated AI systems—not isolated prompts or rigid automation scripts.",
   },
   {
-    q: "What kinds of businesses do you work with?",
-    a: "Primarily agencies (marketing, creative, web, SEO, development), consulting firms, and AI-native startups. We specialize in operationally complex service businesses with 5–100 employees that deploy agents and need them to be reliable.",
+    q: "What do you build into the orchestration layer?",
+    a: "We design the agent roles, collaborative workflows, MCP-connected tools, specialized skills, shared memory, approvals, escalation paths, and observability needed to run client delivery reliably from intake through completion.",
   },
   {
-    q: "How do you structure agent rules into a Knowledge System?",
-    a: "We audit your operations, document every agent rule and decision tree, and structure them into schemas that agents can query. The Knowledge System becomes your single source of truth for how work should be done — and agents enforce it automatically.",
+    q: "How does MCP fit into the system?",
+    a: "MCP gives agents structured access to the tools and data they need. We select and configure the right MCP-connected tools, then govern how agents use them within the larger orchestration system so access is purposeful, auditable, and safe.",
   },
   {
-    q: "Can you integrate with our existing tools?",
-    a: "Yes — this is core to what we do. We add the Knowledge System layer on top of your current stack (Notion, ClickUp, Slack, Airtable, CRMs, databases, etc.) via MCP and API gateways. We don't replace your tools. We govern access to them.",
+    q: "Do humans remain involved?",
+    a: "Yes. Human-in-the-loop governance is designed into the workflow. Agents can move work forward dynamically, while people review decisions, approve sensitive actions, resolve exceptions, and maintain accountability for client outcomes.",
   },
   {
-    q: "Do agents need compliance auditing?",
-    a: "Absolutely — especially for regulated industries. Every agent decision is logged and traceable to your business rules. The Knowledge System becomes your compliance infrastructure.",
+    q: "Can you work with our existing tools?",
+    a: "Yes. We orchestrate across your current stack—CRMs, project management, communication, documents, databases, and internal systems—using MCP and APIs where appropriate. The goal is to coordinate your tools, not force a wholesale replacement.",
   },
   {
-    q: "How long does implementation take?",
-    a: "Foundation Knowledge Systems typically take 3–5 weeks end-to-end — from audit to deployment. We scope every engagement specifically to your operations and agent complexity.",
+    q: "How do you make orchestrated agents reliable?",
+    a: "We map the delivery system, define agent responsibilities, encode organizational knowledge into the workflow, add guardrails and approval points, then evaluate and observe the system in production. Reliability comes from the architecture around the models—not from prompts alone.",
   },
   {
-    q: "Do you provide ongoing optimization?",
-    a: "Yes. We offer post-deployment optimization and scaling engagements. As your operations evolve and agents take on new functions, we expand and refine your Knowledge System continuously.",
+    q: "How long does an orchestration engagement take?",
+    a: "We begin with a focused mapping and architecture phase, then build and test the highest-value delivery workflows first. Scope depends on your service model, tool ecosystem, and the number of agent roles involved.",
   },
 ]
 
