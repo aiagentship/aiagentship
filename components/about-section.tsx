@@ -47,7 +47,7 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">AI-native service companies will not be built by adding a chatbot to every team—they will be built by orchestrating intelligence across the delivery system</span>. Models keep upgrading and changing. The durable advantage is the operating layer that coordinates agents, tools, memory, decisions, and people around real work. I help founders turn that layer into a system they can understand, govern, and improve.
+              My thesis: <span className="text-foreground font-medium">AI-native service companies will not be built by adding a chatbot to every team. They will be built by orchestrating intelligence across the entire delivery system.</span> Models will keep changing. The durable advantage is the orchestration layer that coordinates agents, tools, skills, memory, decisions, and people around real client work. I help founders turn that layer into a system they can understand, govern, and continuously improve.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.
