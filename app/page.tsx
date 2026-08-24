@@ -6,7 +6,6 @@ import { ProblemSection } from "@/components/problem-section"
 import { SolutionSection } from "@/components/solution-section"
 import { DepartmentsSection } from "@/components/departments-section"
 import { PricingSection } from "@/components/pricing-section"
-import { ShipOsSection } from "@/components/ship-os-section"
 import { WorkspacesSection } from "@/components/workspaces-section"
 import { EcosystemSection } from "@/components/ecosystem-section"
 import { ServicesSection } from "@/components/services-section"
@@ -94,7 +93,6 @@ export default function Home() {
       <SolutionSection />
       <DepartmentsSection />
       <PricingSection />
-      <ShipOsSection />
       <WorkspacesSection />
       <EcosystemSection />
       <ServicesSection />
