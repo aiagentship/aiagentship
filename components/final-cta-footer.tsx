@@ -26,7 +26,7 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Build your client delivery system
+              Build Your AI-Native Client Delivery
             </a>
             <a
               href="#systems"

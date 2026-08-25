@@ -96,10 +96,10 @@ AI-NATIVE CLIENT DELIVERY
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build the <span className="text-accent">Orchestration Layer</span> for AI-Native Client Delivery
+              Build <span className="text-accent">Agentic Business Systems.</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We help service providers build AI-Native Client Delivery systems. We design the orchestration layer that equips agents with the right MCP-connected tools, specialized skills, and collaborative workflows—so they can dynamically deliver client work with precision, not just follow rigid automation scripts.
+              Don&apos;t just prompt AI agents. Orchestrate them. We design the agentic business systems that connect your tools, govern your workflows, and automate your AI-native client delivery.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ AI-NATIVE CLIENT DELIVERY
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-              Build Your Client Delivery System
+              Build Your AI-Native Client Delivery
             </a>
             <a
               href="#systems"
