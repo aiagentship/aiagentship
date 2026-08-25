@@ -99,7 +99,7 @@ AI-NATIVE CLIENT DELIVERY
               Build <span className="text-accent">Agentic Business Systems.</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Don&apos;t just prompt AI agents. Orchestrate them. We design the agentic business systems that connect your tools, govern your workflows, and automate your AI-native client delivery.
+              Don&apos;t just prompt AI agents or bolt them onto isolated tasks. Orchestrate them across the entire client delivery system. We design the agentic business systems that connect your tools, coordinate your workflows, and move work from context to outcome—with the right human oversight at every critical moment.
             </p>
           </div>
 
