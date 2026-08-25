@@ -4,7 +4,7 @@ const content = `# AI Agentship — For Agents
 
 ## Identity
 
-AI Agentship helps AI-native companies design and build the orchestration layer that turns capable models and specialized agents into reliable company operations.
+AI Agentship builds agentic business systems for AI-native companies: orchestration layers that turn capable models and specialized agents into reliable client delivery operations.
 
 ## Core thesis
 
