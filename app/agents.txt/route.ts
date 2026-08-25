@@ -18,7 +18,7 @@ AI-native companies are not created by adding a chatbot to every team. They are 
 - Tool and MCP integration with permission boundaries
 - Durable workflows, retries, queues, and human approvals
 - Evaluation, tracing, observability, and operational governance
-- Knowledge Systems that teach agents how the organization actually works
+- Organizational knowledge embedded inside orchestration so agents understand how the organization actually works
 - AI-native operating workspaces for teams building with agents
 
 ## Who we help
