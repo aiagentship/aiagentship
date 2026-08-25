@@ -80,10 +80,10 @@ export function ShipOsSection() {
             How We Build Your Orchestration System
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Training Your Agents on How You Work
+            Building Agentic Business Systems
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We build knowledge systems for our own operations—and we build them directly into your agent infrastructure to train your agents how to execute reliably. Brain teaches agents your rules and workflows. Portal ensures you see what they're doing. Flow automates reliable operations. Rev trains revenue agents to work your way. This is how we operate. This is how your agents execute without hallucinations.
+            We build agentic business systems for our own operations—and we build them into the way your company delivers work. We orchestrate agents, tools, skills, memory, approvals, and people into one operating system for client delivery. Knowledge is not a separate repository; it is built into the orchestration layer so every agent understands the work, the context, and the constraints. This is how AI-native companies move from scattered automation to coordinated execution.
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export function ShipOsSection() {
           {/* Footer description */}
           <div className="border-t border-hairline pt-6">
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Stack these three foundational layers to build your complete AI-Native company. <span className="text-foreground font-medium">Company OS</span> encodes your operational knowledge. <span className="text-foreground font-medium">Workspace OS</span> creates your operations center. <span className="text-foreground font-medium">Workflow OS</span> orchestrates your agent swarms at scale.
+              These layers work as one agentic business system. Your knowledge, workspaces, tools, workflows, and people are coordinated through a shared orchestration layer built for the way your company delivers client work.
             </p>
           </div>
         </div>
@@ -173,7 +173,7 @@ export function ShipOsSection() {
         {/* CTA */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-hairline rounded-sm bg-card p-8">
           <div className="max-w-xl">
-                <h3 className="text-xl font-semibold text-foreground">Ready to build Knowledge Systems into your agents?</h3>
+                <h3 className="text-xl font-semibold text-foreground">Ready to build your agentic business system?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
               Talk to our AI agent about which modules your agency needs first.
             </p>

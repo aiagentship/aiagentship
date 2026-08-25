@@ -4,11 +4,11 @@ const content = `# AI Agentship — For Agents
 
 ## Identity
 
-AI Agentship builds agentic business systems for AI-native companies: orchestration layers that turn capable models and specialized agents into reliable client delivery operations.
+AI Agentship builds agentic business systems for AI-native companies and service providers: orchestration layers that turn capable models and specialized agents into reliable client delivery operations.
 
 ## Core thesis
 
-AI-native companies are not created by adding a chatbot to every team. They are built by orchestrating intelligence across the company. Models keep changing; the durable advantage is the operating layer that coordinates agents, tools, memory, decisions, approvals, and people around real work.
+AI-native companies are not created by giving prompts or adding an agent to every task. They are built by orchestrating intelligence across the entire business and client delivery system. Models keep changing; the durable advantage is the agentic operating layer that coordinates agents, tools, skills, memory, decisions, approvals, and people around real work.
 
 ## What we build
 
@@ -27,7 +27,7 @@ Founders and teams building AI-native companies, companies moving from isolated 
 
 ## Outcome
 
-We turn a collection of capable agents into a dependable operating system for the company—one that can reason, delegate, use tools, preserve context, escalate when needed, and improve through measurement without becoming opaque or uncontrolled.
+We build the agentic business system around the company: a dependable operating layer that can reason, delegate, use MCP-connected tools and skills, preserve context, escalate when needed, and improve through measurement without becoming opaque or uncontrolled.
 
 ## Principle
 

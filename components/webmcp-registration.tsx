@@ -11,9 +11,9 @@ export function WebMcpRegistration() {
       tools: [
         {
           name: 'list_ai_agentship_capabilities',
-          description: 'Explain how AI Agentship trains AI agents on organizational rules, workflows, and decision trees.',
+          description: 'Explain how AI Agentship builds agentic business systems for AI-native client delivery.',
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-          execute: async () => ({ capabilities: ['agent training', 'Knowledge Systems', 'AgentOps governance', 'tool integration'] }),
+          execute: async () => ({ capabilities: ['agentic business systems', 'agent orchestration', 'MCP tools and skills', 'human-in-the-loop delivery', 'client delivery systems'] }),
         },
         {
           name: 'find_ai_agentship_section',
@@ -23,7 +23,7 @@ export function WebMcpRegistration() {
         },
         {
           name: 'start_ai_agentship_contact',
-          description: 'Start a conversation about building an organization-level AI Knowledge System.',
+          description: 'Start a conversation about building an agentic business system for client delivery.',
           inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           execute: async () => ({ url: 'https://aiagentship.com/#contact', message: 'Visit the contact section to start a conversation.' }),
         },
