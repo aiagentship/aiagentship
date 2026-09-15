@@ -24,9 +24,9 @@ const structuredData = {
       "@id": "https://aiagentship.com/#organization",
       name: "AI Agentship",
       url: "https://aiagentship.com/",
-      description: "AI Agentship helps AI-native companies design and build orchestration systems that coordinate agents, tools, memory, approvals, and human work.",
-      slogan: "Build the orchestration layer for your AI-native company.",
-      knowsAbout: ["AI agent orchestration", "AI-native company architecture", "multi-agent systems", "durable workflows", "organizational knowledge systems", "AgentOps governance", "MCP integrations"],
+      description: "AI Agentship designs AI-native organizations where humans and AI agents work as one operating system, supported by clear roles, workflows, decision rights, tools, and governance.",
+      slogan: "Design your AI-native organization.",
+      knowsAbout: ["AI-native organization design", "AI operating models", "human-agent collaboration", "agent team topology", "decision rights", "workflow design", "AI governance", "MCP integrations"],
       areaServed: "Worldwide",
       brand: { "@type": "Brand", name: "AI Agentship" },
     },
@@ -42,12 +42,12 @@ const structuredData = {
     {
       "@type": "ProfessionalService",
       "@id": "https://aiagentship.com/#service",
-      name: "AI Agentship Orchestration Systems",
+      name: "AI-Native Organization Design",
       url: "https://aiagentship.com/#services",
       provider: { "@id": "https://aiagentship.com/#organization" },
-      serviceType: "AI agent orchestration and AI-native company architecture",
-      description: "We design orchestration systems that coordinate specialized agents, tools, shared state, approvals, observability, and organizational knowledge around real workflows.",
-      audience: { "@type": "BusinessAudience", audienceType: "AI-native companies building coordinated agent operations" },
+      serviceType: "AI-native organization design and operating model architecture",
+      description: "We design operating models that coordinate people, AI agents, tools, knowledge, workflows, decision rights, approvals, and governance around real organizational work.",
+      audience: { "@type": "BusinessAudience", audienceType: "Founders and operators designing AI-native organizations" },
       areaServed: "Worldwide",
     },
     {
@@ -56,18 +56,18 @@ const structuredData = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is agent orchestration?",
-          acceptedAnswer: { "@type": "Answer", text: "Agent orchestration is the system that coordinates specialized AI agents, tools, skills, shared state, approvals, and people across a complete client-delivery workflow." },
+          name: "What is AI-Native Organization Design?",
+          acceptedAnswer: { "@type": "Answer", text: "AI-Native Organization Design is the practice of redesigning roles, workflows, decision rights, tools, and collaboration so humans and AI agents can work as one operating system." },
         },
         {
           "@type": "Question",
           name: "Why isn't adding an agent to every task enough?",
-          acceptedAnswer: { "@type": "Answer", text: "Standalone agents create fragmented work and unreliable handoffs. AI-native service companies become effective when agents are orchestrated across the full delivery system with shared context, defined responsibilities, and human oversight." },
+          acceptedAnswer: { "@type": "Answer", text: "Standalone agents create fragmented work and unclear accountability. AI-native organizations become effective when roles, workflows, decision rights, and human-agent collaboration are designed as one coherent operating model." },
         },
         {
           "@type": "Question",
-          name: "What do you build into the orchestration layer?",
-          acceptedAnswer: { "@type": "Answer", text: "We design agent roles, collaborative workflows, MCP-connected tools, specialized skills, shared memory, approvals, escalation paths, and observability for reliable client delivery." },
+          name: "What do you design into an AI-native organization?",
+          acceptedAnswer: { "@type": "Answer", text: "We design the operating model, team topology, work allocation, workflows, decision rights, tools, organizational knowledge, approval paths, escalation patterns, and measurement needed for humans and agents to work together." },
         },
         {
           "@type": "Question",

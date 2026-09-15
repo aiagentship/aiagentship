@@ -14,7 +14,7 @@ const CAPABILITIES = [
   },
   {
     title: "Zero Hallucinations",
-    description: "Agents read from the knowledge system before they act. Every decision is rule-grounded. Every action is authorized. No fabrication.",
+    description: "Decision rights, approval thresholds, and organizational knowledge are explicit. Agents act within defined boundaries, while people retain accountability for consequential decisions.",
   },
   {
     title: "100% Token Efficiency",
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                The Orchestration Layer: Turning Agents into a Delivery Team
+                AI-Native Organization Design: Turning Strategy into Execution
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We design the orchestration layer that turns a collection of agents into a coordinated client delivery team. A lead agent routes work to specialists; MCP-connected tools and shared context keep every handoff coherent; skills, approvals, tracing, and evaluation keep execution observable and governed. Your agents can reason, delegate, use tools, collaborate, and escalate—so they dynamically deliver client work without losing control.
+                We design the operating model that turns a traditional organization into an AI-native one. We define roles, agent and team topology, decision rights, workflows, tools, shared context, approval paths, and governance so humans and AI agents can coordinate work without losing accountability. Orchestration is the execution layer that makes the design real.
               </p>
             </div>
 
@@ -75,7 +75,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Knowledge System Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">AI-Native Organization Architecture</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -86,7 +86,7 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-sm px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
-                  Knowledge System
+                  Operating Model
                   <div className="text-xs font-mono font-normal text-muted-foreground mt-1">agent rules · Guardrails · Decision Trees · Governance</div>
                 </div>
 

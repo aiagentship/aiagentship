@@ -32,7 +32,7 @@ const STEPS = [
   {
     number: "06",
     title: "Deployment & Testing",
-    description: "Knowledge system deployed to production with full monitoring. Agents test grounded decision-making before autonomous operation.",
+    description: "Operating model implemented with governance and measurement. Human-agent workflows are tested before being adopted across the organization.",
     duration: "2–3 days",
   },
   {
@@ -52,10 +52,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Build Your Orchestration Layer
+            How We Design Your AI-Native Organization
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We map how client work moves through your business before we automate anything. Then we design the agent team, equip it with MCP-connected tools and skills, define collaboration and approval paths, and measure delivery in production. The result is an orchestration layer that adapts to the work instead of trapping your team in rigid scripts.
+            We map how your organization creates value, makes decisions, and allocates work before we automate anything. Then we design roles, agent and team topology, decision rights, collaboration patterns, tools, knowledge, and governance. Orchestration becomes the execution layer for an organization designed to work with AI.
           </p>
         </div>
 

@@ -77,13 +77,13 @@ export function ShipOsSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
           <p className="text-xs font-mono tracking-widest uppercase text-accent font-semibold">
-            How We Build Your Orchestration System
+            How We Design Your AI-Native Organization
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Building Agentic Business Systems
+            Designing Human-Agent Operating Systems
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We build agentic business systems for our own operations—and we build them into the way your company delivers work. We orchestrate agents, tools, skills, memory, approvals, and people into one operating system for client delivery. Knowledge is not a separate repository; it is built into the orchestration layer so every agent understands the work, the context, and the constraints. This is how AI-native companies move from scattered automation to coordinated execution.
+            We design AI-native organizations for our own operations—and build the operating model into the way your company works. We define roles, team topology, decision rights, tools, knowledge, workflows, approvals, and measurement so humans and agents can operate as one system. Orchestration is the execution layer that turns the organization design into coordinated work.
           </p>
         </div>
 

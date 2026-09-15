@@ -1,8 +1,8 @@
 const SERVICES = [
   {
-    title: "AI-Native Operating Systems",
-    description: "End-to-end orchestration environments where teams and specialized agents coordinate work through shared state, tools, and approvals.",
-    outcomes: ["Multi-agent coordination", "Shared state and memory", "Human-in-the-loop control"],
+    title: "AI-Native Operating Model Design",
+    description: "Operating models where people and AI agents coordinate work through clear roles, shared context, tools, decision rights, and approvals.",
+    outcomes: ["Role and team topology", "Work allocation design", "Human-agent governance"],
     category: "Workspace",
   },
   {
@@ -12,7 +12,7 @@ const SERVICES = [
     category: "Interface",
   },
   {
-    title: "AI Agency Operations Systems",
+    title: "AI-Native Organization Systems",
     description: "Complete operational infrastructure for agencies — from intake to delivery to reporting, fully AI-native.",
     outcomes: ["Automated client workflows", "SOP enforcement via AI", "Delivery intelligence"],
     category: "Agency Ops",
@@ -24,9 +24,9 @@ const SERVICES = [
     category: "Dev Environment",
   },
   {
-    title: "Agentic Workflow Systems",
-    description: "Multi-step AI agent workflows that autonomously handle operational tasks end-to-end.",
-    outcomes: ["Autonomous task execution", "Multi-agent coordination", "Workflow resilience"],
+    title: "Workflow & Decision Design",
+    description: "Workflows that make responsibilities, handoffs, decision rights, escalation, and human-agent collaboration explicit.",
+    outcomes: ["Decision-rights mapping", "Work allocation", "Escalation design"],
     category: "Workflow",
   },
   {
@@ -36,7 +36,7 @@ const SERVICES = [
     category: "Knowledge",
   },
   {
-    title: "AI Delivery Coordination Systems",
+    title: "AI-Enabled Work Allocation Systems",
     description: "Intelligent project coordination that tracks, routes, and escalates delivery milestones via AI agents.",
     outcomes: ["Automated status tracking", "Blocker surface agents", "Client update automation"],
     category: "Delivery",
@@ -60,9 +60,9 @@ const SERVICES = [
     category: "Automation",
   },
   {
-    title: "AI Operational Consulting",
-    description: "Strategic advisory for teams transitioning to AI-native operational models and agentic infrastructure.",
-    outcomes: ["Operational audit", "AI readiness assessment", "Transformation roadmap"],
+    title: "AI-Native Organization Advisory",
+    description: "Strategic design support for leaders transitioning from traditional operating models to human-agent organizations.",
+    outcomes: ["Organization assessment", "AI operating model", "Transformation roadmap"],
     category: "Consulting",
   },
   {
@@ -83,7 +83,7 @@ export function ServicesSection() {
 What We Build
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Everything You Need to Build AI-Native Client Delivery
+              Everything You Need to Design an AI-Native Organization
             </h2>
           </div>
           <a

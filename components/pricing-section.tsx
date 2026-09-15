@@ -54,13 +54,13 @@ export function PricingSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            Build Reliable Agent Operations
+            Design an AI-Native Organization
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Orchestration Systems for Client Delivery
+            Operating Models for Human-Agent Organizations
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three layers for building an AI-native delivery system—from mapping how your company works, to equipping agents with MCP-connected tools and skills, to orchestrating complex client work with approvals, shared state, and production oversight.
+            Three layers for designing an AI-native organization—from mapping how your organization creates value, to defining roles and decision rights, to connecting tools, workflows, governance, and human-agent collaboration.
           </p>
         </div>
 

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "AI-native client delivery does not come from adding more automations. It comes from orchestrating agents that can understand the work, choose the right tools, and collaborate toward the outcome.",
+    text: "AI-native organization design does not come from adding more automations. It comes from redesigning how people, agents, decisions, and workflows work together toward the organization’s outcomes.",
     delay: 0,
   },
   {
@@ -15,7 +15,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Models keep upgrading, but agents still hallucinate on your operations. They need training on your agent rules, workflows, and decision trees—encoded in a Knowledge System.",
+    text: "Models keep upgrading, but capability alone does not redesign an organization. Teams need clear roles, decision rights, workflows, tools, and governance that make human-agent collaboration work.",
     delay: 2600,
   },
   {
@@ -25,7 +25,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Exactly. Your agents read from the Knowledge System before every action. That's what turns raw AI into reliable Operator Agents running real, grounded workflows.",
+    text: "Exactly. The operating model defines who decides, what agents can do, how work moves, and when people step in. That is what turns raw AI capability into an organization designed to work with AI.",
     delay: 5800,
   },
 ]
@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI-NATIVE CLIENT DELIVERY
+AI-NATIVE ORGANIZATION DESIGN
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build <span className="text-accent">Agentic Business Systems.</span>
+              Build <span className="text-accent">AI-Native Organizations.</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Don&apos;t just prompt AI agents or bolt them onto isolated tasks. Orchestrate them across the entire client delivery system. We design the agentic business systems that connect your tools, coordinate your workflows, and move work from context to outcome—with the right human oversight at every critical moment.
+              Don&apos;t just add AI to the organization you already have. Redesign how work, decisions, and collaboration happen. We design the operating model where humans and AI agents work as one system—with clear roles, coordinated workflows, governed tools, and orchestration built into the way your organization operates.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ AI-NATIVE CLIENT DELIVERY
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-              Build Your AI-Native Client Delivery
+              Build Your AI-Native Organization
             </a>
             <a
               href="#systems"

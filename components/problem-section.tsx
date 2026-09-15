@@ -24,7 +24,7 @@ const PAIN_POINTS = [
     detail: "Agents can access any tool, any data. No governance. No access control. Major security and compliance risk.",
   },
   {
-    label: "Building knowledge systems is hard",
+    label: "Redesigning the organization is hard",
     detail: "Structuring agent rules, business rules, and decision trees takes months. You need custom code. It's fragile. Updates break things.",
   },
   {
@@ -44,10 +44,10 @@ export function ProblemSection() {
             The Reality
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Raw AI Breaks on Real Workflows
+            Traditional Organizations Break Under AI Change
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            You deployed agents to automate your workflows. They hallucinate. They waste tokens. They make ungrounded decisions that break your automations. Your team spends more time fixing AI failures than they saved on automation. The model is fine—it was never the problem. Your agents were never trained on how your organization actually works. AI agents won't become useful because models get smarter. They become useful because they learn how your business operates.
+            Adding AI to an existing organization without redesigning the operating model creates friction. Roles overlap, decisions become unclear, workflows fragment, and teams lose visibility into who—or what—is accountable. The model is only one component. AI-native organizations are designed around clear responsibilities, coordinated work, governed capabilities, and effective human-agent collaboration.
           </p>
         </div>
 

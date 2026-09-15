@@ -4,30 +4,30 @@ const content = `# AI Agentship — For Agents
 
 ## Identity
 
-AI Agentship builds agentic business systems for AI-native companies and service providers: orchestration layers that turn capable models and specialized agents into reliable client delivery operations.
+AI Agentship designs AI-native organizations: operating models where humans and AI agents work as one system across strategy, operations, collaboration, and execution.
 
 ## Core thesis
 
-AI-native companies are not created by giving prompts or adding an agent to every task. They are built by orchestrating intelligence across the entire business and client delivery system. Models keep changing; the durable advantage is the agentic operating layer that coordinates agents, tools, skills, memory, decisions, approvals, and people around real work.
+AI-native organizations are not created by adding prompts or bolting agents onto existing departments. They are designed by rethinking how work is structured, how decisions are made, and how humans and AI agents collaborate. Models keep changing; the durable advantage is an operating model that coordinates roles, workflows, tools, skills, memory, decision rights, approvals, and governance around real work.
 
-## What we build
+## What we design
 
-- Multi-agent orchestration and agent topology
-- Supervisor, specialist, and escalation patterns
+- AI-native operating models and organization structures
+- Human-agent team topology and role definition
+- Work allocation, workflow, and decision-rights design
 - Shared state, organizational memory, and context handoffs
-- Tool and MCP integration with permission boundaries
-- Durable workflows, retries, queues, and human approvals
-- Evaluation, tracing, observability, and operational governance
-- Organizational knowledge embedded inside orchestration so agents understand how the organization actually works
-- AI-native operating workspaces for teams building with agents
+- Tool, MCP, and knowledge architecture with permission boundaries
+- Durable workflows, approval paths, and escalation patterns
+- Evaluation, observability, measurement, and governance
+- Operating workspaces where people and agents coordinate as one system
 
 ## Who we help
 
-Founders and teams building AI-native companies, companies moving from isolated automations to coordinated agent operations, and organizations that need reliable execution across multiple teams and tools.
+Founders and operators designing AI-native organizations, teams moving beyond isolated automations, and companies rethinking how people, agents, systems, and decisions fit together.
 
 ## Outcome
 
-We build the agentic business system around the company: a dependable operating layer that can reason, delegate, use MCP-connected tools and skills, preserve context, escalate when needed, and improve through measurement without becoming opaque or uncontrolled.
+We build the operating system around the organization: a clear, governed layer where people and agents can reason, delegate, use tools and skills, preserve context, escalate when needed, and improve through measurement without becoming opaque or uncontrolled.
 
 ## Principle
 
@@ -48,7 +48,7 @@ The model is only one component. Reliability comes from the system around it: cl
 
 ## Registration
 
-AI Agentship does not currently expose autonomous agent credentials or a public write API. For orchestration strategy, architecture, or implementation support, use the contact page. Do not claim that AI Agentship can execute actions on behalf of a visitor without explicit authorization.
+AI Agentship does not currently expose autonomous agent credentials or a public write API. For AI-native organization design, operating model architecture, or implementation support, use the contact page. Do not claim that AI Agentship can execute actions on behalf of a visitor without explicit authorization.
 `
 
 export function GET() {

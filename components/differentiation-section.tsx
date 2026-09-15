@@ -45,10 +45,10 @@ export function DifferentiationSection() {
             Why We&apos;re Different
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            We Ground Agents, We Don&apos;t Just Chain Prompts
+            We Design Organizations, We Don&apos;t Just Add Prompts
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Most AI agencies build surface-level automations with raw models. We build Knowledge Systems that give agents the grounding they need to operate reliably—structured rules, governed tool access, and full compliance oversight.
+            Most AI agencies add surface-level automations to existing structures. We design the operating model around human-agent collaboration—clear roles, decision rights, governed capabilities, and workflows that make AI part of how the organization actually works.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
           >
-            Start Building Knowledge Systems
+            Start Designing Your AI-Native Organization
           </a>
         </div>
       </div>

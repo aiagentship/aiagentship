@@ -2,5 +2,5 @@ export const dynamic = 'force-dynamic'
 
 export function GET(request: Request) {
   const origin = new URL(request.url).origin
-  return Response.json({ serverInfo: { name: 'AI Agentship public discovery', version: '1.0.0' }, description: "Public discovery metadata for AI Agentship's agent orchestration systems for AI-native client delivery.", transport: { type: 'streamable-http', endpoint: `${origin}/`, authentication: 'none' }, capabilities: { tools: false, resources: false, prompts: false } }, { headers: { 'Cache-Control': 'public, max-age=3600' } })
+  return Response.json({ serverInfo: { name: 'AI Agentship public discovery', version: '1.0.0' }, description: "Public discovery metadata for AI Agentship's AI-native organization design systems for human-agent collaboration.", transport: { type: 'streamable-http', endpoint: `${origin}/`, authentication: 'none' }, capabilities: { tools: false, resources: false, prompts: false } }, { headers: { 'Cache-Control': 'public, max-age=3600' } })
 }

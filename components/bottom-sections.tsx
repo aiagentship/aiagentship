@@ -1,43 +1,43 @@
 const INSIGHTS = [
   {
-    category: "Knowledge Systems",
-    title: "Why Smarter Models Don't Fix Agent Hallucinations",
-    excerpt: "AI agents won't become useful because models get smarter—they become useful because they're trained on how your organization works. Learn why Knowledge Systems beat model upgrades.",
+    category: "Organization Design",
+    title: "Why Smarter Models Don't Make an Organization AI-Native",
+    excerpt: "Model capability is only one input. AI-native organizations redesign roles, workflows, decision rights, and collaboration around how people and agents work together.",
     readTime: "6 min read",
     date: "May 2025",
   },
   {
-    category: "Agent Training",
-    title: "Training Your Agents: From Raw AI to Reliable Operations",
-    excerpt: "Discover how to teach your agents your business rules before they execute. agent rules, decision trees, and grounding that transform unreliable AI into trained Operator Agents.",
+    category: "Operating Models",
+    title: "From Departments to Human-Agent Teams",
+    excerpt: "How to rethink roles, responsibilities, work allocation, and collaboration when AI agents become part of the operating model—not just another tool.",
     readTime: "8 min read",
     date: "May 2025",
   },
   {
-    category: "Token Efficiency",
-    title: "10X Token Savings: How Knowledge Systems Cut Agent Costs",
-    excerpt: "Agents waste tokens guessing without grounding. Discover how structured Knowledge Systems cut token costs by 90% while improving reliability.",
+    category: "Decision Rights",
+    title: "Who Decides When Humans and Agents Work Together?",
+    excerpt: "A practical framework for assigning decisions, approvals, escalation, and accountability across human-agent teams.",
     readTime: "7 min read",
     date: "Apr 2025",
   },
   {
-    category: "Compliance & Audit",
-    title: "Auditable Agent Operations: Knowledge Systems as Compliance Infrastructure",
-    excerpt: "Every agent action tracked. Every decision logged. How Knowledge Systems provide the audit trail your regulated operations require.",
+    category: "Governance",
+    title: "Governance for Human-Agent Organizations",
+    excerpt: "Design oversight, auditability, permissions, and escalation paths that keep AI-native execution accountable.",
     readTime: "10 min read",
     date: "Apr 2025",
   },
   {
-    category: "MCP & Governance",
-    title: "MCP for Agent Governance: Controlled Tool Access Through Knowledge Layers",
-    excerpt: "Model Context Protocol connects agents to tools. Knowledge Systems govern what they can do. How to architect secure, compliant agent access.",
+    category: "Tools & Knowledge",
+    title: "MCP as an Organizational Capability Layer",
+    excerpt: "MCP connects agents to the tools and context they need. The organization design question is how those capabilities fit into roles, permissions, and workflows.",
     readTime: "9 min read",
     date: "Mar 2025",
   },
   {
-    category: "Operational AI",
-    title: "The Knowledge-Grounded Agent: Operating at Machine Scale",
-    excerpt: "Reliable operations at scale require grounded agents. Learn how Knowledge Systems enable 24/7 autonomous operations across your entire business.",
+    category: "Human-Agent Systems",
+    title: "Designing the Organization Around AI Capability",
+    excerpt: "AI-native organizations are built around coordinated capability—not isolated prompts. Learn how operating design turns AI into a durable way of working.",
     readTime: "12 min read",
     date: "Mar 2025",
   },
@@ -107,28 +107,28 @@ const TECH_STACK = [
 
 const FAQS = [
   {
-    q: "What is agent orchestration?",
-    a: "Agent orchestration is the system that coordinates specialized AI agents, tools, skills, shared state, approvals, and people across a complete client-delivery workflow. It gives each agent a clear role while managing how work moves between them.",
+    q: "What is AI-Native Organization Design?",
+    a: "AI-Native Organization Design is the practice of redesigning roles, workflows, decision rights, tools, and collaboration so humans and AI agents can work as one operating system.",
   },
   {
     q: "Why isn't adding an agent to every task enough?",
-    a: "Standalone agents create fragmented work, duplicated context, and unreliable handoffs. AI-native service companies become effective when agents are orchestrated across the full delivery system—with shared context, defined responsibilities, and human oversight where judgment matters.",
+    a: "Standalone agents create fragmented work and unclear accountability. AI-native organizations become effective when roles, workflows, decision rights, and human-agent collaboration are designed as one coherent operating model.",
   },
   {
-    q: "Who do you help build AI-native client delivery systems?",
-    a: "We help agencies, consultancies, studios, and other service providers that want to deliver client work through coordinated AI systems—not isolated prompts or rigid automation scripts.",
+    q: "Who do you help design AI-native organizations?",
+    a: "We help founders, operators, and leadership teams redesign how their organizations work with AI—across strategy, operations, functions, and client delivery—not just add isolated automations.",
   },
   {
-    q: "What do you build into the orchestration layer?",
-    a: "We design the agent roles, collaborative workflows, MCP-connected tools, specialized skills, shared memory, approvals, escalation paths, and observability needed to run client delivery reliably from intake through completion.",
+    q: "What do you design into an AI-native organization?",
+    a: "We design the operating model, team topology, work allocation, workflows, decision rights, MCP-connected tools, organizational knowledge, approval paths, escalation patterns, and measurement needed for humans and agents to work together.",
   },
   {
     q: "How does MCP fit into the system?",
-    a: "MCP gives agents structured access to the tools and data they need. We select and configure the right MCP-connected tools, then govern how agents use them within the larger orchestration system so access is purposeful, auditable, and safe.",
+    a: "MCP gives agents structured access to the tools and data they need. We design how those capabilities fit into the organization’s operating model, with permission boundaries and governance so access is purposeful, auditable, and safe.",
   },
   {
     q: "Do humans remain involved?",
-    a: "Yes. Human-in-the-loop governance is designed into the workflow. Agents can move work forward dynamically, while people review decisions, approve sensitive actions, resolve exceptions, and maintain accountability for client outcomes.",
+    a: "Yes. Human-in-the-loop governance is designed into the workflow. Agents can move work forward within defined boundaries, while people set direction, review consequential decisions, resolve exceptions, and maintain accountability for organizational outcomes.",
   },
   {
     q: "Can you work with our existing tools?",
@@ -152,7 +152,7 @@ export function InsightsSection() {
           <div className="max-w-xl">
             <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Insights</p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Building Knowledge Systems for Agents
+              Designing AI-Native Organizations
             </h2>
           </div>
         </div>
@@ -194,7 +194,7 @@ export function SocialSection() {
             Follow the Journey
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We build Knowledge Systems in public. Follow how we architect grounded agents, deploy reliable operations, and scale agent infrastructure across real businesses.
+            We explore AI-Native Organization Design in public—how roles, workflows, decision rights, tools, and human-agent collaboration reshape the way organizations operate.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -235,7 +235,7 @@ export function TechStackSection() {
             Built on Proven Foundations
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We build Knowledge Systems on top of your existing stack — connecting it all through MCP, governance layers, and intelligent orchestration.
+            We design AI-native operating models on top of your existing stack—connecting tools, knowledge, governance, and orchestration without forcing a wholesale replacement.
           </p>
         </div>
 

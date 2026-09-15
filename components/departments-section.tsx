@@ -89,13 +89,13 @@ export function DepartmentsSection() {
             Use Cases
           </p>
           <p className="text-sm text-accent font-semibold mb-4">
-            Agent Orchestration for Client Delivery
+            AI-Native Organization Design Across Functions
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
-            Orchestrated Agent Teams for <span className="text-accent">Every Engagement</span>
+            Human-Agent Teams for <span className="text-accent">Every Function</span>
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every service engagement requires judgment, coordination, and accountable execution. We orchestrate specialized agents around the way your team delivers client work—connecting the right tools, skills, context, and human approvals across 12 core functions.
+            Every function requires judgment, coordination, and accountable execution. We design human-agent teams around how your organization creates value—connecting the right roles, tools, skills, context, decision rights, and approvals across 12 core functions.
           </p>
         </div>
 
@@ -184,7 +184,7 @@ export function DepartmentsSection() {
             Every engagement needs coordination. Every agent needs a role.
           </p>
           <p className="text-sm text-muted-foreground">
-            Your agents operate reliably when they read from a structured Knowledge System before they act—grounded in your rules, compliant with your policies, aligned with your operational reality. That's how you turn raw AI into trusted Operator Agents across every function.
+            AI-native organizations work when every function has clear roles, decision rights, workflows, and governed access to the capabilities it needs. That is how people and AI agents become one coordinated operating system across the organization.
           </p>
         </div>
 
@@ -199,7 +199,7 @@ export function DepartmentsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-accent-foreground rounded-sm text-sm font-semibold hover:bg-accent/90 transition-colors"
           >
-              Build your client delivery system
+              Design your AI-native organization
           </a>
         </div>
       </div>

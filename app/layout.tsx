@@ -17,23 +17,23 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://aiagentship.com'),
-  title: 'AI Agentship — Agentic Business Systems for AI-Native Companies',
+  title: 'AI Agentship — AI-Native Organization Design',
   description:
-    'AI Agentship builds agentic business systems: orchestration layers that coordinate agents, tools, memory, approvals, and human work into reliable client delivery.',
+    'AI Agentship designs AI-native organizations where humans and AI agents work as one operating system—with clear roles, workflows, decision rights, tools, and governance.',
   keywords: [
-    'AI agent training',
-    'organizational knowledge systems',
-    'AgentOps governance',
-    'reliable Operator Agents',
-    'agent workflows',
-    'AI automation governance',
+    'AI-native organization design',
+    'AI operating model',
+    'human-agent collaboration',
+    'agent team topology',
+    'AI workflow design',
+    'AI governance',
     'MCP systems',
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'AI Agentship — Agentic Business Systems for AI-Native Companies',
+    title: 'AI Agentship — AI-Native Organization Design',
     description:
-      'We build agentic business systems that orchestrate agents, tools, memory, approvals, and people around reliable client delivery.',
+      'We design AI-native organizations where humans and AI agents work as one operating system.',
     type: 'website',
     url: 'https://aiagentship.com/',
   },

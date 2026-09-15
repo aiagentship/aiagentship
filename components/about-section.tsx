@@ -18,7 +18,7 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Knowledge Before Automation",
+    title: "Organization Design Before Automation",
     description: "Raw AI hallucinates because it has no grounding. We structure your agent rules and decision trees into a Knowledge System your agents read before they act—so every action is grounded in how your business actually works.",
   },
   {
@@ -43,11 +43,11 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Build AI-Native Client Delivery Systems
+                I Design AI-Native Organizations
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">AI-native service companies will not be built by giving prompts or adding an agent to every task. They will be built by orchestrating agents across the entire client delivery system.</span> Models will keep changing. The durable advantage is the orchestration layer that coordinates agents, tools, skills, memory, decisions, and people around real client work. I help founders turn that layer into a system they can understand, govern, and continuously improve.
+              My thesis: <span className="text-foreground font-medium">AI-native organizations will not be built by giving prompts or adding an agent to every task. They will be built by redesigning how people, agents, decisions, and workflows work together across the organization.</span> Models will keep changing. The durable advantage is the orchestration layer that coordinates agents, tools, skills, memory, decisions, and people around real client work. I help founders turn that layer into a system they can understand, govern, and continuously improve.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.
@@ -94,10 +94,10 @@ export function AboutSection() {
               What We Build
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Orchestration Systems We Build
+              Organization Systems We Design
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl">
-              Every service provider orchestrates delivery differently. We build the systems that connect your agent team to the right context, tools, skills, and human decisions—optimized for your clients, workflows, and ownership model.
+              Every organization needs a different operating model for working with AI. We design the systems that connect roles, agents, tools, knowledge, skills, and human decisions—grounded in how your organization creates value and makes decisions.
             </p>
           </div>
 
