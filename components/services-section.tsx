@@ -87,12 +87,12 @@ What We Build
             </h2>
           </div>
           <a
-            href="https://chat.aiagentship.com"
+            href="https://calendly.com/chat-aiagentship/30min"
             target="_blank"
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-            Discuss your needs
+            AI-Native
           </a>
         </div>
 

@@ -10,14 +10,14 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Build Your AI-Native Organization
+            AI-Native
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
             Design the operating model for an AI-native organization: clarify roles, redesign workflows and decision rights, connect tools and knowledge, and establish the governance that keeps human-agent collaboration visible and accountable.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://chat.aiagentship.com"
+              href="https://calendly.com/chat-aiagentship/30min"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Build Your AI-Native Organization
+              AI-Native
             </a>
             <a
-              href="#systems"
+              href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Learn More
+              AI-Native
             </a>
           </div>
         </div>

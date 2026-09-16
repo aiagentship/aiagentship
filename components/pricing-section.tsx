@@ -12,7 +12,7 @@ const PRICING_TIERS = [
       "Governance Framework Setup",
       "90-minute handoff session",
     ],
-    cta: "Book a Call",
+    cta: "AI-Native",
     highlighted: false,
   },
   {
@@ -27,7 +27,7 @@ const PRICING_TIERS = [
       "Audit Trail & Compliance Logging",
       "2-hour training & setup",
     ],
-    cta: "Book a Call",
+    cta: "AI-Native",
     highlighted: true,
   },
   {
@@ -41,7 +41,7 @@ const PRICING_TIERS = [
       "100+ Tool Integrations",
       "60 days optimization & support",
     ],
-    cta: "Book a Call",
+    cta: "AI-Native",
     highlighted: false,
   },
 ]
@@ -118,7 +118,7 @@ export function PricingSection() {
               {/* CTA */}
               <div className="px-6 py-4 border-t border-hairline">
                 <a
-                  href="https://chat.aiagentship.com"
+                  href="https://calendly.com/chat-aiagentship/30min"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full py-2.5 rounded-sm font-medium text-sm transition-colors text-center inline-flex items-center justify-center ${

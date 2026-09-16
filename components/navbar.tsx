@@ -93,12 +93,12 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="https://chat.aiagentship.com"
+              href="https://calendly.com/chat-aiagentship/30min"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              Build your client delivery system
+              AI-Native
             </a>
           </nav>
         </div>

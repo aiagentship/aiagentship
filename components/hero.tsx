@@ -105,7 +105,7 @@ AI-NATIVE ORGANIZATION DESIGN
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://chat.aiagentship.com"
+              href="https://calendly.com/chat-aiagentship/30min"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -114,10 +114,10 @@ AI-NATIVE ORGANIZATION DESIGN
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-              Build Your AI-Native Organization
+              AI-Native
             </a>
             <a
-              href="#systems"
+              href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
               See How It Works

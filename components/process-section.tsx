@@ -90,12 +90,12 @@ export function ProcessSection() {
 
         <div className="flex justify-start">
           <a
-            href="https://chat.aiagentship.com"
+            href="https://calendly.com/chat-aiagentship/30min"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-            Book Operational Audit
+            AI-Native
           </a>
         </div>
       </div>

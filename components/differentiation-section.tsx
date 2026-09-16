@@ -91,12 +91,12 @@ export function DifferentiationSection() {
             <p className="text-xs text-muted-foreground mt-1">Start with an Operations Audit. We&apos;ll map your rules and show you where agents need grounding.</p>
           </div>
           <a
-            href="https://chat.aiagentship.com"
+            href="https://calendly.com/chat-aiagentship/30min"
             target="_blank"
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
           >
-            Start Designing Your AI-Native Organization
+            AI-Native
           </a>
         </div>
       </div>
