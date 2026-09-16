@@ -98,7 +98,7 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              AI-Native
+              Build Your AI-Native Organization
             </a>
           </nav>
         </div>

@@ -199,7 +199,7 @@ export function DepartmentsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-accent-foreground rounded-sm text-sm font-semibold hover:bg-accent/90 transition-colors"
           >
-              AI-Native
+Build Your AI-Native Organization
           </a>
         </div>
       </div>

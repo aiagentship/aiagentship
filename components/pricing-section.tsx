@@ -12,7 +12,7 @@ const PRICING_TIERS = [
       "Governance Framework Setup",
       "90-minute handoff session",
     ],
-    cta: "AI-Native",
+    cta: "Build Your AI-Native Organization",
     highlighted: false,
   },
   {
@@ -27,7 +27,7 @@ const PRICING_TIERS = [
       "Audit Trail & Compliance Logging",
       "2-hour training & setup",
     ],
-    cta: "AI-Native",
+    cta: "Build Your AI-Native Organization",
     highlighted: true,
   },
   {
@@ -41,7 +41,7 @@ const PRICING_TIERS = [
       "100+ Tool Integrations",
       "60 days optimization & support",
     ],
-    cta: "AI-Native",
+    cta: "Build Your AI-Native Organization",
     highlighted: false,
   },
 ]

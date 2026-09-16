@@ -10,7 +10,7 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            AI-Native
+            Build Your AI-Native Organization
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
             Design the operating model for an AI-native organization: clarify roles, redesign workflows and decision rights, connect tools and knowledge, and establish the governance that keeps human-agent collaboration visible and accountable.
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              AI-Native
+              Build Your AI-Native Organization
             </a>
             <a
               href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              AI-Native
+              Build Your AI-Native Organization
             </a>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              AI-Native Organization Design for companies where humans and AI agents work as one operating system—with clear roles, workflows, decision rights, tools, and governance.
+              Build Your AI-Native Organization Organization Design for companies where humans and AI agents work as one operating system—with clear roles, workflows, decision rights, tools, and governance.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -183,7 +183,7 @@ export function Footer() {
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              AI-Native Organizations · Human-Agent Systems · Governed Execution
+              Build Your AI-Native Organization Organizations · Human-Agent Systems · Governed Execution
             </p>
           </div>
         </div>

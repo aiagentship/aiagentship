@@ -95,7 +95,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-            AI-Native
+Build Your AI-Native Organization
           </a>
         </div>
       </div>
