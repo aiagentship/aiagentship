@@ -2,33 +2,97 @@
 
 import { useEffect } from 'react'
 
+type WebMcpNavigator = Navigator & {
+  modelContext?: {
+    registerTool?: (tool: {
+      name: string
+      description: string
+      inputSchema: Record<string, unknown>
+      execute: (input: Record<string, unknown>) => Promise<Record<string, unknown>>
+    }) => void
+    provideContext?: (context: unknown) => void
+  }
+}
+
+const CALENDLY_URL = 'https://calendly.com/chat-aiagentship/30min'
+
+const sectionMap = {
+  about: '#about',
+  systems: '#systems',
+  services: '#services',
+  pricing: '#pricing',
+  faq: '#faq',
+  contact: '#calendly',
+} as const
+
 export function WebMcpRegistration() {
   useEffect(() => {
-    const modelContext = (navigator as Navigator & { modelContext?: { provideContext: (context: unknown) => void } }).modelContext
-    if (!modelContext?.provideContext) return
+    const modelContext = (navigator as WebMcpNavigator).modelContext
+    if (!modelContext) return
 
-    modelContext.provideContext({
-      tools: [
-        {
-          name: 'list_ai_agentship_capabilities',
-          description: 'Explain how AI Agentship designs AI-native organizations where humans and AI agents work as one operating system.',
-          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-          execute: async () => ({ capabilities: ['AI-native organization design', 'operating model design', 'agent team topology', 'decision rights and governance', 'human-agent collaboration'] }),
+    const tools = [
+      {
+        name: 'get_ai_agentship_overview',
+        description: 'Return a concise overview of AI Agentship and its AI-Native Organization Design work.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => ({
+          name: 'AI Agentship',
+          focus: 'AI-Native Organization Design',
+          summary: 'Design operating models where humans and AI agents work as one system.',
+          capabilities: ['Operating model design', 'Human-agent team topology', 'Decision rights and governance', 'Workflow and work allocation design', 'MCP and tool architecture'],
+          bookingUrl: CALENDLY_URL,
+        }),
+      },
+      {
+        name: 'find_ai_agentship_section',
+        description: 'Return the URL for a public section of the AI Agentship website.',
+        inputSchema: {
+          type: 'object',
+          properties: { section: { type: 'string', enum: Object.keys(sectionMap), description: 'The website section to open.' } },
+          required: ['section'],
+          additionalProperties: false,
         },
-        {
-          name: 'find_ai_agentship_section',
-          description: 'Locate a public section of the AI Agentship website.',
-          inputSchema: { type: 'object', properties: { section: { type: 'string', enum: ['about', 'how-it-works', 'pricing', 'contact'] } }, required: ['section'], additionalProperties: false },
-          execute: async ({ section }: { section: string }) => ({ url: `https://aiagentship.com/#${section}` }),
+        execute: async ({ section }) => {
+          const anchor = sectionMap[section as keyof typeof sectionMap]
+          if (!anchor) throw new Error('Unknown section.')
+          return { section, url: `${window.location.origin}/${anchor}` }
         },
-        {
-          name: 'start_ai_agentship_contact',
-          description: 'Start a conversation about designing an AI-native organization.',
-          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-          execute: async () => ({ url: 'https://aiagentship.com/#contact', message: 'Visit the contact section to start a conversation.' }),
+      },
+      {
+        name: 'open_ai_native_organization_booking',
+        description: 'Open the Calendly booking area for a conversation about designing an AI-native organization.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => {
+          document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return { bookingUrl: CALENDLY_URL, section: `${window.location.origin}/#calendly`, message: 'The Calendly booking area is ready. Choose an available time to continue.' }
         },
-      ],
-    })
+      },
+      {
+        name: 'show_ai_native_organization_faq',
+        description: 'Open the FAQ section with answers about AI-Native Organization Design, operating models, governance, and human-agent collaboration.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => {
+          document.querySelector('#faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return { url: `${window.location.origin}/#faq`, topics: ['AI-Native Organization Design', 'Operating models', 'Decision rights', 'Human-agent collaboration', 'MCP and tools'] }
+        },
+      },
+      {
+        name: 'start_ai_agentship_contact',
+        description: 'Start a conversation about designing an AI-native organization by taking the visitor to the booking area.',
+        inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+        execute: async () => {
+          document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return { url: `${window.location.origin}/#calendly`, bookingUrl: CALENDLY_URL, message: 'Visit the booking area to schedule a conversation.' }
+        },
+      },
+    ]
+
+    if (modelContext.registerTool) {
+      tools.forEach((tool) => modelContext.registerTool?.(tool))
+      return
+    }
+
+    modelContext.provideContext?.({ tools })
   }, [])
 
   return null
