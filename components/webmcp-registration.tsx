@@ -32,7 +32,7 @@ export function WebMcpRegistration() {
 
     const tools = [
       {
-        name: 'get_ai_agentship_overview',
+        name: 'get-site-overview',
         description: 'Return a concise overview of AI Agentship and its AI-Native Organization Design work.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => ({
@@ -44,7 +44,7 @@ export function WebMcpRegistration() {
         }),
       },
       {
-        name: 'find_ai_agentship_section',
+        name: 'find-site-section',
         description: 'Return the URL for a public section of the AI Agentship website.',
         inputSchema: {
           type: 'object',
@@ -59,7 +59,7 @@ export function WebMcpRegistration() {
         },
       },
       {
-        name: 'open_ai_native_organization_booking',
+        name: 'open-organization-booking',
         description: 'Open the Calendly booking area for a conversation about designing an AI-native organization.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
@@ -68,7 +68,7 @@ export function WebMcpRegistration() {
         },
       },
       {
-        name: 'show_ai_native_organization_faq',
+        name: 'show-organization-faq',
         description: 'Open the FAQ section with answers about AI-Native Organization Design, operating models, governance, and human-agent collaboration.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
@@ -77,7 +77,7 @@ export function WebMcpRegistration() {
         },
       },
       {
-        name: 'start_ai_agentship_contact',
+        name: 'start-organization-conversation',
         description: 'Start a conversation about designing an AI-native organization by taking the visitor to the booking area.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
