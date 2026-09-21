@@ -14,7 +14,13 @@ export function CalendlySection() {
           </p>
         </div>
 
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-sm border border-hairline bg-background shadow-sm">
+        <div
+          className="mx-auto max-w-5xl overflow-hidden rounded-sm border border-hairline bg-background shadow-sm"
+          data-webmcp-action="open-organization-booking"
+          data-webmcp-name="Build Your AI-Native Organization"
+          data-webmcp-description="Open the embedded Calendly booking experience for an AI-Native Organization Design conversation."
+          data-webmcp-url="https://calendly.com/chat-aiagentship/30min"
+        >
           <div
             className="calendly-inline-widget min-w-[320px]"
             data-url="https://calendly.com/chat-aiagentship/30min"

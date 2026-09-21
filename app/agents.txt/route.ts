@@ -37,14 +37,16 @@ The model is only one component. Reliability comes from the system around it: cl
 
 - Website: https://aiagentship.com/
 - Markdown overview: https://aiagentship.com/index.md
-- LLM guide: https://aiagentship.com/llms.txt
-- Developer portal: https://aiagentship.com/developers
-- API catalog: https://aiagentship.com/.well-known/api-catalog
-- Agent card: https://aiagentship.com/.well-known/agent-card.json
-- AI catalog: https://aiagentship.com/.well-known/ai-catalog.json
-- MCP discovery: https://aiagentship.com/.well-known/mcp
-- Auth metadata: https://aiagentship.com/auth.md
-- Contact: https://aiagentship.com/#contact
+- LLM guide: https://www.aiagentship.com/llms.txt
+- Developer portal: https://www.aiagentship.com/developers
+- API catalog: https://www.aiagentship.com/.well-known/api-catalog
+- WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
+- Agent card: https://www.aiagentship.com/.well-known/agent-card.json
+- AI catalog: https://www.aiagentship.com/.well-known/ai-catalog.json
+- MCP discovery: https://www.aiagentship.com/.well-known/mcp
+- Auth metadata: https://www.aiagentship.com/auth.md
+- Booking: https://calendly.com/chat-aiagentship/30min
+- Contact: https://www.aiagentship.com/#contact
 
 ## Registration
 

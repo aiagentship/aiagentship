@@ -87,6 +87,9 @@ export function WebMcpRegistration() {
       },
     ]
 
+    const bookingElement = document.querySelector('[data-webmcp-action="open-organization-booking"]')
+    bookingElement?.setAttribute('data-webmcp-tool', 'open-organization-booking')
+
     if (modelContext.registerTool) {
       tools.forEach((tool) => modelContext.registerTool?.(tool))
       return

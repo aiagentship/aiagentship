@@ -20,8 +20,13 @@ Allow: /
 
 Content-Signal: ai-train=no, search=yes, ai-input=no
 
-Sitemap: https://aiagentship.com/sitemap.xml
-Host: https://aiagentship.com
+Sitemap: https://www.aiagentship.com/sitemap.xml
+Host: https://www.aiagentship.com
+
+# Agent-readable resources
+# LLM guide: https://www.aiagentship.com/llms.txt
+# Agent guide: https://www.aiagentship.com/agents.txt
+# WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
 `
 
 export function GET() {
