@@ -14,6 +14,7 @@ import { CaseStudiesSection } from "@/components/case-studies-section"
 import { DifferentiationSection } from "@/components/differentiation-section"
 import { InsightsSection, SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
+import { CalendlySection } from "@/components/calendly-section"
 import { WebMcpRegistration } from "@/components/webmcp-registration"
 
 const structuredData = {
@@ -108,6 +109,7 @@ export default function Home() {
       <SocialSection />
       <TechStackSection />
       <FAQSection />
+      <CalendlySection />
       <FinalCTA />
       <Footer />
       </main>
