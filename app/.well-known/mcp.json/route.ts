@@ -7,6 +7,15 @@ const tools = [
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
+    name: "get-service-cards",
+    description: "Return AI-Native Organization Design service cards with an optional search filter.",
+    inputSchema: {
+      type: "object",
+      properties: { query: { type: "string", description: "Optional search or filter text." } },
+      additionalProperties: false,
+    },
+  },
+  {
     name: "find-site-section",
     description: "Return a deep link to a public section of the AI Agentship website.",
     inputSchema: {

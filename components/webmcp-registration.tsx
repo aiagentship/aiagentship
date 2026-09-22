@@ -16,6 +16,12 @@ type WebMcpNavigator = Navigator & {
 
 const CALENDLY_URL = 'https://calendly.com/chat-aiagentship/30min'
 
+const serviceCards = [
+  { id: 'operating-model', title: 'AI-Native Operating Model Design', description: 'Design roles, team topology, work allocation, workflows, decision rights, and human-agent governance.', category: 'Organization Design' },
+  { id: 'workflow-decision', title: 'Workflow & Decision Design', description: 'Make responsibilities, handoffs, escalation, and human-agent collaboration explicit.', category: 'Organization Design' },
+  { id: 'organization-advisory', title: 'AI-Native Organization Advisory', description: 'Support leaders moving from traditional operating models to human-agent organizations.', category: 'Advisory' },
+] as const
+
 const sectionMap = {
   about: '#about',
   systems: '#systems',
@@ -42,6 +48,22 @@ export function WebMcpRegistration() {
           capabilities: ['Operating model design', 'Human-agent team topology', 'Decision rights and governance', 'Workflow and work allocation design', 'MCP and tool architecture'],
           bookingUrl: CALENDLY_URL,
         }),
+      },
+      {
+        name: 'get-service-cards',
+        description: 'Return AI-Native Organization Design service cards with an optional search filter.',
+        inputSchema: {
+          type: 'object',
+          properties: { query: { type: 'string', description: 'Optional search or filter text.' } },
+          additionalProperties: false,
+        },
+        execute: async ({ query }) => {
+          const normalizedQuery = typeof query === 'string' ? query.trim().toLowerCase() : ''
+          const cards = normalizedQuery
+            ? serviceCards.filter((card) => `${card.title} ${card.description} ${card.category}`.toLowerCase().includes(normalizedQuery))
+            : serviceCards
+          return { cards, count: cards.length, bookingUrl: CALENDLY_URL }
+        },
       },
       {
         name: 'find-site-section',
