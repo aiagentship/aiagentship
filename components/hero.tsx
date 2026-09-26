@@ -116,15 +116,6 @@ AI AGENTSHIP · HARNESS ENGINEERING
               </span>
 Get a Free Harness Audit Report
             </a>
-            <a
-              href="https://calendly.com/chat-aiagentship/30min"
-              className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
-            >
-              Get a Free Harness Audit Report
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
           </div>
 
           {/* Stats row */}
