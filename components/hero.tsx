@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "AI-native organization design does not come from adding more automations. It comes from redesigning how people, agents, decisions, and workflows work together toward the organization’s outcomes.",
+    text: "A stronger model is not enough. Performance comes from the harness around it: the context, tools, instructions, skills, and feedback loops that turn capability into business execution.",
     delay: 0,
   },
   {
     role: "user" as const,
-    text: "But we're already using GPT-4. Isn't that smart enough?",
+    text: "What happens when the next model arrives?",
     delay: 1200,
   },
   {
@@ -25,7 +25,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Exactly. The operating model defines who decides, what agents can do, how work moves, and when people step in. That is what turns raw AI capability into an organization designed to work with AI.",
+    text: "Your harness stays. Swap in the stronger model, and it inherits the context, tools, skills, and operating logic already built around your business.",
     delay: 5800,
   },
 ]
@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI-NATIVE ORGANIZATION DESIGN
+HARNESSOPS · HARNESS SETUP
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build <span className="text-accent">AI-Native Organizations.</span>
+              Build the <span className="text-accent">Harness</span> your AI deserves.
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Don&apos;t just add AI to the organization you already have. Redesign how work, decisions, and collaboration happen. We design the operating model where humans and AI agents work as one system—with clear roles, coordinated workflows, governed tools, and orchestration built into the way your organization operates.
+              Models are becoming a fast-moving commodity. Your advantage is the harness around them: the context they receive, the tools they can call, the instructions that shape judgment, and the orchestration that turns capability into performance. We design and build that operating layer so every new model can perform closer to its ceiling inside your business.
             </p>
           </div>
 
@@ -114,13 +114,13 @@ AI-NATIVE ORGANIZATION DESIGN
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-Build Your AI-Native Organization
+Book Your Harness Audit Call
             </a>
             <a
               href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Build Your AI-Native Organization
+              Book Your Harness Audit Call
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -130,9 +130,9 @@ Build Your AI-Native Organization
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "0", label: "Hallucinated actions" },
-              { value: "100%", label: "Rule-grounded agents" },
-              { value: "24/7", label: "Reliable operations" },
+              { value: "01", label: "Harness architecture" },
+              { value: "04", label: "Core control layers" },
+              { value: "∞", label: "Model upgrades" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-accent tracking-tight">{stat.value}</span>
@@ -153,7 +153,7 @@ Build Your AI-Native Organization
                   <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
                   <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
                 </div>
-                <span className="text-xs text-muted-foreground font-mono">chat.aiagentship.com</span>
+                <span className="text-xs text-muted-foreground font-mono">harnessops.aiagentship.com</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="relative flex h-2 w-2">

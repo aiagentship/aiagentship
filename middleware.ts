@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const markdown = `# AI Agentship\n\n## AI-Native Organization Design\n\nAI Agentship designs organizations where humans and AI agents work as one operating system. We redesign roles, workflows, decision rights, tools, knowledge, collaboration, and governance so organizations can operate natively with AI.\n\n## What we do\n\n- Design AI-native operating models and team topologies\n- Define work allocation, workflows, decision rights, and approval paths\n- Connect tools, organizational knowledge, and MCP capabilities\n- Build governed human-agent collaboration systems\n\n## Explore\n\n- About: /#about\n- How it works: /#how-it-works\n- Packages: /#pricing\n- Contact: /#contact\n- Agent authentication and discovery notes: /auth.md\n`
+const markdown = `# HarnessOps\n\n## Harness Setup for Frontier Models\n\nHarnessOps designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops.\n\n## What we do\n\n- Audit existing model integrations and identify harness gaps\n- Design context, memory, instruction, and retrieval architecture\n- Connect custom MCP tools, APIs, and skills with clear action boundaries\n- Build orchestration, approvals, observability, and feedback loops\n- Prepare the business to upgrade models without rebuilding operations\n\n## Explore\n\n- About: /#about\n- How it works: /#how-it-works\n- Packages: /#pricing\n- Contact: /#contact\n- Agent authentication and discovery notes: /auth.md\n`
 
 export function middleware(request: NextRequest) {
   const response = request.headers.get('accept')?.includes('text/markdown') && request.nextUrl.pathname === '/'

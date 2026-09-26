@@ -141,7 +141,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              Build Your AI-Native Organization
+              Book Your Harness Audit Call
             </a>
           </div>
         </div>

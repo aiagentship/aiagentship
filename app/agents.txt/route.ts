@@ -4,7 +4,7 @@ const content = `# AI Agentship — For Agents
 
 ## Identity
 
-AI Agentship designs AI-native organizations: operating models where humans and AI agents work as one system across strategy, operations, collaboration, and execution.
+HarnessOps designs and builds the operating layer around frontier models: the context, tools, instructions, skills, orchestration, and feedback loops that make AI perform inside a business.
 
 ## Core thesis
 

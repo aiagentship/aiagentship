@@ -1,7 +1,7 @@
 const SERVICES = [
   {
-    title: "AI-Native Operating Model Design",
-    description: "Operating models where people and AI agents coordinate work through clear roles, shared context, tools, decision rights, and approvals.",
+    title: "Harness Architecture",
+    description: "The stable operating layer around your models: context, instructions, tool permissions, orchestration, and feedback loops designed for real business work.",
     outcomes: ["Role and team topology", "Work allocation design", "Human-agent governance"],
     category: "Workspace",
   },
@@ -12,8 +12,8 @@ const SERVICES = [
     category: "Interface",
   },
   {
-    title: "AI-Native Organization Systems",
-    description: "Complete operational infrastructure for agencies — from intake to delivery to reporting, fully AI-native.",
+    title: "Business Harness Systems",
+    description: "Complete harness infrastructure for the workflows that matter — from intake and decisions to delivery, reporting, and continuous improvement.",
     outcomes: ["Automated client workflows", "SOP enforcement via AI", "Delivery intelligence"],
     category: "Agency Ops",
   },
@@ -24,8 +24,8 @@ const SERVICES = [
     category: "Dev Environment",
   },
   {
-    title: "Workflow & Decision Design",
-    description: "Workflows that make responsibilities, handoffs, decision rights, escalation, and human-agent collaboration explicit.",
+    title: "Harness Setup",
+    description: "Configure the instructions, skills, MCP tools, routing logic, approvals, and observability that let a model operate at its actual ceiling.",
     outcomes: ["Decision-rights mapping", "Work allocation", "Escalation design"],
     category: "Workflow",
   },
@@ -60,8 +60,8 @@ const SERVICES = [
     category: "Automation",
   },
   {
-    title: "AI-Native Organization Advisory",
-    description: "Strategic design support for leaders transitioning from traditional operating models to human-agent organizations.",
+    title: "Harness Audit & Roadmap",
+    description: "Find the gaps keeping your agents at 20%: missing context, weak tool access, brittle prompts, unclear feedback, and model-specific dependencies.",
     outcomes: ["Organization assessment", "AI operating model", "Transformation roadmap"],
     category: "Consulting",
   },
@@ -83,7 +83,7 @@ export function ServicesSection() {
 What We Build
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Everything You Need to Design an AI-Native Organization
+              Harness Setup for AI-Native Operations
             </h2>
           </div>
           <a
@@ -92,7 +92,7 @@ What We Build
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-Build Your AI-Native Organization
+Book Your Harness Audit Call
           </a>
         </div>
 

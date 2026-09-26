@@ -96,7 +96,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
           >
-            Build Your AI-Native Organization
+            Book Your Harness Audit Call
           </a>
         </div>
       </div>

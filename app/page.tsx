@@ -35,20 +35,20 @@ const structuredData = {
       "@type": "WebSite",
       "@id": "https://aiagentship.com/#website",
       url: "https://aiagentship.com/",
-      name: "AI Agentship",
-      description: "Orchestration systems that turn capable models and specialized agents into reliable company operations.",
+      name: "HarnessOps",
+      description: "Harness Setup that turns frontier models into upgrade-ready business operations.",
       publisher: { "@id": "https://aiagentship.com/#organization" },
       inLanguage: "en-US",
     },
     {
       "@type": "ProfessionalService",
       "@id": "https://aiagentship.com/#service",
-      name: "AI-Native Organization Design",
-      url: "https://aiagentship.com/#services",
+      name: "Harness Setup",
+      url: "https://www.aiagentship.com/#services",
       provider: { "@id": "https://aiagentship.com/#organization" },
-      serviceType: "AI-native organization design and operating model architecture",
-      description: "We design operating models that coordinate people, AI agents, tools, knowledge, workflows, decision rights, approvals, and governance around real organizational work.",
-      audience: { "@type": "BusinessAudience", audienceType: "Founders and operators designing AI-native organizations" },
+      serviceType: "AI harness architecture and operating layer design",
+      description: "We build the context, tools, instructions, skills, orchestration, and feedback loops around frontier models so businesses can upgrade models without rebuilding operations.",
+      audience: { "@type": "BusinessAudience", audienceType: "Founders, operators, and technical leaders building model-ready operations" },
       areaServed: "Worldwide",
     },
     {
@@ -57,8 +57,8 @@ const structuredData = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is AI-Native Organization Design?",
-          acceptedAnswer: { "@type": "Answer", text: "AI-Native Organization Design is the practice of redesigning roles, workflows, decision rights, tools, and collaboration so humans and AI agents can work as one operating system." },
+          name: "What is HarnessOps?",
+          acceptedAnswer: { "@type": "Answer", text: "HarnessOps is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops." },
         },
         {
           "@type": "Question",

@@ -52,7 +52,7 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Design Your AI-Native Organization
+            How We Build Your Harness
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
             We map how your organization creates value, makes decisions, and allocates work before we automate anything. Then we design roles, agent and team topology, decision rights, collaboration patterns, tools, knowledge, and governance. Orchestration becomes the execution layer for an organization designed to work with AI.
@@ -95,7 +95,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-Build Your AI-Native Organization
+Book Your Harness Audit Call
           </a>
         </div>
       </div>

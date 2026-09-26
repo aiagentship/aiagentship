@@ -7,7 +7,7 @@ export function CalendlySection() {
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-4 text-xs font-mono uppercase tracking-[0.2em] text-accent">Start the conversation</p>
           <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            Build Your AI-Native Organization
+            Book Your Harness Audit Call
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
             Book a focused conversation about your operating model, human-agent collaboration, and the next stage of your organization.
@@ -17,7 +17,7 @@ export function CalendlySection() {
         <div
           className="mx-auto max-w-5xl overflow-hidden rounded-sm border border-hairline bg-background shadow-sm"
           data-webmcp-action="open-organization-booking"
-          data-webmcp-name="Build Your AI-Native Organization"
+          data-webmcp-name="Book Your Harness Audit Call"
           data-webmcp-description="Open the embedded Calendly booking experience for an AI-Native Organization Design conversation."
           data-webmcp-url="https://calendly.com/chat-aiagentship/30min"
         >

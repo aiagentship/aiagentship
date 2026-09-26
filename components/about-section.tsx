@@ -43,7 +43,7 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Design AI-Native Organizations
+                I Design AI Harnesses
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">

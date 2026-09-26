@@ -17,24 +17,24 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://aiagentship.com'),
-  title: 'AI Agentship — AI-Native Organization Design',
+  metadataBase: new URL('https://www.aiagentship.com'),
+  title: 'HarnessOps — Harness Setup for Frontier Models',
   description:
-    'AI Agentship designs AI-native organizations where humans and AI agents work as one operating system—with clear roles, workflows, decision rights, tools, and governance.',
+    'HarnessOps designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that compound as models upgrade.',
   keywords: [
-    'AI-native organization design',
-    'AI operating model',
-    'human-agent collaboration',
-    'agent team topology',
-    'AI workflow design',
-    'AI governance',
-    'MCP systems',
+    'HarnessOps',
+    'AI harness architecture',
+    'harness setup',
+    'AI operating layer',
+    'MCP tools',
+    'AI agent infrastructure',
+    'frontier model operations',
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'AI Agentship — AI-Native Organization Design',
+    title: 'HarnessOps — Harness Setup for Frontier Models',
     description:
-      'We design AI-native organizations where humans and AI agents work as one operating system.',
+      'We build the durable operating layer around frontier models so your business can upgrade models without rebuilding operations.',
     type: 'website',
     url: 'https://aiagentship.com/',
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport = {
-  themeColor: '#DE7356',
+  themeColor: '#D39A2F',
 }
 
 export default function RootLayout({

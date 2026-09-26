@@ -107,20 +107,20 @@ const TECH_STACK = [
 
 const FAQS = [
   {
-    q: "What is AI-Native Organization Design?",
-    a: "AI-Native Organization Design is the practice of redesigning roles, workflows, decision rights, tools, and collaboration so humans and AI agents can work as one operating system.",
+    q: "What is HarnessOps?",
+    a: "HarnessOps is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops.",
   },
   {
-    q: "Why isn't adding an agent to every task enough?",
-    a: "Standalone agents create fragmented work and unclear accountability. AI-native organizations become effective when roles, workflows, decision rights, and human-agent collaboration are designed as one coherent operating model.",
+    q: "Why build a harness instead of hard-coding to a model?",
+    a: "Models keep upgrading. A brittle integration breaks when the model changes; a durable harness lets you swap in a stronger model while preserving the context, tools, skills, and workflows your business already built.",
   },
   {
-    q: "Who do you help design AI-native organizations?",
-    a: "We help founders, operators, and leadership teams redesign how their organizations work with AI—across strategy, operations, functions, and client delivery—not just add isolated automations.",
+    q: "Who needs Harness Setup?",
+    a: "We help founders, operators, and technical leaders who want AI to run meaningful business work—not just generate text. We turn model capability into a dependable operating layer.",
   },
   {
-    q: "What do you design into an AI-native organization?",
-    a: "We design the operating model, team topology, work allocation, workflows, decision rights, MCP-connected tools, organizational knowledge, approval paths, escalation patterns, and measurement needed for humans and agents to work together.",
+    q: "What goes into a Harness Setup?",
+    a: "We map the model’s context, instructions, skills, MCP tools, APIs, action boundaries, routing, approvals, observability, evaluations, and feedback loops—then make the architecture ready for the next model upgrade.",
   },
   {
     q: "How does MCP fit into the system?",

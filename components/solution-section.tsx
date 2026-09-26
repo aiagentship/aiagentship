@@ -5,20 +5,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "Structured agent rules",
-    description: "We encode your business rules and agent rules into a machine-readable knowledge base. No ambiguity. No interpretation. Pure grounding.",
+    title: "Context Architecture",
+    description: "We shape the context window, memory, knowledge, and retrieval patterns that give the model the right information at the right moment.",
   },
   {
-    title: "Orchestration Integration Layer",
-    description: "Every agent call moves through a governed coordination layer. It routes tasks, validates decisions, controls tool access, and keeps the full workflow observable.",
+    title: "Tool & Skill Layer",
+    description: "We connect custom MCP tools, APIs, skills, and action boundaries so the model can do meaningful work instead of only describe it.",
   },
   {
-    title: "Zero Hallucinations",
-    description: "Decision rights, approval thresholds, and organizational knowledge are explicit. Agents act within defined boundaries, while people retain accountability for consequential decisions.",
+    title: "Harness Feedback Loops",
+    description: "We instrument outcomes, approvals, failures, and human corrections so the harness learns where the model needs better context, tools, or instructions.",
   },
   {
-    title: "100% Token Efficiency",
-    description: "No context re-reading. No uncertainty loops. Agents know what to do before they think. 10X token savings. Reliable operations at machine speed.",
+    title: "Model-Ready Infrastructure",
+    description: "Keep the architecture stable while models improve. Swap in the next frontier model without rebuilding the operating layer around it.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                AI-Native Organization Design: Turning Strategy into Execution
+                Harness Architecture: The Operating Layer Around the Model
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We design the operating model that turns a traditional organization into an AI-native one. We define roles, agent and team topology, decision rights, workflows, tools, shared context, approval paths, and governance so humans and AI agents can coordinate work without losing accountability. Orchestration is the execution layer that makes the design real.
+                We design and build the harness around your frontier models. That means the context they receive, the instructions that shape their judgment, the MCP tools they can call, the skills that make them useful, and the orchestration and feedback loops that keep performance improving. The model changes. Your harness compounds.
               </p>
             </div>
 
@@ -64,7 +64,7 @@ export function SolutionSection() {
               href="https://calendly.com/chat-aiagentship/30min"
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-foreground border-b border-foreground/20 hover:border-foreground/60 pb-0.5 transition-colors w-fit"
             >
-              Build Your AI-Native Organization
+              Book Your Harness Audit Call
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -75,7 +75,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">AI-Native Organization Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">Harness Architecture</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -86,8 +86,8 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-sm px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
-                  Operating Model
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">agent rules · Guardrails · Decision Trees · Governance</div>
+                  Harness Layer
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Context · Tools · Skills · Instructions · Feedback</div>
                 </div>
 
                 {/* Connector lines */}

@@ -89,7 +89,7 @@ export function DepartmentsSection() {
             Use Cases
           </p>
           <p className="text-sm text-accent font-semibold mb-4">
-            AI-Native Organization Design Across Functions
+            Harness Setup Across Your Operating Stack
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
             Human-Agent Teams for <span className="text-accent">Every Function</span>
@@ -199,7 +199,7 @@ export function DepartmentsSection() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-accent-foreground rounded-sm text-sm font-semibold hover:bg-accent/90 transition-colors"
           >
-Build Your AI-Native Organization
+Book Your Harness Audit Call
           </a>
         </div>
       </div>

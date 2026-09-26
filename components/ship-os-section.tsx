@@ -77,7 +77,7 @@ export function ShipOsSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
           <p className="text-xs font-mono tracking-widest uppercase text-accent font-semibold">
-            How We Design Your AI-Native Organization
+            The Harness Setup System
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
             Designing Human-Agent Operating Systems
@@ -184,7 +184,7 @@ export function ShipOsSection() {
             rel="noopener noreferrer"
             className="flex-shrink-0 inline-flex items-center gap-2 bg-accent text-accent-foreground rounded-sm px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
           >
-Build Your AI-Native Organization
+Book Your Harness Audit Call
           </a>
         </div>
       </div>

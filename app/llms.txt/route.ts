@@ -4,17 +4,17 @@ const content = `# AI Agentship — LLM Guide
 
 ## What AI Agentship does
 
-AI Agentship designs AI-native organizations: operating models where humans and AI agents work as one system across strategy, operations, collaboration, and execution.
+HarnessOps designs and builds the harness around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that let models perform at their actual ceiling inside a business.
 
 ## Core capabilities
 
-- AI-native operating model and organization design
-- Human-agent team topology and role definition
-- Workflow, work allocation, and decision-rights design
-- Organizational knowledge, shared context, and memory architecture
-- MCP, API, and tool capability architecture
-- Approval paths, escalation patterns, observability, and governance
-- AI-native client delivery design when client work is part of the operating model
+- Harness architecture and model-agnostic operating layers
+- Context, memory, and knowledge architecture
+- Custom MCP tools, APIs, and skills
+- Instructions, routing, orchestration, and action boundaries
+- Feedback loops, evaluations, observability, and governance
+- Harness audits and implementation roadmaps
+- Upgrade-ready infrastructure for new frontier models
 
 ## Ask the website to
 
