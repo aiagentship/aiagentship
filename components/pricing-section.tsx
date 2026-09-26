@@ -12,7 +12,7 @@ const PRICING_TIERS = [
       "Basic evals to prove it is better",
       "$10k–$20k, one-time build",
     ],
-    cta: "Book Your Harness Audit Call",
+    cta: "Get a Free Harness Audit Report",
     highlighted: false,
   },
   {
@@ -26,7 +26,7 @@ const PRICING_TIERS = [
       "Yours to run on any infrastructure",
       "Custom scope, from $50k",
     ],
-    cta: "Book Your Harness Audit Call",
+    cta: "Get a Free Harness Audit Report",
     highlighted: true,
   },
   {
@@ -40,7 +40,7 @@ const PRICING_TIERS = [
       "Performance and failure analysis",
       "Governance and operational stewardship",
     ],
-    cta: "Book Your Harness Audit Call",
+    cta: "Get a Free Harness Audit Report",
     highlighted: false,
   },
 ]

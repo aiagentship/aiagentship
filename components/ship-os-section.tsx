@@ -184,7 +184,7 @@ export function ShipOsSection() {
             rel="noopener noreferrer"
             className="flex-shrink-0 inline-flex items-center gap-2 bg-accent text-accent-foreground rounded-sm px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
           >
-Book Your Harness Audit Call
+Get a Free Harness Audit Report
           </a>
         </div>
       </div>
