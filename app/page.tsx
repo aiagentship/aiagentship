@@ -10,9 +10,8 @@ import { WorkspacesSection } from "@/components/workspaces-section"
 import { EcosystemSection } from "@/components/ecosystem-section"
 import { ServicesSection } from "@/components/services-section"
 import { ProcessSection } from "@/components/process-section"
-import { CaseStudiesSection } from "@/components/case-studies-section"
 import { DifferentiationSection } from "@/components/differentiation-section"
-import { InsightsSection, SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
+import { SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
 import { CalendlySection } from "@/components/calendly-section"
 import { WebMcpRegistration } from "@/components/webmcp-registration"
@@ -23,13 +22,13 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": "https://aiagentship.com/#organization",
-      name: "AI Agentship",
-      url: "https://aiagentship.com/",
-      description: "AI Agentship designs AI-native organizations where humans and AI agents work as one operating system, supported by clear roles, workflows, decision rights, tools, and governance.",
-      slogan: "Design your AI-native organization.",
-      knowsAbout: ["AI-native organization design", "AI operating models", "human-agent collaboration", "agent team topology", "decision rights", "workflow design", "AI governance", "MCP integrations"],
+      name: "HarnessOps",
+      url: "https://www.aiagentship.com/",
+      description: "HarnessOps designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops.",
+      slogan: "Build the harness your AI deserves.",
+      knowsAbout: ["Harness operations", "Harness engineering", "Custom harness setup", "AI operating layers", "MCP tools", "model upgrade architecture", "agent evaluations", "AI governance"],
       areaServed: "Worldwide",
-      brand: { "@type": "Brand", name: "AI Agentship" },
+      brand: { "@type": "Brand", name: "HarnessOps" },
     },
     {
       "@type": "WebSite",
@@ -62,13 +61,13 @@ const structuredData = {
         },
         {
           "@type": "Question",
-          name: "Why isn't adding an agent to every task enough?",
-          acceptedAnswer: { "@type": "Answer", text: "Standalone agents create fragmented work and unclear accountability. AI-native organizations become effective when roles, workflows, decision rights, and human-agent collaboration are designed as one coherent operating model." },
+          name: "Why build a harness instead of hard-coding to a model?",
+          acceptedAnswer: { "@type": "Answer", text: "Models keep upgrading. A brittle integration breaks when the model changes; a durable harness lets you swap in a stronger model while preserving the context, tools, skills, and workflows your business already built." },
         },
         {
           "@type": "Question",
-          name: "What do you design into an AI-native organization?",
-          acceptedAnswer: { "@type": "Answer", text: "We design the operating model, team topology, work allocation, workflows, decision rights, tools, organizational knowledge, approval paths, escalation patterns, and measurement needed for humans and agents to work together." },
+          name: "What goes into a custom harness setup?",
+          acceptedAnswer: { "@type": "Answer", text: "We map the model’s context, instructions, skills, MCP tools, APIs, action boundaries, routing, approvals, observability, evaluations, and feedback loops—then make the architecture ready for the next model upgrade." },
         },
         {
           "@type": "Question",
@@ -103,9 +102,7 @@ export default function Home() {
       <EcosystemSection />
       <ServicesSection />
       <ProcessSection />
-      <CaseStudiesSection />
       <DifferentiationSection />
-      <InsightsSection />
       <SocialSection />
       <TechStackSection />
       <FAQSection />

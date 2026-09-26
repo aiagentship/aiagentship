@@ -1,44 +1,32 @@
 const STEPS = [
   {
     number: "01",
-    title: "Operations Audit",
-    description: "We map your current operations, rules, and workflows. We identify where agents hallucinate and what grounding they need to operate reliably.",
-    duration: "1–2 days",
+    title: "Harness Audit",
+    description: "We map the models, prompts, context, tools, workflows, and human handoffs already in place. Then we identify the gaps keeping performance below its ceiling.",
+    duration: "Start here",
   },
   {
     number: "02",
-    title: "Rules & agent rules Structuring",
-    description: "Every business rule and agent rule and decision tree documented and structured into a machine-readable knowledge base. The ground truth for agent operations.",
-    duration: "2–4 days",
+    title: "Architecture Design",
+    description: "We design the stable operating layer: context and memory, instructions, skills, MCP tools, action boundaries, routing, and feedback loops.",
+    duration: "Blueprint",
   },
   {
     number: "03",
-    title: "Orchestration Architecture",
-    description: "We design the agent topology, delegation model, shared state, memory, evaluation loops, and governance boundaries your company needs.",
-    duration: "3–5 days",
+    title: "Custom Harness Setup",
+    description: "We build and connect the harness around your model stack, giving agents the right information, capabilities, and constraints to do real work.",
+    duration: "Build",
   },
   {
     number: "04",
-    title: "Tools, State, and Approvals",
-    description: "We connect tools, memory, APIs, MCP servers, approval paths, and durable workflows without losing control of execution.",
-    duration: "3–5 days",
+    title: "Test & Govern",
+    description: "We evaluate task performance, failure modes, permissions, approvals, and observability before the harness becomes part of daily operations.",
+    duration: "Validate",
   },
   {
     number: "05",
-    title: "Compliance & Audit Setup",
-    description: "Full audit trails, compliance logging, and decision tracking so every agent action is grounded and traceable.",
-    duration: "2–3 days",
-  },
-  {
-    number: "06",
-    title: "Deployment & Testing",
-    description: "Operating model implemented with governance and measurement. Human-agent workflows are tested before being adopted across the organization.",
-    duration: "2–3 days",
-  },
-  {
-    number: "07",
-    title: "Optimization & Scaling",
-    description: "Ongoing system refinement based on real agent operations. Knowledge base expanded as your operations evolve.",
+    title: "Harness Operations",
+    description: "We monitor outcomes, learn from corrections, tune the system, and expand capabilities as your business and model stack evolve.",
     duration: "Ongoing",
   },
 ]
@@ -55,7 +43,7 @@ export function ProcessSection() {
             How We Build Your Harness
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We map how your organization creates value, makes decisions, and allocates work before we automate anything. Then we design roles, agent and team topology, decision rights, collaboration patterns, tools, knowledge, and governance. Orchestration becomes the execution layer for an organization designed to work with AI.
+            We do not start by bolting another prompt onto a model. We map the operating layer around it, engineer the harness, and create the feedback system that keeps it useful as models change.
           </p>
         </div>
 

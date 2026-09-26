@@ -83,7 +83,7 @@ export function ShipOsSection() {
             Designing Human-Agent Operating Systems
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We design AI-native organizations for our own operations—and build the operating model into the way your company works. We define roles, team topology, decision rights, tools, knowledge, workflows, approvals, and measurement so humans and agents can operate as one system. Orchestration is the execution layer that turns the organization design into coordinated work.
+            We engineer harnesses for real operations—and build the operating layer into the way your company works. We define context, tools, skills, instructions, workflows, approvals, and measurement so models can operate with useful autonomy. Harness Operations is the execution layer that keeps the system improving.
           </p>
         </div>
 

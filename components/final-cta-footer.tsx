@@ -13,7 +13,7 @@ export function FinalCTA() {
             Book Your Harness Audit Call
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Design the operating model for an AI-native organization: clarify roles, redesign workflows and decision rights, connect tools and knowledge, and establish the governance that keeps human-agent collaboration visible and accountable.
+            Build the operating layer around your models: engineer the context, tools, instructions, skills, and feedback loops that make AI useful, reliable, and ready for what comes next.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -40,7 +40,7 @@ export function FinalCTA() {
         {/* Right — Community benefits */}
         <div className="flex flex-col gap-6">
           <div className="border border-hairline rounded-sm bg-card p-6 space-y-4">
-              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside the AI-native organization</p>
+              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside Harness Operations</p>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -109,7 +109,7 @@ const FOOTER_NAV = {
   Systems: ["AI Workspaces", "Agentic Infrastructure", "Operational AI", "Command Centers", "AI Memory Systems"],
   Services: ["Operational Audit", "Workflow Mapping", "AI System Architecture", "Agent Integration", "AI Consulting"],
   Ecosystem: ["MCP Systems", "ACP Infrastructure", "Developer Workspaces", "Agent Tooling", "API Orchestration"],
-  Company: ["About", "Case Studies", "Insights", "GitHub", "Contact"],
+  Company: ["About", "Harness Operations", "GitHub", "Contact"],
 }
 
 export function Footer() {

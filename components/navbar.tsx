@@ -8,7 +8,6 @@ const navLinks = [
   { label: "How It Works", href: "#solution" },
   { label: "Use Cases", href: "#departments" },
   { label: "Packages", href: "#pricing" },
-  { label: "Case Studies", href: "#case-studies" },
   { label: "For Agents", href: "/agents.txt" },
 ]
 

@@ -4,34 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* HarnessOps — signal amber, graphite, and warm paper */
-  --background: #F5F1E8;
-  --foreground: #171916;
-  --card: #FBF9F4;
-  --card-foreground: #171916;
-  --popover: #FBF9F4;
-  --popover-foreground: #171916;
-  --primary: #171916;
-  --primary-foreground: #F5F1E8;
-  --secondary: #E8E1D3;
-  --secondary-foreground: #171916;
-  --muted: #E8E1D3;
-  --muted-foreground: #6B6A62;
-  --accent: #D39A2F;
-  --accent-foreground: #171916;
-  --destructive: #B94A3A;
-  --destructive-foreground: #FBF9F4;
-  --border: #D8D0C1;
-  --input: #E8E1D3;
-  --ring: #D39A2F;
+  /* HarnessOps — terracotta, stone, and clean paper */
+  --background: #f4f3ee;
+  --foreground: #1f1d1a;
+  --card: #ffffff;
+  --card-foreground: #1f1d1a;
+  --popover: #ffffff;
+  --popover-foreground: #1f1d1a;
+  --primary: #1f1d1a;
+  --primary-foreground: #ffffff;
+  --secondary: #b1ada1;
+  --secondary-foreground: #1f1d1a;
+  --muted: #e8e6df;
+  --muted-foreground: #68655e;
+  --accent: #c15f3c;
+  --accent-foreground: #ffffff;
+  --destructive: #a94731;
+  --destructive-foreground: #ffffff;
+  --border: #d8d5cc;
+  --input: #e8e6df;
+  --ring: #c15f3c;
   --radius: 0.375rem;
 
   /* Custom tokens */
-  --surface: #E8E1D3;
-  --surface-hover: #DDD4C4;
-  --hairline: #D8D0C1;
-  --text-dim: #77766E;
-  --text-subtle: #9B988C;
+  --surface: #e8e6df;
+  --surface-hover: #d9d6cc;
+  --hairline: #d8d5cc;
+  --text-dim: #77736a;
+  --text-subtle: #9a968c;
 }
 
 @theme inline {

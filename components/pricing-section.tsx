@@ -2,44 +2,43 @@
 
 const PRICING_TIERS = [
   {
-    name: "Orchestration Foundation",
-    layer: "Layer 01 — The Intelligence Layer",
-    description: "Map your client delivery system and encode the knowledge agents need to coordinate work reliably",
+    name: "Harness Audit",
+    layer: "Phase 01 — Diagnose",
+    description: "A focused audit of the operating layer around your models, revealing where context, tools, instructions, and feedback are holding performance back.",
     features: [
-      "Knowledge Architecture Design",
-      "agent rules & Decision Trees Structuring",
-      "Business Rules & Guardrails Encoding",
-      "Governance Framework Setup",
-      "90-minute handoff session",
+      "Current-state harness map",
+      "Model and integration dependency review",
+      "Context, tools, skills, and instruction gap analysis",
+      "Risk and upgrade-readiness assessment",
+      "Prioritized implementation roadmap",
     ],
     cta: "Book Your Harness Audit Call",
     highlighted: false,
   },
   {
-    name: "AgentOps Integration Layer",
-    layer: "Layer 02 — The Nervous System",
-    description: "Connect your knowledge system between agents and tools with strict governance",
+    name: "Custom Harness Setup",
+    layer: "Phase 02 — Build",
+    description: "A custom harness engineered around your business, with the controls and capabilities a frontier model needs to do real work.",
     features: [
-      "Vector/Graph Knowledge Base Integration",
-      "MCP / API Gateway Setup",
-      "Access Control & Tool Governance",
-      "Tool Integration (up to 8 tools)",
-      "Audit Trail & Compliance Logging",
-      "2-hour training & setup",
+      "Context and memory architecture",
+      "Custom MCP tools and API connections",
+      "Skills, instructions, and routing logic",
+      "Approvals, action boundaries, and governance",
+      "Observability and evaluation loops",
     ],
     cta: "Book Your Harness Audit Call",
     highlighted: true,
   },
   {
-    name: "Custom Orchestration Infrastructure",
-    layer: "Layer 03 — The Company Operating System",
-    description: "Build a proprietary orchestration system for complex, high-stakes client delivery",
+    name: "Harness Operations",
+    layer: "Phase 03 — Operate",
+    description: "Ongoing harness engineering that keeps the operating layer reliable, measurable, and ready for every new model release.",
     features: [
-      "Custom Schema & Graph Design",
-      "Advanced Retrieval Optimization",
-      "Multi-agent Coordination Layer",
-      "100+ Tool Integrations",
-      "60 days optimization & support",
+      "Continuous optimization and testing",
+      "Model upgrade and regression support",
+      "Tool, skill, and context expansion",
+      "Performance and failure analysis",
+      "Governance and operational stewardship",
     ],
     cta: "Book Your Harness Audit Call",
     highlighted: false,
@@ -54,13 +53,13 @@ export function PricingSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            Design an AI-Native Organization
+            Harness Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Operating Models for Human-Agent Organizations
+            The Harness Setup Offer
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Three layers for designing an AI-native organization—from mapping how your organization creates value, to defining roles and decision rights, to connecting tools, workflows, governance, and human-agent collaboration.
+            Start with the audit, build the custom harness, then operate and improve it as models, tools, and business requirements evolve. The harness is the stable infrastructure; the model is replaceable.
           </p>
         </div>
 
@@ -137,7 +136,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            Every engagement is scoped to your client delivery model and orchestration complexity. Start with the foundation, add the tools and skills your agents need, then extend into a coordinated operating system for delivery at scale.
+            Every engagement is scoped to your model stack, operating complexity, and desired level of support. We build the harness once, then keep improving the layer as the models underneath it move forward.
           </p>
         </div>
       </div>

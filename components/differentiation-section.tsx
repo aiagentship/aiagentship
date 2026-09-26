@@ -2,7 +2,7 @@ const COMPARISON_ROWS = [
   {
     aspect: "Agent Foundation",
     others: "Raw AI models with prompt chains",
-    us: "Grounded agents with structured Knowledge Systems",
+    us: "Harness-engineered agents with structured context and tools",
   },
   {
     aspect: "Hallucination Problem",

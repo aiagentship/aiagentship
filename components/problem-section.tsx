@@ -47,7 +47,7 @@ export function ProblemSection() {
             Traditional Organizations Break Under AI Change
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Adding AI to an existing organization without redesigning the operating model creates friction. Roles overlap, decisions become unclear, workflows fragment, and teams lose visibility into who—or what—is accountable. The model is only one component. AI-native organizations are designed around clear responsibilities, coordinated work, governed capabilities, and effective human-agent collaboration.
+            Adding a model without engineering the harness around it creates friction. Context is incomplete, tools are disconnected, instructions are brittle, and teams lose visibility into what the system can safely do. The model is only one component. Harness Operations turns model capability into reliable business execution.
           </p>
         </div>
 
