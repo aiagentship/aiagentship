@@ -1,24 +1,24 @@
 const INTEGRATIONS = [
-  "HRIS", "Payroll", "ATS", "Slack",
-  "Email", "Database", "Analytics", "Compliance",
+  "Opus", "GPT", "Gemini", "Your model",
+  "Company brain", "MCP tools", "Skills", "Evals",
 ]
 
 const CAPABILITIES = [
   {
-    title: "Context Architecture",
-    description: "We shape the context window, memory, knowledge, and retrieval patterns that give the model the right information at the right moment.",
+    title: "BRAIN → Company knowledge",
+    description: "Structured, current access to your policies, edge cases, and institutional knowledge—so every session does not start from zero.",
   },
   {
-    title: "Tool & Skill Layer",
-    description: "We connect custom MCP tools, APIs, skills, and action boundaries so the model can do meaningful work instead of only describe it.",
+    title: "TOOLS → Designed integrations",
+    description: "MCP integrations and APIs designed around useful granularity, safe actions, clear errors, and the work your business actually needs done.",
   },
   {
-    title: "Harness Feedback Loops",
-    description: "We instrument outcomes, approvals, failures, and human corrections so the harness learns where the model needs better context, tools, or instructions.",
+    title: "SKILLS → Reusable procedures",
+    description: "Reusable procedures the model can draw on, so capability compounds instead of every task being solved from scratch.",
   },
   {
-    title: "Model-Ready Infrastructure",
-    description: "Keep the architecture stable while models improve. Swap in the next frontier model without rebuilding the operating layer around it.",
+    title: "EVALS → Proof it works",
+    description: "A measurable way to know what the model decided, where it fails, and whether each change actually improves the system.",
   },
 ]
 
@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Harness Architecture: The Operating Layer Around the Model
+                Agent = Model + Harness
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                We design and build the harness around your frontier models. That means the context they receive, the instructions that shape their judgment, the MCP tools they can call, the skills that make them useful, and the orchestration and feedback loops that keep performance improving. The model changes. Your harness compounds.
+                The models are incredibly capable, but a raw model is trapped without the right environment. We engineer the deterministic scaffolding around it: a company brain, designed tools, reusable skills, and evals that prove the system is working. The model changes. Your harness compounds.
               </p>
             </div>
 
@@ -118,10 +118,10 @@ export function SolutionSection() {
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Reliable Agents",
-                    "Zero Hallucinations",
-                    "Grounded Decisions",
-                    "Auditable Operations",
+                    "Reliable execution",
+                    "Compounding capability",
+                    "Model portability",
+                    "Auditable operations",
                   ].map((output) => (
                     <div
                       key={output}
@@ -135,7 +135,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-xs text-muted-foreground text-center font-mono">
-              Knowledge layer governs all agent actions. Reliable operations run 24/7.
+              Your agent is only as good as the harness around it.
             </p>
           </div>
         </div>

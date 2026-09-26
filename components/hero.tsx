@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-HARNESSOPS · HARNESS SETUP
+AI AGENTSHIP · HARNESS ENGINEERING
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Build the <span className="text-accent">Harness</span> your AI deserves.
+              We build the <span className="text-accent">harness</span> your model runs in.
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Models are becoming a fast-moving commodity. Your advantage is the harness around them: the context they receive, the tools they can call, the instructions that shape judgment, and the orchestration that turns capability into performance. We design and build that operating layer so every new model can perform closer to its ceiling inside your business.
+              Most companies buy a frontier model and use a fraction of it. We do harness engineering: the context, tools, skills, and orchestration layer that lets the model actually do the work—reliably, and on your terms.
             </p>
           </div>
 
@@ -114,13 +114,13 @@ HARNESSOPS · HARNESS SETUP
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-Book Your Harness Audit Call
+Tell us what your agent gets wrong
             </a>
             <a
               href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Book Your Harness Audit Call
+              Tell us what your agent gets wrong
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -130,9 +130,9 @@ Book Your Harness Audit Call
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "01", label: "Harness architecture" },
-              { value: "04", label: "Core control layers" },
-              { value: "∞", label: "Model upgrades" },
+              { value: "01", label: "Model + harness" },
+              { value: "04", label: "Core layers" },
+              { value: "∞", label: "Capability upgrades" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-accent tracking-tight">{stat.value}</span>
@@ -153,7 +153,7 @@ Book Your Harness Audit Call
                   <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
                   <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
                 </div>
-                <span className="text-xs text-muted-foreground font-mono">harnessops.aiagentship.com</span>
+                <span className="text-xs text-muted-foreground font-mono">aiagentship.com</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="relative flex h-2 w-2">

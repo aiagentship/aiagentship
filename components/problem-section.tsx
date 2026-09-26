@@ -1,35 +1,19 @@
 const PAIN_POINTS = [
   {
-    label: "Agents hallucinate on your workflows",
-    detail: "Raw AI makes ungrounded decisions. It fabricates data. It takes actions not authorized by your rules. Your automations produce garbage.",
+    label: "No company brain",
+    detail: "The model has no durable access to your policies, edge cases, or institutional knowledge. You re-explain context every session.",
   },
   {
-    label: "Token waste on guessing",
-    detail: "Your agents burn through tokens because they have no grounding. They re-read context, second-guess themselves, and waste compute on uncertainty.",
+    label: "Tools without design",
+    detail: "Integrations get bolted on without thinking through granularity or error handling, so the model picks wrong or gets unusable data back.",
   },
   {
-    label: "Broken automations break trust",
-    detail: "One hallucinated action breaks your entire workflow. Customers get wrong data. Orders ship wrong. Your team manually fixes every failure.",
+    label: "Nothing compounds",
+    detail: "Every task is solved from scratch. No skills library, no shared procedures, no institutional AI knowledge building over time.",
   },
   {
-    label: "No visibility into agent decisions",
-    detail: "Why did the agent do that? You have no audit trail. No decision log. No way to understand or control agent behavior.",
-  },
-  {
-    label: "Rules drift over time",
-    detail: "Your agent rules and business rules live in code or in operator heads. They drift. Agents operate on stale logic. Compliance breaks.",
-  },
-  {
-    label: "Tool access is uncontrolled",
-    detail: "Agents can access any tool, any data. No governance. No access control. Major security and compliance risk.",
-  },
-  {
-    label: "Redesigning the organization is hard",
-    detail: "Structuring agent rules, business rules, and decision trees takes months. You need custom code. It's fragile. Updates break things.",
-  },
-  {
-    label: "Scaling multiplies the problem",
-    detail: "Each new workflow, each new tool, each new agent multiplies hallucinations and token waste. Your costs explode faster than your savings.",
+    label: "Can't be trusted at scale",
+    detail: "No evals, no visibility into why the model decided what it decided. It stays stuck in a toy use case forever.",
   },
 ]
 
@@ -41,13 +25,13 @@ export function ProblemSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            The Reality
+            The Harness Gap
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Traditional Organizations Break Under AI Change
+            The model isn't the bottleneck. The scaffolding is.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Adding a model without engineering the harness around it creates friction. Context is incomplete, tools are disconnected, instructions are brittle, and teams lose visibility into what the system can safely do. The model is only one component. Harness Operations turns model capability into reliable business execution.
+            Your agent is only as good as the harness around it. Thin prompts, tool sprawl, and no memory of how your business works mean every session starts from zero. Harness Operations turns model capability into reliable business execution.
           </p>
         </div>
 
@@ -72,7 +56,7 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Agent Reliability Comparison
+            Raw model vs. engineered harness
           </p>
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="flex flex-col gap-4">
@@ -93,11 +77,11 @@ export function ProblemSection() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-medium text-accent">Knowledge-Grounded Agents</p>
+              <p className="text-xs font-medium text-accent">Harness-engineered agents</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>
-                  <span className="text-xs text-muted-foreground">Hallucination rate: near zero</span>
+                  <span className="text-xs text-muted-foreground">Company context: available</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>

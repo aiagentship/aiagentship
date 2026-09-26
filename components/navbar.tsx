@@ -34,11 +34,11 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2.5 group">
           <img 
             src="/logo.png" 
-            alt="HarnessOps" 
+            alt="AI Agentship" 
             className="w-7 h-7 rounded-sm"
           />
           <span className="text-sm font-semibold tracking-tight text-foreground">
-            HarnessOps
+            AI Agentship
           </span>
         </Link>
 

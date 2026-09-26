@@ -40,7 +40,7 @@ export function WorkspacesSection() {
               AI Workspaces
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              AI-native Operational Workspaces
+              Harness Operations Workspaces
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
               Purpose-built environments where your team and AI agents work together — coordinating, executing, and optimizing your operations in real time.

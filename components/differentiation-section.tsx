@@ -45,10 +45,10 @@ export function DifferentiationSection() {
             Why We&apos;re Different
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            We Design Organizations, We Don&apos;t Just Add Prompts
+            We Engineer Harnesses, Not Just Prompts
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Most AI agencies add surface-level automations to existing structures. We design the operating model around human-agent collaboration—clear roles, decision rights, governed capabilities, and workflows that make AI part of how the organization actually works.
+            Most AI agencies add surface-level automations to existing structures. We engineer the environment around the model: the company brain, tool pipelines, reusable skills, orchestration, guardrails, and evals that make AI part of how the business actually works.
           </p>
         </div>
 
@@ -87,8 +87,8 @@ export function DifferentiationSection() {
         {/* Bottom callout */}
         <div className="border border-accent/20 rounded-sm p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">Ready to ground your agents?</p>
-            <p className="text-xs text-muted-foreground mt-1">Start with an Operations Audit. We&apos;ll map your rules and show you where agents need grounding.</p>
+            <p className="text-sm font-semibold text-foreground">Tell us what your agent gets wrong.</p>
+            <p className="text-xs text-muted-foreground mt-1">Book a 30-minute audit call. We&apos;ll show you exactly where your current setup is leaving capability on the table.</p>
           </div>
           <a
             href="https://calendly.com/chat-aiagentship/30min"

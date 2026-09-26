@@ -82,7 +82,7 @@ export function WebMcpRegistration() {
       },
       {
         name: 'open-organization-booking',
-        description: 'Open the Calendly booking area for a conversation about designing an AI-native organization.',
+        description: 'Open the Calendly booking area for a conversation about building a custom AI harness.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -100,7 +100,7 @@ export function WebMcpRegistration() {
       },
       {
         name: 'start-organization-conversation',
-        description: 'Start a conversation about designing an AI-native organization by taking the visitor to the booking area.',
+        description: 'Start a conversation about building a custom AI harness by taking the visitor to the booking area.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })

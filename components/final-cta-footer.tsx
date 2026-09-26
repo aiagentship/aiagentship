@@ -13,7 +13,7 @@ export function FinalCTA() {
             Book Your Harness Audit Call
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Build the operating layer around your models: engineer the context, tools, instructions, skills, and feedback loops that make AI useful, reliable, and ready for what comes next.
+            Book a 30-minute audit call. We&apos;ll tell you exactly where your current setup is leaving capability on the table and whether a harness build is worth it for your use case.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Book Your Harness Audit Call
+              Book a 30-minute audit call
             </a>
             <a
               href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Book Your Harness Audit Call
+              Book a 30-minute audit call
             </a>
           </div>
         </div>
@@ -123,13 +123,13 @@ export function Footer() {
             <div className="flex items-center gap-2">
               <img 
                 src="/logo.png" 
-                alt="HarnessOps" 
+                alt="AI Agentship" 
                 className="w-6 h-6 rounded-sm"
               />
-              <span className="text-sm font-semibold text-foreground">HarnessOps</span>
+              <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Book Your Harness Audit Call Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
+              Book a 30-minute audit call Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -174,7 +174,7 @@ export function Footer() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-4">
               <p className="text-xs text-muted-foreground font-mono">
-                &copy; 2026 HarnessOps. All rights reserved.
+                &copy; 2026 AI Agentship. All rights reserved.
               </p>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
@@ -183,7 +183,7 @@ export function Footer() {
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              Book Your Harness Audit Call Organizations · Human-Agent Systems · Governed Execution
+              Book a 30-minute audit call Organizations · Human-Agent Systems · Governed Execution
             </p>
           </div>
         </div>

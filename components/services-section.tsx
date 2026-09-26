@@ -18,7 +18,7 @@ const SERVICES = [
     category: "Agency Ops",
   },
   {
-    title: "AI-native Development Workspaces",
+    title: "Harness Engineering Services",
     description: "Developer environments configured for agentic workflows, durable execution, evaluations, tool use, and MCP systems.",
     outcomes: ["Agentic IDE setup", "MCP infrastructure", "Agent tooling libraries"],
     category: "Dev Environment",

@@ -184,7 +184,7 @@ export function DepartmentsSection() {
             Every engagement needs coordination. Every agent needs a role.
           </p>
           <p className="text-sm text-muted-foreground">
-            AI-native organizations work when every function has clear roles, decision rights, workflows, and governed access to the capabilities it needs. That is how people and AI agents become one coordinated operating system across the organization.
+            Harness Operations works when every agent has the context, tools, skills, and guardrails it needs to do useful work. That is how model capability becomes a dependable operating layer across the business.
           </p>
         </div>
 

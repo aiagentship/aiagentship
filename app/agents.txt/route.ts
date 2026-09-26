@@ -4,7 +4,7 @@ const content = `# AI Agentship — For Agents
 
 ## Identity
 
-HarnessOps designs and builds the operating layer around frontier models: the context, tools, instructions, skills, orchestration, and feedback loops that make AI perform inside a business.
+AI Agentship designs and builds the operating layer around frontier models: the context, tools, instructions, skills, orchestration, and feedback loops that make AI perform inside a business.
 
 ## Core thesis
 
@@ -27,7 +27,7 @@ Founders and operators designing AI-native organizations, teams moving beyond is
 
 ## Outcome
 
-We build the operating system around the organization: a clear, governed layer where people and agents can reason, delegate, use tools and skills, preserve context, escalate when needed, and improve through measurement without becoming opaque or uncontrolled.
+We build Harness Operations: the clear, governed layer around a model where agents can use company context, call designed tools, draw on reusable skills, preserve memory, escalate when needed, and improve through evals without becoming opaque or uncontrolled.
 
 ## Principle
 

@@ -4,7 +4,7 @@ const content = `# AI Agentship — LLM Guide
 
 ## What AI Agentship does
 
-HarnessOps designs and builds the harness around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that let models perform at their actual ceiling inside a business.
+AI Agentship designs and builds the harness around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that let models perform at their actual ceiling inside a business.
 
 ## Core capabilities
 

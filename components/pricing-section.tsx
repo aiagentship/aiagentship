@@ -2,36 +2,36 @@
 
 const PRICING_TIERS = [
   {
-    name: "Harness Audit",
-    layer: "Phase 01 — Diagnose",
-    description: "A focused audit of the operating layer around your models, revealing where context, tools, instructions, and feedback are holding performance back.",
+    name: "Internal Harness Build",
+    layer: "FAST LANE — Internal workflows",
+    description: "For teams that need real agentic capability inside support, research, internal operations, or other workflows.",
     features: [
-      "Current-state harness map",
-      "Model and integration dependency review",
-      "Context, tools, skills, and instruction gap analysis",
-      "Risk and upgrade-readiness assessment",
-      "Prioritized implementation roadmap",
+      "Audit of current AI usage",
+      "Company brain + designed tool layer",
+      "Reusable skills and procedures",
+      "Basic evals to prove it is better",
+      "$10k–$20k, one-time build",
     ],
     cta: "Book Your Harness Audit Call",
     highlighted: false,
   },
   {
-    name: "Custom Harness Setup",
-    layer: "Phase 02 — Build",
-    description: "A custom harness engineered around your business, with the controls and capabilities a frontier model needs to do real work.",
+    name: "Embedded Product Harness",
+    layer: "CUSTOM LANE — Product infrastructure",
+    description: "For AI-native companies that need agentic capability built into their own product and owned outright.",
     features: [
-      "Context and memory architecture",
-      "Custom MCP tools and API connections",
-      "Skills, instructions, and routing logic",
-      "Approvals, action boundaries, and governance",
-      "Observability and evaluation loops",
+      "Custom-built, model-agnostic harness",
+      "Full orchestration and guardrails",
+      "Company brain, tools, skills, and evals",
+      "Yours to run on any infrastructure",
+      "Custom scope, from $50k",
     ],
     cta: "Book Your Harness Audit Call",
     highlighted: true,
   },
   {
     name: "Harness Operations",
-    layer: "Phase 03 — Operate",
+    layer: "ONGOING — Improve and upgrade",
     description: "Ongoing harness engineering that keeps the operating layer reliable, measurable, and ready for every new model release.",
     features: [
       "Continuous optimization and testing",
@@ -56,10 +56,10 @@ export function PricingSection() {
             Harness Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            The Harness Setup Offer
+            Two ways we build your harness
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Start with the audit, build the custom harness, then operate and improve it as models, tools, and business requirements evolve. The harness is the stable infrastructure; the model is replaceable.
+            Choose the path based on where the harness needs to live: inside your workflows or embedded directly in your product. Both are built to outlast the model underneath.
           </p>
         </div>
 

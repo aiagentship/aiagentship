@@ -22,19 +22,19 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": "https://aiagentship.com/#organization",
-      name: "HarnessOps",
+      name: "AI Agentship",
       url: "https://www.aiagentship.com/",
-      description: "HarnessOps designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops.",
+      description: "AI Agentship designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops.",
       slogan: "Build the harness your AI deserves.",
       knowsAbout: ["Harness operations", "Harness engineering", "Custom harness setup", "AI operating layers", "MCP tools", "model upgrade architecture", "agent evaluations", "AI governance"],
       areaServed: "Worldwide",
-      brand: { "@type": "Brand", name: "HarnessOps" },
+      brand: { "@type": "Brand", name: "AI Agentship" },
     },
     {
       "@type": "WebSite",
       "@id": "https://aiagentship.com/#website",
       url: "https://aiagentship.com/",
-      name: "HarnessOps",
+      name: "AI Agentship",
       description: "Harness Setup that turns frontier models into upgrade-ready business operations.",
       publisher: { "@id": "https://aiagentship.com/#organization" },
       inLanguage: "en-US",
@@ -56,8 +56,8 @@ const structuredData = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "What is HarnessOps?",
-          acceptedAnswer: { "@type": "Answer", text: "HarnessOps is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops." },
+          name: "What is AI Agentship?",
+          acceptedAnswer: { "@type": "Answer", text: "AI Agentship is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops." },
         },
         {
           "@type": "Question",

@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.aiagentship.com'),
-  title: 'HarnessOps — Harness Setup for Frontier Models',
+  title: 'AI Agentship — Harness Setup for Frontier Models',
   description:
-    'HarnessOps designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that compound as models upgrade.',
+    'AI Agentship designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that compound as models upgrade.',
   keywords: [
-    'HarnessOps',
+    'AI Agentship',
     'AI harness architecture',
     'harness setup',
     'AI operating layer',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'HarnessOps — Harness Setup for Frontier Models',
+    title: 'AI Agentship — Harness Setup for Frontier Models',
     description:
       'We build the durable operating layer around frontier models so your business can upgrade models without rebuilding operations.',
     type: 'website',

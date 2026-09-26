@@ -107,8 +107,8 @@ const TECH_STACK = [
 
 const FAQS = [
   {
-    q: "What is HarnessOps?",
-    a: "HarnessOps is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops.",
+    q: "What is AI Agentship?",
+    a: "AI Agentship is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops.",
   },
   {
     q: "Why build a harness instead of hard-coding to a model?",
