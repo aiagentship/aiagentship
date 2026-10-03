@@ -1,9 +1,9 @@
 const SERVICES = [
   {
-    title: "Harness Architecture",
-    description: "The stable operating layer around your models: context, instructions, tool permissions, orchestration, and feedback loops designed for real business work.",
-    outcomes: ["Role and team topology", "Work allocation design", "Human-agent governance"],
-    category: "Workspace",
+    title: "AI Worker Build",
+    description: "A tightly scoped first worker designed around one workflow, one model environment, and the business context it needs to execute reliably.",
+    outcomes: ["Workflow definition", "Company context setup", "Working worker handoff"],
+    category: "Core offer",
   },
   {
     title: "Conversational Operational Interfaces",
@@ -12,10 +12,10 @@ const SERVICES = [
     category: "Interface",
   },
   {
-    title: "Business Harness Systems",
-    description: "Complete harness infrastructure for the workflows that matter — from intake and decisions to delivery, reporting, and continuous improvement.",
-    outcomes: ["Automated client workflows", "SOP enforcement via AI", "Delivery intelligence"],
-    category: "Agency Ops",
+    title: "Custom AI Worker Systems",
+    description: "Extend the first worker with the company brain, designed tools, reusable skills, workflow orchestration, and human approval where it matters.",
+    outcomes: ["MCP tool integrations", "Reusable skills", "Approval and escalation"],
+    category: "Custom build",
   },
   {
     title: "Harness Engineering Services",
@@ -83,7 +83,7 @@ export function ServicesSection() {
 What We Build
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Harness Setup for AI-Native Operations
+              Your first AI worker, built around your workflow
             </h2>
           </div>
           <a
@@ -92,7 +92,7 @@ What We Build
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-Get a Free Harness Audit Report
+What AI worker would you hire first?
           </a>
         </div>
 

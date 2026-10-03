@@ -2,9 +2,9 @@
 
 const PRICING_TIERS = [
   {
-    name: "Internal Harness Build",
+    name: "Internal AI Worker",
     layer: "FAST LANE — Internal workflows",
-    description: "For teams that need real agentic capability inside support, research, internal operations, or other workflows.",
+    description: "For teams that need one useful AI worker inside support, research, internal operations, or another workflow.",
     features: [
       "Audit of current AI usage",
       "Company brain + designed tool layer",
@@ -12,13 +12,13 @@ const PRICING_TIERS = [
       "Basic evals to prove it is better",
       "$10k–$20k, one-time build",
     ],
-    cta: "Get a Free Harness Audit Report",
+    cta: "What AI worker would you hire first?",
     highlighted: false,
   },
   {
-    name: "Embedded Product Harness",
+    name: "Embedded AI Worker",
     layer: "CUSTOM LANE — Product infrastructure",
-    description: "For AI-native companies that need agentic capability built into their own product and owned outright.",
+    description: "For AI-native companies that need a custom worker built into their own product and owned outright.",
     features: [
       "Custom-built, model-agnostic harness",
       "Full orchestration and guardrails",
@@ -26,7 +26,7 @@ const PRICING_TIERS = [
       "Yours to run on any infrastructure",
       "Custom scope, from $50k",
     ],
-    cta: "Get a Free Harness Audit Report",
+    cta: "What AI worker would you hire first?",
     highlighted: true,
   },
   {
@@ -40,7 +40,7 @@ const PRICING_TIERS = [
       "Performance and failure analysis",
       "Governance and operational stewardship",
     ],
-    cta: "Get a Free Harness Audit Report",
+    cta: "What AI worker would you hire first?",
     highlighted: false,
   },
 ]
@@ -56,10 +56,10 @@ export function PricingSection() {
             Harness Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Two ways we build your harness
+            Two ways we build your first AI worker
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Choose the path based on where the harness needs to live: inside your workflows or embedded directly in your product. Both are built to outlast the model underneath.
+            Start with the workflow you want handled. We build the right harness around it—inside your workflows or embedded directly in your product.
           </p>
         </div>
 

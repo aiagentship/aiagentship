@@ -107,20 +107,20 @@ const TECH_STACK = [
 
 const FAQS = [
   {
-    q: "What is AI Agentship?",
-    a: "AI Agentship is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops.",
+    q: "What is an AI worker build?",
+    a: "It is a tightly scoped implementation of one AI worker for one primary workflow. We build the harness around the model—company context, knowledge, tools, skills, approvals, testing, documentation, and handoff.",
   },
   {
     q: "Why build a harness instead of hard-coding to a model?",
     a: "Models keep upgrading. A brittle integration breaks when the model changes; a durable harness lets you swap in a stronger model while preserving the context, tools, skills, and workflows your business already built.",
   },
   {
-    q: "Who needs Harness Setup?",
-    a: "We help founders, operators, and technical leaders who want AI to run meaningful business work—not just generate text. We turn model capability into a dependable operating layer.",
+    q: "Who needs an AI worker?",
+    a: "Teams with a repeatable workflow that consumes time, requires judgment, and could be handled better with the right company context, tools, skills, and human approval.",
   },
   {
-    q: "What goes into a Harness Setup?",
-    a: "We map the model’s context, instructions, skills, MCP tools, APIs, action boundaries, routing, approvals, observability, evaluations, and feedback loops—then make the architecture ready for the next model upgrade.",
+    q: "What goes into an AI worker build?",
+    a: "One primary workflow, one model environment, company knowledge and context, a limited number of tool or MCP integrations, reusable skills, human approval where needed, testing, documentation, and handoff.",
   },
   {
     q: "How does MCP fit into the system?",

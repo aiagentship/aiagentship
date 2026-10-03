@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI AGENTSHIP · HARNESS ENGINEERING
+AI AGENTSHIP · AI WORKER BUILDS
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              We build the <span className="text-accent">harness</span> your model runs in.
+              We ship your first <span className="text-accent">AI worker.</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Most companies buy a frontier model and use a fraction of it. We do harness engineering: the context, tools, skills, and orchestration layer that lets the model actually do the work—reliably, and on your terms.
+              Give us the workflow you want an AI model to handle. We build and integrate the harness around it—company context, knowledge, tools, skills, workflow logic, approvals, and evals—and deliver a working AI worker for your business.
             </p>
           </div>
 
@@ -114,16 +114,16 @@ AI AGENTSHIP · HARNESS ENGINEERING
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-Get a Free Harness Audit Report
+What AI worker would you hire first?
             </a>
           </div>
 
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "01", label: "Model + harness" },
-              { value: "04", label: "Core layers" },
-              { value: "∞", label: "Capability upgrades" },
+              { value: "01", label: "AI worker" },
+              { value: "01", label: "Primary workflow" },
+              { value: "∞", label: "Future upgrades" },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
                 <span className="text-xl font-semibold text-accent tracking-tight">{stat.value}</span>

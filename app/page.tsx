@@ -42,12 +42,12 @@ const structuredData = {
     {
       "@type": "ProfessionalService",
       "@id": "https://aiagentship.com/#service",
-      name: "Harness Setup",
+      name: "AI Worker Builds",
       url: "https://www.aiagentship.com/#services",
       provider: { "@id": "https://aiagentship.com/#organization" },
-      serviceType: "AI harness architecture and operating layer design",
-      description: "We build the context, tools, instructions, skills, orchestration, and feedback loops around frontier models so businesses can upgrade models without rebuilding operations.",
-      audience: { "@type": "BusinessAudience", audienceType: "Founders, operators, and technical leaders building model-ready operations" },
+      serviceType: "AI worker and harness engineering",
+      description: "We build and integrate a tightly scoped AI worker around one business workflow, including company context, knowledge, tools, skills, approvals, testing, and handoff.",
+      audience: { "@type": "BusinessAudience", audienceType: "Founders, operators, and teams with a workflow they want handled" },
       areaServed: "Worldwide",
     },
     {

@@ -10,10 +10,10 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Get a Free Harness Audit Report
+            What AI worker would you hire first?
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Get a Free Harness Audit Report. We&apos;ll tell you exactly where your current setup is leaving capability on the table and whether a harness build is worth it for your use case.
+            Bring us the workflow you want handled. We&apos;ll scope a first AI worker and tell you what harness it needs to work reliably.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Get a Free Harness Audit Report
+              What AI worker would you hire first?
             </a>
             <a
               href="https://calendly.com/chat-aiagentship/30min"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Get a Free Harness Audit Report
+              What AI worker would you hire first?
             </a>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Get a Free Harness Audit Report Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
+              What AI worker would you hire first? Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -183,7 +183,7 @@ export function Footer() {
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              Get a Free Harness Audit Report Organizations · Human-Agent Systems · Governed Execution
+              What AI worker would you hire first? Organizations · Human-Agent Systems · Governed Execution
             </p>
           </div>
         </div>

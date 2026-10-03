@@ -40,10 +40,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Build Your Harness
+            How We Ship Your First AI Worker
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We do not start by bolting another prompt onto a model. We map the operating layer around it, engineer the harness, and create the feedback system that keeps it useful as models change.
+            We start with the work, not the worker. You bring us a workflow worth handling; we determine the harness required and ship a tightly scoped first version you can use, test, and improve.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-Get a Free Harness Audit Report
+What AI worker would you hire first?
           </a>
         </div>
       </div>
