@@ -16,29 +16,29 @@ const PRICING_TIERS = [
     highlighted: false,
   },
   {
+    name: "External AI Worker",
+    layer: "CUSTOM LANE — Customer-facing work",
+    description: "For businesses that need an AI worker to handle customer conversations, requests, research, or service delivery outside the internal team.",
+    features: [
+      "Customer-facing workflow design",
+      "Company brain and approved knowledge",
+      "Designed tools, skills, and guardrails",
+      "Human handoff and escalation paths",
+      "Evals for quality and safety",
+    ],
+    cta: "Get the Free AI Worker OS →",
+    highlighted: true,
+  },
+  {
     name: "Embedded AI Worker",
-    layer: "CUSTOM LANE — Product infrastructure",
-    description: "For AI-native companies that need a custom worker built into their own product and owned outright.",
+    layer: "PRODUCT LANE — Built into your product",
+    description: "For AI-native companies that need a custom worker built into their own product, owned outright, and ready to run on their infrastructure.",
     features: [
       "Custom-built, model-agnostic harness",
       "Full orchestration and guardrails",
       "Company brain, tools, skills, and evals",
       "Yours to run on any infrastructure",
       "Custom scope, from $50k",
-    ],
-    cta: "Get the Free AI Worker OS →",
-    highlighted: true,
-  },
-  {
-    name: "Harness Operations",
-    layer: "ONGOING — Improve and upgrade",
-    description: "Ongoing harness engineering that keeps the operating layer reliable, measurable, and ready for every new model release.",
-    features: [
-      "Continuous optimization and testing",
-      "Model upgrade and regression support",
-      "Tool, skill, and context expansion",
-      "Performance and failure analysis",
-      "Governance and operational stewardship",
     ],
     cta: "Get the Free AI Worker OS →",
     highlighted: false,
@@ -56,10 +56,10 @@ export function PricingSection() {
             Harness Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Two ways we build your first AI worker
+            The right AI worker for where the work lives
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Start with the workflow you want handled. We build the right harness around it—inside your workflows or embedded directly in your product.
+            We build AI workers across the three places businesses need them most: inside the company, in front of customers, or embedded directly in the product.
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            Every engagement is scoped to your model stack, operating complexity, and desired level of support. We build the harness once, then keep improving the layer as the models underneath it move forward.
+            Every worker starts with a clear job to do, the company context required to do it, and a harness that makes performance measurable. The model can change; the operating layer keeps compounding.
           </p>
         </div>
       </div>

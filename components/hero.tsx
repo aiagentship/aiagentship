@@ -99,7 +99,7 @@ AI AGENTSHIP · AI WORKER BUILDS
               Ship the <span className="text-accent">company brain</span> behind your AI workers
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Give us the workflow you want an AI model to handle. We build and integrate the harness around it—company context, knowledge, tools, skills, workflow logic, approvals, and evals—and deliver a working AI worker for your business.
+              Turn your company&apos;s knowledge, decisions, processes, standards, and memory into the context your AI workers need to understand your business and execute real work. We build and integrate the harness around it: skills, tools, workflows, approvals, and evals to deliver working AI workers for your business.
             </p>
           </div>
 
