@@ -1,7 +1,7 @@
 "use client"
 
 const JOTFORM_URL =
-  "https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
+  "https://whop.com/ai-agentship-com/company-brain-lite"
 
 export function JotformAgentSection() {
   function openAgent() {
@@ -21,7 +21,7 @@ export function JotformAgentSection() {
       <div className="mx-auto max-w-3xl text-center">
         <p className="mb-4 text-xs font-mono uppercase tracking-[0.2em] text-accent">Start the conversation</p>
         <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          What AI worker would you like to ship first?
+          Get the Free AI Worker OS →
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Bring us the workflow you want handled. We&apos;ll help identify the right first AI worker and the harness required to make it useful.
@@ -31,8 +31,7 @@ export function JotformAgentSection() {
           onClick={openAgent}
           className="mt-8 inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          What AI worker would you like to ship first?
-          <span aria-hidden="true" className="ml-2">→</span>
+          Get the Free AI Worker OS →
         </button>
       </div>
     </section>

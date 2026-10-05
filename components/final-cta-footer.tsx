@@ -10,14 +10,14 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            What AI worker would you like to ship first?
+            Get the Free AI Worker OS →
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
             Bring us the workflow you want handled. We&apos;ll scope a first AI worker and tell you what harness it needs to work reliably.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
+              href="https://whop.com/ai-agentship-com/company-brain-lite"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              What AI worker would you like to ship first?
+              Get the Free AI Worker OS →
             </a>
             <a
-              href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
+              href="https://whop.com/ai-agentship-com/company-brain-lite"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              What AI worker would you like to ship first?
+              Get the Free AI Worker OS →
             </a>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              What AI worker would you like to ship first? Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
+              Get the Free AI Worker OS → Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -183,7 +183,7 @@ export function Footer() {
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              What AI worker would you like to ship first? Organizations · Human-Agent Systems · Governed Execution
+              Get the Free AI Worker OS → Organizations · Human-Agent Systems · Governed Execution
             </p>
           </div>
         </div>

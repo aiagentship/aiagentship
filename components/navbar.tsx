@@ -92,12 +92,12 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
+              href="https://whop.com/ai-agentship-com/company-brain-lite"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              What AI worker would you like to ship first?
+              Get the Free AI Worker OS →
             </a>
           </nav>
         </div>

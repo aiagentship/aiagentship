@@ -14,7 +14,7 @@ type WebMcpNavigator = Navigator & {
   }
 }
 
-const JOTFORM_AGENT_URL = 'https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup'
+const COMPANY_BRAIN_URL = 'https://whop.com/ai-agentship-com/company-brain-lite'
 
 const serviceCards = [
   { id: 'operating-model', title: 'AI-Native Operating Model Design', description: 'Design roles, team topology, work allocation, workflows, decision rights, and human-agent governance.', category: 'Organization Design' },
@@ -46,7 +46,7 @@ export function WebMcpRegistration() {
           focus: 'AI-Native Organization Design',
           summary: 'Design operating models where humans and AI agents work as one system.',
           capabilities: ['Operating model design', 'Human-agent team topology', 'Decision rights and governance', 'Workflow and work allocation design', 'MCP and tool architecture'],
-          bookingUrl: JOTFORM_AGENT_URL,
+          bookingUrl: COMPANY_BRAIN_URL,
         }),
       },
       {
@@ -62,7 +62,7 @@ export function WebMcpRegistration() {
           const cards = normalizedQuery
             ? serviceCards.filter((card) => `${card.title} ${card.description} ${card.category}`.toLowerCase().includes(normalizedQuery))
             : serviceCards
-          return { cards, count: cards.length, bookingUrl: JOTFORM_AGENT_URL }
+          return { cards, count: cards.length, bookingUrl: COMPANY_BRAIN_URL }
         },
       },
       {
@@ -86,7 +86,7 @@ export function WebMcpRegistration() {
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: JOTFORM_AGENT_URL, section: `${window.location.origin}/#calendly`, message: 'The Calendly booking area is ready. Choose an available time to continue.' }
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#calendly`, message: 'The Calendly booking area is ready. Choose an available time to continue.' }
         },
       },
       {
@@ -104,7 +104,7 @@ export function WebMcpRegistration() {
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: `${window.location.origin}/#calendly`, bookingUrl: JOTFORM_AGENT_URL, message: 'Visit the booking area to schedule a conversation.' }
+          return { url: `${window.location.origin}/#calendly`, bookingUrl: COMPANY_BRAIN_URL, message: 'Visit the booking area to schedule a conversation.' }
         },
       },
     ]

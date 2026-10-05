@@ -87,16 +87,16 @@ export function DifferentiationSection() {
         {/* Bottom callout */}
         <div className="border border-accent/20 rounded-sm p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">What AI worker would you like to ship first?</p>
+            <p className="text-sm font-semibold text-foreground">Get the Free AI Worker OS →</p>
             <p className="text-xs text-muted-foreground mt-1">Book a 30-minute audit call. We&apos;ll show you exactly where your current setup is leaving capability on the table.</p>
           </div>
           <a
-            href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
+            href="https://whop.com/ai-agentship-com/company-brain-lite"
             target="_blank"
             rel="noopener noreferrer"
             className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
           >
-            What AI worker would you like to ship first?
+            Get the Free AI Worker OS →
           </a>
         </div>
       </div>
