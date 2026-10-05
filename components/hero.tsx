@@ -96,7 +96,7 @@ AI AGENTSHIP · AI WORKER BUILDS
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              We ship your first <span className="text-accent">AI worker.</span>
+              Ship the <span className="text-accent">company brain</span> behind your AI workers
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
               Give us the workflow you want an AI model to handle. We build and integrate the harness around it—company context, knowledge, tools, skills, workflow logic, approvals, and evals—and deliver a working AI worker for your business.
@@ -105,7 +105,7 @@ AI AGENTSHIP · AI WORKER BUILDS
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
+              href="https://whop.com/ai-agentship-com/company-brain-lite"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -114,7 +114,7 @@ AI AGENTSHIP · AI WORKER BUILDS
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-What AI worker would you like to ship first?
+Get the Free AI Worker OS →
             </a>
           </div>
 
