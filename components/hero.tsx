@@ -105,7 +105,7 @@ AI AGENTSHIP · AI WORKER BUILDS
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://calendly.com/chat-aiagentship/30min"
+              href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -114,7 +114,7 @@ AI AGENTSHIP · AI WORKER BUILDS
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-What AI worker would you hire first?
+What AI worker would you like to ship first?
             </a>
           </div>
 

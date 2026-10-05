@@ -12,7 +12,7 @@ const PRICING_TIERS = [
       "Basic evals to prove it is better",
       "$10k–$20k, one-time build",
     ],
-    cta: "What AI worker would you hire first?",
+    cta: "What AI worker would you like to ship first?",
     highlighted: false,
   },
   {
@@ -26,7 +26,7 @@ const PRICING_TIERS = [
       "Yours to run on any infrastructure",
       "Custom scope, from $50k",
     ],
-    cta: "What AI worker would you hire first?",
+    cta: "What AI worker would you like to ship first?",
     highlighted: true,
   },
   {
@@ -40,7 +40,7 @@ const PRICING_TIERS = [
       "Performance and failure analysis",
       "Governance and operational stewardship",
     ],
-    cta: "What AI worker would you hire first?",
+    cta: "What AI worker would you like to ship first?",
     highlighted: false,
   },
 ]
@@ -117,7 +117,7 @@ export function PricingSection() {
               {/* CTA */}
               <div className="px-6 py-4 border-t border-hairline">
                 <a
-                  href="https://calendly.com/chat-aiagentship/30min"
+                  href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full py-2.5 rounded-sm font-medium text-sm transition-colors text-center inline-flex items-center justify-center ${

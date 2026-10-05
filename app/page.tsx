@@ -13,7 +13,7 @@ import { ProcessSection } from "@/components/process-section"
 import { DifferentiationSection } from "@/components/differentiation-section"
 import { SocialSection, TechStackSection, FAQSection } from "@/components/bottom-sections"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
-import { CalendlySection } from "@/components/calendly-section"
+import { JotformAgentSection } from "@/components/jotform-agent-section"
 import { WebMcpRegistration } from "@/components/webmcp-registration"
 
 const structuredData = {
@@ -106,7 +106,7 @@ export default function Home() {
       <SocialSection />
       <TechStackSection />
       <FAQSection />
-      <CalendlySection />
+      <JotformAgentSection />
       <FinalCTA />
       <Footer />
       </main>

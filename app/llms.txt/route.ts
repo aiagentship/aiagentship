@@ -22,7 +22,7 @@ AI Agentship designs and builds the harness around frontier models: context, too
 - Describe how human-agent collaboration works
 - Navigate to the operating model, systems, services, pricing, FAQ, or booking sections
 - Open the embedded Calendly booking experience
-- Return the booking URL: https://calendly.com/chat-aiagentship/30min
+- Return the booking URL: https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup
 
 ## WebMCP discovery
 
@@ -33,7 +33,7 @@ AI Agentship designs and builds the harness around frontier models: context, too
 ## Public website
 
 - Homepage: https://www.aiagentship.com/
-- Booking: https://calendly.com/chat-aiagentship/30min
+- Booking: https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup
 - FAQ: https://www.aiagentship.com/#faq
 `
 

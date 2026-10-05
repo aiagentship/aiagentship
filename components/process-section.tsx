@@ -78,12 +78,12 @@ export function ProcessSection() {
 
         <div className="flex justify-start">
           <a
-            href="https://calendly.com/chat-aiagentship/30min"
+            href="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-What AI worker would you hire first?
+What AI worker would you like to ship first?
           </a>
         </div>
       </div>

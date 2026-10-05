@@ -45,7 +45,7 @@ The model is only one component. Reliability comes from the system around it: cl
 - AI catalog: https://www.aiagentship.com/.well-known/ai-catalog.json
 - MCP discovery: https://www.aiagentship.com/.well-known/mcp
 - Auth metadata: https://www.aiagentship.com/auth.md
-- Booking: https://calendly.com/chat-aiagentship/30min
+- Booking: https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup
 - Contact: https://www.aiagentship.com/#contact
 
 ## Registration
