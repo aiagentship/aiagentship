@@ -35,12 +35,12 @@ const STEPS = [
   {
     step: "01",
     title: "Audit & Structure",
-    description: "We map your operations and rules — then structure them into a Knowledge System that governs how your agents operate reliably.",
+    description: "We map your operations and rules  -  then structure them into a Knowledge System that governs how your agents operate reliably.",
   },
   {
     step: "02",
     title: "Build & Connect",
-    description: "We deploy the Knowledge System into your agent infrastructure — wired into your tools with production-grade grounding and governance.",
+    description: "We deploy the Knowledge System into your agent infrastructure  -  wired into your tools with production-grade grounding and governance.",
   },
   {
     step: "03",
@@ -83,7 +83,7 @@ export function ShipOsSection() {
             Designing Human-Agent Operating Systems
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We engineer harnesses for real operations—and build the operating layer into the way your company works. We define context, tools, skills, instructions, workflows, approvals, and measurement so models can operate with useful autonomy. Harness Operations is the execution layer that keeps the system improving.
+            We engineer harnesses for real operations - and build the operating layer into the way your company works. We define context, tools, skills, instructions, workflows, approvals, and measurement so models can operate with useful autonomy. Harness Operations is the execution layer that keeps the system improving.
           </p>
         </div>
 

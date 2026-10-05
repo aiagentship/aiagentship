@@ -1,7 +1,7 @@
 const WORKSPACE_TYPES = [
   {
     name: "agent rules Knowledge Base",
-    description: "Your business rules and agent rules structured into a machine-readable knowledge base agents read before every action — no guessing, no drift, no hallucinated steps.",
+    description: "Your business rules and agent rules structured into a machine-readable knowledge base agents read before every action  -  no guessing, no drift, no hallucinated steps.",
     features: ["Structured agent rules", "Business rules engine", "Decision trees", "Version control"],
   },
   {
@@ -11,7 +11,7 @@ const WORKSPACE_TYPES = [
   },
   {
     name: "Custom Knowledge Systems",
-    description: "Bespoke knowledge infrastructure designed from the ground up for your operations — proprietary schemas, custom retrieval, and grounding tuned to your specific workflows.",
+    description: "Bespoke knowledge infrastructure designed from the ground up for your operations  -  proprietary schemas, custom retrieval, and grounding tuned to your specific workflows.",
     features: ["Custom schema", "Retrieval tuning", "White-label options", "Full ownership"],
   },
 ]
@@ -19,11 +19,11 @@ const WORKSPACE_TYPES = [
 const PARTNER_PRINCIPLES = [
   {
     title: "Organization Design Before Automation",
-    description: "Raw AI hallucinates because it has no grounding. We structure your agent rules and decision trees into a Knowledge System your agents read before they act—so every action is grounded in how your business actually works.",
+    description: "Raw AI hallucinates because it has no grounding. We structure your agent rules and decision trees into a Knowledge System your agents read before they act - so every action is grounded in how your business actually works.",
   },
   {
     title: "The Layer Between Agents and Tools",
-    description: "Your agents don't touch your tools blindly. The Knowledge System sits in the middle—governing what agents know, decide, and do across CRM, database, email, and Slack. Reliable operations, not guesswork.",
+    description: "Your agents don't touch your tools blindly. The Knowledge System sits in the middle - governing what agents know, decide, and do across CRM, database, email, and Slack. Reliable operations, not guesswork.",
   },
   {
     title: "Proof, Not Theory",
@@ -47,10 +47,10 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">An agent is only as good as the harness around it.</span> Models will keep changing. The durable advantage is the company brain, designed tools, reusable skills, and evals that let a model do real work reliably—and get better when the next model arrives. I help founders turn that layer into a system they can understand, govern, and continuously improve.
+              My thesis: <span className="text-foreground font-medium">An agent is only as good as the harness around it.</span> Models will keep changing. The durable advantage is the company brain, designed tools, reusable skills, and evals that let a model do real work reliably - and get better when the next model arrives. I help founders turn that layer into a system they can understand, govern, and continuously improve.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours—so your agents operate reliably, not randomly.
+              That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours - so your agents operate reliably, not randomly.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
@@ -97,7 +97,7 @@ export function AboutSection() {
               Organization Systems We Design
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl">
-              Every organization needs a different operating model for working with AI. We design the systems that connect roles, agents, tools, knowledge, skills, and human decisions—grounded in how your organization creates value and makes decisions.
+              Every organization needs a different operating model for working with AI. We design the systems that connect roles, agents, tools, knowledge, skills, and human decisions - grounded in how your organization creates value and makes decisions.
             </p>
           </div>
 

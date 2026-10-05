@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-const content = `# AI Agentship — LLM Guide
+const content = `# AI Agentship  -  LLM Guide
 
 ## What AI Agentship does
 

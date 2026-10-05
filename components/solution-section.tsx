@@ -6,7 +6,7 @@ const INTEGRATIONS = [
 const CAPABILITIES = [
   {
     title: "BRAIN → Company knowledge",
-    description: "Structured, current access to your policies, edge cases, and institutional knowledge—so every session does not start from zero.",
+    description: "Structured, current access to your policies, edge cases, and institutional knowledge - so every session does not start from zero.",
   },
   {
     title: "TOOLS → Designed integrations",
@@ -71,7 +71,7 @@ export function SolutionSection() {
             </a>
           </div>
 
-          {/* Right — Architecture diagram */}
+          {/* Right  -  Architecture diagram */}
           <div className="flex flex-col gap-4">
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">

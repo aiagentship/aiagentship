@@ -7,7 +7,7 @@ const SERVICES = [
   },
   {
     title: "Conversational Operational Interfaces",
-    description: "Natural language layers over your business operations — query, act, and route without leaving the conversation.",
+    description: "Natural language layers over your business operations  -  query, act, and route without leaving the conversation.",
     outcomes: ["Eliminate status meetings", "Instant operational queries", "Agent-driven escalation"],
     category: "Interface",
   },

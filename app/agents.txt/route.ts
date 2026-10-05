@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 
-const content = `# AI Agentship — For Agents
+const content = `# AI Agentship  -  For Agents
 
 ## Identity
 

@@ -37,7 +37,7 @@ export function FinalCTA() {
           </div>
         </div>
 
-        {/* Right — Community benefits */}
+        {/* Right  -  Community benefits */}
         <div className="flex flex-col gap-6">
           <div className="border border-hairline rounded-sm bg-card p-6 space-y-4">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside Harness Operations</p>
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Get the Free AI Worker OS → Harness Setup for companies that want frontier models to perform at their actual ceiling—with the context, tools, instructions, skills, and feedback loops to keep improving.
+              Get the Free AI Worker OS → Harness Setup for companies that want frontier models to perform at their actual ceiling - with the context, tools, instructions, skills, and feedback loops to keep improving.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>

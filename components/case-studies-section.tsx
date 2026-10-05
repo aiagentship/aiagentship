@@ -2,8 +2,8 @@ const CASE_STUDIES = [
   {
     client: "Full-Service Marketing Agency",
     size: "28 employees",
-    challenge: "AI agents deployed for delivery coordination were hallucinating—wrong client names, incorrect status updates, accessing unauthorized data. Manual fixes burned more time than automation saved.",
-    solution: "Built a Knowledge System encoding their operational rules and data access policies. Agents now read from the knowledge layer before every action—no hallucinations, full governance.",
+    challenge: "AI agents deployed for delivery coordination were hallucinating - wrong client names, incorrect status updates, accessing unauthorized data. Manual fixes burned more time than automation saved.",
+    solution: "Built a Knowledge System encoding their operational rules and data access policies. Agents now read from the knowledge layer before every action - no hallucinations, full governance.",
     results: [
       { metric: "100%", label: "Hallucinations eliminated" },
       { metric: "15 hrs", label: "Weekly time freed (operations)" },
@@ -97,7 +97,7 @@ export function CaseStudiesSection() {
                   </div>
                 </div>
 
-                {/* Right — results */}
+                {/* Right  -  results */}
                 <div className="md:col-span-2 flex flex-col gap-4">
                   <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Operational Outcomes</p>
                   <div className="grid grid-cols-3 gap-4">

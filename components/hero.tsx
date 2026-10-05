@@ -133,7 +133,7 @@ Get the Free AI Worker OS →
           </div>
         </div>
 
-        {/* Right — Chat preview */}
+        {/* Right  -  Chat preview */}
         <div className="relative">
           <div className="relative border border-hairline rounded-lg overflow-hidden bg-surface shadow-2xl">
             {/* Chat header */}

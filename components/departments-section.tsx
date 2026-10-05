@@ -37,7 +37,7 @@ const DEPARTMENTS = [
     name: "Sales",
     icon: "💰",
     workflows: ["Lead qualification agents", "Deal pipeline automation", "Sales forecasting"],
-    benefit: "Agentic revenue operations—qualify leads, close deals 24/7"
+    benefit: "Agentic revenue operations - qualify leads, close deals 24/7"
   },
   {
     name: "Customer Success",
@@ -61,13 +61,13 @@ const DEPARTMENTS = [
     name: "Finance",
     icon: "💳",
     workflows: ["Invoice processing", "Expense automation", "Financial reporting"],
-    benefit: "Agentic accounting—agents handle data entry, reconciliation, analysis"
+    benefit: "Agentic accounting - agents handle data entry, reconciliation, analysis"
   },
   {
     name: "People Ops",
     icon: "👥",
     workflows: ["Recruitment automation", "Onboarding agents", "Compliance workflows"],
-    benefit: "Agentic HR—agents handle hiring, learning, payroll coordination"
+    benefit: "Agentic HR - agents handle hiring, learning, payroll coordination"
   },
   {
     name: "Agent Ops",
@@ -95,7 +95,7 @@ export function DepartmentsSection() {
             Human-Agent Teams for <span className="text-accent">Every Function</span>
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every function requires judgment, coordination, and accountable execution. We design human-agent teams around how your organization creates value—connecting the right roles, tools, skills, context, decision rights, and approvals across 12 core functions.
+            Every function requires judgment, coordination, and accountable execution. We design human-agent teams around how your organization creates value - connecting the right roles, tools, skills, context, decision rights, and approvals across 12 core functions.
           </p>
         </div>
 

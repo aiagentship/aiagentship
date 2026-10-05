@@ -3,21 +3,22 @@
 const PRICING_TIERS = [
   {
     name: "Internal AI Worker",
-    layer: "FAST LANE — Internal workflows",
+    layer: "INTERNAL WORKER | Your team",
     description: "For teams that need one useful AI worker inside support, research, internal operations, or another workflow.",
     features: [
       "Audit of current AI usage",
       "Company brain + designed tool layer",
       "Reusable skills and procedures",
       "Basic evals to prove it is better",
-      "$10k–$20k, one-time build",
+      "From $2k per worker",
+      "Workspace setup included",
     ],
     cta: "Get the Free AI Worker OS →",
     highlighted: false,
   },
   {
     name: "External AI Worker",
-    layer: "CUSTOM LANE — Customer-facing work",
+    layer: "EXTERNAL WORKER | Your customers",
     description: "For businesses that need an AI worker to handle customer conversations, requests, research, or service delivery outside the internal team.",
     features: [
       "Customer-facing workflow design",
@@ -25,20 +26,23 @@ const PRICING_TIERS = [
       "Designed tools, skills, and guardrails",
       "Human handoff and escalation paths",
       "Evals for quality and safety",
+      "From $2k per worker",
+      "Workspace setup included",
     ],
     cta: "Get the Free AI Worker OS →",
     highlighted: true,
   },
   {
     name: "Embedded AI Worker",
-    layer: "PRODUCT LANE — Built into your product",
+    layer: "EMBEDDED WORKER | Your product",
     description: "For AI-native companies that need a custom worker built into their own product, owned outright, and ready to run on their infrastructure.",
     features: [
       "Custom-built, model-agnostic harness",
       "Full orchestration and guardrails",
       "Company brain, tools, skills, and evals",
       "Yours to run on any infrastructure",
-      "Custom scope, from $50k",
+      "Custom scope, from $2k per worker",
+      "Workspace setup and handoff",
     ],
     cta: "Get the Free AI Worker OS →",
     highlighted: false,
@@ -59,7 +63,7 @@ export function PricingSection() {
             The right AI worker for where the work lives
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            We build AI workers across the three places businesses need them most: inside the company, in front of customers, or embedded directly in the product.
+            Each worker is built around a real job, connected to the company brain, and delivered with a workspace your team can use to manage context, tools, skills, approvals, and results. Start at $2k per worker.
           </p>
         </div>
 
@@ -136,7 +140,7 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-xs text-muted-foreground">
-            Every worker starts with a clear job to do, the company context required to do it, and a harness that makes performance measurable. The model can change; the operating layer keeps compounding.
+            You are not buying another prompt. You are getting a working AI worker, the workspace around it, and a foundation that can grow as your team adds more workflows.
           </p>
         </div>
       </div>

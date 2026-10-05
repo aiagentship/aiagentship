@@ -11,7 +11,7 @@ const WORKSPACE_FEATURES = [
   },
   {
     title: "Operational Memory Layers",
-    description: "AI systems that retain context across sessions, team members, and projects — building institutional intelligence.",
+    description: "AI systems that retain context across sessions, team members, and projects  -  building institutional intelligence.",
     metric: "Persistent context retention",
   },
   {
@@ -37,18 +37,18 @@ export function WorkspacesSection() {
           {/* Header */}
           <div className="max-w-2xl">
             <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-              AI Workspaces
+              AI Worker Workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
               Harness Operations Workspaces
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Purpose-built environments where your team and AI agents work together — coordinating, executing, and optimizing your operations in real time.
+              A shared workspace where your team manages the company brain, AI workers, tools, skills, approvals, and results in one place.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 items-start">
-            {/* Left — Feature cards */}
+            {/* Left  -  Feature cards */}
             <div className="grid sm:grid-cols-2 gap-4">
               {WORKSPACE_FEATURES.map((feature, i) => (
                 <div
@@ -68,7 +68,7 @@ export function WorkspacesSection() {
               ))}
             </div>
 
-            {/* Right — Dashboard mockup */}
+            {/* Right  -  Dashboard mockup */}
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
                 <div className="flex items-center gap-2.5">

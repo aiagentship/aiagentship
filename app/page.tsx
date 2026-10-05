@@ -67,7 +67,7 @@ const structuredData = {
         {
           "@type": "Question",
           name: "What goes into a custom harness setup?",
-          acceptedAnswer: { "@type": "Answer", text: "We map the model’s context, instructions, skills, MCP tools, APIs, action boundaries, routing, approvals, observability, evaluations, and feedback loops—then make the architecture ready for the next model upgrade." },
+          acceptedAnswer: { "@type": "Answer", text: "We map the model’s context, instructions, skills, MCP tools, APIs, action boundaries, routing, approvals, observability, evaluations, and feedback loops - then make the architecture ready for the next model upgrade." },
         },
         {
           "@type": "Question",

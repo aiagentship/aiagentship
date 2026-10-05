@@ -9,7 +9,7 @@ const INSIGHTS = [
   {
     category: "Operating Models",
     title: "From Departments to Human-Agent Teams",
-    excerpt: "How to rethink roles, responsibilities, work allocation, and collaboration when AI agents become part of the operating model—not just another tool.",
+    excerpt: "How to rethink roles, responsibilities, work allocation, and collaboration when AI agents become part of the operating model - not just another tool.",
     readTime: "8 min read",
     date: "May 2025",
   },
@@ -37,7 +37,7 @@ const INSIGHTS = [
   {
     category: "Human-Agent Systems",
     title: "Designing the Organization Around AI Capability",
-    excerpt: "AI-native organizations are built around coordinated capability—not isolated prompts. Learn how operating design turns AI into a durable way of working.",
+    excerpt: "AI-native organizations are built around coordinated capability - not isolated prompts. Learn how operating design turns AI into a durable way of working.",
     readTime: "12 min read",
     date: "Mar 2025",
   },
@@ -108,7 +108,7 @@ const TECH_STACK = [
 const FAQS = [
   {
     q: "What is an AI worker build?",
-    a: "It is a tightly scoped implementation of one AI worker for one primary workflow. We build the harness around the model—company context, knowledge, tools, skills, approvals, testing, documentation, and handoff.",
+    a: "It is a tightly scoped implementation of one AI worker for one primary workflow. We build the harness around the model - company context, knowledge, tools, skills, approvals, testing, documentation, and handoff.",
   },
   {
     q: "Why build a harness instead of hard-coding to a model?",
@@ -132,11 +132,11 @@ const FAQS = [
   },
   {
     q: "Can you work with our existing tools?",
-    a: "Yes. We orchestrate across your current stack—CRMs, project management, communication, documents, databases, and internal systems—using MCP and APIs where appropriate. The goal is to coordinate your tools, not force a wholesale replacement.",
+    a: "Yes. We orchestrate across your current stack - CRMs, project management, communication, documents, databases, and internal systems - using MCP and APIs where appropriate. The goal is to coordinate your tools, not force a wholesale replacement.",
   },
   {
     q: "How do you make orchestrated agents reliable?",
-    a: "We map the delivery system, define agent responsibilities, encode organizational knowledge into the workflow, add guardrails and approval points, then evaluate and observe the system in production. Reliability comes from the architecture around the models—not from prompts alone.",
+    a: "We map the delivery system, define agent responsibilities, encode organizational knowledge into the workflow, add guardrails and approval points, then evaluate and observe the system in production. Reliability comes from the architecture around the models - not from prompts alone.",
   },
   {
     q: "How long does an orchestration engagement take?",
@@ -194,7 +194,7 @@ export function SocialSection() {
             Follow the Journey
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We explore AI-Native Organization Design in public—how roles, workflows, decision rights, tools, and human-agent collaboration reshape the way organizations operate.
+            We explore AI-Native Organization Design in public - how roles, workflows, decision rights, tools, and human-agent collaboration reshape the way organizations operate.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -235,7 +235,7 @@ export function TechStackSection() {
             Built on Proven Foundations
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We design AI-native operating models on top of your existing stack—connecting tools, knowledge, governance, and orchestration without forcing a wholesale replacement.
+            We design AI-native operating models on top of your existing stack - connecting tools, knowledge, governance, and orchestration without forcing a wholesale replacement.
           </p>
         </div>
 
