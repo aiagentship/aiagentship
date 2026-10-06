@@ -133,16 +133,14 @@ export function Footer() {
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  className="flex-1 h-8 bg-input border border-hairline rounded-[3px] px-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 min-w-0"
-                />
-                <button className="h-8 px-3 bg-accent text-accent-foreground text-xs font-medium rounded-[3px] hover:bg-accent/90 transition-colors flex-shrink-0">
-                  Join
-                </button>
-              </div>
+              <a
+                href="https://aiagentship.substack.com"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-8 items-center justify-center rounded-[3px] bg-accent px-3 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+              >
+                Subscribe on Substack
+              </a>
             </div>
           </div>
 
