@@ -61,10 +61,10 @@ export function SolutionSection() {
             </div>
 
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-foreground border-b border-foreground/20 hover:border-foreground/60 pb-0.5 transition-colors w-fit"
             >
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

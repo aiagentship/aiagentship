@@ -10,10 +10,9 @@ const PRICING_TIERS = [
       "Dashboard or research workspace",
       "Connected tools and source material",
       "Repeatable reporting workflows",
-      "From $2k per department function",
       "Workspace setup included",
     ],
-    cta: "Get the Free AI Worker OS →",
+    cta: "Get your free Intelligent Systems OS",
     highlighted: false,
   },
   {
@@ -25,10 +24,9 @@ const PRICING_TIERS = [
       "Approved company knowledge and data",
       "Source-aware outputs and workflows",
       "Review and approval paths",
-      "From $2k per department function",
       "Workspace setup included",
     ],
-    cta: "Get the Free AI Worker OS →",
+    cta: "Get your free Intelligent Systems OS",
     highlighted: true,
   },
   {
@@ -43,7 +41,7 @@ const PRICING_TIERS = [
       "Custom scope, starting at $50k",
       "Workspace setup and handoff",
     ],
-    cta: "Get the Free AI Worker OS →",
+    cta: "Get your free Intelligent Systems OS",
     highlighted: false,
   },
 ]
@@ -120,7 +118,7 @@ export function PricingSection() {
               {/* CTA */}
               <div className="px-6 py-4 border-t border-hairline">
                 <a
-                  href="https://whop.com/ai-agentship-com/company-brain-lite"
+                  href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`w-full py-2.5 rounded-sm font-medium text-sm transition-colors text-center inline-flex items-center justify-center ${

@@ -194,12 +194,12 @@ export function DepartmentsSection() {
             Start with one delivery workflow. Orchestrate the system around every engagement.
           </p>
           <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-accent-foreground rounded-sm text-sm font-semibold hover:bg-accent/90 transition-colors"
           >
-Get the Free AI Worker OS →
+Get your free Intelligent Systems OS
           </a>
         </div>
       </div>

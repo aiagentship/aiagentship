@@ -179,12 +179,12 @@ export function ShipOsSection() {
             </p>
           </div>
           <a
-            href="https://whop.com/ai-agentship-com/company-brain-lite"
+            href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
             target="_blank"
             rel="noopener noreferrer"
             className="flex-shrink-0 inline-flex items-center gap-2 bg-accent text-accent-foreground rounded-sm px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
           >
-Get the Free AI Worker OS →
+Get your free Intelligent Systems OS
           </a>
         </div>
       </div>

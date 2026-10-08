@@ -10,14 +10,14 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Get the Free AI Worker OS →
+            Get your free Intelligent Systems OS
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
             Bring us the way your firm researches, reports, and delivers expertise. We&apos;ll show you where a better system can create leverage.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -26,13 +26,13 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
             </a>
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
             >
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
             </a>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Get the Free AI Worker OS → Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
+              Get your free Intelligent Systems OS Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -181,7 +181,7 @@ export function Footer() {
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              Get the Free AI Worker OS → Organizations · Human-Agent Systems · Governed Execution
+              Get your free Intelligent Systems OS Organizations · Human-Agent Systems · Governed Execution
             </p>
           </div>
         </div>

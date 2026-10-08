@@ -78,12 +78,12 @@ export function ProcessSection() {
 
         <div className="flex justify-start">
           <a
-            href="https://whop.com/ai-agentship-com/company-brain-lite"
+            href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-Get the Free AI Worker OS →
+Get your free Intelligent Systems OS
           </a>
         </div>
       </div>

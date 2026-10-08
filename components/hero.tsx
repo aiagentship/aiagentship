@@ -95,8 +95,8 @@ AI AGENTSHIP · INTELLIGENT SYSTEMS
           </div>
 
           <div className="flex flex-col gap-4">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              <span className="text-primary">Intelligent systems</span> for firms that sell expertise
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-primary">
+              Intelligent systems for firms that sell expertise
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
               We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. We turn your decisions, processes, standards, and memory into the context your systems need to understand your business and support real work.
@@ -105,7 +105,7 @@ AI AGENTSHIP · INTELLIGENT SYSTEMS
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -114,7 +114,7 @@ AI AGENTSHIP · INTELLIGENT SYSTEMS
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-Get the Free AI Worker OS →
+Get your free Intelligent Systems OS
             </a>
           </div>
 
