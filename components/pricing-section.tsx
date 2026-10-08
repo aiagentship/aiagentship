@@ -2,14 +2,14 @@
 
 const PRICING_TIERS = [
   {
-    name: "Internal AI Worker",
-    layer: "INTERNAL WORKER | Your team",
-    description: "For teams that need one useful AI worker inside support, research, internal operations, or another workflow.",
+    name: "Internal Expertise System",
+    layer: "INTERNAL | Your team",
+    description: "For firms that want their teams to find knowledge faster, make better decisions, and run repeatable internal research and reporting.",
     features: [
-      "Audit of current AI usage",
-      "Company brain + designed tool layer",
-      "Reusable skills and procedures",
-      "Basic evals to prove it is better",
+      "Knowledge and data audit",
+      "Dashboard or research workspace",
+      "Connected tools and source material",
+      "Repeatable reporting workflows",
       "From $2k per department function",
       "Workspace setup included",
     ],
@@ -17,15 +17,14 @@ const PRICING_TIERS = [
     highlighted: false,
   },
   {
-    name: "External AI Worker",
-    layer: "EXTERNAL WORKER | Your customers",
-    description: "For businesses that need an AI worker to handle customer conversations, requests, research, or service delivery outside the internal team.",
+    name: "External Expertise System",
+    layer: "EXTERNAL | Your clients",
+    description: "For firms that want to turn their knowledge into client-facing research, reporting, and service experiences.",
     features: [
-      "Customer-facing workflow design",
-      "Company brain and approved knowledge",
-      "Designed tools, skills, and guardrails",
-      "Human handoff and escalation paths",
-      "Evals for quality and safety",
+      "Client-facing research or reporting",
+      "Approved company knowledge and data",
+      "Source-aware outputs and workflows",
+      "Review and approval paths",
       "From $2k per department function",
       "Workspace setup included",
     ],
@@ -33,14 +32,14 @@ const PRICING_TIERS = [
     highlighted: true,
   },
   {
-    name: "Embedded AI Worker",
-    layer: "EMBEDDED WORKER | Your product",
-    description: "For AI-native companies that need a custom worker built into their own product, owned outright, and ready to run on their infrastructure.",
+    name: "Embedded Expertise System",
+    layer: "EMBEDDED | Your product",
+    description: "For firms building a proprietary research, reporting, or decision product around their own knowledge, data, and tools.",
     features: [
-      "Custom-built, model-agnostic harness",
-      "Full orchestration and guardrails",
-      "Company brain, tools, skills, and evals",
-      "Yours to run on any infrastructure",
+      "Custom research, reporting, or decision product",
+      "Proprietary knowledge and data architecture",
+      "Custom workflows, interfaces, and integrations",
+      "Built for your infrastructure and clients",
       "Custom scope, starting at $50k",
       "Workspace setup and handoff",
     ],
@@ -60,10 +59,10 @@ export function PricingSection() {
             Harness Operations
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            The right AI worker for where the work lives
+            The right system for how your firm delivers expertise
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Each worker is built around a real job, connected to the company brain, and delivered with a workspace your team can use to manage context, tools, skills, approvals, and results. Start at $2k per worker.
+            Choose the system that matches where your expertise needs to scale. Each offer connects your knowledge, data, and tools into a practical workspace for better research, reporting, and decisions.
           </p>
         </div>
 

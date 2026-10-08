@@ -1,9 +1,9 @@
 const SERVICES = [
   {
-    title: "AI Worker Build",
-    description: "A tightly scoped first worker designed around one workflow, one model environment, and the business context it needs to execute reliably.",
-    outcomes: ["Workflow definition", "Company context setup", "Working worker handoff"],
-    category: "Core offer",
+    title: "Expertise Dashboards",
+    description: "Decision-ready dashboards that bring together the measures, context, and signals your firm uses to advise clients and run the business.",
+    outcomes: ["Clear operating picture", "Live business metrics", "Decision support"],
+    category: "Dashboards",
   },
   {
     title: "Conversational Operational Interfaces",
@@ -12,16 +12,16 @@ const SERVICES = [
     category: "Interface",
   },
   {
-    title: "Custom AI Worker Systems",
-    description: "Extend the first worker with the company brain, designed tools, reusable skills, workflow orchestration, and human approval where it matters.",
-    outcomes: ["MCP tool integrations", "Reusable skills", "Approval and escalation"],
-    category: "Custom build",
+    title: "Research Systems",
+    description: "Research workflows that combine your internal knowledge, trusted external sources, and specialist tools into repeatable analysis.",
+    outcomes: ["Faster research cycles", "Source-aware analysis", "Reusable research methods"],
+    category: "Research",
   },
   {
-    title: "Harness Engineering Services",
-    description: "Developer environments configured for agentic workflows, durable execution, evaluations, tool use, and MCP systems.",
-    outcomes: ["Agentic IDE setup", "MCP infrastructure", "Agent tooling libraries"],
-    category: "Dev Environment",
+    title: "Reporting Systems",
+    description: "Reporting systems that turn operational data and firm knowledge into clear updates for clients, partners, and leadership.",
+    outcomes: ["Consistent reporting", "Automated narratives", "Client-ready outputs"],
+    category: "Reporting",
   },
   {
     title: "Harness Setup",
@@ -30,9 +30,9 @@ const SERVICES = [
     category: "Workflow",
   },
   {
-    title: "AI Knowledge & SOP Infrastructure",
-    description: "Living operational knowledge bases that AI agents actively maintain, surface, and enforce across your team.",
-    outcomes: ["Always-current SOPs", "AI-assisted onboarding", "Knowledge retrieval agents"],
+    title: "Knowledge Systems",
+    description: "A structured company knowledge layer that keeps decisions, standards, processes, and institutional memory available to the systems doing the work.",
+    outcomes: ["Organized firm knowledge", "Current standards", "Shared institutional memory"],
     category: "Knowledge",
   },
   {
@@ -83,7 +83,7 @@ export function ServicesSection() {
 What We Build
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Your first AI worker, built around your workflow
+              Systems that make expertise easier to use
             </h2>
           </div>
           <a

@@ -43,22 +43,22 @@ export function AboutSection() {
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                I Design AI Harnesses
+                I Design Intelligent Systems
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">An agent is only as good as the harness around it.</span> Models will keep changing. The durable advantage is the company brain, designed tools, reusable skills, and evals that let a model do real work reliably - and get better when the next model arrives. I help founders turn that layer into a system they can understand, govern, and continuously improve.
+              My thesis: <span className="text-foreground font-medium">Firms that sell expertise need systems that make their knowledge easier to use.</span> I help turn company knowledge, data, decisions, and tools into dashboards, research, and reporting systems that improve how teams work and how clients experience the firm.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              That&apos;s what turns raw AI into <span className="text-foreground font-medium">reliable Operator Agents</span> that run real operational workflows. I built this for my own company first. Now I build it into yours - so your agents operate reliably, not randomly.
+              That&apos;s what turns scattered information into <span className="text-foreground font-medium">useful operating systems</span> for research, reporting, and decision-making. I built this for my own company first. Now I build it into yours so expertise becomes easier to find, apply, and scale.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
               <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Service providers building AI-native client delivery</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Firms turning expertise into scalable client delivery</p>
                 <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams whose automations break from hallucinations and drift</p>
                 <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founders burning tokens on unreliable, ungrounded AI</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Businesses ready to make their agents dependable</p>
+                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams ready to make their knowledge easier to use</p>
               </div>
             </div>
           </div>

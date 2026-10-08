@@ -25,13 +25,13 @@ export function ProblemSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            The Harness Gap
+            The expertise gap
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            The model isn't the bottleneck. The scaffolding is.
+            Your expertise is valuable. Your systems should make it scale.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Your agent is only as good as the harness around it. Thin prompts, tool sprawl, and no memory of how your business works mean every session starts from zero. Harness Operations turns model capability into reliable business execution.
+            Firms that sell expertise run on decisions, research, standards, and client knowledge. Without systems that connect those assets to daily work, teams repeat analysis, lose context, and struggle to turn insight into consistent delivery.
           </p>
         </div>
 

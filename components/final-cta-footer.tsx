@@ -13,7 +13,7 @@ export function FinalCTA() {
             Get the Free AI Worker OS →
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Bring us the workflow you want handled. We&apos;ll scope a first AI worker and tell you what harness it needs to work reliably.
+            Bring us the way your firm researches, reports, and delivers expertise. We&apos;ll show you where a better system can create leverage.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
@@ -40,7 +40,7 @@ export function FinalCTA() {
         {/* Right  -  Community benefits */}
         <div className="flex flex-col gap-6">
           <div className="border border-hairline rounded-sm bg-card p-6 space-y-4">
-              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside Harness Operations</p>
+              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside Intelligent Systems</p>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -129,7 +129,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Get the Free AI Worker OS → Harness Setup for companies that want frontier models to perform at their actual ceiling - with the context, tools, instructions, skills, and feedback loops to keep improving.
+              Get the Free AI Worker OS → Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>

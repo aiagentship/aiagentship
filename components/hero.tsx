@@ -90,16 +90,16 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI AGENTSHIP · AI WORKER BUILDS
+AI AGENTSHIP · INTELLIGENT SYSTEMS
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Ship the <span className="text-accent">company brain</span> behind your AI workers
+              Intelligent systems for firms that sell expertise
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Turn your company&apos;s knowledge, decisions, processes, standards, and memory into the context your AI workers need to understand your business and execute real work. We build and integrate the harness around it: skills, tools, workflows, approvals, and evals to deliver working AI workers for your business.
+              We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools.
             </p>
           </div>
 
