@@ -28,12 +28,6 @@ export function FinalCTA() {
               </span>
               Get your free Intelligent Systems OS
             </a>
-            <a
-              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
-              className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
-            >
-              Get your free Intelligent Systems OS
-            </a>
           </div>
         </div>
 

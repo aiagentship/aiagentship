@@ -20,7 +20,7 @@ export function JotformAgentSection() {
     <section id="start" className="border-t border-hairline bg-card/30 px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-3xl text-center">
         <p className="mb-4 text-xs font-mono uppercase tracking-[0.2em] text-accent">Start the conversation</p>
-        <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           Get your free Intelligent Systems OS
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
@@ -29,7 +29,7 @@ export function JotformAgentSection() {
         <button
           type="button"
           onClick={openAgent}
-          className="mt-8 inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="mt-8 inline-flex items-center justify-center rounded-sm bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           Get your free Intelligent Systems OS
         </button>
