@@ -2,7 +2,7 @@
 
 const PRICING_TIERS = [
   {
-    name: "Internal Expertise System",
+    name: "Internal Intelligent System",
     layer: "INTERNAL | Your team",
     description: "For firms that want their teams to find knowledge faster, make better decisions, and run repeatable internal research and reporting.",
     features: [
@@ -16,7 +16,7 @@ const PRICING_TIERS = [
     highlighted: false,
   },
   {
-    name: "External Expertise System",
+    name: "External Intelligent System",
     layer: "EXTERNAL | Your clients",
     description: "For firms that want to turn their knowledge into client-facing research, reporting, and service experiences.",
     features: [
@@ -30,7 +30,7 @@ const PRICING_TIERS = [
     highlighted: true,
   },
   {
-    name: "Embedded Expertise System",
+    name: "Embedded Intelligent System",
     layer: "EMBEDDED | Your product",
     description: "For firms building a proprietary research, reporting, or decision product around their own knowledge, data, and tools.",
     features: [
