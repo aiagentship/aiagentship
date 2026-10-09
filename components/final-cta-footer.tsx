@@ -1,186 +1,38 @@
 import { SITE_CTA_URL } from '@/lib/site-content'
-import { RunnerGame } from "./runner-game"
-
+import { RunnerGame } from './runner-game'
+const LITE_TOPICS = [
+  { title: 'Context and knowledge', description: 'Learn how company knowledge and instructions shape an agent’s work.' },
+  { title: 'Tools and integrations', description: 'Explore tool setup, APIs, and MCP connections.' },
+  { title: 'Agent harness foundations', description: 'Understand environments, project structure, and basic workflow patterns.' },
+  { title: 'Testing and deployment', description: 'Learn the foundations for evaluating and shipping what you build.' },
+]
 export function FinalCTA() {
-  return (
-    <section id="contact" className="relative py-32 px-6 border-t border-hairline overflow-hidden">
-      <div className="absolute inset-0 grid-dot-bg opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgba(222,115,86,0.1),transparent)] pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-7xl grid lg:grid-cols-2 gap-16 items-center">
-        {/* Left */}
-        <div className="flex flex-col gap-6">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Get your free Intelligent Systems OS
-          </h2>
-          <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Bring us the way your firm researches, reports, and delivers expertise. Start with the free Intelligent Systems OS and see how your knowledge can support better work.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a
-              href={SITE_CTA_URL} data-cta="primary"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-button glass-button--primary"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
-              </span>
-              Get your free Intelligent Systems OS
-            </a>
-          </div>
-        </div>
-
-        {/* Right  -  Community benefits */}
-        <div className="flex flex-col gap-6">
-          <div className="glass-panel glass-interactive border border-hairline   p-6 space-y-4">
-              <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground">Inside Intelligent Systems</p>
-            <div className="space-y-3">
-              <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm text-foreground font-medium">Agent orchestration architectures</p>
-                  <p className="text-sm text-muted-foreground mt-0.5">See how agent teams coordinate real client work</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm text-foreground font-medium">MCP & governance blueprints</p>
-                  <p className="text-sm text-muted-foreground mt-0.5">Copy-paste grounded agent patterns</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm text-foreground font-medium">Weekly Q&A sessions</p>
-                  <p className="text-sm text-muted-foreground mt-0.5">Direct access to me. Real questions. Real answers.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-2xl bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                    <path d="M2 6l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm text-foreground font-medium">Resources on grounded agent operations</p>
-                  <p className="text-sm text-muted-foreground mt-0.5">Everything you need to scale agents reliably</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  return <section id="contact" className="px-6">
+    <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
+      <div className="space-y-6">
+        <p className="section-eyebrow">Intelligent Systems Lite</p>
+        <h2>Learn to build the systems behind your next stage.</h2>
+        <p className="text-muted-foreground">For founders and operators who want to build themselves. Explore agent harness setup, company context, tools, and the foundations of practical AI workflows.</p>
+        <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">Explore Intelligent Systems Lite</a>
+        <p className="text-sm text-muted-foreground">Opens the Lite offer on Whop. Custom implementation is a separate engagement.</p>
       </div>
-
-      {/* Community benefits extended section */}
-      <div className="glass-panel mt-16 border border-accent/20  bg-accent/[0.03] p-8 text-center">
-        <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Why This Matters</p>
-        <p className="text-lg text-foreground font-medium mb-2">Company knowledge is the foundation of an Intelligent System</p>
-              <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-          We turn your firm's knowledge, data, and tools into dashboards, research, reporting, and decision support. Each system is built around your workflows, standards, and human review.
-        </p>
-      </div>
-    </section>
-  )
+      <div className="glass-panel glass-strong p-6 sm:p-8 space-y-6"><h3 className="text-xl font-semibold">The foundations you’ll explore</h3>{LITE_TOPICS.map(item => <div key={item.title}><p className="text-sm font-semibold">{item.title}</p><p className="text-sm text-muted-foreground mt-1">{item.description}</p></div>)}</div>
+    </div>
+  </section>
 }
-
-
-
 const FOOTER_NAV = {
-  Systems: ["AI Workspaces", "Agentic Infrastructure", "Operational AI", "Command Centers", "AI Memory Systems"],
-  Services: ["Operational Audit", "Workflow Mapping", "AI System Architecture", "Agent Integration", "AI Consulting"],
-  Ecosystem: ["MCP Systems", "ACP Infrastructure", "Developer Workspaces", "Agent Tooling", "API Orchestration"],
-  Company: ["About", "Intelligent Systems", "GitHub", "Contact"],
+  Systems: [{label:'Internal systems',href:'#pricing'},{label:'Client systems',href:'#pricing'},{label:'Embedded systems',href:'#pricing'},{label:'Workspaces',href:'#workspaces'}],
+  Approach: [{label:'Our approach',href:'#about'},{label:'Services',href:'#services'},{label:'Process',href:'#process'},{label:'Review standards',href:'#infrastructure'}],
+  Resources: [{label:'Intelligent Systems Lite',href:SITE_CTA_URL},{label:'FAQ',href:'#faq'},{label:'Newsletter',href:'https://aiagentship.substack.com'},{label:'GitHub',href:'https://github.com/aiagentship'}],
 }
-
 export function Footer() {
-  return (
-    <footer className="glass-panel glass-footer">
-      <div className="mx-auto max-w-7xl px-6 py-16 flex flex-col gap-12">
-        {/* Top row */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-1 flex flex-col gap-4">
-            <div className="flex items-center gap-2">
-              <img 
-                src="/logo.png" 
-                alt="AI Agentship" 
-                className="w-6 h-6 rounded-2xl"
-              />
-              <span className="text-sm font-semibold text-foreground">AI Agentship</span>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
-            </p>
-            <div className="flex flex-col gap-2 mt-2">
-              <p className="text-sm font-mono text-muted-foreground">Newsletter</p>
-              <a
-                href="https://aiagentship.substack.com"
-                target="_blank"
-                rel="noreferrer"
-                className="glass-button !text-xs"
-              >
-                Subscribe on Substack
-              </a>
-            </div>
-          </div>
-
-          {/* Nav columns */}
-          {Object.entries(FOOTER_NAV).map(([section, links]) => (
-            <div key={section} className="flex flex-col gap-3">
-              <p className="text-sm font-mono tracking-wider uppercase text-muted-foreground">{section}</p>
-              <div className="flex flex-col gap-2">
-                {links.map((link) => (
-                  <a
-                    key={link}
-                    href="#"
-                    className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link}
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom row */}
-        <div className="border-t border-hairline pt-8 flex flex-col gap-8">
-          {/* Game */}
-          <RunnerGame />
-          
-          {/* Copyright */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-4">
-              <p className="text-sm text-muted-foreground font-mono">
-                &copy; 2026 AI Agentship. All rights reserved.
-              </p>
-              <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
-              <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
-<a href="/developers" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                  Intelligent Systems resources
-                </a>
-            </div>
-            <p className="text-sm font-mono text-muted-foreground/50">
-              Intelligent Systems · Research · Reporting · Decisions
-            </p>
-          </div>
-        </div>
+  return <footer className="glass-panel glass-footer">
+    <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="space-y-4"><a href="#main-content" className="flex items-center gap-2"><img src="/logo.png" alt="" width={28} height={28} className="rounded-full" /><span className="text-sm font-semibold">AI Agentship</span></a><p className="text-sm text-muted-foreground">Your expertise. Built to scale.</p><p className="text-sm text-muted-foreground">Intelligent Systems for the research, reporting, and decisions behind valuable client work.</p></div>
+        {Object.entries(FOOTER_NAV).map(([section, links]) => <nav key={section} aria-label={`Footer ${section}`}><p className="section-eyebrow mb-4">{section}</p><div className="flex flex-col gap-3">{links.map(link => <a key={link.label} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">{link.label}</a>)}</div></nav>)}
       </div>
-    </footer>
-  )
+      <div className="border-t border-hairline pt-8 space-y-6"><RunnerGame /><div className="flex flex-wrap justify-between gap-4 text-sm text-muted-foreground"><p>&copy; 2026 AI Agentship. All rights reserved.</p><p>Knowledge. Research. Reporting. Judgment.</p></div></div>
+    </div>
+  </footer>
 }

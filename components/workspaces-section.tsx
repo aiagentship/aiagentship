@@ -1,25 +1,25 @@
 import { SITE_CTA_URL } from '@/lib/site-content'
 const WORKSPACE_FEATURES = [
   {
-    title: "Conversational Workspaces",
-    description: "Natural language interfaces that let your team query, route, and act on operational data without switching tools.",
-    metric: "72% less tool switching",
+    "title": "Knowledge in context",
+    "description": "Bring approved sources and previous work into the workflow, so your team can find the material behind an answer.",
+    "metric": "Company sources"
   },
   {
-    title: "AI Command Centers",
-    description: "Unified operational dashboards with real-time delivery status, agent activity logs, and workflow intelligence.",
-    metric: "Full operational visibility",
+    "title": "A shared view of delivery",
+    "description": "See the status of research, reporting, and review in a workspace designed for the work your team does.",
+    "metric": "Workflow visibility"
   },
   {
-    title: "Operational Memory Layers",
-    description: "AI systems that retain context across sessions, team members, and projects  -  building institutional intelligence.",
-    metric: "Persistent context retention",
+    "title": "Reusable working methods",
+    "description": "Carry research procedures, reporting formats, and decision context from one project into the next.",
+    "metric": "Institutional knowledge"
   },
   {
-    title: "Agentic Environments",
-    description: "Developer-grade AI environments with MCP systems, ACP integrations, and custom agent tooling built in.",
-    metric: "Production-ready infrastructure",
-  },
+    "title": "Clear review points",
+    "description": "Make approvals and exceptions visible, with access matched to the role and the task.",
+    "metric": "Human oversight"
+  }
 ]
 
 const DASHBOARD_ROWS = [
@@ -41,10 +41,10 @@ export function WorkspacesSection() {
               Expertise Workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              A workspace for your firm&apos;s knowledge and delivery
+              One place to move from context to client work.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              A shared workspace where your team manages company knowledge, research, reporting, tools, and decision context in one place.
+              Give your team a working view of the sources, tasks, and reviews behind delivery. The interface follows your workflow, so knowledge is available where it is needed.
             </p>
           </div>
 
@@ -76,7 +76,7 @@ export function WorkspacesSection() {
                   <div className="w-2 h-2 rounded-full bg-foreground/60" />
                   <span className="text-xs font-mono text-muted-foreground">Operational Command Center</span>
                 </div>
-                <span className="text-xs font-mono text-foreground/30">v2.4.1</span>
+                <span className="text-xs font-mono text-foreground/30">Sample data</span>
               </div>
 
               <div className="p-5 flex flex-col gap-4">
@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get your free Intelligent Systems OS
+              Explore Intelligent Systems Lite
             </a>
           </div>
         </div>

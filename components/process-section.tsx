@@ -1,35 +1,35 @@
 import { SITE_CTA_URL } from '@/lib/site-content'
 const STEPS = [
   {
-    number: "01",
-    title: "Knowledge and Data Audit",
-    description: "We map the knowledge, data, tools, and decisions your firm relies on, then identify where information gets lost or work gets repeated.",
-    duration: "Start here",
+    "number": "01",
+    "title": "Define the valuable workflow",
+    "description": "Identify the recurring work, the people who use it, and what a useful result looks like. Agree on the scope before building.",
+    "duration": "Focus"
   },
   {
-    number: "02",
-    title: "System Architecture",
-    description: "We design the right connection between your knowledge, data, tools, dashboards, research workflows, and reporting outputs.",
-    duration: "Blueprint",
+    "number": "02",
+    "title": "Design around your sources and standards",
+    "description": "Map the knowledge, integrations, permissions, and review points. Make the architecture serve the workflow.",
+    "duration": "Design"
   },
   {
-    number: "03",
-    title: "Build and Connect",
-    description: "We build the workspace, dashboards, research flows, and reporting systems around the way your firm actually works.",
-    duration: "Build",
+    "number": "03",
+    "title": "Build the working system",
+    "description": "Connect the approved sources and tools. Create the interface and procedures your team will use to research, prepare, and review work.",
+    "duration": "Build"
   },
   {
-    number: "04",
-    title: "Test and Refine",
-    description: "We test the outputs with your team, improve source quality and workflows, and make sure the system supports sound professional judgment.",
-    duration: "Validate",
+    "number": "04",
+    "title": "Evaluate with real work",
+    "description": "Test representative tasks against your acceptance criteria. Inspect gaps and exceptions, then refine the system with your team.",
+    "duration": "Validate"
   },
   {
-    number: "05",
-    title: "Improve Over Time",
-    description: "We keep the system current as your firm adds knowledge, changes standards, and develops new services or reporting needs.",
-    duration: "Ongoing",
-  },
+    "number": "05",
+    "title": "Hand over and plan the next step",
+    "description": "Document how the system works, who owns it, and how changes are reviewed. Agree on any ongoing support or further workflows.",
+    "duration": "Handoff"
+  }
 ]
 
 export function ProcessSection() {
@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Build Your Intelligent Systems
+            A clear path from first workflow to working system.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We start with how your firm creates and delivers expertise. Then we turn your knowledge, data, and tools into systems that help your team research, decide, report, and deliver with greater consistency.
+            You should know what is being built, how it will be judged, and what your team receives. Our process makes those decisions explicit at each stage.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get your free Intelligent Systems OS
+Explore Intelligent Systems Lite
           </a>
         </div>
       </div>

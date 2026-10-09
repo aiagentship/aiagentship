@@ -185,7 +185,7 @@ export function ShipOsSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get your free Intelligent Systems OS
+Explore Intelligent Systems Lite
           </a>
         </div>
       </div>

@@ -72,7 +72,7 @@ const SOCIAL_LINKS = [
     label: "GitHub",
     handle: "aiagentship",
     href: "https://github.com/aiagentship",
-    description: "Knowledge system SDKs, MCP servers, and agent frameworks.",
+    description: "Code and technical work from AI Agentship.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M8 1.3A6.7 6.7 0 0 0 1.3 8c0 3 1.9 5.4 4.5 6.3.3.1.4-.2.4-.3v-1.1C4.5 13.3 4 12 4 12c-.3-.7-.7-.9-.7-.9-.6-.4 0-.4 0-.4.6 0 1 .7 1 .7.6 1 1.5.7 1.9.5 0-.4.2-.7.4-.8-1.4-.2-2.9-.7-2.9-3.1 0-.7.2-1.2.6-1.7 0-.1-.3-.8.1-1.6 0 0 .5-.2 1.7.6a5.9 5.9 0 0 1 3.1 0c1.1-.8 1.6-.6 1.6-.6.4.8.1 1.5.1 1.6.4.5.6 1 .6 1.7 0 2.4-1.5 2.9-2.9 3.1.2.2.4.6.4 1.2v1.8c0 .2.1.4.4.3A6.7 6.7 0 0 0 8 1.3Z" />
@@ -156,10 +156,10 @@ export function SocialSection() {
         <div className="max-w-xl">
           <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Community</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
-            Follow the Journey
+            See the thinking behind the systems.
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We share how Intelligent Systems turn company knowledge, data, and tools into useful dashboards, research, reporting, and decision support.
+            Explore our thinking on company knowledge, agent workflows, and the standards behind useful research and reporting systems.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -197,10 +197,10 @@ export function TechStackSection() {
         <div className="max-w-xl">
           <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Tech Stack</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
-            Built on Proven Foundations
+            Built to work with your stack.
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We build Intelligent Systems on top of your existing stack, connecting company knowledge, data, and tools into research, reporting, and decision workflows.
+            We assess the tools your firm already uses and connect what the workflow needs. Integration choices depend on available APIs, permissions, and data quality.
           </p>
         </div>
 

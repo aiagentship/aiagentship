@@ -1,74 +1,122 @@
 export const SERVICES = [
   {
-    title: "Expertise Dashboards",
-    description: "Decision-ready dashboards that bring together the measures, context, and signals your firm uses to advise clients and run the business.",
-    outcomes: ["Clear operating picture", "Live business metrics", "Decision support"],
-    category: "Dashboards",
+    "title": "Expertise Dashboards",
+    "description": "Bring the measures and source context behind your decisions into a workspace your team can use.",
+    "outcomes": [
+      "A shared operating view",
+      "Relevant measures and sources",
+      "Reviewable decision context"
+    ],
+    "category": "Dashboards"
   },
   {
-    title: "Conversational Operational Interfaces",
-    description: "Natural language layers over your business operations  -  query, act, and route without leaving the conversation.",
-    outcomes: ["Eliminate status meetings", "Instant operational queries", "Agent-driven escalation"],
-    category: "Interface",
+    "title": "Conversational Workspaces",
+    "description": "Ask questions of connected company information and move work through defined review paths.",
+    "outcomes": [
+      "Company context in the workflow",
+      "Connected information retrieval",
+      "Defined next steps"
+    ],
+    "category": "Interface"
   },
   {
-    title: "Research Systems",
-    description: "Research workflows that combine your internal knowledge, trusted external sources, and specialist tools into repeatable analysis.",
-    outcomes: ["Faster research cycles", "Source-aware analysis", "Reusable research methods"],
-    category: "Research",
+    "title": "Research Systems",
+    "description": "Turn your research method and trusted sources into a workflow your team can repeat across briefs.",
+    "outcomes": [
+      "Reusable research procedures",
+      "Source context for review",
+      "Consistent brief preparation"
+    ],
+    "category": "Research"
   },
   {
-    title: "Reporting Systems",
-    description: "Reporting systems that turn operational data and firm knowledge into clear updates for clients, partners, and leadership.",
-    outcomes: ["Consistent reporting", "Automated narratives", "Client-ready outputs"],
-    category: "Reporting",
+    "title": "Reporting Systems",
+    "description": "Bring data and firm knowledge into reports shaped by your formats and delivery standards.",
+    "outcomes": [
+      "Repeatable report preparation",
+      "Consistent reporting formats",
+      "Human review before delivery"
+    ],
+    "category": "Reporting"
   },
   {
-    title: "Intelligent System Setup",
-    description: "Connect company knowledge, data, and approved tools into a practical system, with the instructions, skills, and review paths needed for dependable work.",
-    outcomes: ["Decision-rights mapping", "Work allocation", "Escalation design"],
-    category: "Workflow",
+    "title": "Intelligent System Setup",
+    "description": "Build the instructions, tools, interface, and review paths around one defined business workflow.",
+    "outcomes": [
+      "A scoped working system",
+      "Role and permission mapping",
+      "Clear review points"
+    ],
+    "category": "Workflow"
   },
   {
-    title: "Knowledge Systems",
-    description: "A structured company knowledge layer that keeps decisions, standards, processes, and institutional memory available to the systems doing the work.",
-    outcomes: ["Organized firm knowledge", "Current standards", "Shared institutional memory"],
-    category: "Knowledge",
+    "title": "Company Knowledge Systems",
+    "description": "Make your methods, decisions, and previous work accessible to the people and systems that need them.",
+    "outcomes": [
+      "Organized source material",
+      "Reusable working standards",
+      "Shared institutional context"
+    ],
+    "category": "Knowledge"
   },
   {
-    title: "AI-Enabled Work Allocation Systems",
-    description: "Intelligent project coordination that tracks, routes, and escalates delivery milestones via AI agents.",
-    outcomes: ["Automated status tracking", "Blocker surface agents", "Client update automation"],
-    category: "Delivery",
+    "title": "Delivery Coordination",
+    "description": "Connect project context, milestones, and handoffs so the next action and responsible owner are visible.",
+    "outcomes": [
+      "Delivery status in context",
+      "Visible blockers and owners",
+      "Structured client updates"
+    ],
+    "category": "Delivery"
   },
   {
-    title: "MCP Tooling & Agent Infrastructure",
-    description: "Low-level infrastructure for AI agent communication, context sharing, and tool access.",
-    outcomes: ["Production-grade MCP servers", "ACP coordination layers", "Custom API bridges"],
-    category: "Infrastructure",
+    "title": "Tool Integrations",
+    "description": "Connect approved data and actions through APIs and MCP, with access matched to the workflow.",
+    "outcomes": [
+      "Purposeful tool access",
+      "Clear integration boundaries",
+      "Defined error handling"
+    ],
+    "category": "Infrastructure"
   },
   {
-    title: "Operational AI Command Centers",
-    description: "Centralized dashboards that surface operational intelligence across every workflow, team, and system.",
-    outcomes: ["Cross-tool visibility", "AI alert systems", "Executive operational layer"],
-    category: "Command Center",
+    "title": "Operational Workspaces",
+    "description": "Give leadership a shared view of the work, exceptions, and information that need attention.",
+    "outcomes": [
+      "Cross-tool context",
+      "Workflow status",
+      "Visible review queues"
+    ],
+    "category": "Operations"
   },
   {
-    title: "AI Workflow Automation",
-    description: "Replace manual operational work with AI-driven automation that learns and adapts over time.",
-    outcomes: ["Eliminate manual handoffs", "Adaptive workflow logic", "Time-to-execution reduction"],
-    category: "Automation",
+    "title": "Repeatable AI Workflows",
+    "description": "Structure recurring preparation and coordination around your procedures and approval requirements.",
+    "outcomes": [
+      "Reusable procedures",
+      "Defined handoff paths",
+      "Exception handling"
+    ],
+    "category": "Automation"
   },
   {
-    title: "Intelligent Systems Audit & Roadmap",
-    description: "Map your knowledge, data, tools, and workflows to identify where dashboards, research, reporting, or decision support will be most useful.",
-    outcomes: ["Knowledge and workflow audit", "System architecture", "Implementation roadmap"],
-    category: "Consulting",
+    "title": "System Audit and Roadmap",
+    "description": "Identify where your sources and workflows support a useful first system, then define the scope and acceptance criteria.",
+    "outcomes": [
+      "Knowledge and workflow map",
+      "Prioritized starting point",
+      "Implementation scope"
+    ],
+    "category": "Consulting"
   },
   {
-    title: "AI Memory & Context Systems",
-    description: "Persistent memory infrastructure that gives AI agents long-term context about your business, team, and operations.",
-    outcomes: ["Cross-session memory", "Team knowledge persistence", "Contextual agent intelligence"],
-    category: "Memory",
-  },
+    "title": "Memory and Context Systems",
+    "description": "Carry relevant project and company context forward with clear rules for what is retained and how it is used.",
+    "outcomes": [
+      "Project context continuity",
+      "Knowledge retention rules",
+      "Reviewable updates"
+    ],
+    "category": "Memory"
+  }
 ]

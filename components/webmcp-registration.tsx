@@ -82,11 +82,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'open-organization-booking',
-        description: 'Show the contact section and return the Intelligent Systems OS link.',
+        description: 'Show the Lite learning offer section and return its Whop link.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'The contact section includes the link to Intelligent Systems OS.' }
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'The section links to Intelligent Systems Lite, a learning offer. Custom implementation is a separate engagement.' }
         },
       },
       {
@@ -100,11 +100,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'start-organization-conversation',
-        description: 'Show the contact section for getting started with an Intelligent System.',
+        description: 'Show the section for learning to build agent harnesses with Intelligent Systems Lite.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: `${window.location.origin}/#contact`, bookingUrl: COMPANY_BRAIN_URL, message: 'Visit the contact section to get started with Intelligent Systems OS.' }
+          return { url: `${window.location.origin}/#contact`, bookingUrl: COMPANY_BRAIN_URL, message: 'Visit the section to explore the Lite learning offer. Custom implementation is separate.' }
         },
       },
     ]

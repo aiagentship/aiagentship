@@ -1,11 +1,11 @@
-import { SITE_CTA_URL } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_DESCRIPTION } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
 const content = `# AI Agentship - For Agents
 
 ## Identity
 
-AI Agentship builds Intelligent Systems for firms that sell expertise. We connect company knowledge, data, and tools into dashboards, research, reporting, and decision-support workspaces.
+${SITE_DESCRIPTION}
 
 ## Who we help
 
@@ -23,6 +23,10 @@ Firms that want to make their expertise easier to find, apply, and scale across 
 
 AI harness engineering, MCP tools, reusable skills, memory, permissions, human review, and evaluations support the systems we build. They are implementation foundations, not the primary offering.
 
+## Getting started
+
+Intelligent Systems Lite is a learning offer for operators who want to build agent harnesses themselves. Custom implementations are separate engagements for internal team workflows, client delivery, or embedded products.
+
 ## Public resources
 
 - Website: https://www.aiagentship.com/
@@ -32,7 +36,7 @@ AI harness engineering, MCP tools, reusable skills, memory, permissions, human r
 - WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
 - API catalog: https://www.aiagentship.com/.well-known/api-catalog
 - Auth information: https://www.aiagentship.com/auth.md
-- Intelligent Systems OS: ${SITE_CTA_URL}
+- Intelligent Systems Lite: ${SITE_CTA_URL}
 
 ## Authorization and credentials
 

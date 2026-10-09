@@ -4,48 +4,47 @@ import { SITE_CTA_URL } from '@/lib/site-content'
 
 const PRICING_TIERS = [
   {
-    name: "Internal Intelligent System",
-    layer: "INTERNAL | Your team",
-    description: "For firms that want their teams to find knowledge faster, make better decisions, and run repeatable internal research and reporting.",
-    features: [
-      "Knowledge and data audit",
-      "Dashboard or research workspace",
-      "Connected tools and source material",
-      "Repeatable reporting workflows",
-      "Workspace setup included",
+    "name": "Internal Intelligent System",
+    "layer": "For your team",
+    "description": "Make your firm’s knowledge usable in the work your people do every day.",
+    "features": [
+      "A defined research or reporting workflow",
+      "Structured company knowledge and sources",
+      "Connected tools and an internal workspace",
+      "Evaluation and human review paths",
+      "Documentation and agreed handoff"
     ],
-    cta: "Get your free Intelligent Systems OS",
-    highlighted: false,
+    "cta": "Explore Intelligent Systems Lite",
+    "highlighted": false
   },
   {
-    name: "External Intelligent System",
-    layer: "EXTERNAL | Your clients",
-    description: "For firms that want to turn their knowledge into client-facing research, reporting, and service experiences.",
-    features: [
-      "Client-facing research or reporting",
-      "Approved company knowledge and data",
-      "Source-aware outputs and workflows",
-      "Review and approval paths",
-      "Workspace setup included",
+    "name": "External Intelligent System",
+    "layer": "For your clients",
+    "description": "Turn your methods into a consistent research, reporting, or advisory experience for clients.",
+    "features": [
+      "A client-facing research or reporting workflow",
+      "Your knowledge and delivery standards",
+      "Source context for reviewing outputs",
+      "Access boundaries and approval paths",
+      "Documentation and agreed handoff"
     ],
-    cta: "Get your free Intelligent Systems OS",
-    highlighted: true,
+    "cta": "Explore Intelligent Systems Lite",
+    "highlighted": true
   },
   {
-    name: "Embedded Intelligent System",
-    layer: "EMBEDDED | Your product",
-    description: "For firms building a proprietary research, reporting, or decision product around their own knowledge, data, and tools.",
-    features: [
-      "Custom research, reporting, or decision product",
+    "name": "Embedded Intelligent System",
+    "layer": "For your product",
+    "description": "Build a proprietary intelligence layer into a product your customers use.",
+    "features": [
+      "Custom interface and intelligence workflows",
       "Proprietary knowledge and data architecture",
-      "Custom workflows, interfaces, and integrations",
-      "Built for your infrastructure and clients",
-      "Custom scope, starting at $50k",
-      "Workspace setup and handoff",
+      "Integrations matched to the product",
+      "Evaluation, review, and access controls",
+      "Engagements starting at $50k"
     ],
-    cta: "Get your free Intelligent Systems OS",
-    highlighted: false,
-  },
+    "cta": "Explore Intelligent Systems Lite",
+    "highlighted": false
+  }
 ]
 
 export function PricingSection() {
@@ -58,14 +57,15 @@ export function PricingSection() {
             Intelligent Systems
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            The right system for how your firm delivers expertise
+            Choose where your expertise should go further.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Choose the system that matches where your expertise needs to scale. Each offer connects your knowledge, data, and tools into a practical workspace for better research, reporting, and decisions.
+            Three custom implementation paths. Choose by who uses the output: your team, your clients, or your product’s customers.
           </p>
         </div>
 
-        {/* Pricing cards */}
+        <div className="glass-inset max-w-6xl mx-auto p-5 mb-6"><p className="text-sm font-semibold">Build it yourself or commission a system.</p><p className="text-sm text-muted-foreground mt-2">Lite teaches the foundations. These system types describe custom work; Lite access does not include a custom implementation.</p></div>
+        {/* Implementation paths */}
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {PRICING_TIERS.map((tier, i) => (
             <div
@@ -77,7 +77,7 @@ export function PricingSection() {
                 {tier.highlighted && (
                   <div className="glass-inset inline-flex items-center gap-1.5 border border-hairline rounded-full px-2 py-1 mb-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-foreground" />
-                    <span className="text-xs font-mono text-foreground">Most Popular</span>
+                    <span className="text-xs font-mono text-foreground">Client delivery</span>
                   </div>
                 )}
                 <h3 className="text-lg font-semibold text-accent">{tier.name}</h3>
@@ -130,8 +130,9 @@ export function PricingSection() {
         {/* Footer note */}
         <div className="mt-12 text-center">
           <p className="text-sm text-muted-foreground">
-            You are not buying another prompt. You are getting a working AI worker, the workspace around it, and a foundation that can grow as your team adds more workflows.
+            Custom implementations are scoped separately. The Lite buttons open the learning offer on Whop.
           </p>
+          <a href="https://linkedin.com/company/aiagentship" target="_blank" rel="noopener noreferrer" className="glass-button mt-5">Connect with AI Agentship on LinkedIn</a>
         </div>
       </div>
     </section>

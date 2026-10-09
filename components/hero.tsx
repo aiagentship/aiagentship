@@ -12,19 +12,20 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />AI Agentship · Intelligent Systems</div>
-          <h1 className="hero-title">Intelligent systems for firms that sell expertise</h1>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Intelligent Systems for expertise-led firms</div>
+          <h1 className="hero-title">Your expertise.<br />Built to scale.</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
-            We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. Turn your decisions, processes, standards, and memory into the context your AI agents need to support real work.
+            Your clients choose you for your judgment. We build Intelligent Systems that bring your firm&apos;s knowledge, research, and reporting into repeatable workflows, so your team can deliver more of the work clients value.
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              Get your free Intelligent Systems OS<ArrowUpRight size={17} aria-hidden="true" />
+              Explore Intelligent Systems Lite<ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href="#services" className="glass-button">Explore the systems</a>
+            <a href="#pricing" className="glass-button">Find your system</a>
           </div>
+          <p className="text-sm text-muted-foreground">Lite is for learning to build. Explore the systems below for custom implementation.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
-            {[{ icon: Database, name: 'Knowledge', detail: 'Your foundation' }, { icon: Search, name: 'Research', detail: 'Your advantage' }, { icon: FileText, name: 'Reporting', detail: 'Your expertise' }].map(({ icon: Icon, name, detail }) => (
+            {[{ icon: Database, name: 'Knowledge', detail: 'Make it usable' }, { icon: Search, name: 'Research', detail: 'Make it repeatable' }, { icon: FileText, name: 'Reporting', detail: 'Make it reviewable' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">
                 <Icon className="text-accent mb-3" size={18} aria-hidden="true" />
                 <p className="text-sm font-semibold">{name}</p>

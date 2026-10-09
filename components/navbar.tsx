@@ -40,14 +40,14 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-3 h-[72px] px-5 sm:px-6">
           <Link href="/" aria-label="AI Agentship home" className="flex items-center gap-3 shrink-0">
             <img src="/logo.png" alt="" width={30} height={30} className="rounded-full" />
-            <span className="text-sm sm:text-base font-semibold tracking-tight">Intelligent Systems</span>
+            <span className="text-sm sm:text-base font-semibold tracking-tight">AI Agentship</span>
           </Link>
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {navLinks.map(link => <a key={link.href} href={link.href} className="nav-link">{link.label}</a>)}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary hidden sm:inline-flex" aria-label="Get your free Intelligent Systems OS">
-              Get free OS<ArrowUpRight size={15} aria-hidden="true" />
+            <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary hidden sm:inline-flex" aria-label="Explore Intelligent Systems Lite">
+              Explore Lite<ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen(open => !open)} aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="mobile-navigation">
               {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
@@ -56,7 +56,7 @@ export function Navbar() {
         </div>
         {mobileOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="glass-mobile-menu lg:hidden flex flex-col gap-1">
           {navLinks.map(link => <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="nav-link">{link.label}</a>)}
-          <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary" onClick={() => setMobileOpen(false)}>Get your free Intelligent Systems OS</a>
+          <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary" onClick={() => setMobileOpen(false)}>Explore Intelligent Systems Lite</a>
         </nav>}
       </div>
     </header>

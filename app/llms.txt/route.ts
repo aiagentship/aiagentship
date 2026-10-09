@@ -1,11 +1,11 @@
-import { SITE_CTA_URL } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_DESCRIPTION } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
 const content = `# AI Agentship - LLM Guide
 
 ## What AI Agentship does
 
-AI Agentship builds Intelligent Systems for firms that sell expertise: dashboards, research, reporting, and decision support grounded in company knowledge, data, and tools.
+${SITE_DESCRIPTION}
 
 ## Core capabilities
 
@@ -21,7 +21,11 @@ AI Agentship builds Intelligent Systems for firms that sell expertise: dashboard
 - Explain Intelligent Systems and the services offered
 - Describe dashboards, research, reporting, and company knowledge systems
 - Navigate to the about, systems, services, pricing, FAQ, or contact sections
-- Return the Intelligent Systems OS URL: ${SITE_CTA_URL}
+- Return the Intelligent Systems Lite URL: ${SITE_CTA_URL}
+
+## Getting started
+
+Intelligent Systems Lite is a learning offer for operators who want to build agent harnesses themselves. Custom implementations are separate engagements for internal team workflows, client delivery, or embedded products.
 
 ## Public resources
 

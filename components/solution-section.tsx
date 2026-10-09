@@ -6,21 +6,21 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    title: "BRAIN → Company knowledge",
-    description: "Structured, current access to your policies, edge cases, and institutional knowledge - so every session does not start from zero.",
+    "title": "Knowledge your team can apply",
+    "description": "Organize methods, policies, source material, and previous work into context the system can retrieve and use."
   },
   {
-    title: "TOOLS → Designed integrations",
-    description: "MCP integrations and APIs designed around useful granularity, safe actions, clear errors, and the work your business actually needs done.",
+    "title": "Tools connected to a purpose",
+    "description": "Choose integrations around the work to be done, with clear permissions, useful outputs, and defined failure paths."
   },
   {
-    title: "SKILLS → Reusable procedures",
-    description: "Reusable procedures the model can draw on, so capability compounds instead of every task being solved from scratch.",
+    "title": "Methods that travel across projects",
+    "description": "Make your research and reporting procedures reusable so the next engagement benefits from what your firm already knows."
   },
   {
-    title: "EVALS → Proof it works",
-    description: "A measurable way to know what the model decided, where it fails, and whether each change actually improves the system.",
-  },
+    "title": "Quality you can evaluate",
+    "description": "Define representative tasks and review criteria. Test the output, inspect exceptions, and improve the workflow before extending it."
+  }
 ]
 
 export function SolutionSection() {
@@ -32,13 +32,13 @@ export function SolutionSection() {
           <div className="flex flex-col gap-8">
             <div>
               <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-                The Solution
+                The system
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Knowledge + Data + Tools = Better Expertise Systems
+                From institutional knowledge to consistent delivery.
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                Your firm already has the raw material: company knowledge, operational data, specialist tools, and the judgment of your team. We connect those pieces into systems that support research, reporting, and decisions with clear sources and repeatable workflows.
+                Bring your sources, standards, and tools into one working system. Research becomes easier to repeat. Reports become easier to prepare and review. Your team keeps the context it needs to make informed decisions.
               </p>
             </div>
 
@@ -65,7 +65,7 @@ export function SolutionSection() {
               href={SITE_CTA_URL} data-cta="primary"
               className="glass-button glass-button--primary"
             >
-              Get your free Intelligent Systems OS
+              Explore Intelligent Systems Lite
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -119,10 +119,10 @@ export function SolutionSection() {
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Reliable execution",
-                    "Compounding capability",
-                    "Model portability",
-                    "Auditable operations",
+                    "Repeatable workflows",
+                    "Reusable methods",
+                    "Connected sources",
+                    "Defined review paths",
                   ].map((output) => (
                     <div
                       key={output}
