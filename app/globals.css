@@ -5,33 +5,35 @@
 
 :root {
   /* AI Agentship  -  terracotta, stone, and clean paper */
-  --background: #f4f3ee;
+  --background: #f1eee8;
   --foreground: #1f1d1a;
-  --card: #ffffff;
+  --card: rgba(255, 255, 255, 0.54);
   --card-foreground: #1f1d1a;
-  --popover: #ffffff;
+  --popover: rgba(255, 255, 255, 0.78);
   --popover-foreground: #1f1d1a;
   --primary: #c15f3c;
   --primary-foreground: #ffffff;
-  --secondary: #b1ada1;
+  --secondary: rgba(177, 173, 161, 0.46);
   --secondary-foreground: #1f1d1a;
-  --muted: #e8e6df;
+  --muted: rgba(232, 230, 223, 0.62);
   --muted-foreground: #68655e;
   --accent: #c15f3c;
   --accent-foreground: #ffffff;
   --destructive: #a94731;
   --destructive-foreground: #ffffff;
-  --border: #d8d5cc;
-  --input: #e8e6df;
+  --border: rgba(255, 255, 255, 0.72);
+  --input: rgba(255, 255, 255, 0.48);
   --ring: #c15f3c;
   --radius: 0.375rem;
 
   /* Custom tokens */
-  --surface: #e8e6df;
-  --surface-hover: #d9d6cc;
-  --hairline: #d8d5cc;
+  --surface: rgba(255, 255, 255, 0.42);
+  --surface-hover: rgba(255, 255, 255, 0.66);
+  --hairline: rgba(255, 255, 255, 0.72);
   --text-dim: #77736a;
   --text-subtle: #9a968c;
+  --glass-shadow: 0 20px 70px rgba(89, 65, 48, 0.12);
+  --glass-blur: 18px;
 }
 
 @theme inline {
@@ -87,11 +89,48 @@
   }
   html {
     scroll-behavior: smooth;
+    background: #f1eee8;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply text-foreground font-sans antialiased;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(193, 95, 60, 0.18), transparent 28rem),
+      radial-gradient(circle at 88% 30%, rgba(177, 173, 161, 0.28), transparent 32rem),
+      radial-gradient(circle at 50% 90%, rgba(255, 255, 255, 0.78), transparent 30rem),
+      #f1eee8;
   }
 }
+
+@layer components {
+  .bg-card,
+  .bg-surface,
+  .bg-background,
+  .bg-muted {
+    background-color: color-mix(in srgb, var(--card) 78%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .border-hairline,
+  .border-border {
+    border-color: rgba(255, 255, 255, 0.72);
+  }
+
+  nav {
+    background: rgba(255, 255, 255, 0.42);
+    border-color: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    backdrop-filter: blur(20px) saturate(135%);
+    box-shadow: 0 12px 36px rgba(89, 65, 48, 0.08);
+  }
+
+  section > .relative.z-10,
+  section > .relative.z-20 {
+    isolation: isolate;
+  }
+}
+
 
 @keyframes marquee {
   from { transform: translateX(0); }
