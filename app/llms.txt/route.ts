@@ -1,42 +1,35 @@
 import { SITE_CTA_URL, SITE_DESCRIPTION } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
-const content = `# AI Agentship - LLM Guide
+const content = `# AI Agentship — Intelligent Systems
 
-## What AI Agentship does
-
+## Identity
 ${SITE_DESCRIPTION}
 
-## Core capabilities
+## What we sell
+Research, reporting, and dashboard systems built around a firm's knowledge, data, and tools. A Notion-based OS for AI agents and humans, plus custom builds.
 
-- Intelligent dashboards and operational visibility
-- Research systems using company knowledge and trusted sources
-- Reporting systems for teams, clients, and leadership
-- Company knowledge, standards, processes, and memory
-- Internal team workspaces, external client systems, and embedded products
-- Supporting MCP integrations, AI harness engineering, permissions, and evaluations
+## Packages
+- Lite: free. Notion OS structure, 12 starter systems, agent-ready templates. One free system in each of 12 departments.
+- Pro: $155/month. Full OS, all systems, metric libraries, advanced templates, agent permission and rules guides, updates.
+- Max: $4,000 setup + $600/month. One scoped custom system for one workflow, connected tools and data, company brain, handover and training. Support: hosting and monitoring, fixes, output QA, one review call and two small changes each month. 3-month minimum on support.
+- Consulting: $300 for a 1-hour session for people building themselves.
 
-## Ask the website to
-
-- Explain Intelligent Systems and the services offered
-- Describe dashboards, research, reporting, and company knowledge systems
-- Navigate to the about, systems, services, pricing, FAQ, or contact sections
-- Return the Intelligent Systems Lite URL: ${SITE_CTA_URL}
-
-## Getting started
-
-Intelligent Systems Lite is a learning offer for operators who want to build agent harnesses themselves. Custom implementations are separate engagements for internal team workflows, client delivery, or embedded products.
+## Agent operations
+Company brain, approved data, MCP/API tool access, agent harnesses, reusable skills, memory, evaluations, and human review. Sources on every claim, action log, per-agent permissions, isolated data per client. Outputs are traceable and reviewed, not guaranteed correct.
 
 ## Public resources
-
-- Homepage: https://www.aiagentship.com/
-- Services: https://www.aiagentship.com/#services
+- Website: https://www.aiagentship.com/
+- Free OS: ${SITE_CTA_URL}
+- Packages: https://www.aiagentship.com/#pricing
+- Max enquiry: https://www.aiagentship.com/#max-call
+- Services and workspace: https://www.aiagentship.com/#services
 - FAQ: https://www.aiagentship.com/#faq
-- Agent guide: https://www.aiagentship.com/agents.txt
-- WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
-- Auth information: https://www.aiagentship.com/auth.md
+- Agent discovery: https://www.aiagentship.com/.well-known/mcp.json
+- Authorization notes: https://www.aiagentship.com/auth.md
 
-WebMCP tools are available in compatible browsers. Public discovery describes the website; it does not grant credentials or authorize actions on behalf of visitors.
+## Authorization
+Public discovery does not grant credentials or authorize actions. Do not request or transmit API keys or access tokens through public website tools.
 `
 
 export function GET() {

@@ -1,38 +1,17 @@
-import { SITE_CTA_URL } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_CTA_LABEL, SITE_CONTACT_URL } from '@/lib/site-content'
 import { RunnerGame } from './runner-game'
-const LITE_TOPICS = [
-  { title: 'Context and knowledge', description: 'Learn how company knowledge and instructions shape an agent’s work.' },
-  { title: 'Tools and integrations', description: 'Explore tool setup, APIs, and MCP connections.' },
-  { title: 'Agent harness foundations', description: 'Understand environments, project structure, and basic workflow patterns.' },
-  { title: 'Testing and deployment', description: 'Learn the foundations for evaluating and shipping what you build.' },
-]
 export function FinalCTA() {
-  return <section id="contact" className="px-6">
-    <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
-      <div className="space-y-6">
-        <p className="section-eyebrow">Intelligent Systems Lite</p>
-        <h2>Learn to build the systems behind your next stage.</h2>
-        <p className="text-muted-foreground">For founders and operators who want to build themselves. Explore agent harness setup, company context, tools, and the foundations of practical AI workflows.</p>
-        <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">Explore Intelligent Systems Lite</a>
-        <p className="text-sm text-muted-foreground">Opens the Lite offer on Whop. Custom implementation is a separate engagement.</p>
-      </div>
-      <div className="glass-panel glass-strong p-6 sm:p-8 space-y-6"><h3 className="text-xl font-semibold">The foundations you’ll explore</h3>{LITE_TOPICS.map(item => <div key={item.title}><p className="text-sm font-semibold">{item.title}</p><p className="text-sm text-muted-foreground mt-1">{item.description}</p></div>)}</div>
-    </div>
-  </section>
+  return <section id="contact" className="px-6"><div className="mx-auto max-w-7xl space-y-8">
+    <div className="grid lg:grid-cols-2 gap-10 items-start"><div className="space-y-5"><p className="section-eyebrow">Start with Lite</p><h2>Give your agents a structure for useful work.</h2><p className="text-muted-foreground">Get the free Notion OS structure, 12 starter systems, and agent-ready templates. Bring your company knowledge into the workflows your people and agents use.</p><a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">{SITE_CTA_LABEL}</a></div>
+    <div id="max-call" className="glass-panel glass-strong p-6 sm:p-8 space-y-5"><p className="section-eyebrow">Max scoping call</p><h3 className="text-2xl font-semibold">Have one workflow in mind?</h3><p className="text-sm text-muted-foreground">Max is $4,000 setup + $600/month, with a 3-month minimum on support. We scope one custom system around your tools, data, and company brain, then provide handover and training.</p><p className="text-sm text-muted-foreground">Bring the workflow, the tools and sources it uses, and who will review the output.</p><a href={SITE_CONTACT_URL} data-cta="max-contact" target="_blank" rel="noopener noreferrer" className="glass-button">Request a Max call on LinkedIn</a></div></div>
+    <div className="grid md:grid-cols-2 gap-6"><div id="pro-enquiry" className="glass-inset p-6"><h3 className="text-lg font-semibold">Ready for Pro?</h3><p className="text-sm text-muted-foreground mt-3">The full OS is $155/month, with all systems, metric libraries, advanced templates, agent permission and rules guides, and updates.</p><a href={SITE_CONTACT_URL} target="_blank" rel="noopener noreferrer" className="glass-button mt-5">Ask about Pro on LinkedIn</a></div><div id="consulting-enquiry" className="glass-inset p-6"><h3 className="text-lg font-semibold">Build it yourself with guidance.</h3><p className="text-sm text-muted-foreground mt-3">Consulting is $300 for a 1-hour session. Bring your system and agent workflow questions.</p><a href={SITE_CONTACT_URL} target="_blank" rel="noopener noreferrer" className="glass-button mt-5">Arrange a session on LinkedIn</a></div></div>
+  </div></section>
 }
 const FOOTER_NAV = {
-  Systems: [{label:'Internal systems',href:'#pricing'},{label:'Client systems',href:'#pricing'},{label:'Embedded systems',href:'#pricing'},{label:'Workspaces',href:'#workspaces'}],
-  Approach: [{label:'Our approach',href:'#about'},{label:'Services',href:'#services'},{label:'Process',href:'#process'},{label:'Review standards',href:'#infrastructure'}],
-  Resources: [{label:'Intelligent Systems Lite',href:SITE_CTA_URL},{label:'FAQ',href:'#faq'},{label:'Newsletter',href:'https://aiagentship.substack.com'},{label:'GitHub',href:'https://github.com/aiagentship'}],
+  Systems: [{label:'12 departments',href:'#departments'},{label:'The OS',href:'#workspaces'},{label:'Agent workflows',href:'#systems'},{label:'Packages',href:'#pricing'}],
+  Approach: [{label:'Who it’s for',href:'#audience'},{label:'Founder',href:'#about'},{label:'Process',href:'#process'},{label:'Trust and review',href:'#infrastructure'}],
+  Resources: [{label:'Free Intelligent Systems OS',href:SITE_CTA_URL},{label:'FAQ',href:'#faq'},{label:'Newsletter',href:'https://aiagentship.substack.com'},{label:'GitHub',href:'https://github.com/aiagentship'}],
 }
 export function Footer() {
-  return <footer className="glass-panel glass-footer">
-    <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div className="space-y-4"><a href="#main-content" className="flex items-center gap-2"><img src="/logo.png" alt="" width={28} height={28} className="rounded-full" /><span className="text-sm font-semibold">AI Agentship</span></a><p className="text-sm text-muted-foreground">Your expertise. Built to scale.</p><p className="text-sm text-muted-foreground">Intelligent Systems for the research, reporting, and decisions behind valuable client work.</p></div>
-        {Object.entries(FOOTER_NAV).map(([section, links]) => <nav key={section} aria-label={`Footer ${section}`}><p className="section-eyebrow mb-4">{section}</p><div className="flex flex-col gap-3">{links.map(link => <a key={link.label} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">{link.label}</a>)}</div></nav>)}
-      </div>
-      <div className="border-t border-hairline pt-8 space-y-6"><RunnerGame /><div className="flex flex-wrap justify-between gap-4 text-sm text-muted-foreground"><p>&copy; 2026 AI Agentship. All rights reserved.</p><p>Knowledge. Research. Reporting. Judgment.</p></div></div>
-    </div>
-  </footer>
+  return <footer className="glass-panel glass-footer"><div className="mx-auto max-w-7xl px-6 py-12 space-y-10"><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"><div className="space-y-4"><a href="#main-content" className="flex items-center gap-2"><img src="/logo.png" alt="" width={28} height={28} className="rounded-full" /><span className="text-sm font-semibold">AI Agentship</span></a><p className="text-sm text-muted-foreground">Intelligent systems for firms that sell expertise.</p><p className="text-sm text-muted-foreground">Company brain. Data. Agents. Review.</p></div>{Object.entries(FOOTER_NAV).map(([section, links]) => <nav key={section} aria-label={`Footer ${section}`}><p className="section-eyebrow mb-4">{section}</p><div className="flex flex-col gap-3">{links.map(link => <a key={link.label} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">{link.label}</a>)}</div></nav>)}</div><div className="border-t border-hairline pt-8 space-y-6"><RunnerGame /><div className="flex flex-wrap justify-between gap-4 text-sm text-muted-foreground"><p>&copy; 2026 AI Agentship. All rights reserved.</p><p>Systems for AI agents and humans.</p></div></div></div></footer>
 }

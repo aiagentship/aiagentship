@@ -1,5 +1,7 @@
 # AI Agentship copy direction
 
+Historical copy direction. Superseded by hybrid-agent-os.md and the owner's explicit Lite, Pro, Max, and consulting offer brief. The old Lite-learning and $50k assumptions below are not current offer facts.
+
 Audience: owners and operators of firms whose value comes from expertise. Preserve the Intelligent Systems positioning and the existing glass design.
 
 Core message: Your expertise. Built to scale.

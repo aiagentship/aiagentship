@@ -32,6 +32,7 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 })
 
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
+  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(8)
   const first = page.getByRole('button', { name: 'What is an Intelligent System?', exact: true })
   const second = page.getByRole('button', { name: 'Who are Intelligent Systems for?', exact: true })
   await first.focus()
@@ -42,6 +43,17 @@ test('FAQ is keyboard accessible and allows only one open answer', async ({ page
   await page.keyboard.press('Enter')
   await expect(second).toHaveAttribute('aria-expanded', 'true')
   await expect(first).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('Max enquiry is a separate path from the free OS', async ({ page }) => {
+  const lite = page.locator('[data-package="lite"] a')
+  await expect(lite).toHaveAttribute('href', ctaUrl)
+  const max = page.locator('[data-package="max"] a')
+  await expect(max).toHaveAttribute('href', '#max-call')
+  await max.click()
+  await expect(page).toHaveURL(/#max-call$/)
+  await expect(page.locator('#max-call')).toBeVisible()
+  await expect(page.locator('#max-call a')).not.toHaveAttribute('href', ctaUrl)
 })
 
 test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {

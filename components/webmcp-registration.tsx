@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL } from '@/lib/site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL, SITE_PACKAGES } from '@/lib/site-content'
 import { SERVICES } from '@/lib/services'
 
 type WebMcpTool = {
@@ -46,6 +46,8 @@ export function WebMcpRegistration() {
           focus: 'Intelligent Systems',
           summary: SITE_DESCRIPTION,
           capabilities: SITE_CAPABILITIES,
+          packages: SITE_PACKAGES,
+          maxEnquiryUrl: `${window.location.origin}/#max-call`,
           bookingUrl: COMPANY_BRAIN_URL,
         }),
       },
@@ -82,11 +84,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'open-organization-booking',
-        description: 'Show the Lite learning offer section and return its Whop link.',
+        description: 'Show the free Intelligent Systems OS section and return its Whop link.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'The section links to Intelligent Systems Lite, a learning offer. Custom implementation is a separate engagement.' }
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free Lite Notion OS with 12 starter systems. Max enquiry is available at /#max-call.' }
         },
       },
       {
@@ -100,11 +102,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'start-organization-conversation',
-        description: 'Show the section for learning to build agent harnesses with Intelligent Systems Lite.',
+        description: 'Show the Max enquiry section to discuss one scoped custom workflow.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
-          document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: `${window.location.origin}/#contact`, bookingUrl: COMPANY_BRAIN_URL, message: 'Visit the section to explore the Lite learning offer. Custom implementation is separate.' }
+          document.querySelector('#max-call')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return { url: `${window.location.origin}/#max-call`, bookingUrl: `${window.location.origin}/#max-call`, message: 'Discuss a Max system for one scoped workflow. The page shows the contact route.' }
         },
       },
     ]

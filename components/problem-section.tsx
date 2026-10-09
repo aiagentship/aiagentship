@@ -1,15 +1,14 @@
-const PAIN_POINTS = [
-  { title: 'Knowledge stays with individuals', detail: 'Important context lives in inboxes, documents, and the people who remember the last project.' },
-  { title: 'Research starts over', detail: 'Your team searches, checks, and assembles similar information for every new brief.' },
-  { title: 'Reporting absorbs attention', detail: 'Experienced people spend time collecting updates and formatting work that follows a familiar pattern.' },
-  { title: 'Quality depends on who is available', detail: 'Your methods exist, but applying them consistently still relies on individual oversight.' },
+import { SITE_CTA_URL, SITE_CTA_LABEL } from '@/lib/site-content'
+const GAPS = [
+  { title: 'Knowledge is scattered', detail: 'Methods, client context, and previous work live across people, documents, and tools. Agents need that context before they can do useful work.' },
+  { title: 'Dashboards are hard to trust', detail: 'A number without its source or definition creates another checking task. Your team needs to see where the data came from.' },
+  { title: 'Research starts from zero', detail: 'Every brief repeats the search, collection, and synthesis. The firm’s research method needs to carry into the next project.' },
+  { title: 'Reports are rebuilt by hand', detail: 'Experienced people chase updates, copy numbers, and format reports. Agents can prepare that work for review when the workflow is defined.' },
 ]
 export function ProblemSection() {
-  return <section id="expertise-gap" className="px-6">
-    <div className="mx-auto max-w-7xl">
-      <div className="max-w-2xl mb-12"><p className="section-eyebrow mb-4">The opportunity</p><h2>Your best people should spend more time on your best work.</h2><p className="mt-5 text-muted-foreground">When delivery depends on searching, rebuilding, and chasing context, expertise becomes harder to scale. A well-designed system makes the preparation repeatable and gives your specialists more room for judgment.</p></div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{PAIN_POINTS.map(item => <article key={item.title} className="glass-panel glass-interactive p-6"><h3 className="text-lg font-semibold">{item.title}</h3><p className="text-sm text-muted-foreground mt-3">{item.detail}</p></article>)}</div>
-      <div className="glass-panel p-6 sm:p-8 mt-8"><p className="text-lg font-semibold">The opportunity is in the workflow.</p><p className="text-muted-foreground mt-3 max-w-3xl">Connect approved knowledge, useful tools, repeatable methods, and human review. Then evaluate the result against the standard your clients already expect.</p></div>
-    </div>
-  </section>
+  return <section id="expertise-gap" className="px-6"><div className="mx-auto max-w-7xl">
+    <div className="max-w-2xl mb-12"><p className="section-eyebrow mb-4">The gap</p><h2>Your expertise is valuable. Your systems should make it easier to use.</h2><p className="mt-5 text-muted-foreground">Firms that sell expertise run on decisions, research, standards, and client knowledge. When those assets sit outside the workflow, people repeat the preparation and agents work with incomplete context.</p></div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{GAPS.map(item => <article key={item.title} className="glass-panel glass-interactive p-6"><h3 className="text-lg font-semibold">{item.title}</h3><p className="text-sm text-muted-foreground mt-3">{item.detail}</p></article>)}</div>
+    <div className="mt-8"><a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">{SITE_CTA_LABEL}</a></div>
+  </div></section>
 }
