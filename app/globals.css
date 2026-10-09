@@ -105,16 +105,44 @@
   .bg-card,
   .bg-surface,
   .bg-background,
-  .bg-muted {
-    background-color: color-mix(in srgb, var(--card) 78%, transparent);
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(125%);
-    backdrop-filter: blur(var(--glass-blur)) saturate(125%);
+  .bg-muted,
+  .bg-white,
+  .bg-white\/5,
+  .bg-white\/10,
+  .bg-white\/20,
+  .bg-white\/40,
+  .bg-white\/50,
+  .bg-white\/80,
+  .bg-background\/90,
+  .bg-background\/95 {
+    background-color: color-mix(in srgb, var(--card) 58%, transparent) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(135%);
+    backdrop-filter: blur(var(--glass-blur)) saturate(135%);
     box-shadow: var(--glass-shadow);
   }
 
+  main > section,
+  footer {
+    background-color: transparent !important;
+  }
+
+  .bg-accent,
+  .bg-primary {
+    box-shadow: 0 12px 30px rgba(193, 95, 60, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
   .border-hairline,
-  .border-border {
-    border-color: rgba(255, 255, 255, 0.72);
+  .border-border,
+  .border-white\/10,
+  .border-white\/20 {
+    border-color: rgba(255, 255, 255, 0.72) !important;
+  }
+
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: var(--glass-shadow);
   }
 
   nav {
