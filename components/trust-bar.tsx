@@ -23,7 +23,7 @@ const TRUST_ITEMS = [
 
 export function TrustBar() {
   return (
-    <section className="border-y border-hairline overflow-hidden py-4 bg-surface/30">
+    <section className="glass-panel trust-strip">
       <div className="flex animate-[marquee_40s_linear_infinite] whitespace-nowrap gap-0 w-max">
         {TRUST_ITEMS.map((item, i) => (
           <div key={i} className="flex items-center gap-6 px-6">

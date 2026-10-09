@@ -39,7 +39,7 @@ export function AboutSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <div className="flex flex-col gap-6">
             <div>
-              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+              <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-4">
                 Who I Am
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -53,33 +53,33 @@ export function AboutSection() {
               That&apos;s what turns scattered information into <span className="text-foreground font-medium">useful operating systems</span> for research, reporting, and decision-making. I built this for my own company first. Now I build it into yours so expertise becomes easier to find, apply, and scale.
             </p>
             <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-hairline">
-              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
+              <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground">Who I Work With</p>
               <div className="space-y-2">
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Firms turning expertise into scalable client delivery</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams whose automations break from hallucinations and drift</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Founders burning tokens on unreliable, ungrounded AI</p>
-                <p className="text-xs text-muted-foreground"><span className="text-foreground">→</span> Teams ready to make their knowledge easier to use</p>
+                <p className="text-sm text-muted-foreground"><span className="text-foreground">→</span> Firms turning expertise into scalable client delivery</p>
+                <p className="text-sm text-muted-foreground"><span className="text-foreground">→</span> Teams whose automations break from hallucinations and drift</p>
+                <p className="text-sm text-muted-foreground"><span className="text-foreground">→</span> Founders burning tokens on unreliable, ungrounded AI</p>
+                <p className="text-sm text-muted-foreground"><span className="text-foreground">→</span> Teams ready to make their knowledge easier to use</p>
               </div>
             </div>
           </div>
 
           {/* Partner principles */}
           <div className="flex flex-col gap-4">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-2">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-2">
               Partnership Principles
             </p>
             {PARTNER_PRINCIPLES.map((principle, i) => (
               <div
                 key={i}
-                className="border border-hairline rounded-sm p-5 bg-card hover:bg-surface transition-colors"
+                className="glass-panel glass-interactive border border-hairline  p-5  hover:bg-surface transition-colors"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-6 h-6 border border-foreground/30 rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <div className="w-6 h-6 border border-foreground/30 rounded-2xl flex items-center justify-center flex-shrink-0 mt-0.5">
                     <span className="text-xs font-mono text-foreground/60">{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-accent">{principle.title}</p>
-                    <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{principle.description}</p>
+                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{principle.description}</p>
                   </div>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export function AboutSection() {
         {/* Workspace types */}
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground">
               What We Build
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
@@ -105,11 +105,11 @@ export function AboutSection() {
             {WORKSPACE_TYPES.map((ws, i) => (
               <div
                 key={i}
-                className="border border-hairline rounded-sm bg-card hover:bg-surface transition-colors flex flex-col"
+                className="glass-panel glass-interactive border border-hairline   hover:bg-surface transition-colors flex flex-col"
               >
                 <div className="p-5 flex flex-col gap-4 flex-1">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 border border-foreground/30 rounded-sm flex items-center justify-center">
+                    <div className="w-8 h-8 border border-foreground/30 rounded-2xl flex items-center justify-center">
                       {i === 0 && (
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                           <rect x="2" y="2" width="12" height="12" rx="1" stroke="currentColor" strokeWidth="1.2" className="text-foreground/60" />
@@ -130,14 +130,14 @@ export function AboutSection() {
                     </div>
                     <h4 className="text-sm font-semibold text-accent">{ws.name}</h4>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed flex-1">{ws.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">{ws.description}</p>
                 </div>
                 <div className="border-t border-hairline px-5 py-4 bg-surface/50">
                   <div className="flex flex-wrap gap-2">
                     {ws.features.map((feature) => (
                       <span
                         key={feature}
-                        className="text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-[2px] px-2 py-1"
+                        className="glass-chip text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-full px-2 py-1"
                       >
                         {feature}
                       </span>
@@ -150,9 +150,9 @@ export function AboutSection() {
         </div>
 
         {/* Why agentic operations */}
-        <div className="border border-hairline rounded-sm bg-card p-8 sm:p-10">
+        <div className="glass-panel glass-interactive border border-hairline   p-8 sm:p-10">
           <div className="max-w-3xl mx-auto text-center flex flex-col gap-6">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground">
               The Thesis
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
@@ -169,7 +169,7 @@ export function AboutSection() {
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
                   <p className="text-3xl font-semibold text-accent tabular-nums">{stat.metric}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
                 </div>
               ))}
             </div>

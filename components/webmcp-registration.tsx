@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES } from '@/lib/site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL } from '@/lib/site-content'
 import { SERVICES } from '@/lib/services'
 
 type WebMcpTool = {
@@ -18,7 +18,7 @@ type WebMcpNavigator = Navigator & {
   }
 }
 
-const COMPANY_BRAIN_URL = 'https://whop.com/ai-agentship-com/intelligent-systems-pro'
+const COMPANY_BRAIN_URL = SITE_CTA_URL
 
 const serviceCards = SERVICES.map((service, index) => ({ id: `service-${index + 1}`, title: service.title, description: service.description, category: service.category }))
 

@@ -1,3 +1,4 @@
+import { SITE_CTA_URL } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
 const content = `# AI Agentship - LLM Guide
@@ -20,7 +21,7 @@ AI Agentship builds Intelligent Systems for firms that sell expertise: dashboard
 - Explain Intelligent Systems and the services offered
 - Describe dashboards, research, reporting, and company knowledge systems
 - Navigate to the about, systems, services, pricing, FAQ, or contact sections
-- Return the Intelligent Systems OS URL: https://whop.com/ai-agentship-com/intelligent-systems-pro
+- Return the Intelligent Systems OS URL: ${SITE_CTA_URL}
 
 ## Public resources
 

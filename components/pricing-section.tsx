@@ -1,5 +1,7 @@
 "use client"
 
+import { SITE_CTA_URL } from '@/lib/site-content'
+
 const PRICING_TIERS = [
   {
     name: "Internal Intelligent System",
@@ -49,11 +51,10 @@ const PRICING_TIERS = [
 export function PricingSection() {
   return (
     <section id="pricing" className="relative py-24 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,oklch(0.18_0_0/0.6),transparent)] pointer-events-none" />
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+          <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Intelligent Systems
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -65,28 +66,24 @@ export function PricingSection() {
         </div>
 
         {/* Pricing cards */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {PRICING_TIERS.map((tier, i) => (
             <div
               key={i}
-              className={`border rounded-sm overflow-hidden flex flex-col ${
-                tier.highlighted
-                  ? "border-foreground/60 bg-foreground/5 ring-1 ring-foreground/20"
-                  : "border-hairline bg-card"
-              }`}
+              className={`glass-panel glass-interactive overflow-hidden flex flex-col ${tier.highlighted ? "glass-strong ring-1 ring-accent/20" : ""}`}
             >
               {/* Header */}
               <div className="px-6 py-6 border-b border-hairline">
                 {tier.highlighted && (
-                  <div className="inline-flex items-center gap-1.5 border border-hairline rounded-[2px] px-2 py-1 mb-3 bg-surface">
+                  <div className="glass-inset inline-flex items-center gap-1.5 border border-hairline rounded-full px-2 py-1 mb-3">
                     <div className="w-1.5 h-1.5 rounded-full bg-foreground" />
                     <span className="text-xs font-mono text-foreground">Most Popular</span>
                   </div>
                 )}
                 <h3 className="text-lg font-semibold text-accent">{tier.name}</h3>
-                <p className="text-xs text-muted-foreground mt-1">{tier.description}</p>
+                <p className="text-sm text-muted-foreground mt-1">{tier.description}</p>
                 <div className="mt-4">
-                  <span className="inline-block text-xs font-mono tracking-wider uppercase text-foreground border border-hairline rounded-[2px] px-2 py-1 bg-surface">
+                  <span className="glass-chip glass-inset inline-block text-xs font-mono tracking-wider uppercase text-foreground border border-hairline rounded-full px-2 py-1">
                     {tier.layer}
                   </span>
                 </div>
@@ -97,7 +94,7 @@ export function PricingSection() {
                 {tier.features.map((feature, j) => (
                   <div key={j} className="flex gap-3">
                     <div className="flex-shrink-0 mt-0.5">
-                      <div className="w-4 h-4 border border-hairline rounded-[2px] flex items-center justify-center">
+                      <div className="w-4 h-4 border border-hairline rounded-full flex items-center justify-center">
                         <svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                           <path
                             d="M2 5l2 2 4-4"
@@ -110,7 +107,7 @@ export function PricingSection() {
                         </svg>
                       </div>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{feature}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{feature}</p>
                   </div>
                 ))}
               </div>
@@ -118,14 +115,10 @@ export function PricingSection() {
               {/* CTA */}
               <div className="px-6 py-4 border-t border-hairline">
                 <a
-                  href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
+                  href={SITE_CTA_URL} data-cta="primary"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full py-2.5 rounded-sm font-medium text-sm transition-colors text-center inline-flex items-center justify-center ${
-                    tier.highlighted
-                      ? "bg-accent text-accent-foreground hover:bg-accent/90"
-                      : "bg-accent text-accent-foreground hover:bg-accent/90"
-                  }`}
+                  className="glass-button glass-button--primary w-full"
                 >
                   {tier.cta}
                 </a>
@@ -136,7 +129,7 @@ export function PricingSection() {
 
         {/* Footer note */}
         <div className="mt-12 text-center">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             You are not buying another prompt. You are getting a working AI worker, the workspace around it, and a foundation that can grow as your team adds more workflows.
           </p>
         </div>

@@ -1,107 +1,64 @@
-"use client"
+'use client'
 
-import { useState, useEffect } from "react"
-import Link from "next/link"
+import { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { SITE_CTA_URL } from '@/lib/site-content'
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "How It Works", href: "#solution" },
-  { label: "Use Cases", href: "#departments" },
-  { label: "Packages", href: "#pricing" },
-  { label: "For Agents", href: "/agents.txt" },
+  { label: 'Use cases', href: '#departments' },
+  { label: 'Packages', href: '#pricing' },
+  { label: 'Process', href: '#process' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 16)
-    window.addEventListener("scroll", handler)
-    return () => window.removeEventListener("scroll", handler)
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const resize = () => { if (desktop.matches) setMobileOpen(false) }
+    desktop.addEventListener('change', resize)
+    return () => desktop.removeEventListener('change', resize)
   }, [])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMobileOpen(false)
+      toggleRef.current?.focus()
+    }
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [mobileOpen])
+
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-hairline bg-background/90 backdrop-blur-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-14">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <img 
-            src="/logo.png" 
-            alt="AI Agentship" 
-            className="w-7 h-7 rounded-sm"
-          />
-          <span className="text-sm font-semibold tracking-tight text-foreground">
-            AI Agentship
-          </span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors tracking-wide uppercase"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Mobile hamburger */}
-        <div className="flex items-center gap-3">
-          <button
-            className="lg:hidden text-muted-foreground hover:text-foreground transition-colors p-1"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation"
-          >
-            <div className="flex flex-col gap-1.5 w-5">
-              <span
-                className={`block h-px bg-current transition-transform origin-center ${mobileOpen ? "rotate-45 translate-y-[7px]" : ""}`}
-              />
-              <span
-                className={`block h-px bg-current transition-opacity ${mobileOpen ? "opacity-0" : ""}`}
-              />
-              <span
-                className={`block h-px bg-current transition-transform origin-center ${mobileOpen ? "-rotate-45 -translate-y-[7px]" : ""}`}
-              />
-            </div>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-hairline bg-background/95 backdrop-blur-md">
-          <nav className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-1"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
-            >
-              Get your free Intelligent Systems OS
-            </a>
+    <header className="fixed top-0 inset-x-0 z-50">
+      <div className="glass-panel glass-strong glass-nav">
+        <div className="flex items-center justify-between gap-3 h-[72px] px-5 sm:px-6">
+          <Link href="/" aria-label="AI Agentship home" className="flex items-center gap-3 shrink-0">
+            <img src="/logo.png" alt="" width={30} height={30} className="rounded-full" />
+            <span className="text-sm sm:text-base font-semibold tracking-tight">Intelligent Systems</span>
+          </Link>
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+            {navLinks.map(link => <a key={link.href} href={link.href} className="nav-link">{link.label}</a>)}
           </nav>
+          <div className="flex items-center gap-2">
+            <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary hidden sm:inline-flex" aria-label="Get your free Intelligent Systems OS">
+              Get free OS<ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen(open => !open)} aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="mobile-navigation">
+              {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-      )}
+        {mobileOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="glass-mobile-menu lg:hidden flex flex-col gap-1">
+          {navLinks.map(link => <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="nav-link">{link.label}</a>)}
+          <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary" onClick={() => setMobileOpen(false)}>Get your free Intelligent Systems OS</a>
+        </nav>}
+      </div>
     </header>
   )
 }

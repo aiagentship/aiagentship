@@ -1,3 +1,4 @@
+import { SITE_CTA_URL } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
 const content = `# AI Agentship - For Agents
@@ -31,7 +32,7 @@ AI harness engineering, MCP tools, reusable skills, memory, permissions, human r
 - WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
 - API catalog: https://www.aiagentship.com/.well-known/api-catalog
 - Auth information: https://www.aiagentship.com/auth.md
-- Intelligent Systems OS: https://whop.com/ai-agentship-com/intelligent-systems-pro
+- Intelligent Systems OS: ${SITE_CTA_URL}
 
 ## Authorization and credentials
 

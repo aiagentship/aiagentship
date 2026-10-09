@@ -1,202 +1,73 @@
-"use client"
+import { ArrowUpRight, Database, FileText, Search } from 'lucide-react'
+import { SITE_CTA_URL } from '@/lib/site-content'
 
-import { useEffect, useRef, useState } from "react"
-
-const CHAT_MESSAGES = [
-  {
-    role: "agent" as const,
-    text: "Intelligent Systems connect your company knowledge, data, and tools so AI agents can help with dashboards, research, reporting, and real decisions.",
-    delay: 0,
-  },
-  {
-    role: "user" as const,
-    text: "What happens when the next model arrives?",
-    delay: 1200,
-  },
-  {
-    role: "agent" as const,
-    text: "The system keeps your knowledge, workflows, and approved tool connections in place. We evaluate new models against the work your firm actually needs to do.",
-    delay: 2600,
-  },
-  {
-    role: "user" as const,
-    text: "So we teach them how we work before they execute?",
-    delay: 4400,
-  },
-  {
-    role: "agent" as const,
-    text: "Yes. Your decisions, processes, standards, and memory become the context agents use, with human review where the work requires it.",
-    delay: 5800,
-  },
+const sampleResearch = [
+  { name: 'Market landscape', sources: 18, status: 'Approved' },
+  { name: 'Client opportunity brief', sources: 12, status: 'Approved' },
+  { name: 'Quarterly outlook', sources: 24, status: 'In review' },
 ]
 
-function ChatBubble({
-  role,
-  text,
-  visible,
-}: {
-  role: "agent" | "user"
-  text: string
-  visible: boolean
-}) {
-  return (
-    <div
-      className={`flex gap-2.5 transition-all duration-500 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-      } ${role === "user" ? "flex-row-reverse" : ""}`}
-    >
-      {role === "agent" && (
-        <div className="flex-shrink-0 w-6 h-6 rounded-sm bg-foreground/10 border border-hairline flex items-center justify-center mt-0.5">
-          <div className="w-2 h-2 rounded-[2px] bg-foreground/70" />
-        </div>
-      )}
-      <div
-        className={`max-w-[78%] px-3 py-2 rounded-sm text-xs leading-relaxed ${
-          role === "agent"
-            ? "bg-surface border border-hairline text-foreground/90"
-            : "bg-foreground/10 border border-hairline text-foreground/80"
-        }`}
-      >
-        {text}
-      </div>
-    </div>
-  )
-}
-
 export function Hero() {
-  const [visibleMessages, setVisibleMessages] = useState<number[]>([])
-  const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([])
-
-  useEffect(() => {
-    CHAT_MESSAGES.forEach((msg, i) => {
-      const t = setTimeout(() => {
-        setVisibleMessages((prev) => [...prev, i])
-      }, msg.delay + 400)
-      timeoutsRef.current.push(t)
-    })
-    return () => timeoutsRef.current.forEach(clearTimeout)
-  }, [])
-
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-14">
-      {/* Grid background */}
-      <div className="absolute inset-0 grid-dot-bg opacity-40 pointer-events-none" />
-      {/* Subtle vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(222,115,86,0.1),transparent)] pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-7xl w-full px-6 py-20 grid lg:grid-cols-2 gap-16 items-center">
-        {/* Left */}
-        <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI AGENTSHIP · INTELLIGENT SYSTEMS
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Intelligent <span className="text-primary">systems</span> for firms that sell expertise
-            </h1>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. We turn your decisions, processes, standards, and memory into the context your AI agents need to understand your business, do technical work, and support real decisions.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a
-              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
-              </span>
-Get your free Intelligent Systems OS
+    <section className="hero-section">
+      <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="flex flex-col items-start gap-7">
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />AI Agentship · Intelligent Systems</div>
+          <h1 className="hero-title">Intelligent systems for firms that sell expertise</h1>
+          <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. Turn your decisions, processes, standards, and memory into the context your AI agents need to support real work.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
+              Get your free Intelligent Systems OS<ArrowUpRight size={17} aria-hidden="true" />
             </a>
+            <a href="#services" className="glass-button">Explore the systems</a>
           </div>
-
-          {/* Stats row */}
-          <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
-            {[
-              { value: "01", label: "Connected system" },
-              { value: "01", label: "Primary workflow" },
-              { value: "∞", label: "Future upgrades" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-0.5">
-                <span className="text-xl font-semibold text-accent tracking-tight">{stat.value}</span>
-                <span className="text-xs text-muted-foreground">{stat.label}</span>
+          <div className="grid grid-cols-3 gap-3 w-full pt-3">
+            {[{ icon: Database, name: 'Knowledge', detail: 'Your foundation' }, { icon: Search, name: 'Research', detail: 'Your advantage' }, { icon: FileText, name: 'Reporting', detail: 'Your expertise' }].map(({ icon: Icon, name, detail }) => (
+              <div key={name} className="glass-inset px-3 sm:px-4 py-4">
+                <Icon className="text-accent mb-3" size={18} aria-hidden="true" />
+                <p className="text-sm font-semibold">{name}</p>
+                <p className="text-[11px] text-muted-foreground mt-1">{detail}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right  -  Chat preview */}
-        <div className="relative">
-          <div className="relative border border-hairline rounded-lg overflow-hidden bg-surface shadow-2xl">
-            {/* Chat header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-hairline bg-card">
-              <div className="flex items-center gap-2.5">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-foreground/10" />
-                </div>
-                <span className="text-xs text-muted-foreground font-mono">aiagentship.com</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground/30" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-foreground/60" />
-                </span>
-                <span className="text-xs text-muted-foreground">Live</span>
-              </div>
-            </div>
-
-            {/* Messages */}
-            <div className="p-4 flex flex-col gap-3 min-h-[320px]">
-              {CHAT_MESSAGES.map((msg, i) => (
-                <ChatBubble
-                  key={i}
-                  role={msg.role}
-                  text={msg.text}
-                  visible={visibleMessages.includes(i)}
-                />
-              ))}
-            </div>
-
-            {/* Input bar */}
-            <div className="border-t border-hairline px-4 py-3 flex items-center gap-2 bg-card">
-              <div className="flex-1 h-8 bg-input rounded-sm border border-hairline flex items-center px-3">
-                <span className="text-xs text-text-dim animate-pulse">Describe your operational challenge...</span>
-              </div>
-              <button className="w-8 h-8 bg-accent rounded-sm flex items-center justify-center hover:bg-accent/90 transition-colors flex-shrink-0">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 7h10M8 3l4 4-4 4" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </div>
+        <div className="glass-panel glass-strong hero-dashboard">
+          <div className="flex items-start justify-between gap-4 pb-5 border-b border-hairline">
+            <div><p className="text-[11px] font-medium text-muted-foreground mb-1">Intelligent workspace</p><h2 className="!text-lg !font-semibold">Research &amp; reporting</h2></div>
+            <span className="glass-chip whitespace-nowrap">Sample data</span>
           </div>
-
-          {/* Floating badge */}
-          <div className="absolute -bottom-4 -left-4 bg-card border border-hairline rounded-sm px-3 py-2 flex items-center gap-2 shadow-lg">
-            <div className="w-1.5 h-6 bg-foreground/20 rounded-full overflow-hidden">
-              <div className="w-full h-3/4 bg-foreground/60 rounded-full" />
-            </div>
-            <div>
-              <p className="text-xs font-medium text-foreground">Operational Audit</p>
-              <p className="text-xs text-muted-foreground">Active session</p>
-            </div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 py-5">
+            {[{ label: 'Knowledge sources', value: '128', note: 'Connected' }, { label: 'Research briefs', value: '24', note: 'This month' }, { label: 'Reports ready', value: '12', note: 'For review' }].map(metric => (
+              <div key={metric.label} className="glass-inset p-3 sm:p-4">
+                <p className="text-[10px] sm:text-[11px] leading-snug text-muted-foreground min-h-7">{metric.label}</p>
+                <p className="text-2xl sm:text-3xl font-semibold tracking-tight mt-2">{metric.value}</p>
+                <p className="dashboard-caption mt-1">{metric.note}</p>
+              </div>
+            ))}
           </div>
+          <div className="glass-inset dashboard-chart p-4">
+            <div className="flex items-center justify-between"><p className="text-sm font-semibold">Research activity</p><span className="dashboard-caption">Last 6 months</span></div>
+            <svg viewBox="0 0 440 150" role="img" aria-label="Sample research activity rises from January through June">
+              <defs><linearGradient id="hero-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#c15f3c" stopOpacity=".2" /><stop offset="1" stopColor="#c15f3c" stopOpacity="0" /></linearGradient></defs>
+              {[35, 75, 115].map(y => <path key={y} d={`M 0 ${y} H 440`} stroke="rgba(92,68,49,.1)" strokeDasharray="3 5" />)}
+              <path d="M0 119 C36 119 48 86 85 94 S145 109 175 66 S230 87 263 44 S318 61 351 27 S408 28 440 12 L440 140 L0 140 Z" fill="url(#hero-chart-fill)" />
+              <path d="M0 119 C36 119 48 86 85 94 S145 109 175 66 S230 87 263 44 S318 61 351 27 S408 28 440 12" fill="none" stroke="#c15f3c" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+            <div className="flex justify-between dashboard-caption"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+          </div>
+          <div className="pt-5">
+            <p className="text-sm font-semibold mb-3">Research queue</p>
+            <table className="w-full text-left text-[11px] sm:text-xs">
+              <caption className="sr-only">Sample research queue with source counts and review states</caption>
+              <thead className="text-muted-foreground"><tr><th className="pb-2 font-normal">Brief</th><th className="pb-2 font-normal text-center">Sources</th><th className="pb-2 font-normal text-right">Review</th></tr></thead>
+              <tbody>{sampleResearch.map(row => <tr key={row.name} className="border-t border-hairline"><td className="py-3 pr-2 font-medium">{row.name}</td><td className="text-center">{row.sources}</td><td className="text-right"><span className="dashboard-status">{row.status}</span></td></tr>)}</tbody>
+            </table>
+          </div>
+          <p className="dashboard-caption pt-3 border-t border-hairline">An illustrative workspace. Your knowledge, your tools, your decisions.</p>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground/50">
-        <div className="w-px h-10 bg-gradient-to-b from-transparent via-foreground/20 to-transparent" />
-        <span className="text-xs tracking-widest uppercase font-mono">Scroll</span>
       </div>
     </section>
   )

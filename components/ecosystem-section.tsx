@@ -75,7 +75,7 @@ export function EcosystemSection() {
         {/* Header */}
         <div className="grid lg:grid-cols-2 gap-12 items-end">
           <div>
-            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+            <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
               Orchestration Infrastructure
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -87,9 +87,9 @@ export function EcosystemSection() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-4">
             {ECOSYSTEM_STATS.map((stat) => (
-              <div key={stat.label} className="border border-hairline rounded-sm p-4 bg-card text-center">
+              <div key={stat.label} className="glass-panel glass-interactive border border-hairline  p-4  text-center">
                 <p className="text-2xl font-semibold text-foreground tabular-nums">{stat.value}</p>
-                <p className="text-xs text-muted-foreground mt-1">{stat.label}</p>
+                <p className="text-sm text-muted-foreground mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -98,7 +98,7 @@ export function EcosystemSection() {
         {/* Protocol layers */}
         <div className="flex flex-col gap-6">
           <div>
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-2">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-2">
               Protocol Layers
             </p>
             <h3 className="text-2xl font-semibold tracking-tight text-foreground">
@@ -110,25 +110,25 @@ export function EcosystemSection() {
             {PROTOCOL_LAYERS.map((layer, i) => (
               <div
                 key={i}
-                className="border border-hairline rounded-sm bg-card hover:bg-surface transition-colors flex flex-col"
+                className="glass-panel glass-interactive border border-hairline   hover:bg-surface transition-colors flex flex-col"
               >
                 <div className="p-4 flex flex-col gap-3 flex-1">
                   <div className="flex items-start gap-2">
-                    <div className="w-8 h-8 border-2 border-foreground/40 rounded-sm flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 border-2 border-foreground/40 rounded-2xl flex items-center justify-center flex-shrink-0">
                       <span className="text-xs font-mono font-bold text-foreground">{layer.protocol}</span>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-foreground leading-tight">{layer.name}</p>
+                      <p className="text-sm font-semibold text-foreground leading-tight">{layer.name}</p>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed flex-1">{layer.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">{layer.description}</p>
                 </div>
                 <div className="border-t border-hairline px-4 py-3 bg-surface/50">
                   <div className="flex flex-wrap gap-1">
                     {layer.capabilities.map((cap) => (
                       <span
                         key={cap}
-                        className="text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-[2px] px-1.5 py-0.5"
+                        className="glass-chip text-xs font-mono text-foreground/50 bg-background border border-hairline rounded-full px-1.5 py-0.5"
                       >
                         {cap}
                       </span>
@@ -144,14 +144,14 @@ export function EcosystemSection() {
         <div className="grid lg:grid-cols-2 gap-8">
           {/* AI Tools */}
           <div className="flex flex-col gap-4">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground">
               AI Models & Dev Tools We Integrate
             </p>
             <div className="flex flex-wrap gap-2">
               {AI_TOOLS.map((tool) => (
                 <div
                   key={tool.name}
-                  className="flex items-center gap-2 border border-hairline rounded-sm px-3 py-2 bg-card hover:bg-surface hover:border-foreground/30 transition-colors group"
+                  className="glass-panel glass-interactive flex items-center gap-2 border border-hairline  px-3 py-2  hover:bg-surface hover:border-foreground/30 transition-colors group"
                 >
                   <div className="w-1.5 h-1.5 rounded-full bg-foreground/30 group-hover:bg-foreground/60 transition-colors" />
                   <span className="text-xs font-medium text-foreground/80 group-hover:text-foreground transition-colors">{tool.name}</span>
@@ -163,14 +163,14 @@ export function EcosystemSection() {
 
           {/* Operational Tools */}
           <div className="flex flex-col gap-4">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground">
               Operational Tools We Connect
             </p>
             <div className="flex flex-wrap gap-2">
               {OPERATIONAL_TOOLS.map((tool) => (
                 <div
                   key={tool.name}
-                  className="flex items-center gap-2 border border-hairline rounded-sm px-3 py-2 bg-card hover:bg-surface hover:border-foreground/30 transition-colors group"
+                  className="glass-panel glass-interactive flex items-center gap-2 border border-hairline  px-3 py-2  hover:bg-surface hover:border-foreground/30 transition-colors group"
                 >
                   <div className="w-1.5 h-1.5 rounded-full bg-foreground/30 group-hover:bg-foreground/60 transition-colors" />
                   <span className="text-xs font-medium text-foreground/80 group-hover:text-foreground transition-colors">{tool.name}</span>
@@ -182,7 +182,7 @@ export function EcosystemSection() {
         </div>
 
         {/* Architecture visualization */}
-        <div className="border border-hairline rounded-sm bg-card overflow-hidden">
+        <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
           <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
             <span className="text-xs font-mono text-muted-foreground">Agentic Infrastructure Architecture</span>
             <div className="flex gap-1">
@@ -198,7 +198,7 @@ export function EcosystemSection() {
               <span className="text-xs font-mono text-muted-foreground">AI Models</span>
               <div className="flex flex-wrap justify-center gap-2">
                 {["Claude", "GPT-4", "Gemini", "Llama"].map((model) => (
-                  <div key={model} className="border border-hairline rounded-[3px] px-3 py-1.5 text-xs font-mono text-muted-foreground bg-surface">
+                  <div key={model} className="glass-inset border border-hairline  px-3 py-1.5 text-xs font-mono text-muted-foreground">
                     {model}
                   </div>
                 ))}
@@ -213,9 +213,9 @@ export function EcosystemSection() {
             </div>
 
             {/* Middle layer - AI Agentship */}
-            <div className="border-2 border-accent rounded-sm px-8 py-4 text-center bg-accent/5">
+            <div className="border-2 border-accent rounded-2xl px-8 py-4 text-center bg-accent/5">
               <p className="text-sm font-semibold text-accent">Knowledge System Layer</p>
-              <p className="text-xs font-mono text-muted-foreground mt-1">agent rules · Guardrails · Governance · Grounding</p>
+              <p className="text-sm font-mono text-muted-foreground mt-1">agent rules · Guardrails · Governance · Grounding</p>
             </div>
 
             {/* Connector */}
@@ -229,7 +229,7 @@ export function EcosystemSection() {
             <div className="flex flex-col items-center gap-2 w-full">
               <div className="flex flex-wrap justify-center gap-2">
                 {["Notion", "Slack", "GitHub", "Airtable", "Linear", "Zapier"].map((tool) => (
-                  <div key={tool} className="border border-hairline rounded-[3px] px-3 py-1.5 text-xs font-mono text-muted-foreground bg-surface">
+                  <div key={tool} className="glass-inset border border-hairline  px-3 py-1.5 text-xs font-mono text-muted-foreground">
                     {tool}
                   </div>
                 ))}
@@ -241,7 +241,7 @@ export function EcosystemSection() {
 
         {/* Reference links */}
         <div className="border-t border-hairline pt-8 flex flex-wrap gap-6 items-center justify-center">
-          <p className="text-xs font-mono text-muted-foreground">Learn more about the ecosystem:</p>
+          <p className="text-sm font-mono text-muted-foreground">Learn more about the ecosystem:</p>
           {[
             { label: "MCP Specification", href: "https://modelcontextprotocol.io" },
             { label: "Anthropic", href: "https://anthropic.com" },
