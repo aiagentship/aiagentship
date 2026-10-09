@@ -14,7 +14,7 @@ type WebMcpNavigator = Navigator & {
   }
 }
 
-const COMPANY_BRAIN_URL = 'https://whop.com/ai-agentship-com/company-brain-lite'
+const COMPANY_BRAIN_URL = 'https://whop.com/ai-agentship-com/intelligent-systems-pro'
 
 const serviceCards = [
   { id: 'operating-model', title: 'AI-Native Operating Model Design', description: 'Design roles, team topology, work allocation, workflows, decision rights, and human-agent governance.', category: 'Organization Design' },

@@ -92,12 +92,12 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 flex items-center justify-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-4 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
             </a>
           </nav>
         </div>

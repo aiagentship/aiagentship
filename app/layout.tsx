@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Inter, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { CursorParticles } from '@/components/cursor-particles'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,9 +19,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.aiagentship.com'),
-  title: 'AI Agentship  -  Harness Setup for Frontier Models',
+  title: 'AI Agentship  -  Intelligent Systems for Firms That Sell Expertise',
   description:
-    'AI Agentship designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that compound as models upgrade.',
+    'AI Agentship builds dashboards, research, and reporting systems based on your company knowledge, data, and tools.',
   keywords: [
     'AI Agentship',
     'AI harness architecture',
@@ -32,9 +33,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'AI Agentship  -  Harness Setup for Frontier Models',
+    title: 'AI Agentship  -  Intelligent Systems for Firms That Sell Expertise',
     description:
-      'We build the durable operating layer around frontier models so your business can upgrade models without rebuilding operations.',
+      'We build dashboards, research, and reporting systems that help firms turn knowledge and data into better decisions and client work.',
     type: 'website',
     url: 'https://aiagentship.com/',
   },
@@ -55,6 +56,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
+        <CursorParticles />
         <script dangerouslySetInnerHTML={{ __html: '!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_r7LQt6PtS7NcKY");whop.track("page");' }} />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

@@ -37,13 +37,13 @@ export function WorkspacesSection() {
           {/* Header */}
           <div className="max-w-2xl">
             <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
-              AI Worker Workspace
+              Expertise Workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Harness Operations Workspaces
+              A workspace for your firm&apos;s knowledge and delivery
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              A shared workspace where your team manages the company brain, AI workers, tools, skills, approvals, and results in one place.
+              A shared workspace where your team manages company knowledge, research, reporting, tools, and decision context in one place.
             </p>
           </div>
 
@@ -136,12 +136,12 @@ export function WorkspacesSection() {
 
           <div className="flex justify-center">
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
             >
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
             </a>
           </div>
         </div>

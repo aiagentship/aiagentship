@@ -10,14 +10,14 @@ export function FinalCTA() {
         {/* Left */}
         <div className="flex flex-col gap-6">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Get the Free AI Worker OS →
+            Get your free Intelligent Systems OS
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed text-pretty max-w-lg">
-            Bring us the workflow you want handled. We&apos;ll scope a first AI worker and tell you what harness it needs to work reliably.
+            Bring us the way your firm researches, reports, and delivers expertise. We&apos;ll show you where a better system can create leverage.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -26,13 +26,7 @@ export function FinalCTA() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-foreground/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-foreground/80" />
               </span>
-              Get the Free AI Worker OS →
-            </a>
-            <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
-              className="flex items-center justify-center gap-2 border border-hairline text-foreground/80 hover:text-foreground hover:border-foreground/40 font-medium text-sm px-6 py-3 rounded-sm transition-colors"
-            >
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
             </a>
           </div>
         </div>
@@ -40,7 +34,7 @@ export function FinalCTA() {
         {/* Right  -  Community benefits */}
         <div className="flex flex-col gap-6">
           <div className="border border-hairline rounded-sm bg-card p-6 space-y-4">
-              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside Harness Operations</p>
+              <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground">Inside Intelligent Systems</p>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
                 <div className="w-5 h-5 rounded-sm bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -129,20 +123,18 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Get the Free AI Worker OS → Harness Setup for companies that want frontier models to perform at their actual ceiling - with the context, tools, instructions, skills, and feedback loops to keep improving.
+              Get your free Intelligent Systems OS Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  className="flex-1 h-8 bg-input border border-hairline rounded-[3px] px-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 min-w-0"
-                />
-                <button className="h-8 px-3 bg-accent text-accent-foreground text-xs font-medium rounded-[3px] hover:bg-accent/90 transition-colors flex-shrink-0">
-                  Join
-                </button>
-              </div>
+              <a
+                href="https://aiagentship.substack.com"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-8 items-center justify-center rounded-[3px] bg-accent px-3 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+              >
+                Subscribe on Substack
+              </a>
             </div>
           </div>
 
@@ -183,7 +175,7 @@ export function Footer() {
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              Get the Free AI Worker OS → Organizations · Human-Agent Systems · Governed Execution
+              Get your free Intelligent Systems OS Organizations · Human-Agent Systems · Governed Execution
             </p>
           </div>
         </div>

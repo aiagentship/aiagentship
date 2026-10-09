@@ -90,22 +90,22 @@ export function Hero() {
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 border border-hairline rounded-sm px-2.5 py-1 text-xs text-accent font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-accent inline-block" />
-AI AGENTSHIP · AI WORKER BUILDS
+AI AGENTSHIP · INTELLIGENT SYSTEMS
             </span>
           </div>
 
           <div className="flex flex-col gap-4">
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-              Ship the <span className="text-accent">company brain</span> behind your AI workers
+              Intelligent <span className="text-primary">systems</span> for firms that sell expertise
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              Turn your company&apos;s knowledge, decisions, processes, standards, and memory into the context your AI workers need to understand your business and execute real work. We build and integrate the harness around it: skills, tools, workflows, approvals, and evals to deliver working AI workers for your business.
+              We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. We turn your decisions, processes, standards, and memory into the context your AI agents need to understand your business, do technical work, and support real decisions.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2.5 bg-accent text-accent-foreground font-semibold text-sm px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
@@ -114,7 +114,7 @@ AI AGENTSHIP · AI WORKER BUILDS
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-background/50 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-background/80" />
               </span>
-Get the Free AI Worker OS →
+Get your free Intelligent Systems OS
             </a>
           </div>
 

@@ -34,10 +34,10 @@ export function SolutionSection() {
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Agent = Model + Harness
+                Knowledge + Data + Tools = Better Expertise Systems
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                The models are incredibly capable, but a raw model is trapped without the right environment. We engineer the deterministic scaffolding around it: a company brain, designed tools, reusable skills, and evals that prove the system is working. The model changes. Your harness compounds.
+                Your firm already has the raw material: company knowledge, operational data, specialist tools, and the judgment of your team. We connect those pieces into systems that support research, reporting, and decisions with clear sources and repeatable workflows.
               </p>
             </div>
 
@@ -61,10 +61,10 @@ export function SolutionSection() {
             </div>
 
             <a
-              href="https://whop.com/ai-agentship-com/company-brain-lite"
+              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
               className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-foreground border-b border-foreground/20 hover:border-foreground/60 pb-0.5 transition-colors w-fit"
             >
-              Get the Free AI Worker OS →
+              Get your free Intelligent Systems OS
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

@@ -1,32 +1,32 @@
 const STEPS = [
   {
     number: "01",
-    title: "Harness Audit",
-    description: "We map the models, prompts, context, tools, workflows, and human handoffs already in place. Then we identify the gaps keeping performance below its ceiling.",
+    title: "Knowledge and Data Audit",
+    description: "We map the knowledge, data, tools, and decisions your firm relies on, then identify where information gets lost or work gets repeated.",
     duration: "Start here",
   },
   {
     number: "02",
-    title: "Architecture Design",
-    description: "We design the stable operating layer: context and memory, instructions, skills, MCP tools, action boundaries, routing, and feedback loops.",
+    title: "System Architecture",
+    description: "We design the right connection between your knowledge, data, tools, dashboards, research workflows, and reporting outputs.",
     duration: "Blueprint",
   },
   {
     number: "03",
-    title: "Custom Harness Setup",
-    description: "We build and connect the harness around your model stack, giving agents the right information, capabilities, and constraints to do real work.",
+    title: "Build and Connect",
+    description: "We build the workspace, dashboards, research flows, and reporting systems around the way your firm actually works.",
     duration: "Build",
   },
   {
     number: "04",
-    title: "Test & Govern",
-    description: "We evaluate task performance, failure modes, permissions, approvals, and observability before the harness becomes part of daily operations.",
+    title: "Test and Refine",
+    description: "We test the outputs with your team, improve source quality and workflows, and make sure the system supports sound professional judgment.",
     duration: "Validate",
   },
   {
     number: "05",
-    title: "Harness Operations",
-    description: "We monitor outcomes, learn from corrections, tune the system, and expand capabilities as your business and model stack evolve.",
+    title: "Improve Over Time",
+    description: "We keep the system current as your firm adds knowledge, changes standards, and develops new services or reporting needs.",
     duration: "Ongoing",
   },
 ]
@@ -40,10 +40,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            How We Ship Your First AI Worker
+            How We Build Your Intelligent Systems
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We start with the work, not the worker. You bring us a workflow worth handling; we determine the harness required and ship a tightly scoped first version you can use, test, and improve.
+            We start with how your firm creates and delivers expertise. Then we turn your knowledge, data, and tools into systems that help your team research, decide, report, and deliver with greater consistency.
           </p>
         </div>
 
@@ -78,12 +78,12 @@ export function ProcessSection() {
 
         <div className="flex justify-start">
           <a
-            href="https://whop.com/ai-agentship-com/company-brain-lite"
+            href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 border border-hairline rounded-sm px-5 py-2.5 text-sm font-medium text-foreground/80 hover:text-foreground hover:border-foreground/40 transition-colors"
           >
-Get the Free AI Worker OS →
+Get your free Intelligent Systems OS
           </a>
         </div>
       </div>
