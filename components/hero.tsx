@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 const CHAT_MESSAGES = [
   {
     role: "agent" as const,
-    text: "A stronger model is not enough. Performance comes from the harness around it: the context, tools, instructions, skills, and feedback loops that turn capability into business execution.",
+    text: "Intelligent Systems connect your company knowledge, data, and tools so AI agents can help with dashboards, research, reporting, and real decisions.",
     delay: 0,
   },
   {
@@ -15,7 +15,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Models keep upgrading, but capability alone does not redesign an organization. Teams need clear roles, decision rights, workflows, tools, and governance that make human-agent collaboration work.",
+    text: "The system keeps your knowledge, workflows, and approved tool connections in place. We evaluate new models against the work your firm actually needs to do.",
     delay: 2600,
   },
   {
@@ -25,7 +25,7 @@ const CHAT_MESSAGES = [
   },
   {
     role: "agent" as const,
-    text: "Your harness stays. Swap in the stronger model, and it inherits the context, tools, skills, and operating logic already built around your business.",
+    text: "Yes. Your decisions, processes, standards, and memory become the context agents use, with human review where the work requires it.",
     delay: 5800,
   },
 ]
@@ -121,7 +121,7 @@ Get your free Intelligent Systems OS
           {/* Stats row */}
           <div className="flex flex-wrap gap-6 pt-2 border-t border-hairline">
             {[
-              { value: "01", label: "AI worker" },
+              { value: "01", label: "Connected system" },
               { value: "01", label: "Primary workflow" },
               { value: "∞", label: "Future upgrades" },
             ].map((stat) => (

@@ -24,7 +24,7 @@ const CAPABILITIES = [
 
 export function SolutionSection() {
   return (
-    <section className="relative py-24 px-6 bg-surface/20 border-t border-hairline">
+    <section id="systems" className="relative py-24 px-6 bg-surface/20 border-t border-hairline">
       <div className="mx-auto max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left */}
@@ -75,7 +75,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="border border-hairline rounded-sm bg-card overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Harness Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">Intelligent System Architecture</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -86,7 +86,7 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-sm px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
-                  Harness Layer
+                  Knowledge & Workflow Layer
                   <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Context · Tools · Skills · Instructions · Feedback</div>
                 </div>
 
@@ -135,7 +135,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-xs text-muted-foreground text-center font-mono">
-              Your agent is only as good as the harness around it.
+              Your system is only as useful as the knowledge, data, and tools behind it.
             </p>
           </div>
         </div>

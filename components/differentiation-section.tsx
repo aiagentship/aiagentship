@@ -2,7 +2,7 @@ const COMPARISON_ROWS = [
   {
     aspect: "Agent Foundation",
     others: "Raw AI models with prompt chains",
-    us: "Harness-engineered agents with structured context and tools",
+    us: "Intelligent Systems grounded in company knowledge, data, and tools",
   },
   {
     aspect: "Hallucination Problem",
@@ -45,10 +45,10 @@ export function DifferentiationSection() {
             Why We&apos;re Different
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            We Engineer Harnesses, Not Just Prompts
+            We Turn Firm Expertise into Intelligent Systems
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Most AI agencies add surface-level automations to existing structures. We engineer the environment around the model: the company brain, tool pipelines, reusable skills, orchestration, guardrails, and evals that make AI part of how the business actually works.
+            We connect your company knowledge, data, and tools into dashboards, research, and reporting systems. Supporting infrastructure gives AI agents the context, permissions, and review paths to help your team apply its expertise.
           </p>
         </div>
 

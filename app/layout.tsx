@@ -24,12 +24,12 @@ export const metadata: Metadata = {
     'AI Agentship builds dashboards, research, and reporting systems based on your company knowledge, data, and tools.',
   keywords: [
     'AI Agentship',
-    'AI harness architecture',
-    'harness setup',
-    'AI operating layer',
+    'Intelligent Systems',
+    'research systems',
+    'reporting systems',
     'MCP tools',
     'AI agent infrastructure',
-    'frontier model operations',
+    'company knowledge and decision support',
   ],
   alternates: { canonical: '/' },
   openGraph: {

@@ -1,40 +1,37 @@
 import { NextResponse } from 'next/server'
 
-const content = `# AI Agentship  -  LLM Guide
+const content = `# AI Agentship - LLM Guide
 
 ## What AI Agentship does
 
-AI Agentship designs and builds the harness around frontier models: context, tools, instructions, skills, orchestration, and feedback loops that let models perform at their actual ceiling inside a business.
+AI Agentship builds Intelligent Systems for firms that sell expertise: dashboards, research, reporting, and decision support grounded in company knowledge, data, and tools.
 
 ## Core capabilities
 
-- Harness architecture and model-agnostic operating layers
-- Context, memory, and knowledge architecture
-- Custom MCP tools, APIs, and skills
-- Instructions, routing, orchestration, and action boundaries
-- Feedback loops, evaluations, observability, and governance
-- Harness audits and implementation roadmaps
-- Upgrade-ready infrastructure for new frontier models
+- Intelligent dashboards and operational visibility
+- Research systems using company knowledge and trusted sources
+- Reporting systems for teams, clients, and leadership
+- Company knowledge, standards, processes, and memory
+- Internal team workspaces, external client systems, and embedded products
+- Supporting MCP integrations, AI harness engineering, permissions, and evaluations
 
 ## Ask the website to
 
-- Explain AI-Native Organization Design
-- Describe how human-agent collaboration works
-- Navigate to the operating model, systems, services, pricing, FAQ, or booking sections
-- Open the embedded Calendly booking experience
-- Return the booking URL: https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup
+- Explain Intelligent Systems and the services offered
+- Describe dashboards, research, reporting, and company knowledge systems
+- Navigate to the about, systems, services, pricing, FAQ, or contact sections
+- Return the Intelligent Systems OS URL: https://whop.com/ai-agentship-com/intelligent-systems-pro
 
-## WebMCP discovery
-
-- Manifest: https://www.aiagentship.com/.well-known/mcp.json
-- Agent-readable guide: https://www.aiagentship.com/agents.txt
-- WebMCP registration is available on the homepage for compatible browsers.
-
-## Public website
+## Public resources
 
 - Homepage: https://www.aiagentship.com/
-- Booking: https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup
+- Services: https://www.aiagentship.com/#services
 - FAQ: https://www.aiagentship.com/#faq
+- Agent guide: https://www.aiagentship.com/agents.txt
+- WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
+- Auth information: https://www.aiagentship.com/auth.md
+
+WebMCP tools are available in compatible browsers. Public discovery describes the website; it does not grant credentials or authorize actions on behalf of visitors.
 `
 
 export function GET() {

@@ -1,3 +1,4 @@
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS } from "@/lib/site-content"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { TrustBar } from "@/components/trust-bar"
@@ -23,9 +24,9 @@ const structuredData = {
       "@id": "https://aiagentship.com/#organization",
       name: "AI Agentship",
       url: "https://www.aiagentship.com/",
-      description: "AI Agentship designs and builds the operating layer around frontier models: context, tools, instructions, skills, orchestration, and feedback loops.",
-      slogan: "Build the harness your AI deserves.",
-      knowsAbout: ["Harness operations", "Harness engineering", "Custom harness setup", "AI operating layers", "MCP tools", "model upgrade architecture", "agent evaluations", "AI governance"],
+      description: SITE_DESCRIPTION,
+      slogan: "Intelligent systems for firms that sell expertise.",
+      knowsAbout: SITE_CAPABILITIES,
       areaServed: "Worldwide",
       brand: { "@type": "Brand", name: "AI Agentship" },
     },
@@ -34,51 +35,29 @@ const structuredData = {
       "@id": "https://aiagentship.com/#website",
       url: "https://aiagentship.com/",
       name: "AI Agentship",
-      description: "Harness Setup that turns frontier models into upgrade-ready business operations.",
+      description: SITE_DESCRIPTION,
       publisher: { "@id": "https://aiagentship.com/#organization" },
       inLanguage: "en-US",
     },
     {
       "@type": "ProfessionalService",
       "@id": "https://aiagentship.com/#service",
-      name: "AI Worker Builds",
+      name: "Intelligent Systems",
       url: "https://www.aiagentship.com/#services",
       provider: { "@id": "https://aiagentship.com/#organization" },
-      serviceType: "AI worker and harness engineering",
-      description: "We build and integrate a tightly scoped AI worker around one business workflow, including company context, knowledge, tools, skills, approvals, testing, and handoff.",
-      audience: { "@type": "BusinessAudience", audienceType: "Founders, operators, and teams with a workflow they want handled" },
+      serviceType: "Intelligent dashboards, research, reporting, and decision support",
+      description: "We build Intelligent Systems that connect company knowledge, data, and tools into internal workspaces, client-facing experiences, and embedded products.",
+      audience: { "@type": "BusinessAudience", audienceType: "Firms that sell expertise and want better research, reporting, and decisions" },
       areaServed: "Worldwide",
     },
     {
       "@type": "FAQPage",
       "@id": "https://aiagentship.com/#faq",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What is AI Agentship?",
-          acceptedAnswer: { "@type": "Answer", text: "AI Agentship is the practice of designing and building the operating layer around a frontier model: its context, tools, instructions, skills, orchestration, and feedback loops." },
-        },
-        {
-          "@type": "Question",
-          name: "Why build a harness instead of hard-coding to a model?",
-          acceptedAnswer: { "@type": "Answer", text: "Models keep upgrading. A brittle integration breaks when the model changes; a durable harness lets you swap in a stronger model while preserving the context, tools, skills, and workflows your business already built." },
-        },
-        {
-          "@type": "Question",
-          name: "What goes into a custom harness setup?",
-          acceptedAnswer: { "@type": "Answer", text: "We map the model’s context, instructions, skills, MCP tools, APIs, action boundaries, routing, approvals, observability, evaluations, and feedback loops - then make the architecture ready for the next model upgrade." },
-        },
-        {
-          "@type": "Question",
-          name: "Do humans remain involved?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. Human-in-the-loop governance is designed into the workflow so people review decisions, approve sensitive actions, resolve exceptions, and maintain accountability for client outcomes." },
-        },
-        {
-          "@type": "Question",
-          name: "Can you work with our existing tools?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. We orchestrate across existing CRMs, project management, communication, documents, databases, and internal systems using MCP and APIs where appropriate." },
-        },
-      ],
+      mainEntity: SITE_FAQS.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
     },
   ],
 }

@@ -18,7 +18,7 @@ const WORKSPACE_TYPES = [
 
 const PARTNER_PRINCIPLES = [
   {
-    title: "Organization Design Before Automation",
+    title: "Company Knowledge Before Automation",
     description: "Raw AI hallucinates because it has no grounding. We structure your agent rules and decision trees into a Knowledge System your agents read before they act - so every action is grounded in how your business actually works.",
   },
   {
@@ -94,10 +94,10 @@ export function AboutSection() {
               What We Build
             </p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-              Organization Systems We Design
+              Foundations for Intelligent Systems
             </h3>
             <p className="text-sm text-muted-foreground max-w-2xl">
-              Every organization needs a different operating model for working with AI. We design the systems that connect roles, agents, tools, knowledge, skills, and human decisions - grounded in how your organization creates value and makes decisions.
+              Each firm has its own knowledge, data, standards, and ways of working. We connect those foundations to the tools and workflows behind useful dashboards, research, reporting, and decisions.
             </p>
           </div>
 

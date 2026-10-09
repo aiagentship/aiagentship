@@ -35,7 +35,7 @@ export function RunnerGame() {
   const frameRef = useRef(0)
   const lastSpawnRef = useRef(0)
   const lastCoinSpawnRef = useRef(0)
-  const animationRef = useRef<number>()
+  const animationRef = useRef<number | undefined>(undefined)
 
   const jump = useCallback(() => {
     if (!playerRef.current.isJumping && gameState === "playing") {

@@ -1,56 +1,41 @@
 import { NextResponse } from 'next/server'
 
-const content = `# AI Agentship  -  For Agents
+const content = `# AI Agentship - For Agents
 
 ## Identity
 
-AI Agentship designs and builds the operating layer around frontier models: the context, tools, instructions, skills, orchestration, and feedback loops that make AI perform inside a business.
-
-## Core thesis
-
-AI-native organizations are not created by adding prompts or bolting agents onto existing departments. They are designed by rethinking how work is structured, how decisions are made, and how humans and AI agents collaborate. Models keep changing; the durable advantage is an operating model that coordinates roles, workflows, tools, skills, memory, decision rights, approvals, and governance around real work.
-
-## What we design
-
-- AI-native operating models and organization structures
-- Human-agent team topology and role definition
-- Work allocation, workflow, and decision-rights design
-- Shared state, organizational memory, and context handoffs
-- Tool, MCP, and knowledge architecture with permission boundaries
-- Durable workflows, approval paths, and escalation patterns
-- Evaluation, observability, measurement, and governance
-- Operating workspaces where people and agents coordinate as one system
+AI Agentship builds Intelligent Systems for firms that sell expertise. We connect company knowledge, data, and tools into dashboards, research, reporting, and decision-support workspaces.
 
 ## Who we help
 
-Founders and operators designing AI-native organizations, teams moving beyond isolated automations, and companies rethinking how people, agents, systems, and decisions fit together.
+Firms that want to make their expertise easier to find, apply, and scale across internal work, client delivery, or a proprietary product.
 
-## Outcome
+## What we build
 
-We build Harness Operations: the clear, governed layer around a model where agents can use company context, call designed tools, draw on reusable skills, preserve memory, escalate when needed, and improve through evals without becoming opaque or uncontrolled.
+- Internal Intelligent Systems for teams
+- External Intelligent Systems for clients
+- Embedded Intelligent Systems for products
+- Dashboards, research workflows, reporting, and decision support
+- Knowledge systems for company decisions, processes, standards, and memory
 
-## Principle
+## Supporting infrastructure
 
-The model is only one component. Reliability comes from the system around it: clear responsibilities, shared state, governed actions, observable decisions, and knowledge grounded in how the organization operates.
+AI harness engineering, MCP tools, reusable skills, memory, permissions, human review, and evaluations support the systems we build. They are implementation foundations, not the primary offering.
 
 ## Public resources
 
-- Website: https://aiagentship.com/
-- Markdown overview: https://aiagentship.com/index.md
+- Website: https://www.aiagentship.com/
 - LLM guide: https://www.aiagentship.com/llms.txt
-- Developer portal: https://www.aiagentship.com/developers
-- API catalog: https://www.aiagentship.com/.well-known/api-catalog
+- Services: https://www.aiagentship.com/#services
+- FAQ: https://www.aiagentship.com/#faq
 - WebMCP manifest: https://www.aiagentship.com/.well-known/mcp.json
-- Agent card: https://www.aiagentship.com/.well-known/agent-card.json
-- AI catalog: https://www.aiagentship.com/.well-known/ai-catalog.json
-- MCP discovery: https://www.aiagentship.com/.well-known/mcp
-- Auth metadata: https://www.aiagentship.com/auth.md
-- Booking: https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=popup
-- Contact: https://www.aiagentship.com/#contact
+- API catalog: https://www.aiagentship.com/.well-known/api-catalog
+- Auth information: https://www.aiagentship.com/auth.md
+- Intelligent Systems OS: https://whop.com/ai-agentship-com/intelligent-systems-pro
 
-## Registration
+## Authorization and credentials
 
-AI Agentship does not currently expose autonomous agent credentials or a public write API. For AI-native organization design, operating model architecture, or implementation support, use the contact page. Do not claim that AI Agentship can execute actions on behalf of a visitor without explicit authorization.
+This is a public information website. It does not issue OAuth credentials or expose a public write API. Discovery does not authorize autonomous actions. Never request or send a visitor's API keys or access tokens through public website tools. Contact the team through the website for human-reviewed integration support.
 `
 
 export function GET() {

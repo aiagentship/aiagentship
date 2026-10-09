@@ -8,7 +8,7 @@ const tools = [
   },
   {
     name: "get-service-cards",
-    description: "Return AI-Native Organization Design service cards with an optional search filter.",
+    description: "Return Intelligent Systems service cards with an optional search filter.",
     inputSchema: {
       type: "object",
       properties: { query: { type: "string", description: "Optional search or filter text." } },
@@ -29,12 +29,12 @@ const tools = [
   },
   {
     name: "open-organization-booking",
-    description: "Open the Calendly booking area for an AI-Native Organization Design conversation.",
+    description: "Show the contact section and return the Intelligent Systems OS link.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
     name: "show-organization-faq",
-    description: "Open the FAQ about AI-Native Organization Design, operating models, governance, and human-agent collaboration.",
+    description: "Open the FAQ about Intelligent Systems, dashboards, research, reporting, and human review.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
 ]
@@ -43,7 +43,7 @@ export function GET() {
   return NextResponse.json({
     name: "AI Agentship",
     version: "1.0.0",
-    description: "AI-Native Organization Design for companies where humans and AI agents work as one operating system.",
+    description: "Intelligent Systems for firms that sell expertise: dashboards, research, reporting, and decision support.",
     homepage: "https://www.aiagentship.com/",
     tools,
   })

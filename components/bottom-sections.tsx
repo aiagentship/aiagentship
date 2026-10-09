@@ -1,15 +1,17 @@
+import { SITE_FAQS } from "@/lib/site-content"
+
 const INSIGHTS = [
   {
-    category: "Organization Design",
-    title: "Why Smarter Models Don't Make an Organization AI-Native",
-    excerpt: "Model capability is only one input. AI-native organizations redesign roles, workflows, decision rights, and collaboration around how people and agents work together.",
+    category: "Intelligent Systems",
+    title: "Why Better AI Needs Better Company Knowledge",
+    excerpt: "Useful Intelligent Systems combine model capability with company knowledge, trusted data, connected tools, and human review.",
     readTime: "6 min read",
     date: "May 2025",
   },
   {
-    category: "Operating Models",
-    title: "From Departments to Human-Agent Teams",
-    excerpt: "How to rethink roles, responsibilities, work allocation, and collaboration when AI agents become part of the operating model - not just another tool.",
+    category: "Research & Reporting",
+    title: "From Scattered Information to Repeatable Research",
+    excerpt: "How company knowledge and connected data make research and reporting easier to repeat across teams and clients.",
     readTime: "8 min read",
     date: "May 2025",
   },
@@ -29,15 +31,15 @@ const INSIGHTS = [
   },
   {
     category: "Tools & Knowledge",
-    title: "MCP as an Organizational Capability Layer",
-    excerpt: "MCP connects agents to the tools and context they need. The organization design question is how those capabilities fit into roles, permissions, and workflows.",
+    title: "Connecting Intelligent Systems to Your Tools",
+    excerpt: "MCP connects agents to approved tools and sources so dashboards, research, and reporting can use the context your firm already has.",
     readTime: "9 min read",
     date: "Mar 2025",
   },
   {
     category: "Human-Agent Systems",
-    title: "Designing the Organization Around AI Capability",
-    excerpt: "AI-native organizations are built around coordinated capability - not isolated prompts. Learn how operating design turns AI into a durable way of working.",
+    title: "Turning Expertise into Intelligent Systems",
+    excerpt: "Explore how dashboards, research workspaces, and reporting systems make firm expertise easier to apply in daily work.",
     readTime: "12 min read",
     date: "Mar 2025",
   },
@@ -105,44 +107,7 @@ const TECH_STACK = [
   { name: "MCP Protocol", category: "Infra" },
 ]
 
-const FAQS = [
-  {
-    q: "What is an AI worker build?",
-    a: "It is a tightly scoped implementation of one AI worker for one primary workflow. We build the harness around the model - company context, knowledge, tools, skills, approvals, testing, documentation, and handoff.",
-  },
-  {
-    q: "Why build a harness instead of hard-coding to a model?",
-    a: "Models keep upgrading. A brittle integration breaks when the model changes; a durable harness lets you swap in a stronger model while preserving the context, tools, skills, and workflows your business already built.",
-  },
-  {
-    q: "Who needs an AI worker?",
-    a: "Teams with a repeatable workflow that consumes time, requires judgment, and could be handled better with the right company context, tools, skills, and human approval.",
-  },
-  {
-    q: "What goes into an AI worker build?",
-    a: "One primary workflow, one model environment, company knowledge and context, a limited number of tool or MCP integrations, reusable skills, human approval where needed, testing, documentation, and handoff.",
-  },
-  {
-    q: "How does MCP fit into the system?",
-    a: "MCP gives agents structured access to the tools and data they need. We design how those capabilities fit into the organization’s operating model, with permission boundaries and governance so access is purposeful, auditable, and safe.",
-  },
-  {
-    q: "Do humans remain involved?",
-    a: "Yes. Human-in-the-loop governance is designed into the workflow. Agents can move work forward within defined boundaries, while people set direction, review consequential decisions, resolve exceptions, and maintain accountability for organizational outcomes.",
-  },
-  {
-    q: "Can you work with our existing tools?",
-    a: "Yes. We orchestrate across your current stack - CRMs, project management, communication, documents, databases, and internal systems - using MCP and APIs where appropriate. The goal is to coordinate your tools, not force a wholesale replacement.",
-  },
-  {
-    q: "How do you make orchestrated agents reliable?",
-    a: "We map the delivery system, define agent responsibilities, encode organizational knowledge into the workflow, add guardrails and approval points, then evaluate and observe the system in production. Reliability comes from the architecture around the models - not from prompts alone.",
-  },
-  {
-    q: "How long does an orchestration engagement take?",
-    a: "We begin with a focused mapping and architecture phase, then build and test the highest-value delivery workflows first. Scope depends on your service model, tool ecosystem, and the number of agent roles involved.",
-  },
-]
+const FAQS = SITE_FAQS
 
 export function InsightsSection() {
   return (
@@ -152,7 +117,7 @@ export function InsightsSection() {
           <div className="max-w-xl">
             <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Insights</p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Designing AI-Native Organizations
+              Building Intelligent Systems from Firm Expertise
             </h2>
           </div>
         </div>
@@ -194,7 +159,7 @@ export function SocialSection() {
             Follow the Journey
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We explore AI-Native Organization Design in public - how roles, workflows, decision rights, tools, and human-agent collaboration reshape the way organizations operate.
+            We share how Intelligent Systems turn company knowledge, data, and tools into useful dashboards, research, reporting, and decision support.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -235,7 +200,7 @@ export function TechStackSection() {
             Built on Proven Foundations
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            We design AI-native operating models on top of your existing stack - connecting tools, knowledge, governance, and orchestration without forcing a wholesale replacement.
+            We build Intelligent Systems on top of your existing stack, connecting company knowledge, data, and tools into research, reporting, and decision workflows.
           </p>
         </div>
 
@@ -258,7 +223,7 @@ export function TechStackSection() {
 
 export function FAQSection() {
   return (
-    <section className="relative py-24 px-6 border-t border-hairline bg-surface/20">
+    <section id="faq" className="relative py-24 px-6 border-t border-hairline bg-surface/20">
       <div className="mx-auto max-w-4xl flex flex-col gap-10">
         <div>
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">FAQ</p>

@@ -2,7 +2,7 @@ import { RunnerGame } from "./runner-game"
 
 export function FinalCTA() {
   return (
-    <section className="relative py-32 px-6 border-t border-hairline overflow-hidden">
+    <section id="contact" className="relative py-32 px-6 border-t border-hairline overflow-hidden">
       <div className="absolute inset-0 grid-dot-bg opacity-30 pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,rgba(222,115,86,0.1),transparent)] pointer-events-none" />
 
@@ -88,9 +88,9 @@ export function FinalCTA() {
       {/* Community benefits extended section */}
       <div className="mt-16 border border-accent/20 rounded-sm bg-accent/[0.03] p-8 text-center">
         <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Why This Matters</p>
-        <p className="text-lg text-foreground font-medium mb-2">Organization design is the foundation of an AI-native company</p>
+        <p className="text-lg text-foreground font-medium mb-2">Company knowledge is the foundation of an Intelligent System</p>
               <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-          Becoming AI-native requires more than prompts and isolated automations. We redesign the operating model that coordinates people, agents, tools, knowledge, workflows, and decisions around the work your organization actually does.
+          We turn your firm's knowledge, data, and tools into dashboards, research, reporting, and decision support. Each system is built around your workflows, standards, and human review.
         </p>
       </div>
     </section>
@@ -103,7 +103,7 @@ const FOOTER_NAV = {
   Systems: ["AI Workspaces", "Agentic Infrastructure", "Operational AI", "Command Centers", "AI Memory Systems"],
   Services: ["Operational Audit", "Workflow Mapping", "AI System Architecture", "Agent Integration", "AI Consulting"],
   Ecosystem: ["MCP Systems", "ACP Infrastructure", "Developer Workspaces", "Agent Tooling", "API Orchestration"],
-  Company: ["About", "Harness Operations", "GitHub", "Contact"],
+  Company: ["About", "Intelligent Systems", "GitHub", "Contact"],
 }
 
 export function Footer() {
@@ -123,7 +123,7 @@ export function Footer() {
               <span className="text-sm font-semibold text-foreground">AI Agentship</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Get your free Intelligent Systems OS Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
+              Intelligent systems for firms that sell expertise, built from your company knowledge, data, and tools.
             </p>
             <div className="flex flex-col gap-2 mt-2">
               <p className="text-xs font-mono text-muted-foreground">Newsletter</p>
@@ -171,11 +171,11 @@ export function Footer() {
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</a>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</a>
 <a href="/developers" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
-                  Organization design resources
+                  Intelligent Systems resources
                 </a>
             </div>
             <p className="text-xs font-mono text-muted-foreground/50">
-              Get your free Intelligent Systems OS Organizations · Human-Agent Systems · Governed Execution
+              Intelligent Systems · Research · Reporting · Decisions
             </p>
           </div>
         </div>

@@ -1,26 +1,26 @@
 'use client'
 
 import { useEffect } from 'react'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES } from '@/lib/site-content'
+import { SERVICES } from '@/lib/services'
+
+type WebMcpTool = {
+  name: string
+  description: string
+  inputSchema: Record<string, unknown>
+  execute: (input: Record<string, unknown>) => Promise<Record<string, unknown>>
+}
 
 type WebMcpNavigator = Navigator & {
   modelContext?: {
-    registerTool?: (tool: {
-      name: string
-      description: string
-      inputSchema: Record<string, unknown>
-      execute: (input: Record<string, unknown>) => Promise<Record<string, unknown>>
-    }) => void
+    registerTool?: (tool: WebMcpTool) => void
     provideContext?: (context: unknown) => void
   }
 }
 
 const COMPANY_BRAIN_URL = 'https://whop.com/ai-agentship-com/intelligent-systems-pro'
 
-const serviceCards = [
-  { id: 'operating-model', title: 'AI-Native Operating Model Design', description: 'Design roles, team topology, work allocation, workflows, decision rights, and human-agent governance.', category: 'Organization Design' },
-  { id: 'workflow-decision', title: 'Workflow & Decision Design', description: 'Make responsibilities, handoffs, escalation, and human-agent collaboration explicit.', category: 'Organization Design' },
-  { id: 'organization-advisory', title: 'AI-Native Organization Advisory', description: 'Support leaders moving from traditional operating models to human-agent organizations.', category: 'Advisory' },
-] as const
+const serviceCards = SERVICES.map((service, index) => ({ id: `service-${index + 1}`, title: service.title, description: service.description, category: service.category }))
 
 const sectionMap = {
   about: '#about',
@@ -28,7 +28,7 @@ const sectionMap = {
   services: '#services',
   pricing: '#pricing',
   faq: '#faq',
-  contact: '#calendly',
+  contact: '#contact',
 } as const
 
 export function WebMcpRegistration() {
@@ -36,22 +36,22 @@ export function WebMcpRegistration() {
     const modelContext = (navigator as WebMcpNavigator).modelContext
     if (!modelContext) return
 
-    const tools = [
+    const tools: WebMcpTool[] = [
       {
         name: 'get-site-overview',
-        description: 'Return a concise overview of AI Agentship and its AI-Native Organization Design work.',
+        description: 'Return a concise overview of AI Agentship and its Intelligent Systems work.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => ({
           name: 'AI Agentship',
-          focus: 'AI-Native Organization Design',
-          summary: 'Design operating models where humans and AI agents work as one system.',
-          capabilities: ['Operating model design', 'Human-agent team topology', 'Decision rights and governance', 'Workflow and work allocation design', 'MCP and tool architecture'],
+          focus: 'Intelligent Systems',
+          summary: SITE_DESCRIPTION,
+          capabilities: SITE_CAPABILITIES,
           bookingUrl: COMPANY_BRAIN_URL,
         }),
       },
       {
         name: 'get-service-cards',
-        description: 'Return AI-Native Organization Design service cards with an optional search filter.',
+        description: 'Return Intelligent Systems service cards with an optional search filter.',
         inputSchema: {
           type: 'object',
           properties: { query: { type: 'string', description: 'Optional search or filter text.' } },
@@ -82,29 +82,29 @@ export function WebMcpRegistration() {
       },
       {
         name: 'open-organization-booking',
-        description: 'Open the Calendly booking area for a conversation about building a custom AI harness.',
+        description: 'Show the contact section and return the Intelligent Systems OS link.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
-          document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#calendly`, message: 'The Calendly booking area is ready. Choose an available time to continue.' }
+          document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'The contact section includes the link to Intelligent Systems OS.' }
         },
       },
       {
         name: 'show-organization-faq',
-        description: 'Open the FAQ section with answers about AI-Native Organization Design, operating models, governance, and human-agent collaboration.',
+        description: 'Open the FAQ about Intelligent Systems, dashboards, research, reporting, and human review.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: `${window.location.origin}/#faq`, topics: ['AI-Native Organization Design', 'Operating models', 'Decision rights', 'Human-agent collaboration', 'MCP and tools'] }
+          return { url: `${window.location.origin}/#faq`, topics: ['Intelligent Systems', 'Dashboards', 'Research', 'Reporting', 'Company knowledge', 'Human review'] }
         },
       },
       {
         name: 'start-organization-conversation',
-        description: 'Start a conversation about building a custom AI harness by taking the visitor to the booking area.',
+        description: 'Show the contact section for getting started with an Intelligent System.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
-          document.querySelector('#calendly')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: `${window.location.origin}/#calendly`, bookingUrl: COMPANY_BRAIN_URL, message: 'Visit the booking area to schedule a conversation.' }
+          document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          return { url: `${window.location.origin}/#contact`, bookingUrl: COMPANY_BRAIN_URL, message: 'Visit the contact section to get started with Intelligent Systems OS.' }
         },
       },
     ]

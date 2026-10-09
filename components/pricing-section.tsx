@@ -54,7 +54,7 @@ export function PricingSection() {
         {/* Header */}
         <div className="max-w-2xl mb-16 text-center mx-auto">
           <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            Harness Operations
+            Intelligent Systems
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
             The right system for how your firm delivers expertise
