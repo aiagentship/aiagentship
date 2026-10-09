@@ -47,7 +47,7 @@ export function AboutSection() {
               </h2>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-              My thesis: <span className="text-foreground font-medium">Firms that sell expertise need systems that make their knowledge easier to use.</span> I help turn company knowledge, data, decisions, and tools into dashboards, research, and reporting systems that improve how teams work and how clients experience the firm.
+              My thesis: <span className="text-foreground font-medium">AI agents will do more of the technical work inside firms that sell expertise.</span> The advantage will belong to firms that turn their knowledge, decisions, processes, standards, and memory into systems their agents can actually use. I build dashboards, research, and reporting systems that make that expertise easier to apply and scale.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed text-pretty">
               That&apos;s what turns scattered information into <span className="text-foreground font-medium">useful operating systems</span> for research, reporting, and decision-making. I built this for my own company first. Now I build it into yours so expertise becomes easier to find, apply, and scale.

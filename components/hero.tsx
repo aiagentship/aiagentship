@@ -99,7 +99,7 @@ AI AGENTSHIP · INTELLIGENT SYSTEMS
               Intelligent <span className="text-primary">systems</span> for firms that sell expertise
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl text-pretty">
-              We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. We turn your decisions, processes, standards, and memory into the context your systems need to understand your business and support real work.
+              We build dashboards, research, and reporting systems based on your company&apos;s knowledge, data, and tools. We turn your decisions, processes, standards, and memory into the context your AI agents need to understand your business, do technical work, and support real decisions.
             </p>
           </div>
 
