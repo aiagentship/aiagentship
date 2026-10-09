@@ -1,34 +1,34 @@
 import { SITE_CTA_URL } from '@/lib/site-content'
 const COMPARISON_ROWS = [
   {
-    "aspect": "Starting point",
-    "others": "An individual question or instruction",
-    "us": "A defined workflow, audience, and acceptance criteria"
+    "aspect": "Company knowledge",
+    "others": "Context pasted into each conversation",
+    "us": "A company brain for methods, decisions, standards, and memory"
   },
   {
-    "aspect": "Knowledge",
-    "others": "Context supplied for the current conversation",
-    "us": "Approved company sources and reusable methods"
+    "aspect": "Research",
+    "others": "Search and assembly repeated for each brief",
+    "us": "Reusable agent skills and research steps, with sources"
   },
   {
-    "aspect": "Tools",
-    "others": "Information gathered manually as needed",
-    "us": "Integrations selected for the workflow and its permissions"
+    "aspect": "Reports and dashboards",
+    "others": "Manual updates assembled across tools",
+    "us": "Defined systems using the firm’s data and reporting structure"
   },
   {
-    "aspect": "Quality",
-    "others": "Review each response in isolation",
-    "us": "Evaluate representative tasks against your working standards"
+    "aspect": "Tool access",
+    "others": "Permissions considered separately from the task",
+    "us": "Per-agent permissions and approved MCP/API tool access"
   },
   {
-    "aspect": "Responsibility",
-    "others": "The user decides the next step each time",
-    "us": "Defined owners, approval points, and exception paths"
+    "aspect": "Review",
+    "others": "An output that the user must check without a defined path",
+    "us": "Sourced claims, a review queue, and human responsibility"
   },
   {
-    "aspect": "Handoff",
-    "others": "A conversation to revisit",
-    "us": "A documented system your team can use and maintain"
+    "aspect": "Client work",
+    "others": "Client context handled manually across projects",
+    "us": "Isolated client data and an action log for traceability"
   }
 ]
 
@@ -41,17 +41,17 @@ export function DifferentiationSection() {
             What makes the difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            The difference is in the system around the model.
+            The system around the agent makes the work usable.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            A chat can help with a task. A designed system carries your knowledge, methods, and review standards into a workflow your firm can use repeatedly.
+            Models keep changing. Your firm still needs structured knowledge, connected tools, reusable procedures, clear permissions, and human review. We design that operating layer around the work.
           </p>
         </div>
 
         <div className="glass-panel glass-table-scroll" role="region" aria-label="Compare system approaches" tabIndex={0}>
           <table className="glass-table">
             <caption className="sr-only">How AI Agentship approaches Intelligent Systems</caption>
-            <thead><tr><th scope="col">Aspect</th><th scope="col">Standalone AI chat</th><th scope="col">AI Agentship</th></tr></thead>
+            <thead><tr><th scope="col">Aspect</th><th scope="col">Typical approach</th><th scope="col">AI Agentship</th></tr></thead>
             <tbody>{COMPARISON_ROWS.map(row => <tr key={row.aspect}><th scope="row">{row.aspect}</th><td className="text-muted-foreground">{row.others}</td><td>{row.us}</td></tr>)}</tbody>
           </table>
         </div>
@@ -59,8 +59,8 @@ export function DifferentiationSection() {
         {/* Bottom callout */}
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">Explore Intelligent Systems Lite</p>
-            <p className="text-sm text-muted-foreground mt-1">Explore Lite to learn the foundations of context, tools, knowledge systems, and agent harness setup.</p>
+            <p className="text-sm font-semibold text-foreground">Get your free Intelligent Systems OS</p>
+            <p className="text-sm text-muted-foreground mt-1">Start with the Notion OS structure, 12 starter systems, and agent-ready templates. Lite is free.</p>
           </div>
           <a
             href={SITE_CTA_URL} data-cta="primary"
@@ -68,7 +68,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-            Explore Intelligent Systems Lite
+            Get your free Intelligent Systems OS
           </a>
         </div>
       </div>

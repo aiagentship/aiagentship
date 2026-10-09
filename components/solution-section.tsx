@@ -6,20 +6,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    "title": "Knowledge your team can apply",
-    "description": "Organize methods, policies, source material, and previous work into context the system can retrieve and use."
+    "title": "BRAIN → Company knowledge",
+    "description": "Structure your methods, decisions, processes, standards, and memory into a company brain. Agents retrieve the context relevant to the task."
   },
   {
-    "title": "Tools connected to a purpose",
-    "description": "Choose integrations around the work to be done, with clear permissions, useful outputs, and defined failure paths."
+    "title": "DATA → Connected sources and tools",
+    "description": "Connect approved data through MCP and APIs. Give agents defined tools, clear inputs, and per-agent permissions."
   },
   {
-    "title": "Methods that travel across projects",
-    "description": "Make your research and reporting procedures reusable so the next engagement benefits from what your firm already knows."
+    "title": "AGENTS → Reusable skills and workflows",
+    "description": "Agents gather sources, prepare analysis, draft reports, and route work. Instructions and reusable skills carry your firm’s methods across projects."
   },
   {
-    "title": "Quality you can evaluate",
-    "description": "Define representative tasks and review criteria. Test the output, inspect exceptions, and improve the workflow before extending it."
+    "title": "REVIEW → Evaluation and human judgment",
+    "description": "Keep sources with every claim and record actions. Test the workflow, review outputs, and escalate exceptions before work reaches a client."
   }
 ]
 
@@ -32,13 +32,13 @@ export function SolutionSection() {
           <div className="flex flex-col gap-8">
             <div>
               <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-                The system
+                The solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                From institutional knowledge to consistent delivery.
+                Company brain + Data + Agents + Review
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                Bring your sources, standards, and tools into one working system. Research becomes easier to repeat. Reports become easier to prepare and review. Your team keeps the context it needs to make informed decisions.
+                Your firm already has company knowledge, operational data, specialist tools, and professional judgment. We connect them into research, reporting, and dashboard systems where agents prepare the work and people review it.
               </p>
             </div>
 
@@ -65,7 +65,7 @@ export function SolutionSection() {
               href={SITE_CTA_URL} data-cta="primary"
               className="glass-button glass-button--primary"
             >
-              Explore Intelligent Systems Lite
+              Get your free Intelligent Systems OS
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -88,7 +88,7 @@ export function SolutionSection() {
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-2xl px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
                   Knowledge & Workflow Layer
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Context · Tools · Skills · Instructions · Feedback</div>
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Context · MCP / APIs · Skills · Permissions · Evals</div>
                 </div>
 
                 {/* Connector lines */}
@@ -136,7 +136,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              Your system is only as useful as the knowledge, data, and tools behind it.
+              AI-native operations start with defined roles, usable context, permitted actions, and a review path.
             </p>
           </div>
         </div>

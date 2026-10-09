@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Explore Intelligent Systems Lite
+Get your free Intelligent Systems OS
           </a>
         </div>
 

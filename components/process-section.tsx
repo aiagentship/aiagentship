@@ -2,33 +2,33 @@ import { SITE_CTA_URL } from '@/lib/site-content'
 const STEPS = [
   {
     "number": "01",
-    "title": "Define the valuable workflow",
-    "description": "Identify the recurring work, the people who use it, and what a useful result looks like. Agree on the scope before building.",
-    "duration": "Focus"
+    "title": "Audit",
+    "description": "Map the workflow, company knowledge, data, tools, and review responsibilities. For Max, select one scoped workflow.",
+    "duration": "Understand"
   },
   {
     "number": "02",
-    "title": "Design around your sources and standards",
-    "description": "Map the knowledge, integrations, permissions, and review points. Make the architecture serve the workflow.",
-    "duration": "Design"
+    "title": "Design",
+    "description": "Define the company brain, agent roles, reusable skills, sources, permissions, and the output your team needs to review.",
+    "duration": "Blueprint"
   },
   {
     "number": "03",
-    "title": "Build the working system",
-    "description": "Connect the approved sources and tools. Create the interface and procedures your team will use to research, prepare, and review work.",
-    "duration": "Build"
+    "title": "Build",
+    "description": "Create the system and connect approved tools and data. Structure the agent harness so context, instructions, and actions serve the workflow.",
+    "duration": "Connect"
   },
   {
     "number": "04",
-    "title": "Evaluate with real work",
-    "description": "Test representative tasks against your acceptance criteria. Inspect gaps and exceptions, then refine the system with your team.",
-    "duration": "Validate"
+    "title": "Test and review",
+    "description": "Run representative tasks. Check sources, numbers, and claims with your team. Refine instructions, evaluations, and exception paths.",
+    "duration": "Evaluate"
   },
   {
     "number": "05",
-    "title": "Hand over and plan the next step",
-    "description": "Document how the system works, who owns it, and how changes are reviewed. Agree on any ongoing support or further workflows.",
-    "duration": "Handoff"
+    "title": "Operate",
+    "description": "Hand over and train your team. Max support covers hosting, monitoring, fixes, output QA, one review call, and two small changes each month.",
+    "duration": "Run"
   }
 ]
 
@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            A clear path from first workflow to working system.
+            From your workflow to an operating system.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            You should know what is being built, how it will be judged, and what your team receives. Our process makes those decisions explicit at each stage.
+            We start with how your firm creates and delivers expertise. Then we turn your knowledge, data, and tools into systems where agents prepare the work and people set the standard.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Explore Intelligent Systems Lite
+Get your free Intelligent Systems OS
           </a>
         </div>
       </div>

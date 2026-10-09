@@ -1,24 +1,24 @@
 import { SITE_CTA_URL } from '@/lib/site-content'
 const WORKSPACE_FEATURES = [
   {
-    "title": "Knowledge in context",
-    "description": "Bring approved sources and previous work into the workflow, so your team can find the material behind an answer.",
-    "metric": "Company sources"
+    "title": "Notion OS and company brain",
+    "description": "Structure knowledge, decisions, processes, standards, and memory where agents and people can find the context they need.",
+    "metric": "Knowledge and shared context"
   },
   {
-    "title": "A shared view of delivery",
-    "description": "See the status of research, reporting, and review in a workspace designed for the work your team does.",
-    "metric": "Workflow visibility"
+    "title": "Agent-ready templates and skills",
+    "description": "Give agents defined tasks, inputs, outputs, and reusable procedures for research, reporting, and dashboard work.",
+    "metric": "Instructions and reusable methods"
   },
   {
-    "title": "Reusable working methods",
-    "description": "Carry research procedures, reporting formats, and decision context from one project into the next.",
-    "metric": "Institutional knowledge"
+    "title": "Connected data and tools",
+    "description": "Use MCP and APIs to bring approved sources into the workflow. Max connects one scoped system to your firm’s tools and data.",
+    "metric": "Sources and permitted tool access"
   },
   {
-    "title": "Clear review points",
-    "description": "Make approvals and exceptions visible, with access matched to the role and the task.",
-    "metric": "Human oversight"
+    "title": "Review queues and action logs",
+    "description": "Keep sources beside claims, set per-agent permissions, and make work available for human review. Record actions and handle exceptions.",
+    "metric": "Traceability and human judgment"
   }
 ]
 
@@ -36,15 +36,15 @@ export function WorkspacesSection() {
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="flex flex-col gap-16">
           {/* Header */}
-          <div className="max-w-2xl">
+          <div id="services" className="max-w-2xl scroll-mt-28">
             <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-4">
-              Expertise Workspace
+              The workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              One place to move from context to client work.
+              The OS your agents and people work from.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Give your team a working view of the sources, tasks, and reviews behind delivery. The interface follows your workflow, so knowledge is available where it is needed.
+              A Notion-based structure for company knowledge, agent instructions, systems, dashboards, and review. Lite starts with 12 systems. Pro adds all systems, metric libraries, advanced templates, and agent permission and rules guides.
             </p>
           </div>
 
@@ -74,9 +74,9 @@ export function WorkspacesSection() {
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-2 h-2 rounded-full bg-foreground/60" />
-                  <span className="text-xs font-mono text-muted-foreground">Operational Command Center</span>
+                  <span className="text-xs font-mono text-muted-foreground">OS dashboard</span>
                 </div>
-                <span className="text-xs font-mono text-foreground/30">Sample data</span>
+                <span className="text-xs font-mono text-muted-foreground">Sample data</span>
               </div>
 
               <div className="p-5 flex flex-col gap-4">
@@ -121,7 +121,7 @@ export function WorkspacesSection() {
                   <div className="flex flex-col gap-1.5">
                     {[
                       "Routed 3 client briefs to delivery team",
-                      "Generated weekly status report",
+                      "Drafted weekly status report for review",
                       "Flagged onboarding bottleneck in Project #14",
                     ].map((activity, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Explore Intelligent Systems Lite
+              Get your free Intelligent Systems OS
             </a>
           </div>
         </div>
