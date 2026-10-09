@@ -45,15 +45,19 @@ test('FAQ is keyboard accessible and allows only one open answer', async ({ page
   await expect(first).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('Max enquiry is a separate path from the free OS', async ({ page }) => {
+test('paid packages link to their own Whop offers', async ({ page }) => {
   const lite = page.locator('[data-package="lite"] a')
   await expect(lite).toHaveAttribute('href', ctaUrl)
-  const max = page.locator('[data-package="max"] a')
-  await expect(max).toHaveAttribute('href', '#max-call')
-  await max.click()
-  await expect(page).toHaveURL(/#max-call$/)
-  await expect(page.locator('#max-call')).toBeVisible()
-  await expect(page.locator('#max-call a')).not.toHaveAttribute('href', ctaUrl)
+  const proUrl = 'https://whop.com/ai-agentship-com/intelligent-systems-pro/'
+  const maxUrl = 'https://whop.com/ai-agentship-com/intelligent-systems-max/'
+  await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('href', proUrl)
+  await expect(page.locator('[data-package="max"] a')).toHaveAttribute('href', maxUrl)
+  await expect(page.locator('#max-call a')).toHaveAttribute('href', maxUrl)
+  await expect(page.locator('#pro-enquiry a')).toHaveAttribute('href', proUrl)
+  await expect(page.locator('[data-package="max"] a')).toHaveAttribute('target', '_blank')
+  const guide = await page.request.get('/llms.txt')
+  expect(await guide.text()).toContain(proUrl)
+  expect(await guide.text()).toContain(maxUrl)
 })
 
 test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {

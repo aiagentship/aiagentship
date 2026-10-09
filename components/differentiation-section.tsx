@@ -60,7 +60,7 @@ export function DifferentiationSection() {
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="text-sm font-semibold text-foreground">Get your free Intelligent Systems OS</p>
-            <p className="text-sm text-muted-foreground mt-1">Start with the Notion OS structure, 12 starter systems, and agent-ready templates. Lite is free.</p>
+            <p className="text-sm text-muted-foreground mt-1">Start with the Notion OS structure, starter systems, and agent-ready templates for building AI-native operations. Lite is free.</p>
           </div>
           <a
             href={SITE_CTA_URL} data-cta="primary"

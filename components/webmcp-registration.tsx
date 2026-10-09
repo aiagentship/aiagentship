@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL, SITE_PACKAGES } from '@/lib/site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL, SITE_PACKAGES, SITE_PRO_URL, SITE_MAX_URL } from '@/lib/site-content'
 import { SERVICES } from '@/lib/services'
 
 type WebMcpTool = {
@@ -47,7 +47,8 @@ export function WebMcpRegistration() {
           summary: SITE_DESCRIPTION,
           capabilities: SITE_CAPABILITIES,
           packages: SITE_PACKAGES,
-          maxEnquiryUrl: `${window.location.origin}/#max-call`,
+          maxEnquiryUrl: SITE_MAX_URL,
+          proUrl: SITE_PRO_URL,
           bookingUrl: COMPANY_BRAIN_URL,
         }),
       },
@@ -88,7 +89,7 @@ export function WebMcpRegistration() {
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free Lite Notion OS with 12 starter systems. Max enquiry is available at /#max-call.' }
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free Lite Notion OS for building AI-native operations. Pro and Max have separate Whop offers.' }
         },
       },
       {
@@ -102,11 +103,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'start-organization-conversation',
-        description: 'Show the Max enquiry section to discuss one scoped custom workflow.',
+        description: 'Show the Max system details and return its Whop offer URL.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#max-call')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: `${window.location.origin}/#max-call`, bookingUrl: `${window.location.origin}/#max-call`, message: 'Discuss a Max system for one scoped workflow. The page shows the contact route.' }
+          return { url: SITE_MAX_URL, bookingUrl: SITE_MAX_URL, message: 'Explore Intelligent Systems Max on Whop for one scoped custom workflow.' }
         },
       },
     ]

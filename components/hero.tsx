@@ -1,5 +1,5 @@
 import { ArrowUpRight, Database, FileText, Search } from 'lucide-react'
-import { SITE_CTA_URL, SITE_HEADLINE, SITE_SUBHEADLINE } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_MAX_URL } from '@/lib/site-content'
 
 const sampleResearch = [
   { name: 'Market landscape', sources: 18, status: 'Approved' },
@@ -21,9 +21,9 @@ export function Hero() {
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
               Get your free Intelligent Systems OS<ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href="#pricing" className="glass-button">Explore Max</a>
+            <a href={SITE_MAX_URL} target="_blank" rel="noopener noreferrer" className="glass-button">Explore Max</a>
           </div>
-          <p className="text-sm text-muted-foreground">A Notion-based OS for AI agents and humans. Start free with 12 systems, then add the workflows your firm needs.</p>
+          <p className="text-sm text-muted-foreground">A Notion-based OS for AI agents and humans. Start free with systems for building AI-native operations around your firm’s knowledge and workflows.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
             {[{ icon: Database, name: 'Knowledge', detail: 'Company brain' }, { icon: Search, name: 'Research', detail: 'Agent workflows' }, { icon: FileText, name: 'Reporting', detail: 'Human review' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">

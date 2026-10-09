@@ -4,9 +4,9 @@ The user-supplied offer brief is the source of truth and supersedes the earlier 
 
 Audience: consultancies, recruitment firms, research and advisory teams. Buyer journey: Hero, Gap, Solution, Audience, Founder, Departments, Packages, Workspace, Process, Comparison, Trust, FAQ. A final free OS CTA and Max enquiry follow.
 
-Lite free: one starter system in each of 12 departments, Notion OS structure, agent-ready templates. Pro $155/month: full OS, all systems, metric libraries, advanced templates, agent permission/rules guides, updates. Max $4,000 setup + $600/month: one scoped custom workflow, connected client tools/data, company brain, handover/training. Monthly support: hosting/monitoring, fixes, output QA, one review call, two small changes. 3-month minimum support. Consulting $300/1 hour.
+Lite free: starter Notion systems, Notion OS structure, agent-ready templates for building AI-native operations. The current owner instruction removes system-count marketing; the 12-department structure remains. Pro $155/month: full OS, all systems, metric libraries, advanced templates, agent permission/rules guides, updates. Max $4,000 setup + $600/month: one scoped custom workflow, connected client tools/data, company brain, handover/training. Monthly support: hosting/monitoring, fixes, output QA, one review call, two small changes. 3-month minimum support. Consulting $300/1 hour.
 
-Founder facts stay visibly marked [FOUNDER: ...]. No invented proof, results, guarantees, logos, or statistics. Dashboards show sample data. Sources, action logs, agent permissions, client data isolation, and human review are stated as supplied trust features; review does not guarantee correctness.
+Founder: Rajiv Bhusal, AI Systems Integrator and FDE. Bio describes his work and focus without inventing tenure, client results, qualifications, or an example. The technical-work statement is explicitly his thesis. No invented proof, results, guarantees, logos, or statistics. Dashboards show sample data. Sources, action logs, agent permissions, client data isolation, and human review are stated as supplied trust features; review does not guarantee correctness.
 
 ## Research reviewed 2026-10-09
 
@@ -16,4 +16,4 @@ Founder facts stay visibly marked [FOUNDER: ...]. No invented proof, results, gu
 These sources inform implementation language. They do not establish AI Agentship outcome claims or package entitlements, which come from the user brief.
 
 ## Contact routing
-No dedicated booking, Pro checkout, or consulting link was present in the repo. Pending owner URLs, package buttons route to named on-page enquiry blocks, which clearly label the existing LinkedIn contact route. Never describe LinkedIn as a calendar or paid checkout.
+The owner supplied Pro and Max Whop URLs. All Pro and Max package links use their own Whop offer. The free Lite CTA stays unchanged. Consulting continues to use the labelled LinkedIn contact route. Do not describe a Whop product page as a booking calendar.

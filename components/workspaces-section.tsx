@@ -44,7 +44,7 @@ export function WorkspacesSection() {
               The OS your agents and people work from.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              A Notion-based structure for company knowledge, agent instructions, systems, dashboards, and review. Lite starts with 12 systems. Pro adds all systems, metric libraries, advanced templates, and agent permission and rules guides.
+              A Notion-based structure for company knowledge, agent instructions, systems, dashboards, and review. The systems help you build AI-native operations. Pro adds all systems, metric libraries, advanced templates, and agent permission and rules guides.
             </p>
           </div>
 
