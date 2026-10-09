@@ -1,3 +1,4 @@
+import { SITE_CTA_URL } from '@/lib/site-content'
 const INTEGRATIONS = [
   "Opus", "GPT", "Gemini", "Your model",
   "Company brain", "MCP tools", "Skills", "Evals",
@@ -30,7 +31,7 @@ export function SolutionSection() {
           {/* Left */}
           <div className="flex flex-col gap-8">
             <div>
-              <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+              <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
                 The Solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -46,7 +47,7 @@ export function SolutionSection() {
               {CAPABILITIES.map((cap, i) => (
                 <div key={i} className="flex gap-4 group">
                   <div className="flex-shrink-0 mt-1">
-                    <div className="w-5 h-5 border border-hairline rounded-[3px] flex items-center justify-center group-hover:border-foreground/40 transition-colors">
+                    <div className="w-5 h-5 border border-hairline rounded-xl flex items-center justify-center group-hover:border-foreground/40 transition-colors">
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                         <path d="M2 5l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-foreground/50" />
                       </svg>
@@ -54,15 +55,15 @@ export function SolutionSection() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-accent">{cap.title}</p>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{cap.description}</p>
+                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{cap.description}</p>
                   </div>
                 </div>
               ))}
             </div>
 
             <a
-              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
-              className="inline-flex items-center gap-2 text-sm font-medium text-foreground/80 hover:text-foreground border-b border-foreground/20 hover:border-foreground/60 pb-0.5 transition-colors w-fit"
+              href={SITE_CTA_URL} data-cta="primary"
+              className="glass-button glass-button--primary"
             >
               Get your free Intelligent Systems OS
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -73,7 +74,7 @@ export function SolutionSection() {
 
           {/* Right  -  Architecture diagram */}
           <div className="flex flex-col gap-4">
-            <div className="border border-hairline rounded-sm bg-card overflow-hidden">
+            <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
                 <span className="text-xs font-mono text-muted-foreground">Intelligent System Architecture</span>
                 <div className="flex gap-1">
@@ -85,7 +86,7 @@ export function SolutionSection() {
 
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
-                <div className="border-2 border-accent rounded-sm px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
+                <div className="border-2 border-accent rounded-2xl px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
                   Knowledge & Workflow Layer
                   <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Context · Tools · Skills · Instructions · Feedback</div>
                 </div>
@@ -102,7 +103,7 @@ export function SolutionSection() {
                   {INTEGRATIONS.map((tool) => (
                     <div
                       key={tool}
-                      className="border border-hairline rounded-[3px] px-2 py-1.5 text-xs font-mono text-muted-foreground text-center bg-surface hover:border-foreground/30 hover:text-foreground transition-colors"
+                      className="glass-inset border border-hairline  px-2 py-1.5 text-xs font-mono text-muted-foreground text-center  hover:border-foreground/30 hover:text-foreground transition-colors"
                     >
                       {tool}
                     </div>
@@ -125,7 +126,7 @@ export function SolutionSection() {
                   ].map((output) => (
                     <div
                       key={output}
-                      className="border border-accent/20 rounded-[3px] px-3 py-2 text-xs text-accent/70 text-center bg-accent/5"
+                      className="border border-accent/20 rounded-xl px-3 py-2 text-xs text-accent/70 text-center bg-accent/5"
                     >
                       {output}
                     </div>
@@ -134,7 +135,7 @@ export function SolutionSection() {
               </div>
             </div>
 
-            <p className="text-xs text-muted-foreground text-center font-mono">
+            <p className="text-sm text-muted-foreground text-center font-mono">
               Your system is only as useful as the knowledge, data, and tools behind it.
             </p>
           </div>

@@ -1,3 +1,4 @@
+import { SITE_CTA_URL } from '@/lib/site-content'
 import { Brain, MessagesSquare, Workflow, TrendingUp } from "lucide-react"
 
 const MODULES = [
@@ -76,7 +77,7 @@ export function ShipOsSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-16">
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent font-semibold">
+          <p className="text-sm font-mono tracking-widest uppercase text-accent font-semibold">
             The Intelligent Systems Foundation
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
@@ -88,22 +89,22 @@ export function ShipOsSection() {
         </div>
 
         {/* 4 Module cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-hairline rounded-sm overflow-hidden">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {MODULES.map((mod) => {
             const Icon = mod.icon
             return (
-              <div key={mod.name} className="bg-background hover:bg-surface transition-colors p-6 flex flex-col gap-4 group">
+              <div key={mod.name} className="glass-panel glass-interactive hover:bg-surface transition-colors p-6 flex flex-col gap-4 group">
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 border border-hairline rounded-sm flex items-center justify-center group-hover:border-foreground/40 transition-colors">
+                  <div className="w-10 h-10 border border-hairline rounded-2xl flex items-center justify-center group-hover:border-foreground/40 transition-colors">
                     <Icon className="w-5 h-5 text-foreground" strokeWidth={1.5} />
                   </div>
-                  <span className="text-xs font-mono text-muted-foreground border border-hairline rounded-[2px] px-1.5 py-0.5">
+                  <span className="glass-chip text-xs font-mono text-muted-foreground border border-hairline rounded-full px-1.5 py-0.5">
                     {mod.os}
                   </span>
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-foreground">{mod.name}</h3>
-                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{mod.tagline}</p>
+                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{mod.tagline}</p>
                 </div>
                 <div className="mt-auto flex flex-col gap-1.5 pt-3 border-t border-hairline">
                   {mod.points.map((p) => (
@@ -121,17 +122,17 @@ export function ShipOsSection() {
         {/* How it works */}
         <div className="flex flex-col gap-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-3">How it works</p>
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-3">How it works</p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
               From operational chaos to a system that ships itself
             </h3>
           </div>
-          <div className="grid md:grid-cols-3 gap-px bg-hairline rounded-sm overflow-hidden">
+          <div className="grid md:grid-cols-3 gap-4">
             {STEPS.map((s) => (
-              <div key={s.step} className="bg-background p-6 flex flex-col gap-3">
+              <div key={s.step} className="glass-panel glass-interactive p-6 flex flex-col gap-3">
                 <span className="text-3xl font-mono font-semibold text-foreground/20 tabular-nums">{s.step}</span>
                 <h4 className="text-base font-semibold text-foreground">{s.title}</h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">{s.description}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
               </div>
             ))}
           </div>
@@ -140,7 +141,7 @@ export function ShipOsSection() {
         {/* Service access tiers - Workflow */}
         <div className="flex flex-col gap-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-3">How clients access our services</p>
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-3">How clients access our services</p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
               Productized Business Model
             </h3>
@@ -149,10 +150,10 @@ export function ShipOsSection() {
           {/* Workflow diagram */}
           <div className="grid md:grid-cols-3 gap-4">
             {WORKFLOW_TIERS.map((tier) => (
-              <div key={tier.name} className="rounded-sm border border-hairline bg-card hover:bg-surface transition-colors p-6 flex flex-col gap-4">
+              <div key={tier.name} className="glass-panel glass-interactive border border-hairline  hover:bg-surface transition-colors p-6 flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
                   <h4 className="text-lg font-semibold text-accent">{tier.name}</h4>
-                  <p className="text-xs font-mono text-muted-foreground">{tier.description}</p>
+                  <p className="text-sm font-mono text-muted-foreground">{tier.description}</p>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">{tier.details}</p>
                 <div className="pt-3 border-t border-hairline mt-auto">
@@ -171,7 +172,7 @@ export function ShipOsSection() {
         </div>
 
         {/* CTA */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-hairline rounded-sm bg-card p-8">
+        <div className="glass-panel glass-interactive flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-hairline   p-8">
           <div className="max-w-xl">
                 <h3 className="text-xl font-semibold text-foreground">Ready to build your agentic business system?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
@@ -179,10 +180,10 @@ export function ShipOsSection() {
             </p>
           </div>
           <a
-            href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
+            href={SITE_CTA_URL} data-cta="primary"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 inline-flex items-center gap-2 bg-accent text-accent-foreground rounded-sm px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
+            className="glass-button glass-button--primary"
           >
 Get your free Intelligent Systems OS
           </a>

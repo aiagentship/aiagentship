@@ -1,7 +1,8 @@
+import { SITE_CTA_URL } from './lib/site-content'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const markdown = `# AI Agentship\n\n## Intelligent Systems for Firms That Sell Expertise\n\nAI Agentship builds dashboards, research, reporting, and decision-support systems grounded in company knowledge, data, and tools.\n\n## What we build\n\n- Internal Intelligent Systems for your team\n- External Intelligent Systems for your clients\n- Embedded Intelligent Systems for your product\n- Company knowledge systems and connected research workflows\n- Supporting MCP integrations, AI harness engineering, permissions, and human review\n\n## Explore\n\n- About: /#about\n- Systems: /#systems\n- Services: /#services\n- Packages: /#pricing\n- Contact: /#contact\n- Intelligent Systems OS: https://whop.com/ai-agentship-com/intelligent-systems-pro\n- Agent authentication and discovery notes: /auth.md\n`
+const markdown = `# AI Agentship\n\n## Intelligent Systems for Firms That Sell Expertise\n\nAI Agentship builds dashboards, research, reporting, and decision-support systems grounded in company knowledge, data, and tools.\n\n## What we build\n\n- Internal Intelligent Systems for your team\n- External Intelligent Systems for your clients\n- Embedded Intelligent Systems for your product\n- Company knowledge systems and connected research workflows\n- Supporting MCP integrations, AI harness engineering, permissions, and human review\n\n## Explore\n\n- About: /#about\n- Systems: /#systems\n- Services: /#services\n- Packages: /#pricing\n- Contact: /#contact\n- Intelligent Systems OS: ${SITE_CTA_URL}\n- Agent authentication and discovery notes: /auth.md\n`
 
 export function middleware(request: NextRequest) {
   const response = request.headers.get('accept')?.includes('text/markdown') && request.nextUrl.pathname === '/'

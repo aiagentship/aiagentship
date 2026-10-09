@@ -1,7 +1,3 @@
-'use client'
-
-import { useState } from 'react'
-
 const DEPARTMENTS = [
   {
     name: "Leadership",
@@ -78,131 +74,23 @@ const DEPARTMENTS = [
 ]
 
 export function DepartmentsSection() {
-  const [hoveredDept, setHoveredDept] = useState<number | null>(null)
-
-  return (
-    <section id="departments" className="py-16 sm:py-20 lg:py-24 border-t border-hairline">
-      <div className="container mx-auto max-w-7xl px-6">
-        {/* Header */}
-        <div className="max-w-2xl mb-12 text-center mx-auto">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-            Use Cases
-          </p>
-          <p className="text-sm text-accent font-semibold mb-4">
-            Intelligent Systems Across Your Firm
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
-            Human-Agent Teams for <span className="text-accent">Every Function</span>
-          </h2>
-          <p className="text-base text-muted-foreground leading-relaxed text-pretty">
-            Every function requires judgment, coordination, and accountable execution. We design human-agent teams around how your organization creates value - connecting the right roles, tools, skills, context, decision rights, and approvals across 12 core functions.
-          </p>
-        </div>
-
-        {/* Departments Grid - Equal Height Cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16 auto-rows-fr">
-          {DEPARTMENTS.map((dept, i) => (
-            <div
-              key={i}
-              onMouseEnter={() => setHoveredDept(i)}
-              onMouseLeave={() => setHoveredDept(null)}
-              className={`group relative rounded-lg border overflow-hidden transition-all duration-300 cursor-pointer flex flex-col ${
-                hoveredDept === i
-                  ? 'border-accent bg-surface shadow-xl'
-                  : 'border-hairline bg-card'
-              }`}
-            >
-              {/* Top gradient accent bar - expands on hover */}
-              <div className={`absolute top-0 left-0 right-0 h-1 transition-all duration-300 ${
-                hoveredDept === i 
-                  ? 'bg-gradient-to-r from-accent to-accent/40' 
-                  : 'bg-gradient-to-r from-accent/40 to-accent/0'
-              }`}></div>
-
-              {/* Content */}
-              <div className="p-5 flex flex-col gap-4 flex-1">
-                {/* Header with icon and title */}
-                <div className="flex items-start gap-3">
-                  <span className={`text-3xl transition-all duration-300 ${
-                    hoveredDept === i ? 'scale-125 translate-y-0' : 'scale-100'
-                  }`}>{dept.icon}</span>
-                  <div className="flex-1 min-w-0">
-                    <h3 className={`text-sm font-semibold transition-colors duration-300 ${
-                      hoveredDept === i ? 'text-accent' : 'text-accent'
-                    }`}>{dept.name}</h3>
-                    <div className={`h-1 mt-2 bg-accent/30 rounded-full transition-all duration-300 ${
-                      hoveredDept === i ? 'w-full' : 'w-6'
-                    }`}></div>
-                  </div>
-                </div>
-
-                {/* Workflows - visible on hover */}
-                <div className={`flex flex-col gap-2 transition-all duration-300 ${
-                  hoveredDept === i ? 'opacity-100 visible' : 'opacity-0 invisible absolute'
-                }`}>
-                  <p className="text-xs text-muted-foreground font-mono tracking-wider uppercase font-semibold">
-                    Workflows
-                  </p>
-                  <ul className="flex flex-col gap-1.5">
-                    {dept.workflows.map((workflow, j) => (
-                      <li
-                        key={j}
-                        className="text-xs text-muted-foreground leading-relaxed transition-all duration-300"
-                        style={{
-                          transitionDelay: hoveredDept === i ? `${j * 40}ms` : '0ms',
-                        }}
-                      >
-                        <span className="text-accent font-semibold">›</span> {workflow}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Benefit - always visible but changes style on hover */}
-                <div className={`pt-3 border-t transition-all duration-300 mt-auto ${
-                  hoveredDept === i ? 'border-accent/40' : 'border-hairline/50'
-                }`}>
-                  <p className={`text-xs leading-relaxed font-medium transition-colors duration-300 ${
-                    hoveredDept === i ? 'text-accent' : 'text-foreground/70'
-                  }`}>
-                    {dept.benefit}
-                  </p>
-                </div>
-              </div>
-
-              {/* Bottom accent line - appears on hover */}
-              <div className={`h-0.5 bg-gradient-to-r from-accent/40 via-accent to-accent/40 transition-all duration-300 ${
-                hoveredDept === i ? 'opacity-100' : 'opacity-0'
-              }`}></div>
-            </div>
-          ))}
-        </div>
-
-        {/* Summary statement */}
-        <div className="border-l-2 border-accent pl-6 py-4 mb-12 max-w-3xl mx-auto">
-          <p className="text-sm text-foreground font-medium mb-2">
-            Every engagement needs coordination. Every agent needs a role.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Intelligent Systems connect company knowledge, data, tools, and human review so dashboards, research, and reporting support useful work across the firm.
-          </p>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center">
-          <p className="text-sm text-muted-foreground mb-6">
-            Start with one delivery workflow. Orchestrate the system around every engagement.
-          </p>
-          <a
-              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-accent-foreground rounded-sm text-sm font-semibold hover:bg-accent/90 transition-colors"
-          >
-Get your free Intelligent Systems OS
-          </a>
-        </div>
+  return <section id="departments" className="px-6">
+    <div className="mx-auto max-w-7xl">
+      <div className="max-w-2xl mb-12">
+        <p className="section-eyebrow mb-4">Use cases</p>
+        <h2>Intelligent Systems across your firm</h2>
+        <p className="mt-5 text-muted-foreground">Connect company knowledge, data, and tools to the work each team does. Research, reporting, and decision support, with human review where it matters.</p>
       </div>
-    </section>
-  )
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        {DEPARTMENTS.map(dept => <article key={dept.name} className="glass-panel glass-interactive p-4 sm:p-6 flex flex-col gap-4">
+          <span className="text-2xl" aria-hidden="true">{dept.icon}</span>
+          <h3 className="text-base font-semibold">{dept.name}</h3>
+          <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+            {dept.workflows.map(workflow => <li key={workflow}>{workflow}</li>)}
+          </ul>
+          <p className="text-xs text-muted-foreground border-t border-hairline pt-4 mt-auto">{dept.benefit}</p>
+        </article>)}
+      </div>
+    </div>
+  </section>
 }

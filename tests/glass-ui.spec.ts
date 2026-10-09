@@ -1,0 +1,62 @@
+import { test, expect } from '@playwright/test'
+
+const ctaUrl = 'https://whop.com/ai-agentship-com/intelligent-systems-lite/'
+
+test.beforeEach(async ({ page }) => {
+  // Local QA never sends traffic to analytics, checkout or other external services.
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url())
+    return url.hostname === '127.0.0.1' ? route.continue() : route.abort()
+  })
+  await page.goto('/')
+})
+
+test('dashboard, CTA destinations and responsive surfaces', async ({ page }, testInfo) => {
+  await expect(page.getByText('Sample data', { exact: true }).first()).toBeVisible()
+  const ctas = page.locator('a[data-cta="primary"]')
+  expect(await ctas.count()).toBeGreaterThan(5)
+  for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', ctaUrl)
+  const guide = await page.request.get('/llms.txt')
+  expect(await guide.text()).toContain(ctaUrl)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
+  if (testInfo.project.name !== 'desktop') {
+    await expect(page.locator('.glass-cursor')).toBeHidden()
+  }
+  if (testInfo.project.name === 'reduced-motion') {
+    expect(await page.locator('.ambient-orb').first().evaluate(node => getComputedStyle(node).animationName)).toBe('none')
+    await expect(page.locator('#about')).toBeVisible()
+  }
+  await page.screenshot({ path: testInfo.outputPath('hero.png'), animations: 'disabled' })
+  await page.locator('#pricing').screenshot({ path: testInfo.outputPath('pricing.png'), animations: 'disabled' })
+  await page.screenshot({ path: testInfo.outputPath('homepage.png'), fullPage: true, animations: 'disabled' })
+})
+
+test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
+  const first = page.getByRole('button', { name: 'What is an Intelligent System?', exact: true })
+  const second = page.getByRole('button', { name: 'Who are Intelligent Systems for?', exact: true })
+  await first.focus()
+  await page.keyboard.press('Enter')
+  await expect(first).toHaveAttribute('aria-expanded', 'true')
+  await page.keyboard.press('ArrowDown')
+  await expect(second).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(second).toHaveAttribute('aria-expanded', 'true')
+  await expect(first).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile')
+  const toggle = page.getByRole('button', { name: 'Open navigation', exact: true })
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  const nav = page.getByRole('navigation', { name: 'Mobile navigation' })
+  await expect(nav).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(toggle).toBeFocused()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await page.keyboard.press('Enter')
+  await nav.getByRole('link', { name: 'FAQ', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Open navigation', exact: true })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page).toHaveURL(/#faq$/)
+})

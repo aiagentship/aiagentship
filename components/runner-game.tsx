@@ -402,7 +402,7 @@ export function RunnerGame() {
         width={GAME_WIDTH}
         height={GAME_HEIGHT}
         onClick={handleClick}
-        className="border border-hairline rounded-sm cursor-pointer max-w-full"
+        className="border border-hairline rounded-2xl cursor-pointer max-w-full"
         style={{ imageRendering: "pixelated" }}
       />
     </div>

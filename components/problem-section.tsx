@@ -24,7 +24,7 @@ export function ProblemSection() {
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
         <div className="max-w-2xl mb-16">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+          <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             The expertise gap
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -36,31 +36,31 @@ export function ProblemSection() {
         </div>
 
         {/* Pain point grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-hairline rounded-sm overflow-hidden">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {PAIN_POINTS.map((point, i) => (
             <div
               key={i}
-              className="bg-background hover:bg-surface transition-colors p-6 flex flex-col gap-2 group"
+              className="glass-panel glass-interactive hover:bg-surface transition-colors p-6 flex flex-col gap-2 group"
             >
               <div className="flex items-start gap-3">
-                <div className="mt-1 w-4 h-4 flex-shrink-0 border border-foreground/20 rounded-[3px] flex items-center justify-center group-hover:border-foreground/50 transition-colors">
+                <div className="mt-1 w-4 h-4 flex-shrink-0 border border-foreground/20 rounded-xl flex items-center justify-center group-hover:border-foreground/50 transition-colors">
                   <div className="w-1.5 h-1.5 rounded-[1px] bg-foreground/40 group-hover:bg-foreground/80 transition-colors" />
                 </div>
                 <p className="text-sm font-medium text-foreground leading-snug">{point.label}</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed pl-7">{point.detail}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed pl-7">{point.detail}</p>
             </div>
           ))}
         </div>
 
         {/* Diagram */}
-        <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
+        <div className="glass-panel mt-16 border border-hairline  p-6">
+          <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-6">
             Raw model vs. Intelligent System
           </p>
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-medium text-foreground/60">Raw AI Agents</p>
+              <p className="text-sm font-medium text-foreground/60">Raw AI Agents</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="w-40 h-1.5 bg-red-500/30 rounded-full"></div>
@@ -77,7 +77,7 @@ export function ProblemSection() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-medium text-accent">Knowledge-grounded systems</p>
+              <p className="text-sm font-medium text-accent">Knowledge-grounded systems</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>

@@ -49,7 +49,7 @@ export function CaseStudiesSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+            <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
               Case Studies
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -62,25 +62,25 @@ export function CaseStudiesSection() {
           {CASE_STUDIES.map((cs, i) => (
             <div
               key={i}
-              className="border border-hairline rounded-sm bg-card hover:bg-surface transition-colors overflow-hidden group"
+              className="glass-panel glass-interactive border border-hairline   hover:bg-surface transition-colors overflow-hidden group"
             >
               <div className="p-6 grid md:grid-cols-3 gap-8">
                 {/* Left */}
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-mono text-muted-foreground border border-hairline rounded-[2px] px-1.5 py-0.5">{cs.industry}</span>
+                    <span className="glass-chip text-xs font-mono text-muted-foreground border border-hairline rounded-full px-1.5 py-0.5">{cs.industry}</span>
                     <span className="text-xs text-muted-foreground">{cs.size}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-foreground">{cs.client}</h3>
+                  <h3 className="text-lg font-semibold text-foreground">{cs.client}</h3>
                   <div className="flex flex-col gap-2">
-                    <span className="inline-flex w-fit items-center text-xs font-mono text-foreground border border-foreground/30 rounded-[2px] px-1.5 py-0.5">
+                    <span className="glass-chip inline-flex w-fit items-center text-xs font-mono text-foreground border border-foreground/30 rounded-full px-1.5 py-0.5">
                       {cs.moduleLabel}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {cs.modules.map((m) => (
                         <span
                           key={m}
-                          className="text-xs font-mono text-muted-foreground bg-surface border border-hairline rounded-[2px] px-1.5 py-0.5"
+                          className="glass-chip glass-inset text-xs font-mono text-muted-foreground  border border-hairline rounded-full px-1.5 py-0.5"
                         >
                           {m}
                         </span>
@@ -88,23 +88,23 @@ export function CaseStudiesSection() {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5">Challenge</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{cs.challenge}</p>
+                    <p className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-1.5">Challenge</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{cs.challenge}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1.5">Solution</p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{cs.solution}</p>
+                    <p className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-1.5">Solution</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{cs.solution}</p>
                   </div>
                 </div>
 
                 {/* Right  -  results */}
                 <div className="md:col-span-2 flex flex-col gap-4">
-                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Operational Outcomes</p>
+                  <p className="text-sm font-mono uppercase tracking-wider text-muted-foreground">Operational Outcomes</p>
                   <div className="grid grid-cols-3 gap-4">
                     {cs.results.map((result, j) => (
-                      <div key={j} className="border border-hairline rounded-sm p-4 bg-surface group-hover:bg-card transition-colors">
+                      <div key={j} className="glass-panel glass-interactive border border-hairline  p-4 bg-surface group-hover:bg-card transition-colors">
                         <p className="text-2xl font-semibold text-foreground tabular-nums">{result.metric}</p>
-                        <p className="text-xs text-muted-foreground mt-1 leading-snug">{result.label}</p>
+                        <p className="text-sm text-muted-foreground mt-1 leading-snug">{result.label}</p>
                       </div>
                     ))}
                   </div>

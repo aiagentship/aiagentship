@@ -25,4 +25,6 @@ id_ed25519
 node_modules
 .next/
 *.tsbuildinfo
+test-results/
+playwright-report/
 .DS_Store

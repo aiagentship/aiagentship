@@ -1,3 +1,5 @@
+export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/intelligent-systems-lite/'
+
 export const SITE_DESCRIPTION = 'AI Agentship builds Intelligent Systems for firms that sell expertise: dashboards, research, reporting, and decision support grounded in company knowledge, data, and tools.'
 
 export const SITE_CAPABILITIES = ['Intelligent dashboards', 'Research systems', 'Reporting systems', 'Company knowledge systems', 'Decision support', 'MCP and tool integrations']

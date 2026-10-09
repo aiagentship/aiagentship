@@ -1,3 +1,4 @@
+import { SITE_CTA_URL } from '@/lib/site-content'
 const WORKSPACE_FEATURES = [
   {
     title: "Conversational Workspaces",
@@ -36,7 +37,7 @@ export function WorkspacesSection() {
         <div className="flex flex-col gap-16">
           {/* Header */}
           <div className="max-w-2xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-4">
               Expertise Workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -53,11 +54,11 @@ export function WorkspacesSection() {
               {WORKSPACE_FEATURES.map((feature, i) => (
                 <div
                   key={i}
-                  className="border border-hairline rounded-sm p-5 bg-card hover:bg-surface transition-colors flex flex-col gap-3 group"
+                  className="glass-panel glass-interactive border border-hairline  p-5  hover:bg-surface transition-colors flex flex-col gap-3 group"
                 >
                   <div>
                     <p className="text-sm font-semibold text-foreground">{feature.title}</p>
-                    <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">{feature.description}</p>
+                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">{feature.description}</p>
                   </div>
                   <div className="mt-auto pt-3 border-t border-hairline">
                     <span className="text-xs font-mono text-foreground/50 group-hover:text-foreground/70 transition-colors">
@@ -69,7 +70,7 @@ export function WorkspacesSection() {
             </div>
 
             {/* Right  -  Dashboard mockup */}
-            <div className="border border-hairline rounded-sm bg-card overflow-hidden">
+            <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-2 h-2 rounded-full bg-foreground/60" />
@@ -86,16 +87,16 @@ export function WorkspacesSection() {
                     { label: "AI Agents Online", value: "7" },
                     { label: "Tasks Automated", value: "183" },
                   ].map((m) => (
-                    <div key={m.label} className="bg-surface rounded-[3px] p-3 border border-hairline">
+                    <div key={m.label} className="glass-inset p-3 border border-hairline">
                       <p className="text-lg font-semibold text-foreground tabular-nums">{m.value}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5">{m.label}</p>
+                      <p className="text-sm text-muted-foreground mt-0.5">{m.label}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Pipeline rows */}
                 <div className="flex flex-col gap-2 mt-1">
-                  <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-1">
+                  <p className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-1">
                     Delivery Pipelines
                   </p>
                   {DASHBOARD_ROWS.map((row, i) => (
@@ -115,8 +116,8 @@ export function WorkspacesSection() {
                 </div>
 
                 {/* AI activity */}
-                <div className="bg-surface rounded-[3px] border border-hairline p-3 mt-1">
-                  <p className="text-xs font-mono text-muted-foreground mb-2">Recent Agent Activity</p>
+                <div className="glass-inset border border-hairline p-3 mt-1">
+                  <p className="text-sm font-mono text-muted-foreground mb-2">Recent Agent Activity</p>
                   <div className="flex flex-col gap-1.5">
                     {[
                       "Routed 3 client briefs to delivery team",
@@ -136,10 +137,10 @@ export function WorkspacesSection() {
 
           <div className="flex justify-center">
             <a
-              href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
+              href={SITE_CTA_URL} data-cta="primary"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-6 py-3 rounded-sm hover:bg-accent/90 transition-colors"
+              className="glass-button glass-button--primary"
             >
               Get your free Intelligent Systems OS
             </a>

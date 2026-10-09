@@ -66,7 +66,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
       <WebMcpRegistration />
       <Navbar />
       <Hero />

@@ -1,4 +1,4 @@
-import { SITE_FAQS } from "@/lib/site-content"
+export { GlassFaq as FAQSection } from "./glass-faq"
 
 const INSIGHTS = [
   {
@@ -107,7 +107,7 @@ const TECH_STACK = [
   { name: "MCP Protocol", category: "Infra" },
 ]
 
-const FAQS = SITE_FAQS
+
 
 export function InsightsSection() {
   return (
@@ -115,7 +115,7 @@ export function InsightsSection() {
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Insights</p>
+            <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Insights</p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
               Building Intelligent Systems from Firm Expertise
             </h2>
@@ -127,14 +127,14 @@ export function InsightsSection() {
             <a
               key={i}
               href="#"
-              className="border border-hairline rounded-sm p-5 bg-card hover:bg-surface transition-colors flex flex-col gap-3 group"
+              className="glass-panel glass-interactive border border-hairline  p-5  hover:bg-surface transition-colors flex flex-col gap-3 group"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-mono text-muted-foreground border border-hairline rounded-[2px] px-1.5 py-0.5">{post.category}</span>
+                <span className="glass-chip text-xs font-mono text-muted-foreground border border-hairline rounded-full px-1.5 py-0.5">{post.category}</span>
                 <span className="text-xs text-muted-foreground">{post.date}</span>
               </div>
-              <h3 className="text-sm font-semibold text-foreground leading-snug group-hover:text-foreground transition-colors">{post.title}</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed flex-1">{post.excerpt}</p>
+              <h3 className="text-lg font-semibold text-foreground leading-snug group-hover:text-foreground transition-colors">{post.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed flex-1">{post.excerpt}</p>
               <div className="flex items-center justify-between pt-3 border-t border-hairline mt-auto">
                 <span className="text-xs font-mono text-muted-foreground">{post.readTime}</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-muted-foreground group-hover:text-foreground transition-colors" aria-hidden="true">
@@ -154,7 +154,7 @@ export function SocialSection() {
     <section className="relative py-24 px-6 border-t border-hairline bg-surface/20">
       <div className="mx-auto max-w-7xl flex flex-col gap-10">
         <div className="max-w-xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Community</p>
+          <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Community</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
             Follow the Journey
           </h2>
@@ -169,7 +169,7 @@ export function SocialSection() {
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-hairline rounded-sm p-5 bg-card hover:bg-surface hover:border-foreground/20 transition-colors flex flex-col gap-3 group"
+              className="glass-panel glass-interactive border border-hairline  p-5  hover:bg-surface hover:border-foreground/20 transition-colors flex flex-col gap-3 group"
             >
               <div className="flex items-center justify-between">
                 <div className="text-muted-foreground group-hover:text-foreground transition-colors">{social.icon}</div>
@@ -179,9 +179,9 @@ export function SocialSection() {
               </div>
               <div>
                 <p className="text-sm font-medium text-foreground">{social.label}</p>
-                <p className="text-xs font-mono text-muted-foreground">{social.handle}</p>
+                <p className="text-sm font-mono text-muted-foreground">{social.handle}</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">{social.description}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{social.description}</p>
             </a>
           ))}
         </div>
@@ -195,7 +195,7 @@ export function TechStackSection() {
     <section className="relative py-24 px-6 border-t border-hairline">
       <div className="mx-auto max-w-7xl flex flex-col gap-10">
         <div className="max-w-xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Tech Stack</p>
+          <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Tech Stack</p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
             Built on Proven Foundations
           </h2>
@@ -208,38 +208,11 @@ export function TechStackSection() {
           {TECH_STACK.map((tool) => (
             <div
               key={tool.name}
-              className="flex items-center gap-2 border border-hairline rounded-sm px-4 py-2.5 bg-card hover:bg-surface hover:border-foreground/20 transition-colors"
+              className="glass-panel glass-interactive flex items-center gap-2 border border-hairline  px-4 py-2.5  hover:bg-surface hover:border-foreground/20 transition-colors"
             >
               <div className="w-1.5 h-1.5 rounded-full bg-foreground/30" />
               <span className="text-sm font-medium text-foreground/80">{tool.name}</span>
               <span className="text-xs font-mono text-muted-foreground">{tool.category}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function FAQSection() {
-  return (
-    <section id="faq" className="relative py-24 px-6 border-t border-hairline bg-surface/20">
-      <div className="mx-auto max-w-4xl flex flex-col gap-10">
-        <div>
-          <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-4">FAQ</p>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.1] text-foreground">
-            Common Questions
-          </h2>
-        </div>
-
-        <div className="flex flex-col gap-0 border border-hairline rounded-sm overflow-hidden">
-          {FAQS.map((faq, i) => (
-            <div
-              key={i}
-              className={`p-6 ${i !== FAQS.length - 1 ? "border-b border-hairline" : ""} hover:bg-surface transition-colors`}
-            >
-              <p className="text-sm font-semibold text-foreground mb-2">{faq.q}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{faq.a}</p>
             </div>
           ))}
         </div>

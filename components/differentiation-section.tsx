@@ -1,3 +1,4 @@
+import { SITE_CTA_URL } from '@/lib/site-content'
 const COMPARISON_ROWS = [
   {
     aspect: "Agent Foundation",
@@ -41,7 +42,7 @@ export function DifferentiationSection() {
     <section className="relative py-24 px-6 border-t border-hairline bg-surface/20">
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
         <div className="max-w-2xl">
-          <p className="text-xs font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
+          <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Why We&apos;re Different
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
@@ -52,49 +53,25 @@ export function DifferentiationSection() {
           </p>
         </div>
 
-        {/* Comparison table */}
-        <div className="border border-hairline rounded-sm overflow-hidden">
-          {/* Header */}
-          <div className="grid grid-cols-3 bg-surface border-b border-hairline">
-            <div className="p-4 text-xs font-mono text-muted-foreground uppercase tracking-wider">Aspect</div>
-            <div className="p-4 text-xs font-mono text-muted-foreground uppercase tracking-wider border-l border-hairline">
-              Others
-            </div>
-            <div className="p-4 text-xs font-mono text-foreground/70 uppercase tracking-wider border-l border-hairline">
-              AI Agentship
-            </div>
-          </div>
-
-          {/* Rows */}
-          {COMPARISON_ROWS.map((row, i) => (
-            <div
-              key={i}
-              className={`grid grid-cols-3 ${i % 2 === 0 ? "bg-background" : "bg-card"} hover:bg-surface transition-colors`}
-            >
-              <div className="p-4 text-xs font-medium text-foreground/70 border-b border-hairline">
-                {row.aspect}
-              </div>
-              <div className="p-4 text-xs text-muted-foreground border-l border-hairline border-b border-hairline leading-relaxed">
-                {row.others}
-              </div>
-              <div className="p-4 text-xs text-foreground/80 border-l border-hairline border-b border-hairline leading-relaxed font-medium">
-                {row.us}
-              </div>
-            </div>
-          ))}
+        <div className="glass-panel glass-table-scroll" role="region" aria-label="Compare system approaches" tabIndex={0}>
+          <table className="glass-table">
+            <caption className="sr-only">How AI Agentship approaches Intelligent Systems</caption>
+            <thead><tr><th scope="col">Aspect</th><th scope="col">Typical approach</th><th scope="col">AI Agentship</th></tr></thead>
+            <tbody>{COMPARISON_ROWS.map(row => <tr key={row.aspect}><th scope="row">{row.aspect}</th><td className="text-muted-foreground">{row.others}</td><td>{row.us}</td></tr>)}</tbody>
+          </table>
         </div>
 
         {/* Bottom callout */}
-        <div className="border border-accent/20 rounded-sm p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="text-sm font-semibold text-foreground">Get your free Intelligent Systems OS</p>
-            <p className="text-xs text-muted-foreground mt-1">Book a 30-minute audit call. We&apos;ll show you exactly where your current setup is leaving capability on the table.</p>
+            <p className="text-sm text-muted-foreground mt-1">Explore the free Intelligent Systems OS and start connecting your knowledge, research, and reporting.</p>
           </div>
           <a
-            href="https://whop.com/ai-agentship-com/intelligent-systems-pro"
+            href={SITE_CTA_URL} data-cta="primary"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-shrink-0 flex items-center gap-2 bg-accent text-accent-foreground text-sm font-semibold px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-colors"
+            className="glass-button glass-button--primary"
           >
             Get your free Intelligent Systems OS
           </a>
