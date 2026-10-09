@@ -1,48 +1,16 @@
 export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/intelligent-systems-lite/'
-
-export const SITE_DESCRIPTION = 'AI Agentship builds Intelligent Systems for firms that sell expertise: dashboards, research, reporting, and decision support grounded in company knowledge, data, and tools.'
-
+export const SITE_TITLE = 'AI Agentship | Your Expertise. Built to Scale.'
+export const SITE_DESCRIPTION = 'Intelligent Systems for expertise-led firms. Turn company knowledge into repeatable research, reporting, and decision workflows with AI Agentship.'
 export const SITE_CAPABILITIES = ['Intelligent dashboards', 'Research systems', 'Reporting systems', 'Company knowledge systems', 'Decision support', 'MCP and tool integrations']
-
 export const SITE_FAQS = [
-  {
-    "q": "What is an Intelligent System?",
-    "a": "An Intelligent System connects your company knowledge, data, and tools into a dashboard, research workspace, reporting workflow, or decision-support product. AI agents use that context to help your team apply its expertise."
-  },
-  {
-    "q": "Who are Intelligent Systems for?",
-    "a": "We work with firms that sell expertise and need to make their knowledge easier to find, apply, and scale across internal work, client delivery, or a proprietary product."
-  },
-  {
-    "q": "What types of systems do you build?",
-    "a": "We build internal systems for your team, external systems for your clients, and embedded systems for your product. These include dashboards, research systems, reporting systems, and decision-support workspaces."
-  },
-  {
-    "q": "What goes into an Intelligent System?",
-    "a": "We map the workflow, organize company knowledge and data, connect approved tools, build the interface and AI workflows, and add review, testing, documentation, and handoff. Harness engineering supports the context, skills, and permissions behind the system."
-  },
-  {
-    "q": "Can the system adapt as AI models improve?",
-    "a": "Yes. We design the knowledge, integrations, and workflows so they can be retained as models change. Model upgrades are evaluated before they become part of your daily work."
-  },
-  {
-    "q": "How does MCP fit into the system?",
-    "a": "MCP connects AI agents to approved tools and data. It is supporting infrastructure for your dashboards, research, and reporting workflows, with defined access boundaries and human approval where needed."
-  },
-  {
-    "q": "Do humans remain involved?",
-    "a": "Yes. People set direction, review consequential outputs, approve sensitive actions, and resolve exceptions. AI agents work within defined permissions and review paths."
-  },
-  {
-    "q": "Can you work with our existing tools?",
-    "a": "Yes. We connect existing CRMs, project management tools, documents, databases, and communication systems through MCP and APIs where appropriate."
-  },
-  {
-    "q": "How do you make Intelligent Systems reliable?",
-    "a": "We ground work in approved sources, define permissions and review points, test outputs against the workflow, and monitor results. Reliability is evaluated in the context of your actual work."
-  },
-  {
-    "q": "How long does an implementation take?",
-    "a": "We start with a knowledge and workflow audit, then build and test the highest-value system first. Timing depends on source readiness, integrations, and the scope of the dashboard, research, or reporting workflow."
-  }
+  { q: 'What is an Intelligent System?', a: 'A working connection between your firm’s knowledge, data, tools, and AI workflows. It can take the form of a research workspace, reporting system, dashboard, or client-facing product. The goal is to make your expertise easier to apply consistently, with people reviewing the work that needs professional judgment.' },
+  { q: 'Who are Intelligent Systems for?', a: 'Firms whose value comes from expertise: advisory businesses, consultancies, agencies, and specialist service teams. The strongest starting point is a recurring workflow that depends on company knowledge and takes meaningful effort to research, assemble, or review.' },
+  { q: 'What is the difference between Lite and a custom system?', a: 'Intelligent Systems Lite is the learning offer on Whop for founders and operators who want to build agent harnesses themselves. It covers foundations such as context, tools, MCP, knowledge systems, testing, and deployment. A custom implementation is a separate engagement designed around your firm’s workflow, sources, and delivery requirements.' },
+  { q: 'Which system should we start with?', a: 'Choose Internal for work your team does inside the firm, External for research or reporting your clients use, and Embedded for intelligence inside your own product. Start with one workflow, a named owner, accessible sources, and a clear definition of a useful output.' },
+  { q: 'What does a custom implementation include?', a: 'The agreed scope can include workflow mapping, knowledge and data structure, tool integrations, an interface, AI workflows, evaluation, documentation, and handoff. Deliverables, access requirements, commercial terms, and ongoing support are agreed for the engagement.' },
+  { q: 'Can you work with our existing tools?', a: 'Yes, where their APIs, permissions, and data quality support the workflow. We assess your documents, databases, CRM, and other tools before choosing integrations. The system should fit the way your firm works rather than require an unnecessary stack change.' },
+  { q: 'How is confidential information handled?', a: 'Access boundaries, approved sources, provider settings, and review requirements are part of the system design. Sensitive actions should have explicit permissions and approval paths. The controls required for your data and obligations are assessed during scoping; they are not assumed from a generic AI setup.' },
+  { q: 'Do humans remain involved?', a: 'Yes. Your team owns the standards, approves consequential work, and handles exceptions. We design the research, drafting, and coordination around those responsibilities so AI supports your judgment.' },
+  { q: 'How do you evaluate reliability?', a: 'We test representative tasks against your source material and acceptance criteria, review failure cases, and refine the workflow. Grounding and review reduce risk, but no AI system can promise zero errors. Model or workflow changes need evaluation before broader use.' },
+  { q: 'How are timing and investment determined?', a: 'They depend on the workflow, source readiness, integrations, interface, and review requirements. We define scope and acceptance criteria before the build. Embedded engagements currently start at $50k; ongoing support and third-party costs depend on the agreement.' },
 ]

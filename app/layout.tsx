@@ -5,6 +5,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { GlassBackground } from '@/components/glass-background'
 import { GlassEffects } from '@/components/glass-effects'
+import { SITE_TITLE, SITE_DESCRIPTION } from '@/lib/site-content'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -20,9 +21,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.aiagentship.com'),
-  title: 'AI Agentship  -  Intelligent Systems for Firms That Sell Expertise',
+  title: SITE_TITLE,
   description:
-    'AI Agentship builds dashboards, research, and reporting systems based on your company knowledge, data, and tools.',
+    SITE_DESCRIPTION,
   keywords: [
     'AI Agentship',
     'Intelligent Systems',
@@ -34,9 +35,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'AI Agentship  -  Intelligent Systems for Firms That Sell Expertise',
+    title: SITE_TITLE,
     description:
-      'We build dashboards, research, and reporting systems that help firms turn knowledge and data into better decisions and client work.',
+      SITE_DESCRIPTION,
     type: 'website',
     url: 'https://aiagentship.com/',
   },

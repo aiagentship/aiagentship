@@ -25,7 +25,7 @@ const structuredData = {
       name: "AI Agentship",
       url: "https://www.aiagentship.com/",
       description: SITE_DESCRIPTION,
-      slogan: "Intelligent systems for firms that sell expertise.",
+      slogan: "Your expertise. Built to scale.",
       knowsAbout: SITE_CAPABILITIES,
       areaServed: "Worldwide",
       brand: { "@type": "Brand", name: "AI Agentship" },

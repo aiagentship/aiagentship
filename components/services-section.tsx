@@ -13,7 +13,7 @@ export function ServicesSection() {
 What We Build
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Systems that make expertise easier to use
+              Concrete systems. Valuable work.
             </h2>
           </div>
           <a
@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get your free Intelligent Systems OS
+Explore Intelligent Systems Lite
           </a>
         </div>
 
