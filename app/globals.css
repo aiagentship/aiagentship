@@ -76,9 +76,9 @@
   height: var(--particle-size);
   border-radius: 9999px;
   background: var(--accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 55%, transparent);
-  transition: opacity 180ms ease-out;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
   will-change: transform, opacity;
+  transform: translate3d(-100px, -100px, 0);
 }
 
 @layer base {
