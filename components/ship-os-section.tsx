@@ -77,13 +77,13 @@ export function ShipOsSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
           <p className="text-xs font-mono tracking-widest uppercase text-accent font-semibold">
-            The Harness Setup System
+            The Intelligent Systems Foundation
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
             Designing Human-Agent Operating Systems
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We engineer harnesses for real operations - and build the operating layer into the way your company works. We define context, tools, skills, instructions, workflows, approvals, and measurement so models can operate with useful autonomy. Harness Operations is the execution layer that keeps the system improving.
+            We build Intelligent Systems around your company knowledge, data, and tools. Dashboards, research workspaces, and reporting workflows use that foundation, with supporting infrastructure for context, skills, permissions, review, and measurement.
           </p>
         </div>
 

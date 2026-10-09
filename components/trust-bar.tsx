@@ -1,5 +1,5 @@
 const TRUST_ITEMS = [
-  "AI-Native Operating Models",
+  "Intelligent Systems",
   "Human-Agent Teams",
   "Decision Rights",
   "Workflow Design",
@@ -9,7 +9,7 @@ const TRUST_ITEMS = [
   "Agent Team Topology",
   "Shared Context",
   "Organizational Memory",
-  "AI-Native Operating Models",
+  "Intelligent Systems",
   "Human-Agent Teams",
   "Decision Rights",
   "Workflow Design",

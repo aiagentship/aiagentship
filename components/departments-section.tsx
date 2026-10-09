@@ -89,7 +89,7 @@ export function DepartmentsSection() {
             Use Cases
           </p>
           <p className="text-sm text-accent font-semibold mb-4">
-            Harness Setup Across Your Operating Stack
+            Intelligent Systems Across Your Firm
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground mb-6">
             Human-Agent Teams for <span className="text-accent">Every Function</span>
@@ -184,7 +184,7 @@ export function DepartmentsSection() {
             Every engagement needs coordination. Every agent needs a role.
           </p>
           <p className="text-sm text-muted-foreground">
-            Harness Operations works when every agent has the context, tools, skills, and guardrails it needs to do useful work. That is how model capability becomes a dependable operating layer across the business.
+            Intelligent Systems connect company knowledge, data, tools, and human review so dashboards, research, and reporting support useful work across the firm.
           </p>
         </div>
 

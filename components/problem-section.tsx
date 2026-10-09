@@ -56,7 +56,7 @@ export function ProblemSection() {
         {/* Diagram */}
         <div className="mt-16 border border-hairline rounded-sm p-6 bg-surface/40">
           <p className="text-xs font-mono tracking-widest uppercase text-muted-foreground mb-6">
-            Raw model vs. engineered harness
+            Raw model vs. Intelligent System
           </p>
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="flex flex-col gap-4">
@@ -77,7 +77,7 @@ export function ProblemSection() {
               </div>
             </div>
             <div className="flex flex-col gap-4">
-              <p className="text-xs font-medium text-accent">Harness-engineered agents</p>
+              <p className="text-xs font-medium text-accent">Knowledge-grounded systems</p>
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-1.5 bg-accent rounded-full"></div>

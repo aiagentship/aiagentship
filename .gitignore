@@ -7,9 +7,22 @@ __v0_jsx-dev-runtime.ts
 .vercel/
 
 # Environment variables
-.env*.local
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+auth.json
+id_rsa
+id_ed25519
 
 # Common ignores
 node_modules
 .next/
+*.tsbuildinfo
 .DS_Store
