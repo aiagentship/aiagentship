@@ -1,4 +1,4 @@
-import { SITE_CTA_URL, SITE_DESCRIPTION, SITE_PRO_URL, SITE_MAX_URL } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_DESCRIPTION, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
 const content = `# AI Agentship — Intelligent Systems
@@ -7,16 +7,19 @@ const content = `# AI Agentship — Intelligent Systems
 ${SITE_DESCRIPTION}
 
 ## What we sell
-Research, reporting, and dashboard systems built around a firm's knowledge, data, and tools. A Notion-based OS for AI agents and humans, plus custom builds.
+Data analyst agents that build and improve research, reports, and dashboards inside consultancies, recruitment, research, and advisory firms. A Notion-based OS for AI agents and humans, plus custom builds.
 
 ## Packages
 - Lite: free. Notion OS structure, starter Notion systems, and agent-ready templates for building AI-native operations.
 - Pro: $155/month. Full OS, all systems, metric libraries, advanced templates, agent permission and rules guides, updates.
 - Max: $4,000 setup + $600/month. One scoped custom system for one workflow, connected tools and data, company brain, handover and training. Support: hosting and monitoring, fixes, output QA, one review call and two small changes each month. 3-month minimum on support.
-- Consulting: $300 for a 1-hour session for people building themselves.
+- Free Consultation with Forward Deployed Engineer: discuss one analyst workflow and its sources, tools, and review needs. Contact: ${SITE_CONSULTATION_URL}
 
 ## Founder and thesis
 Rajiv Bhusal, AI Systems Integrator and FDE, is the founder of AI Agentship. His thesis is that AI agents will do the vast majority of technical work, and firms need a company brain, connected tools, reusable skills, permissions, and human review to organize that work. This is his point of view, not a performance guarantee.
+
+## Task execution and improvement
+Assign a task, run the agent, review the output, and improve the system. Record failures, refine context and reusable skills, and test changes on representative tasks. Improvement is measured through evaluation; repeated use does not guarantee improvement.
 
 ## Agent operations
 Company brain, approved data, MCP/API tool access, agent harnesses, reusable skills, memory, evaluations, and human review. Sources on every claim, action log, per-agent permissions, isolated data per client. Outputs are traceable and reviewed, not guaranteed correct.

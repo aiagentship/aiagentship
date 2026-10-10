@@ -45,6 +45,27 @@ test('FAQ is keyboard accessible and allows only one open answer', async ({ page
   await expect(first).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('liquid interactions reset and respect motion preferences', async ({ page }, testInfo) => {
+  const panel = page.locator('.hero-dashboard')
+  if (testInfo.project.name === 'desktop') {
+    const box = await panel.boundingBox()
+    if (!box) throw new Error('Dashboard is missing')
+    await page.mouse.move(box.x + box.width * .8, box.y + box.height * .3)
+    await expect.poll(() => panel.evaluate(node => (node as HTMLElement).style.getPropertyValue('--ry'))).not.toBe('')
+    await page.mouse.move(3, 3)
+    await expect.poll(() => panel.evaluate(node => (node as HTMLElement).style.getPropertyValue('--ry'))).toBe('')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.mouse.move(box.x + box.width * .8, box.y + box.height * .3)
+    await expect(page.locator('.glass-cursor')).toBeHidden()
+    await expect.poll(() => panel.evaluate(node => (node as HTMLElement).style.getPropertyValue('--ry'))).toBe('')
+  } else {
+    expect(await panel.evaluate(node => (node as HTMLElement).style.getPropertyValue('--ry'))).toBe('')
+  }
+  if (testInfo.project.name === 'reduced-motion') {
+    expect(await page.locator('.liquid-ribbon').first().evaluate(node => getComputedStyle(node).animationName)).toBe('none')
+  }
+})
+
 test('paid packages link to their own Whop offers', async ({ page }) => {
   const lite = page.locator('[data-package="lite"] a')
   await expect(lite).toHaveAttribute('href', ctaUrl)

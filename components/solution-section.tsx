@@ -15,11 +15,11 @@ const CAPABILITIES = [
   },
   {
     "title": "AGENTS → Reusable skills and workflows",
-    "description": "Agents gather sources, prepare analysis, draft reports, and route work. Instructions and reusable skills carry your firm’s methods across projects."
+    "description": "Data analyst agents run research, analysis, reporting, and dashboard tasks. A task has a clear brief, approved sources, expected output, and an owner for review. Reusable skills carry your methods across projects."
   },
   {
     "title": "REVIEW → Evaluation and human judgment",
-    "description": "Keep sources with every claim and record actions. Test the workflow, review outputs, and escalate exceptions before work reaches a client."
+    "description": "Agent improvement is the goal. Review task runs, identify failures, and refine context, skills, or tool access. Test changes against representative tasks before using them in client work. Keep sources and action logs visible."
   }
 ]
 
@@ -38,7 +38,7 @@ export function SolutionSection() {
                 Company brain + Data + Agents + Review
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                Your firm already has company knowledge, operational data, specialist tools, and professional judgment. We connect them into research, reporting, and dashboard systems where agents prepare the work and people review it.
+                Your firm already has company knowledge, operational data, specialist tools, and professional judgment. We connect them into intelligent systems where data analyst agents do the preparation, people review the work, and feedback shapes the next version.
               </p>
             </div>
 
@@ -136,7 +136,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              AI-native operations start with defined roles, usable context, permitted actions, and a review path.
+              Assign a task → Run the agent → Review the output → Improve the system.
             </p>
           </div>
         </div>
