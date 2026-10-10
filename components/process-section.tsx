@@ -3,7 +3,7 @@ const STEPS = [
   {
     "number": "01",
     "title": "Audit",
-    "description": "Map the analyst task, source data, company knowledge, tools, and review responsibilities. For Max, select one scoped workflow.",
+    "description": "Map the analyst task, source data, company knowledge, tools, and review responsibilities. For Max, agree the chosen workflow, agent team, data sources, and deployment scope.",
     "duration": "Understand"
   },
   {
@@ -27,7 +27,7 @@ const STEPS = [
   {
     "number": "05",
     "title": "Operate",
-    "description": "Hand over and train your team to run tasks, review outputs, and identify improvements. Max support covers hosting, monitoring, fixes, output QA, one review call, and two small changes each month.",
+    "description": "Hand over and train your team to run tasks, review outputs, and identify improvements. Max includes weekly improvement with evals, cost, and KPI reporting, plus documented handover and a runbook. Monthly support covers hosting, monitoring, fixes, output checks, a review call, and two small changes.",
     "duration": "Run"
   }
 ]

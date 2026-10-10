@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL, SITE_PACKAGES, SITE_PRO_URL, SITE_MAX_URL } from '@/lib/site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_CTA_URL, SITE_PACKAGES, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL } from '@/lib/site-content'
 import { SERVICES } from '@/lib/services'
 
 type WebMcpTool = {
@@ -48,6 +48,7 @@ export function WebMcpRegistration() {
           capabilities: SITE_CAPABILITIES,
           packages: SITE_PACKAGES,
           maxEnquiryUrl: SITE_MAX_URL,
+          consultationUrl: SITE_CONSULTATION_URL,
           proUrl: SITE_PRO_URL,
           bookingUrl: COMPANY_BRAIN_URL,
         }),
@@ -107,7 +108,7 @@ export function WebMcpRegistration() {
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#max-call')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: SITE_MAX_URL, bookingUrl: SITE_MAX_URL, message: 'Explore Intelligent Systems Max on Whop for one scoped custom workflow.' }
+          return { url: SITE_MAX_URL, bookingUrl: SITE_MAX_URL, message: 'Explore Intelligent Systems Max on Whop for a scoped team of data analyst agents deployed inside your business tools.' }
         },
       },
     ]
