@@ -23,9 +23,9 @@ const WORKSPACE_FEATURES = [
 ]
 
 const DASHBOARD_ROWS = [
-  { label: "Client Delivery", status: "On Track", progress: 78, color: "bg-foreground/70" },
-  { label: "Content Pipeline", status: "Needs Review", progress: 45, color: "bg-foreground/40" },
-  { label: "Onboarding Flow", status: "Automated", progress: 100, color: "bg-foreground/90" },
+  { label: "Client Analysis", status: "On Track", progress: 78, color: "bg-foreground/70" },
+  { label: "Research Briefs", status: "Needs Review", progress: 45, color: "bg-foreground/40" },
+  { label: "Source Collection", status: "Automated", progress: 100, color: "bg-foreground/90" },
   { label: "Reporting Cycle", status: "AI Active", progress: 92, color: "bg-foreground/80" },
 ]
 
@@ -41,10 +41,10 @@ export function WorkspacesSection() {
               The workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              The OS your agents and people work from.
+              A workspace for running and improving agent tasks.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              A Notion-based structure for company knowledge, agent instructions, systems, dashboards, and review. The systems help you build AI-native operations. Pro adds all systems, metric libraries, advanced templates, and agent permission and rules guides.
+              A Notion-based structure for company knowledge, data analyst task briefs, reusable skills, dashboards, and review. Track what an agent ran, what it produced, and what needs improving. The systems help you build AI-native operations. Pro adds all systems, metric libraries, advanced templates, and agent permission and rules guides.
             </p>
           </div>
 
@@ -120,9 +120,9 @@ export function WorkspacesSection() {
                   <p className="text-sm font-mono text-muted-foreground mb-2">Recent Agent Activity</p>
                   <div className="flex flex-col gap-1.5">
                     {[
-                      "Routed 3 client briefs to delivery team",
+                      "Collected sources for a market research brief",
                       "Drafted weekly status report for review",
-                      "Flagged onboarding bottleneck in Project #14",
+                      "Flagged a missing source in the dashboard update",
                     ].map((activity, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
                         <div className="w-1 h-1 rounded-full bg-foreground/40 mt-1.5 flex-shrink-0" />

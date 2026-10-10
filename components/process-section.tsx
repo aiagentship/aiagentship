@@ -3,7 +3,7 @@ const STEPS = [
   {
     "number": "01",
     "title": "Audit",
-    "description": "Map the workflow, company knowledge, data, tools, and review responsibilities. For Max, select one scoped workflow.",
+    "description": "Map the analyst task, source data, company knowledge, tools, and review responsibilities. For Max, select one scoped workflow.",
     "duration": "Understand"
   },
   {
@@ -21,13 +21,13 @@ const STEPS = [
   {
     "number": "04",
     "title": "Test and review",
-    "description": "Run representative tasks. Check sources, numbers, and claims with your team. Refine instructions, evaluations, and exception paths.",
+    "description": "Run representative agent tasks. Check sources, calculations, and claims. Record failure cases, refine instructions and skills, then rerun the evaluations.",
     "duration": "Evaluate"
   },
   {
     "number": "05",
     "title": "Operate",
-    "description": "Hand over and train your team. Max support covers hosting, monitoring, fixes, output QA, one review call, and two small changes each month.",
+    "description": "Hand over and train your team to run tasks, review outputs, and identify improvements. Max support covers hosting, monitoring, fixes, output QA, one review call, and two small changes each month.",
     "duration": "Run"
   }
 ]
@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            From your workflow to an operating system.
+            From one analyst task to an operating system.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We start with how your firm creates and delivers expertise. Then we turn your knowledge, data, and tools into systems where agents prepare the work and people set the standard.
+            We start with how your firm creates and delivers expertise. Then we build a data analyst agent around a defined task, a review standard, and an improvement loop.
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Database, FileText, Search } from 'lucide-react'
-import { SITE_CTA_URL, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_MAX_URL } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_CONSULTATION_URL, SITE_CONSULTATION_LABEL } from '@/lib/site-content'
 
 const sampleResearch = [
   { name: 'Market landscape', sources: 18, status: 'Approved' },
@@ -12,7 +12,7 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />AI Agentship · Intelligent Systems</div>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Data analyst agents · AI Agentship</div>
           <h1 className="hero-title">{SITE_HEADLINE}</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
             {SITE_SUBHEADLINE}
@@ -21,9 +21,9 @@ export function Hero() {
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
               Get your free Intelligent Systems OS<ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href={SITE_MAX_URL} target="_blank" rel="noopener noreferrer" className="glass-button">Explore Max</a>
+            <a href={SITE_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" className="glass-button">{SITE_CONSULTATION_LABEL}</a>
           </div>
-          <p className="text-sm text-muted-foreground">A Notion-based OS for AI agents and humans. Start free with systems for building AI-native operations around your firm’s knowledge and workflows.</p>
+          <p className="text-sm text-muted-foreground">We build data analyst agents that run tasks and build research, reports, and dashboards inside consultancies, recruitment, research, and advisory firms. A Notion OS provides the structure. Custom builds connect the workflow. Human review drives improvement.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
             {[{ icon: Database, name: 'Knowledge', detail: 'Company brain' }, { icon: Search, name: 'Research', detail: 'Agent workflows' }, { icon: FileText, name: 'Reporting', detail: 'Human review' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">
@@ -35,9 +35,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="glass-panel glass-strong hero-dashboard">
+        <div className="glass-panel glass-strong glass-interactive hero-dashboard">
           <div className="flex items-start justify-between gap-4 pb-5 border-b border-hairline">
-            <div><p className="text-[11px] font-medium text-muted-foreground mb-1">Intelligent workspace</p><h2 className="!text-lg !font-semibold">Research &amp; reporting</h2></div>
+            <div><p className="text-[11px] font-medium text-muted-foreground mb-1">Data analyst agent workspace</p><h2 className="!text-lg !font-semibold">Research &amp; reporting</h2></div>
             <span className="glass-chip whitespace-nowrap">Sample data</span>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:gap-3 py-5">
@@ -60,14 +60,14 @@ export function Hero() {
             <div className="flex justify-between dashboard-caption"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
           </div>
           <div className="pt-5">
-            <p className="text-sm font-semibold mb-3">Research queue</p>
+            <p className="text-sm font-semibold mb-3">Agent task queue</p>
             <table className="w-full text-left text-[11px] sm:text-xs">
               <caption className="sr-only">Sample research queue with source counts and review states</caption>
               <thead className="text-muted-foreground"><tr><th className="pb-2 font-normal">Brief</th><th className="pb-2 font-normal text-center">Sources</th><th className="pb-2 font-normal text-right">Review</th></tr></thead>
               <tbody>{sampleResearch.map(row => <tr key={row.name} className="border-t border-hairline"><td className="py-3 pr-2 font-medium">{row.name}</td><td className="text-center">{row.sources}</td><td className="text-right"><span className="dashboard-status">{row.status}</span></td></tr>)}</tbody>
             </table>
           </div>
-          <p className="dashboard-caption pt-3 border-t border-hairline">An illustrative workspace. Your knowledge, your tools, your decisions.</p>
+          <p className="dashboard-caption pt-3 border-t border-hairline">Sample data. Assign tasks. Review outputs. Improve the agent.</p>
         </div>
       </div>
     </section>

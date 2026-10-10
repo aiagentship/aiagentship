@@ -13,7 +13,7 @@ const COMPARISON_ROWS = [
   {
     "aspect": "Reports and dashboards",
     "others": "Manual updates assembled across tools",
-    "us": "Defined systems using the firm’s data and reporting structure"
+    "us": "Data analyst tasks using your data, metric definitions, and reporting structure"
   },
   {
     "aspect": "Tool access",
@@ -44,7 +44,7 @@ export function DifferentiationSection() {
             The system around the agent makes the work usable.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Models keep changing. Your firm still needs structured knowledge, connected tools, reusable procedures, clear permissions, and human review. We design that operating layer around the work.
+            Models keep changing. Your firm still needs structured knowledge, connected tools, reusable procedures, clear permissions, and human review. We build data analyst agents inside that operating layer. Task runs, review notes, and evaluation cases make improvement a deliberate process.
           </p>
         </div>
 

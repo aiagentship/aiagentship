@@ -30,6 +30,11 @@ export function GlassEffects() {
       let frame = 0
       let started = false
       let panel: HTMLElement | null = null
+      const resetPanel = () => {
+        if (!panel) return
+        for (const key of ['--rx', '--ry', '--mx', '--my', '--sheen']) panel.style.removeProperty(key)
+        panel = null
+      }
       const render = () => {
         x += (targetX - x) * 0.15
         y += (targetY - y) * 0.15
@@ -38,6 +43,11 @@ export function GlassEffects() {
           const rect = panel.getBoundingClientRect()
           panel.style.setProperty('--mx', `${targetX - rect.left}px`)
           panel.style.setProperty('--my', `${targetY - rect.top}px`)
+          const nx = Math.max(-1, Math.min(1, (targetX - rect.left) / rect.width * 2 - 1))
+          const ny = Math.max(-1, Math.min(1, (targetY - rect.top) / rect.height * 2 - 1))
+          panel.style.setProperty('--rx', `${-ny * 1.4}deg`)
+          panel.style.setProperty('--ry', `${nx * 1.4}deg`)
+          panel.style.setProperty('--sheen', `${50 + nx * 20}%`)
         }
         if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.3) frame = requestAnimationFrame(render)
         else frame = 0
@@ -47,11 +57,12 @@ export function GlassEffects() {
         targetX = event.clientX
         targetY = event.clientY
         if (!started) { x = targetX; y = targetY; started = true }
-        panel = event.target instanceof Element ? event.target.closest<HTMLElement>('.glass-interactive') : null
+        const nextPanel = event.target instanceof Element ? event.target.closest<HTMLElement>('.glass-interactive, .glass-button') : null
+        if (nextPanel !== panel) { resetPanel(); panel = nextPanel }
         glow.style.opacity = '1'
         if (!frame) frame = requestAnimationFrame(render)
       }
-      const leave = () => { glow.style.opacity = '0'; panel = null; cancelAnimationFrame(frame); frame = 0 }
+      const leave = () => { glow.style.opacity = '0'; resetPanel(); cancelAnimationFrame(frame); frame = 0 }
       window.addEventListener('pointermove', move, { passive: true })
       document.addEventListener('pointerleave', leave)
       window.addEventListener('blur', leave)
@@ -60,6 +71,7 @@ export function GlassEffects() {
         document.removeEventListener('pointerleave', leave)
         window.removeEventListener('blur', leave)
         cancelAnimationFrame(frame)
+        resetPanel()
       }
     }
     configure()
