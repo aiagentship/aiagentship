@@ -19,7 +19,7 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              Get your free Intelligent Systems OS<ArrowUpRight size={17} aria-hidden="true" />
+              Free Intelligent Agent OS<ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
           <p className="text-sm text-muted-foreground">Built for the Notion AI workspace. An OS designed for agents and humans to read, update, and run reviewed work.</p>
