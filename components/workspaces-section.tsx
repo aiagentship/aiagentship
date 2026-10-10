@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get your free Intelligent Systems OS
+              Free Intelligent Agent OS
             </a>
           </div>
         </div>
