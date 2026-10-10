@@ -81,6 +81,21 @@ test('paid packages link to their own Whop offers', async ({ page }) => {
   expect(await guide.text()).toContain(maxUrl)
 })
 
+test('hero has one action and consultation links use Calendly', async ({ page }) => {
+  await expect(page.locator('.hero-section a')).toHaveCount(1)
+  await expect(page.locator('.hero-section')).toContainText('Built for the Notion AI workspace.')
+  const booking = 'https://calendly.com/chat-aiagentship/30min'
+  const consultation = page.getByRole('link', { name: 'Free Consultation with Forward Deployed Engineer', exact: true })
+  await expect(consultation).toHaveCount(2)
+  for (const link of await consultation.all()) await expect(link).toHaveAttribute('href', booking)
+  const guide = await page.request.get('/llms.txt')
+  const agents = await page.request.get('/agents.txt')
+  expect(await agents.text()).toBe(await guide.text())
+  expect(await guide.text()).toContain(booking)
+  const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
+  expect(await markdown.text()).toContain('Weekly improvement with evals, cost, and KPI reporting')
+})
+
 test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile')
   const toggle = page.getByRole('button', { name: 'Open navigation', exact: true })

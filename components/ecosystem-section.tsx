@@ -1,6 +1,6 @@
 const TRUST = [
   { title: 'Sourced', description: 'Sources on every claim. Review the material behind the report and check the numbers before delivery.' },
-  { title: 'Reviewed', description: 'Humans review outputs. Per-agent permissions set the action boundaries, and the action log records the work.' },
+  { title: 'Reviewed', description: 'Humans review outputs. Max starts with read-only access and separate credentials, with approval before anything external goes out. Per-agent permissions and an action log make the boundaries and work visible.' },
   { title: 'Yours', description: 'Systems use your company brain, knowledge, data, and tools. Client data is isolated per client.' },
 ]
 export function EcosystemSection() {

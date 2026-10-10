@@ -1,4 +1,4 @@
-import { SITE_CTA_URL, SITE_DESCRIPTION, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_DESCRIPTION, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_PACKAGES, SITE_MAX_SUPPORT } from '@/lib/site-content'
 import { NextResponse } from 'next/server'
 
 const content = `# AI Agentship — Intelligent Systems
@@ -10,9 +10,9 @@ ${SITE_DESCRIPTION}
 Data analyst agents that build and improve research, reports, and dashboards inside consultancies, recruitment, research, and advisory firms. A Notion-based OS for AI agents and humans, plus custom builds.
 
 ## Packages
-- Lite: free. Notion OS structure, starter Notion systems, and agent-ready templates for building AI-native operations.
-- Pro: $155/month. Full OS, all systems, metric libraries, advanced templates, agent permission and rules guides, updates.
-- Max: $4,000 setup + $600/month. One scoped custom system for one workflow, connected tools and data, company brain, handover and training. Support: hosting and monitoring, fixes, output QA, one review call and two small changes each month. 3-month minimum on support.
+${SITE_PACKAGES.map(tier => `### Intelligent Systems ${tier.name}: ${tier.price}${tier.cadence ? ` ${tier.cadence}` : ''}${tier.badge ? ` (${tier.badge})` : ''}\nOutcome: ${tier.description}\n${tier.includes ? `${tier.includes}\n` : ''}${tier.features.map(feature => `- ${feature}`).join('\n')}`).join('\n\n')}
+
+Max support: ${SITE_MAX_SUPPORT}
 - Free Consultation with Forward Deployed Engineer: discuss one analyst workflow and its sources, tools, and review needs. Contact: ${SITE_CONSULTATION_URL}
 
 ## Founder and thesis
