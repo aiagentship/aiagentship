@@ -32,7 +32,7 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 })
 
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
-  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(8)
+  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(11)
   const first = page.getByRole('button', { name: 'What is an Intelligent System?', exact: true })
   const second = page.getByRole('button', { name: 'Who are Intelligent Systems for?', exact: true })
   await first.focus()
