@@ -5,10 +5,10 @@ export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/intelligent-syste
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONSULTATION_LABEL = 'Free Consultation with Forward Deployed Engineer'
-export const SITE_TITLE = 'AI Agentship | Intelligent systems for firms that sell expertise'
-export const SITE_HEADLINE = 'Intelligent systems for firms that sell expertise'
-export const SITE_SUBHEADLINE = "We build data analyst agents that run tasks and improve research, reports, and dashboards for consultancies, recruitment, research, and advisory firms—using your company’s knowledge, data, and tools."
-export const SITE_DESCRIPTION = 'AI Agentship builds data analyst agents for consultancies, recruitment, research, and advisory firms. Agents run tasks, build research, reports, and dashboards, and improve through human review.'
+export const SITE_TITLE = 'AI Agentship | Intelligent systems for firms whose product is expertise'
+export const SITE_HEADLINE = 'Intelligent systems for firms whose product is expertise'
+export const SITE_SUBHEADLINE = "We build intelligence from your methods, data, and tools, then deploy agents that prepare sourced research, reports, and dashboards for your experts to review. A company brain, connected tools, and data sources with agents that get better every week."
+export const SITE_DESCRIPTION = 'We build intelligence from your methods, data, and tools, then deploy agents that prepare sourced research, reports, and dashboards for expert review.'
 export const SITE_CAPABILITIES = ['Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
 export const SITE_MAX_SUPPORT = "The monthly fee covers hosting, monitoring, fixes, output checks, a review call, and two small changes a month. 3-month minimum. Final scope and price depend on your data sources, agents, and workflows."
 

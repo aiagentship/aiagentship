@@ -41,6 +41,11 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://aiagentship.com/',
   },
+  twitter: {
+    card: 'summary',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
   robots: { index: true, follow: true },
   generator: 'v0.app',
 }
@@ -56,6 +61,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
+      <head>
+        <script src="https://coldiq.websitevisitors.ai/s/ZYc1eRqvnNMSMb1hvYwVAQ.js" async></script>
+      </head>
       <body className="font-sans antialiased">
         <GlassBackground />
         <GlassEffects />
