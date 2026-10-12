@@ -96,6 +96,33 @@ test('hero has one action and consultation links use Calendly', async ({ page })
   expect(await markdown.text()).toContain('Agents improved week by week through testing, expert corrections, and updated instructions')
 })
 
+test('hero and social metadata use the supplied expertise positioning', async ({ page }) => {
+  const headline = 'Intelligent systems for firms whose product is expertise'
+  const title = `AI Agentship | ${headline}`
+  const description = 'We build intelligence from your methods, data, and tools, then deploy agents that prepare sourced research, reports, and dashboards for expert review.'
+  await expect(page.locator('h1')).toHaveText(headline)
+  await expect(page).toHaveTitle(title)
+  await expect(page.locator('.hero-section')).toContainText('We build intelligence from your methods, data, and tools, then deploy agents that prepare sourced research, reports, and dashboards for your experts to review. A company brain, connected tools, and data sources with agents that get better every week.')
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    await expect(page.locator(selector)).toHaveAttribute('content', description)
+  }
+  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+    await expect(page.locator(selector)).toHaveAttribute('content', title)
+  }
+  await expect(page.locator('footer')).toContainText(`${headline}.`)
+  expect(await page.content()).not.toContain('Intelligent systems for firms that sell expertise')
+})
+
+test('ColdIQ is installed once in the root head on every HTML route', async ({ page }) => {
+  const selector = 'script[src="https://coldiq.websitevisitors.ai/s/ZYc1eRqvnNMSMb1hvYwVAQ.js"]'
+  for (const path of ['/', '/not-a-real-page']) {
+    await page.goto(path)
+    await expect(page.locator(selector)).toHaveCount(1)
+    await expect(page.locator(`head ${selector}`)).toHaveCount(1)
+    await expect(page.locator(selector)).toHaveAttribute('async', '')
+  }
+})
+
 test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile')
   const toggle = page.getByRole('button', { name: 'Open navigation', exact: true })
