@@ -6,6 +6,7 @@ import './globals.css'
 import { GlassBackground } from '@/components/glass-background'
 import { GlassEffects } from '@/components/glass-effects'
 import { SITE_TITLE, SITE_DESCRIPTION } from '@/lib/site-content'
+import { LEADFEEDER_TRACKING_SCRIPT } from '@/lib/site-tracking'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -63,6 +64,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
       <head>
         <script src="https://coldiq.websitevisitors.ai/s/ZYc1eRqvnNMSMb1hvYwVAQ.js" async></script>
+        <script data-site-tracker="leadfeeder-header" dangerouslySetInnerHTML={{ __html: LEADFEEDER_TRACKING_SCRIPT }} />
       </head>
       <body className="font-sans antialiased">
         <GlassBackground />
