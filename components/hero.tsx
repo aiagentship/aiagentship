@@ -36,7 +36,7 @@ export function Hero() {
 
         <div className="glass-panel glass-strong glass-interactive hero-dashboard">
           <div className="flex items-start justify-between gap-4 pb-5 border-b border-hairline">
-            <div><p className="text-[11px] font-medium text-muted-foreground mb-1">Data analyst agent workspace</p><h2 className="!text-lg !font-semibold">Research &amp; reporting</h2></div>
+            <div><p className="text-[11px] font-medium text-muted-foreground mb-1">AI analyst agent workspace</p><h2 className="!text-lg !font-semibold">Research &amp; reporting</h2></div>
             <span className="glass-chip whitespace-nowrap">Sample data</span>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:gap-3 py-5">
@@ -66,7 +66,7 @@ export function Hero() {
               <tbody>{sampleResearch.map(row => <tr key={row.name} className="border-t border-hairline"><td className="py-3 pr-2 font-medium">{row.name}</td><td className="text-center">{row.sources}</td><td className="text-right"><span className="dashboard-status">{row.status}</span></td></tr>)}</tbody>
             </table>
           </div>
-          <p className="dashboard-caption pt-3 border-t border-hairline">Sample data. Assign tasks. Review outputs. Improve the agent.</p>
+          <p className="dashboard-caption pt-3 border-t border-hairline">Sample data. Assign tasks. Experts review outputs. Agents are improved week by week through testing, expert corrections, and updated instructions.</p>
         </div>
       </div>
     </section>

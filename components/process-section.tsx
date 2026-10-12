@@ -15,19 +15,19 @@ const STEPS = [
   {
     "number": "03",
     "title": "Build",
-    "description": "Create the system and connect approved tools and data. Structure the agent harness so context, instructions, and actions serve the workflow.",
+    "description": "Agents prepare dashboards, research, and reports from your approved sources.",
     "duration": "Connect"
   },
   {
     "number": "04",
     "title": "Test and review",
-    "description": "Run representative agent tasks. Check sources, calculations, and claims. Record failure cases, refine instructions and skills, then rerun the evaluations.",
+    "description": "A person checks outputs before they reach your clients. Corrections are recorded and used to improve the workflow.",
     "duration": "Evaluate"
   },
   {
     "number": "05",
     "title": "Operate",
-    "description": "Hand over and train your team to run tasks, review outputs, and identify improvements. Max includes weekly improvement with evals, cost, and KPI reporting, plus documented handover and a runbook. Monthly support covers hosting, monitoring, fixes, output checks, a review call, and two small changes.",
+    "description": "Hand over and train your team to run tasks and review outputs. Agents are improved week by week through testing, expert corrections, and updated instructions. Max includes evals, cost, and KPI reporting, plus documented handover and a runbook. Monthly support covers hosting, monitoring, fixes, output checks, a review call, and two small changes.",
     "duration": "Run"
   }
 ]
@@ -44,7 +44,7 @@ export function ProcessSection() {
             From one analyst task to an operating system.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We start with how your firm creates and delivers expertise. Then we build a data analyst agent around a defined task, a review standard, and an improvement loop.
+            We start with how your firm creates and delivers expertise. Then we build an intelligent system. Each AI analyst agent has one job, set permissions, and a human reviewer. Agents are improved week by week through testing, expert corrections, and updated instructions.
           </p>
         </div>
 

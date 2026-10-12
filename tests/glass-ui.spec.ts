@@ -32,7 +32,7 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 })
 
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
-  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(8)
+  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(11)
   const first = page.getByRole('button', { name: 'What is an Intelligent System?', exact: true })
   const second = page.getByRole('button', { name: 'Who are Intelligent Systems for?', exact: true })
   await first.focus()
@@ -93,7 +93,7 @@ test('hero has one action and consultation links use Calendly', async ({ page })
   expect(await agents.text()).toBe(await guide.text())
   expect(await guide.text()).toContain(booking)
   const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
-  expect(await markdown.text()).toContain('Weekly improvement with evals, cost, and KPI reporting')
+  expect(await markdown.text()).toContain('Agents improved week by week through testing, expert corrections, and updated instructions')
 })
 
 test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {

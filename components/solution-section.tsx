@@ -15,11 +15,11 @@ const CAPABILITIES = [
   },
   {
     "title": "AGENTS → Reusable skills and workflows",
-    "description": "Data analyst agents run research, analysis, reporting, and dashboard tasks. A task has a clear brief, approved sources, expected output, and an owner for review. Reusable skills carry your methods across projects."
+    "description": "AI analyst agents prepare dashboards, research, and report drafts within set permissions. Your experts review the work."
   },
   {
     "title": "REVIEW → Evaluation and human judgment",
-    "description": "Agent improvement is the goal. Review task runs, identify failures, and refine context, skills, or tool access. Test changes against representative tasks before using them in client work. Keep sources and action logs visible."
+    "description": "Sources on every claim, a log of what each agent did, and an expert check before anything reaches a client."
   }
 ]
 
@@ -38,7 +38,7 @@ export function SolutionSection() {
                 Company brain + Data + Agents + Review
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                Your firm already has company knowledge, operational data, specialist tools, and professional judgment. We connect them into intelligent systems where data analyst agents do the preparation, people review the work, and feedback shapes the next version.
+                An intelligent system is a small team of AI analyst agents that work from your company's knowledge, data, and tools. Each agent has one job, and your experts review the work before it goes anywhere.
               </p>
             </div>
 
@@ -136,7 +136,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              Assign a task → Run the agent → Review the output → Improve the system.
+              Assign a task. Agents prepare the work. Experts review it. Agents are improved week by week through testing, expert corrections, and updated instructions.
             </p>
           </div>
         </div>
