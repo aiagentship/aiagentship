@@ -44,7 +44,7 @@ export function WorkspacesSection() {
               A workspace for running and improving agent tasks.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              A Notion-based structure for company knowledge, data analyst task briefs, reusable skills, dashboards, and review. Track what an agent ran, what it produced, and what needs improving. The systems help you build AI-native operations. Lite provides sample data to explore the structure. Pro includes all agent types, templates, and connection guides so you can build and deploy your own agents. Max delivers an agent team connected inside your business tools.
+              A Notion-based structure for company knowledge, AI analyst task briefs, reusable skills, dashboards, and review. Track the work each agent prepared and the expert corrections. Agents are improved week by week through testing, expert corrections, and updated instructions. The systems help you build AI-native operations. Lite provides sample data to explore the structure. Pro includes all agent types, templates, and connection guides so you can build and deploy your own agents. Max delivers an agent team connected inside your business tools.
             </p>
           </div>
 

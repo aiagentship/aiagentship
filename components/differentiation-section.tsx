@@ -44,7 +44,7 @@ export function DifferentiationSection() {
             The system around the agent makes the work usable.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Models keep changing. Your firm still needs structured knowledge, connected tools, reusable procedures, clear permissions, and human review. We build data analyst agents inside that operating layer. Task runs, review notes, and evaluation cases make improvement a deliberate process.
+            Models keep changing. Your firm still needs structured knowledge, connected tools, reusable procedures, clear permissions, and human review. We build AI analyst agents inside that operating layer. Each agent has one job, set permissions, and a human reviewer. Agents are improved week by week through testing, expert corrections, and updated instructions.
           </p>
         </div>
 
