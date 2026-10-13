@@ -63,6 +63,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
       <head>
+        {/* Google tag (gtag.js) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-44R32L26Q6"></script>
+        <script dangerouslySetInnerHTML={{ __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-44R32L26Q6');
+` }} />
         <script src="https://coldiq.websitevisitors.ai/s/ZYc1eRqvnNMSMb1hvYwVAQ.js" async></script>
         <script data-site-tracker="leadfeeder-header" dangerouslySetInnerHTML={{ __html: LEADFEEDER_TRACKING_SCRIPT }} />
       </head>
