@@ -144,6 +144,20 @@ test('Max pricing is consistent and documented head tracker loads once', async (
   expect(await guide.text()).not.toContain('$4,000')
 })
 
+test('Google tag is configured once on each HTML page', async ({ page }) => {
+  const src = 'https://www.googletagmanager.com/gtag/js?id=G-44R32L26Q6'
+  for (const path of ['/', '/not-a-real-page']) {
+    await page.goto(path)
+    await expect(page.locator(`script[src="${src}"]`)).toHaveCount(1)
+    await expect(page.locator(`head script[src="${src}"]`)).toHaveCount(1)
+    const config = await page.evaluate(() => {
+      const queue = (window as unknown as { dataLayer: ArrayLike<unknown>[] }).dataLayer
+      return queue.map(entry => Array.from(entry)).filter(entry => entry[0] === 'config')
+    })
+    expect(config).toEqual([['config', 'G-44R32L26Q6']])
+  }
+})
+
 test('mobile menu supports keyboard activation and closes after navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'mobile')
   const toggle = page.getByRole('button', { name: 'Open navigation', exact: true })
