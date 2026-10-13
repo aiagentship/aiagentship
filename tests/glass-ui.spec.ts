@@ -123,7 +123,7 @@ test('ColdIQ is installed once in the root head on every HTML route', async ({ p
   }
 })
 
-test('Max pricing is consistent and header/footer tracker loads once', async ({ page }) => {
+test('Max pricing is consistent and documented head tracker loads once', async ({ page }) => {
   let loads = 0
   const tracker = 'https://sc.lfeeder.com/lftracker_v1_DzLR5a5qp9JaBoQ2.js'
   await page.route(tracker, route => {
@@ -135,7 +135,8 @@ test('Max pricing is consistent and header/footer tracker loads once', async ({ 
   await expect(page.locator('#max-call')).toContainText('$2,500 setup')
   expect(await page.content()).not.toContain('$4,000')
   await expect(page.locator('head script[data-site-tracker="leadfeeder-header"]')).toHaveCount(1)
-  await expect(page.locator('footer script[data-site-tracker="leadfeeder-footer"]')).toHaveCount(1)
+  await expect(page.locator('footer script[data-site-tracker="leadfeeder-footer"]')).toHaveCount(0)
+  await expect(page.locator('script[data-site-tracker]')).toHaveCount(1)
   await expect.poll(() => loads).toBe(1)
   await expect(page.locator(`script[src="${tracker}"]`)).toHaveCount(1)
   const guide = await page.request.get('/llms.txt')
