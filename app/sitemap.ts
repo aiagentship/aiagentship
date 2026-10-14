@@ -1,16 +1,5 @@
 import type { MetadataRoute } from 'next'
-
+import { PUBLIC_PAGES, SITE_UPDATED, absoluteUrl } from '@/lib/site-discovery'
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://aiagentship.com'
-  const now = new Date()
-
-  return [
-    { url: `${baseUrl}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${baseUrl}/#about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/#how-it-works`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/#pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/auth.md`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },
-  ]
+  return PUBLIC_PAGES.map(page => ({ url: absoluteUrl(page.path), lastModified: SITE_UPDATED, changeFrequency: 'monthly', priority: page.path === '/' ? 1 : page.path === '/agents' ? 0.4 : 0.8 }))
 }
-
-export const dynamic = 'force-static'

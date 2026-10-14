@@ -1,6 +1,15 @@
-export const dynamic = 'force-static'
-
+import { discoveryText } from '@/lib/discovery-response'
 export function GET() {
-  const body = `# AI Agentship auth.md\n\n## Agent registration\n\nAI Agentship currently exposes a public information site and does not issue OAuth credentials or operate a protected agent API. Agents and organizations interested in registration, an integration, or an Intelligent System for research, reporting, and decision support should contact us at https://aiagentship.com/#contact.\n\nSupported registration method: human-reviewed contact and provisioning. No automated credential issuance is currently available.\n\n## Audience\n\nThis document is for AI agents, agent platforms, and organizations evaluating AI Agentship for Intelligent Systems for dashboards, research, reporting, and decision support.\n\n## OAuth metadata\n\n- Protected Resource Metadata: https://aiagentship.com/.well-known/oauth-protected-resource\n- Authorization Server Metadata: https://aiagentship.com/.well-known/oauth-authorization-server\n\n## DNS-AID\n\nThe production DNS zone should publish DNS for AI Discovery records under _index._agents.aiagentship.com or _a2a._agents.aiagentship.com. Use an HTTPS or ServiceMode SVCB record with alpn and endpoint parameters, and enable DNSSEC so validating resolvers can authenticate the discovery data.\n\nExample template (replace the target with the production discovery endpoint):\n\n\`_a2a._agents.aiagentship.com. 3600 IN SVCB 1 agent.aiagentship.com. alpn="a2a" port=443 mandatory=alpn,port\`\n\nDNS records and DNSSEC must be published at the authoritative DNS provider; this application cannot mutate the production DNS zone.\n`
-  return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
+  return discoveryText(`# AI Agentship public agent access
+
+Public pages, content resources, and WebMCP tools require no account or credentials. Browser tools expose public offer information, search, section navigation, and approved CTA destinations. They do not operate your business tools or provide access to client data.
+
+This site does not issue OAuth credentials or operate a remote HTTP MCP endpoint. The /.well-known/mcp.json file describes in-page browser tools, not a network MCP transport.
+
+Purchases and subscriptions are completed on Whop; consultations are arranged through Calendly. A returned URL does not authorize a payment, subscription, form submission, or appointment. Confirm consequential actions with the user on the destination service.
+
+No public website tool requires an API key, access token, password, email address, or other personal data. Do not submit credentials through tool inputs.
+
+For current tools and content links, see /agents and /agents.txt.
+`, 'text/markdown')
 }

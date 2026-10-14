@@ -88,14 +88,14 @@ test('FDO plans and subscription actions link to the supplied Whop products', as
   await expect(page.locator('#departments h2')).toHaveText('Bring AI agents into your systems.')
   const guide = await page.request.get('/llms.txt')
   const agents = await page.request.get('/agents.txt')
-  expect(await agents.text()).toBe(await guide.text())
+  expect(await agents.text()).toContain('WebMCP')
   for (const url of [ctaUrl, pro, support]) expect(await guide.text()).toContain(url)
   expect(await page.content()).not.toContain('Free FDO Systems Pack')
 })
 
 test('founder and operator hero, metadata, and FAQ schema agree', async ({ page }) => {
-  const title = 'AI Agentship | Forward-Deployed Operators for AI-native operations'
-  const description = 'Build AI-native operations as a Forward-Deployed Operator. Agent-ready workspaces, connected tools, practical systems, and implementation support for operational teams.'
+  const title = 'AI Agentship | Forward-Deployed Operator & AI Operations'
+  const description = 'Build AI-native operations with agent-ready workspaces, practical FDO systems, and implementation support. Start free or get Forward Deployed Operator Pro.'
   await expect(page.locator('h1')).toHaveText('Learn to implement AI where the work happens.')
   await expect(page).toHaveTitle(title)
   await expect(page.locator('.hero-section a')).toHaveCount(2)

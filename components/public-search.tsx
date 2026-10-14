@@ -1,0 +1,3 @@
+export function PublicSearch() {
+  return <form action="/search" method="get" role="search" className="glass-inset p-6 mt-8 max-w-3xl"><label htmlFor="public-search" className="block font-semibold mb-3">Find a guide or answer</label><div className="flex flex-col sm:flex-row gap-3"><input id="public-search" type="search" name="q" required maxLength={160} placeholder="Try workspace, tools, or implementation" className="min-w-0 flex-1 rounded-xl border border-hairline bg-white/50 px-4 py-3 text-foreground focus-visible:outline-2 focus-visible:outline-accent" /><button type="submit" className="glass-button">Search</button></div></form>
+}

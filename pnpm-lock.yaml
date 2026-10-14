@@ -12,8 +12,8 @@ importers:
         specifier: ^3.9.1
         version: 3.10.0(react-hook-form@7.71.1(react@19.2.4))
       '@mcp-b/global':
-        specifier: ^5.1.0
-        version: 5.1.0
+        specifier: ^6.0.2
+        version: 6.0.2
       '@radix-ui/react-accordion':
         specifier: 1.2.12
         version: 1.2.12(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
@@ -376,24 +376,20 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@mcp-b/global@5.1.0':
-    resolution: {integrity: sha512-svEHmo31XhPluoA5HJ+F2jGQ+O6Cx7Kpo6dFgI/pGC1g0knvrMOAq9Wb2+9fJycgOFqKcMsYAvM7qTusY5lmsQ==}
+  '@mcp-b/global@6.0.2':
+    resolution: {integrity: sha512-OimOb9kXoaJLzzvD/19MY4SCCLODozbsmySm2ZGk3Notql+/tCqgVHom9Pr9MM5ql/e43AsQBEJetdAWtnz/FQ==}
     engines: {node: '>=20'}
 
-  '@mcp-b/transports@5.1.0':
-    resolution: {integrity: sha512-x+Czu2ZcUaLuiVAzViFMfno2NwPkHIfmUVYP3VeCa0tbAuZ8jRPrgboUuk86bVF0FI3qZ8u7OX7UUR3WmwVsKw==}
+  '@mcp-b/transports@6.0.2':
+    resolution: {integrity: sha512-Y1FyGyw2Y/sTfe9Mdk/TfSPryeZnsnx/T/4K0MGsPdrbPc7zAjIAeBaw9eOplCSgPYaUTsetIB4sHFmcVUC7qw==}
     engines: {node: '>=20'}
 
-  '@mcp-b/webmcp-polyfill@5.1.0':
-    resolution: {integrity: sha512-KL09hniFssPY8HBO3qzurWPqm+1JYRwV3wx6x2XSySgo+6BL1XHGsHGIoAO7U9zzigv7TA5keNBoZ+3P1jq18g==}
+  '@mcp-b/webmcp-polyfill@6.0.2':
+    resolution: {integrity: sha512-6j1tSL7LI5fJWVffofPm7kzHj/z4TeUi+vOM8NYO2zsQSFwUtqgMqJdGG2mVFVOma80ys0ikoB7uLtgoLw7/Og==}
     engines: {node: '>=20'}
 
-  '@mcp-b/webmcp-ts-sdk@5.1.0':
-    resolution: {integrity: sha512-iCR6Vzz6zpoWW2w0NRidlxw54mH0a/HhseCAzVaZsPjPm5o2VMQ+AJbZlFoYnNwCiqMFrba9/OQO33xO2RdNGQ==}
-    engines: {node: '>=20'}
-
-  '@mcp-b/webmcp-types@5.1.0':
-    resolution: {integrity: sha512-twOKDUr7al60K890HvRcNvoHSfQ2rnGeKJiQs6eUr+Leg+LQ6K+yz3F4K70jykMK1a09ZIgYb3Oc7mAypuKPig==}
+  '@mcp-b/webmcp-ts-sdk@6.0.2':
+    resolution: {integrity: sha512-IWTiXV+cGIVPCg7sCcrzd79hxsZ5ZXd1353GPLknNoyZ4CF/9pmXixW04BujJuP9S+uX3bTKmXDfdbgziHcAnw==}
     engines: {node: '>=20'}
 
   '@modelcontextprotocol/core@2.0.0':
@@ -1780,6 +1776,9 @@ packages:
   victory-vendor@36.9.2:
     resolution: {integrity: sha512-PnpQQMuxlwYdocC8fIJqVXvkeViHYzotI+NJrCuav0ZYFoq912ZHBk3mCeuj+5/VpodOjPe1z0Fk2ihgzlXqjQ==}
 
+  webmcp-types@0.1.9:
+    resolution: {integrity: sha512-ibdkppgRDkQ/nvH541YS48kVt96OiuDr+d9JHnirAtI5k0coaFdo2QqCipbXyfwrteDC6xXwPoUGC9uS5ZGwfw==}
+
   zod@3.25.76:
     resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
@@ -1936,33 +1935,28 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@mcp-b/global@5.1.0':
+  '@mcp-b/global@6.0.2':
     dependencies:
-      '@mcp-b/transports': 5.1.0
-      '@mcp-b/webmcp-polyfill': 5.1.0
-      '@mcp-b/webmcp-ts-sdk': 5.1.0
-      '@mcp-b/webmcp-types': 5.1.0
+      '@mcp-b/transports': 6.0.2
+      '@mcp-b/webmcp-polyfill': 6.0.2
+      '@mcp-b/webmcp-ts-sdk': 6.0.2
       '@modelcontextprotocol/server': 2.0.0
 
-  '@mcp-b/transports@5.1.0':
+  '@mcp-b/transports@6.0.2':
     dependencies:
       '@modelcontextprotocol/core': 2.0.0
       '@modelcontextprotocol/server': 2.0.0
 
-  '@mcp-b/webmcp-polyfill@5.1.0':
+  '@mcp-b/webmcp-polyfill@6.0.2':
     dependencies:
-      '@mcp-b/webmcp-types': 5.1.0
+      webmcp-types: 0.1.9
+
+  '@mcp-b/webmcp-ts-sdk@6.0.2':
+    dependencies:
+      '@mcp-b/webmcp-polyfill': 6.0.2
+      '@modelcontextprotocol/server': 2.0.0
       '@standard-schema/spec': 1.1.0
-
-  '@mcp-b/webmcp-ts-sdk@5.1.0':
-    dependencies:
-      '@mcp-b/webmcp-polyfill': 5.1.0
-      '@mcp-b/webmcp-types': 5.1.0
-      '@modelcontextprotocol/server': 2.0.0
-
-  '@mcp-b/webmcp-types@5.1.0':
-    dependencies:
-      '@modelcontextprotocol/server': 2.0.0
+      webmcp-types: 0.1.9
 
   '@modelcontextprotocol/core@2.0.0':
     dependencies:
@@ -3291,6 +3285,8 @@ snapshots:
       d3-shape: 3.2.0
       d3-time: 3.1.0
       d3-timer: 3.0.1
+
+  webmcp-types@0.1.9: {}
 
   zod@3.25.76: {}
 

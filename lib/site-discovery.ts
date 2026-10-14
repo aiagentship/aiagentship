@@ -1,0 +1,67 @@
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_CAPABILITIES, SITE_PACKAGES, SITE_FAQS, SITE_CTA_URL, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_MAX_SUPPORT } from './site-content'
+import { SITE_GUIDES } from './site-guides'
+
+export const SITE_ORIGIN = 'https://www.aiagentship.com'
+export const SITE_UPDATED = '2026-10-14'
+export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
+export const SITE_SECTIONS = {
+  home: { title: 'Home', path: '/' },
+  operator: { title: 'Forward-Deployed Operator', path: '/#operator' },
+  about: { title: 'About the founder', path: '/#about' },
+  systems: { title: 'Agent-ready systems', path: '/#systems' },
+  audience: { title: 'Operational teams', path: '/#audience' },
+  departments: { title: 'AI agents into your systems', path: '/#departments' },
+  services: { title: 'Workspaces and services', path: '/#services' },
+  workspaces: { title: 'Agent workspaces', path: '/#workspaces' },
+  pricing: { title: 'Plans and support', path: '/#pricing' },
+  process: { title: 'Implementation process', path: '/#process' },
+  partnerships: { title: 'FDO partnerships', path: '/#partnerships' },
+  faq: { title: 'Questions and answers', path: '/#faq' },
+  contact: { title: 'Next steps', path: '/#contact' },
+  guides: { title: 'Practical FDO guides', path: '/guides' },
+  agents: { title: 'Agent access and tools', path: '/agents' },
+} as const
+export type SectionKey = keyof typeof SITE_SECTIONS
+export const SITE_ACTIONS = {
+  workspace: { label: 'Get Free FDO Workspace', url: SITE_CTA_URL, section: 'pricing', selector: '[data-package="lite"] a' },
+  pro: { label: 'Get the FDO pro', url: SITE_PRO_URL, section: 'pricing', selector: '[data-package="pro"] a' },
+  support: { label: 'Subscribe to AI implementation support', url: SITE_MAX_URL, section: 'pricing', selector: '[data-package="max"] a' },
+  consultation: { label: 'Discuss Your Workflow', url: SITE_CONSULTATION_URL, section: 'contact', selector: '#consulting-enquiry a' },
+  implementation: { label: 'Need full custom implementation?', url: SITE_CONSULTATION_URL, section: 'contact', selector: '#pro-enquiry a' },
+  partnership: { label: 'Discuss a Partnership', url: SITE_CONSULTATION_URL, section: 'partnerships', selector: '#partnerships a' },
+} as const
+
+export const publicPlans = SITE_PACKAGES.map((plan, index) => ({ ...plan, name: plan.title, id: ['workspace', 'pro', 'support'][index], currency: 'USD', amount: plan.price === 'Free' ? 0 : Number(plan.price.replace(/[^0-9.]/g, '')), payment: index === 2 ? 'monthly' : index === 1 ? 'one-time' : 'free' }))
+
+export const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: 'AI Agentship', url: absoluteUrl(), logo: absoluteUrl('/logo.png'), description: SITE_DESCRIPTION, slogan: SITE_HEADLINE, knowsAbout: SITE_CAPABILITIES, sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship'], founder: { '@type': 'Person', name: 'Rajiv Bhusal' } },
+    { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: 'AI Agentship', url: absoluteUrl(), description: SITE_DESCRIPTION, publisher: { '@id': absoluteUrl('/#organization') }, inLanguage: 'en', potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: absoluteUrl('/search') + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
+    { '@type': 'WebPage', '@id': absoluteUrl('/#webpage'), url: absoluteUrl(), name: SITE_TITLE, description: SITE_DESCRIPTION, isPartOf: { '@id': absoluteUrl('/#website') }, about: { '@id': absoluteUrl('/#organization') }, dateModified: SITE_UPDATED },
+    { '@type': 'Service', '@id': absoluteUrl('/#service'), name: 'AI-native operations and FDO implementation', url: absoluteUrl('/#services'), description: 'Agent-ready workspaces, practical systems, implementation support, and scoped custom AI workflows.', provider: { '@id': absoluteUrl('/#organization') }, areaServed: 'Worldwide' },
+    { '@type': 'FAQPage', '@id': absoluteUrl('/#faq'), url: absoluteUrl('/#faq'), mainEntity: SITE_FAQS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ...publicPlans.map(plan => ({ '@type': plan.id === 'support' ? 'Service' : 'Product', '@id': absoluteUrl('/#offer-' + plan.id), name: plan.title, description: plan.description, url: plan.url, ...(plan.id === 'support' ? { provider: { '@id': absoluteUrl('/#organization') } } : { brand: { '@type': 'Brand', name: 'AI Agentship' } }), offers: { '@type': 'Offer', url: plan.url, price: plan.amount, priceCurrency: 'USD', ...(plan.id === 'support' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.amount, priceCurrency: 'USD', billingDuration: 'P1M' } } : {}), seller: { '@id': absoluteUrl('/#organization') } } })),
+  ],
+}
+export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\u003c')
+export const guideMarkdown = (guide: typeof SITE_GUIDES[number]) => `# ${guide.title}\n\n${guide.answer}\n\n${guide.sections.map(section => `## ${section.title}\n\n${section.paragraphs.join('\n\n')}`).join('\n\n')}\n\n## Implementation checklist\n${guide.checklist.map(item => '- ' + item).join('\n')}\n\nSource: ${absoluteUrl('/guides/' + guide.slug)}\nUpdated: ${SITE_UPDATED}\n\nExplore plans: ${absoluteUrl('/#pricing')}\n`
+export const homeMarkdown = () => `# AI Agentship\n\n## ${SITE_HEADLINE}\n\n${SITE_SUBHEADLINE}\n\n## Plans and support\n${publicPlans.map(plan => `### ${plan.title} — ${plan.price} ${plan.cadence}\n${plan.description}\n${plan.features.map(feature => '- ' + feature).join('\n')}\nLink: ${plan.url}`).join('\n\n')}\n\n## Custom implementation\n${SITE_MAX_SUPPORT}\nContact: ${SITE_CONSULTATION_URL}\n\n## Questions and answers\n${SITE_FAQS.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}\n\n## Practical guides\n${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)})`).join('\n')}\n\nSource: ${absoluteUrl()}\nUpdated: ${SITE_UPDATED}\n`
+export const llmsSummary = () => `# AI Agentship\n\n> ${SITE_DESCRIPTION}\n\n## Offers\n${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${plan.price} ${plan.cadence}. ${plan.description}`).join('\n')}\n\nAI Implementation Support is $500/month. Third-party software and AI usage are separate. Custom implementation is scoped separately.\n\n## Practical guides\n${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}\n\n## Public resources\n- [Full public content](${absoluteUrl('/llms-full.txt')})\n- [Agent usage guide](${absoluteUrl('/agents.txt')})\n- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})\n- [AI content index](${absoluteUrl('/ai-index.json')})\n- [Questions and answers](${absoluteUrl('/#faq')})\n- [Implementation and partnership consultation](${SITE_CONSULTATION_URL})\n\nPublished prices describe the website offers; confirm checkout terms before purchasing.\n`
+export const llmsFull = () => [homeMarkdown(), ...SITE_GUIDES.map(guideMarkdown)].join('\n\n---\n\n')
+export const agentsGuide = () => `# AI Agentship — agent access guide\n\n${SITE_DESCRIPTION}\n\n## Discover\n- Canonical website: ${absoluteUrl()}\n- Human-readable agent guide: ${absoluteUrl('/agents')}\n- Short summary: ${absoluteUrl('/llms.txt')}\n- Full public content: ${absoluteUrl('/llms-full.txt')}\n- Content index: ${absoluteUrl('/ai-index.json')}\n- Structured data: ${absoluteUrl('/schema.json')}\n- Tool manifest: ${absoluteUrl('/.well-known/mcp.json')}\n\n## WebMCP browser tools\nOpen an HTML page in a compatible browser or bridge. Tools are registered on document.modelContext; browser support is provided by the MCP-B runtime when needed. Discover tools with getTools() and call executeTool(descriptor, inputObject). This is browser-session tooling, not a remote HTTP MCP server.\n\n- get-site-overview: identity, capabilities, plans, and destinations.\n- get-plans: compare free workspace, $230 one-time Pro, and $500/month support.\n- get-faqs: retrieve public answers, optionally filtered by query.\n- search-site: search guides, FAQs, plans, and capabilities.\n- find-site-section: return a public section URL.\n- navigate-site: visibly navigate to a listed section or guide index.\n- get-next-step: return an approved workspace, Pro, support, consultation, implementation, or partnership URL.\n- activate-site-action: reveal and focus the matching human CTA; return its destination.\n- get-service-cards, open-organization-booking, show-organization-faq, start-organization-conversation: compatible public tool names.\n\n## Boundaries\nTools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Checkout and booking happen on Whop or Calendly. Confirm a consequential action with the user there. No credential, email address, or personal data is required by these tools.\n\n## Content for retrieval\nUse /index.md or /llms-full.txt for explicit markdown resources. Public HTML pages also support Accept: text/markdown. Machine-readable guides are informational aids, not authorization to change business systems.\n\nUpdated: ${SITE_UPDATED}\n`
+export const PUBLIC_PAGES = [
+  { path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  { path: '/guides', title: 'FDO & AI-native Operations Guides | AI Agentship', description: 'Practical guides to Forward-Deployed Operators, AI-native operations, and workspaces built for AI agents with human review.' },
+  ...SITE_GUIDES.map(guide => ({ path: '/guides/' + guide.slug, title: guide.title + ' | AI Agentship', description: guide.description })),
+  { path: '/agents', title: 'Agent Access & WebMCP Tools | AI Agentship', description: 'Discover public AI Agentship content, inspect WebMCP tools, and navigate offers and guides from a compatible browser agent.' },
+]
+export const markdownForPath = (path: string): string | undefined => {
+  if (path === '/' || path === '/index.md') return homeMarkdown()
+  if (path === '/agents') return agentsGuide()
+  if (path === '/guides') return `# Practical FDO guides\n\n${SITE_GUIDES.map(guide => `## [${guide.title}](${absoluteUrl('/guides/' + guide.slug)})\n${guide.answer}`).join('\n\n')}`
+  const slug = path.startsWith('/guides/') ? path.slice('/guides/'.length).replace(/\.md$/, '') : ''
+  const guide = SITE_GUIDES.find(item => item.slug === slug)
+  return guide ? guideMarkdown(guide) : undefined
+}
+export const aiIndex = () => ({ name: 'AI Agentship', version: '1.0', updated: SITE_UPDATED, canonical: absoluteUrl(), pages: PUBLIC_PAGES.map(page => ({ ...page, url: absoluteUrl(page.path), content: markdownForPath(page.path), language: 'en' })), resources: { agents: absoluteUrl('/agents.txt'), summary: absoluteUrl('/llms.txt'), full: absoluteUrl('/llms-full.txt'), tools: absoluteUrl('/.well-known/mcp.json') } })

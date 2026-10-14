@@ -1,40 +1,23 @@
-import { SITE_CTA_URL, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_PACKAGES, SITE_MAX_SUPPORT } from './lib/site-content'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { markdownForPath, absoluteUrl } from './lib/site-discovery'
 
-const markdown = `# AI Agentship
-
-## Learn to implement AI where the work happens.
-
-Practical AI implementation for founders and operators. Build intelligent systems from company knowledge, connected tools, agent workflows, and human review. A Forward-Deployed Operator builds and runs AI-native operations for operational teams. Agent-ready knowledge, instructions, tools, tasks, and human review support research, reporting, dashboards, and client operations.
-
-## Plans and support
-${SITE_PACKAGES.map(tier => `- ${tier.title}: ${tier.price} ${tier.cadence}. ${tier.description} ${tier.features.join('; ')}`).join('\n')}
-
-${SITE_MAX_SUPPORT}
-
-## Explore
-- Free Forward Deployed Operator Workspace: ${SITE_CTA_URL}
-- Forward Deployed Operator Pro: ${SITE_PRO_URL}
-- Implementation support: ${SITE_MAX_URL}
-- Discuss an implementation or partnership: ${SITE_CONSULTATION_URL}
-- Process: /#process
-- FAQ: /#faq
-- Agent discovery and authorization: /auth.md
-
-Assign a task, review the output, record corrections, and test improvements.
-`
-
+export function prefersMarkdown(accept: string) {
+  const entries = accept.split(',').map(item => { const [type, ...params] = item.trim().split(';'); const q = params.find(value => value.trim().startsWith('q=')); return { type, q: q ? Number(q.trim().slice(2)) : 1 } })
+  const quality = (type: string) => Math.max(0, ...entries.filter(entry => entry.type === type && Number.isFinite(entry.q)).map(entry => entry.q))
+  return quality('text/markdown') > quality('text/html')
+}
 export function middleware(request: NextRequest) {
-  const response = request.headers.get('accept')?.includes('text/markdown') && request.nextUrl.pathname === '/'
-    ? new NextResponse(markdown, { status: 200, headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Vary': 'Accept', 'X-Markdown-Tokens': String(Math.ceil(markdown.length / 4)) } })
+  const path = request.nextUrl.pathname.replace(/\/$/, '') || '/'
+  if (path === '/Agents.txt') return NextResponse.redirect(new URL('/agents.txt', request.url), 308)
+  const body = markdownForPath(path)
+  const isExplicitMarkdown = path === '/index.md' || path.endsWith('.md')
+  const markdown = body && (isExplicitMarkdown || prefersMarkdown(request.headers.get('accept') || ''))
+  const response = markdown
+    ? new NextResponse(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Markdown-Tokens': String(Math.ceil(body.length / 4)), Link: `<${absoluteUrl(path === '/index.md' ? '/' : path.replace(/\.md$/, ''))}>; rel="canonical"` } })
     : NextResponse.next()
-
-  response.headers.append('Link', '</.well-known/api-catalog>; rel="api-catalog"')
-  response.headers.append('Link', '</.well-known/agent-skills/index.json>; rel="service-doc"')
-  response.headers.append('Link', '</auth.md>; rel="service-doc"')
-  response.headers.append('Link', '</sitemap.xml>; rel="sitemap"')
+  response.headers.append('Vary', 'Accept')
+  for (const [path, rel, type] of [['/agents.txt', 'service-doc', 'text/plain'], ['/llms.txt', 'alternate', 'text/plain'], ['/ai-index.json', 'alternate', 'application/json'], ['/.well-known/mcp.json', 'service-desc', 'application/json'], ['/.well-known/api-catalog', 'api-catalog', 'application/linkset+json'], ['/sitemap.xml', 'sitemap', 'application/xml']]) response.headers.append('Link', `<${path}>; rel="${rel}"; type="${type}"`)
   return response
 }
-
-export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'] }
+export const config = { matcher: ['/((?!_next/static|_next/image|favicon.ico|opengraph-image).*)'] }

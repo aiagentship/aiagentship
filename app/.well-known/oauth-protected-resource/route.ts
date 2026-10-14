@@ -1,6 +1,1 @@
-export const dynamic = 'force-dynamic'
-
-export function GET(request: Request) {
-  const origin = new URL(request.url).origin
-  return Response.json({ resource: origin, authorization_servers: [origin], scopes_supported: [], bearer_methods_supported: ['header'], protected_resource_supported: false }, { headers: { 'Cache-Control': 'public, max-age=3600' } })
-}
+export function GET() { return Response.json({ error: 'not_supported', error_description: 'This public website does not operate an OAuth authorization server or protected MCP resource. See /agents for browser tools.' }, { status: 404, headers: { 'Cache-Control': 'public, max-age=300' } }) }

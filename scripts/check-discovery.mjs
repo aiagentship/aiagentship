@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict'
+const args = process.argv.slice(2)
+const base = new URL(args[args.indexOf('--base-url') + 1] || 'https://www.aiagentship.com')
+if (!['http:', 'https:'].includes(base.protocol)) throw new Error('Use an HTTP(S) base URL.')
+const get = async (path, headers = {}) => { const response = await fetch(new URL(path, base), { headers }); assert.equal(response.status, 200, path); return response }
+const decode = value => value.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+const sitemap = await (await get('/sitemap.xml')).text()
+assert.ok(!sitemap.includes('#'), 'Sitemap must not include fragment URLs.')
+const index = await (await get('/ai-index.json')).json()
+const schema = await (await get('/schema.json')).json()
+assert.ok(schema['@graph'].some(item => item['@type'] === 'FAQPage'))
+for (const page of index.pages) {
+  const html = await (await get(page.path, { Accept: 'text/html' })).text()
+  assert.equal(decode(html.match(/<title>(.*?)<\/title>/s)?.[1] || ''), page.title, page.path + ' title')
+  assert.ok(html.includes('rel="canonical"'), page.path + ' canonical')
+  assert.ok(sitemap.includes(page.url), page.path + ' sitemap entry')
+  const markdown = await get(page.path, { Accept: 'text/markdown' })
+  assert.ok(markdown.headers.get('content-type')?.includes('text/markdown'))
+  assert.ok((await markdown.text()).length > 200)
+}
+for (const path of ['/agents.txt', '/Agents.txt', '/llms.txt', '/llms-full.txt', '/docs.json', '/index.md', '/robots.txt']) await get(path)
+const manifest = await (await get('/.well-known/mcp.json')).json()
+assert.equal(manifest.execution.remoteHttpMcpServer, false)
+assert.ok(manifest.tools.some(tool => tool.name === 'navigate-site'))
+assert.equal(new Set(manifest.tools.map(tool => tool.name)).size, manifest.tools.length)
+const full = await (await get('/llms-full.txt')).text()
+assert.ok(full.includes('$230') && full.includes('Forward Deployed Operator Pro'))
+console.log(`Discovery audit passed: ${index.pages.length} canonical pages, ${manifest.tools.length} tool descriptors, schema, Markdown, crawler policy, and current offers.`)

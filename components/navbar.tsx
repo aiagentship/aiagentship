@@ -6,10 +6,11 @@ import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { SITE_CTA_URL } from '@/lib/site-content'
 
 const navLinks = [
-  { label: 'Use cases', href: '#departments' },
-  { label: 'Plans & support', href: '#pricing' },
-  { label: 'Process', href: '#process' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Use cases', href: '/#departments' },
+  { label: 'Plans & support', href: '/#pricing' },
+  { label: 'Process', href: '/#process' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Guides', href: '/guides' },
 ]
 
 export function Navbar() {
@@ -43,7 +44,7 @@ export function Navbar() {
             <span className="text-sm sm:text-base font-semibold tracking-tight">AI Agentship</span>
           </Link>
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-            {navLinks.map(link => <a key={link.href} href={link.href} className="nav-link">{link.label}</a>)}
+            {navLinks.map(link => <Link key={link.href} href={link.href} className="nav-link">{link.label}</Link>)}
           </nav>
           <div className="flex items-center gap-2">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary hidden sm:inline-flex max-w-[22rem]" aria-label="Get Free FDO Workspace">
@@ -55,7 +56,7 @@ export function Navbar() {
           </div>
         </div>
         {mobileOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="glass-mobile-menu lg:hidden flex flex-col gap-1">
-          {navLinks.map(link => <a key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="nav-link">{link.label}</a>)}
+          {navLinks.map(link => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="nav-link">{link.label}</Link>)}
           <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary" onClick={() => setMobileOpen(false)}>Get Free FDO Workspace</a>
         </nav>}
       </div>

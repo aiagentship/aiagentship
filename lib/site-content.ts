@@ -5,10 +5,10 @@ export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONSULTATION_LABEL = 'Discuss Your Workflow'
-export const SITE_TITLE = 'AI Agentship | Forward-Deployed Operators for AI-native operations'
+export const SITE_TITLE = 'AI Agentship | Forward-Deployed Operator & AI Operations'
 export const SITE_HEADLINE = 'Learn to implement AI where the work happens.'
 export const SITE_SUBHEADLINE = "Become a Forward-Deployed Operator: the person who builds and runs AI-native operations. Organize business knowledge, connect tools, and give AI agents the workspaces, instructions, and tasks they need to prepare research, reports, dashboards, and operational work for human review."
-export const SITE_DESCRIPTION = 'Build AI-native operations as a Forward-Deployed Operator. Agent-ready workspaces, connected tools, practical systems, and implementation support for operational teams.'
+export const SITE_DESCRIPTION = 'Build AI-native operations with agent-ready workspaces, practical FDO systems, and implementation support. Start free or get Forward Deployed Operator Pro.'
 export const SITE_CAPABILITIES = ['Forward-Deployed Operator', 'AI-native operations', 'Agent-ready workspaces', 'Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
 export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the workflow, data sources, tool access, acceptance checks, and handover. Ongoing operation is arranged separately. Third-party software and AI usage are separate."
 

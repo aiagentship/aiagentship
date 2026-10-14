@@ -1,0 +1,86 @@
+export type SiteGuide = {
+  slug: string
+  title: string
+  description: string
+  answer: string
+  sections: { id: string; title: string; paragraphs: string[] }[]
+  checklist: string[]
+}
+
+export const SITE_GUIDES: SiteGuide[] = [
+  {
+    slug: 'forward-deployed-operator',
+    title: 'What is a Forward-Deployed Operator?',
+    description: 'Understand the FDO role: map business work, prepare knowledge, connect tools, test AI workflows, and help an operational team run them.',
+    answer: 'A Forward-Deployed Operator (FDO) is the person who builds and runs AI-native operations alongside a business. They connect operational understanding with hands-on implementation so AI agents have clear tasks, usable knowledge, approved tools, and people who review the results.',
+    sections: [
+      { id: 'start-with-work', title: 'Start with the work and its owner', paragraphs: [
+        'Choose one recurring business task. A useful first task has an identifiable input, a named owner, and an output someone already needs. A weekly client report, an onboarding brief, or a research update makes the scope easier to inspect than a goal such as automate the company.',
+        'Map the current process before configuring an agent. Record where information comes from, what judgment is involved, who can approve an action, and what happens when information is missing. The FDO works with the operational team to make those responsibilities explicit.'
+      ] },
+      { id: 'build-agent-system', title: 'Build the system the agent works in', paragraphs: [
+        'Prepare approved business documents, definitions, examples, and task instructions. Put the inputs, expected output, tool access, and review requirements in a consistent structure. This gives an agent usable context rather than a collection of disconnected prompts.',
+        'Configure only the connections the task needs. A research workflow might read approved documents and prepare a brief. A reporting workflow might read a spreadsheet, apply agreed metric definitions, and draft an update. Actions that change business records need their own permissions and approval rules.'
+      ] },
+      { id: 'test-and-handover', title: 'Test, hand over, and improve', paragraphs: [
+        'Test representative examples and failure cases: missing documents, stale data, contradictory sources, unavailable tools, and incomplete outputs. Review accuracy, completeness, operating cost, and the work a person still needs to do. Define acceptance checks before calling the workflow ready.',
+        'Document how to run the task, check the output, handle exceptions, and stop or recover the workflow. Train the responsible owner. Record corrections and retest changes to instructions, knowledge, or tools; repeated use alone does not guarantee that an agent improves.'
+      ] },
+      { id: 'ways-to-start', title: 'Choose a practical starting point', paragraphs: [
+        'Explore the free FDO Workspace to understand an agent-ready Notion structure on sample data. Forward Deployed Operator Pro expands the templates, instructions, and configuration guides for builders. AI Implementation Support provides coaching while you implement. Fully custom implementation is scoped separately.',
+        'You do not need engineering experience to inspect the sample workspace. Connecting live tools can require API configuration, coding, or technical assistance. Pick the support level around the actual workflow and the implementation skills your team has.'
+      ] },
+    ],
+    checklist: ['Name the task and its owner.', 'Define inputs, output, permissions, and review.', 'Prepare approved context and examples.', 'Test normal work and failure cases.', 'Document operation and train the owner.'],
+  },
+  {
+    slug: 'ai-native-operations',
+    title: 'How do you build AI-native operations?',
+    description: 'A practical method for organizing knowledge, agent tasks, connected tools, human review, and improvement around real business work.',
+    answer: 'AI-native operations means designing business work so AI agents can use structured knowledge, follow defined instructions, run tasks through approved tools, and prepare outputs people can review. A Forward-Deployed Operator connects these pieces and helps the operational team run the system.',
+    sections: [
+      { id: 'one-workflow', title: 'Choose one workflow before expanding', paragraphs: [
+        'Start where repeated preparation is visible: collecting client intake information, assembling a weekly status report, updating a research brief, or checking a dashboard. Describe the result in business terms and name the person responsible for accepting it.',
+        'Record a baseline your team can actually measure, such as preparation time, missing-input frequency, review effort, or cost per completed task. Compare the configured workflow with that baseline using similar examples. A polished demonstration is useful, but it does not establish operating reliability.'
+      ] },
+      { id: 'knowledge-and-tools', title: 'Give agents knowledge and bounded tools', paragraphs: [
+        'Organize methods, source definitions, process notes, and reviewed examples into a company knowledge structure. Keep source dates and ownership visible so the reviewer can identify stale or conflicting information. Use task-specific context instead of granting every agent access to every document.',
+        'Connect the tools required by the workflow through the interfaces they support, including APIs or MCP where appropriate. Match access to the task. Read-only access is often a useful first step for research or reporting; permissions to send messages or change records need separate consideration.'
+      ] },
+      { id: 'tasks-and-review', title: 'Make task state and review visible', paragraphs: [
+        'Each task needs an owner, its current state, an expected output, and a review path. Record the sources used, actions taken, exceptions found, and what remains unresolved. These records help the operational team understand what an agent prepared and what needs a decision.',
+        'For example, an agent preparing a client report can collect approved updates, draft the report in the agreed format, and flag missing figures. A person checks the figures and conclusions before delivery. The workflow should show an incomplete result when inputs are missing rather than quietly inventing them.'
+      ] },
+      { id: 'operate-and-improve', title: 'Run an improvement loop', paragraphs: [
+        'Review a representative set of completed tasks. Track useful measures such as completeness, source accuracy, exceptions, review time, and usage cost. Save corrections, update the relevant knowledge or instructions, and rerun the checks before applying the change to live work.',
+        'Expand to another function only when ownership, access, and acceptance checks are clear. The same structure can support company operations, agency delivery, or professional-firm research and reporting, but the workflow and its review responsibilities still need to be configured for that business.'
+      ] },
+    ],
+    checklist: ['Pick a repeated task with a measurable baseline.', 'Organize approved knowledge for that task.', 'Connect tools with appropriate access.', 'Track tasks, outputs, and exceptions.', 'Review, correct, and retest before expanding.'],
+  },
+  {
+    slug: 'agent-ready-workspace',
+    title: 'What makes a workspace ready for AI agents?',
+    description: 'Learn how structured knowledge, task briefs, agent instructions, permissions, output records, and review queues make a workspace usable by agents.',
+    answer: 'An agent-ready workspace gives AI agents a consistent place to find business knowledge, receive tasks, follow instructions, record outputs, and request human review. It makes the work readable and actionable for agents while keeping ownership and decisions visible to people.',
+    sections: [
+      { id: 'consistent-structure', title: 'Use a consistent structure', paragraphs: [
+        'Create clear places for company knowledge, task records, instructions, outputs, and evaluations. Use stable names and explicit fields. A task brief should explain the goal, input sources, expected output, available tools, approval boundary, and responsible reviewer.',
+        'A workspace is not automatically connected because it contains agent instructions. The agent runtime must be configured to read the intended sources and write to approved destinations. Test those connections with sample data before using business information.'
+      ] },
+      { id: 'business-context', title: 'Prepare business context for retrieval', paragraphs: [
+        'Organize approved documents, metric definitions, examples, methods, and process notes. Include enough context for the agent to understand the task and for a person to verify the result. Identify who maintains a source and how updates reach the workflow.',
+        'Keep client boundaries and access requirements explicit. A shared template does not itself isolate client data or enforce tool permissions. Those controls must be configured in the workspace, connected systems, and runtime used for the implementation.'
+      ] },
+      { id: 'reviewable-outputs', title: 'Store outputs with review context', paragraphs: [
+        'Keep the draft, supporting sources, unresolved questions, and action record together. Give reviewers a clear way to approve, request a correction, or mark the result incomplete. For research, reports, and dashboards, evidence and definitions should travel with the output.',
+        'Record failures as well as successful runs. Missing inputs, permission errors, unavailable tools, and conflicting sources are useful operating signals. An agent-ready system should make exceptions visible so a person can decide what happens next.'
+      ] },
+      { id: 'free-workspace', title: 'Explore the free FDO Workspace', paragraphs: [
+        'The free Forward Deployed Operator Workspace is a Notion starting point for business knowledge, agent tasks, and reviewed outputs. It includes a sample workflow and setup guide so you can inspect the structure before adapting it to a real task.',
+        'The sample uses sample data and is not connected to your tools. Forward Deployed Operator Pro adds reusable systems and configuration material for builders. Technical configuration, third-party subscriptions, model usage, and any custom implementation remain separate from simply duplicating a workspace.'
+      ] },
+    ],
+    checklist: ['Define stable knowledge, task, and output structures.', 'Write instructions with clear input and output requirements.', 'Configure tools and permissions explicitly.', 'Keep sources and exceptions beside each output.', 'Assign a human owner for review and maintenance.'],
+  },
+]
