@@ -15,7 +15,7 @@ ${SITE_MAX_SUPPORT}
 
 ## Explore
 - Free Forward Deployed Operator Workspace: ${SITE_CTA_URL}
-- FDO Systems Pack: ${SITE_PRO_URL}
+- Forward Deployed Operator Pro: ${SITE_PRO_URL}
 - Implementation support: ${SITE_MAX_URL}
 - Discuss an implementation or partnership: ${SITE_CONSULTATION_URL}
 - Process: /#process

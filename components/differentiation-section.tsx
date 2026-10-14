@@ -59,7 +59,7 @@ export function DifferentiationSection() {
         {/* Bottom callout */}
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">Get free Forward Deployed Operator Workspace</p>
+            <p className="text-sm font-semibold text-foreground">Get Free FDO Workspace</p>
             <p className="text-sm text-muted-foreground mt-1">Start with the free Forward Deployed Operator Workspace: business knowledge, agent tasks, reviewed outputs, a sample workflow, and a setup guide.</p>
           </div>
           <a
@@ -68,7 +68,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-            Get free Forward Deployed Operator Workspace
+            Get Free FDO Workspace
           </a>
         </div>
       </div>

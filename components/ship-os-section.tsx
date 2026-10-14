@@ -185,7 +185,7 @@ export function ShipOsSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get free Forward Deployed Operator Workspace
+Get Free FDO Workspace
           </a>
         </div>
       </div>

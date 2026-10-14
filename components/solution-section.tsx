@@ -65,7 +65,7 @@ export function SolutionSection() {
               href={SITE_CTA_URL} data-cta="primary"
               className="glass-button glass-button--primary"
             >
-              Get free Forward Deployed Operator Workspace
+              Get Free FDO Workspace
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

@@ -1,5 +1,5 @@
 export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
-export const SITE_CTA_LABEL = 'Get free Forward Deployed Operator Workspace'
+export const SITE_CTA_LABEL = 'Get Free FDO Workspace'
 export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/fdo-systems-pack/'
 export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
@@ -17,7 +17,7 @@ export const SITE_PACKAGES = [
     "name": "Lite",
     "title": "Forward Deployed Operator Workspace",
     "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
-    "label": "Get free Forward Deployed Operator Workspace",
+    "label": "Get Free FDO Workspace",
     "price": "Free",
     "cadence": "",
     "badge": "Start here",
@@ -34,11 +34,11 @@ export const SITE_PACKAGES = [
   },
   {
     "name": "Pro",
-    "title": "FDO Systems Pack",
+    "title": "Forward Deployed Operator Pro",
     "url": "https://whop.com/ai-agentship-com/fdo-systems-pack/",
-    "label": "Get the FDO Systems Pack",
-    "price": "See Whop",
-    "cadence": "Current pack price",
+    "label": "Get the FDO pro",
+    "price": "$230",
+    "cadence": "one-time",
     "badge": "For independent builders",
     "includes": "",
     "description": "Build AI-native operations with workspaces, instructions, and reusable systems designed for AI agents.",
@@ -89,8 +89,8 @@ export const SITE_FAQS = [
     "a": "A Notion workspace for organizing business knowledge, agent tasks, and reviewed outputs, with agent-ready templates, a company brain starter, a sample workflow, and a setup guide. It uses sample data and is not connected to your business tools."
   },
   {
-    "q": "What is the difference between the workspace and FDO Systems Pack?",
-    "a": "The free workspace introduces the structure and a sample workflow. The FDO Systems Pack expands it with workspaces, workflow templates, reusable agent instructions and skills, configuration guides, sample outputs, and evaluation templates. See the pack page on Whop for current pricing and included systems."
+    "q": "What is the difference between the workspace and Forward Deployed Operator Pro?",
+    "a": "The free workspace introduces the structure and a sample workflow. The Forward Deployed Operator Pro expands it with workspaces, workflow templates, reusable agent instructions and skills, configuration guides, sample outputs, and evaluation templates. Forward Deployed Operator Pro is $230 one-time. See its Whop page for included systems and purchase terms."
   },
   {
     "q": "Do I need to be an engineer to become an FDO?",

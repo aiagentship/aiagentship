@@ -19,7 +19,7 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              Get free Forward Deployed Operator Workspace<ArrowUpRight size={17} aria-hidden="true" />
+              Get Free FDO Workspace<ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a href="#pricing" className="glass-button">Explore Plans &amp; Support</a>
           </div>
