@@ -2,7 +2,28 @@ import { SITE_CTA_URL, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_P
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const markdown = `# AI Agentship\n\n## Intelligent systems for firms whose product is expertise\n\nWe build data analyst agents that run tasks and build research, reports, and dashboards around your company knowledge, data, and tools. Human review and evaluation guide agent improvement. Delivered as a Notion OS for AI agents and humans, plus custom builds.\n\n## What we build\n\n- Internal Intelligent Systems for your team\n- External Intelligent Systems for your clients\n- Embedded Intelligent Systems for your product\n- Company knowledge systems and connected research workflows\n- Supporting MCP integrations, AI harness engineering, permissions, and human review\n\n## Explore\n\n- About: /#about\n- Systems: /#systems\n- Services: /#services\n- Packages: /#pricing\n- Contact: /#contact\n- Free Intelligent Agent OS: ${SITE_CTA_URL}\n${SITE_PACKAGES.map(tier => `- Intelligent Systems ${tier.name}: ${tier.price} ${tier.cadence}. ${tier.description} ${tier.features.join("; ")}`).join("\n")}\n- Max support: ${SITE_MAX_SUPPORT}\n- Free Consultation with Forward Deployed Engineer: ${SITE_CONSULTATION_URL}\n- Pro offer: ${SITE_PRO_URL}\n- Max offer: ${SITE_MAX_URL}\n- Agent authentication and discovery notes: /auth.md\n`
+const markdown = `# AI Agentship
+
+## Learn to implement AI where the work happens.
+
+Practical AI implementation for founders and operators. Build intelligent systems from company knowledge, connected tools, agent workflows, and human review. Research, reporting, dashboards, client operations, and decision support remain core use cases.
+
+## Plans and support
+${SITE_PACKAGES.map(tier => `- ${tier.title}: ${tier.price} ${tier.cadence}. ${tier.description} ${tier.features.join('; ')}`).join('\n')}
+
+${SITE_MAX_SUPPORT}
+
+## Explore
+- Free FDO Systems Pack: ${SITE_CTA_URL}
+- Full pack enquiry: ${SITE_PRO_URL}
+- Implementation support: ${SITE_MAX_URL}
+- Discuss an implementation or partnership: ${SITE_CONSULTATION_URL}
+- Process: /#process
+- FAQ: /#faq
+- Agent discovery and authorization: /auth.md
+
+Assign a task, review the output, record corrections, and test improvements.
+`
 
 export function middleware(request: NextRequest) {
   const response = request.headers.get('accept')?.includes('text/markdown') && request.nextUrl.pathname === '/'

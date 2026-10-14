@@ -1,5 +1,6 @@
 import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_HEADLINE } from "@/lib/site-content"
 import { Navbar } from "@/components/navbar"
+import { OperatorSection } from "@/components/operator-section"
 import { Hero } from "@/components/hero"
 import { AudienceSection } from "@/components/audience-section"
 import { AboutSection } from "@/components/about-section"
@@ -45,8 +46,8 @@ const structuredData = {
       url: "https://www.aiagentship.com/#services",
       provider: { "@id": "https://aiagentship.com/#organization" },
       serviceType: "Intelligent dashboards, research, reporting, and decision support",
-      description: "Research, reporting, and dashboard systems delivered as a Notion-based OS for AI agents and humans, plus scoped custom builds.",
-      audience: { "@type": "BusinessAudience", audienceType: "Firms that sell expertise and want better research, reporting, and decisions" },
+      description: "FDO systems packs, guided AI implementation support, and scoped custom builds for knowledge, research, reporting, dashboards, and operations.",
+      audience: { "@type": "BusinessAudience", audienceType: "Founders and operators building AI workflows, including firms whose product is expertise" },
       areaServed: "Worldwide",
     },
     {
@@ -69,6 +70,7 @@ export default function Home() {
       <WebMcpRegistration />
       <Navbar />
       <Hero />
+      <OperatorSection />
       <ProblemSection />
       <SolutionSection />
       <AudienceSection />

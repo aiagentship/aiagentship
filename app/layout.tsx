@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   keywords: [
     'AI Agentship',
     'Intelligent Systems',
+    'AI implementation for founders',
+    'Forward-Deployed Operator',
     'research systems',
     'reporting systems',
     'MCP tools',

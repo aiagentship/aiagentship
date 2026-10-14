@@ -12,17 +12,18 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Data analyst agents · AI Agentship</div>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />For founders and operators · AI Agentship</div>
           <h1 className="hero-title">{SITE_HEADLINE}</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
             {SITE_SUBHEADLINE}
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              Free Intelligent Agent OS<ArrowUpRight size={17} aria-hidden="true" />
+              Get the Free FDO Systems Pack<ArrowUpRight size={17} aria-hidden="true" />
             </a>
+            <a href="#pricing" className="glass-button">Explore Plans &amp; Support</a>
           </div>
-          <p className="text-sm text-muted-foreground">Built for the Notion AI workspace. An OS designed for agents and humans to read, update, and run reviewed work.</p>
+          <p className="text-sm text-muted-foreground">Start with a Notion workspace, a sample agent workflow, and a setup guide. Sample data included; your business tools need configuration.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
             {[{ icon: Database, name: 'Knowledge', detail: 'Company brain' }, { icon: Search, name: 'Research', detail: 'Agent workflows' }, { icon: FileText, name: 'Reporting', detail: 'Human review' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">

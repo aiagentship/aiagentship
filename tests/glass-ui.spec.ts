@@ -66,51 +66,39 @@ test('liquid interactions reset and respect motion preferences', async ({ page }
   }
 })
 
-test('paid packages link to their own Whop offers', async ({ page }) => {
-  const lite = page.locator('[data-package="lite"] a')
-  await expect(lite).toHaveAttribute('href', ctaUrl)
-  const proUrl = 'https://whop.com/ai-agentship-com/intelligent-systems-pro/'
-  const maxUrl = 'https://whop.com/ai-agentship-com/intelligent-systems-max/'
-  await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('href', proUrl)
-  await expect(page.locator('[data-package="max"] a')).toHaveAttribute('href', maxUrl)
-  await expect(page.locator('#max-call a')).toHaveAttribute('href', maxUrl)
-  await expect(page.locator('#pro-enquiry a')).toHaveAttribute('href', proUrl)
-  await expect(page.locator('[data-package="max"] a')).toHaveAttribute('target', '_blank')
-  const guide = await page.request.get('/llms.txt')
-  expect(await guide.text()).toContain(proUrl)
-  expect(await guide.text()).toContain(maxUrl)
-})
-
-test('hero has one action and consultation links use Calendly', async ({ page }) => {
-  await expect(page.locator('.hero-section a')).toHaveCount(1)
-  await expect(page.locator('.hero-section')).toContainText('Built for the Notion AI workspace.')
+test('new offers use matching enquiry paths and never old paid checkouts', async ({ page }) => {
+  await expect(page.locator('[data-package="lite"] a')).toHaveAttribute('href', ctaUrl)
+  await expect(page.locator('[data-package="pro"]')).toContainText('$155')
+  await expect(page.locator('[data-package="pro"]')).toContainText('one-time')
+  await expect(page.locator('[data-package="max"]')).toContainText('$500')
+  await page.locator('[data-package="pro"] a').click()
+  await expect(page).toHaveURL(/#pro-enquiry$/)
+  await page.locator('[data-package="max"] a').click()
+  await expect(page).toHaveURL(/#max-call$/)
   const booking = 'https://calendly.com/chat-aiagentship/30min'
-  const consultation = page.getByRole('link', { name: 'Free Consultation with Forward Deployed Engineer', exact: true })
-  await expect(consultation).toHaveCount(2)
-  for (const link of await consultation.all()) await expect(link).toHaveAttribute('href', booking)
+  for (const selector of ['#max-call a', '#pro-enquiry a', '#consulting a', '#partnerships a']) await expect(page.locator(selector)).toHaveAttribute('href', booking)
+  await expect(page.locator('a[href*="intelligent-systems-pro"], a[href*="intelligent-systems-max"]')).toHaveCount(0)
   const guide = await page.request.get('/llms.txt')
   const agents = await page.request.get('/agents.txt')
   expect(await agents.text()).toBe(await guide.text())
-  expect(await guide.text()).toContain(booking)
-  const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
-  expect(await markdown.text()).toContain('Agents improved week by week through testing, expert corrections, and updated instructions')
+  expect(await guide.text()).toContain('$155 one-time')
+  expect(await guide.text()).toContain('$500/month')
 })
 
-test('hero and social metadata use the supplied expertise positioning', async ({ page }) => {
-  const headline = 'Intelligent systems for firms whose product is expertise'
-  const title = `AI Agentship | ${headline}`
-  const description = 'We build intelligence from your methods, data, and tools, then deploy agents that prepare sourced research, reports, and dashboards for expert review.'
-  await expect(page.locator('h1')).toHaveText(headline)
+test('founder and operator hero, metadata, and FAQ schema agree', async ({ page }) => {
+  const title = 'AI Agentship | AI implementation for founders and operators'
+  const description = 'Practical AI implementation for founders and operators. Build intelligent systems with company knowledge, connected tools, agent workflows, and human review.'
+  await expect(page.locator('h1')).toHaveText('Learn to implement AI where the work happens.')
   await expect(page).toHaveTitle(title)
-  await expect(page.locator('.hero-section')).toContainText('We build intelligence from your methods, data, and tools, then deploy agents that prepare sourced research, reports, and dashboards for your experts to review. A company brain, connected tools, and data sources with agents that get better every week.')
-  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-    await expect(page.locator(selector)).toHaveAttribute('content', description)
-  }
-  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
-    await expect(page.locator(selector)).toHaveAttribute('content', title)
-  }
-  await expect(page.locator('footer')).toContainText(`${headline}.`)
-  expect(await page.content()).not.toContain('Intelligent systems for firms that sell expertise')
+  await expect(page.locator('.hero-section a')).toHaveCount(2)
+  await expect(page.locator('.hero-section a[href="#pricing"]')).toBeVisible()
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) await expect(page.locator(selector)).toHaveAttribute('content', description)
+  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute('content', title)
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())
+  expect(schema['@graph'].find((item: Record<string, unknown>) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(11)
+  expect(await page.content()).not.toMatch(/\$155\/month|\$600|\$2,500/)
+  const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
+  expect(await markdown.text()).toContain('founders and operators')
 })
 
 test('ColdIQ is installed once in the root head on every HTML route', async ({ page }) => {
@@ -123,7 +111,7 @@ test('ColdIQ is installed once in the root head on every HTML route', async ({ p
   }
 })
 
-test('Max pricing is consistent and documented head tracker loads once', async ({ page }) => {
+test('support pricing is consistent and documented head tracker loads once', async ({ page }) => {
   let loads = 0
   const tracker = 'https://sc.lfeeder.com/lftracker_v1_DzLR5a5qp9JaBoQ2.js'
   await page.route(tracker, route => {
@@ -131,8 +119,8 @@ test('Max pricing is consistent and documented head tracker loads once', async (
     return route.fulfill({ contentType: 'application/javascript', body: 'window.__leadfeederTestLoaded = true;' })
   })
   await page.reload()
-  await expect(page.locator('[data-package="max"]')).toContainText('From $2,500')
-  await expect(page.locator('#max-call')).toContainText('$2,500 setup')
+  await expect(page.locator('[data-package="max"]')).toContainText('$500')
+  await expect(page.locator('#max-call')).toContainText('$500/month')
   expect(await page.content()).not.toContain('$4,000')
   await expect(page.locator('head script[data-site-tracker="leadfeeder-header"]')).toHaveCount(1)
   await expect(page.locator('footer script[data-site-tracker="leadfeeder-footer"]')).toHaveCount(0)
@@ -140,7 +128,7 @@ test('Max pricing is consistent and documented head tracker loads once', async (
   await expect.poll(() => loads).toBe(1)
   await expect(page.locator(`script[src="${tracker}"]`)).toHaveCount(1)
   const guide = await page.request.get('/llms.txt')
-  expect(await guide.text()).toContain('From $2,500')
+  expect(await guide.text()).toContain('$500/month')
   expect(await guide.text()).not.toContain('$4,000')
 })
 

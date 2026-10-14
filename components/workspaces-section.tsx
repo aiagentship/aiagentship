@@ -12,7 +12,7 @@ const WORKSPACE_FEATURES = [
   },
   {
     "title": "Connected data and tools",
-    "description": "Pro includes MCP and API connection guides for your tools. With Max, we build and connect the agent team and organize data for the chosen workflow.",
+    "description": "Use configuration guides to connect approved tools through MCP and APIs. Guided support helps you review the setup; custom implementation is scoped separately.",
     "metric": "Sources and permitted tool access"
   },
   {
@@ -41,10 +41,10 @@ export function WorkspacesSection() {
               The workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              A workspace for running and improving agent tasks.
+              Systems for people and agents.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              A Notion-based structure for company knowledge, AI analyst task briefs, reusable skills, dashboards, and review. Track the work each agent prepared and the expert corrections. Agents are improved week by week through testing, expert corrections, and updated instructions. The systems help you build AI-native operations. Lite provides sample data to explore the structure. Pro includes all agent types, templates, and connection guides so you can build and deploy your own agents. Max delivers an agent team connected inside your business tools.
+              Build around your existing tools with workspaces and instructions that make responsibilities clear. Organize company knowledge, task briefs, reusable skills, dashboards, and review queues. Start with sample data in the free pack, then configure the full pack for your own workflows. Track outputs, exceptions, evaluations, and usage so you know what needs improving.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Free Intelligent Agent OS
+              Get the Free FDO Systems Pack
             </a>
           </div>
         </div>

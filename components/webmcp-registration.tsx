@@ -86,11 +86,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'open-organization-booking',
-        description: 'Show the free Intelligent Systems OS section and return its Whop link.',
+        description: 'Show the free FDO Systems Pack and return its resource link.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free Lite Notion OS for building AI-native operations. Pro and Max have separate Whop offers.' }
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free FDO Systems Pack on Whop. Explore the full pack and guided support through the website enquiry sections.' }
         },
       },
       {
@@ -104,11 +104,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'start-organization-conversation',
-        description: 'Show the Max system details and return its Whop offer URL.',
+        description: 'Show AI Implementation Support details and return its enquiry URL.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#max-call')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { url: SITE_MAX_URL, bookingUrl: SITE_MAX_URL, message: 'Explore Intelligent Systems Max on Whop for a scoped team of data analyst agents deployed inside your business tools.' }
+          return { url: SITE_MAX_URL, bookingUrl: SITE_MAX_URL, message: 'Explore $500/month AI Implementation Support. You implement with guidance; custom development is scoped separately.' }
         },
       },
     ]

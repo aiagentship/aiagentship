@@ -2,32 +2,32 @@ import { SITE_CTA_URL } from '@/lib/site-content'
 const STEPS = [
   {
     "number": "01",
-    "title": "Audit",
-    "description": "Map the analyst task, source data, company knowledge, tools, and review responsibilities. For Max, agree the chosen workflow, agent team, data sources, and deployment scope.",
+    "title": "Map",
+    "description": "Together we map how the work happens today: its inputs, owner, sources, tools, and the output people need.",
     "duration": "Understand"
   },
   {
     "number": "02",
-    "title": "Design",
-    "description": "Define the company brain, agent roles, reusable skills, sources, permissions, and the output your team needs to review.",
+    "title": "Scope",
+    "description": "Agree the output, boundaries, review responsibilities, and acceptance checks before building.",
     "duration": "Blueprint"
   },
   {
     "number": "03",
     "title": "Build",
-    "description": "Agents prepare dashboards, research, and reports from your approved sources.",
+    "description": "Prepare the workspace, knowledge, agent instructions, and approved connections. In coaching, you build with our guidance; in a scoped project, we implement.",
     "duration": "Connect"
   },
   {
     "number": "04",
     "title": "Test and review",
-    "description": "A person checks outputs before they reach your clients. Corrections are recorded and used to improve the workflow.",
+    "description": "Check completeness, accuracy, missing inputs, failures, and operating cost. Record corrections and test changes before using the output.",
     "duration": "Evaluate"
   },
   {
     "number": "05",
-    "title": "Operate",
-    "description": "Hand over and train your team to run tasks and review outputs. Agents are improved week by week through testing, expert corrections, and updated instructions. Max includes evals, cost, and KPI reporting, plus documented handover and a runbook. Monthly support covers hosting, monitoring, fixes, output checks, a review call, and two small changes.",
+    "title": "Handover",
+    "description": "Document the process, train the responsible owner, and agree how feedback and future improvements will be handled. Ongoing operation can be arranged separately.",
     "duration": "Run"
   }
 ]
@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            From one analyst task to an operating system.
+            From task to working workflow.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We start with how your firm creates and delivers expertise. Then we build an intelligent system. Each AI analyst agent has one job, set permissions, and a human reviewer. Agents are improved week by week through testing, expert corrections, and updated instructions.
+            We collaborate around one business task. You bring the context and a responsible owner; together we define the workflow, build or configure it, review the results, and prepare the handover.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Free Intelligent Agent OS
+Get the Free FDO Systems Pack
           </a>
         </div>
       </div>

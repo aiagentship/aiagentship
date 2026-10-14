@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Free Intelligent Agent OS
+Get the Free FDO Systems Pack
           </a>
         </div>
 

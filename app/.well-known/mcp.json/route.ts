@@ -29,7 +29,7 @@ const tools = [
   },
   {
     name: "open-organization-booking",
-    description: "Show the contact section and return the Intelligent Systems OS link.",
+    description: "Show the contact section and return the free FDO Systems Pack link.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -43,7 +43,7 @@ export function GET() {
   return NextResponse.json({
     name: "AI Agentship",
     version: "1.0.0",
-    description: "Intelligent Systems for firms that sell expertise: dashboards, research, reporting, and decision support.",
+    description: "AI implementation for founders and operators: systems packs, guided support, and intelligent systems for research, reporting, dashboards, and operations.",
     homepage: "https://www.aiagentship.com/",
     tools,
   })

@@ -7,13 +7,13 @@ const content = `# AI Agentship — Intelligent Systems
 ${SITE_DESCRIPTION}
 
 ## What we sell
-Data analyst agents that build and improve research, reports, and dashboards inside consultancies, recruitment, research, and advisory firms. A Notion-based OS for AI agents and humans, plus custom builds.
+AI implementation for founders and operators: a free FDO Systems Pack, a $155 one-time full pack, $500/month implementation support, and separately scoped custom builds. Intelligent systems combine company knowledge, tools, agent tasks, and human review for research, reports, dashboards, and operations.
 
 ## Packages
-${SITE_PACKAGES.map(tier => `### Intelligent Systems ${tier.name}: ${tier.price}${tier.cadence ? ` ${tier.cadence}` : ''}${tier.badge ? ` (${tier.badge})` : ''}\nOutcome: ${tier.description}\n${tier.includes ? `${tier.includes}\n` : ''}${tier.features.map(feature => `- ${feature}`).join('\n')}`).join('\n\n')}
+${SITE_PACKAGES.map(tier => `### ${tier.title}: ${tier.price}${tier.cadence ? ` ${tier.cadence}` : ''}${tier.badge ? ` (${tier.badge})` : ''}\nOutcome: ${tier.description}\n${tier.includes ? `${tier.includes}\n` : ''}${tier.features.map(feature => `- ${feature}`).join('\n')}`).join('\n\n')}
 
-Max support: ${SITE_MAX_SUPPORT}
-- Free Consultation with Forward Deployed Engineer: discuss one analyst workflow and its sources, tools, and review needs. Contact: ${SITE_CONSULTATION_URL}
+Custom implementation: ${SITE_MAX_SUPPORT}
+- Workflow consultation: discuss one business workflow and its sources, tools, and review needs. Contact: ${SITE_CONSULTATION_URL}
 
 ## Founder and thesis
 Rajiv Bhusal, AI Systems Integrator and FDE, is the founder of AI Agentship. His thesis is that AI agents will do the vast majority of technical work, and firms need a company brain, connected tools, reusable skills, permissions, and human review to organize that work. This is his point of view, not a performance guarantee.
@@ -28,8 +28,8 @@ Company brain, approved data, MCP/API tool access, agent harnesses, reusable ski
 - Website: https://www.aiagentship.com/
 - Free OS: ${SITE_CTA_URL}
 - Packages: https://www.aiagentship.com/#pricing
-- Pro: ${SITE_PRO_URL}
-- Max: ${SITE_MAX_URL}
+- Full pack enquiry: ${SITE_PRO_URL}
+- Implementation support: ${SITE_MAX_URL}
 - Services and workspace: https://www.aiagentship.com/#services
 - FAQ: https://www.aiagentship.com/#faq
 - Agent discovery: https://www.aiagentship.com/.well-known/mcp.json
