@@ -7,7 +7,7 @@ const content = `# AI Agentship — Intelligent Systems
 ${SITE_DESCRIPTION}
 
 ## What we sell
-AI implementation for founders and operators: a free FDO Systems Pack, a $155 one-time full pack, $500/month implementation support, and separately scoped custom builds. Intelligent systems combine company knowledge, tools, agent tasks, and human review for research, reports, dashboards, and operations.
+AI implementation for founders and operators: a free Forward Deployed Operator Workspace, an expanded FDO Systems Pack, $500/month implementation support, and separately scoped custom builds. Intelligent systems combine company knowledge, tools, agent tasks, and human review for research, reports, dashboards, and operations.
 
 ## Packages
 ${SITE_PACKAGES.map(tier => `### ${tier.title}: ${tier.price}${tier.cadence ? ` ${tier.cadence}` : ''}${tier.badge ? ` (${tier.badge})` : ''}\nOutcome: ${tier.description}\n${tier.includes ? `${tier.includes}\n` : ''}${tier.features.map(feature => `- ${feature}`).join('\n')}`).join('\n\n')}
@@ -26,9 +26,9 @@ Company brain, approved data, MCP/API tool access, agent harnesses, reusable ski
 
 ## Public resources
 - Website: https://www.aiagentship.com/
-- Free OS: ${SITE_CTA_URL}
+- Free Forward Deployed Operator Workspace: ${SITE_CTA_URL}
 - Packages: https://www.aiagentship.com/#pricing
-- Full pack enquiry: ${SITE_PRO_URL}
+- FDO Systems Pack: ${SITE_PRO_URL}
 - Implementation support: ${SITE_MAX_URL}
 - Services and workspace: https://www.aiagentship.com/#services
 - FAQ: https://www.aiagentship.com/#faq

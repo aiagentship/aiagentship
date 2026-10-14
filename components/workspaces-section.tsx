@@ -41,10 +41,10 @@ export function WorkspacesSection() {
               The workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Systems for people and agents.
+              Workspaces built for AI agents.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Build around your existing tools with workspaces and instructions that make responsibilities clear. Organize company knowledge, task briefs, reusable skills, dashboards, and review queues. Start with sample data in the free pack, then configure the full pack for your own workflows. Track outputs, exceptions, evaluations, and usage so you know what needs improving.
+              Build for the AI agents doing the work: structured knowledge they can retrieve, task briefs they can follow, tools they can use, and outputs people can review. Your FDO connects these workspaces to existing systems and tracks exceptions, evaluations, and usage. Start with the free workspace, then use the FDO Systems Pack to build out your AI-native operations.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get the Free FDO Systems Pack
+              Get free Forward Deployed Operator Workspace
             </a>
           </div>
         </div>

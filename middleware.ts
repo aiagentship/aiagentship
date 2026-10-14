@@ -6,7 +6,7 @@ const markdown = `# AI Agentship
 
 ## Learn to implement AI where the work happens.
 
-Practical AI implementation for founders and operators. Build intelligent systems from company knowledge, connected tools, agent workflows, and human review. Research, reporting, dashboards, client operations, and decision support remain core use cases.
+Practical AI implementation for founders and operators. Build intelligent systems from company knowledge, connected tools, agent workflows, and human review. A Forward-Deployed Operator builds and runs AI-native operations for operational teams. Agent-ready knowledge, instructions, tools, tasks, and human review support research, reporting, dashboards, and client operations.
 
 ## Plans and support
 ${SITE_PACKAGES.map(tier => `- ${tier.title}: ${tier.price} ${tier.cadence}. ${tier.description} ${tier.features.join('; ')}`).join('\n')}
@@ -14,8 +14,8 @@ ${SITE_PACKAGES.map(tier => `- ${tier.title}: ${tier.price} ${tier.cadence}. ${t
 ${SITE_MAX_SUPPORT}
 
 ## Explore
-- Free FDO Systems Pack: ${SITE_CTA_URL}
-- Full pack enquiry: ${SITE_PRO_URL}
+- Free Forward Deployed Operator Workspace: ${SITE_CTA_URL}
+- FDO Systems Pack: ${SITE_PRO_URL}
 - Implementation support: ${SITE_MAX_URL}
 - Discuss an implementation or partnership: ${SITE_CONSULTATION_URL}
 - Process: /#process

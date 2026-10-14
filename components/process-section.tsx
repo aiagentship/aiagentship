@@ -84,7 +84,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get the Free FDO Systems Pack
+Get free Forward Deployed Operator Workspace
           </a>
         </div>
       </div>

@@ -29,7 +29,7 @@ const tools = [
   },
   {
     name: "open-organization-booking",
-    description: "Show the contact section and return the free FDO Systems Pack link.",
+    description: "Show the contact section and return the free Forward Deployed Operator Workspace link.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {

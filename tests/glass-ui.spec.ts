@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const ctaUrl = 'https://whop.com/ai-agentship-com/intelligent-systems-lite/'
+const ctaUrl = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
 
 test.beforeEach(async ({ page }) => {
   // Local QA never sends traffic to analytics, checkout or other external services.
@@ -33,8 +33,8 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
   await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(11)
-  const first = page.getByRole('button', { name: 'What is an Intelligent System?', exact: true })
-  const second = page.getByRole('button', { name: 'Who are Intelligent Systems for?', exact: true })
+  const first = page.getByRole('button', { name: 'What is a Forward-Deployed Operator (FDO)?', exact: true })
+  const second = page.getByRole('button', { name: 'Who is the FDO workspace for?', exact: true })
   await first.focus()
   await page.keyboard.press('Enter')
   await expect(first).toHaveAttribute('aria-expanded', 'true')
@@ -66,39 +66,44 @@ test('liquid interactions reset and respect motion preferences', async ({ page }
   }
 })
 
-test('new offers use matching enquiry paths and never old paid checkouts', async ({ page }) => {
+test('FDO plans and subscription actions link to the supplied Whop products', async ({ page }) => {
+  const pro = 'https://whop.com/ai-agentship-com/fdo-systems-pack/'
+  const support = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
   await expect(page.locator('[data-package="lite"] a')).toHaveAttribute('href', ctaUrl)
-  await expect(page.locator('[data-package="pro"]')).toContainText('$155')
-  await expect(page.locator('[data-package="pro"]')).toContainText('one-time')
-  await expect(page.locator('[data-package="max"]')).toContainText('$500')
-  await page.locator('[data-package="pro"] a').click()
-  await expect(page).toHaveURL(/#pro-enquiry$/)
-  await page.locator('[data-package="max"] a').click()
-  await expect(page).toHaveURL(/#max-call$/)
-  const booking = 'https://calendly.com/chat-aiagentship/30min'
-  for (const selector of ['#max-call a', '#pro-enquiry a', '#consulting a', '#partnerships a']) await expect(page.locator(selector)).toHaveAttribute('href', booking)
-  await expect(page.locator('a[href*="intelligent-systems-pro"], a[href*="intelligent-systems-max"]')).toHaveCount(0)
+  await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('href', pro)
+  await expect(page.locator('[data-package="max"] a')).toHaveAttribute('href', support)
+  await expect(page.locator('#max-call a')).toHaveAttribute('href', support)
+  await expect(page.locator('#max-call a')).toHaveText('Subscribe to AI implementation support')
+  await expect(page.locator('#pro-enquiry a')).toHaveText('Need full custom implementation?')
+  await expect(page.locator('#pro-enquiry a')).toHaveAttribute('href', 'https://calendly.com/chat-aiagentship/30min')
+  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveText('Get free Forward Deployed Operator Workspace')
+  await expect(page.locator('#audience')).toContainText('AI-native Companies')
+  await expect(page.locator('#audience')).toContainText('AI-Native Agencies')
+  await expect(page.locator('#audience')).toContainText('AI-Native Professional Firms')
+  await expect(page.locator('#departments h2')).toHaveText('Bring AI agents into your systems.')
   const guide = await page.request.get('/llms.txt')
   const agents = await page.request.get('/agents.txt')
   expect(await agents.text()).toBe(await guide.text())
-  expect(await guide.text()).toContain('$155 one-time')
-  expect(await guide.text()).toContain('$500/month')
+  for (const url of [ctaUrl, pro, support]) expect(await guide.text()).toContain(url)
+  expect(await page.content()).not.toContain('Free FDO Systems Pack')
 })
 
 test('founder and operator hero, metadata, and FAQ schema agree', async ({ page }) => {
-  const title = 'AI Agentship | AI implementation for founders and operators'
-  const description = 'Practical AI implementation for founders and operators. Build intelligent systems with company knowledge, connected tools, agent workflows, and human review.'
+  const title = 'AI Agentship | Forward-Deployed Operators for AI-native operations'
+  const description = 'Build AI-native operations as a Forward-Deployed Operator. Agent-ready workspaces, connected tools, practical systems, and implementation support for operational teams.'
   await expect(page.locator('h1')).toHaveText('Learn to implement AI where the work happens.')
   await expect(page).toHaveTitle(title)
   await expect(page.locator('.hero-section a')).toHaveCount(2)
   await expect(page.locator('.hero-section a[href="#pricing"]')).toBeVisible()
+  await expect(page.locator('.hero-section')).toContainText('Become a Forward-Deployed Operator')
+  await expect(page.locator('.hero-section')).toContainText('Start with a Notion workspace for organizing business knowledge, agent tasks and reviewed outputs. Includes a sample workflow and setup guide.')
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) await expect(page.locator(selector)).toHaveAttribute('content', description)
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute('content', title)
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())
   expect(schema['@graph'].find((item: Record<string, unknown>) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(11)
   expect(await page.content()).not.toMatch(/\$155\/month|\$600|\$2,500/)
   const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
-  expect(await markdown.text()).toContain('founders and operators')
+  expect(await markdown.text()).toContain('Forward-Deployed Operator')
 })
 
 test('ColdIQ is installed once in the root head on every HTML route', async ({ page }) => {

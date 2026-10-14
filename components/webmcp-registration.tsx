@@ -39,7 +39,7 @@ export function WebMcpRegistration() {
     const tools: WebMcpTool[] = [
       {
         name: 'get-site-overview',
-        description: 'Return a concise overview of AI Agentship and its Intelligent Systems work.',
+        description: 'Return a concise overview of AI Agentship, Forward-Deployed Operators, and AI-native operations.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => ({
           name: 'AI Agentship',
@@ -86,11 +86,11 @@ export function WebMcpRegistration() {
       },
       {
         name: 'open-organization-booking',
-        description: 'Show the free FDO Systems Pack and return its resource link.',
+        description: 'Show the free Forward Deployed Operator Workspace and return its resource link.',
         inputSchema: { type: 'object', properties: {}, additionalProperties: false },
         execute: async () => {
           document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free FDO Systems Pack on Whop. Explore the full pack and guided support through the website enquiry sections.' }
+          return { bookingUrl: COMPANY_BRAIN_URL, section: `${window.location.origin}/#contact`, message: 'Get the free Forward Deployed Operator Workspace on Whop. Subscribe to support or get the full pack through their Whop pages.' }
         },
       },
       {

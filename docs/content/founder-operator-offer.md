@@ -17,3 +17,12 @@ Keep the existing company brain, approved tools, agent task queues, research, re
 The existing Whop Pro page advertises $155/month and Max $600/month. The new paid offers therefore use enquiry sections and the existing Calendly booking link. Do not link the new prices to those old checkouts. Free pack continues to use the existing Lite resource. New Whop products and their delivery contents require separate commerce configuration before direct checkout can replace enquiry.
 
 References reviewed: aioperator.com (team capability and adoption), chiri.ai (company context and implementation), vantelira.com (business-first forward-deployed operation). Use original AI Agentship wording; do not reuse their metrics or customer claims.
+
+## FDO and AI-native operations follow-up
+- The Forward-Deployed Operator builds and runs AI-native operations; workspaces, knowledge, instructions, tools, and task systems are designed for AI agents, with human review.
+- Free resource: Get free Forward Deployed Operator Workspace, linked to /forward-deployed-operator/ on Whop.
+- Paid pack: /fdo-systems-pack/; support: /ai-implementation-support/. All plan cards now link directly to the supplied products.
+- The current systems-pack page displays $184 discounted from $230, while its description still mentions legacy pricing. The website defers pack pricing to Whop until the owner confirms a price. Support remains $500/month.
+- Operational-team audiences: AI-native companies, agencies, and professional firms.
+- Departments section becomes Bring AI agents into your systems. All 11 FAQs explain the FDO approach, agent-ready systems, implementation, and review.
+- Partnerships offer an FDO working inside AI SaaS companies and AI agencies. Full custom implementation remains separately scoped through the booking link.

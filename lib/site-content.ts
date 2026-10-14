@@ -1,47 +1,47 @@
-export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/intelligent-systems-lite/'
-export const SITE_CTA_LABEL = 'Get the Free FDO Systems Pack'
-export const SITE_PRO_URL = 'https://www.aiagentship.com/#pro-enquiry'
-export const SITE_MAX_URL = 'https://www.aiagentship.com/#max-call'
+export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
+export const SITE_CTA_LABEL = 'Get free Forward Deployed Operator Workspace'
+export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/fdo-systems-pack/'
+export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONSULTATION_LABEL = 'Discuss Your Workflow'
-export const SITE_TITLE = 'AI Agentship | AI implementation for founders and operators'
+export const SITE_TITLE = 'AI Agentship | Forward-Deployed Operators for AI-native operations'
 export const SITE_HEADLINE = 'Learn to implement AI where the work happens.'
-export const SITE_SUBHEADLINE = "Build the skills and intelligent systems to turn business tasks into working AI workflows. We help founders and operators organize company knowledge, connect tools, deploy agents, and review the research, reports, dashboards, and operational work they prepare."
-export const SITE_DESCRIPTION = 'Practical AI implementation for founders and operators. Build intelligent systems with company knowledge, connected tools, agent workflows, and human review.'
-export const SITE_CAPABILITIES = ['Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
+export const SITE_SUBHEADLINE = "Become a Forward-Deployed Operator: the person who builds and runs AI-native operations. Organize business knowledge, connect tools, and give AI agents the workspaces, instructions, and tasks they need to prepare research, reports, dashboards, and operational work for human review."
+export const SITE_DESCRIPTION = 'Build AI-native operations as a Forward-Deployed Operator. Agent-ready workspaces, connected tools, practical systems, and implementation support for operational teams.'
+export const SITE_CAPABILITIES = ['Forward-Deployed Operator', 'AI-native operations', 'Agent-ready workspaces', 'Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
 export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the workflow, data sources, tool access, acceptance checks, and handover. Ongoing operation is arranged separately. Third-party software and AI usage are separate."
 
 export const SITE_PACKAGES = [
   {
     "name": "Lite",
-    "title": "Free FDO Systems Pack",
-    "url": "https://whop.com/ai-agentship-com/intelligent-systems-lite/",
-    "label": "Get the Free Pack",
+    "title": "Forward Deployed Operator Workspace",
+    "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
+    "label": "Get free Forward Deployed Operator Workspace",
     "price": "Free",
     "cadence": "",
     "badge": "Start here",
     "includes": "",
-    "description": "Explore the method and build your first demonstration on sample data.",
+    "description": "Give AI agents a structured place to work. Explore a sample workflow before connecting your business systems.",
     "features": [
-      "Starter Notion workspace for people and agents",
-      "Sample task brief and agent instructions",
+      "Notion workspace for business knowledge, agent tasks, and reviewed outputs",
+      "Company brain starter and agent-ready templates",
+      "Sample workflow and agent instructions",
       "Example output and review checklist",
-      "Setup guide for the sample workflow",
-      "Free community access",
-      "Sample data included; business tools require configuration"
+      "Setup guide",
+      "Sample data; tool connections require configuration"
     ]
   },
   {
     "name": "Pro",
     "title": "FDO Systems Pack",
-    "url": "https://www.aiagentship.com/#pro-enquiry",
-    "label": "Explore the Full Pack — $155",
-    "price": "$155",
-    "cadence": "one-time",
+    "url": "https://whop.com/ai-agentship-com/fdo-systems-pack/",
+    "label": "Get the FDO Systems Pack",
+    "price": "See Whop",
+    "cadence": "Current pack price",
     "badge": "For independent builders",
     "includes": "",
-    "description": "Get an expanded collection for building your own business workflows.",
+    "description": "Build AI-native operations with workspaces, instructions, and reusable systems designed for AI agents.",
     "features": [
       "Notion workspaces and workflow templates",
       "Agent instructions and reusable skill files",
@@ -54,13 +54,13 @@ export const SITE_PACKAGES = [
   {
     "name": "Max",
     "title": "AI Implementation Support",
-    "url": "https://www.aiagentship.com/#max-call",
-    "label": "Explore Implementation Support",
+    "url": "https://whop.com/ai-agentship-com/ai-implementation-support/",
+    "label": "Subscribe to AI implementation support",
     "price": "$500",
     "cadence": "/month",
     "badge": "",
     "includes": "",
-    "description": "Get guidance while you build and test your implementation.",
+    "description": "Develop your FDO practice with guidance while you build and test AI-native operations.",
     "features": [
       "Weekly coaching",
       "Workflow and configuration reviews",
@@ -73,47 +73,47 @@ export const SITE_PACKAGES = [
 ] as const
 export const SITE_FAQS = [
   {
-    "q": "What is an Intelligent System?",
-    "a": "A working combination of company knowledge, connected tools, agent instructions, tasks, and human review. It can prepare research, reports, dashboards, or operational work. Start with one workflow and a named person responsible for reviewing the result."
+    "q": "What is a Forward-Deployed Operator (FDO)?",
+    "a": "An FDO is the person who builds and runs AI-native operations alongside an operational team. They understand the business, organize knowledge, configure agent workflows and tool access, and help people review results and improve how the system works."
   },
   {
-    "q": "Who are Intelligent Systems for?",
-    "a": "Founders and operators who want to put AI to work in their business. Our focus on consultancies, recruitment, research, and advisory firms remains especially useful for workflows built around expertise, evidence, and client delivery."
+    "q": "Who is the FDO workspace for?",
+    "a": "Operational teams in AI-native companies, AI-native agencies, and AI-native professional firms. Founders, operations leads, and hands-on operators use it to give AI agents defined work and keep responsibility for outcomes clear."
   },
   {
-    "q": "What is a Forward-Deployed Operator?",
-    "a": "A Forward-Deployed Operator works alongside a business to improve how work gets done. At AI Agentship, that means understanding the task, preparing its knowledge, configuring AI workflows, connecting approved tools, and helping people use and review the system."
+    "q": "What does AI-native operations mean?",
+    "a": "Designing how work happens so AI agents can use structured business knowledge, follow instructions, run defined tasks, and work through connected tools. The FDO builds and maintains that operating system; people set priorities, approve consequential actions, and review outputs."
   },
   {
-    "q": "Do I need to be an engineer?",
-    "a": "You can explore the starter workspace without engineering experience. Connected workflows may require API configuration, coding, or technical assistance."
+    "q": "What is included in the free Forward Deployed Operator Workspace?",
+    "a": "A Notion workspace for organizing business knowledge, agent tasks, and reviewed outputs, with agent-ready templates, a company brain starter, a sample workflow, and a setup guide. It uses sample data and is not connected to your business tools."
   },
   {
-    "q": "What is in the free pack?",
-    "a": "A starter Notion workspace, sample task brief and agent instructions, example output, review checklist, setup guide, and free community access. It uses sample data. The free pack button opens our existing Intelligent Systems Lite resource on Whop."
+    "q": "What is the difference between the workspace and FDO Systems Pack?",
+    "a": "The free workspace introduces the structure and a sample workflow. The FDO Systems Pack expands it with workspaces, workflow templates, reusable agent instructions and skills, configuration guides, sample outputs, and evaluation templates. See the pack page on Whop for current pricing and included systems."
   },
   {
-    "q": "Are the systems already connected to my business?",
-    "a": "No. The packs provide workspaces, instructions, and examples. Your data, tools, permissions, and integrations need to be configured and tested for your workflow."
+    "q": "Do I need to be an engineer to become an FDO?",
+    "a": "You can explore the workspace and learn the operating method without engineering experience. Connecting business tools may require API configuration, coding, or technical assistance. An FDO combines operational understanding with the implementation skills needed for the chosen workflow."
   },
   {
-    "q": "How much are the pack and implementation support?",
-    "a": "The FDO Systems Pack is $155 one-time. AI Implementation Support is $500/month for guidance while you do the implementation. Discuss availability and confirm included systems, required tools, update access, coaching format, and support limits before enrolling. Custom development is scoped separately."
+    "q": "Are the AI agents already connected to our systems?",
+    "a": "No. The workspace and pack provide structures, instructions, and examples built for AI agents. Your FDO needs to configure the data, tools, permissions, and review paths, then test the workflow before live use."
   },
   {
-    "q": "Are software and AI usage included?",
-    "a": "Third-party subscriptions, model usage, API charges, and hosting are separate from pack and coaching prices. We identify required tools and likely usage costs when scoping an implementation."
+    "q": "What does AI Implementation Support include for an FDO?",
+    "a": "Support is $500/month for weekly coaching, workflow and configuration reviews, troubleshooting within the agreed scope, and feedback on testing and handover. You implement with guidance. Confirm coaching format and support limits before subscribing. Custom development and third-party software or AI usage are separate."
   },
   {
-    "q": "Can you implement a workflow for us?",
-    "a": "Yes. Bring one workflow you want to improve. We agree the scope, organize approved knowledge, configure agents and tools, test against defined acceptance checks, and provide documentation and handover. Pricing follows scope; ongoing operation is arranged separately."
+    "q": "Can an FDO implement a fully custom system for us?",
+    "a": "Yes. Bring a workflow and its responsible owner. We scope the work, organize knowledge for AI agents, configure tools and instructions, test acceptance checks, and document operation and handover. Custom implementation is priced separately; ongoing operation is agreed to match the engagement."
   },
   {
-    "q": "Can we trust the outputs and keep client data separate?",
-    "a": "Define approved sources, permissions, client boundaries, action logs, and human review before running a connected workflow. Check sources, numbers, missing inputs, and judgment before using an output. These controls help inspect the work; they do not guarantee correctness."
+    "q": "How does an FDO review and improve AI agent work?",
+    "a": "Define approved sources, access boundaries, output checks, and a human reviewer. Track tasks, outputs, exceptions, costs, and evaluations. Record corrections, update instructions, and test changes on representative work. Review helps inspect the output; it does not guarantee correctness."
   },
   {
-    "q": "Do you work with AI agencies and AI SaaS companies?",
-    "a": "Yes. We can deliver a scoped part of an agency client project or help an AI SaaS company configure customer workspaces, connect tools, and support onboarding. Each engagement defines access, communication, review responsibilities, and support boundaries."
+    "q": "Can an FDO work inside an AI SaaS company or AI agency?",
+    "a": "Yes. We work with AI SaaS companies and AI agencies that want an FDO working in their business. That can include internal AI-native operations, customer onboarding, agent-ready workspaces, and client delivery. Agree responsibilities, access, communication, review, and support scope before the engagement."
   }
 ]
