@@ -67,7 +67,7 @@ test('liquid interactions reset and respect motion preferences', async ({ page }
 })
 
 test('FDO plans and subscription actions link to the supplied Whop products', async ({ page }) => {
-  const pro = 'https://whop.com/ai-agentship-com/fdo-systems-pack/'
+  const pro = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
   const support = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
   await expect(page.locator('[data-package="lite"] a')).toHaveAttribute('href', ctaUrl)
   await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('href', pro)

@@ -1,6 +1,6 @@
 export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
 export const SITE_CTA_LABEL = 'Get Free FDO Workspace'
-export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/fdo-systems-pack/'
+export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
 export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
@@ -35,7 +35,7 @@ export const SITE_PACKAGES = [
   {
     "name": "Pro",
     "title": "Forward Deployed Operator Pro",
-    "url": "https://whop.com/ai-agentship-com/fdo-systems-pack/",
+    "url": "https://whop.com/ai-agentship-com/forward-deployment-operator-pro/",
     "label": "Get the FDO pro",
     "price": "$230",
     "cadence": "one-time",

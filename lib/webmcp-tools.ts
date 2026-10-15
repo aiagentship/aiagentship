@@ -20,9 +20,9 @@ export const TOOL_DESCRIPTORS = [
   descriptor('get-site-overview', 'Read AI Agentship identity, FDO capabilities, current plans, and approved destinations.'),
   descriptor('get-service-cards', 'Read service descriptions, optionally filtered by words in a query.', optionalQuery),
   descriptor('find-site-section', 'Return the URL of a listed public page or homepage section without navigating.', sectionSchema),
-  descriptor('open-organization-booking', 'Reveal the free FDO Workspace CTA and return its Whop URL. Does not enroll or book anything.', empty, false),
+  descriptor('reveal-free-fdo-workspace', 'Reveal the free FDO Workspace CTA and return its Whop URL. Does not enroll or book anything.', empty, false),
   descriptor('show-organization-faq', 'Navigate to the visible FAQ and return its public questions and answers.', empty, false),
-  descriptor('start-organization-conversation', 'Reveal implementation support and return its Whop URL. Does not subscribe or book anything.', empty, false),
+  descriptor('reveal-implementation-support', 'Reveal paid implementation support ($500/month) and return its Whop URL. Does not subscribe or book anything.', empty, false),
   descriptor('get-plans', 'Compare the free FDO Workspace, $230 one-time Forward Deployed Operator Pro, and $500/month implementation support.'),
   descriptor('get-faqs', 'Read public FDO and implementation questions and answers, optionally filtered.', optionalQuery),
   descriptor('search-site', 'Search public guides, FAQs, plans, and service descriptions. Returns excerpts and source URLs.', requiredQuery),
@@ -33,7 +33,7 @@ export const TOOL_DESCRIPTORS = [
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
 const requiredQueryInput = z.object({ query: z.string().trim().min(1).max(160) }).strict()
-const knownKey = (values: string[]) => z.string().refine(value => values.includes(value), 'Choose a listed option.')
+const knownKey = (values: string[]) => z.string().refine(value => values.includes(value), `Choose one of: ${values.join(', ')}.`)
 const validators: Record<string, z.ZodTypeAny> = {
   'get-service-cards': queryInput, 'get-faqs': queryInput, 'search-site': requiredQueryInput,
   'find-site-section': z.object({ section: knownKey(sections) }).strict(),
@@ -87,9 +87,9 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Forward-Deployed Operators and AI-native operations', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt') } }),
     'get-service-cards': ({ query }) => { const cards = serviceResults(query as string); return { cards, count: cards.length, bookingUrl: SITE_CTA_URL } },
     'find-site-section': ({ section }) => ({ section, url: absoluteUrl(SITE_SECTIONS[section as keyof typeof SITE_SECTIONS].path) }),
-    'open-organization-booking': () => activate('workspace'),
+    'reveal-free-fdo-workspace': () => activate('workspace'),
     'show-organization-faq': async () => ({ ...await navigateSection('faq'), answers: faqResults() }),
-    'start-organization-conversation': () => activate('support'),
+    'reveal-implementation-support': () => activate('support'),
     'get-plans': () => ({ plans: publicPlans, customImplementation: { pricing: 'Scoped separately', url: SITE_CONSULTATION_URL }, thirdPartyUsage: 'Software subscriptions, model usage, API charges, and hosting are separate.' }),
     'get-faqs': ({ query }) => ({ answers: faqResults(query as string) }),
     'search-site': ({ query }) => searchPublicContent(query as string),
@@ -99,7 +99,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
   }
   return TOOL_DESCRIPTORS.map(tool => ({ ...tool, execute: async (input: unknown) => {
     const parsed = (validators[tool.name] || noInput).safeParse(input)
-    if (!parsed.success) return errorResult('Invalid input. Use the listed parameters and options; queries must be at most 160 characters.')
+    if (!parsed.success) return errorResult('Invalid input. ' + parsed.error.issues.map(issue => `${issue.path.join('.') || 'input'}: ${issue.message}`).join(' '))
     try { return result(await handlers[tool.name](parsed.data)) } catch { return errorResult('The requested action could not be completed. Use the corresponding visible link or navigation.') }
   } }))
 }
