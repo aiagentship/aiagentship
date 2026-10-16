@@ -38,7 +38,7 @@ export function SolutionSection() {
                 Company brain + Data + Agents + Review
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                Build the system your AI agents work in. A Forward-Deployed Operator structures company knowledge, connects approved tools, and defines tasks, instructions, and review paths. Agents prepare the work; your operational team reviews it and stays responsible for decisions.
+                Build the system around a result your team needs. An FDO structures company knowledge, connects approved tools, and defines agent tasks and review paths. People verify the first useful outcome, then improve the workflow so the team can repeat it.
               </p>
             </div>
 
@@ -65,7 +65,7 @@ export function SolutionSection() {
               href={SITE_CTA_URL} data-cta="primary"
               className="glass-button glass-button--primary"
             >
-              Get Free FDO Workspace
+              Get Free AI-Native Workspace
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

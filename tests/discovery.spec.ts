@@ -137,7 +137,7 @@ test('human navigation and answer content work without JavaScript', async ({ bro
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   await page.goto('/guides/agent-ready-workspace')
   await expect(page.locator('h1')).toHaveText('What makes a workspace ready for AI agents?')
-  await expect(page.getByRole('link', { name: 'Get Free FDO Workspace', exact: true }).first()).toHaveAttribute('href', 'https://whop.com/ai-agentship-com/forward-deployed-operator/')
+  await expect(page.getByRole('link', { name: 'Get Free AI-Native Workspace', exact: true }).first()).toHaveAttribute('href', 'https://whop.com/ai-agentship-com/forward-deployed-operator/')
   const html = await page.request.get('/', { headers: { Accept: 'text/html, text/markdown;q=0' } })
   expect(html.headers()['content-type']).toContain('text/html')
   expect(html.headers().vary).toContain('Accept')

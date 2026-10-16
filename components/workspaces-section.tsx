@@ -41,10 +41,10 @@ export function WorkspacesSection() {
               The workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Workspaces built for AI agents.
+              A shared workspace for people and agents.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Build for the AI agents doing the work: structured knowledge they can retrieve, task briefs they can follow, tools they can use, and outputs people can review. Your FDO connects these workspaces to existing systems and tracks exceptions, evaluations, and usage. Start with the free workspace, then use the Forward Deployed Operator Pro to build out your AI-native operations.
+              Keep company knowledge, task instructions, review queues, and accepted outputs connected. Explore the sample Notion workspace, then define the first result your team needs. Your FDO configures the sources, tools, permissions, and responsibilities around that workflow. Pro resources and implementation support help you build; live connections require configuration.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get Free FDO Workspace
+              Get Free AI-Native Workspace
             </a>
           </div>
         </div>

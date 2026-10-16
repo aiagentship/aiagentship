@@ -32,9 +32,9 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 })
 
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
-  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(11)
+  await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(13)
   const first = page.getByRole('button', { name: 'What is a Forward-Deployed Operator (FDO)?', exact: true })
-  const second = page.getByRole('button', { name: 'Who is the FDO workspace for?', exact: true })
+  const second = page.getByRole('button', { name: 'Who is the AI-Native Workspace for?', exact: true })
   await first.focus()
   await page.keyboard.press('Enter')
   await expect(first).toHaveAttribute('aria-expanded', 'true')
@@ -81,7 +81,7 @@ test('FDO plans and subscription actions link to the supplied Whop products', as
   await expect(page.locator('#max-call a')).toHaveText('Subscribe to AI implementation support')
   await expect(page.locator('#pro-enquiry a')).toHaveText('Need full custom implementation?')
   await expect(page.locator('#pro-enquiry a')).toHaveAttribute('href', 'https://calendly.com/chat-aiagentship/30min')
-  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveText('Get Free FDO Workspace')
+  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveText('Get Free AI-Native Workspace')
   await expect(page.locator('#audience')).toContainText('AI-native Companies')
   await expect(page.locator('#audience')).toContainText('AI-Native Agencies')
   await expect(page.locator('#audience')).toContainText('AI-Native Professional Firms')
@@ -94,21 +94,26 @@ test('FDO plans and subscription actions link to the supplied Whop products', as
 })
 
 test('founder and operator hero, metadata, and FAQ schema agree', async ({ page }) => {
-  const title = 'AI Agentship | Forward-Deployed Operator & AI Operations'
-  const description = 'Build AI-native operations with agent-ready workspaces, practical FDO systems, and implementation support. Start free or get Forward Deployed Operator Pro.'
-  await expect(page.locator('h1')).toHaveText('Learn to implement AI where the work happens.')
+  const title = 'AI-Native Workspace for Human + AI Teams | AI Agentship'
+  const description = 'Build the workspace for your human + AI team. FDO systems focused on shorter time to value from AI. Start with the free Notion workspace.'
+  await expect(page.locator('h1')).toHaveText('Build the workspace for your human + AI team')
   await expect(page).toHaveTitle(title)
   await expect(page.locator('.hero-section a')).toHaveCount(2)
   await expect(page.locator('.hero-section a[href="#pricing"]')).toBeVisible()
-  await expect(page.locator('.hero-section')).toContainText('Become a Forward-Deployed Operator')
-  await expect(page.locator('.hero-section')).toContainText('Start with a Notion workspace for organizing business knowledge, agent tasks and reviewed outputs. Includes a sample workflow and setup guide.')
+  await expect(page.locator('.hero-section')).toContainText('Build the systems that make humans and AI a working team.')
+  await expect(page.locator('.hero-section')).toContainText('Explore a Notion workspace, sample workflow, and setup guide. See how the pieces fit together before configuring your own tools and data.')
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) await expect(page.locator(selector)).toHaveAttribute('content', description)
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute('content', title)
+  await expect(page.locator('#operator h2')).toHaveText('From AI potential to a result your team can use.')
+  await expect(page.locator('#operator')).toContainText('Track the time from kickoff to your first verified result')
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())
-  expect(schema['@graph'].find((item: Record<string, unknown>) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(11)
+  expect(schema['@graph'].find((item: Record<string, unknown>) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(13)
   expect(await page.content()).not.toMatch(/\$155\/month|\$600|\$2,500/)
   const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
-  expect(await markdown.text()).toContain('Forward-Deployed Operator')
+  const markdownBody = await markdown.text()
+  expect(markdownBody).toContain('Forward-Deployed Operator')
+  expect(markdownBody).toContain('Track the time from kickoff to your first verified result')
+  expect(markdownBody).toContain('How do you measure time to value from AI?')
 })
 
 test('ColdIQ is installed once in the root head on every HTML route', async ({ page }) => {

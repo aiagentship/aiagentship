@@ -12,18 +12,18 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Forward-Deployed Operators · AI-native operations</div>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Forward-Deployed Operators for human + AI teams</div>
           <h1 className="hero-title">{SITE_HEADLINE}</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
             {SITE_SUBHEADLINE}
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              Get Free FDO Workspace<ArrowUpRight size={17} aria-hidden="true" />
+              Get Free AI-Native Workspace<ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href="#pricing" className="glass-button">Explore Plans &amp; Support</a>
+            <a href="#pricing" className="glass-button">Compare Plans &amp; Support</a>
           </div>
-          <p className="text-sm text-muted-foreground">Start with a Notion workspace for organizing business knowledge, agent tasks and reviewed outputs. Includes a sample workflow and setup guide.</p>
+          <p className="text-sm text-muted-foreground">Explore a Notion workspace, sample workflow, and setup guide. See how the pieces fit together before configuring your own tools and data.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
             {[{ icon: Database, name: 'Knowledge', detail: 'Company brain' }, { icon: Search, name: 'Research', detail: 'Agent workflows' }, { icon: FileText, name: 'Reporting', detail: 'Human review' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">

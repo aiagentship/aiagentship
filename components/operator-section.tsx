@@ -1,13 +1,15 @@
+import { SITE_TTV } from '@/lib/site-content'
+
 const SKILLS = [
-  ['Understand the work', 'Map the task, its inputs, its owner, and the output people need.'],
-  ['Prepare the knowledge', 'Organize documents, methods, and examples into usable context.'],
-  ['Configure the workflow', 'Give agents defined instructions, tools, and approval boundaries.'],
-  ['Test the results', 'Check completeness, accuracy, missing inputs, failures, and operating cost.'],
-  ['Help people use it', 'Document the process, train its owner, and improve it through feedback.'],
+  ['Define value', 'Choose one workflow, its owner, the baseline, and the first result worth reaching.'],
+  ['Remove blockers', 'Prepare the knowledge, data, access, and decisions the workflow needs.'],
+  ['Build the system', 'Configure the workspace, instructions, tools, permissions, and human review.'],
+  ['Verify the result', 'Test real work against agreed standards and document the evidence of value.'],
+  ['Make it repeatable', 'Train the owner, record exceptions, and improve the workflow before expanding.'],
 ]
 export function OperatorSection() {
   return <section id="operator" className="px-6"><div className="mx-auto max-w-7xl space-y-10">
-    <div className="grid lg:grid-cols-2 gap-8 items-start"><div><p className="section-eyebrow mb-4">Forward-deployed operation</p><h2>Become the Forward-Deployed Operator behind AI-native operations.</h2><p className="text-muted-foreground mt-5">Useful implementation starts with understanding the business: what needs doing, where the information lives, and who checks the result. Learn to bring those pieces together around a real workflow.</p></div><article className="glass-panel p-6 sm:p-8"><h3 className="text-xl font-semibold">What is a Forward-Deployed Operator?</h3><p className="text-muted-foreground mt-4">The person who builds and runs AI-native operations alongside the business. An FDO designs workspaces and workflows for AI agents, connects approved tools, and helps the operational team review results and improve the system.</p><p className="text-sm text-muted-foreground mt-4">It combines business understanding, hands-on implementation, and responsibility for how the system performs.</p></article></div>
-    <div><h3 className="text-2xl font-semibold mb-6">Build the skills behind implementation.</h3><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{SKILLS.map(([title, detail], i) => <article key={title} className="glass-inset p-6"><p className="section-eyebrow mb-3">0{i + 1}</p><h4 className="text-lg font-semibold">{title}</h4><p className="text-sm text-muted-foreground mt-3">{detail}</p></article>)}</div></div>
+    <div className="grid lg:grid-cols-2 gap-8 items-start"><div><p className="section-eyebrow mb-4">{SITE_TTV.eyebrow}</p><h2>{SITE_TTV.headline}</h2><p className="text-muted-foreground mt-5">{SITE_TTV.introduction}</p></div><article className="glass-panel p-6 sm:p-8"><h3 className="text-xl font-semibold">What is a Forward-Deployed Operator?</h3><p className="text-muted-foreground mt-4">An FDO works inside the business to turn an AI opportunity into a working, adopted workflow. They connect business understanding, hands-on implementation, and operational ownership—from defining the first valuable result to helping the team repeat it.</p><p className="text-sm text-muted-foreground mt-4">{SITE_TTV.method}</p></article></div>
+    <div><p className="text-muted-foreground mb-4">{SITE_TTV.measurement}</p><p className="text-sm text-muted-foreground mb-6">{SITE_TTV.followThrough}</p><h3 className="text-2xl font-semibold mb-6">Build toward your first verified result.</h3><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{SKILLS.map(([title, detail], i) => <article key={title} className="glass-inset p-6"><p className="section-eyebrow mb-3">0{i + 1}</p><h4 className="text-lg font-semibold">{title}</h4><p className="text-sm text-muted-foreground mt-3">{detail}</p></article>)}</div></div>
   </div></section>
 }

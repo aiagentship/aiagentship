@@ -1,7 +1,7 @@
 export const SERVICES = [
   {
     "title": "Expertise Dashboards",
-    "description": "Bring the measures and source context behind your decisions into a workspace your team can use.",
+    "description": "Bring the measures and source context behind your decisions into a shared workspace. Define the result the team needs and the evidence that shows it is useful.",
     "outcomes": [
       "A shared operating view",
       "Relevant measures and sources",
@@ -41,7 +41,7 @@ export const SERVICES = [
   },
   {
     "title": "Intelligent System Setup",
-    "description": "Build the instructions, tools, interface, and review paths around one defined business workflow.",
+    "description": "Build the instructions, tools, interface, and review around one business workflow and an agreed first-value milestone.",
     "outcomes": [
       "A scoped working system",
       "Role and permission mapping",

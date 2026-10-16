@@ -1,28 +1,36 @@
 export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
-export const SITE_CTA_LABEL = 'Get Free FDO Workspace'
+export const SITE_CTA_LABEL = 'Get Free AI-Native Workspace'
 export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
 export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONSULTATION_LABEL = 'Discuss Your Workflow'
-export const SITE_TITLE = 'AI Agentship | Forward-Deployed Operator & AI Operations'
-export const SITE_HEADLINE = 'Learn to implement AI where the work happens.'
-export const SITE_SUBHEADLINE = "Become a Forward-Deployed Operator: the person who builds and runs AI-native operations. Organize business knowledge, connect tools, and give AI agents the workspaces, instructions, and tasks they need to prepare research, reports, dashboards, and operational work for human review."
-export const SITE_DESCRIPTION = 'Build AI-native operations with agent-ready workspaces, practical FDO systems, and implementation support. Start free or get Forward Deployed Operator Pro.'
-export const SITE_CAPABILITIES = ['Forward-Deployed Operator', 'AI-native operations', 'Agent-ready workspaces', 'Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
+export const SITE_TITLE = 'AI-Native Workspace for Human + AI Teams | AI Agentship'
+export const SITE_HEADLINE = 'Build the workspace for your human + AI team'
+export const SITE_SUBHEADLINE = "Build the systems that make humans and AI a working team. A Forward-Deployed Operator connects your knowledge, tools, agent tasks, and human review around one real workflow—with a clear path to your first measurable result."
+export const SITE_DESCRIPTION = 'Build the workspace for your human + AI team. FDO systems focused on shorter time to value from AI. Start with the free Notion workspace.'
+export const SITE_TTV = {
+  eyebrow: 'Our focus: shorter time to value',
+  headline: 'From AI potential to a result your team can use.',
+  introduction: 'Your first milestone is a real business result. A Forward-Deployed Operator works alongside your team to define it, remove implementation blockers, and build the workflow that delivers it.',
+  method: 'We organize company knowledge, connect approved tools, define agent tasks, and put review and ownership into the process. Then we test the result against the standard you agreed before expanding.',
+  measurement: 'Track the time from kickoff to your first verified result—alongside quality, total delivery cost, and the effort people spend reviewing the work.',
+  followThrough: 'Keep improving until the team can repeat the result in everyday work.',
+} as const
+export const SITE_CAPABILITIES = ['Time to first verified value', 'Human + AI teams', 'Forward-Deployed Operator', 'AI-native operations', 'Agent-ready workspaces', 'Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
 export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the workflow, data sources, tool access, acceptance checks, and handover. Ongoing operation is arranged separately. Third-party software and AI usage are separate."
 
 export const SITE_PACKAGES = [
   {
     "name": "Lite",
-    "title": "Forward Deployed Operator Workspace",
+    "title": "AI-Native Workspace",
     "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
-    "label": "Get Free FDO Workspace",
+    "label": "Get Free AI-Native Workspace",
     "price": "Free",
     "cadence": "",
     "badge": "Start here",
     "includes": "",
-    "description": "Give AI agents a structured place to work. Explore a sample workflow before connecting your business systems.",
+    "description": "Explore how people and agents share knowledge, tasks, and reviewed outputs in a Notion workspace. Includes a sample workflow and setup guide; connect your own systems separately.",
     "features": [
       "Notion workspace for business knowledge, agent tasks, and reviewed outputs",
       "Company brain starter and agent-ready templates",
@@ -41,7 +49,7 @@ export const SITE_PACKAGES = [
     "cadence": "one-time",
     "badge": "For independent builders",
     "includes": "",
-    "description": "Build AI-native operations with workspaces, instructions, and reusable systems designed for AI agents.",
+    "description": "Build toward your first useful workflow with reusable workspaces, agent instructions, configuration guides, and evaluation templates. You configure and test the implementation.",
     "features": [
       "Notion workspaces and workflow templates",
       "Agent instructions and reusable skill files",
@@ -60,7 +68,7 @@ export const SITE_PACKAGES = [
     "cadence": "/month",
     "badge": "",
     "includes": "",
-    "description": "Develop your FDO practice with guidance while you build and test AI-native operations.",
+    "description": "Get guidance while you define the first valuable result, build the workflow, and test it. Weekly coaching and reviews support your implementation; custom development is scoped separately.",
     "features": [
       "Weekly coaching",
       "Workflow and configuration reviews",
@@ -74,18 +82,18 @@ export const SITE_PACKAGES = [
 export const SITE_FAQS = [
   {
     "q": "What is a Forward-Deployed Operator (FDO)?",
-    "a": "An FDO is the person who builds and runs AI-native operations alongside an operational team. They understand the business, organize knowledge, configure agent workflows and tool access, and help people review results and improve how the system works."
+    "a": "At AI Agentship, a Forward-Deployed Operator works inside the business to turn an AI opportunity into a working, adopted workflow. They connect business understanding, hands-on implementation, and operational ownership—from defining the first valuable result to helping the team repeat it. Ongoing responsibilities are agreed for each engagement."
   },
   {
-    "q": "Who is the FDO workspace for?",
-    "a": "Operational teams in AI-native companies, AI-native agencies, and AI-native professional firms. Founders, operations leads, and hands-on operators use it to give AI agents defined work and keep responsibility for outcomes clear."
+    "q": "Who is the AI-Native Workspace for?",
+    "a": "Founders and operational teams in agencies, professional firms, and companies building human + AI workflows. Start with recurring research, reporting, onboarding, or client-delivery work. Use shared knowledge, clear agent tasks, and human review to work toward a result the team can verify."
   },
   {
     "q": "What does AI-native operations mean?",
     "a": "Designing how work happens so AI agents can use structured business knowledge, follow instructions, run defined tasks, and work through connected tools. The FDO builds and maintains that operating system; people set priorities, approve consequential actions, and review outputs."
   },
   {
-    "q": "What is included in the free Forward Deployed Operator Workspace?",
+    "q": "What is included in the free AI-Native Workspace?",
     "a": "A Notion workspace for organizing business knowledge, agent tasks, and reviewed outputs, with agent-ready templates, a company brain starter, a sample workflow, and a setup guide. It uses sample data and is not connected to your business tools."
   },
   {
@@ -106,7 +114,7 @@ export const SITE_FAQS = [
   },
   {
     "q": "Can an FDO implement a fully custom system for us?",
-    "a": "Yes. Bring a workflow and its responsible owner. We scope the work, organize knowledge for AI agents, configure tools and instructions, test acceptance checks, and document operation and handover. Custom implementation is priced separately; ongoing operation is agreed to match the engagement."
+    "a": "Yes. Bring one workflow and its responsible owner. We agree the first-value milestone, baseline, acceptance checks, and scope; prepare knowledge and approved tool connections; then test real work and document handover. Custom implementation is priced separately, and ongoing operation is agreed for the engagement."
   },
   {
     "q": "How does an FDO review and improve AI agent work?",
@@ -115,5 +123,13 @@ export const SITE_FAQS = [
   {
     "q": "Can an FDO work inside an AI SaaS company or AI agency?",
     "a": "Yes. We work with AI SaaS companies and AI agencies that want an FDO working in their business. That can include internal AI-native operations, customer onboarding, agent-ready workspaces, and client delivery. Agree responsibilities, access, communication, review, and support scope before the engagement."
+  },
+  {
+    "q": "How do you measure time to value from AI?",
+    "a": "We start with time to first verified value: elapsed time from the agreed engagement kickoff to the first business result verified by the workflow owner. Define the milestone, baseline, quality standard, and cost limits before building. For example, a real client report is accepted and used, meets the standard, and demonstrates less preparation and review effort than comparable baseline work. Keep access delays and unfinished work visible; a demo or connected tool alone is not proof of value."
+  },
+  {
+    "q": "Do you guarantee faster results or a fixed time to value?",
+    "a": "No. The focus is a clear path to measurable value, not a guaranteed number of days or percentage improvement. Timing depends on the workflow, data, access, decisions, and adoption. Track quality, total cost, review and rework alongside the first milestone, then check whether the team can repeat the result. Exploring the free sample workspace is not the same as reaching value in a live business workflow."
   }
 ]

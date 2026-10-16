@@ -185,7 +185,7 @@ export function ShipOsSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Free FDO Workspace
+Get Free AI-Native Workspace
           </a>
         </div>
       </div>

@@ -2,32 +2,32 @@ import { SITE_CTA_URL } from '@/lib/site-content'
 const STEPS = [
   {
     "number": "01",
-    "title": "Map",
-    "description": "Together we map how the work happens today: its inputs, owner, sources, tools, and the output people need.",
+    "title": "Define value",
+    "description": "Choose one recurring workflow and its owner. Record the baseline, acceptance standard, and first business result worth reaching.",
     "duration": "Understand"
   },
   {
     "number": "02",
-    "title": "Scope",
-    "description": "Agree the output, boundaries, review responsibilities, and acceptance checks before building.",
+    "title": "Remove blockers",
+    "description": "Prepare the knowledge, data, access, and decisions the workflow needs. Agree permissions, review responsibilities, and cost limits before building.",
     "duration": "Blueprint"
   },
   {
     "number": "03",
-    "title": "Build",
+    "title": "Build the system",
     "description": "Prepare the workspace, knowledge, agent instructions, and approved connections. In coaching, you build with our guidance; in a scoped project, we implement.",
     "duration": "Connect"
   },
   {
     "number": "04",
-    "title": "Test and review",
-    "description": "Check completeness, accuracy, missing inputs, failures, and operating cost. Record corrections and test changes before using the output.",
+    "title": "Verify the result",
+    "description": "Test real work against agreed standards. Verify the first useful result with its owner and compare quality, total cost, and preparation and review effort with the baseline.",
     "duration": "Evaluate"
   },
   {
     "number": "05",
-    "title": "Handover",
-    "description": "Document the process, train the responsible owner, and agree how feedback and future improvements will be handled. Ongoing operation can be arranged separately.",
+    "title": "Make it repeatable",
+    "description": "Document operation, train the owner, and retest improvements before expanding. Check that the team can repeat the result. Ongoing operation is arranged separately.",
     "duration": "Run"
   }
 ]
@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            From task to working workflow.
+            From one workflow to your first verified result.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            We collaborate around one business task. You bring the context and a responsible owner; together we define the workflow, build or configure it, review the results, and prepare the handover.
+            An FDO works alongside your team to define value, remove blockers, build the system, and verify the result. Track elapsed time from kickoff alongside quality, cost, and review effort; then help the team make the result repeatable.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Free FDO Workspace
+Get Free AI-Native Workspace
           </a>
         </div>
       </div>

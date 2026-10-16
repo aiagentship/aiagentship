@@ -41,10 +41,10 @@ export function DifferentiationSection() {
             What makes the difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            The system around the agent makes the work usable.
+            Build for a result your team can use and repeat.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Models keep changing. Your firm still needs structured knowledge, connected tools, reusable procedures, clear permissions, and human review. We build AI analyst agents inside that operating layer. Each agent has one job, set permissions, and a human reviewer. Agents are improved week by week through testing, expert corrections, and updated instructions.
+            Your first useful result needs the right context, bounded tools, repeatable instructions, and a person responsible for acceptance. An FDO brings those pieces together. Measure time to verified value alongside quality, total cost, and review effort—then improve the workflow before expanding it.
           </p>
         </div>
 
@@ -59,8 +59,8 @@ export function DifferentiationSection() {
         {/* Bottom callout */}
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">Get Free FDO Workspace</p>
-            <p className="text-sm text-muted-foreground mt-1">Start with the free Forward Deployed Operator Workspace: business knowledge, agent tasks, reviewed outputs, a sample workflow, and a setup guide.</p>
+            <p className="text-sm font-semibold text-foreground">Get Free AI-Native Workspace</p>
+            <p className="text-sm text-muted-foreground mt-1">Start with the free AI-Native Workspace: business knowledge, agent tasks, reviewed outputs, a sample workflow, and a setup guide.</p>
           </div>
           <a
             href={SITE_CTA_URL} data-cta="primary"
@@ -68,7 +68,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-            Get Free FDO Workspace
+            Get Free AI-Native Workspace
           </a>
         </div>
       </div>
