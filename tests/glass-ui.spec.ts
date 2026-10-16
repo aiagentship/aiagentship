@@ -34,7 +34,7 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
   await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(13)
   const first = page.getByRole('button', { name: 'What is a Forward-Deployed Operator (FDO)?', exact: true })
-  const second = page.getByRole('button', { name: 'Who is the AI-Native Workspace for?', exact: true })
+  const second = page.getByRole('button', { name: 'Who is the Forward Deployed Operator workspace for?', exact: true })
   await first.focus()
   await page.keyboard.press('Enter')
   await expect(first).toHaveAttribute('aria-expanded', 'true')
@@ -69,6 +69,7 @@ test('liquid interactions reset and respect motion preferences', async ({ page }
 test('FDO plans and subscription actions link to the supplied Whop products', async ({ page }) => {
   const pro = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
   const support = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
+  await expect(page.locator('[data-package="lite"] h3')).toHaveText('Forward Deployed Operator')
   await expect(page.locator('[data-package="lite"] a')).toHaveAttribute('href', ctaUrl)
   await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('href', pro)
   await expect(page.locator('[data-package="pro"] h3')).toHaveText('Forward Deployed Operator Pro')
@@ -95,25 +96,25 @@ test('FDO plans and subscription actions link to the supplied Whop products', as
 
 test('founder and operator hero, metadata, and FAQ schema agree', async ({ page }) => {
   const title = 'AI-Native Workspace for Human + AI Teams | AI Agentship'
-  const description = 'Build the workspace for your human + AI team. FDO systems focused on shorter time to value from AI. Start with the free Notion workspace.'
-  await expect(page.locator('h1')).toHaveText('Build the workspace for your human + AI team')
+  const description = 'Build your human + AI workspace. Forward-Deployed Operators connect knowledge, tools, and review around Time-to-Value (TTV). Start free.'
+  await expect(page.locator('h1')).toHaveText('Build the workspace for your (Human + AI) team')
   await expect(page).toHaveTitle(title)
   await expect(page.locator('.hero-section a')).toHaveCount(2)
   await expect(page.locator('.hero-section a[href="#pricing"]')).toBeVisible()
-  await expect(page.locator('.hero-section')).toContainText('Build the systems that make humans and AI a working team.')
+  await expect(page.locator('.hero-section')).toContainText('Become a Forward-Deployed Operator: the person who builds and runs AI-native operations.')
   await expect(page.locator('.hero-section')).toContainText('Explore a Notion workspace, sample workflow, and setup guide. See how the pieces fit together before configuring your own tools and data.')
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) await expect(page.locator(selector)).toHaveAttribute('content', description)
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute('content', title)
-  await expect(page.locator('#operator h2')).toHaveText('From AI potential to a result your team can use.')
-  await expect(page.locator('#operator')).toContainText('Track the time from kickoff to your first verified result')
+  await expect(page.locator('#operator h2')).toHaveText('Shorten Time-to-Value (TTV) with a Forward-Deployed Operator.')
+  await expect(page.locator('#operator')).toContainText('For the first deployment, measure TTV from the agreed kickoff')
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())
   expect(schema['@graph'].find((item: Record<string, unknown>) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(13)
   expect(await page.content()).not.toMatch(/\$155\/month|\$600|\$2,500/)
   const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
   const markdownBody = await markdown.text()
   expect(markdownBody).toContain('Forward-Deployed Operator')
-  expect(markdownBody).toContain('Track the time from kickoff to your first verified result')
-  expect(markdownBody).toContain('How do you measure time to value from AI?')
+  expect(markdownBody).toContain('For the first deployment, measure TTV from the agreed kickoff')
+  expect(markdownBody).toContain('How do you measure Time-to-Value (TTV) from AI?')
 })
 
 test('ColdIQ is installed once in the root head on every HTML route', async ({ page }) => {

@@ -44,7 +44,7 @@ export function DifferentiationSection() {
             Build for a result your team can use and repeat.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Your first useful result needs the right context, bounded tools, repeatable instructions, and a person responsible for acceptance. An FDO brings those pieces together. Measure time to verified value alongside quality, total cost, and review effort—then improve the workflow before expanding it.
+            Your first useful result needs the right context, bounded tools, repeatable instructions, and a person responsible for acceptance. An FDO brings those pieces together. Measure Time-to-Value (TTV) alongside quality, total cost, and review effort—then improve the workflow before expanding it.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export function DifferentiationSection() {
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="text-sm font-semibold text-foreground">Get Free AI-Native Workspace</p>
-            <p className="text-sm text-muted-foreground mt-1">Start with the free AI-Native Workspace: business knowledge, agent tasks, reviewed outputs, a sample workflow, and a setup guide.</p>
+            <p className="text-sm text-muted-foreground mt-1">Start with the free Forward Deployed Operator workspace: business knowledge, agent tasks, reviewed outputs, a sample workflow, and a setup guide.</p>
           </div>
           <a
             href={SITE_CTA_URL} data-cta="primary"

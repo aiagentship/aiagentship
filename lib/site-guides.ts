@@ -26,12 +26,12 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Test representative examples and failure cases: missing documents, stale data, contradictory sources, unavailable tools, and incomplete outputs. Review accuracy, completeness, operating cost, and the work a person still needs to do. Define acceptance checks before calling the workflow ready.',
         'Document how to run the task, check the output, handle exceptions, and stop or recover the workflow. Train the responsible owner. Record corrections and retest changes to instructions, knowledge, or tools; repeated use alone does not guarantee that an agent improves.'
       ] },
-      { id: 'time-to-value', title: 'Measure time to first verified value', paragraphs: [
-        'Agree the workflow, owner, baseline, acceptance standard, and cost limits before building. Measure elapsed time from engagement kickoff to the first useful business result verified by that owner. A connected API, completed demo, or duplicated workspace alone is not evidence of value.',
+      { id: 'time-to-value', title: 'Measure Time-to-Value (TTV)', paragraphs: [
+        'Agree the workflow, owner, baseline, acceptance standard, and cost limits before building. For the first deployment, measure Time-to-Value (TTV) as elapsed time from engagement kickoff to the first useful business result verified by that owner. A connected API, completed demo, or duplicated workspace alone is not evidence of value.',
         'For example, a real client report is accepted and used, meets the agreed quality standard, and demonstrates lower preparation and review effort than comparable baseline work. Keep access delays, scope changes, and unfinished engagements visible. Track total cost, quality, and rework alongside elapsed time, then verify that the team can repeat the result. Timing depends on the workflow; no fixed delivery time or improvement is guaranteed.'
       ] },
       { id: 'ways-to-start', title: 'Choose a practical starting point', paragraphs: [
-        'Explore the free AI-Native Workspace to understand an agent-ready Notion structure on sample data. Forward Deployed Operator Pro expands the templates, instructions, and configuration guides for builders. AI Implementation Support provides coaching while you implement. Fully custom implementation is scoped separately.',
+        'Explore the free Forward Deployed Operator workspace to understand an agent-ready Notion structure on sample data. Forward Deployed Operator Pro expands the templates, instructions, and configuration guides for builders. AI Implementation Support provides coaching while you implement. Fully custom implementation is scoped separately.',
         'You do not need engineering experience to inspect the sample workspace. Connecting live tools can require API configuration, coding, or technical assistance. Pick the support level around the actual workflow and the implementation skills your team has.'
       ] },
     ],
@@ -45,7 +45,7 @@ export const SITE_GUIDES: SiteGuide[] = [
     sections: [
       { id: 'one-workflow', title: 'Choose one workflow before expanding', paragraphs: [
         'Start where repeated preparation is visible: collecting client intake information, assembling a weekly status report, updating a research brief, or checking a dashboard. Describe the result in business terms and name the person responsible for accepting it.',
-        'Record a baseline for preparation time, review and rework effort, turnaround, and total cost per accepted deliverable. Define the first business result worth reaching, then compare real work with that baseline using similar examples. Track time from kickoff to the first result verified by its owner. A polished demonstration does not establish business value or operating reliability.'
+        'Record a baseline for preparation time, review and rework effort, turnaround, and total cost per accepted deliverable. Define the first business result worth reaching, then compare real work with that baseline using similar examples. Use Time-to-Value (TTV) to track time from kickoff to the first result verified by its owner. A polished demonstration does not establish business value or operating reliability.'
       ] },
       { id: 'knowledge-and-tools', title: 'Give agents knowledge and bounded tools', paragraphs: [
         'Organize methods, source definitions, process notes, and reviewed examples into a company knowledge structure. Keep source dates and ownership visible so the reviewer can identify stale or conflicting information. Use task-specific context instead of granting every agent access to every document.',
@@ -80,8 +80,8 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Keep the draft, supporting sources, unresolved questions, and action record together. Give reviewers a clear way to approve, request a correction, or mark the result incomplete. For research, reports, and dashboards, evidence and definitions should travel with the output.',
         'Record failures as well as successful runs. Missing inputs, permission errors, unavailable tools, and conflicting sources are useful operating signals. An agent-ready system should make exceptions visible so a person can decide what happens next.'
       ] },
-      { id: 'free-workspace', title: 'Explore the free AI-Native Workspace', paragraphs: [
-        'The free AI-Native Workspace is a Notion starting point for business knowledge, agent tasks, and reviewed outputs. It includes a sample workflow and setup guide so you can inspect the structure before adapting it to a real task.',
+      { id: 'free-workspace', title: 'Explore the free Forward Deployed Operator workspace', paragraphs: [
+        'The free Forward Deployed Operator workspace is a Notion starting point for business knowledge, agent tasks, and reviewed outputs. It includes a sample workflow and setup guide so you can inspect the structure before adapting it to a real task.',
         'The sample uses sample data and is not connected to your tools. Forward Deployed Operator Pro adds reusable systems and configuration material for builders. Technical configuration, third-party subscriptions, model usage, and any custom implementation remain separate from simply duplicating a workspace.'
       ] },
     ],

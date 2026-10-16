@@ -44,7 +44,7 @@ export function WorkspacesSection() {
               A shared workspace for people and agents.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Keep company knowledge, task instructions, review queues, and accepted outputs connected. Explore the sample Notion workspace, then define the first result your team needs. Your FDO configures the sources, tools, permissions, and responsibilities around that workflow. Pro resources and implementation support help you build; live connections require configuration.
+              Keep company knowledge, task instructions, review queues, and accepted outputs connected. Explore the sample Notion workspace, then define the first result your team needs. Your FDO configures the sources, tools, permissions, and responsibilities around that workflow, with Time-to-Value (TTV) as the delivery focus. Pro resources and implementation support help you build; live connections require configuration.
             </p>
           </div>
 

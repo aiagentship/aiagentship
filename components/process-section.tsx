@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            From one workflow to your first verified result.
+            A practical path to shorter Time-to-Value (TTV).
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            An FDO works alongside your team to define value, remove blockers, build the system, and verify the result. Track elapsed time from kickoff alongside quality, cost, and review effort; then help the team make the result repeatable.
+            An FDO works alongside your team to define value, remove blockers, build the system, and verify the result. Use Time-to-Value (TTV) to track progress from kickoff to a verified business result, alongside quality, cost, and review effort. Then help the team make the result repeatable.
           </p>
         </div>
 

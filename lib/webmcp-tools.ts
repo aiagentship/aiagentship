@@ -17,13 +17,13 @@ const sectionSchema = { type: 'object', properties: { section: { type: 'string',
 const actionSchema = { type: 'object', properties: { action: { type: 'string', enum: actions, description: 'The approved workspace, Pro, support, consultation, implementation, or partnership action.' } }, required: ['action'], additionalProperties: false }
 const descriptor = (name: string, description: string, inputSchema: Record<string, unknown> = empty, readOnlyHint = true) => ({ name, description, inputSchema, annotations: { readOnlyHint, destructiveHint: false, openWorldHint: false } })
 export const TOOL_DESCRIPTORS = [
-  descriptor('get-site-overview', 'Read AI Agentship identity, human + AI workspaces, time-to-value focus, current plans, and approved destinations.'),
+  descriptor('get-site-overview', 'Read AI Agentship identity, human + AI workspaces, Time-to-Value (TTV) focus, current plans, and approved destinations.'),
   descriptor('get-service-cards', 'Read service descriptions, optionally filtered by words in a query.', optionalQuery),
   descriptor('find-site-section', 'Return the URL of a listed public page or homepage section without navigating.', sectionSchema),
-  descriptor('reveal-free-fdo-workspace', 'Reveal the free AI-Native Workspace CTA and return its Whop URL. Does not enroll or book anything.', empty, false),
+  descriptor('reveal-free-fdo-workspace', 'Reveal the free Forward Deployed Operator workspace CTA and return its Whop URL. Does not enroll or book anything.', empty, false),
   descriptor('show-organization-faq', 'Navigate to the visible FAQ and return its public questions and answers.', empty, false),
   descriptor('reveal-implementation-support', 'Reveal paid implementation support ($500/month) and return its Whop URL. Does not subscribe or book anything.', empty, false),
-  descriptor('get-plans', 'Compare the free AI-Native Workspace, $230 one-time Forward Deployed Operator Pro, and $500/month implementation support.'),
+  descriptor('get-plans', 'Compare the free Forward Deployed Operator workspace, $230 one-time Forward Deployed Operator Pro, and $500/month implementation support.'),
   descriptor('get-faqs', 'Read public FDO and implementation questions and answers, optionally filtered.', optionalQuery),
   descriptor('search-site', 'Search public guides, FAQs, plans, and service descriptions. Returns excerpts and source URLs.', requiredQuery),
   descriptor('navigate-site', 'Navigate the human page to a listed section, guides, or agent access page and focus the destination.', sectionSchema, false),
