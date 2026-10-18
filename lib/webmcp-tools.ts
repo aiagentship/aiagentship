@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_TTV } from './site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_TTV, SITE_FOUNDER } from './site-content'
 import { SERVICES } from './services'
 import { SITE_GUIDES } from './site-guides'
 import { SITE_ACTIONS, SITE_SECTIONS, absoluteUrl, publicPlans } from './site-discovery'
@@ -84,7 +84,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     return { ...actionInfo(action), revealed: true, clicked: false }
   }
   const handlers: Record<string, (input: Input) => Record<string, unknown> | Promise<Record<string, unknown>>> = {
-    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Forward-Deployed Operators helping human + AI teams reach measurable value', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, timeToValue: SITE_TTV, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt') } }),
+    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Forward-Deployed Operators helping human + AI teams reach measurable value', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, timeToValue: SITE_TTV, founder: SITE_FOUNDER, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt') } }),
     'get-service-cards': ({ query }) => { const cards = serviceResults(query as string); return { cards, count: cards.length, bookingUrl: SITE_CTA_URL } },
     'find-site-section': ({ section }) => ({ section, url: absoluteUrl(SITE_SECTIONS[section as keyof typeof SITE_SECTIONS].path) }),
     'reveal-free-fdo-workspace': () => activate('workspace'),

@@ -17,6 +17,20 @@ export const SITE_TTV = {
   measurement: 'For the first deployment, measure TTV from the agreed kickoff to the first result verified by the workflow owner. Track quality, total delivery cost, and human review effort alongside elapsed time.',
   followThrough: 'Keep improving until the team can repeat the result in everyday work.',
 } as const
+export const SITE_GAP = {
+  "headline": "Your team has AI tools. Where is the first valuable result?",
+  "description": "The gap between AI capability and useful work is an operating problem: unclear outcomes, scattered knowledge, disconnected tools, and no agreed review path. These blockers extend Time-to-Value (TTV). A Forward-Deployed Operator works inside the business to remove them and give the team a clear path from kickoff to a verified result."
+} as const
+export const SITE_SOLUTION = {
+  "headline": "An FDO builds the system between AI and value.",
+  "description": "Start with one valuable result. Your Forward-Deployed Operator organizes company knowledge, connects approved tools, and defines the agent tasks, human decisions, and review that make it possible. Time-to-Value (TTV) tracks the path from the agreed kickoff to the first verified outcome. The next step is making that result repeatable in everyday work."
+} as const
+export const SITE_FOUNDER = {
+  "name": "Rajiv Bhusal",
+  "role": "Forward Deployed Operator",
+  "thesis": "“AI agents will do more of the work. The advantage will belong to teams that know how to organize it.”",
+  "thesisExplanation": "Rajiv’s thesis is that as AI agents take on more technical and operational work, people will define the outcomes, set standards, and make consequential decisions. The FDO builds the system that connects them: company knowledge, tools, tasks, permissions, and review. Time-to-Value (TTV) makes the first result measurable; repeated use shows whether the system keeps delivering."
+} as const
 export const SITE_CAPABILITIES = ['Time-to-Value (TTV)', 'Time to first verified value', 'Human + AI teams', 'Forward-Deployed Operator', 'AI-native operations', 'Agent-ready workspaces', 'Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
 export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the workflow, data sources, tool access, acceptance checks, and handover. Ongoing operation is arranged separately. Third-party software and AI usage are separate."
 

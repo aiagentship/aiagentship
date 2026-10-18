@@ -1,0 +1,336 @@
+{
+  "retrievedAt": "2026-10-18",
+  "provider": "Serpstat",
+  "database": "g_us",
+  "unit": "provider-estimated monthly Google searches",
+  "callId": "6d6f8d90e735466fa5eb359d69e5cd67",
+  "costUsd": 0.0135,
+  "limitations": [
+    "Estimates are not visits, forecasts, or a global market size.",
+    "Missing rows and placeholder rows with volume 1 and no results are unavailable, not zero.",
+    "Language classifications and keyword spelling suggestions are provider output; US database was explicitly requested.",
+    "Topics overlap; do not sum these values as unique demand. Search intent was checked separately."
+  ],
+  "keywords": [
+    {
+      "keyword": "forward deployed operator",
+      "monthlySearches": null,
+      "cpcUsd": null,
+      "providerDifficulty": null,
+      "providerLanguage": null,
+      "intents": [],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "forward deployed engineer",
+      "monthlySearches": 18100,
+      "cpcUsd": 1.320765,
+      "providerDifficulty": 7,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "time to value",
+      "monthlySearches": 590,
+      "cpcUsd": 5.833947000000001,
+      "providerDifficulty": 5,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "time to value metric",
+      "monthlySearches": 40,
+      "cpcUsd": 0,
+      "providerDifficulty": 4,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "reduce time to value",
+      "monthlySearches": null,
+      "cpcUsd": 0,
+      "providerDifficulty": 1,
+      "providerLanguage": "en",
+      "intents": [],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai implementation",
+      "monthlySearches": 1000,
+      "cpcUsd": 6.960147,
+      "providerDifficulty": 11,
+      "providerLanguage": "it",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai implementation services",
+      "monthlySearches": 210,
+      "cpcUsd": 13.780000000000001,
+      "providerDifficulty": 10,
+      "providerLanguage": "en",
+      "intents": [
+        "commercial"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai workflow automation",
+      "monthlySearches": 1000,
+      "cpcUsd": 10.579026,
+      "providerDifficulty": 11,
+      "providerLanguage": "it",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai automation agency",
+      "monthlySearches": 4400,
+      "cpcUsd": 5.915439999999999,
+      "providerDifficulty": 15,
+      "providerLanguage": "en",
+      "intents": [
+        "commercial"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai agents for business",
+      "monthlySearches": 1600,
+      "cpcUsd": 13.872523,
+      "providerDifficulty": 10,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai reporting",
+      "monthlySearches": 1000,
+      "cpcUsd": 3.53,
+      "providerDifficulty": 6,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "automated reporting",
+      "monthlySearches": 320,
+      "cpcUsd": 11.492902,
+      "providerDifficulty": 17,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "client reporting automation",
+      "monthlySearches": null,
+      "cpcUsd": 0,
+      "providerDifficulty": 1,
+      "providerLanguage": "en",
+      "intents": [],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai market research",
+      "monthlySearches": 880,
+      "cpcUsd": 6.676459,
+      "providerDifficulty": 13,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai research assistant",
+      "monthlySearches": 1900,
+      "cpcUsd": 2.59452,
+      "providerDifficulty": 6,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai knowledge management",
+      "monthlySearches": 390,
+      "cpcUsd": 10,
+      "providerDifficulty": 9,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai knowledge base",
+      "monthlySearches": 880,
+      "cpcUsd": 10.861394,
+      "providerDifficulty": 12,
+      "providerLanguage": "it",
+      "intents": [
+        "commercial"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "notion ai workspace",
+      "monthlySearches": null,
+      "cpcUsd": null,
+      "providerDifficulty": null,
+      "providerLanguage": null,
+      "intents": [],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai onboarding",
+      "monthlySearches": 140,
+      "cpcUsd": 7.274803000000001,
+      "providerDifficulty": 2,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "customer onboarding automation",
+      "monthlySearches": 50,
+      "cpcUsd": 44.410268,
+      "providerDifficulty": 3,
+      "providerLanguage": "en",
+      "intents": [
+        "transactional"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "human ai collaboration",
+      "monthlySearches": 480,
+      "cpcUsd": 3.48,
+      "providerDifficulty": 4,
+      "providerLanguage": "it",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai operations",
+      "monthlySearches": 320,
+      "cpcUsd": 8.890767,
+      "providerDifficulty": 11,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "agentic ai",
+      "monthlySearches": 90500,
+      "cpcUsd": 4.756569,
+      "providerDifficulty": 18,
+      "providerLanguage": "it",
+      "intents": [
+        "commercial"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "agentic workflows",
+      "monthlySearches": 3600,
+      "cpcUsd": 5.029036,
+      "providerDifficulty": 8,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai agent evaluation",
+      "monthlySearches": null,
+      "cpcUsd": null,
+      "providerDifficulty": null,
+      "providerLanguage": null,
+      "intents": [],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai roi",
+      "monthlySearches": 590,
+      "cpcUsd": 6.504402,
+      "providerDifficulty": 2,
+      "providerLanguage": "fr",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai proof of concept",
+      "monthlySearches": 170,
+      "cpcUsd": 2.371044,
+      "providerDifficulty": 1,
+      "providerLanguage": "it",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "ai pilot",
+      "monthlySearches": 2400,
+      "cpcUsd": 1.610272,
+      "providerDifficulty": 1,
+      "providerLanguage": "it",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": "ai copilot"
+    },
+    {
+      "keyword": "ai adoption",
+      "monthlySearches": 1000,
+      "cpcUsd": 5.708946,
+      "providerDifficulty": 8,
+      "providerLanguage": "it",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    },
+    {
+      "keyword": "business process automation",
+      "monthlySearches": 1300,
+      "cpcUsd": 17.07198,
+      "providerDifficulty": 28,
+      "providerLanguage": "en",
+      "intents": [
+        "informational"
+      ],
+      "suggestedSpelling": null
+    }
+  ]
+}

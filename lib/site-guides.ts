@@ -1,3 +1,5 @@
+import { IMPLEMENTATION_GUIDES } from './implementation-guides'
+
 export type SiteGuide = {
   slug: string
   title: string
@@ -5,11 +7,22 @@ export type SiteGuide = {
   answer: string
   sections: { id: string; title: string; paragraphs: string[] }[]
   checklist: string[]
+  publishedAt?: string
+  updatedAt?: string
+  sources?: { title: string; url: string }[]
+  relatedSlugs?: string[]
 }
+
+export const guideDates = (guide: SiteGuide) => ({ published: guide.publishedAt || '2026-10-14', modified: guide.updatedAt || '2026-10-16' })
+export const relatedGuides = (guide: SiteGuide) => guide.relatedSlugs
+  ? guide.relatedSlugs.flatMap(slug => SITE_GUIDES.filter(item => item.slug === slug && item.slug !== guide.slug))
+  : SITE_GUIDES.filter(item => item.slug !== guide.slug).slice(0, 3)
 
 export const SITE_GUIDES: SiteGuide[] = [
   {
     slug: 'forward-deployed-operator',
+    updatedAt: '2026-10-18',
+    sources: [{"title": "TSIA: forward-deployed roles and operating outcomes", "url": "https://www.tsia.com/blog/forward-deployed-engineering-ai-era"}, {"title": "Gainsight: defining Time-to-Value", "url": "https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/"}],
     title: 'What is a Forward-Deployed Operator?',
     description: 'Understand the FDO role: define a first valuable result, remove blockers, build AI workflows, verify value, and help the team repeat it.',
     answer: 'At AI Agentship, a Forward-Deployed Operator (FDO) works alongside a business to turn an AI opportunity into a working, adopted workflow. They define the first valuable result, organize knowledge, connect approved tools, configure agent tasks, and help people verify and repeat the outcome.',
@@ -39,6 +52,8 @@ export const SITE_GUIDES: SiteGuide[] = [
   },
   {
     slug: 'ai-native-operations',
+    updatedAt: '2026-10-18',
+    sources: [{"title": "IBM: agentic workflows and automation", "url": "https://www.ibm.com/think/topics/agentic-workflows"}],
     title: 'How do you build AI-native operations?',
     description: 'A practical method for organizing knowledge, agent tasks, connected tools, human review, and improvement around real business work.',
     answer: 'AI-native operations means designing business work so AI agents can use structured knowledge, follow defined instructions, run tasks through approved tools, and prepare outputs people can review. A Forward-Deployed Operator connects these pieces and helps the operational team run the system.',
@@ -64,6 +79,8 @@ export const SITE_GUIDES: SiteGuide[] = [
   },
   {
     slug: 'agent-ready-workspace',
+    updatedAt: '2026-10-18',
+    sources: [{"title": "Microsoft Learn: retrieval, source access, and governance", "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"}],
     title: 'What makes a workspace ready for AI agents?',
     description: 'Learn how structured knowledge, task briefs, agent instructions, permissions, output records, and review queues make a workspace usable by agents.',
     answer: 'An agent-ready workspace gives AI agents a consistent place to find business knowledge, receive tasks, follow instructions, record outputs, and request human review. It makes the work readable and actionable for agents while keeping ownership and decisions visible to people.',
@@ -87,4 +104,5 @@ export const SITE_GUIDES: SiteGuide[] = [
     ],
     checklist: ['Define stable knowledge, task, and output structures.', 'Write instructions with clear input and output requirements.', 'Configure tools and permissions explicitly.', 'Keep sources and exceptions beside each output.', 'Assign a human owner for review and maintenance.'],
   },
+  ...IMPLEMENTATION_GUIDES,
 ]

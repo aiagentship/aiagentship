@@ -1,4 +1,5 @@
-import { SITE_CTA_URL } from '@/lib/site-content'
+import Link from 'next/link'
+import { SITE_CTA_URL, SITE_SOLUTION } from '@/lib/site-content'
 const INTEGRATIONS = [
   "Opus", "GPT", "Gemini", "Your model",
   "Company brain", "MCP tools", "Skills", "Evals",
@@ -7,19 +8,19 @@ const INTEGRATIONS = [
 const CAPABILITIES = [
   {
     "title": "BRAIN → Company knowledge",
-    "description": "Structure your methods, decisions, processes, standards, and memory into a company brain. Agents retrieve the context relevant to the task."
+    "description": "Give the workflow the methods, client context, standards, and examples it needs. A company brain helps people and agents find approved knowledge without rebuilding the context for every task."
   },
   {
     "title": "DATA → Connected sources and tools",
-    "description": "Connect approved data through MCP and APIs. Give agents defined tools, clear inputs, and per-agent permissions."
+    "description": "Remove access and data blockers through approved MCP and API connections. Match sources, inputs, and permissions to the first result the team needs."
   },
   {
     "title": "AGENTS → Reusable skills and workflows",
-    "description": "AI analyst agents prepare dashboards, research, and report drafts within set permissions. Your experts review the work."
+    "description": "Give each agent a defined job, instructions, and a handoff. Agents prepare research, reports, and dashboard updates while people own priorities, exceptions, and acceptance."
   },
   {
     "title": "REVIEW → Evaluation and human judgment",
-    "description": "Sources on every claim, a log of what each agent did, and an expert check before anything reaches a client."
+    "description": "Verify real work against an agreed standard. Measure TTV to the first accepted result alongside quality, total cost, and review effort, then test whether the team can repeat it."
   }
 ]
 
@@ -35,10 +36,10 @@ export function SolutionSection() {
                 The solution
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-                Company brain + Data + Agents + Review
+                {SITE_SOLUTION.headline}
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                Build the system around a result your team needs. An FDO structures company knowledge, connects approved tools, and defines agent tasks and review paths. People verify the first useful outcome, then improve the workflow so the team can repeat it.
+                {SITE_SOLUTION.description} <Link href="/guides/ai-implementation-roadmap" className="text-accent underline underline-offset-4">See the implementation roadmap.</Link>
               </p>
             </div>
 
@@ -136,7 +137,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              Assign a task. Agents prepare the work. Experts review it. Agents are improved week by week through testing, expert corrections, and updated instructions.
+              Define value. Build the workflow. Verify the result. Improve through testing, expert corrections, and updated instructions.
             </p>
           </div>
         </div>
