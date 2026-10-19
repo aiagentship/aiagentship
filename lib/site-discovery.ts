@@ -2,7 +2,7 @@ import { SITE_TITLE, SITE_DESCRIPTION, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_CAP
 import { SITE_GUIDES, guideDates, relatedGuides } from './site-guides'
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-10-18'
+export const SITE_UPDATED = '2026-10-19'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const SITE_SECTIONS = {
   home: { title: 'Home', path: '/' },
