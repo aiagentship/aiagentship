@@ -2,32 +2,32 @@ import { SITE_CTA_URL } from '@/lib/site-content'
 const STEPS = [
   {
     "number": "01",
-    "title": "Define value",
-    "description": "Choose one recurring workflow and its owner. Record the baseline, acceptance standard, and first business result worth reaching.",
+    "title": "Choose the first question",
+    "description": "Pick recurring research with a clear owner. Record how long it takes today, the source standard, and what an accepted brief must answer.",
     "duration": "Understand"
   },
   {
     "number": "02",
-    "title": "Remove blockers",
-    "description": "Prepare the knowledge, data, access, and decisions the workflow needs. Agree permissions, review responsibilities, and cost limits before building.",
+    "title": "Map sources and judgment",
+    "description": "Work with experts to identify trusted sources, decision rules, gaps, access limits, and the points where a person must review.",
     "duration": "Blueprint"
   },
   {
     "number": "03",
-    "title": "Build the system",
-    "description": "Prepare the workspace, knowledge, agent instructions, and approved connections. In coaching, you build with our guidance; in a scoped project, we implement.",
+    "title": "Configure the research engine",
+    "description": "Set up source access, agent tasks, evidence records, brief structure, and review. In coaching, you build with guidance; in a scoped project, we implement.",
     "duration": "Connect"
   },
   {
     "number": "04",
-    "title": "Verify the result",
-    "description": "Test real work against agreed standards. Verify the first useful result with its owner and compare quality, total cost, and preparation and review effort with the baseline.",
+    "title": "Accept the first brief",
+    "description": "Test real questions and difficult cases. The owner checks citations, conclusions, gaps, and usefulness; compare preparation and review effort with the baseline.",
     "duration": "Evaluate"
   },
   {
     "number": "05",
-    "title": "Make it repeatable",
-    "description": "Document operation, train the owner, and retest improvements before expanding. Check that the team can repeat the result. Ongoing operation is arranged separately.",
+    "title": "Make the method repeatable",
+    "description": "Document the workflow, train the team, and retest corrections before adding new questions or sources. Ongoing operation is arranged separately.",
     "duration": "Run"
   }
 ]
@@ -41,10 +41,10 @@ export function ProcessSection() {
             Our Process
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            A practical path to shorter Time-to-Value (TTV).
+            From first question to first accepted insight.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-            An FDO works alongside your team to define value, remove blockers, build the system, and verify the result. Use Time-to-Value (TTV) to track progress from kickoff to a verified business result, alongside quality, cost, and review effort. Then help the team make the result repeatable.
+            The FDO works with your team through discovery, configuration, real-world testing, and handover. Time-to-Value (TTV) tracks the path from kickoff to the first accepted brief. Quality, cost, and review effort show whether the method is worth repeating.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Free AI-Native Workspace
+Get Free Agentic Research OS
           </a>
         </div>
       </div>

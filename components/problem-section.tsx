@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import { SITE_CTA_URL, SITE_CTA_LABEL, SITE_GAP } from '@/lib/site-content'
 const GAPS = [
-  { title: 'Value is not defined', detail: 'A working demo is not yet a business result. Without an agreed outcome, baseline, and owner, the team cannot tell when AI has delivered value.' },
-  { title: 'Context and access block progress', detail: 'Client knowledge is scattered, sources are unclear, and tools are not connected. Agents wait for the same inputs people have to chase.' },
-  { title: 'Review becomes the bottleneck', detail: 'A fast draft can still take hours to check and correct. Missing acceptance standards hide the real time and cost of usable work.' },
-  { title: 'Nobody owns the workflow', detail: 'A prototype stalls when handoffs, exceptions, and adoption sit between teams. Someone needs to connect building the system with running it.' },
+  { title: 'Every brief starts over', detail: 'People repeat the same source search, context gathering, and formatting even when the question and method barely change.' },
+  { title: 'Evidence gets lost', detail: 'Useful facts sit across documents, data, and outside sources. A fast draft is hard to trust when the trail back to evidence is unclear.' },
+  { title: 'Review eats the time saved', detail: 'Experts still have to check claims, resolve conflicts, and rewrite conclusions. Time-to-Value includes that work, not just draft speed.' },
+  { title: 'No one owns the system', detail: 'A prototype stalls without someone to manage sources, instructions, exceptions, review, and adoption inside the team.' },
 ]
 export function ProblemSection() {
   return <section id="expertise-gap" className="px-6"><div className="mx-auto max-w-7xl">

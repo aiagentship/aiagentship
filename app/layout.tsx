@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'AI Agentship', url: 'https://www.aiagentship.com/' }],
   creator: 'AI Agentship', publisher: 'AI Agentship',
   icons: { icon: '/logo.png', apple: '/logo.png' },
-  category: 'AI implementation and operations',
+  category: 'Agentic research systems and AI implementation',
 }
 
 export const viewport = {

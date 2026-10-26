@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Free AI-Native Workspace
+Get Free Agentic Research OS
           </a>
         </div>
 

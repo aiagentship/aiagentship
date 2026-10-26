@@ -20,6 +20,44 @@ export const relatedGuides = (guide: SiteGuide) => guide.relatedSlugs
 
 export const SITE_GUIDES: SiteGuide[] = [
   {
+    slug: 'agentic-research-system',
+    title: 'How a Forward-Deployed Operator builds an agentic research system',
+    description: 'A practical path from a recurring business question to sourced evidence, an expert-reviewed brief, and a repeatable research workflow.',
+    answer: 'A Forward-Deployed Operator starts with a recurring question and the expert who owns the answer. Together they define the research standard, connect approved sources, configure agents to gather and extract evidence, build a traceable brief and review path, test real questions, and hand over a workflow the team can repeat. Time-to-Value is measured to the first accepted insight, not the first AI draft.',
+    publishedAt: '2026-10-26',
+    updatedAt: '2026-10-26',
+    sources: [
+      { title: 'OpenAI: Forward Deployed Engineering', url: 'https://openai.com/business/forward-deployed-engineering/' },
+      { title: 'Anthropic: How we built our multi-agent research system', url: 'https://www.anthropic.com/research/multi-agent-research-system' },
+      { title: 'Anthropic: Building effective agents', url: 'https://www.anthropic.com/research/building-effective-agents' },
+      { title: 'Anthropic: Demystifying evals for AI agents', url: 'https://www.anthropic.com/research/demystifying-evals-for-ai-agents' },
+    ],
+    sections: [
+      { id: 'choose-question', title: 'Choose a question worth answering repeatedly', paragraphs: [
+        'Start with work the firm already does: a market landscape, client opportunity brief, diligence question, or recurring performance explanation. Name the expert who will use the answer. Collect a few real examples, the current turnaround and review effort, and what an accepted result must contain. A single valued workflow creates a useful first milestone and keeps implementation scope visible.',
+        'The FDO sits with the team to learn the decisions behind the work: which sources are trusted, how conflicting figures are resolved, which claims need direct evidence, and when a reviewer must step in. Those choices become the research method. They cannot be inferred reliably from a folder of documents alone.'
+      ] },
+      { id: 'design-sources', title: 'Design source access and an evidence trail', paragraphs: [
+        'Inventory internal documents, structured data, and external sources for the first question. Record owners, freshness, permissions, and client boundaries. Connect only what the workflow needs, often with read-only access at first. The system should preserve a link or document reference, date, and relevant excerpt for material findings so a reviewer can follow the evidence.',
+        'Set rules for missing, stale, and contradictory sources. An agent should mark an unresolved point and ask for review instead of filling the gap with a plausible statement. The FDO tests these exceptions early because research credibility depends on how the system behaves when evidence is thin.'
+      ] },
+      { id: 'configure-agents', title: 'Give agents focused research jobs', paragraphs: [
+        'Define the input question, source boundaries, expected evidence record, brief format, and stopping conditions. An agent can search approved sources, extract relevant facts, compare competing evidence, and draft a brief. A human remains responsible for interpreting the evidence and approving consequential conclusions.',
+        'Use the simplest architecture that works. Predictable questions may need a repeatable sequence of retrieval, extraction, drafting, and review. Open-ended questions spanning independent source sets may benefit from a lead researcher coordinating focused search agents. Multi-agent research can improve breadth, but it increases cost and coordination work; the FDO chooses it only when the task justifies that complexity.'
+      ] },
+      { id: 'review-evaluate', title: 'Test the brief with the experts who will use it', paragraphs: [
+        'Run representative questions, including hard cases with missing data or conflicting sources. Check whether each material claim has suitable evidence, whether the brief answers the question, what uncertainty remains, and how much expert correction it needs. Save the failures and corrections as evaluation cases before changing instructions or tools.',
+        'The first accepted brief is a business milestone only when its owner can use it for real work. Record elapsed time from kickoff, preparation and review effort, quality, and total delivery cost. A fast draft that takes longer to repair has not shortened the time to useful value.'
+      ] },
+      { id: 'handover', title: 'Make the system usable after the first brief', paragraphs: [
+        'Document the source list, research steps, agent permissions, review rules, and exception path. Train the people who will request, review, and maintain research. Decide who updates sources and methods when the firm changes how it works.',
+        'Expand to new questions only after the first workflow works repeatedly. Reuse the evidence and review structure while adjusting the source set, method, and acceptance checks for each new topic. The FDO helps the team own the system; any continuing operator role is agreed separately.'
+      ] },
+    ],
+    checklist: ['Pick one recurring question and name its expert owner.', 'Capture current turnaround, review effort, and acceptance standard.', 'List approved sources, owners, freshness, and access limits.', 'Define agent tasks, evidence records, brief format, and exception rules.', 'Test real questions and hard cases with expert reviewers.', 'Measure time to the first accepted insight plus quality, effort, and cost.', 'Document operation, train the team, and retest changes before expansion.'],
+    relatedSlugs: ['forward-deployed-operator', 'time-to-value', 'ai-native-operations'],
+  },
+  {
     slug: 'forward-deployed-operator',
     updatedAt: '2026-10-18',
     sources: [{"title": "TSIA: forward-deployed roles and operating outcomes", "url": "https://www.tsia.com/blog/forward-deployed-engineering-ai-era"}, {"title": "Gainsight: defining Time-to-Value", "url": "https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/"}],
@@ -44,7 +82,7 @@ export const SITE_GUIDES: SiteGuide[] = [
         'For example, a real client report is accepted and used, meets the agreed quality standard, and demonstrates lower preparation and review effort than comparable baseline work. Keep access delays, scope changes, and unfinished engagements visible. Track total cost, quality, and rework alongside elapsed time, then verify that the team can repeat the result. Timing depends on the workflow; no fixed delivery time or improvement is guaranteed.'
       ] },
       { id: 'ways-to-start', title: 'Choose a practical starting point', paragraphs: [
-        'Explore the free Forward Deployed Operator workspace to understand an agent-ready Notion structure on sample data. Forward Deployed Operator Pro expands the templates, instructions, and configuration guides for builders. AI Implementation Support provides coaching while you implement. Fully custom implementation is scoped separately.',
+        'Join the free Forward Deployed Operator community on Whop to access the Agentic Research OS and explore an agent-ready Notion structure with sample data. Forward Deployed Operator Pro expands the templates, instructions, and configuration guides for builders. AI Implementation Support provides coaching while you implement. Fully custom implementation is scoped separately.',
         'You do not need engineering experience to inspect the sample workspace. Connecting live tools can require API configuration, coding, or technical assistance. Pick the support level around the actual workflow and the implementation skills your team has.'
       ] },
     ],
@@ -97,9 +135,9 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Keep the draft, supporting sources, unresolved questions, and action record together. Give reviewers a clear way to approve, request a correction, or mark the result incomplete. For research, reports, and dashboards, evidence and definitions should travel with the output.',
         'Record failures as well as successful runs. Missing inputs, permission errors, unavailable tools, and conflicting sources are useful operating signals. An agent-ready system should make exceptions visible so a person can decide what happens next.'
       ] },
-      { id: 'free-workspace', title: 'Explore the free Forward Deployed Operator workspace', paragraphs: [
-        'The free Forward Deployed Operator workspace is a Notion starting point for business knowledge, agent tasks, and reviewed outputs. It includes a sample workflow and setup guide so you can inspect the structure before adapting it to a real task.',
-        'The sample uses sample data and is not connected to your tools. Forward Deployed Operator Pro adds reusable systems and configuration material for builders. Technical configuration, third-party subscriptions, model usage, and any custom implementation remain separate from simply duplicating a workspace.'
+      { id: 'free-workspace', title: 'Access the research system through the free community', paragraphs: [
+        'Join the free Forward Deployed Operator community on Whop to access the Agentic Research OS. Its Notion workspace organizes sources, agent tasks, and reviewed outputs, with a sample workflow and setup guide so you can inspect the structure before adapting it to real work.',
+        'The sample uses sample data and is not connected to your tools. Forward Deployed Operator Pro adds reusable systems and configuration material for builders. Technical configuration, third-party subscriptions, model usage, and any custom implementation remain separate from joining the community.'
       ] },
     ],
     checklist: ['Define stable knowledge, task, and output structures.', 'Write instructions with clear input and output requirements.', 'Configure tools and permissions explicitly.', 'Keep sources and exceptions beside each output.', 'Assign a human owner for review and maintenance.'],

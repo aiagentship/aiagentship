@@ -7,20 +7,20 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    "title": "BRAIN → Company knowledge",
-    "description": "Give the workflow the methods, client context, standards, and examples it needs. A company brain helps people and agents find approved knowledge without rebuilding the context for every task."
+    "title": "METHOD → Your firm's research standard",
+    "description": "Capture the questions, source hierarchy, definitions, and examples your experts use. Give each new brief the right context without starting from a blank prompt."
   },
   {
-    "title": "DATA → Connected sources and tools",
-    "description": "Remove access and data blockers through approved MCP and API connections. Match sources, inputs, and permissions to the first result the team needs."
+    "title": "SOURCES → Approved knowledge and data",
+    "description": "Connect the internal documents, data, and external sources the question needs through bounded tools. Keep source dates, access, and provenance visible."
   },
   {
-    "title": "AGENTS → Reusable skills and workflows",
-    "description": "Give each agent a defined job, instructions, and a handoff. Agents prepare research, reports, and dashboard updates while people own priorities, exceptions, and acceptance."
+    "title": "AGENTS → Research tasks with clear handoffs",
+    "description": "Assign source finding, evidence extraction, comparison, and drafting where agents help. Use a simpler workflow when the question does not need multiple agents."
   },
   {
-    "title": "REVIEW → Evaluation and human judgment",
-    "description": "Verify real work against an agreed standard. Measure TTV to the first accepted result alongside quality, total cost, and review effort, then test whether the team can repeat it."
+    "title": "REVIEW → Evidence before conclusions",
+    "description": "Give experts the sources, gaps, and claims to check. Test representative questions and measure TTV to the first accepted insight alongside quality, cost, and review effort."
   }
 ]
 
@@ -39,7 +39,7 @@ export function SolutionSection() {
                 {SITE_SOLUTION.headline}
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                {SITE_SOLUTION.description} <Link href="/guides/ai-implementation-roadmap" className="text-accent underline underline-offset-4">See the implementation roadmap.</Link>
+                {SITE_SOLUTION.description} <Link href="/guides/agentic-research-system" className="text-accent underline underline-offset-4">See how the system is built.</Link>
               </p>
             </div>
 
@@ -66,7 +66,7 @@ export function SolutionSection() {
               href={SITE_CTA_URL} data-cta="primary"
               className="glass-button glass-button--primary"
             >
-              Get Free AI-Native Workspace
+              Get Free Agentic Research OS
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -88,8 +88,8 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-2xl px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
-                  Knowledge & Workflow Layer
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Context · MCP / APIs · Skills · Permissions · Evals</div>
+                  Research OS
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Sources · Methods · Agents · Review · Evals</div>
                 </div>
 
                 {/* Connector lines */}
@@ -120,10 +120,10 @@ export function SolutionSection() {
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Repeatable workflows",
+                    "Sourced briefs",
                     "Reusable methods",
-                    "Connected sources",
-                    "Defined review paths",
+                    "Evidence trails",
+                    "Expert review",
                   ].map((output) => (
                     <div
                       key={output}
@@ -137,7 +137,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              Define value. Build the workflow. Verify the result. Improve through testing, expert corrections, and updated instructions.
+              One recurring question. One accepted brief. A method your team can run again.
             </p>
           </div>
         </div>

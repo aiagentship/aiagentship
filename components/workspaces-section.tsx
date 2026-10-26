@@ -1,13 +1,13 @@
 import { SITE_CTA_URL } from '@/lib/site-content'
 const WORKSPACE_FEATURES = [
   {
-    "title": "Notion OS and company brain",
-    "description": "Structure knowledge, decisions, processes, standards, and memory where agents and people can find the context they need.",
+    "title": "Sources and firm knowledge",
+    "description": "Organize approved documents, definitions, decisions, and prior work so the research method has durable context.",
     "metric": "Knowledge and shared context"
   },
   {
-    "title": "Agent-ready templates and skills",
-    "description": "Give agents defined tasks, inputs, outputs, and reusable procedures for research, reporting, and dashboard work.",
+    "title": "Research tasks and methods",
+    "description": "Give agents defined questions, sources, extraction steps, brief formats, and handoffs your team can reuse.",
     "metric": "Instructions and reusable methods"
   },
   {
@@ -16,8 +16,8 @@ const WORKSPACE_FEATURES = [
     "metric": "Sources and permitted tool access"
   },
   {
-    "title": "Review queues and action logs",
-    "description": "Keep sources beside claims, set per-agent permissions, and make work available for human review. Record actions and handle exceptions.",
+    "title": "Expert review and corrections",
+    "description": "Keep evidence beside material claims, route drafts to an owner, and record gaps, corrections, and exceptions.",
     "metric": "Traceability and human judgment"
   }
 ]
@@ -38,13 +38,13 @@ export function WorkspacesSection() {
           {/* Header */}
           <div id="services" className="max-w-2xl scroll-mt-28">
             <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-4">
-              The workspace
+              Inside the research OS
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              A shared workspace for people and agents.
+              Keep the question, evidence, draft, and decision together.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Keep company knowledge, task instructions, review queues, and accepted outputs connected. Explore the sample Notion workspace, then define the first result your team needs. Your FDO configures the sources, tools, permissions, and responsibilities around that workflow, with Time-to-Value (TTV) as the delivery focus. Pro resources and implementation support help you build; live connections require configuration.
+              Keep sources, research tasks, draft briefs, and expert review in one visible process. Access the Agentic Research OS through the free Forward Deployed Operator community, then choose a recurring question to answer. Your FDO configures the method, approved sources, agents, and review around that question. Time-to-Value (TTV) stays focused on the first accepted insight; live connections require configuration.
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get Free AI-Native Workspace
+              Get Free Agentic Research OS
             </a>
           </div>
         </div>

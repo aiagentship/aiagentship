@@ -1,37 +1,37 @@
 export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
-export const SITE_CTA_LABEL = 'Get Free AI-Native Workspace'
+export const SITE_CTA_LABEL = 'Get Free Agentic Research OS'
 export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
 export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
-export const SITE_CONSULTATION_LABEL = 'Discuss Your Workflow'
-export const SITE_TITLE = 'AI-Native Workspace for Human + AI Teams | AI Agentship'
-export const SITE_HEADLINE = 'Build the workspace for your (Human + AI) team'
-export const SITE_SUBHEADLINE = "Become a Forward-Deployed Operator: the person who builds and runs AI-native operations. Organize business knowledge, connect tools, and give AI agents the workspaces, instructions, and tasks they need to prepare research, reports, dashboards, and operational work for human review."
-export const SITE_DESCRIPTION = 'Build your human + AI workspace. Forward-Deployed Operators connect knowledge, tools, and review around Time-to-Value (TTV). Start free.'
+export const SITE_CONSULTATION_LABEL = 'Discuss Your Research System'
+export const SITE_TITLE = 'Intelligent Systems for Expertise-Led Firms | AI Agentship'
+export const SITE_HEADLINE = 'Turn recurring questions into research your experts can stand behind.'
+export const SITE_SUBHEADLINE = "AI Agentship builds agentic research systems inside firms that sell expertise. A Forward-Deployed Operator works with your team to connect trusted sources, encode your research method, and configure agents to find evidence and draft briefs for expert review. Start with one valuable question, reach the first accepted insight faster, and make the process repeatable."
+export const SITE_DESCRIPTION = 'AI Agentship builds intelligent systems for firms that sell expertise, starting with agentic research that turns recurring questions into sourced, expert-reviewed insight and faster time to value.'
 export const SITE_TTV = {
-  eyebrow: 'Our focus: Time-to-Value (TTV)',
-  headline: 'Shorten Time-to-Value (TTV) with a Forward-Deployed Operator.',
-  introduction: 'Time-to-Value (TTV) is the time it takes to reach a useful business result. A Forward-Deployed Operator works alongside your team to define that result, remove implementation blockers, and build the workflow that delivers it.',
-  method: 'We organize company knowledge, connect approved tools, define agent tasks, and put review and ownership into the process. Then we test the result against the standard you agreed before expanding.',
-  measurement: 'For the first deployment, measure TTV from the agreed kickoff to the first result verified by the workflow owner. Track quality, total delivery cost, and human review effort alongside elapsed time.',
-  followThrough: 'Keep improving until the team can repeat the result in everyday work.',
+  eyebrow: 'The operator behind your research engine',
+  headline: 'A Forward-Deployed Operator makes research work inside your firm.',
+  introduction: 'Your best research process lives across people, documents, data, and unwritten judgment. A Forward-Deployed Operator (FDO) works alongside your experts to turn that process into a usable system, starting with one recurring question and one accepted deliverable.',
+  method: 'The FDO configures approved sources, research agents, your firm’s methods, and the review path. Agents find and extract evidence, then draft a brief with source context and unresolved questions. Your experts decide what is sound enough to use.',
+  measurement: 'Time-to-Value (TTV) runs from agreed kickoff to the first real research output accepted by its owner. Measure source quality, accuracy, preparation time, review effort, and total cost alongside elapsed time.',
+  followThrough: 'Once the first brief works, document the method, train the team, and improve the system on representative questions before expanding it.',
 } as const
 export const SITE_GAP = {
-  "headline": "Your team has AI tools. Where is the first valuable result?",
-  "description": "The gap between AI capability and useful work is an operating problem: unclear outcomes, scattered knowledge, disconnected tools, and no agreed review path. These blockers extend Time-to-Value (TTV). A Forward-Deployed Operator works inside the business to remove them and give the team a clear path from kickoff to a verified result."
+  "headline": "The same questions return. The research starts from scratch.",
+  "description": "Experts lose time gathering sources, reconstructing context, and checking drafts before every client brief or internal decision. Generic AI can draft quickly, but it does not know your source standards or who must approve a conclusion. An FDO turns that recurring work into a sourced, reviewable research workflow and shortens the path to a useful first result."
 } as const
 export const SITE_SOLUTION = {
-  "headline": "Forward deployed operator builds the system between AI and value.",
-  "description": "Start with one valuable result. Your Forward-Deployed Operator organizes company knowledge, connects approved tools, and defines the agent tasks, human decisions, and review that make it possible. Time-to-Value (TTV) tracks the path from the agreed kickoff to the first verified outcome. The next step is making that result repeatable in everyday work."
+  "headline": "A research engine built around your sources and standards.",
+  "description": "Start with one question your team answers repeatedly. An FDO maps the method, connects approved internal and external sources, assigns agents to gather and extract evidence, and builds a brief and review process your experts can use. Measure the path to the first accepted insight, then reuse the system for the next question."
 } as const
 export const SITE_FOUNDER = {
   "name": "Rajiv Bhusal",
   "role": "Forward Deployed Operator",
-  "thesis": "As AI agents take on more technical work, Forward-Deployed Operators organize the people, knowledge, and systems that turn that work into business value and shorten the time it takes to get there.",
-  "thesisExplanation": "People define the outcomes, set standards, and make consequential decisions. The operator connects company knowledge, approved tools, agent tasks, and human review around those outcomes. Time-to-Value (TTV) measures the path from the agreed kickoff to the first verified result; quality, delivery cost, and repeated use show whether that value lasts."
+  "thesis": "The advantage is not another AI draft. It is a research system that carries your firm’s sources, methods, and judgment into every recurring question.",
+  "thesisExplanation": "The operator builds that system with your experts: source access, agent tasks, evidence trails, review, and adoption. Time-to-Value (TTV) measures the path to the first accepted brief; quality, cost, and repeat use show whether the system earns its place."
 } as const
-export const SITE_CAPABILITIES = ['Time-to-Value (TTV)', 'Time to first verified value', 'Human + AI teams', 'Forward-Deployed Operator', 'AI-native operations', 'Agent-ready workspaces', 'Data analyst agents', 'Intelligent dashboards', 'Research systems', 'Reporting systems', 'Agent task evaluation and improvement', 'Company brain', 'AI agent workflows', 'Notion OS', 'MCP and API integrations', 'Agent permissions and human review']
+export const SITE_CAPABILITIES = ['Agentic research systems', 'Sourced research briefs', 'Evidence extraction', 'Expert review', 'Time-to-Value (TTV)', 'Time to first accepted insight', 'Forward-Deployed Operator', 'Intelligent dashboards', 'Reporting systems', 'Company knowledge', 'Research methods', 'Agent evaluation and improvement', 'Agent-ready workspaces', 'MCP and API integrations', 'Agent permissions and human review']
 export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the workflow, data sources, tool access, acceptance checks, and handover. Ongoing operation is arranged separately. Third-party software and AI usage are separate."
 
 export const SITE_PACKAGES = [
@@ -39,17 +39,17 @@ export const SITE_PACKAGES = [
     "name": "Lite",
     "title": "Forward Deployed Operator",
     "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
-    "label": "Get Free AI-Native Workspace",
+    "label": "Get Free Agentic Research OS",
     "price": "Free",
     "cadence": "",
     "badge": "Start here",
     "includes": "",
-    "description": "Explore how people and agents share knowledge, tasks, and reviewed outputs in a Notion workspace. Includes a sample workflow and setup guide; connect your own systems separately.",
+    "description": "Join the free Forward Deployed Operator community on Whop to access the Agentic Research OS. Explore its workspace, sample workflow, and setup guide; live source and agent connections require configuration.",
     "features": [
-      "Notion workspace for business knowledge, agent tasks, and reviewed outputs",
-      "Company brain starter and agent-ready templates",
-      "Sample workflow and agent instructions",
-      "Example output and review checklist",
+      "Notion workspace for sources, research tasks, and reviewed outputs",
+      "Company knowledge starter and agent-ready templates",
+      "Sample research workflow and agent instructions",
+      "Example brief and review checklist",
       "Setup guide",
       "Sample data; tool connections require configuration"
     ]
@@ -63,13 +63,13 @@ export const SITE_PACKAGES = [
     "cadence": "one-time",
     "badge": "For independent builders",
     "includes": "",
-    "description": "Build toward shorter Time-to-Value (TTV) with reusable workspaces, agent instructions, configuration guides, and evaluation templates. You configure and test the implementation.",
+    "description": "Build your own research workflow with reusable workspaces, agent instructions, configuration guides, and evaluation templates. You configure and test the implementation.",
     "features": [
       "Notion workspaces and workflow templates",
       "Agent instructions and reusable skill files",
       "Configuration guides and sample outputs",
       "Task, evaluation, and review templates",
-      "Knowledge, research, reporting, and agent operations systems",
+      "Research, reporting, knowledge, and agent operations systems",
       "You configure, build, and test your implementation"
     ]
   },
@@ -82,7 +82,7 @@ export const SITE_PACKAGES = [
     "cadence": "/month",
     "badge": "",
     "includes": "",
-    "description": "Get guidance while you define the first valuable result, build the workflow, and test it. Weekly coaching and reviews support your implementation; custom development is scoped separately.",
+    "description": "Get guidance while you define the first accepted research result, configure the workflow, and test it. Weekly coaching and reviews support your implementation; custom development is scoped separately.",
     "features": [
       "Weekly coaching",
       "Workflow and configuration reviews",
@@ -96,54 +96,54 @@ export const SITE_PACKAGES = [
 export const SITE_FAQS = [
   {
     "q": "What is a Forward-Deployed Operator (FDO)?",
-    "a": "At AI Agentship, a Forward-Deployed Operator works inside the business to turn an AI opportunity into a working, adopted workflow. Their focus is Time-to-Value (TTV): connecting business understanding, hands-on implementation, and operational ownership to help the team reach a verified result and repeat it. Ongoing responsibilities are agreed for each engagement."
+    "a": "At AI Agentship, a Forward-Deployed Operator works with your experts inside the organization to build and adopt an agentic research system. The operator maps recurring questions, configures approved sources and agent tasks, encodes your methods, creates a review path, and helps the team reach its first accepted insight. Ongoing responsibilities are agreed for each engagement."
   },
   {
-    "q": "Who is the Forward Deployed Operator workspace for?",
-    "a": "Founders and operational teams in agencies, professional firms, and companies building human + AI workflows. Start with recurring research, reporting, onboarding, or client-delivery work. Use shared knowledge, clear agent tasks, and human review to work toward a result the team can verify."
+    "q": "What is an agentic research system?",
+    "a": "It is a repeatable way to answer business questions using connected sources, defined research steps, agents that gather and extract evidence, and experts who review conclusions. It can produce briefs, reports, or dashboard inputs with source context and unresolved questions visible. The right architecture depends on the question; every task does not need multiple agents."
   },
   {
-    "q": "What does AI-native operations mean?",
-    "a": "Designing how work happens so AI agents can use structured business knowledge, follow instructions, run defined tasks, and work through connected tools. The FDO builds and maintains that operating system; people set priorities, approve consequential actions, and review outputs."
+    "q": "Who is this for?",
+    "a": "Firms that sell expertise, including agencies, consultancies, research teams, and professional services. A good starting point is a question that returns each week or month, has known sources and a responsible reviewer, and ends in a brief, report, or decision."
   },
   {
-    "q": "What is included in the free Forward Deployed Operator workspace?",
-    "a": "A Notion workspace for organizing business knowledge, agent tasks, and reviewed outputs, with agent-ready templates, a company brain starter, a sample workflow, and a setup guide. It uses sample data and is not connected to your business tools."
+    "q": "How do I access the free Agentic Research OS?",
+    "a": "Join the free Forward Deployed Operator community on Whop through the Get Free Agentic Research OS button. The research system is available inside the community, with a Notion workspace for sources, agent tasks, drafts, and review, plus templates, a sample workflow, an example output, a review checklist, and a setup guide. Sample data is included; live research agents and connections to your business tools require configuration."
   },
   {
     "q": "What is the difference between the workspace and Forward Deployed Operator Pro?",
-    "a": "The free workspace introduces the structure and a sample workflow. The Forward Deployed Operator Pro expands it with workspaces, workflow templates, reusable agent instructions and skills, configuration guides, sample outputs, and evaluation templates. Forward Deployed Operator Pro is $230 one-time. See its Whop page for included systems and purchase terms."
+    "a": "The free Forward Deployed Operator community gives you access to the Agentic Research OS and a sample workflow. Forward Deployed Operator Pro adds more workspaces, workflow templates, reusable agent instructions and skills, configuration guides, sample outputs, and evaluation templates. Pro is $230 one-time. See its Whop page for current contents and purchase terms."
   },
   {
-    "q": "Do I need to be an engineer to become an FDO?",
-    "a": "You can explore the workspace and learn the operating method without engineering experience. Connecting business tools may require API configuration, coding, or technical assistance. An FDO combines operational understanding with the implementation skills needed for the chosen workflow."
+    "q": "Do we need engineering skills to get started?",
+    "a": "You can join the free community and explore the research system without engineering experience. Connecting live sources and agents may require API configuration, coding, data access, and technical assistance. The FDO combines operational understanding with the implementation skills the chosen research workflow needs."
   },
   {
-    "q": "Are the AI agents already connected to our systems?",
-    "a": "No. The workspace and pack provide structures, instructions, and examples built for AI agents. Your FDO needs to configure the data, tools, permissions, and review paths, then test the workflow before live use."
+    "q": "Are the research agents already connected to our sources?",
+    "a": "No. The system available through the free community and the Pro pack provide structures, instructions, and examples. Your team or FDO must configure approved sources, tool access, permissions, and review, then test the workflow with representative questions before live use."
   },
   {
-    "q": "What does AI Implementation Support include for an FDO?",
-    "a": "Support is $500/month for weekly coaching, workflow and configuration reviews, troubleshooting within the agreed scope, and feedback on testing and handover. You implement with guidance. Confirm coaching format and support limits before subscribing. Custom development and third-party software or AI usage are separate."
+    "q": "What does AI Implementation Support include?",
+    "a": "Support is $500/month for weekly coaching, research workflow and configuration reviews, troubleshooting within the agreed scope, and feedback on testing and handover. You implement with guidance. Confirm the format and support limits before subscribing. Custom development and third-party software or AI usage are separate."
   },
   {
-    "q": "Can an FDO implement a fully custom system for us?",
-    "a": "Yes. Bring one workflow and its responsible owner. We agree the first-value milestone, baseline, acceptance checks, and scope; prepare knowledge and approved tool connections; then test real work and document handover. Custom implementation is priced separately, and ongoing operation is agreed for the engagement."
+    "q": "Can an FDO build a custom research system inside our firm?",
+    "a": "Yes. Bring one recurring question, its sources, and the person who accepts the answer. We agree the first-value milestone, baseline, review standard, and scope; configure the research workflow; test real work; and document handover. Custom implementation is priced separately, and ongoing operation is agreed for each engagement."
   },
   {
-    "q": "How does an FDO review and improve AI agent work?",
-    "a": "Define approved sources, access boundaries, output checks, and a human reviewer. Track tasks, outputs, exceptions, costs, and evaluations. Record corrections, update instructions, and test changes on representative work. Review helps inspect the output; it does not guarantee correctness."
+    "q": "How are research claims checked?",
+    "a": "The system records source links or document references beside material claims, flags missing or conflicting evidence, and routes the brief to a named expert. The FDO tests representative questions, records corrections, and updates instructions and sources. Human review helps inspect the output; it does not guarantee correctness."
   },
   {
-    "q": "Can an FDO work inside an AI SaaS company or AI agency?",
-    "a": "Yes. We work with AI SaaS companies and AI agencies that want an FDO working in their business. That can include internal AI-native operations, customer onboarding, agent-ready workspaces, and client delivery. Agree responsibilities, access, communication, review, and support scope before the engagement."
+    "q": "Can an FDO work inside an AI SaaS company or agency?",
+    "a": "Yes. An FDO can work with an AI SaaS company or agency to build an internal research workflow, support client delivery, or improve research and reporting operations. Responsibilities, source access, communication, review, and support scope are agreed before the engagement."
   },
   {
-    "q": "How do you measure Time-to-Value (TTV) from AI?",
-    "a": "Time-to-Value (TTV) measures how long it takes to reach an agreed business outcome. For an initial deployment, we measure time to first verified value: elapsed time from the agreed engagement kickoff to the first result verified by the workflow owner. Define the milestone, baseline, quality standard, and cost limits before building. For example, a real client report is accepted and used, meets the standard, and demonstrates less preparation and review effort than comparable baseline work. Keep access delays and unfinished work visible; a demo or connected tool alone is not proof of value."
+    "q": "How do you measure Time-to-Value (TTV)?",
+    "a": "For an initial research system, TTV is the elapsed time from agreed kickoff to the first real brief or insight accepted and used by its owner. Define the question, baseline, source and quality standard, review effort, and cost limit before building. A demo, connected tool, or fast draft alone is not proof of value."
   },
   {
     "q": "Do you guarantee a fixed Time-to-Value (TTV)?",
-    "a": "No. The focus is a clear path to measurable value, not a guaranteed number of days or percentage improvement. Timing depends on the workflow, data, access, decisions, and adoption. Track quality, total cost, review and rework alongside the first milestone, then check whether the team can repeat the result. Exploring the free sample workspace is not the same as reaching value in a live business workflow."
+    "a": "No. Timing depends on source access, the research method, decisions, and adoption. Track quality, cost, review effort, and rework alongside the first accepted brief, then test whether the team can repeat the result. Joining the free community is a starting point, not proof of value in a live workflow."
   }
 ]

@@ -3,17 +3,17 @@ const COMPARISON_ROWS = [
   {
     "aspect": "Company knowledge",
     "others": "Context pasted into each conversation",
-    "us": "A company brain for methods, decisions, standards, and memory"
+    "us": "Approved sources, research methods, definitions, and prior work"
   },
   {
     "aspect": "Research",
     "others": "Search and assembly repeated for each brief",
-    "us": "Reusable agent skills and research steps, with sources"
+    "us": "Repeatable source finding, evidence extraction, and brief drafting"
   },
   {
     "aspect": "Reports and dashboards",
     "others": "Manual updates assembled across tools",
-    "us": "Data analyst tasks using your data, metric definitions, and reporting structure"
+    "us": "Briefs, reports, and dashboards grounded in your data and definitions"
   },
   {
     "aspect": "Tool access",
@@ -23,7 +23,7 @@ const COMPARISON_ROWS = [
   {
     "aspect": "Review",
     "others": "An output that the user must check without a defined path",
-    "us": "Sourced claims, a review queue, and human responsibility"
+    "us": "Claim-level source context, visible gaps, and a named expert reviewer"
   },
   {
     "aspect": "Client work",
@@ -41,10 +41,10 @@ export function DifferentiationSection() {
             What makes the difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Build for a result your team can use and repeat.
+            Fast drafts are easy. Repeatable, reviewable research is the advantage.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Your first useful result needs the right context, bounded tools, repeatable instructions, and a person responsible for acceptance. An FDO brings those pieces together. Measure Time-to-Value (TTV) alongside quality, total cost, and review effort—then improve the workflow before expanding it.
+            An FDO brings together your firm’s knowledge, approved sources, agent instructions, and expert review. The first milestone is a real brief the owner accepts. Track Time-to-Value (TTV) alongside quality, cost, and review effort; then improve the method before expanding it.
           </p>
         </div>
 
@@ -59,8 +59,8 @@ export function DifferentiationSection() {
         {/* Bottom callout */}
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm font-semibold text-foreground">Get Free AI-Native Workspace</p>
-            <p className="text-sm text-muted-foreground mt-1">Start with the free Forward Deployed Operator workspace: business knowledge, agent tasks, reviewed outputs, a sample workflow, and a setup guide.</p>
+            <p className="text-sm font-semibold text-foreground">Get Free Agentic Research OS</p>
+            <p className="text-sm text-muted-foreground mt-1">Join the free Forward Deployed Operator community on Whop to access the research system, sample workflow, and setup guide. Live connections require configuration.</p>
           </div>
           <a
             href={SITE_CTA_URL} data-cta="primary"
@@ -68,7 +68,7 @@ export function DifferentiationSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-            Get Free AI-Native Workspace
+            Get Free Agentic Research OS
           </a>
         </div>
       </div>
