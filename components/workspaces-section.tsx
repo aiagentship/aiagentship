@@ -2,23 +2,23 @@ import { SITE_CTA_URL } from '@/lib/site-content'
 const WORKSPACE_FEATURES = [
   {
     "title": "Sources and firm knowledge",
-    "description": "Organize approved documents, definitions, decisions, and prior work so the research method has durable context.",
+    "description": "Keep approved documents, links, definitions, and prior briefs together.",
     "metric": "Knowledge and shared context"
   },
   {
     "title": "Research tasks and methods",
-    "description": "Give agents defined questions, sources, extraction steps, brief formats, and handoffs your team can reuse.",
+    "description": "Give agents clear questions, evidence steps, and brief formats.",
     "metric": "Instructions and reusable methods"
   },
   {
     "title": "Connected data and tools",
-    "description": "Use configuration guides to connect approved tools through MCP and APIs. Guided support helps you review the setup; custom implementation is scoped separately.",
+    "description": "Connect the approved sources and tools your workflow needs. Live connections require configuration.",
     "metric": "Sources and permitted tool access"
   },
   {
-    "title": "Expert review and corrections",
-    "description": "Keep evidence beside material claims, route drafts to an owner, and record gaps, corrections, and exceptions.",
-    "metric": "Traceability and human judgment"
+    "title": "Briefs and feedback",
+    "description": "Keep source references and team feedback with each draft.",
+    "metric": "Sources and team input"
   }
 ]
 
@@ -41,10 +41,10 @@ export function WorkspacesSection() {
               Inside the research OS
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Keep the question, evidence, draft, and decision together.
+              Keep sources, tasks, evidence, and briefs together.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Keep sources, research tasks, draft briefs, and expert review in one visible process. Access the Agentic Research OS through the free Forward Deployed Operator community, then choose a recurring question to answer. Your FDO configures the method, approved sources, agents, and review around that question. Time-to-Value (TTV) stays focused on the first accepted insight; live connections require configuration.
+              The Agentic Research OS in the free Whop community gives your team a place to organize sources, agent tasks, drafts, and feedback. Sample data is included; live source connections require configuration.
             </p>
           </div>
 

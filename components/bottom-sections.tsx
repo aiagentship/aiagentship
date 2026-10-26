@@ -2,9 +2,9 @@ export { GlassFaq as FAQSection } from "./glass-faq"
 
 const INSIGHTS = [
   {
-    category: "Intelligent Systems",
+    category: "Agentic research systems",
     title: "Why Better AI Needs Better Company Knowledge",
-    excerpt: "Useful Intelligent Systems combine model capability with company knowledge, trusted data, connected tools, and human review.",
+    excerpt: "Useful agentic research systems combine company knowledge, trusted sources, connected tools, and human judgment.",
     readTime: "6 min read",
     date: "May 2025",
   },
@@ -31,14 +31,14 @@ const INSIGHTS = [
   },
   {
     category: "Tools & Knowledge",
-    title: "Connecting Intelligent Systems to Your Tools",
+    title: "Connecting Agentic Research Systems to Your Tools",
     excerpt: "MCP connects agents to approved tools and sources so dashboards, research, and reporting can use the context your firm already has.",
     readTime: "9 min read",
     date: "Mar 2025",
   },
   {
     category: "Human-Agent Systems",
-    title: "Turning Expertise into Intelligent Systems",
+    title: "Turning Expertise into Agentic Research Systems",
     excerpt: "Explore how dashboards, research workspaces, and reporting systems make firm expertise easier to apply in daily work.",
     readTime: "12 min read",
     date: "Mar 2025",
@@ -117,7 +117,7 @@ export function InsightsSection() {
           <div className="max-w-xl">
             <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">Insights</p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-              Building Intelligent Systems from Firm Expertise
+              Building Agentic Research Systems from Firm Expertise
             </h2>
           </div>
         </div>

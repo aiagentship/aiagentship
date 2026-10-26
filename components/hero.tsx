@@ -12,7 +12,7 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Agentic research systems · Forward-Deployed Operators</div>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Agentic research systems</div>
           <h1 className="hero-title">{SITE_HEADLINE}</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
             {SITE_SUBHEADLINE}
@@ -23,7 +23,7 @@ export function Hero() {
             </a>
             <a href="#consulting" className="glass-button">Discuss a Research System</a>
           </div>
-          <p className="text-sm text-muted-foreground">Join the free Forward Deployed Operator community on Whop to access the research system. Connect your own sources and agents when you are ready.</p>
+          <p className="text-sm text-muted-foreground">Join the free Whop community to access the Agentic Research OS. Connect your sources and agents when you are ready.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
             {[{ icon: Database, name: 'Sources', detail: 'Firm knowledge + data' }, { icon: Search, name: 'Research', detail: 'Evidence gathering' }, { icon: FileText, name: 'Briefs', detail: 'Expert review' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">
@@ -41,7 +41,7 @@ export function Hero() {
             <span className="glass-chip whitespace-nowrap">Sample data</span>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:gap-3 py-5">
-            {[{ label: 'Source set', value: '01', note: 'Approved' }, { label: 'Evidence log', value: '02', note: 'Traceable' }, { label: 'Brief', value: '03', note: 'Expert review' }].map(metric => (
+            {[{ label: 'Source set', value: '01', note: 'Approved' }, { label: 'Evidence log', value: '02', note: 'Traceable' }, { label: 'Brief', value: '03', note: 'For review' }].map(metric => (
               <div key={metric.label} className="glass-inset p-3 sm:p-4">
                 <p className="text-[10px] sm:text-[11px] leading-snug text-muted-foreground min-h-7">{metric.label}</p>
                 <p className="text-2xl sm:text-3xl font-semibold tracking-tight mt-2">{metric.value}</p>
@@ -60,14 +60,14 @@ export function Hero() {
             <div className="flex justify-between dashboard-caption"><span>Scope</span><span>Find</span><span>Read</span><span>Check</span><span>Draft</span><span>Review</span></div>
           </div>
           <div className="pt-5">
-            <p className="text-sm font-semibold mb-3">Agent task queue</p>
+            <p className="text-sm font-semibold mb-3">Agent task queue · Sample data</p>
             <table className="w-full text-left text-[11px] sm:text-xs">
               <caption className="sr-only">Sample research queue with source counts and review states</caption>
               <thead className="text-muted-foreground"><tr><th className="pb-2 font-normal">Brief</th><th className="pb-2 font-normal text-center">Sources</th><th className="pb-2 font-normal text-right">Review</th></tr></thead>
               <tbody>{sampleResearch.map(row => <tr key={row.name} className="border-t border-hairline"><td className="py-3 pr-2 font-medium">{row.name}</td><td className="text-center">{row.sources}</td><td className="text-right"><span className="dashboard-status">{row.status}</span></td></tr>)}</tbody>
             </table>
           </div>
-          <p className="dashboard-caption pt-3 border-t border-hairline">Illustration with sample data. Agents prepare evidence and drafts; experts review conclusions. Corrections inform tested improvements.</p>
+          <p className="dashboard-caption pt-3 border-t border-hairline">Illustration with sample data. Drafts include source context and open questions.</p>
         </div>
       </div>
     </section>

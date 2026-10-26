@@ -1,5 +1,5 @@
 const TRUST_ITEMS = [
-  "Intelligent Systems",
+  "Agentic research systems",
   "Human-Agent Teams",
   "Decision Rights",
   "Workflow Design",
@@ -9,7 +9,7 @@ const TRUST_ITEMS = [
   "Agent Team Topology",
   "Shared Context",
   "Organizational Memory",
-  "Intelligent Systems",
+  "Agentic research systems",
   "Human-Agent Teams",
   "Decision Rights",
   "Workflow Design",

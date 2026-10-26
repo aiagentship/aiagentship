@@ -2,7 +2,7 @@ import { ContentShell } from '@/components/content-shell'
 import { PublicSearch } from '@/components/public-search'
 import { searchPublicContent } from '@/lib/webmcp-tools'
 import { metadataForPage } from '@/lib/seo'
-export const metadata = { ...metadataForPage('Search Guides & Answers | AI Agentship', 'Search public FDO guides, questions, plans, and services.', '/search'), robots: { index: false, follow: true } }
+export const metadata = { ...metadataForPage('Search Guides & Answers | AI Agentship', 'Search public research guides, questions, plans, and services.', '/search'), robots: { index: false, follow: true } }
 export default async function Search({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const params = await searchParams
   const query = typeof params.q === 'string' ? params.q.trim() : ''

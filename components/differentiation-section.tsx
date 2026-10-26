@@ -41,16 +41,16 @@ export function DifferentiationSection() {
             What makes the difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Fast drafts are easy. Repeatable, reviewable research is the advantage.
+            Sourced research people can inspect and reuse.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            An FDO brings together your firm’s knowledge, approved sources, agent instructions, and expert review. The first milestone is a real brief the owner accepts. Track Time-to-Value (TTV) alongside quality, cost, and review effort; then improve the method before expanding it.
+            Approved sources, clear methods, focused agent tasks, and visible evidence help teams check each brief and improve the workflow.
           </p>
         </div>
 
         <div className="glass-panel glass-table-scroll" role="region" aria-label="Compare system approaches" tabIndex={0}>
           <table className="glass-table">
-            <caption className="sr-only">How AI Agentship approaches Intelligent Systems</caption>
+            <caption className="sr-only">How AI Agentship builds agentic research systems</caption>
             <thead><tr><th scope="col">Aspect</th><th scope="col">Typical approach</th><th scope="col">AI Agentship</th></tr></thead>
             <tbody>{COMPARISON_ROWS.map(row => <tr key={row.aspect}><th scope="row">{row.aspect}</th><td className="text-muted-foreground">{row.others}</td><td>{row.us}</td></tr>)}</tbody>
           </table>
@@ -60,7 +60,7 @@ export function DifferentiationSection() {
         <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>
             <p className="text-sm font-semibold text-foreground">Get Free Agentic Research OS</p>
-            <p className="text-sm text-muted-foreground mt-1">Join the free Forward Deployed Operator community on Whop to access the research system, sample workflow, and setup guide. Live connections require configuration.</p>
+            <p className="text-sm text-muted-foreground mt-1">Join the free Whop community to access the Agentic Research OS, sample workflow, and setup guide. Live connections require configuration.</p>
           </div>
           <a
             href={SITE_CTA_URL} data-cta="primary"

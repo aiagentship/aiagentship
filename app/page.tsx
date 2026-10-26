@@ -10,6 +10,7 @@ import { PricingSection } from "@/components/pricing-section"
 import { WorkspacesSection } from "@/components/workspaces-section"
 import { EcosystemSection } from "@/components/ecosystem-section"
 import { ProcessSection } from "@/components/process-section"
+import { WhereItRunsSection, ResearchExamplesSection } from "@/components/research-context-sections"
 import { DifferentiationSection } from "@/components/differentiation-section"
 import { GlassFaq as FAQSection } from "@/components/glass-faq"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
@@ -32,6 +33,8 @@ export default function Home() {
       <PricingSection />
       <WorkspacesSection />
       <ProcessSection />
+      <WhereItRunsSection />
+      <ResearchExamplesSection />
       <DifferentiationSection />
       <EcosystemSection />
       <FAQSection />

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_TTV, SITE_FOUNDER } from './site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_FOUNDER } from './site-content'
 import { SERVICES } from './services'
 import { SITE_GUIDES } from './site-guides'
 import { SITE_ACTIONS, SITE_SECTIONS, absoluteUrl, publicPlans } from './site-discovery'
@@ -17,14 +17,14 @@ const sectionSchema = { type: 'object', properties: { section: { type: 'string',
 const actionSchema = { type: 'object', properties: { action: { type: 'string', enum: actions, description: 'The approved workspace, Pro, support, consultation, implementation, or partnership action.' } }, required: ['action'], additionalProperties: false }
 const descriptor = (name: string, description: string, inputSchema: Record<string, unknown> = empty, readOnlyHint = true) => ({ name, description, inputSchema, annotations: { readOnlyHint, destructiveHint: false, openWorldHint: false } })
 export const TOOL_DESCRIPTORS = [
-  descriptor('get-site-overview', 'Read AI Agentship identity, agentic research systems, Forward-Deployed Operator approach, Time-to-Value (TTV), plans, and approved destinations.'),
+  descriptor('get-site-overview', 'Read AI Agentship identity, agentic research systems, methods, plans, and approved destinations.'),
   descriptor('get-service-cards', 'Read service descriptions, optionally filtered by words in a query.', optionalQuery),
   descriptor('find-site-section', 'Return the URL of a listed public page or homepage section without navigating.', sectionSchema),
-  descriptor('reveal-free-fdo-workspace', 'Reveal the free Forward Deployed Operator community CTA for Agentic Research OS access and return its Whop URL. Does not enroll or book anything.', empty, false),
+  descriptor('reveal-free-fdo-workspace', 'Reveal the free Whop community CTA for Agentic Research OS access and return its Whop URL. Does not enroll or book anything.', empty, false),
   descriptor('show-organization-faq', 'Navigate to the visible FAQ and return its public questions and answers.', empty, false),
   descriptor('reveal-implementation-support', 'Reveal paid implementation support ($500/month) and return its Whop URL. Does not subscribe or book anything.', empty, false),
-  descriptor('get-plans', 'Compare the free Forward Deployed Operator community offer with Agentic Research OS access, $230 one-time Pro, and $500/month implementation support.'),
-  descriptor('get-faqs', 'Read public FDO and implementation questions and answers, optionally filtered.', optionalQuery),
+  descriptor('get-plans', 'Compare free community access, $230 one-time Pro, and $500/month implementation support.'),
+  descriptor('get-faqs', 'Read public research system and implementation questions and answers, optionally filtered.', optionalQuery),
   descriptor('search-site', 'Search public guides, FAQs, plans, and service descriptions. Returns excerpts and source URLs.', requiredQuery),
   descriptor('navigate-site', 'Navigate the human page to a listed section, guides, or agent access page and focus the destination.', sectionSchema, false),
   descriptor('get-next-step', 'Return an approved CTA label and destination. External enrollment or booking is completed on the destination service.', actionSchema),
@@ -84,7 +84,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     return { ...actionInfo(action), revealed: true, clicked: false }
   }
   const handlers: Record<string, (input: Input) => Record<string, unknown> | Promise<Record<string, unknown>>> = {
-    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Forward-Deployed Operators building agentic research systems for firms that sell expertise', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, timeToValue: SITE_TTV, founder: SITE_FOUNDER, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt') } }),
+    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Operators build agentic research systems for firms that sell expertise', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, founder: SITE_FOUNDER, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt') } }),
     'get-service-cards': ({ query }) => { const cards = serviceResults(query as string); return { cards, count: cards.length, bookingUrl: SITE_CTA_URL } },
     'find-site-section': ({ section }) => ({ section, url: absoluteUrl(SITE_SECTIONS[section as keyof typeof SITE_SECTIONS].path) }),
     'reveal-free-fdo-workspace': () => activate('workspace'),

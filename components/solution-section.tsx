@@ -1,26 +1,26 @@
 import Link from 'next/link'
 import { SITE_CTA_URL, SITE_SOLUTION } from '@/lib/site-content'
 const INTEGRATIONS = [
-  "Opus", "GPT", "Gemini", "Your model",
-  "Company brain", "MCP tools", "Skills", "Evals",
+  "AI models", "Company sources", "Approved tools", "Research methods",
+  "Source links", "Brief formats", "Access rules", "Quality checks",
 ]
 
 const CAPABILITIES = [
   {
-    "title": "METHOD → Your firm's research standard",
-    "description": "Capture the questions, source hierarchy, definitions, and examples your experts use. Give each new brief the right context without starting from a blank prompt."
+    "title": "METHOD → Your research standard",
+    "description": "Capture the questions, source preferences, definitions, and examples your team uses. Give each brief the right context."
   },
   {
-    "title": "SOURCES → Approved knowledge and data",
-    "description": "Connect the internal documents, data, and external sources the question needs through bounded tools. Keep source dates, access, and provenance visible."
+    "title": "SOURCES → Approved information",
+    "description": "Connect the internal documents, data, and external sources each question needs. Keep source dates and access clear."
   },
   {
-    "title": "AGENTS → Research tasks with clear handoffs",
-    "description": "Assign source finding, evidence extraction, comparison, and drafting where agents help. Use a simpler workflow when the question does not need multiple agents."
+    "title": "AGENTS → Focused research tasks",
+    "description": "Assign source finding, evidence extraction, comparison, and drafting. Use multiple agents only when the research needs them."
   },
   {
-    "title": "REVIEW → Evidence before conclusions",
-    "description": "Give experts the sources, gaps, and claims to check. Test representative questions and measure TTV to the first accepted insight alongside quality, cost, and review effort."
+    "title": "REVIEW → Evidence beside the brief",
+    "description": "Keep source references, gaps, and conflicting findings with the draft so the right person knows what needs a decision."
   }
 ]
 
@@ -77,7 +77,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Intelligent System Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">Agentic Research System Architecture</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -88,8 +88,8 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-2xl px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
-                  Research OS
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Sources · Methods · Agents · Review · Evals</div>
+                  Agentic Research System
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Sources · Method · Agents · Briefs · Review</div>
                 </div>
 
                 {/* Connector lines */}
