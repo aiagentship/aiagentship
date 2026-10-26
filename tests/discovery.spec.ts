@@ -17,7 +17,7 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
   expect(agents).toContain('WebMCP')
   expect(agents).toContain('navigate-site')
   const full = await (await page.request.get('/llms-full.txt')).text()
-  expect(full).toContain('Forward Deployed Operator Pro')
+  expect(full).toContain('FDO Pro')
   expect(full).toContain('$230')
   const index = await (await page.request.get('/ai-index.json')).json()
   expect(index.pages.length).toBeGreaterThan(4)
@@ -137,7 +137,7 @@ test('human navigation and answer content work without JavaScript', async ({ bro
   await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort())
   await page.goto('/guides/agent-ready-workspace')
   await expect(page.locator('h1')).toHaveText('What makes a workspace ready for AI agents?')
-  await expect(page.getByRole('link', { name: 'Get Free AI-Native Workspace', exact: true }).first()).toHaveAttribute('href', 'https://whop.com/ai-agentship-com/forward-deployed-operator/')
+  await expect(page.getByRole('link', { name: 'Get Free Agentic Research OS', exact: true }).first()).toHaveAttribute('href', 'https://whop.com/ai-agentship-com/forward-deployed-operator/')
   const html = await page.request.get('/', { headers: { Accept: 'text/html, text/markdown;q=0' } })
   expect(html.headers()['content-type']).toContain('text/html')
   expect(html.headers().vary).toContain('Accept')
@@ -153,15 +153,16 @@ test('human navigation and answer content work without JavaScript', async ({ bro
 
 test('repeatable discovery audit validates the production server', async ({}, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop')
-  const output = execFileSync(process.execPath, ['scripts/check-discovery.mjs', '--base-url', 'http://127.0.0.1:3111'], { encoding: 'utf8', timeout: 60000 })
+  const output = execFileSync(process.execPath, ['scripts/check-discovery.mjs', '--base-url', 'http://127.0.0.1:3100'], { encoding: 'utf8', timeout: 60000 })
   expect(output).toMatch(/Discovery audit passed: \d+ canonical pages, 12 tool descriptors/)
 })
 
-test('TTV guide publishes a worked example, source evidence, and matching article metadata', async ({ page }) => {
+test('TTV guide explains acceptance and separate use without invented outcomes or timeframes', async ({ page }) => {
   const response = await page.goto('/guides/time-to-value')
   expect(response?.status()).toBe(200)
   await expect(page.locator('h1')).toHaveText('Time-to-Value (TTV): definition, formula, and AI examples')
-  await expect(page.locator('#worked-example')).toContainText('6 calendar days')
+  await expect(page.locator('#worked-example')).toContainText('The team records later actual use separately')
+  await expect(page.locator('#worked-example')).not.toContainText('calendar days')
   await expect(page.getByRole('heading', { name: 'Sources and further reading', exact: true })).toBeVisible()
   await expect(page.locator('a[href="https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/"]')).toBeVisible()
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())
@@ -170,7 +171,8 @@ test('TTV guide publishes a worked example, source evidence, and matching articl
   expect(article.citation).toContain('https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/')
   const markdown = await page.request.get('/guides/time-to-value', { headers: { Accept: 'text/markdown' } })
   const body = await markdown.text()
-  expect(body).toContain('6 calendar days')
+  expect(body).toContain('The team records later actual use separately')
+  expect(body).not.toContain('6 calendar days')
   expect(body).toContain('https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/')
   await expect(page.locator('aside a[href="/guides/ai-implementation-roadmap"]')).toBeVisible()
 })

@@ -29,12 +29,12 @@ export default function Home() {
       <SolutionSection />
       <AudienceSection />
       <AboutSection />
+      <ResearchExamplesSection />
       <DepartmentsSection />
       <PricingSection />
       <WorkspacesSection />
       <ProcessSection />
       <WhereItRunsSection />
-      <ResearchExamplesSection />
       <DifferentiationSection />
       <EcosystemSection />
       <FAQSection />

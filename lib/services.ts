@@ -40,8 +40,8 @@ export const SERVICES = [
     "category": "Reporting"
   },
   {
-    "title": "Intelligent System Setup",
-    "description": "Build the instructions, tools, interface, and review around one business workflow and an agreed first-value milestone.",
+    "title": "Agentic Research System Setup",
+    "description": "Scope research instructions, approved sources, agent tasks, and review around one recurring business question.",
     "outcomes": [
       "A scoped working system",
       "Role and permission mapping",

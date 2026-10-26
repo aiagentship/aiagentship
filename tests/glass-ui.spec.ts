@@ -12,7 +12,13 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('dashboard, CTA destinations and responsive surfaces', async ({ page }, testInfo) => {
-  await expect(page.getByText('Sample data', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Illustrative workflow · Sample data').first()).toBeVisible()
+  await expect(page.locator('#workspaces')).toContainText('Research Requests')
+  await expect(page.locator('#workspaces')).toContainText('Evidence Records')
+  await expect(page.locator('#workspaces')).toContainText('Briefs Awaiting Review')
+  await expect(page.locator('#workspaces')).toContainText('Scoped')
+  await expect(page.locator('#workspaces')).not.toContainText('AI Active')
+  await expect(page.locator('#workspaces')).not.toContainText('Automated')
   const ctas = page.locator('a[data-cta="primary"]')
   expect(await ctas.count()).toBeGreaterThan(5)
   for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', ctaUrl)
@@ -33,8 +39,8 @@ test('dashboard, CTA destinations and responsive surfaces', async ({ page }, tes
 
 test('FAQ is keyboard accessible and allows only one open answer', async ({ page }) => {
   await expect(page.locator('#faq [data-slot="accordion-item"]')).toHaveCount(13)
-  const first = page.getByRole('button', { name: 'What is a Forward-Deployed Operator (FDO)?', exact: true })
-  const second = page.getByRole('button', { name: 'Who is the Forward Deployed Operator workspace for?', exact: true })
+  const first = page.getByRole('button', { name: 'What does the operator do?', exact: true })
+  const second = page.getByRole('button', { name: 'What is an agentic research system?', exact: true })
   await first.focus()
   await page.keyboard.press('Enter')
   await expect(first).toHaveAttribute('aria-expanded', 'true')
@@ -66,27 +72,23 @@ test('liquid interactions reset and respect motion preferences', async ({ page }
   }
 })
 
-test('FDO plans and subscription actions link to the supplied Whop products', async ({ page }) => {
+test('research offers keep their current checkout destinations, prices, and terms', async ({ page }) => {
   const pro = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
   const support = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
-  await expect(page.locator('[data-package="lite"] h3')).toHaveText('Forward Deployed Operator')
+  await expect(page.locator('[data-package="lite"] h3')).toHaveText('Agentic Research OS')
   await expect(page.locator('[data-package="lite"] a')).toHaveAttribute('href', ctaUrl)
   await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('href', pro)
-  await expect(page.locator('[data-package="pro"] h3')).toHaveText('Forward Deployed Operator Pro')
+  await expect(page.locator('[data-package="pro"] h3')).toHaveText('FDO Pro')
   await expect(page.locator('[data-package="pro"]')).toContainText('$230')
   await expect(page.locator('[data-package="pro"]')).toContainText('one-time')
-  await expect(page.locator('[data-package="pro"] a')).toHaveText('Get the FDO pro')
-  expect(await page.content()).not.toContain('See Whop')
+  await expect(page.locator('[data-package="pro"] a')).toHaveText('Get FDO Pro')
   await expect(page.locator('[data-package="max"] a')).toHaveAttribute('href', support)
-  await expect(page.locator('#max-call a')).toHaveAttribute('href', support)
-  await expect(page.locator('#max-call a')).toHaveText('Subscribe to AI implementation support')
-  await expect(page.locator('#pro-enquiry a')).toHaveText('Need full custom implementation?')
-  await expect(page.locator('#pro-enquiry a')).toHaveAttribute('href', 'https://calendly.com/chat-aiagentship/30min')
-  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveText('Get Free AI-Native Workspace')
-  await expect(page.locator('#audience')).toContainText('AI-native Companies')
-  await expect(page.locator('#audience')).toContainText('AI-Native Agencies')
-  await expect(page.locator('#audience')).toContainText('AI-Native Professional Firms')
-  await expect(page.locator('#departments h2')).toHaveText('Bring AI agents into your systems.')
+  await expect(page.locator('[data-package="max"]')).toContainText('$500')
+  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveText('Get Free Agentic Research OS')
+  await expect(page.locator('#audience')).toContainText('Consultancies and advisory firms')
+  await expect(page.locator('#audience')).toContainText('Agencies and research teams')
+  await expect(page.locator('#audience')).toContainText('Professional services firms')
+  await expect(page.locator('#departments h2')).toHaveText('Different teams ask different research questions.')
   const guide = await page.request.get('/llms.txt')
   const agents = await page.request.get('/agents.txt')
   expect(await agents.text()).toContain('WebMCP')
@@ -94,27 +96,29 @@ test('FDO plans and subscription actions link to the supplied Whop products', as
   expect(await page.content()).not.toContain('Free FDO Systems Pack')
 })
 
-test('founder and operator hero, metadata, and FAQ schema agree', async ({ page }) => {
-  const title = 'AI-Native Workspace for Human + AI Teams | AI Agentship'
-  const description = 'Build your human + AI workspace. Forward-Deployed Operators connect knowledge, tools, and review around Time-to-Value (TTV). Start free.'
-  await expect(page.locator('h1')).toHaveText('Build the workspace for your (Human + AI) team')
+test('founder and operator copy, metadata, and FAQ schema agree', async ({ page }) => {
+  const title = 'Agentic Research Systems for Expertise-Led Firms | AI Agentship'
+  const description = 'AI Agentship builds agentic research systems for firms that sell expertise. Agents find sources, extract evidence, and draft briefs for expert review.'
+  await expect(page.locator('h1')).toHaveText('Turn recurring questions into research your experts can stand behind.')
   await expect(page).toHaveTitle(title)
   await expect(page.locator('.hero-section a')).toHaveCount(2)
-  await expect(page.locator('.hero-section a[href="#pricing"]')).toBeVisible()
-  await expect(page.locator('.hero-section')).toContainText('Become a Forward-Deployed Operator: the person who builds and runs AI-native operations.')
-  await expect(page.locator('.hero-section')).toContainText('Explore a Notion workspace, sample workflow, and setup guide. See how the pieces fit together before configuring your own tools and data.')
+  await expect(page.locator('.hero-section a[href="#consulting"]')).toHaveText('Discuss a Research System')
+  await expect(page.locator('#operator')).toContainText('Forward-Deployed Operator')
+  await expect(page.locator('#operator')).toContainText('At AI Agentship, a Forward-Deployed Operator works alongside your team to build and operate an agentic research system')
+  await expect(page.locator('#about')).toContainText('Founder · Forward-Deployed Operator')
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) await expect(page.locator(selector)).toHaveAttribute('content', description)
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute('content', title)
-  await expect(page.locator('#operator h2')).toHaveText('Shorten Time-to-Value (TTV) with a Forward-Deployed Operator.')
-  await expect(page.locator('#operator')).toContainText('For the first deployment, measure TTV from the agreed kickoff')
+  await expect(page.locator('#operator h2')).toHaveText('Build your research method into a system your team can run.')
+  await expect(page.locator('#process')).toContainText('Acceptance is the first milestone. Use is the next.')
+  await expect(page.locator('#process')).toContainText('Measure Time-to-Value (TTV) from the agreed kickoff to the first research output accepted by its named reviewer.')
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())
   expect(schema['@graph'].find((item: Record<string, unknown>) => item['@type'] === 'FAQPage').mainEntity).toHaveLength(13)
   expect(await page.content()).not.toMatch(/\$155\/month|\$600|\$2,500/)
   const markdown = await page.request.get('/', { headers: { Accept: 'text/markdown' } })
   const markdownBody = await markdown.text()
   expect(markdownBody).toContain('Forward-Deployed Operator')
-  expect(markdownBody).toContain('For the first deployment, measure TTV from the agreed kickoff')
-  expect(markdownBody).toContain('How do you measure Time-to-Value (TTV) from AI?')
+  expect(markdownBody).toContain('Measure Time-to-Value (TTV) from the agreed kickoff to the first research output accepted by its named reviewer.')
+  expect(markdownBody).toContain('How do you measure Time-to-Value (TTV)?')
 })
 
 test('ColdIQ is installed once in the root head on every HTML route', async ({ page }) => {
@@ -136,7 +140,6 @@ test('support pricing is consistent and documented head tracker loads once', asy
   })
   await page.reload()
   await expect(page.locator('[data-package="max"]')).toContainText('$500')
-  await expect(page.locator('#max-call')).toContainText('$500/month')
   expect(await page.content()).not.toContain('$4,000')
   await expect(page.locator('head script[data-site-tracker="leadfeeder-header"]')).toHaveCount(1)
   await expect(page.locator('footer script[data-site-tracker="leadfeeder-footer"]')).toHaveCount(0)

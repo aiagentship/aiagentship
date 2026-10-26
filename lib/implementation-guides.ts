@@ -5,29 +5,29 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
   {
     slug: 'time-to-value',
     title: 'Time-to-Value (TTV): definition, formula, and AI examples',
-    description: 'Measure Time-to-Value from kickoff to a verified AI outcome. Includes a formula, worked example, milestone brief, and quality and cost guardrails.',
-    publishedAt: '2026-10-18', updatedAt: '2026-10-18',
-    answer: 'Time-to-Value (TTV) measures the elapsed time between a defined starting event and a useful business outcome. For an initial AI deployment, AI Agentship measures from the agreed kickoff to the first result verified by the workflow owner. Define the outcome before building and track quality, cost, and review effort alongside speed.',
+    description: 'Measure Time-to-Value from kickoff to the first research output accepted by its named reviewer, then record actual use separately.',
+    publishedAt: '2026-10-18', updatedAt: '2026-10-27',
+    answer: 'Time-to-Value (TTV) measures elapsed time from the agreed kickoff to the first research output accepted by its named reviewer. Record when the team actually uses the output separately. Track quality, review effort, and total cost; acceptance alone does not prove business impact.',
     sections: [
       { id: 'metric-definition', title: 'How do you calculate Time-to-Value?', paragraphs: [
-        'TTV = verified value timestamp minus agreed start timestamp. Use calendar hours or days consistently. The start might be a customer onboarding event or an implementation kickoff; name it explicitly so people know which interval is being measured. Comparing unlike starting points can make an unchanged process appear faster.',
-        'For a first AI workflow, agree the milestone with its owner before work starts. Record the deliverable, acceptance standard, baseline, intended use, and cost boundary. A connected tool or a completed demo is a technical milestone. It becomes a value milestone only when the agreed business benefit is demonstrated.'
+        'TTV = timestamp of named reviewer acceptance minus the agreed kickoff timestamp. Use one consistent time unit. Record actual use as a separate event so acceptance is not mistaken for adoption or impact.',
+        'Before work starts, agree the output, named reviewer, acceptance standard, and relevant cost boundary. A connected tool or completed demo is not the accepted research output. Acceptance marks the first milestone; evidence of business impact requires separate evaluation.'
       ] },
       { id: 'worked-example', title: 'Worked example: the first accepted client report', paragraphs: [
-        'Illustrative example, not an AI Agentship customer result: an agency starts a reporting implementation on October 4. On October 10, the account owner accepts and uses a real client report that meets the agreed source and accuracy checks. The first-value TTV is 6 calendar days. The clock includes the time spent resolving access and reviewing the output.',
-        'Suppose a comparable report previously required four hours of preparation and review, and the new report requires two and a half hours. That single observation supports the first milestone if the quality and cost checks also pass. It does not establish a sustained saving, monthly ROI, or the capacity to serve additional clients. Check repeated reporting cycles before making those claims.'
+        'For an illustrative workflow, the team records the agreed kickoff and the timestamp when the named reviewer accepts the first research output. Their difference is the TTV measure. The team records later actual use separately. This example describes a measurement method and makes no claim about a client result or delivery time.',
+        'If the team also compares preparation and review effort with prior work, treat that as a separate measure. One accepted output or a change in recorded hours does not establish sustained savings, cash savings, return on investment, or business impact.'
       ] },
       { id: 'value-brief', title: 'A first-value brief your team can use', paragraphs: [
-        'Write these fields before configuring the agent: workflow and owner; who receives the result; start event and timestamp; current baseline; first-value event; acceptance evidence; permitted sources and tools; reviewer; cost limit; and the next scheduled use. Keep this brief beside the task and its output so a reviewer can inspect what was actually agreed.',
-        'For a research workflow, the first-value event could be a sourced brief used in a real client decision with less total research and checking effort than comparable work. For onboarding, it could be a verified client setup that enables the first agreed service activity. Choose the event that matters to that team rather than reusing a generic activation label.'
+        'Write these fields before configuring the agent: workflow and owner; agreed kickoff timestamp; acceptance standard; permitted sources and tools; named reviewer; cost boundary; acceptance timestamp; and the next scheduled use. Keep this brief beside the task and its output so a reviewer can inspect what was agreed.',
+        'For a research workflow, the TTV event is the named reviewer accepting the first research output. Record when the team uses it for a decision or deliverable separately. Do not treat acceptance or elapsed hours saved as proof of business impact or cash savings.'
       ] },
       { id: 'avoid-gaming', title: 'Keep delays, failures, and review in the measurement', paragraphs: [
         'Do not restart the main clock when data or permissions become available. Record blocked time separately so its cause can be fixed. Keep unfinished and cancelled implementations visible. A median drawn only from completed successes can look better while more customers never reach value.',
         'Compare similar workflows and report both completion time and the share reaching value within the agreed target. Alongside TTV, track material errors, review and rework hours, and total delivery cost including AI usage and allocated software. A faster result is not an improvement if it transfers more risk or unpaid correction to the team.'
       ] },
-      { id: 'fdo-role', title: 'How does an FDO work toward shorter TTV?', paragraphs: [
-        'A Forward-Deployed Operator connects business discovery with implementation and adoption. The FDO helps define the outcome, prepare context, resolve access, configure agent tasks, and make review and ownership explicit. This gives the team a practical way to address the blockers between kickoff and value.',
-        'TTV is the first milestone, not the end of operations. The team still needs a runbook, exception handling, a named maintainer, and evidence that the result can be repeated. Timing depends on scope and readiness; neither a fixed deadline nor a percentage reduction is implied.'
+      { id: 'fdo-role', title: 'How does the operator support the workflow?', paragraphs: [
+        'At AI Agentship, the operator works alongside your team to clarify scope, configure the workflow, and make review and ownership explicit. Responsibilities depend on the agreed engagement.',
+        'TTV is the first milestone, not the end of operations. The team still needs a runbook, exception handling, a named maintainer, and evidence that the result can be repeated. Timing depends on scope and readiness; no fixed deadline or percentage reduction is implied.'
       ] },
     ],
     checklist: ['Name the start event and do not reset it.', 'Agree one valuable outcome and its owner.', 'Record the baseline and acceptance evidence.', 'Include blocked time, review, rework, and total cost.', 'Keep incomplete deployments visible.', 'Verify repeated use after the first milestone.'],
@@ -98,7 +98,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
     slug: 'ai-workflow-automation',
     title: 'AI workflow automation: build a useful agentic workflow',
     description: 'Choose between rules and AI agents, map a workflow, set tool permissions, test failure paths, and measure Time-to-Value with human review.',
-    publishedAt: '2026-10-18', updatedAt: '2026-10-18',
+    publishedAt: '2026-10-18', updatedAt: '2026-10-27',
     answer: 'AI workflow automation uses models for tasks such as interpreting information, extracting fields, or drafting within a business process. An agentic workflow can also choose steps or tools within defined boundaries. Use deterministic automation for predictable rules and calculations, and retain explicit ownership, review, and exception handling around AI decisions.',
     sections: [
       { id: 'rules-or-agents', title: 'When should you use rules, AI, or an agent?', paragraphs: [
@@ -115,7 +115,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
       ] },
       { id: 'test-and-measure', title: 'Test accepted work, not just successful tool calls', paragraphs: [
         'Test a normal case, incomplete input, conflicting evidence, access denial, and a rejected draft. Inspect the final artifact and action record. A successful API response only confirms a technical step; it does not establish that the team received a useful result.',
-        'An FDO uses Time-to-Value (TTV) to connect the implementation to its first verified business outcome. Track total delivery cost and human review effort as well. Retest after changing the model, knowledge, tools, or instructions, and expand only when repeated work meets the standard.'
+        'Measure Time-to-Value (TTV) from agreed kickoff to the first research output accepted by its named reviewer, and record actual use separately. Track total cost and human review effort as well. Retest after changing the model, knowledge, tools, or instructions, and expand only when repeated work meets the standard.'
       ] },
     ],
     checklist: ['Choose rules for predictable behavior.', 'Define the workflow record and acceptance owner.', 'Give agents only the tools the task needs.', 'Set retry and exception boundaries.', 'Test incomplete inputs and rejected outputs.', 'Verify business value and repeated use.'],
@@ -126,7 +126,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
     slug: 'ai-reporting',
     title: 'AI reporting for agencies: automate preparation, keep review',
     description: 'Build a client-reporting workflow with trusted data, metric definitions, agent drafts, human approval, and a measurable first-value milestone.',
-    publishedAt: '2026-10-18', updatedAt: '2026-10-18',
+    publishedAt: '2026-10-18', updatedAt: '2026-10-27',
     answer: 'AI reporting combines reliable data preparation with model-assisted summaries, explanations, and report drafts. For agencies and professional firms, a useful system keeps metric definitions, sources, client context, and human approval together. The goal is an accepted report that supports client work, not simply a document generated faster.',
     sections: [
       { id: 'define-report', title: 'Define the report the client actually needs', paragraphs: [
@@ -142,8 +142,8 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
         'A suggested output record includes draft link, source references, unresolved questions, review state, reviewer, acceptance timestamp, and delivery approval. A completed draft does not automatically authorize a client email or an update to a business record.'
       ] },
       { id: 'reporting-ttv', title: 'Measure the first useful report and subsequent cycles', paragraphs: [
-        'Agree a first-value milestone before implementation: a real report is accepted and used, meets its standard, and demonstrates the intended benefit against comparable baseline work. Measure Time-to-Value from the agreed kickoff to that verified event. A sample dashboard or fabricated dataset is useful for testing but does not satisfy a live reporting milestone.',
-        'For subsequent cycles, compare preparation, review and rework, turnaround, and total cost per accepted report. Include connector costs, model usage, and human effort. A faster draft that increases checking time may not improve delivery economics. Use representative reporting periods before claiming a sustained improvement.'
+        'Agree an acceptance standard and named reviewer before implementation. Measure Time-to-Value from the agreed kickoff to the first real report accepted by that reviewer. Record whether and when the team uses it separately. A sample dashboard or fabricated dataset does not satisfy a live reporting milestone.',
+        'For subsequent cycles, compare preparation, review and rework, turnaround, and total cost per accepted report. Include connector costs, model usage, and human effort. Acceptance does not prove business impact; time saved does not automatically mean cash saved. Assess business outcomes separately.'
       ] },
     ],
     checklist: ['Name the report, decision, and owner.', 'Write metric definitions and source requirements.', 'Calculate figures outside the narrative model.', 'Keep evidence and unresolved questions beside the draft.', 'Require approval before client delivery.', 'Measure first value and repeated accepted reports.'],

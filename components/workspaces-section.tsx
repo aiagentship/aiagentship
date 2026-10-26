@@ -22,12 +22,7 @@ const WORKSPACE_FEATURES = [
   }
 ]
 
-const DASHBOARD_ROWS = [
-  { label: "Client Analysis", status: "On Track", progress: 78, color: "bg-foreground/70" },
-  { label: "Research Briefs", status: "Needs Review", progress: 45, color: "bg-foreground/40" },
-  { label: "Source Collection", status: "Automated", progress: 100, color: "bg-foreground/90" },
-  { label: "Reporting Cycle", status: "AI Active", progress: 92, color: "bg-foreground/80" },
-]
+const RESEARCH_STAGES = ["Scoped", "Gathering Evidence", "Drafting", "Human Review", "Accepted"]
 
 export function WorkspacesSection() {
   return (
@@ -44,7 +39,7 @@ export function WorkspacesSection() {
               Keep sources, tasks, evidence, and briefs together.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              The Agentic Research OS in the free Whop community gives your team a place to organize sources, agent tasks, drafts, and feedback. Sample data is included; live source connections require configuration.
+              Agentic Research OS is a set of downloadable Notion resources for organizing research questions, evidence, drafts, and review. The sample workflow uses sample data; live source and agent connections require configuration.
             </p>
           </div>
 
@@ -76,20 +71,20 @@ export function WorkspacesSection() {
                   <div className="w-2 h-2 rounded-full bg-foreground/60" />
                   <span className="text-xs font-mono text-muted-foreground">OS dashboard</span>
                 </div>
-                <span className="text-xs font-mono text-muted-foreground">Sample data</span>
+                <span className="text-xs font-mono text-muted-foreground">Illustrative workflow · Sample data</span>
               </div>
 
               <div className="p-5 flex flex-col gap-4">
                 {/* Header metrics */}
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: "Active Workflows", value: "24" },
-                    { label: "AI Agents Online", value: "7" },
-                    { label: "Tasks Automated", value: "183" },
+                    { label: "Research Requests" },
+                    { label: "Evidence Records" },
+                    { label: "Briefs Awaiting Review" },
                   ].map((m) => (
                     <div key={m.label} className="glass-inset p-3 border border-hairline">
-                      <p className="text-lg font-semibold text-foreground tabular-nums">{m.value}</p>
-                      <p className="text-sm text-muted-foreground mt-0.5">{m.label}</p>
+                      <p className="text-sm font-semibold text-foreground min-h-12 flex items-center">{m.label}</p>
+                      <p className="text-xs text-muted-foreground mt-1">Illustrative</p>
                     </div>
                   ))}
                 </div>
@@ -97,32 +92,24 @@ export function WorkspacesSection() {
                 {/* Pipeline rows */}
                 <div className="flex flex-col gap-2 mt-1">
                   <p className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                    Delivery Pipelines
+                    Research Pipeline
                   </p>
-                  {DASHBOARD_ROWS.map((row, i) => (
-                    <div key={i} className="flex items-center gap-3 py-2 border-b border-hairline/50 last:border-0">
-                      <span className="text-xs text-foreground/70 w-32 flex-shrink-0">{row.label}</span>
-                      <div className="flex-1 h-1 bg-foreground/10 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${row.color} transition-all`}
-                          style={{ width: `${row.progress}%` }}
-                        />
-                      </div>
-                      <span className="text-xs font-mono text-muted-foreground flex-shrink-0 w-24 text-right">
-                        {row.status}
-                      </span>
+                  {RESEARCH_STAGES.map((stage, i) => (
+                    <div key={stage} className="flex items-center gap-3 py-2 border-b border-hairline/50 last:border-0">
+                      <span className="text-xs font-mono text-muted-foreground w-7">0{i + 1}</span>
+                      <span className="text-sm text-foreground/80">{stage}</span>
                     </div>
                   ))}
                 </div>
 
                 {/* AI activity */}
                 <div className="glass-inset border border-hairline p-3 mt-1">
-                  <p className="text-sm font-mono text-muted-foreground mb-2">Recent Agent Activity</p>
+                  <p className="text-sm font-mono text-muted-foreground mb-2">Illustrative workflow · Sample data</p>
                   <div className="flex flex-col gap-1.5">
                     {[
-                      "Collected sources for a market research brief",
-                      "Drafted weekly status report for review",
-                      "Flagged a missing source in the dashboard update",
+                      "Scope a recurring market question",
+                      "Gather and record evidence from approved sources",
+                      "Prepare a draft for named human review",
                     ].map((activity, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
                         <div className="w-1 h-1 rounded-full bg-foreground/40 mt-1.5 flex-shrink-0" />

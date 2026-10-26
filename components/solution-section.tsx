@@ -77,7 +77,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Agentic Research System Architecture</span>
+                <span className="text-xs font-mono text-muted-foreground">Agentic Research Systems</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -137,7 +137,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              One recurring question. One accepted brief. A method your team can run again.
+              One recurring question. One documented method your team can run again.
             </p>
           </div>
         </div>

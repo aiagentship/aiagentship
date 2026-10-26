@@ -10,13 +10,19 @@ export const SITE_HEADLINE = 'Turn recurring questions into research your expert
 export const SITE_SUBHEADLINE = 'AI Agentship builds agentic research systems for firms that sell expertise. Agents find the evidence and draft the brief. Your experts review and approve.'
 export const SITE_DESCRIPTION = 'AI Agentship builds agentic research systems for firms that sell expertise. Agents find sources, extract evidence, and draft briefs for expert review.'
 export const SITE_OPERATOR_COPY = {
-  eyebrow: 'The operator behind your research system',
+  eyebrow: 'Forward-Deployed Operator',
   headline: 'Build your research method into a system your team can run.',
-  introduction: 'An operator works alongside your team to turn a recurring research question into a working system. The operator connects approved sources, encodes your research method, configures agent tasks, and helps your team run and maintain the workflow.',
-  roleQuestion: 'What is a Forward-Deployed Operator?',
-  roleAnswer: 'A hands-on builder who works inside the organization with your team to configure an agentic research system. The operator maps one recurring question, connects approved sources, encodes the firm’s method, sets up agent tasks, and defines how the team maintains the workflow.',
+  introduction: 'Our approach starts with one recurring research question and the experts responsible for its answer.',
+  roleQuestion: 'Our approach',
+  roleAnswer: 'At AI Agentship, a Forward-Deployed Operator works alongside your team to build and operate an agentic research system—connecting approved sources, research methods, agent tasks, and human review.',
 } as const
-export const SITE_PROCESS_COPY = 'An operator maps the scope, sources, method, agent workflow, acceptance checks, and handoff. Time-to-Value (TTV) measures the time from agreed kickoff to a real brief accepted by its owner. Track source quality, review effort, and cost alongside elapsed time.'
+export const SITE_PROCESS_COPY = 'Acceptance is the first milestone. Use is the next. Measure Time-to-Value (TTV) from the agreed kickoff to the first research output accepted by its named reviewer. Record when the team actually uses that output separately.'
+export const SITE_MEASURES = [
+  ['Quality', 'Does the research meet the agreed standard?'],
+  ['Review effort', 'How much checking and correction does it require?'],
+  ['Total cost', 'Include human effort, AI, software, data, and retries.'],
+  ['Actual use', 'Which decision or deliverable did the research support?'],
+] as const
 export const SITE_GAP = {
   headline: 'The same research questions keep starting over.',
   description: 'Teams repeat searches, rebuild context, and reformat findings for client work and internal decisions. General-purpose AI can draft text, but it does not know which sources or methods your firm trusts.',
@@ -27,7 +33,7 @@ export const SITE_SOLUTION = {
 } as const
 export const SITE_FOUNDER = {
   name: 'Rajiv Bhusal',
-  role: 'Operator',
+  role: 'Founder · Forward-Deployed Operator',
   thesis: 'The advantage is not another AI draft. It is a system that carries your sources, methods, and judgment into recurring research.',
   thesisExplanation: 'The operator connects research methods, approved sources, and agent tasks so teams can use and maintain the system in their work.',
 } as const
@@ -57,40 +63,33 @@ export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the wor
 export const SITE_PACKAGES = [
   {
     "name": "Lite",
-    "title": "Forward Deployed Operator",
+    "title": "Agentic Research OS",
     "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
     "label": "Get Free Agentic Research OS",
     "price": "Free",
     "cadence": "",
     "badge": "Start here",
     "includes": "",
-    "description": "Join the free Forward Deployed Operator community on Whop to access the Agentic Research OS. Explore its workspace, sample workflow, and setup guide; live source and agent connections require configuration.",
+    "description": "The free Whop offer provides downloadable Notion resources for the Agentic Research OS, including a sample workflow and setup guidance. Live source and agent connections require configuration.",
     "features": [
-      "Notion workspace for sources, research tasks, and reviewed outputs",
-      "Company knowledge starter and agent-ready templates",
-      "Sample research workflow and agent instructions",
-      "Example brief and review checklist",
-      "Setup guide",
-      "Sample data; tool connections require configuration"
+      "Downloadable Notion resources",
+      "Sample workflow and setup guidance",
+      "Live source and agent connections require configuration"
     ]
   },
   {
     "name": "Pro",
-    "title": "Forward Deployed Operator Pro",
+    "title": "FDO Pro",
     "url": "https://whop.com/ai-agentship-com/forward-deployment-operator-pro/",
-    "label": "Get the FDO pro",
+    "label": "Get FDO Pro",
     "price": "$230",
     "cadence": "one-time",
     "badge": "For independent builders",
     "includes": "",
-    "description": "Build your own research workflow with reusable workspaces, agent instructions, configuration guides, and evaluation templates. You configure and test the implementation.",
+    "description": "FDO Pro adds expanded resources for a buyer to configure and test while building a research workflow. See the Whop offer for its current contents and terms.",
     "features": [
-      "Notion workspaces and workflow templates",
-      "Agent instructions and reusable skill files",
-      "Configuration guides and sample outputs",
-      "Task, evaluation, and review templates",
-      "Research, reporting, knowledge, and agent operations systems",
-      "You configure, build, and test your implementation"
+      "Expanded resources for configuring and testing a research workflow",
+      "Buyer configures and tests the implementation"
     ]
   },
   {
@@ -102,7 +101,7 @@ export const SITE_PACKAGES = [
     "cadence": "/month",
     "badge": "",
     "includes": "",
-    "description": "Get guidance while you define the first accepted research result, configure the workflow, and test it. Weekly coaching and reviews support your implementation; custom development is scoped separately.",
+    "description": "AI Implementation Support provides guidance while you implement and test your research workflow. Weekly coaching and reviews support your implementation; custom development is scoped separately.",
     "features": [
       "Weekly coaching",
       "Workflow and configuration reviews",
@@ -116,7 +115,7 @@ export const SITE_PACKAGES = [
 export const SITE_FAQS = [
   {
     q: 'What does the operator do?',
-    a: 'The operator works with your team to configure approved sources, adapt your research method, set up agent tasks, and define how the system is maintained. Responsibilities and ongoing support are agreed for each engagement.'
+    a: 'The operator works with your team to configure approved sources, adapt the research method, set up agent tasks, and define how the system is maintained. Responsibilities and ongoing operation are agreed for each engagement.'
   },
   {
     q: 'What is an agentic research system?',
@@ -128,19 +127,19 @@ export const SITE_FAQS = [
   },
   {
     q: 'How do I access the free Agentic Research OS?',
-    a: 'Join the free community on Whop through the Get Free Agentic Research OS button. It includes a Notion workspace, templates, a sample workflow, an example output, and a setup guide. Sample data is included; live sources and agents require configuration.'
+    a: 'The free Whop offer provides downloadable Notion resources for the Agentic Research OS, including a sample workflow and setup guidance. Live source and agent connections require configuration. Check the Whop offer for its current included files.'
   },
   {
-    q: 'What does Pro add?',
-    a: 'The free community gives you access to the Agentic Research OS and a sample workflow. Pro adds workspaces, workflow templates, reusable agent instructions, configuration guides, sample outputs, and evaluation templates. Pro is $230 one-time; see its Whop page for current contents and purchase terms.'
+    q: 'What does FDO Pro add?',
+    a: 'The free offer provides downloadable Notion resources. FDO Pro adds expanded resources that the buyer configures and tests. FDO Pro is $230 one-time; see its Whop page for current contents and purchase terms.'
   },
   {
     q: 'Do we need engineering skills to get started?',
-    a: 'You can join the free community and explore the sample system without engineering experience. Connecting live sources and agents may require API configuration, coding, data access, or technical assistance.'
+    a: 'You can review the downloadable Notion resources without engineering experience. Connecting live sources and agents may require API configuration, coding, data access, or technical assistance.'
   },
   {
     q: 'Are the research agents already connected to our sources?',
-    a: 'No. The free community and Pro pack provide structures, instructions, and examples. Your team or operator must configure approved sources and tool access, then test the workflow with representative questions before live use.'
+    a: 'No. Agentic Research OS and FDO Pro provide resources to configure. Your team or operator must configure approved sources and tool access, then test the workflow with representative questions before live use.'
   },
   {
     q: 'What does AI Implementation Support include?',
@@ -160,7 +159,7 @@ export const SITE_FAQS = [
   },
   {
     q: 'How do you measure Time-to-Value (TTV)?',
-    a: 'Measure the time from agreed kickoff to a real brief accepted by its owner. Agree on the question, source and quality standards, and baseline effort before building. A demo or connected tool alone is not proof that the work is useful.'
+    a: 'Measure Time-to-Value from the agreed kickoff to the first research output accepted by its named reviewer. Record when the team actually uses that output separately. Acceptance is not proof of business impact; track quality, review effort, and total cost alongside actual use. No fixed TTV is promised.'
   },
   {
     q: 'Do you promise a fixed delivery time?',

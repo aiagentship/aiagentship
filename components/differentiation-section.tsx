@@ -1,4 +1,3 @@
-import { SITE_CTA_URL } from '@/lib/site-content'
 const COMPARISON_ROWS = [
   {
     "aspect": "Company knowledge",
@@ -28,7 +27,7 @@ const COMPARISON_ROWS = [
   {
     "aspect": "Client work",
     "others": "Client context handled manually across projects",
-    "us": "Isolated client data and an action log for traceability"
+    "us": "Data boundaries and activity records specified for the agreed implementation"
   }
 ]
 
@@ -56,21 +55,6 @@ export function DifferentiationSection() {
           </table>
         </div>
 
-        {/* Bottom callout */}
-        <div className="glass-panel border border-accent/20  p-6 bg-accent/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <p className="text-sm font-semibold text-foreground">Get Free Agentic Research OS</p>
-            <p className="text-sm text-muted-foreground mt-1">Join the free Whop community to access the Agentic Research OS, sample workflow, and setup guide. Live connections require configuration.</p>
-          </div>
-          <a
-            href={SITE_CTA_URL} data-cta="primary"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-button glass-button--primary"
-          >
-            Get Free Agentic Research OS
-          </a>
-        </div>
       </div>
     </section>
   )

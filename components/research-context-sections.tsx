@@ -4,8 +4,8 @@ export function WhereItRunsSection() {
   return <section id="deployment" className="relative px-6 py-16 border-t border-hairline bg-surface/20">
     <div className="mx-auto max-w-7xl">
       <article className="glass-inset p-6 sm:p-8">
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">On your infrastructure or ours.</h2>
-        <p className="text-muted-foreground mt-3">Firms with sensitive client data can keep everything in their own environment.</p>
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Designed around your data requirements.</h2>
+        <p className="text-muted-foreground mt-3">Deployment can be designed around your infrastructure, approved sources, and access requirements. Hosting, model providers, data flows, retention, and tool permissions are agreed during scoping.</p>
       </article>
     </div>
   </section>
@@ -15,8 +15,8 @@ export function ResearchExamplesSection() {
   return <section id="examples" className="relative py-24 px-6 border-t border-hairline">
     <div className="mx-auto max-w-7xl">
       <div className="max-w-2xl mb-10">
-        <p className="section-eyebrow mb-4">Examples, not client results</p>
-        <h2>Examples of research systems</h2>
+        <p className="section-eyebrow mb-4">Illustrative workflows, not client case studies</p>
+        <h2>Start with the research your team repeats.</h2>
         <p className="text-muted-foreground mt-5">Illustrative workflows show the kind of recurring research an organization could configure.</p>
       </div>
       <div className="grid md:grid-cols-2 gap-4">
@@ -29,6 +29,7 @@ export function ResearchExamplesSection() {
           </dl>
         </article>)}
       </div>
+      <a href="#departments" className="glass-button mt-8">Explore Research Systems</a>
     </div>
   </section>
 }

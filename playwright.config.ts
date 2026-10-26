@@ -7,7 +7,7 @@ export default defineConfig({
   workers: 1,
   timeout: 30000,
   use: {
-    baseURL: 'http://127.0.0.1:3111',
+    baseURL: 'http://127.0.0.1:3100',
     browserName: 'chromium',
     trace: 'retain-on-failure',
   },
@@ -17,9 +17,9 @@ export default defineConfig({
     { name: 'reduced-motion', use: { viewport: { width: 1280, height: 900 }, contextOptions: { reducedMotion: 'reduce' } } },
   ],
   webServer: {
-    command: 'pnpm exec next start --hostname 127.0.0.1 --port 3111',
-    url: 'http://127.0.0.1:3111',
-    reuseExistingServer: false,
+    command: 'npm run start -- -p 3100 -H 127.0.0.1',
+    url: 'http://127.0.0.1:3100',
+    reuseExistingServer: true,
     timeout: 120000,
     env: { NEXT_TELEMETRY_DISABLED: '1' },
   },

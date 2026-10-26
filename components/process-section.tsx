@@ -1,4 +1,4 @@
-import { SITE_CTA_URL, SITE_PROCESS_COPY } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_PROCESS_COPY, SITE_MEASURES } from '@/lib/site-content'
 const STEPS = [
   {
     "number": "01",
@@ -75,6 +75,17 @@ export function ProcessSection() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="glass-panel p-6 sm:p-8">
+          <h3 className="text-2xl font-semibold">Measure acceptance, effort, cost, and use.</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            {SITE_MEASURES.map(([title, description]) => <article key={title} className="glass-inset p-4">
+              <h4 className="font-semibold">{title}</h4>
+              <p className="text-sm text-muted-foreground mt-2">{description}</p>
+            </article>)}
+          </div>
+          <p className="text-sm text-muted-foreground mt-5">Acceptance is not proof of business impact. Time saved is not automatically cash saved, and no fixed Time-to-Value is promised.</p>
         </div>
 
         <div className="flex justify-start">
