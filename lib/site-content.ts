@@ -7,7 +7,7 @@ export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30mi
 export const SITE_CONSULTATION_LABEL = 'Discuss a Research System'
 export const SITE_TITLE = 'Agentic Research Systems for Organizations | AI Agentship'
 export const SITE_HEADLINE = 'Build agentic research capability into your organization.'
-export const SITE_SUBHEADLINE = 'Turn your methods, knowledge, and trusted sources into repeatable research workflows. AI agents gather evidence, compare findings, and prepare briefs—your experts review the conclusions and put them to work.'
+export const SITE_SUBHEADLINE = 'Turn your methods, knowledge, and trusted sources into repeatable research workflows. AI agents gather evidence, compare findings, and prepare briefs. Your experts review the conclusions and put them to work.'
 export const SITE_DESCRIPTION = 'Build agentic research capability with your methods, trusted sources, AI agents, and expert review. Explore the Research OS, support, or custom implementation.'
 export const SITE_OPERATOR_COPY = {
   eyebrow: 'Forward-Deployed Operator',

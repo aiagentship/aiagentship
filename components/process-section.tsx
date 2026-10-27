@@ -40,7 +40,7 @@ export function ProcessSection() {
           <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Our Process
           </p>
-          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">Measure the first useful result—and what happens next.</h2>
+          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">Measure the first useful result. Track what happens next.</h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
             {SITE_PROCESS_COPY}
           </p>
