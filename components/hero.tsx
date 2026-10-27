@@ -1,5 +1,5 @@
 import { ArrowUpRight, Database, FileText, Search } from 'lucide-react'
-import { SITE_CTA_URL, SITE_HEADLINE, SITE_SUBHEADLINE } from '@/lib/site-content'
+import { SITE_CTA_URL, SITE_CONSULTATION_URL, SITE_HEADLINE, SITE_SUBHEADLINE } from '@/lib/site-content'
 
 const sampleResearch = [
   { name: 'Market landscape', stage: 'Gathering Evidence' },
@@ -12,7 +12,7 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />Agentic research systems</div>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />AGENTIC RESEARCH SYSTEMS</div>
           <h1 className="hero-title">{SITE_HEADLINE}</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
             {SITE_SUBHEADLINE}
@@ -21,9 +21,9 @@ export function Hero() {
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
               Get Free Agentic Research OS<ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href="#consulting" className="glass-button">Discuss a Research System</a>
+            <a href={SITE_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" className="glass-button">Discuss a Research System</a>
           </div>
-          <p className="text-sm text-muted-foreground">Download the Notion resources and sample workflow. Live source and agent connections require configuration.</p>
+          <p className="text-sm text-muted-foreground">Start with a Notion workspace, sample workflow, and setup guidance. Live sources and agent connections require configuration.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">
             {[{ icon: Database, name: 'Sources', detail: 'Firm knowledge + data' }, { icon: Search, name: 'Research', detail: 'Evidence gathering' }, { icon: FileText, name: 'Briefs', detail: 'Expert review' }].map(({ icon: Icon, name, detail }) => (
               <div key={name} className="glass-inset px-3 sm:px-4 py-4">

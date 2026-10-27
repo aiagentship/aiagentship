@@ -5,13 +5,10 @@ import { AudienceSection } from "@/components/audience-section"
 import { AboutSection } from "@/components/about-section"
 import { ProblemSection } from "@/components/problem-section"
 import { SolutionSection } from "@/components/solution-section"
-import { DepartmentsSection } from "@/components/departments-section"
 import { PricingSection } from "@/components/pricing-section"
 import { WorkspacesSection } from "@/components/workspaces-section"
-import { EcosystemSection } from "@/components/ecosystem-section"
 import { ProcessSection } from "@/components/process-section"
 import { WhereItRunsSection, ResearchExamplesSection } from "@/components/research-context-sections"
-import { DifferentiationSection } from "@/components/differentiation-section"
 import { GlassFaq as FAQSection } from "@/components/glass-faq"
 import { FinalCTA, Footer } from "@/components/final-cta-footer"
 import { structuredData, serializeJsonLd } from "@/lib/site-discovery"
@@ -24,19 +21,16 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
       <Navbar />
       <Hero />
-      <OperatorSection />
       <ProblemSection />
       <SolutionSection />
-      <AudienceSection />
       <AboutSection />
       <ResearchExamplesSection />
-      <DepartmentsSection />
+      <OperatorSection />
+      <AudienceSection />
       <PricingSection />
       <WorkspacesSection />
       <ProcessSection />
       <WhereItRunsSection />
-      <DifferentiationSection />
-      <EcosystemSection />
       <FAQSection />
       <FinalCTA />
       <Footer />

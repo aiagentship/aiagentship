@@ -7,20 +7,24 @@ const INTEGRATIONS = [
 
 const CAPABILITIES = [
   {
-    "title": "METHOD → Your research standard",
-    "description": "Capture the questions, source preferences, definitions, and examples your team uses. Give each brief the right context."
+    "title": "Questions",
+    "description": "Define the scope, owner, and decision."
   },
   {
-    "title": "SOURCES → Approved information",
-    "description": "Connect the internal documents, data, and external sources each question needs. Keep source dates and access clear."
+    "title": "Sources",
+    "description": "Establish approved information and freshness requirements."
   },
   {
-    "title": "AGENTS → Focused research tasks",
-    "description": "Assign source finding, evidence extraction, comparison, and drafting. Use multiple agents only when the research needs them."
+    "title": "Methods",
+    "description": "Document how evidence is collected and assessed."
   },
   {
-    "title": "REVIEW → Evidence beside the brief",
-    "description": "Keep source references, gaps, and conflicting findings with the draft so the right person knows what needs a decision."
+    "title": "Agents",
+    "description": "Configure bounded tasks, tool access, and stopping conditions."
+  },
+  {
+    "title": "Review",
+    "description": "Check material claims, uncertainty, and conclusions."
   }
 ]
 

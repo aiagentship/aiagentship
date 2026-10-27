@@ -15,11 +15,11 @@ export function ResearchExamplesSection() {
   return <section id="examples" className="relative py-24 px-6 border-t border-hairline">
     <div className="mx-auto max-w-7xl">
       <div className="max-w-2xl mb-10">
-        <p className="section-eyebrow mb-4">Illustrative workflows, not client case studies</p>
+        <p className="section-eyebrow mb-4">Illustrative workflows · Not client case studies</p>
         <h2>Start with the research your team repeats.</h2>
         <p className="text-muted-foreground mt-5">Illustrative workflows show the kind of recurring research an organization could configure.</p>
       </div>
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid md:grid-cols-3 gap-4">
         {SITE_RESEARCH_EXAMPLES.map(example => <article key={example.title} className="glass-panel glass-interactive p-6 sm:p-8">
           <h3 className="text-xl font-semibold">{example.title}</h3>
           <p className="text-sm text-accent mt-2">For a {example.audience.toLowerCase()}</p>
@@ -29,7 +29,7 @@ export function ResearchExamplesSection() {
           </dl>
         </article>)}
       </div>
-      <a href="#departments" className="glass-button mt-8">Explore Research Systems</a>
+      <a id="departments" href="/research-systems" className="glass-button mt-8 scroll-mt-28">Explore All Research Systems</a>
     </div>
   </section>
 }

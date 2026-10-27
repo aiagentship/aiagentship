@@ -92,12 +92,12 @@ export const SITE_GUIDES: SiteGuide[] = [
     slug: 'ai-native-operations',
     updatedAt: '2026-10-27',
     sources: [{"title": "IBM: agentic workflows and automation", "url": "https://www.ibm.com/think/topics/agentic-workflows"}],
-    title: 'How do you build AI-native operations?',
-    description: 'A practical method for organizing knowledge, agent tasks, connected tools, human review, and improvement around real business work.',
-    answer: 'AI-native operations means designing business work so AI agents can use structured knowledge, follow defined instructions, run tasks through approved tools, and prepare outputs people can review. A Forward-Deployed Operator connects these pieces and helps the operational team run the system.',
+    title: 'How do you build repeatable research capability?',
+    description: 'Organize research questions, trusted sources, reusable methods, bounded agent tasks, and expert review around recurring work.',
+    answer: 'Start with one recurring research question and a named reviewer. Connect approved sources, a documented method, bounded agent tasks, and an evidence record. Test quality and actual use before expanding.',
     sections: [
       { id: 'one-workflow', title: 'Choose one workflow before expanding', paragraphs: [
-        'Start where repeated preparation is visible: collecting client intake information, assembling a weekly status report, updating a research brief, or checking a dashboard. Describe the result in business terms and name the person responsible for accepting it.',
+        'Start where repeated research preparation is visible: an account brief, competitor update, market landscape, or client report. Describe the question, evidence needed, and decision it supports; name the person responsible for accepting the output.',
         'Record a baseline for preparation time, review and rework effort, turnaround, and total cost per accepted deliverable. Measure Time-to-Value (TTV) from agreed kickoff to the first output accepted by its named reviewer, then record actual use separately. A polished demonstration or an accepted output alone does not establish business impact or operating reliability.'
       ] },
       { id: 'knowledge-and-tools', title: 'Give agents knowledge and bounded tools', paragraphs: [
@@ -106,11 +106,11 @@ export const SITE_GUIDES: SiteGuide[] = [
       ] },
       { id: 'tasks-and-review', title: 'Make task state and review visible', paragraphs: [
         'Each task needs an owner, its current state, an expected output, and a review path. Record the sources used, actions taken, exceptions found, and what remains unresolved. These records help the operational team understand what an agent prepared and what needs a decision.',
-        'For example, an agent preparing a client report can collect approved updates, draft the report in the agreed format, and flag missing figures. A person checks the figures and conclusions before delivery. The workflow should show an incomplete result when inputs are missing rather than quietly inventing them.'
+        'For example, an agent preparing a market brief can collect approved sources, draft in the agreed format, and flag missing or conflicting evidence. A person checks material claims and conclusions before use. The workflow should show an incomplete result when inputs are missing rather than quietly inventing them.'
       ] },
       { id: 'operate-and-improve', title: 'Run an improvement loop', paragraphs: [
         'Review a representative set of completed tasks. Track useful measures such as completeness, source accuracy, exceptions, review time, and usage cost. Save corrections, update the relevant knowledge or instructions, and rerun the checks before applying the change to live work.',
-        'Expand to another function only when ownership, access, and acceptance checks are clear. The same structure can support company operations, agency delivery, or professional-firm research and reporting, but the workflow and its review responsibilities still need to be configured for that business.'
+        'Expand to another research question only when ownership, access, and acceptance checks are clear. Reuse checked evidence and methods where relevant, then configure the source set and review responsibilities for the new question.'
       ] },
     ],
     checklist: ['Pick a repeated task with a measurable baseline.', 'Organize approved knowledge for that task.', 'Connect tools with appropriate access.', 'Track tasks, outputs, and exceptions.', 'Review, correct, and retest before expanding.'],

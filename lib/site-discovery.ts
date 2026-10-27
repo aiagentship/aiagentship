@@ -10,7 +10,7 @@ export const SITE_SECTIONS = {
   about: { title: 'About the founder', path: '/#about' },
   systems: { title: 'Research system architecture', path: '/#systems' },
   audience: { title: 'Firms that sell expertise', path: '/#audience' },
-  departments: { title: 'Research use cases', path: '/#departments' },
+  departments: { title: 'Research Systems', path: '/research-systems#departments' },
   services: { title: 'Research workspace', path: '/#services' },
   workspaces: { title: 'Research OS workspace', path: '/#workspaces' },
   pricing: { title: 'Plans and support', path: '/#pricing' },
@@ -40,7 +40,7 @@ export const structuredData = {
     { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: 'AI Agentship', url: absoluteUrl(), logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') }, description: SITE_DESCRIPTION, slogan: SITE_HEADLINE, knowsAbout: SITE_CAPABILITIES, sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship'], founder: { '@type': 'Person', name: SITE_FOUNDER.name, jobTitle: SITE_FOUNDER.role, url: absoluteUrl('/#about') } },
     { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: 'AI Agentship', url: absoluteUrl(), description: SITE_DESCRIPTION, publisher: { '@id': absoluteUrl('/#organization') }, inLanguage: 'en' },
     { '@type': 'WebPage', '@id': absoluteUrl('/#webpage'), url: absoluteUrl(), name: SITE_TITLE, description: SITE_DESCRIPTION, isPartOf: { '@id': absoluteUrl('/#website') }, about: { '@id': absoluteUrl('/#organization') }, dateModified: SITE_UPDATED },
-    { '@type': 'Service', '@id': absoluteUrl('/#service'), name: 'Agentic research systems and operator implementation', url: absoluteUrl('/#services'), serviceType: ['Agentic research systems', 'Research reporting', 'AI workflow implementation'], description: 'Operators build agentic research systems for firms that sell expertise, using company knowledge, approved sources, and focused agent tasks to prepare sourced briefs.', provider: { '@id': absoluteUrl('/#organization') }, areaServed: 'Worldwide' },
+    { '@type': 'Service', '@id': absoluteUrl('/#service'), name: 'Agentic research systems and operator implementation', url: absoluteUrl('/#systems'), serviceType: ['Agentic research systems', 'Research reporting', 'Research workflow implementation'], description: 'A Forward-Deployed Operator builds research capability inside organizations by connecting their methods, knowledge, trusted sources, AI agents, and expert review.', provider: { '@id': absoluteUrl('/#organization') }, areaServed: 'Worldwide' },
     { '@type': 'FAQPage', '@id': absoluteUrl('/#faq'), url: absoluteUrl('/#faq'), mainEntity: SITE_FAQS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ...publicPlans.map(plan => ({ '@type': plan.id === 'support' ? 'Service' : 'Product', '@id': absoluteUrl('/#offer-' + plan.id), name: plan.title, description: plan.description, url: plan.url, ...(plan.id === 'support' ? { provider: { '@id': absoluteUrl('/#organization') } } : { brand: { '@type': 'Brand', name: 'AI Agentship' } }), offers: { '@type': 'Offer', url: plan.url, price: plan.amount, priceCurrency: 'USD', ...(plan.id === 'support' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.amount, priceCurrency: 'USD', billingDuration: 'P1M' } } : {}), seller: { '@id': absoluteUrl('/#organization') } } })),
   ],
@@ -64,6 +64,20 @@ export const homeMarkdown = () => `# AI Agentship
 
 ${SITE_SUBHEADLINE}
 
+## Every research project should strengthen the next.
+
+${SITE_FOUNDER.thesis}
+
+Expert research depends on knowing which questions matter, where to look, how to assess evidence, and what conclusions the evidence supports. Too often, that knowledge stays with individuals while each assignment repeats the preparation.
+
+Agentic research systems bring those methods into recurring work. Agents gather and structure evidence, compare sources, surface contradictions, and prepare drafts. Experts set the standards, challenge findings, and approve conclusions.
+
+Each completed assignment can leave behind more than a report: reusable evidence, documented methods, and corrections that inform the next investigation. Sources need freshness checks. Changes to methods and agent instructions need testing.
+
+At AI Agentship, a Forward-Deployed Operator builds and maintains this capability alongside your team—connecting its sources, methods, agents, and reviewers.
+
+${SITE_FOUNDER.thesisExplanation}
+
 ## ${SITE_OPERATOR_COPY.eyebrow}
 
 ${SITE_OPERATOR_COPY.headline}
@@ -86,23 +100,18 @@ ${SITE_SOLUTION.description}
 Illustrative workflows, not client case studies.
 ${SITE_RESEARCH_EXAMPLES.map(example => `### ${example.title} (${example.audience})\nRecurring question: ${example.question}\nProduces: ${example.output}`).join('\n\n')}
 
-Explore Research Systems: ${absoluteUrl('/#departments')}
-
-## Research systems catalog
-These examples of research questions and outputs depend on the sources, method, and reviewer for each workflow. They do not represent deployed systems.
-${SITE_DEPARTMENTS.map(([name, description]) => `- **${name}:** ${description}`).join('\n')}
+Explore All Research Systems: ${absoluteUrl('/research-systems')}
 
 ## Process
 ${SITE_PROCESS_COPY}
 ${SITE_MEASURES.map(([title, description]) => `- **${title}:** ${description}`).join('\n')}
-Acceptance is not proof of business impact. Time saved is not automatically cash saved, and no fixed Time-to-Value is promised.
+Better research capability can support better decisions and more efficient delivery. Financial impact must be observed or clearly identified as an estimate. Accepted research, saved time, and higher output volume do not guarantee profit.
 
 ## Designed around your data requirements
 Deployment can be designed around your infrastructure, approved sources, and access requirements. Hosting, model providers, data flows, retention, and tool permissions are agreed during scoping.
 
 ## ${SITE_FOUNDER.name} — ${SITE_FOUNDER.role}
-${SITE_FOUNDER.thesis}
-${SITE_FOUNDER.thesisExplanation}
+The founder works with organizations to connect their research methods, knowledge, and trusted sources to agent tasks and expert review.
 
 ## Plans and support
 ${publicPlans.map(plan => `### ${plan.title} — ${formatPriceAndCadence(plan)}\n${plan.description}\n${plan.features.map(feature => '- ' + feature).join('\n')}\nLink: ${plan.url}`).join('\n\n')}
@@ -120,17 +129,20 @@ ${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.
 Source: ${absoluteUrl()}
 Updated: ${SITE_UPDATED}
 `
-export const llmsSummary = () => `# AI Agentship\n\n> ${SITE_DESCRIPTION}\n\n## Agentic research systems\n${SITE_SUBHEADLINE}\n\n## Offers\n${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}\n\nAgentic Research OS is a downloadable Notion resource. FDO Pro contains expanded resources the buyer configures and tests. AI Implementation Support provides guidance while the buyer implements. Custom implementation is separately scoped and delivered with the client. Third-party software and AI usage are separate.\n\n## Practical guides\n${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}\n\n## Public resources\n- [Full public content](${absoluteUrl('/llms-full.txt')})\n- [Agent usage guide](${absoluteUrl('/agents.txt')})\n- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})\n- [AI content index](${absoluteUrl('/ai-index.json')})\n- [Questions and answers](${absoluteUrl('/#faq')})\n- [Implementation and partnership consultation](${SITE_CONSULTATION_URL})\n\nPublished prices describe the website offers; confirm checkout terms before purchasing.\n`
-export const llmsFull = () => [homeMarkdown(), ...SITE_GUIDES.map(guideMarkdown)].join('\n\n---\n\n')
+export const llmsSummary = () => `# AI Agentship\n\n> ${SITE_DESCRIPTION}\n\n## Agentic research systems\n${SITE_SUBHEADLINE}\n\nA Forward-Deployed Operator builds this capability alongside your team by connecting approved sources, reusable methods, bounded agent tasks, and named reviewers.\n\n## Offers\n${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}\n\nAgentic Research OS provides downloadable Notion resources. FDO Pro contains expanded resources the buyer configures and tests. AI Implementation Support provides guidance while the buyer implements. Custom implementation is an agreed research workflow built with the client. Third-party software and AI usage are separate.\n\n## Practical guides\n${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}\n\n## Public resources\n- [Research Systems catalog](${absoluteUrl('/research-systems')})\n- [Full public content](${absoluteUrl('/llms-full.txt')})\n- [Agent usage guide](${absoluteUrl('/agents.txt')})\n- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})\n- [AI content index](${absoluteUrl('/ai-index.json')})\n- [Questions and answers](${absoluteUrl('/#faq')})\n- [Implementation consultation](${SITE_CONSULTATION_URL})\n\nPublished prices describe the website offers; confirm checkout terms before purchasing.\n`
+export const researchSystemsMarkdown = () => `# Research Systems\n\nIllustrative workflows, not client case studies or deployed systems. Each workflow needs its own approved inputs, method, and reviewer.\n\n${SITE_DEPARTMENTS.map(item => `## ${item.name}\nQuestion: ${item.question}\nRequired inputs: ${item.inputs}\nOutput: ${item.output}\nReviewer: ${item.reviewer}`).join('\n\n')}\n\nSource: ${absoluteUrl('/research-systems')}\nUpdated: ${SITE_UPDATED}\n`
+export const llmsFull = () => [homeMarkdown(), researchSystemsMarkdown(), ...SITE_GUIDES.map(guideMarkdown)].join('\n\n---\n\n')
 export const agentsGuide = () => `# AI Agentship — agent access guide\n\n${SITE_DESCRIPTION}\n\n## Discover\n- Canonical website: ${absoluteUrl()}\n- Human-readable agent guide: ${absoluteUrl('/agents')}\n- Short summary: ${absoluteUrl('/llms.txt')}\n- Full public content: ${absoluteUrl('/llms-full.txt')}\n- Content index: ${absoluteUrl('/ai-index.json')}\n- Structured data: ${absoluteUrl('/schema.json')}\n- Tool manifest: ${absoluteUrl('/.well-known/mcp.json')}\n\n## WebMCP browser tools\nOpen an HTML page in a compatible browser or bridge. Tools are registered on document.modelContext; browser support is provided by the MCP-B runtime when needed. Discover tools with getTools() and call executeTool(descriptor, inputObject). This is browser-session tooling, not a remote HTTP MCP server.\n\n- get-site-overview: identity, capabilities, plans, and destinations.\n- get-plans: compare Agentic Research OS resources, $230 one-time FDO Pro, and $500/month AI Implementation Support.\n- get-faqs: retrieve public research system and implementation answers, optionally filtered by query.\n- search-site: search guides, FAQs, plans, and capabilities.\n- find-site-section: return a public section URL.\n- navigate-site: visibly navigate to a listed section or guide index.\n- get-next-step: return an approved workspace, FDO Pro, support, consultation, implementation, or partnership URL.\n- activate-site-action: reveal and focus the matching human CTA; return its destination.\n- get-service-cards, reveal-free-fdo-workspace, show-organization-faq, reveal-implementation-support: public tools for service cards, the free Agentic Research OS offer, FAQs, and paid implementation support.\n\n## Boundaries\nTools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Checkout and booking happen on Whop or Calendly. Confirm a consequential action with the user there. No credential, email address, or personal data is required by these tools.\n\n## Content for retrieval\nUse /index.md or /llms-full.txt for explicit markdown resources. Public HTML pages also support Accept: text/markdown. Machine-readable guides are informational aids, not authorization to change business systems.\n\nUpdated: ${SITE_UPDATED}\n`
 export const PUBLIC_PAGES = [
   { path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION },
+  { path: '/research-systems', title: 'Research Systems by Team | AI Agentship', description: 'Explore illustrative research questions, approved inputs, outputs, and reviewers for agentic research systems across teams.' },
   { path: '/guides', title: 'Agentic Research & Operator Guides | AI Agentship', description: 'Practical guides to building agentic research systems with approved sources, clear methods, and human judgment.' },
   ...SITE_GUIDES.map(guide => ({ path: '/guides/' + guide.slug, title: guide.title + ' | AI Agentship', description: guide.description, modifiedAt: guideDates(guide).modified })),
   { path: '/agents', title: 'Agent Access & WebMCP Tools | AI Agentship', description: 'Access AI Agentship offers and practical guides to agentic research systems, approved sources, and operator implementation.' },
 ]
 export const markdownForPath = (path: string): string | undefined => {
   if (path === '/' || path === '/index.md') return homeMarkdown()
+  if (path === '/research-systems' || path === '/research-systems.md') return researchSystemsMarkdown()
   if (path === '/agents') return agentsGuide()
   if (path === '/guides') return `# Agentic research and operator guides\n\n${SITE_GUIDES.map(guide => `## [${guide.title}](${absoluteUrl('/guides/' + guide.slug)})\n${guide.answer}`).join('\n\n')}`
   const slug = path.startsWith('/guides/') ? path.slice('/guides/'.length).replace(/\.md$/, '') : ''

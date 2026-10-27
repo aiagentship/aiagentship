@@ -129,6 +129,17 @@ test('browser tools search public answers and retain a single registration acros
   expect(navigation.isError).not.toBe(true)
   await expect(page).toHaveURL(/#pricing$/)
   await expect(page.locator('[data-package="pro"] a')).toHaveAttribute('data-webmcp-action', 'pro')
+  const catalog = await page.evaluate(async () => {
+    const ctx = (document as any).modelContext
+    const tools = await ctx.getTools()
+    const search = await ctx.executeTool(tools.find((tool: any) => tool.name === 'search-site'), { query: 'workforce' })
+    const navigation = await ctx.executeTool(tools.find((tool: any) => tool.name === 'navigate-site'), { section: 'departments' })
+    return { search, navigation }
+  })
+  expect(JSON.stringify(catalog.search)).toContain('/research-systems#human-team')
+  expect(catalog.navigation.isError).not.toBe(true)
+  await expect(page).toHaveURL(/\/research-systems#departments$/)
+  await expect(page.locator('#departments')).toBeFocused()
 })
 
 test('human navigation and answer content work without JavaScript', async ({ browser }) => {

@@ -1,122 +1,26 @@
 export const SERVICES = [
   {
-    "title": "Expertise Dashboards",
-    "description": "Bring the measures and source context behind your decisions into a shared workspace. Define the result the team needs and the evidence that shows it is useful.",
-    "outcomes": [
-      "A shared operating view",
-      "Relevant measures and sources",
-      "Reviewable decision context"
-    ],
-    "category": "Dashboards"
+    title: 'Agentic Research System Design',
+    description: 'Define one recurring research question, approved sources, evidence requirements, output format, and named reviewer with your team.',
+    outcomes: ['Scoped research question', 'Source and review standards', 'Acceptance criteria'],
+    category: 'Research',
   },
   {
-    "title": "Conversational Workspaces",
-    "description": "Ask questions of connected company information and move work through defined review paths.",
-    "outcomes": [
-      "Company context in the workflow",
-      "Connected information retrieval",
-      "Defined next steps"
-    ],
-    "category": "Interface"
+    title: 'Research Workflow Implementation',
+    description: 'Build the agreed workflow with the client: connect permitted sources and tools, configure bounded agent tasks, and prepare sourced drafts for expert review.',
+    outcomes: ['Configured agent tasks', 'Evidence records and drafts', 'Documented review path'],
+    category: 'Implementation',
   },
   {
-    "title": "Research Systems",
-    "description": "Turn your research method and trusted sources into a workflow your team can repeat across briefs.",
-    "outcomes": [
-      "Reusable research procedures",
-      "Source context for review",
-      "Consistent brief preparation"
-    ],
-    "category": "Research"
+    title: 'Evidence and Method Reuse',
+    description: 'Organize checked evidence, research methods, and corrections so the next investigation can use relevant prior work after freshness and quality checks.',
+    outcomes: ['Reusable methods', 'Source freshness rules', 'Tested instruction changes'],
+    category: 'Capability',
   },
   {
-    "title": "Reporting Systems",
-    "description": "Bring data and firm knowledge into reports shaped by your formats and delivery standards.",
-    "outcomes": [
-      "Repeatable report preparation",
-      "Consistent reporting formats",
-      "Human review before delivery"
-    ],
-    "category": "Reporting"
+    title: 'Research Quality and Operation',
+    description: 'Evaluate briefs against agreed standards, investigate failures, and document who maintains sources, instructions, and reviewer responsibilities.',
+    outcomes: ['Quality checks', 'Failure handling', 'Operating handoff'],
+    category: 'Operation',
   },
-  {
-    "title": "Agentic Research System Setup",
-    "description": "Scope research instructions, approved sources, agent tasks, and review around one recurring business question.",
-    "outcomes": [
-      "A scoped working system",
-      "Role and permission mapping",
-      "Clear review points"
-    ],
-    "category": "Workflow"
-  },
-  {
-    "title": "Company Knowledge Systems",
-    "description": "Make your methods, decisions, and previous work accessible to the people and systems that need them.",
-    "outcomes": [
-      "Organized source material",
-      "Reusable working standards",
-      "Shared institutional context"
-    ],
-    "category": "Knowledge"
-  },
-  {
-    "title": "Delivery Coordination",
-    "description": "Connect project context, milestones, and handoffs so the next action and responsible owner are visible.",
-    "outcomes": [
-      "Delivery status in context",
-      "Visible blockers and owners",
-      "Structured client updates"
-    ],
-    "category": "Delivery"
-  },
-  {
-    "title": "Tool Integrations",
-    "description": "Connect approved data and actions through APIs and MCP, with access matched to the workflow.",
-    "outcomes": [
-      "Purposeful tool access",
-      "Clear integration boundaries",
-      "Defined error handling"
-    ],
-    "category": "Infrastructure"
-  },
-  {
-    "title": "Operational Workspaces",
-    "description": "Give leadership a shared view of the work, exceptions, and information that need attention.",
-    "outcomes": [
-      "Cross-tool context",
-      "Workflow status",
-      "Visible review queues"
-    ],
-    "category": "Operations"
-  },
-  {
-    "title": "Repeatable AI Workflows",
-    "description": "Structure recurring preparation and coordination around your procedures and approval requirements.",
-    "outcomes": [
-      "Reusable procedures",
-      "Defined handoff paths",
-      "Exception handling"
-    ],
-    "category": "Automation"
-  },
-  {
-    "title": "System Audit and Roadmap",
-    "description": "Identify where your sources and workflows support a useful first system, then define the scope and acceptance criteria.",
-    "outcomes": [
-      "Knowledge and workflow map",
-      "Prioritized starting point",
-      "Implementation scope"
-    ],
-    "category": "Consulting"
-  },
-  {
-    "title": "Memory and Context Systems",
-    "description": "Carry relevant project and company context forward with clear rules for what is retained and how it is used.",
-    "outcomes": [
-      "Project context continuity",
-      "Knowledge retention rules",
-      "Reviewable updates"
-    ],
-    "category": "Memory"
-  }
 ]

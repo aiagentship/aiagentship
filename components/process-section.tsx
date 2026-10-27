@@ -40,9 +40,7 @@ export function ProcessSection() {
           <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
             Our Process
           </p>
-          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            From a recurring question to a usable workflow.
-          </h2>
+          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">Measure the first useful result—and what happens next.</h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed">
             {SITE_PROCESS_COPY}
           </p>
@@ -78,14 +76,14 @@ export function ProcessSection() {
         </div>
 
         <div className="glass-panel p-6 sm:p-8">
-          <h3 className="text-2xl font-semibold">Measure acceptance, effort, cost, and use.</h3>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <h3 className="text-2xl font-semibold">Track quality, effort, cost, use, and reuse.</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
             {SITE_MEASURES.map(([title, description]) => <article key={title} className="glass-inset p-4">
               <h4 className="font-semibold">{title}</h4>
               <p className="text-sm text-muted-foreground mt-2">{description}</p>
             </article>)}
           </div>
-          <p className="text-sm text-muted-foreground mt-5">Acceptance is not proof of business impact. Time saved is not automatically cash saved, and no fixed Time-to-Value is promised.</p>
+          <p className="text-sm text-muted-foreground mt-5">Better research capability can support better decisions and more efficient delivery. Financial impact must be observed or clearly identified as an estimate. Accepted research, saved time, and higher output volume do not guarantee profit.</p>
         </div>
 
         <div className="flex justify-start">

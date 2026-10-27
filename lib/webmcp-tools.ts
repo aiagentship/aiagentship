@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_FOUNDER } from './site-content'
+import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_FOUNDER, SITE_DEPARTMENTS } from './site-content'
 import { SERVICES } from './services'
 import { SITE_GUIDES } from './site-guides'
 import { SITE_ACTIONS, SITE_SECTIONS, absoluteUrl, publicPlans } from './site-discovery'
@@ -17,7 +17,7 @@ const sectionSchema = { type: 'object', properties: { section: { type: 'string',
 const actionSchema = { type: 'object', properties: { action: { type: 'string', enum: actions, description: 'The approved workspace, Pro, support, consultation, implementation, or partnership action.' } }, required: ['action'], additionalProperties: false }
 const descriptor = (name: string, description: string, inputSchema: Record<string, unknown> = empty, readOnlyHint = true) => ({ name, description, inputSchema, annotations: { readOnlyHint, destructiveHint: false, openWorldHint: false } })
 export const TOOL_DESCRIPTORS = [
-  descriptor('get-site-overview', 'Read AI Agentship identity, agentic research systems, methods, plans, and approved destinations.'),
+  descriptor('get-site-overview', 'Read how AI Agentship builds repeatable research capability through methods, trusted sources, AI agents, expert review, and operator implementation.'),
   descriptor('get-service-cards', 'Read service descriptions, optionally filtered by words in a query.', optionalQuery),
   descriptor('find-site-section', 'Return the URL of a listed public page or homepage section without navigating.', sectionSchema),
   descriptor('reveal-free-fdo-workspace', 'Reveal the free Agentic Research OS offer for downloadable Notion resources and return its Whop URL. Does not enroll or book anything.', empty, false),
@@ -25,7 +25,7 @@ export const TOOL_DESCRIPTORS = [
   descriptor('reveal-implementation-support', 'Reveal paid implementation support ($500/month) and return its Whop URL. Does not subscribe or book anything.', empty, false),
   descriptor('get-plans', 'Compare Agentic Research OS resources, $230 one-time FDO Pro, and $500/month AI Implementation Support.'),
   descriptor('get-faqs', 'Read public research system and implementation questions and answers, optionally filtered.', optionalQuery),
-  descriptor('search-site', 'Search public guides, FAQs, plans, and service descriptions. Returns excerpts and source URLs.', requiredQuery),
+  descriptor('search-site', 'Search public research system examples, guides, FAQs, plans, and service descriptions. Returns excerpts and source URLs.', requiredQuery),
   descriptor('navigate-site', 'Navigate the human page to a listed section, guides, or agent access page and focus the destination.', sectionSchema, false),
   descriptor('get-next-step', 'Return an approved CTA label and destination. External enrollment or booking is completed on the destination service.', actionSchema),
   descriptor('activate-site-action', 'Reveal and focus the human CTA for an approved action and return its destination. Does not click checkout, subscribe, send a message, or book.', actionSchema, false),
@@ -43,7 +43,7 @@ const validators: Record<string, z.ZodTypeAny> = {
 }
 const matches = (text: string, query = '') => query.toLowerCase().split(/\s+/).filter(Boolean).every(word => text.toLowerCase().includes(word))
 const faqResults = (query = '') => SITE_FAQS.filter(item => matches(item.q + ' ' + item.a, query)).map(item => ({ question: item.q, answer: item.a, url: absoluteUrl('/#faq') }))
-const serviceResults = (query = '') => SERVICES.filter(item => matches(item.title + ' ' + item.description + ' ' + item.category, query)).map((item, index) => ({ id: 'service-' + (index + 1), ...item, url: absoluteUrl('/#services') }))
+const serviceResults = (query = '') => SERVICES.filter(item => matches(item.title + ' ' + item.description + ' ' + item.category, query)).map((item, index) => ({ id: 'service-' + (index + 1), ...item, url: absoluteUrl('/#systems') }))
 const result = (value: Record<string, unknown>): ToolResult => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value })
 const errorResult = (message: string): ToolResult => ({ isError: true, content: [{ type: 'text', text: message }] })
 
@@ -52,7 +52,8 @@ export function searchPublicContent(term: string) {
       const answers = faqResults(term).map(item => ({ type: 'answer', title: item.question, excerpt: item.answer, url: item.url }))
       const plans = publicPlans.filter(plan => matches(plan.title + ' ' + plan.description + ' ' + plan.features.join(' '), term)).map(plan => ({ type: 'plan', title: plan.title, excerpt: `${plan.price} ${plan.cadence}. ${plan.description}`, url: plan.url }))
       const services = serviceResults(term).map(item => ({ type: 'service', title: item.title, excerpt: item.description, url: item.url }))
-      const items = [...guides, ...answers, ...plans, ...services].slice(0, 12)
+      const systems = SITE_DEPARTMENTS.filter(item => matches(Object.values(item).join(' '), term)).map(item => ({ type: 'research system', title: item.name, excerpt: `${item.question} Output: ${item.output}. Reviewer: ${item.reviewer}.`, url: absoluteUrl('/research-systems#' + item.name.toLowerCase().replace(/\s+/g, '-')) }))
+      const items = [...systems, ...guides, ...answers, ...plans, ...services].slice(0, 12)
       return { query: term, results: items, count: items.length }
 }
 
@@ -84,7 +85,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     return { ...actionInfo(action), revealed: true, clicked: false }
   }
   const handlers: Record<string, (input: Input) => Record<string, unknown> | Promise<Record<string, unknown>>> = {
-    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Agentic research systems for firms that sell expertise', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, founder: SITE_FOUNDER, offers: { agenticResearchOS: 'Downloadable Notion resources', fdoPro: 'Expanded resources the buyer configures and tests', implementationSupport: 'Guidance while the buyer implements', customImplementation: 'Separately scoped work delivered with the client' }, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CONSULTATION_URL, freeOfferUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt') } }),
+    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Build agentic research capability into your organization', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, founder: SITE_FOUNDER, offers: { agenticResearchOS: 'Downloadable Notion resources, sample workflow, and setup guidance; live connections require configuration', fdoPro: 'Expanded resources the buyer configures and tests', implementationSupport: 'Guidance while the buyer implements', customImplementation: 'An agreed research workflow built with the client' }, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CONSULTATION_URL, freeOfferUrl: SITE_CTA_URL, proUrl: SITE_PRO_URL, maxEnquiryUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt'), researchSystems: absoluteUrl('/research-systems') } }),
     'get-service-cards': ({ query }) => { const cards = serviceResults(query as string); return { cards, count: cards.length, bookingUrl: SITE_CONSULTATION_URL } },
     'find-site-section': ({ section }) => ({ section, url: absoluteUrl(SITE_SECTIONS[section as keyof typeof SITE_SECTIONS].path) }),
     'reveal-free-fdo-workspace': () => activate('workspace'),
