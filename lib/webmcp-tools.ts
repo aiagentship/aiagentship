@@ -20,7 +20,7 @@ export const TOOL_DESCRIPTORS = [
   descriptor('get-site-overview', 'Read AI Agentship identity, agentic research systems, methods, plans, and approved destinations.'),
   descriptor('get-service-cards', 'Read service descriptions, optionally filtered by words in a query.', optionalQuery),
   descriptor('find-site-section', 'Return the URL of a listed public page or homepage section without navigating.', sectionSchema),
-  descriptor('reveal-free-fdo-workspace', 'Reveal the free Whop community CTA for Agentic Research OS access and return its Whop URL. Does not enroll or book anything.', empty, false),
+  descriptor('reveal-free-fdo-workspace', 'Reveal the free Agentic Research OS offer for downloadable Notion resources and return its Whop URL. Does not enroll or book anything.', empty, false),
   descriptor('show-organization-faq', 'Navigate to the visible FAQ and return its public questions and answers.', empty, false),
   descriptor('reveal-implementation-support', 'Reveal paid implementation support ($500/month) and return its Whop URL. Does not subscribe or book anything.', empty, false),
   descriptor('get-plans', 'Compare Agentic Research OS resources, $230 one-time FDO Pro, and $500/month AI Implementation Support.'),
