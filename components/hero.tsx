@@ -12,7 +12,7 @@ export function Hero() {
     <section className="hero-section">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div className="flex flex-col items-start gap-7">
-          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />AGENTIC RESEARCH SYSTEMS</div>
+          <div className="glass-chip gap-2"><span className="h-1.5 w-1.5 rounded-full bg-accent" />AGENTIC BUSINESS RESEARCH</div>
           <h1 className="hero-title">{SITE_HEADLINE}</h1>
           <p className="text-[17px] sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
             {SITE_SUBHEADLINE}

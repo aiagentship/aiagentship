@@ -1,14 +1,15 @@
-export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
+export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/research-system-starter/'
 export const SITE_CTA_LABEL = 'Get Research System Starter'
-export const SITE_PRO_URL = 'https://calendly.com/chat-aiagentship/30min'
+export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/research-system-builder/'
+export const SITE_AUDIT_URL = 'https://whop.com/ai-agentship-com/research-workflow-audit/'
 export const SITE_MAX_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONSULTATION_LABEL = 'Discuss a Managed Research System'
-export const SITE_TITLE = 'Account Research Systems for B2B Teams | AI Agentship'
-export const SITE_HEADLINE = 'Turn lead lists into sourced, reviewed account briefs.'
-export const SITE_SUBHEADLINE = 'AI Agentship builds agentic research systems for agencies, consultancies, and recruitment firms whose growth depends on well-sourced answers. We turn lead lists into reviewed briefs your team can use before outreach, discovery calls, and proposals.'
-export const SITE_DESCRIPTION = 'Agentic research systems for agencies, consultancies, and recruitment firms. Turn lead lists into sourced, reviewed briefs your team can use.'
+export const SITE_TITLE = 'Business Research Systems for Expertise-Led Firms | AI Agentship'
+export const SITE_HEADLINE = 'Stop wasting billable hours on manual business research'
+export const SITE_SUBHEADLINE = 'We build agentic business research systems for agencies, consultancies, and recruitment firms. Agents gather sources and draft briefs on accounts, competitors, and markets using your method. Your experts review every brief before anyone uses it'
+export const SITE_DESCRIPTION = 'Agentic business research systems for agencies, consultancies, and recruitment firms. Turn recurring account, competitor, and market research into sourced briefs for expert review.'
 export const SITE_OPERATOR_COPY = {
   eyebrow: 'Forward-Deployed Operator',
   headline: 'The Forward-Deployed Operator behind your research capability.',
@@ -25,12 +26,12 @@ export const SITE_MEASURES = [
   ['Reuse', 'Relevant, checked evidence and methods used again.'],
 ] as const
 export const SITE_GAP = {
-  headline: 'Your next research question shouldn’t send your team back to zero.',
-  description: 'Teams repeat searches, reconstruct context, and check the same background information across projects. Findings get scattered, sources become outdated, and useful methods remain difficult to share.',
+  headline: 'Research is an investment. Why treat it like an ongoing administrative tax?',
+  description: 'When specialists spend billable time gathering basic information, checking sources, and formatting briefs, less capacity remains for advice and client work. Each new account or market assessment can also recreate context the firm has already paid to assemble.',
 } as const
 export const SITE_SOLUTION = {
-  headline: 'Turn your research method into a system your team can run.',
-  description: 'Connect research requests, approved sources, reusable instructions, evidence records, and expert review. Start with one recurring question and a clearly defined output, then expand after the workflow meets its standards and gets used.',
+  headline: 'A bounded research workflow, built around your method and review standards.',
+  description: 'We define the business question and decision, map approved sources, configure focused agent tasks, and set evidence and acceptance criteria. Agents gather and organize material into a draft; your named expert checks claims, citations, gaps, and relevance before accepting the brief. The workflow is tested on real work and documented for repeat use.',
 } as const
 export const SITE_FOUNDER = {
   name: 'Rajiv Bhusal',
@@ -40,18 +41,9 @@ export const SITE_FOUNDER = {
 } as const
 export const SITE_CAPABILITIES = ['Agentic research systems', 'Sourced research briefs', 'Evidence extraction', 'Company knowledge', 'Research methods', 'Agent research quality', 'Research workspaces', 'Connected data and tools', 'Research reporting', 'Agent task permissions']
 export const SITE_DEPARTMENTS = [
-  { name: 'Leadership', question: 'What evidence should inform this strategic decision?', inputs: 'Strategy documents, market sources, and prior decisions', output: 'Sourced decision brief', reviewer: 'Decision owner' },
-  { name: 'Product', question: 'What are customers asking for and how is the market changing?', inputs: 'Customer feedback, product data, and market sources', output: 'Product research brief', reviewer: 'Product lead' },
-  { name: 'Engineering', question: 'Which technical options fit the stated requirements?', inputs: 'Requirements, technical documentation, and relevant benchmarks', output: 'Technical landscape brief', reviewer: 'Engineering lead' },
-  { name: 'Design', question: 'What evidence informs this user experience decision?', inputs: 'User research, accessibility guidance, and design references', output: 'Design research brief', reviewer: 'Design lead' },
-  { name: 'Marketing', question: 'What has changed for our audience and competitors?', inputs: 'Audience research, competitor sources, and campaign context', output: 'Market and competitor update', reviewer: 'Marketing lead' },
-  { name: 'Sales', question: 'What should we know before the next prospect conversation?', inputs: 'Account history, approved prospect sources, and offer context', output: 'Sourced account brief', reviewer: 'Account owner' },
-  { name: 'Customer Success', question: 'What client context matters for this renewal or review?', inputs: 'Client history, usage context, and approved external sources', output: 'Client context brief', reviewer: 'Client lead' },
-  { name: 'Support', question: 'What evidence and approved guidance address this issue?', inputs: 'Issue history, product documentation, and approved guidance', output: 'Issue research brief', reviewer: 'Support lead' },
-  { name: 'Operations', question: 'Where does a recurring process problem arise?', inputs: 'Process records, exception logs, and documented practices', output: 'Process investigation brief', reviewer: 'Process owner' },
-  { name: 'Finance', question: 'What do the available figures and market sources indicate?', inputs: 'Approved financial data, assumptions, and market sources', output: 'Sourced financial analysis', reviewer: 'Finance lead' },
-  { name: 'Human Team', question: 'What does current talent and workforce evidence suggest?', inputs: 'Workforce data, role requirements, and labor market sources', output: 'Talent research brief', reviewer: 'People lead' },
-  { name: 'Agent Team', question: 'Where is agent research weak or hard to trace?', inputs: 'Sample briefs, source references, and review feedback', output: 'Research quality assessment', reviewer: 'Workflow owner' },
+  { name: 'Boutique B2B consultancies', question: 'What market structure, competitor moves, or client opportunities should inform the recommendation?', inputs: 'Approved market sources, client context, and the consultancy’s research method', output: 'Market landscape briefs, competitor benchmarking, and client opportunity briefs', reviewer: 'Engagement lead or subject-matter expert' },
+  { name: 'B2B marketing and GTM agencies', question: 'What should the team know about this account, its competitors, or its campaign context?', inputs: 'Lead list, approved company sources, campaign context, and agency methodology', output: 'Account research briefs, competitor intelligence updates, and campaign research briefs', reviewer: 'Account or strategy lead' },
+  { name: 'Recruitment and executive search firms', question: 'What verified company and buyer context will make the next conversation more informed?', inputs: 'Target accounts, approved company and market sources, and recruiter criteria', output: 'Account research briefs, ICP and buyer research, and pre-call briefs', reviewer: 'Recruiter or research lead' },
 ] as const
 export const SITE_RESEARCH_EXAMPLES = [
   { title: 'Account Research', audience: 'Consulting firm', question: 'What should we know before discovery calls and proposals?', output: 'Sourced briefs before discovery calls and proposals.' },
@@ -64,7 +56,7 @@ export const SITE_PACKAGES = [
   {
     "name": "Starter",
     "title": "Research System Starter",
-    "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
+    "url": "https://whop.com/ai-agentship-com/research-system-starter/",
     "label": "Get Research System Starter",
     "price": "Free",
     "cadence": "",
@@ -81,7 +73,7 @@ export const SITE_PACKAGES = [
   {
     "name": "Builder",
     "title": "Research System Builder",
-    "url": "https://calendly.com/chat-aiagentship/30min",
+    "url": "https://whop.com/ai-agentship-com/research-system-builder/",
     "label": "Get Research System Builder",
     "price": "$349",
     "cadence": "one-time",

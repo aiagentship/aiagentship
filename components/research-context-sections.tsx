@@ -4,8 +4,8 @@ export function WhereItRunsSection() {
   return <section id="deployment" className="relative px-6 py-16 border-t border-hairline bg-surface/20">
     <div className="mx-auto max-w-7xl">
       <article className="glass-inset p-6 sm:p-8">
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Designed around your data requirements.</h2>
-        <p className="text-muted-foreground mt-3">Deployment can be designed around your infrastructure, approved sources, and access requirements. Hosting, model providers, data flows, retention, and tool permissions are agreed during scoping.</p>
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Business research, governed around your data requirements.</h2>
+        <p className="text-muted-foreground mt-3">Research workflows are configured around your approved business sources and access requirements. Source permissions, data handling, model providers, retention, and tool access are agreed during scoping.</p>
       </article>
     </div>
   </section>
@@ -15,7 +15,7 @@ export function ResearchExamplesSection() {
   return <section id="examples" className="relative py-24 px-6 border-t border-hairline">
     <div className="mx-auto max-w-7xl">
       <div className="max-w-2xl mb-10">
-        <p className="section-eyebrow mb-4">Illustrative workflows · Not client case studies</p>
+        <p className="section-eyebrow mb-4">Illustrative business research · Sample data</p>
         <h2>Start with the research your team repeats.</h2>
         <p className="text-muted-foreground mt-5">Illustrative workflows show the kind of recurring research an organization could configure.</p>
       </div>
@@ -29,7 +29,7 @@ export function ResearchExamplesSection() {
           </dl>
         </article>)}
       </div>
-      <a id="departments" href="/research-systems" className="glass-button mt-8 scroll-mt-28">Explore All Research Systems</a>
+      <a id="departments" href="/research-systems" className="glass-button mt-8 scroll-mt-28">Explore Business Research Systems</a>
     </div>
   </section>
 }

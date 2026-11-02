@@ -1,4 +1,4 @@
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_CAPABILITIES, SITE_PACKAGES, SITE_FAQS, SITE_CTA_URL, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_MAX_SUPPORT, SITE_OPERATOR_COPY, SITE_PROCESS_COPY, SITE_MEASURES, SITE_GAP, SITE_SOLUTION, SITE_FOUNDER, SITE_DEPARTMENTS, SITE_RESEARCH_EXAMPLES } from './site-content'
+import { SITE_TITLE, SITE_DESCRIPTION, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_CAPABILITIES, SITE_PACKAGES, SITE_FAQS, SITE_CTA_URL, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_AUDIT_URL, SITE_MAX_SUPPORT, SITE_OPERATOR_COPY, SITE_PROCESS_COPY, SITE_MEASURES, SITE_GAP, SITE_SOLUTION, SITE_FOUNDER, SITE_DEPARTMENTS, SITE_RESEARCH_EXAMPLES } from './site-content'
 import { SITE_GUIDES, guideDates, relatedGuides } from './site-guides'
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
@@ -10,7 +10,7 @@ export const SITE_SECTIONS = {
   about: { title: 'About the founder', path: '/#about' },
   systems: { title: 'Research system architecture', path: '/#systems' },
   audience: { title: 'Firms that sell expertise', path: '/#audience' },
-  departments: { title: 'Research Systems', path: '/research-systems#departments' },
+  departments: { title: 'Business Research Systems', path: '/research-systems#departments' },
   services: { title: 'Research workspace', path: '/#services' },
   workspaces: { title: 'Research workspace', path: '/#workspaces' },
   pricing: { title: 'Research systems', path: '/#pricing' },
@@ -27,7 +27,7 @@ export const SITE_ACTIONS = {
   pro: { label: 'Get Research System Builder', url: SITE_PRO_URL, section: 'pricing', selector: '[data-package="builder"] a' },
   support: { label: 'Discuss a Managed Research System', url: SITE_MAX_URL, section: 'pricing', selector: '[data-package="managed"] a' },
   consultation: { label: 'Discuss a Managed Research System', url: SITE_CONSULTATION_URL, section: 'contact', selector: '#managed-enquiry a' },
-  implementation: { label: 'Book a Research Workflow Audit', url: SITE_CONSULTATION_URL, section: 'contact', selector: '#audit-enquiry a' },
+  implementation: { label: 'Book a Research Workflow Audit', url: SITE_AUDIT_URL, section: 'contact', selector: '#audit-enquiry a' },
   partnership: { label: 'Discuss a Partnership', url: SITE_CONSULTATION_URL, section: 'partnerships', selector: '#partnerships a' },
 } as const
 
@@ -100,7 +100,7 @@ ${SITE_SOLUTION.description}
 Illustrative workflows, not client case studies.
 ${SITE_RESEARCH_EXAMPLES.map(example => `### ${example.title} (${example.audience})\nRecurring question: ${example.question}\nProduces: ${example.output}`).join('\n\n')}
 
-Explore All Research Systems: ${absoluteUrl('/research-systems')}
+Explore Business Research Systems: ${absoluteUrl('/research-systems')}
 
 ## Process
 ${SITE_PROCESS_COPY}
@@ -118,11 +118,11 @@ ${publicPlans.map(plan => `### ${plan.title}: ${formatPriceAndCadence(plan)}\n${
 
 ## Managed Research System
 ${SITE_MAX_SUPPORT}
-Contact: ${SITE_CONSULTATION_URL}
+Discuss: ${SITE_CONSULTATION_URL}
 
 ## Research Workflow Audit
 A tailored diagnostic for one recurring research workflow, including a 60-minute walkthrough. $1,250 one-time. If you begin a Managed Research System within 30 days, credit the audit fee toward the first month.
-Contact: ${SITE_CONSULTATION_URL}
+Book: ${SITE_AUDIT_URL}
 
 ## Questions and answers
 ${SITE_FAQS.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}
@@ -134,12 +134,12 @@ Source: ${absoluteUrl()}
 Updated: ${SITE_UPDATED}
 `
 export const llmsSummary = () => `# AI Agentship\n\n> ${SITE_DESCRIPTION}\n\n## Agentic research systems\n${SITE_SUBHEADLINE}\n\nA Forward-Deployed Operator builds this capability alongside your team by connecting approved sources, reusable methods, bounded agent tasks, and named reviewers.\n\n## Offers\n${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}\n\nResearch System Starter is a free Notion starter workspace. Research System Builder provides $349 one-time self-implementation templates. Managed Research System is $2,500/month for build, operation, and ongoing improvement. Research Workflow Audit is $1,250 one-time and includes a 60-minute walkthrough. Third-party software and AI usage are separate.\n\n## Practical guides\n${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}\n\n## Public resources\n- [Research Systems catalog](${absoluteUrl('/research-systems')})\n- [Full public content](${absoluteUrl('/llms-full.txt')})\n- [Agent usage guide](${absoluteUrl('/agents.txt')})\n- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})\n- [AI content index](${absoluteUrl('/ai-index.json')})\n- [Questions and answers](${absoluteUrl('/#faq')})\n- [Implementation consultation](${SITE_CONSULTATION_URL})\n\nPublished prices describe the website offers; confirm checkout terms before purchasing.\n`
-export const researchSystemsMarkdown = () => `# Research Systems\n\nIllustrative workflows, not client case studies or deployed systems. Each workflow needs its own approved inputs, method, and reviewer.\n\n${SITE_DEPARTMENTS.map(item => `## ${item.name}\nQuestion: ${item.question}\nRequired inputs: ${item.inputs}\nOutput: ${item.output}\nReviewer: ${item.reviewer}`).join('\n\n')}\n\nSource: ${absoluteUrl('/research-systems')}\nUpdated: ${SITE_UPDATED}\n`
+export const researchSystemsMarkdown = () => `# Business Research Systems\n\nIllustrative workflows with sample data, not client case studies or deployed systems. Each workflow needs approved inputs, a defined method, and a named reviewer.\n\n${SITE_DEPARTMENTS.map(item => `## ${item.name}\nResearch question: ${item.question}\nInputs to approve: ${item.inputs}\nIllustrative outputs: ${item.output}\nNamed reviewer: ${item.reviewer}`).join('\n\n')}\n\nSource: ${absoluteUrl('/research-systems')}\nUpdated: ${SITE_UPDATED}\n`
 export const llmsFull = () => [homeMarkdown(), researchSystemsMarkdown(), ...SITE_GUIDES.map(guideMarkdown)].join('\n\n---\n\n')
 export const agentsGuide = () => `# AI Agentship: agent access guide\n\n${SITE_DESCRIPTION}\n\n## Discover\n- Canonical website: ${absoluteUrl()}\n- Human-readable agent guide: ${absoluteUrl('/agents')}\n- Short summary: ${absoluteUrl('/llms.txt')}\n- Full public content: ${absoluteUrl('/llms-full.txt')}\n- Content index: ${absoluteUrl('/ai-index.json')}\n- Structured data: ${absoluteUrl('/schema.json')}\n- Tool manifest: ${absoluteUrl('/.well-known/mcp.json')}\n\n## WebMCP browser tools\nOpen an HTML page in a compatible browser or bridge. Tools are registered on document.modelContext; browser support is provided by the MCP-B runtime when needed. Discover tools with getTools() and call executeTool(descriptor, inputObject). This is browser-session tooling, not a remote HTTP MCP server.\n\n- get-site-overview: identity, capabilities, plans, and destinations.\n- get-plans: compare free Research System Starter, $349 one-time Research System Builder, and $2,500/month Managed Research System.\n- get-faqs: retrieve public research system and implementation answers, optionally filtered by query.\n- search-site: search guides, FAQs, plans, and capabilities.\n- find-site-section: return a public section URL.\n- navigate-site: visibly navigate to a listed section or guide index.\n- get-next-step: return an approved Starter, Builder, managed system, audit, or partnership destination.\n- activate-site-action: reveal and focus the matching human CTA; return its destination.\n- get-service-cards, reveal-free-fdo-workspace, show-organization-faq, reveal-implementation-support: public tools for service cards, the free Research System Starter offer, FAQs, and paid implementation support.\n\n## Boundaries\nTools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Checkout and booking happen on Whop or Calendly. Confirm a consequential action with the user there. No credential, email address, or personal data is required by these tools.\n\n## Content for retrieval\nUse /index.md or /llms-full.txt for explicit markdown resources. Public HTML pages also support Accept: text/markdown. Machine-readable guides are informational aids, not authorization to change business systems.\n\nUpdated: ${SITE_UPDATED}\n`
 export const PUBLIC_PAGES = [
   { path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION },
-  { path: '/research-systems', title: 'Research Systems by Team | AI Agentship', description: 'Explore illustrative research questions, approved inputs, outputs, and reviewers for agentic research systems across teams.' },
+  { path: '/research-systems', title: 'Business Research Systems | AI Agentship', description: 'Illustrative account, competitor, client, and market research workflows for agencies, consultancies, and recruitment firms.' },
   { path: '/guides', title: 'Agentic Research & Operator Guides | AI Agentship', description: 'Practical guides to building agentic research systems with approved sources, clear methods, and human judgment.' },
   ...SITE_GUIDES.map(guide => ({ path: '/guides/' + guide.slug, title: guide.title + ' | AI Agentship', description: guide.description, modifiedAt: guideDates(guide).modified })),
   { path: '/agents', title: 'Agent Access & WebMCP Tools | AI Agentship', description: 'Access AI Agentship offers and practical guides to agentic research systems, approved sources, and operator implementation.' },
