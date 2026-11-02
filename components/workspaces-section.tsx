@@ -33,13 +33,13 @@ export function WorkspacesSection() {
           {/* Header */}
           <div id="services" className="max-w-2xl scroll-mt-28">
             <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-4">
-              Inside the research OS
+              Inside the research workspace
             </p>
             <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
               Keep sources, tasks, evidence, and briefs together.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Agentic Research OS is a set of downloadable Notion resources for organizing research questions, evidence, drafts, and review. The sample workflow uses sample data; live source and agent connections require configuration.
+              Research System Starter is a free Notion workspace with a sample workflow and templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get Free Agentic Research OS
+              Get Research System Starter
             </a>
           </div>
         </div>

@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Free Agentic Research OS
+Get Research System Starter
           </a>
         </div>
 

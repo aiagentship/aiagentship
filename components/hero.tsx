@@ -19,9 +19,9 @@ export function Hero() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              Get Free Agentic Research OS<ArrowUpRight size={17} aria-hidden="true" />
+              Get Research System Starter<ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <a href={SITE_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" className="glass-button">Discuss a Research System</a>
+            <a href={SITE_CONSULTATION_URL} target="_blank" rel="noopener noreferrer" className="glass-button">Discuss a Managed Research System</a>
           </div>
           <p className="text-sm text-muted-foreground">Start with a Notion workspace, sample workflow, and setup guidance. Live sources and agent connections require configuration.</p>
           <div className="grid grid-cols-3 gap-3 w-full pt-3">

@@ -1,14 +1,14 @@
 export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/forward-deployed-operator/'
-export const SITE_CTA_LABEL = 'Get Free Agentic Research OS'
-export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/forward-deployment-operator-pro/'
-export const SITE_MAX_URL = 'https://whop.com/ai-agentship-com/ai-implementation-support/'
+export const SITE_CTA_LABEL = 'Get Research System Starter'
+export const SITE_PRO_URL = 'https://calendly.com/chat-aiagentship/30min'
+export const SITE_MAX_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
-export const SITE_CONSULTATION_LABEL = 'Discuss a Research System'
-export const SITE_TITLE = 'Agentic Research Systems for Organizations | AI Agentship'
-export const SITE_HEADLINE = 'Build agentic research capability into your organization.'
-export const SITE_SUBHEADLINE = 'Turn your methods, knowledge, and trusted sources into repeatable research workflows. AI agents gather evidence, compare findings, and prepare briefs. Your experts review the conclusions and put them to work.'
-export const SITE_DESCRIPTION = 'Build agentic research capability with your methods, trusted sources, AI agents, and expert review. Explore the Research OS, support, or custom implementation.'
+export const SITE_CONSULTATION_LABEL = 'Discuss a Managed Research System'
+export const SITE_TITLE = 'Account Research Systems for B2B Teams | AI Agentship'
+export const SITE_HEADLINE = 'Turn lead lists into sourced, reviewed account briefs.'
+export const SITE_SUBHEADLINE = 'AI Agentship builds agentic research systems for agencies, consultancies, and recruitment firms whose growth depends on well-sourced answers. We turn lead lists into reviewed briefs your team can use before outreach, discovery calls, and proposals.'
+export const SITE_DESCRIPTION = 'Agentic research systems for agencies, consultancies, and recruitment firms. Turn lead lists into sourced, reviewed briefs your team can use.'
 export const SITE_OPERATOR_COPY = {
   eyebrow: 'Forward-Deployed Operator',
   headline: 'The Forward-Deployed Operator behind your research capability.',
@@ -58,104 +58,110 @@ export const SITE_RESEARCH_EXAMPLES = [
   { title: 'Competitor Intelligence', audience: 'Marketing agency', question: 'What relevant competitor or market changes should we know?', output: 'Evidence-backed updates on relevant changes.' },
   { title: 'Market Research', audience: 'Advisory firm', question: 'How is this market structured and changing?', output: 'Structured landscapes supporting strategy and client work.' },
 ] as const
-export const SITE_MAX_SUPPORT = "Implementation is priced after we agree the workflow, data sources, tool access, acceptance checks, and handover. Ongoing operation is arranged separately. Third-party software and AI usage are separate."
+export const SITE_MAX_SUPPORT = "AI Agentship builds, operates, and improves one recurring research workflow with your team. You provide the research question, approved sources, named reviewer, access, and feedback. We own the build, operation, quality process, and ongoing improvement. Additional workflows, higher volume, custom integrations, and expanded data access are scoped separately. Third-party software and AI usage are separate."
 
 export const SITE_PACKAGES = [
   {
-    "name": "Lite",
-    "title": "Agentic Research OS",
+    "name": "Starter",
+    "title": "Research System Starter",
     "url": "https://whop.com/ai-agentship-com/forward-deployed-operator/",
-    "label": "Get Free Agentic Research OS",
+    "label": "Get Research System Starter",
     "price": "Free",
     "cadence": "",
     "badge": "Start here",
     "includes": "",
-    "description": "The free Whop offer provides downloadable Notion resources for the Agentic Research OS, including a sample workflow and setup guidance. Live source and agent connections require configuration.",
+    "description": "A free Notion starter workspace with a sample workflow and setup guidance. Includes templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.",
     "features": [
-      "Downloadable Notion resources",
+      "Templates for research questions and approved sources",
+      "Evidence records, research briefs, and review",
       "Sample workflow and setup guidance",
-      "Live source and agent connections require configuration"
+      "Sample data; live source and agent connections require configuration"
     ]
   },
   {
-    "name": "Pro",
-    "title": "FDO Pro",
-    "url": "https://whop.com/ai-agentship-com/forward-deployment-operator-pro/",
-    "label": "Get FDO Pro",
-    "price": "$230",
+    "name": "Builder",
+    "title": "Research System Builder",
+    "url": "https://calendly.com/chat-aiagentship/30min",
+    "label": "Get Research System Builder",
+    "price": "$349",
     "cadence": "one-time",
-    "badge": "For independent builders",
+    "badge": "Build and test your own workflow",
     "includes": "",
-    "description": "FDO Pro adds expanded resources for a buyer to configure and test while building a research workflow. See the Whop offer for its current contents and terms.",
+    "description": "For operators, founders, and teams that want to build and test their own research workflow. You configure and test the implementation.",
     "features": [
-      "Expanded resources for configuring and testing a research workflow",
-      "Buyer configures and tests the implementation"
+      "Expanded templates and assets for account research",
+      "Source mapping, agent tasks, and evidence tracking",
+      "Review, testing, and handover documentation",
+      "You configure and test the implementation"
     ]
   },
   {
-    "name": "Max",
-    "title": "AI Implementation Support",
-    "url": "https://whop.com/ai-agentship-com/ai-implementation-support/",
-    "label": "Subscribe to AI implementation support",
-    "price": "$500",
+    "name": "Managed",
+    "title": "Managed Research System",
+    "url": "https://calendly.com/chat-aiagentship/30min",
+    "label": "Discuss a Managed Research System",
+    "price": "$2,500",
     "cadence": "/month",
     "badge": "",
     "includes": "",
-    "description": "AI Implementation Support provides guidance while you implement and test your research workflow. Weekly coaching and reviews support your implementation; custom development is scoped separately.",
+    "description": "AI Agentship builds, operates, and improves one recurring research workflow with your team. Output is 4–8 research briefs per month or scope agreed during onboarding.",
     "features": [
-      "Weekly coaching",
-      "Workflow and configuration reviews",
-      "Troubleshooting within the agreed scope",
-      "Feedback on testing and handover",
-      "You carry out the implementation",
-      "Custom development is scoped separately"
+      "Workflow setup, source governance, and agent configuration",
+      "Evidence and review workflow",
+      "4–8 research briefs per month or scope agreed during onboarding",
+      "Monthly improvement session and handover documentation",
+      "Additional workflows, higher volume, custom integrations, and expanded data access scoped separately"
     ]
   }
 ] as const
 export const SITE_FAQS = [
   {
-    q: 'What does the operator do?',
-    a: 'At AI Agentship, a Forward-Deployed Operator works alongside your team to define a recurring question, prepare approved sources, configure bounded agent tasks, establish review standards, and introduce the workflow into use. They document operation and investigate failures. Ongoing responsibilities are agreed during scoping.'
+    q: 'What does AI Agentship build?',
+    a: 'We build agentic research systems for organizations. Our first specialization is GTM account research: turning lead lists into sourced, reviewed briefs your sales team can use.'
   },
   {
     q: 'What is an agentic research system?',
-    a: 'It is a repeatable research workflow connecting an organization’s methods, knowledge, approved sources, AI agents, and expert review. Agents gather and compare evidence and prepare briefs. Reviewers assess conclusions before use. The setup depends on the question; not every task needs multiple agents.'
+    a: 'It is a repeatable research workflow connecting an organization’s methods, knowledge, approved sources, AI agents, and expert review. Agents gather and compare evidence and prepare briefs. Reviewers assess conclusions before use.'
   },
   {
     q: 'Who is this for?',
-    a: 'Organizations with recurring research questions, including agencies, consultancies, research teams, and professional services. A good starting point is a question with a named reviewer and a brief, report, or decision to support.'
+    a: 'B2B marketing and GTM agencies, boutique B2B consultancies, and recruitment research firms whose growth depends on well-sourced answers for outbound, proposals, client delivery, and GTM decisions.'
   },
   {
-    q: 'How do I access the free Agentic Research OS?',
-    a: 'The free Whop offer provides downloadable Notion resources for the Agentic Research OS, including a sample workflow and setup guidance. Live source and agent connections require configuration. Check the Whop offer for its current included files.'
+    q: 'What is Research System Starter?',
+    a: 'A free Notion starter workspace with a sample workflow and setup guidance. It includes templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.'
   },
   {
-    q: 'What does FDO Pro add?',
-    a: 'The free offer provides downloadable Notion resources. FDO Pro adds expanded resources that the buyer configures and tests. FDO Pro is $230 one-time; see its Whop page for current contents and purchase terms.'
+    q: 'What is Research System Builder?',
+    a: 'A $349 one-time set of expanded templates and assets for operators, founders, and teams building and testing their own research workflow. It covers account research, source mapping, agent tasks, evidence tracking, review, testing, and handover documentation.'
   },
   {
     q: 'Do we need engineering skills to get started?',
-    a: 'You can review the downloadable Notion resources without engineering experience. Connecting live sources and agents may require API configuration, coding, data access, or technical assistance.'
+    a: 'You can use the starter workspace and builder resources without engineering experience. Connecting live sources and agents may require API configuration, coding, data access, or technical assistance.'
   },
   {
     q: 'Are the research agents already connected to our sources?',
-    a: 'No. Agentic Research OS and FDO Pro provide resources to configure. Your team or operator must configure approved sources and tool access, then test the workflow with representative questions before live use.'
+    a: 'No. Starter and Builder provide templates and guidance. Live source and agent connections require configuration and approved access, followed by testing against agreed review standards.'
   },
   {
-    q: 'What does AI Implementation Support include?',
-    a: 'Support is $500/month for weekly coaching, workflow and configuration reviews, troubleshooting within the agreed scope, and feedback on testing and handover. You implement with guidance. Confirm the format and support limits before subscribing. Custom development and third-party software or AI usage are separate.'
+    q: 'What is the Research Workflow Audit?',
+    a: 'A $1,250 one-time tailored diagnostic for one recurring research workflow, including a 60-minute walkthrough. It covers the business question and decision, current workflow, sources and gaps, access and data handling, research method and brief format, agent tasks, review and acceptance criteria, TTV milestone, and implementation recommendation. If you begin a Managed Research System within 30 days, the audit fee is credited toward the first month.'
   },
   {
-    q: 'Can an operator build a custom research system inside our firm?',
-    a: 'Yes. Bring one recurring question, its sources, and the person responsible for the output. We agree the scope and acceptance checks, configure the workflow, test real work, and document the handoff. Custom implementation is priced separately, and ongoing operation is agreed for each engagement.'
+    q: 'What does Managed Research System include?',
+    a: 'For $2,500/month, AI Agentship builds, operates, and improves one recurring research workflow with your team. You provide the question, approved sources, named reviewer, access, and feedback; we own the build, operation, quality process, and ongoing improvement. Output is 4–8 research briefs per month or scope agreed during onboarding.'
+  },
+  {
+    q: 'Can I start with account research?',
+    a: 'Yes. We turn a lead list into sourced, reviewed account briefs your team can use before outreach, discovery calls, and proposals. The first account research TTV milestone is a brief accepted by its named reviewer and used to prepare outreach or a discovery call.'
   },
   {
     q: 'How can I check the research?',
     a: 'Material claims can include links or document references, and the brief can flag missing or conflicting evidence. Your team decides whether the findings are suitable for its work; review does not guarantee correctness.'
   },
   {
-    q: 'Can an operator work inside an AI SaaS company or agency?',
-    a: 'Yes. An operator can help build an internal research workflow or support client delivery. Responsibilities, source access, communication, and support scope are agreed before the engagement.'
+    q: 'What is Research Operations Partnership?',
+    a: 'A separately scoped partnership for agencies and AI businesses that want repeatable research and reporting inside client delivery.'
   },
   {
     q: 'How do you measure Time-to-Value (TTV)?',
