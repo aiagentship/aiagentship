@@ -52,7 +52,7 @@ export function searchPublicContent(term: string) {
       const answers = faqResults(term).map(item => ({ type: 'answer', title: item.question, excerpt: item.answer, url: item.url }))
       const plans = publicPlans.filter(plan => matches(plan.title + ' ' + plan.description + ' ' + plan.features.join(' '), term)).map(plan => ({ type: 'plan', title: plan.title, excerpt: `${plan.price} ${plan.cadence}. ${plan.description}`, url: plan.url }))
       const services = serviceResults(term).map(item => ({ type: 'service', title: item.title, excerpt: item.description, url: item.url }))
-      const systems = SITE_DEPARTMENTS.filter(item => matches(Object.values(item).join(' '), term)).map(item => ({ type: 'research system', title: item.name, excerpt: `${item.question} Output: ${item.output}. Reviewer: ${item.reviewer}.`, url: absoluteUrl('/research-systems#' + item.name.toLowerCase().replace(/\s+/g, '-')) }))
+      const systems = SITE_DEPARTMENTS.filter(item => matches(Object.values(item).join(' '), term)).map(item => ({ type: 'business research system', title: item.name, excerpt: `${item.group}. ${item.question} Output: ${item.output}. Reviewer: ${item.reviewer}.`, url: absoluteUrl('/research-systems#' + item.name.toLowerCase().replace(/\s+/g, '-')) }))
       const items = [...systems, ...guides, ...answers, ...plans, ...services].slice(0, 12)
       return { query: term, results: items, count: items.length }
 }

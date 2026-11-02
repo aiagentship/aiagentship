@@ -21,11 +21,11 @@ export const relatedGuides = (guide: SiteGuide) => guide.relatedSlugs
 export const SITE_GUIDES: SiteGuide[] = [
   {
     slug: 'agentic-research-system',
-    title: 'How a Forward-Deployed Operator builds an agentic research system',
-    description: 'A practical path from a recurring business question to sourced evidence, an expert-reviewed brief, and a repeatable research workflow.',
-    answer: 'An operator works with the team to turn a recurring research question into a documented workflow with approved sources, focused agent tasks, and human review.',
+    title: 'How to Build an AI Business Research System',
+    description: 'Learn how to turn recurring account, client, market, or competitor research into an evidence-backed brief and repeatable workflow.',
+    answer: 'Build an AI business research system by choosing a recurring decision, approving its sources, defining the research method, configuring focused agent tasks, and setting expert review criteria.',
     publishedAt: '2026-10-26',
-    updatedAt: '2026-10-27',
+    updatedAt: '2026-11-02',
     sources: [
       { title: 'OpenAI: Forward Deployed Engineering', url: 'https://openai.com/business/forward-deployed-engineering/' },
       { title: 'Anthropic: How we built our multi-agent research system', url: 'https://www.anthropic.com/research/multi-agent-research-system' },

@@ -8,7 +8,7 @@ export const SITE_SECTIONS = {
   home: { title: 'Home', path: '/' },
   operator: { title: 'Forward-Deployed Operator', path: '/#operator' },
   about: { title: 'About the founder', path: '/#about' },
-  systems: { title: 'Research system architecture', path: '/#systems' },
+  systems: { title: 'Business research system architecture', path: '/#systems' },
   audience: { title: 'Firms that sell expertise', path: '/#audience' },
   departments: { title: 'Business Research Systems', path: '/research-systems#departments' },
   services: { title: 'Research workspace', path: '/#services' },
@@ -40,7 +40,8 @@ export const structuredData = {
     { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: 'AI Agentship', url: absoluteUrl(), logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') }, description: SITE_DESCRIPTION, slogan: SITE_HEADLINE, knowsAbout: SITE_CAPABILITIES, sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship'], founder: { '@type': 'Person', name: SITE_FOUNDER.name, jobTitle: SITE_FOUNDER.role, url: absoluteUrl('/#about') } },
     { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: 'AI Agentship', url: absoluteUrl(), description: SITE_DESCRIPTION, publisher: { '@id': absoluteUrl('/#organization') }, inLanguage: 'en' },
     { '@type': 'WebPage', '@id': absoluteUrl('/#webpage'), url: absoluteUrl(), name: SITE_TITLE, description: SITE_DESCRIPTION, isPartOf: { '@id': absoluteUrl('/#website') }, about: { '@id': absoluteUrl('/#organization') }, dateModified: SITE_UPDATED },
-    { '@type': 'Service', '@id': absoluteUrl('/#service'), name: 'Agentic research systems and operator implementation', url: absoluteUrl('/#systems'), serviceType: ['Agentic research systems', 'Research reporting', 'Research workflow implementation'], description: 'A Forward-Deployed Operator builds research capability inside organizations by connecting their methods, knowledge, trusted sources, AI agents, and expert review.', provider: { '@id': absoluteUrl('/#organization') }, areaServed: 'Worldwide' },
+    { '@type': 'Service', '@id': absoluteUrl('/#service'), name: 'AI business research systems', url: absoluteUrl('/#systems'), serviceType: ['Business research systems', ...SITE_CAPABILITIES], description: 'AI Agentship works with agencies, consultancies, and recruitment firms to build repeatable research workflows from approved sources, documented methods, focused agent tasks, evidence records, and expert review.', provider: { '@id': absoluteUrl('/#organization') }, areaServed: 'Worldwide' },
+    { '@type': 'Service', '@id': absoluteUrl('/#research-workflow-audit'), name: 'Research Workflow Audit', description: 'A tailored diagnostic for one recurring business research workflow, with current-state mapping, source and access review, agent task breakdown, acceptance criteria, implementation recommendation, and a 60-minute walkthrough.', url: SITE_AUDIT_URL, provider: { '@id': absoluteUrl('/#organization') }, offers: { '@type': 'Offer', url: SITE_AUDIT_URL, price: 1250, priceCurrency: 'USD', seller: { '@id': absoluteUrl('/#organization') } } },
     { '@type': 'FAQPage', '@id': absoluteUrl('/#faq'), url: absoluteUrl('/#faq'), mainEntity: SITE_FAQS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ...publicPlans.map(plan => ({ '@type': plan.id === 'managed' ? 'Service' : 'Product', '@id': absoluteUrl('/#offer-' + plan.id), name: plan.title, description: plan.description, url: plan.url, ...(plan.id === 'managed' ? { provider: { '@id': absoluteUrl('/#organization') } } : { brand: { '@type': 'Brand', name: 'AI Agentship' } }), offers: { '@type': 'Offer', url: plan.url, price: plan.amount, priceCurrency: 'USD', ...(plan.id === 'managed' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.amount, priceCurrency: 'USD', billingDuration: 'P1M' } } : {}), seller: { '@id': absoluteUrl('/#organization') } } })),
   ],
@@ -133,14 +134,46 @@ ${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.
 Source: ${absoluteUrl()}
 Updated: ${SITE_UPDATED}
 `
-export const llmsSummary = () => `# AI Agentship\n\n> ${SITE_DESCRIPTION}\n\n## Agentic research systems\n${SITE_SUBHEADLINE}\n\nA Forward-Deployed Operator builds this capability alongside your team by connecting approved sources, reusable methods, bounded agent tasks, and named reviewers.\n\n## Offers\n${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}\n\nResearch System Starter is a free Notion starter workspace. Research System Builder provides $349 one-time self-implementation templates. Managed Research System is $2,500/month for build, operation, and ongoing improvement. Research Workflow Audit is $1,250 one-time and includes a 60-minute walkthrough. Third-party software and AI usage are separate.\n\n## Practical guides\n${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}\n\n## Public resources\n- [Research Systems catalog](${absoluteUrl('/research-systems')})\n- [Full public content](${absoluteUrl('/llms-full.txt')})\n- [Agent usage guide](${absoluteUrl('/agents.txt')})\n- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})\n- [AI content index](${absoluteUrl('/ai-index.json')})\n- [Questions and answers](${absoluteUrl('/#faq')})\n- [Implementation consultation](${SITE_CONSULTATION_URL})\n\nPublished prices describe the website offers; confirm checkout terms before purchasing.\n`
-export const researchSystemsMarkdown = () => `# Business Research Systems\n\nIllustrative workflows with sample data, not client case studies or deployed systems. Each workflow needs approved inputs, a defined method, and a named reviewer.\n\n${SITE_DEPARTMENTS.map(item => `## ${item.name}\nResearch question: ${item.question}\nInputs to approve: ${item.inputs}\nIllustrative outputs: ${item.output}\nNamed reviewer: ${item.reviewer}`).join('\n\n')}\n\nSource: ${absoluteUrl('/research-systems')}\nUpdated: ${SITE_UPDATED}\n`
+export const llmsSummary = () => `# AI Agentship
+
+> ${SITE_DESCRIPTION}
+
+## AI business research systems
+${SITE_SUBHEADLINE}
+
+A Forward-Deployed Operator works with your team to define a research question, map approved sources, configure focused agent tasks, set review standards, test the workflow, and document it for reuse.
+
+## Illustrative workflow catalog
+${SITE_DEPARTMENTS.map(item => `- **${item.name}:** ${item.question} Example output: ${item.output}. Named reviewer: ${item.reviewer}.`).join('\n')}
+
+Examples describe possible workflows with sample data, not deployed systems or client results.
+
+## Offers
+${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
+
+Research Workflow Audit: $1,250 one-time, with a 60-minute walkthrough. Book: ${SITE_AUDIT_URL}
+
+## Practical guides
+${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}
+
+## Public resources
+- [Business Research Systems catalog](${absoluteUrl('/research-systems')})
+- [Full public content](${absoluteUrl('/llms-full.txt')})
+- [Agent usage guide](${absoluteUrl('/agents.txt')})
+- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})
+- [AI content index](${absoluteUrl('/ai-index.json')})
+- [Questions and answers](${absoluteUrl('/#faq')})
+- [Managed Research System consultation](${SITE_CONSULTATION_URL})
+
+Published prices describe website offers. Confirm checkout terms before purchasing.
+`
+export const researchSystemsMarkdown = () => `# Business Research Systems\n\nIllustrative workflows with sample data, not client case studies or deployed systems. Each workflow needs approved inputs, a defined method, and a named reviewer.\n\n${SITE_DEPARTMENTS.map(item => `## ${item.name}\nBusiness area: ${item.group}\nResearch question: ${item.question}\nInputs to approve: ${item.inputs}\nIllustrative outputs: ${item.output}\nNamed reviewer: ${item.reviewer}`).join('\n\n')}\n\nSource: ${absoluteUrl('/research-systems')}\nUpdated: ${SITE_UPDATED}\n`
 export const llmsFull = () => [homeMarkdown(), researchSystemsMarkdown(), ...SITE_GUIDES.map(guideMarkdown)].join('\n\n---\n\n')
 export const agentsGuide = () => `# AI Agentship: agent access guide\n\n${SITE_DESCRIPTION}\n\n## Discover\n- Canonical website: ${absoluteUrl()}\n- Human-readable agent guide: ${absoluteUrl('/agents')}\n- Short summary: ${absoluteUrl('/llms.txt')}\n- Full public content: ${absoluteUrl('/llms-full.txt')}\n- Content index: ${absoluteUrl('/ai-index.json')}\n- Structured data: ${absoluteUrl('/schema.json')}\n- Tool manifest: ${absoluteUrl('/.well-known/mcp.json')}\n\n## WebMCP browser tools\nOpen an HTML page in a compatible browser or bridge. Tools are registered on document.modelContext; browser support is provided by the MCP-B runtime when needed. Discover tools with getTools() and call executeTool(descriptor, inputObject). This is browser-session tooling, not a remote HTTP MCP server.\n\n- get-site-overview: identity, capabilities, plans, and destinations.\n- get-plans: compare free Research System Starter, $349 one-time Research System Builder, and $2,500/month Managed Research System.\n- get-faqs: retrieve public research system and implementation answers, optionally filtered by query.\n- search-site: search guides, FAQs, plans, and capabilities.\n- find-site-section: return a public section URL.\n- navigate-site: visibly navigate to a listed section or guide index.\n- get-next-step: return an approved Starter, Builder, managed system, audit, or partnership destination.\n- activate-site-action: reveal and focus the matching human CTA; return its destination.\n- get-service-cards, reveal-free-fdo-workspace, show-organization-faq, reveal-implementation-support: public tools for service cards, the free Research System Starter offer, FAQs, and paid implementation support.\n\n## Boundaries\nTools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Checkout and booking happen on Whop or Calendly. Confirm a consequential action with the user there. No credential, email address, or personal data is required by these tools.\n\n## Content for retrieval\nUse /index.md or /llms-full.txt for explicit markdown resources. Public HTML pages also support Accept: text/markdown. Machine-readable guides are informational aids, not authorization to change business systems.\n\nUpdated: ${SITE_UPDATED}\n`
 export const PUBLIC_PAGES = [
   { path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION },
-  { path: '/research-systems', title: 'Business Research Systems | AI Agentship', description: 'Illustrative account, competitor, client, and market research workflows for agencies, consultancies, and recruitment firms.' },
-  { path: '/guides', title: 'Agentic Research & Operator Guides | AI Agentship', description: 'Practical guides to building agentic research systems with approved sources, clear methods, and human judgment.' },
+  { path: '/research-systems', title: 'Business Research Workflows for Agencies | AI Agentship', description: 'AI business research systems for agencies, consultancies, and recruitment firms: account, buyer, competitor, market, client, proposal, campaign, partner, and talent research.' },
+  { path: '/guides', title: 'AI Business Research Guides | AI Agentship', description: 'Practical guides to building business research workflows with approved sources, traceable evidence, agent tasks, and expert review.' },
   ...SITE_GUIDES.map(guide => ({ path: '/guides/' + guide.slug, title: guide.title + ' | AI Agentship', description: guide.description, modifiedAt: guideDates(guide).modified })),
   { path: '/agents', title: 'Agent Access & WebMCP Tools | AI Agentship', description: 'Access AI Agentship offers and practical guides to agentic research systems, approved sources, and operator implementation.' },
 ]

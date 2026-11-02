@@ -5,6 +5,10 @@ export function GET() {
 Allow: /
 Disallow: /api/private/
 
+# Forthcoming Bing AI-training preference; public pages remain open for search and grounding.
+User-agent: __usage_ai-training
+Disallow: /
+
 # Public search and answer retrieval are welcome.
 # Content-Signal communicates an advisory preference; it is not access control.
 Content-Signal: search=yes, ai-input=yes, ai-train=no
