@@ -64,7 +64,7 @@ export const homeMarkdown = () => `# AI Agentship
 
 ${SITE_SUBHEADLINE}
 
-## Every research project should strengthen the next.
+## Make recurring business research reusable.
 
 ${SITE_FOUNDER.thesis}
 
@@ -107,8 +107,8 @@ ${SITE_PROCESS_COPY}
 ${SITE_MEASURES.map(([title, description]) => `- **${title}:** ${description}`).join('\n')}
 Better research capability can support better decisions and more efficient delivery. Financial impact must be observed or clearly identified as an estimate. Accepted research, saved time, and higher output volume do not guarantee profit.
 
-## Designed around your data requirements
-Deployment can be designed around your infrastructure, approved sources, and access requirements. Hosting, model providers, data flows, retention, and tool permissions are agreed during scoping.
+## Business research, governed around your data requirements
+Research workflows are configured around your approved business sources and access requirements. Source permissions, data handling, model providers, retention, and tool access are agreed during scoping.
 
 ## ${SITE_FOUNDER.name}: ${SITE_FOUNDER.role}
 The founder works with organizations to connect their research methods, knowledge, and trusted sources to agent tasks and expert review.

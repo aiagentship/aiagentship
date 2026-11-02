@@ -6,7 +6,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { SITE_CTA_URL } from '@/lib/site-content'
 
 const navLinks = [
-  { label: 'Research Systems', href: '/research-systems' },
+  { label: 'Business Research', href: '/research-systems' },
   { label: 'Plans & support', href: '/#pricing' },
   { label: 'Process', href: '/#process' },
   { label: 'FAQ', href: '/#faq' },
