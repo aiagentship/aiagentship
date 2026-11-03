@@ -11,9 +11,9 @@ export function HomepageRefresh() {
   return <>
     <section className="hero-section" id="research-intelligence"><div className="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
       <div className="flex flex-col items-start gap-6"><p className="section-eyebrow">Research Intelligence Systems</p><h1 className="hero-title">Research intelligence systems for business research teams.</h1>
-        <p className="text-lg text-muted-foreground leading-relaxed">AIAgentship builds the AI-agent research layer behind your sales, delivery, and strategy work, turning accounts, markets, competitors, and signals into expert-reviewed intelligence.</p>
+        <p className="text-lg text-muted-foreground leading-relaxed">AIAgentship builds the AI-agent research layer behind your sales, delivery, and strategy work&mdash;turning accounts, markets, competitors, and signals into expert-reviewed intelligence.</p>
         <div className="flex flex-wrap gap-3"><a className="glass-button glass-button--primary" href={SITE_CONSULTATION_URL} target="_blank" rel="noopener noreferrer">Discuss a Managed Research Intelligence System</a><a className="glass-button" href="#pricing">Get the Research Intelligence Starter</a></div>
-        <p className="text-sm text-muted-foreground">Built for agencies, consultancies, recruitment firms, and GTM teams that need evidence-backed research, not another AI demo.</p>
+        <p className="text-sm text-muted-foreground">Built for agencies, consultancies, recruitment firms, and GTM teams that need evidence-backed research&mdash;not another AI demo.</p>
       </div><ProofSlot> [ADD PROOF: 60-90 second workflow walkthrough video]</ProofSlot>
     </div></section>
 
