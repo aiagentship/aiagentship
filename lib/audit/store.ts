@@ -1,10 +1,14 @@
 // File-based audit store: shareable results at /audit/[domain] + deletion support.
 // Stores only what the report needs (scores, checks, page URLs) — never full HTML.
+// On Vercel serverless the bundle dir is read-only, so we write to /tmp (writable
+// but instance-local: shareable lookups fall back to a re-run on cold lambdas).
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { AuditReport } from './types'
 
-const DATA_DIR = path.join(process.cwd(), 'data')
+const DATA_DIR =
+  process.env.AUDIT_DATA_DIR ||
+  (process.env.VERCEL ? path.join('/tmp', 'aiagentship-audits') : path.join(process.cwd(), 'data'))
 const STORE_FILE = path.join(DATA_DIR, 'audits.json')
 
 async function readStore(): Promise<Record<string, AuditReport>> {
@@ -24,15 +28,21 @@ async function writeStore(store: Record<string, AuditReport>): Promise<void> {
 const normalizeDomain = (domain: string) => domain.toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')
 
 export async function saveAudit(report: AuditReport): Promise<void> {
-  const store = await readStore()
-  // Keep the most recent report per domain, capped at 500 entries.
-  store[normalizeDomain(report.domain)] = report
-  const keys = Object.keys(store)
-  if (keys.length > 500) {
-    const sorted = keys.sort((a, b) => (store[a].createdAt < store[b].createdAt ? -1 : 1))
-    for (const key of sorted.slice(0, keys.length - 500)) delete store[key]
+  try {
+    const store = await readStore()
+    // Keep the most recent report per domain, capped at 500 entries.
+    store[normalizeDomain(report.domain)] = report
+    const keys = Object.keys(store)
+    if (keys.length > 500) {
+      const sorted = keys.sort((a, b) => (store[a].createdAt < store[b].createdAt ? -1 : 1))
+      for (const key of sorted.slice(0, keys.length - 500)) delete store[key]
+    }
+    await writeStore(store)
+  } catch (error) {
+    // Persistence is best-effort: the caller always gets the report even if
+    // the runtime filesystem is unavailable.
+    console.warn('[audit] could not persist report:', error instanceof Error ? error.message : error)
   }
-  await writeStore(store)
 }
 
 export async function getAudit(domain: string): Promise<AuditReport | null> {
