@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { AuditResults } from '@/components/audit/results'
+import { AuditClient } from '@/components/audit/audit-client'
 import { getAudit } from '@/lib/audit/store'
-import { AuditForm } from '@/components/audit-form'
 import { metadataForPage } from '@/lib/seo'
 
 export const runtime = 'nodejs'
@@ -35,18 +35,11 @@ export default async function AuditResultPage({ params }: Props) {
         <AuditResults report={report} />
       ) : (
         <div className="space-y-8">
-          <div className="glass-panel p-8">
-            <h2 className="!text-2xl">No stored report for this domain yet.</h2>
-            <p className="mt-3 text-muted-foreground">
-              Run a fresh audit to generate one. Results are saved and this URL becomes shareable.
-            </p>
-            <div className="mt-6">
-              <AuditForm id="rerun" />
-            </div>
-          </div>
-          <p className="text-[13px] text-text-dim">
-            Looking for the tool itself? <Link href="/audit" className="underline">Start a free audit</Link>.
+          <p className="text-[15px] text-muted-foreground">
+            Generating a fresh report for this domain. The same checks run every time, so this URL stays
+            shareable. <Link href="/audit" className="underline">Audit a different website</Link>.
           </p>
+          <AuditClient autoUrl={domain} />
         </div>
       )}
     </ContentShell>

@@ -7,7 +7,7 @@ import { AuditResults } from '@/components/audit/results'
 import { AUDIT_SECTION, CTAS } from '@/lib/offer'
 import Link from 'next/link'
 
-function AuditPageInner() {
+function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
   const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
   const [state, setState] = useState<'idle' | 'running' | 'done' | 'error'>('idle')
@@ -38,12 +38,12 @@ function AuditPageInner() {
 
   useEffect(() => {
     const initial = searchParams.get('url')
-    if (initial && !started.current) {
+    const auto = initial || autoUrl
+    if (auto && !started.current) {
       started.current = true
-      setUrl(initial)
-      runAudit(initial)
+      setUrl(auto)
+      runAudit(auto)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams])
 
   return (
@@ -151,10 +151,10 @@ function AuditPageInner() {
   )
 }
 
-export function AuditClient() {
+export function AuditClient({ autoUrl }: { autoUrl?: string }) {
   return (
     <Suspense fallback={<div className="page-hero">Loading audit...</div>}>
-      <AuditPageInner />
+      <AuditPageInner autoUrl={autoUrl} />
     </Suspense>
   )
 }
