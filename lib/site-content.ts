@@ -1,15 +1,15 @@
-export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/research-system-starter/'
-export const SITE_CTA_LABEL = 'Get Research System Starter'
+export const SITE_CTA_URL = 'https://whop.com/ai-agentship-com/research-system-builder/'
+export const SITE_CTA_LABEL = 'Get the Research Intelligence Starter'
 export const SITE_PRO_URL = 'https://whop.com/ai-agentship-com/research-system-builder/'
 export const SITE_AUDIT_URL = 'https://whop.com/ai-agentship-com/research-workflow-audit/'
 export const SITE_MAX_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const SITE_CONTACT_URL = 'https://linkedin.com/company/aiagentship'
 export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30min'
-export const SITE_CONSULTATION_LABEL = 'Discuss a Managed Research System'
-export const SITE_TITLE = 'AI Business Research Systems for Agencies | AI Agentship'
-export const SITE_HEADLINE = 'Stop wasting billable hours on manual business research'
-export const SITE_SUBHEADLINE = 'We build agentic business research systems for agencies, consultancies, and recruitment firms. Agents gather sources and draft briefs on accounts, competitors, and markets using your method. Your experts review every brief before anyone uses it'
-export const SITE_DESCRIPTION = 'AI business research systems for agencies, consultancies, and recruiters. Build sourced workflows for account, buyer, market, competitor, client, proposal, partner, and talent research.'
+export const SITE_CONSULTATION_LABEL = 'Discuss a Managed Research Intelligence System'
+export const SITE_TITLE = 'Research Intelligence Systems for Business Teams | AI Agentship'
+export const SITE_HEADLINE = 'Research intelligence systems for business research teams.'
+export const SITE_SUBHEADLINE = 'AIAgentship builds the AI-agent research layer behind your sales, delivery, and strategy work—turning accounts, markets, competitors, and signals into expert-reviewed intelligence.'
+export const SITE_DESCRIPTION = 'AI research intelligence systems for GTM teams, agencies, consultancies, and recruiters. Turn recurring account and market research into expert-reviewed briefs.'
 export const SITE_OPERATOR_COPY = {
   eyebrow: 'Forward-Deployed Operator',
   headline: 'The Forward-Deployed Operator behind your research capability.',
@@ -35,19 +35,19 @@ export const SITE_SOLUTION = {
 } as const
 export const SITE_FOUNDER = {
   name: 'Rajiv Bhusal',
-  role: 'Founder · Forward-Deployed Operator',
-  thesis: 'An organization’s research advantage grows when its methods and findings become reusable capability.',
+  role: 'Founder and Forward-Deployed Operator',
+  thesis: "An organization's research advantage grows when its methods and findings become reusable capability.",
   thesisExplanation: 'Build the capability. Review the evidence. Put the findings to work.',
 } as const
 export const SITE_CAPABILITIES = ['Business research systems', 'GTM account research', 'Buyer and ICP research', 'Market and industry research', 'Competitor intelligence', 'Client opportunity research', 'Proposal and campaign research', 'Partner assessment research', 'Recruitment market research', 'Sourced research briefs', 'Approved source governance', 'Evidence tracking and expert review', 'Research operations and handover']
 export const SITE_DEPARTMENTS = [
-  { name: 'GTM account research', group: 'Win and grow work', question: 'What should the team know about each target account before outreach, discovery, or a proposal?', inputs: 'Lead list, approved company sources, CRM context, and the team’s qualification method', output: 'Sourced account briefs with company context, relevant developments, evidence links, and open questions', reviewer: 'Account owner or sales lead' },
-  { name: 'Buyer and ICP research', group: 'Win and grow work', question: 'Which organizations and buying roles fit the firm’s stated ideal customer profile?', inputs: 'Approved account data, documented ICP criteria, public company sources, and buyer-role definitions', output: 'Evidence-backed ICP profiles, account segments, and buying-role research', reviewer: 'GTM or research lead' },
+  { name: 'GTM account research', group: 'Win and grow work', question: 'What should the team know about each target account before outreach, discovery, or a proposal?', inputs: 'Lead list, approved company sources, CRM context, and the teamâ€™s qualification method', output: 'Sourced account briefs with company context, relevant developments, evidence links, and open questions', reviewer: 'Account owner or sales lead' },
+  { name: 'Buyer and ICP research', group: 'Win and grow work', question: 'Which organizations and buying roles fit the firmâ€™s stated ideal customer profile?', inputs: 'Approved account data, documented ICP criteria, public company sources, and buyer-role definitions', output: 'Evidence-backed ICP profiles, account segments, and buying-role research', reviewer: 'GTM or research lead' },
   { name: 'Proposal and pitch research', group: 'Win and grow work', question: 'What should the team understand about the prospect, market, and brief before shaping a proposal?', inputs: 'Approved prospect sources, RFP or brief, prior proposal materials, and service methodology', output: 'Proposal research packs with prospect context, relevant evidence, and questions to resolve', reviewer: 'Proposal owner or subject-matter expert' },
   { name: 'Campaign and audience research', group: 'Win and grow work', question: 'What audience, category, or competitor evidence should inform campaign planning?', inputs: 'Approved audience research, campaign objectives, customer materials, and public market sources', output: 'Campaign research briefs, audience themes, and sourced messaging inputs', reviewer: 'Strategy or campaign lead' },
   { name: 'Partner and ecosystem assessment', group: 'Win and grow work', question: 'Which potential partners fit the stated criteria, and what evidence supports the assessment?', inputs: 'Partner criteria, approved company sources, public ecosystem information, and internal relationship context', output: 'Partner profiles, comparison briefs, and documented fit questions', reviewer: 'Partnerships lead' },
   { name: 'Client opportunity research', group: 'Deliver client work', question: 'What evidence could inform the next recommendation, account plan, or client conversation?', inputs: 'Approved client materials, engagement history, market sources, and the decision to support', output: 'Client context and opportunity briefs that separate evidence, interpretation, and open questions', reviewer: 'Client or engagement lead' },
-  { name: 'Market and industry landscapes', group: 'Deliver client work', question: 'How is a market organized, and which developments are relevant to the business question?', inputs: 'Approved industry sources, registries, reports, and the client’s scope and terminology', output: 'Market maps, segment summaries, and sourced industry updates', reviewer: 'Engagement lead or subject-matter expert' },
+  { name: 'Market and industry landscapes', group: 'Deliver client work', question: 'How is a market organized, and which developments are relevant to the business question?', inputs: 'Approved industry sources, registries, reports, and the clientâ€™s scope and terminology', output: 'Market maps, segment summaries, and sourced industry updates', reviewer: 'Engagement lead or subject-matter expert' },
   { name: 'Competitor intelligence', group: 'Track markets and talent', question: 'What has changed in the competitor set that may matter to a client or campaign?', inputs: 'Approved competitor websites, public announcements, product information, and prior reviewed findings', output: 'Dated competitor profiles and change briefs with supporting sources', reviewer: 'Strategy or account lead' },
   { name: 'Recruitment market research', group: 'Track markets and talent', question: 'How is the relevant employer, role, and talent market changing for a search or client brief?', inputs: 'Approved public employer and labor-market sources, role requirements, and client search criteria', output: 'Employer landscape briefs, role and market context, and pre-call research', reviewer: 'Recruiter or research lead' },
   { name: 'Industry and policy monitoring', group: 'Track markets and talent', question: 'Which changes in selected industries or public rules may affect the business or its clients?', inputs: 'Approved regulator, registry, trade-body, and company sources with defined topics and dates', output: 'Change alerts and periodic briefs that distinguish confirmed updates from items needing review', reviewer: 'Relevant practice or compliance lead' },
@@ -62,122 +62,20 @@ export const SITE_RESEARCH_EXAMPLES = [
 export const SITE_MAX_SUPPORT = "AI Agentship builds, operates, and improves one recurring research workflow with your team. You provide the research question, approved sources, named reviewer, access, and feedback. We own the build, operation, quality process, and ongoing improvement. Additional workflows, higher volume, custom integrations, and expanded data access are scoped separately. Third-party software and AI usage are separate."
 
 export const SITE_PACKAGES = [
-  {
-    "name": "Starter",
-    "title": "Research System Starter",
-    "url": "https://whop.com/ai-agentship-com/research-system-starter/",
-    "label": "Get Research System Starter",
-    "price": "Free",
-    "cadence": "",
-    "badge": "Start here",
-    "includes": "",
-    "description": "A free Notion starter workspace with a sample workflow and setup guidance. Includes templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.",
-    "features": [
-      "Templates for research questions and approved sources",
-      "Evidence records, research briefs, and review",
-      "Sample workflow and setup guidance",
-      "Sample data; live source and agent connections require configuration"
-    ]
-  },
-  {
-    "name": "Builder",
-    "title": "Research System Builder",
-    "url": "https://whop.com/ai-agentship-com/research-system-builder/",
-    "label": "Get Research System Builder",
-    "price": "$349",
-    "cadence": "one-time",
-    "badge": "Build and test your own workflow",
-    "includes": "",
-    "description": "For operators, founders, and teams that want to build and test their own research workflow. You configure and test the implementation.",
-    "features": [
-      "Expanded templates and assets for account research",
-      "Source mapping, agent tasks, and evidence tracking",
-      "Review, testing, and handover documentation",
-      "You configure and test the implementation"
-    ]
-  },
-  {
-    "name": "Managed",
-    "title": "Managed Research System",
-    "url": "https://calendly.com/chat-aiagentship/30min",
-    "label": "Discuss a Managed Research System",
-    "price": "$2,500",
-    "cadence": "/month",
-    "badge": "",
-    "includes": "",
-    "description": "AI Agentship builds, operates, and improves one recurring research workflow with your team. Output is 4–8 research briefs per month or scope agreed during onboarding.",
-    "features": [
-      "Workflow setup, source governance, and agent configuration",
-      "Evidence and review workflow",
-      "4–8 research briefs per month or scope agreed during onboarding",
-      "Monthly improvement session and handover documentation",
-      "Additional workflows, higher volume, custom integrations, and expanded data access scoped separately"
-    ]
-  }
+  { name: 'Starter', title: 'Research Intelligence Starter', url: SITE_PRO_URL, label: 'Get the Research Intelligence Starter', price: '$349', cadence: 'one-time', badge: 'Build one workflow', includes: '', description: 'Build the foundation for one research intelligence workflow with a blueprint, source map, agent task framework, brief template, evidence and review checklist, setup guide, and one implementation walkthrough.', features: ['Research workflow blueprint for one use case', 'Approved-source starter map and AI agent task framework', 'Account brief or research brief template', 'Evidence and review checklist', 'Setup guide and one implementation walkthrough', 'You configure and test the workflow; ongoing operation and live integrations are not included'] },
+  { name: 'Managed', title: 'Managed Research Intelligence System', url: SITE_CONSULTATION_URL, label: 'Discuss a Managed Research Intelligence System', price: 'From $2,500', cadence: '/month', badge: 'Built and operated with your team', includes: '', description: 'Build, operate, and improve one recurring research intelligence workflow with your team.', features: ['One recurring workflow, such as account, signal, competitive, or market intelligence', 'Source map and research method', 'AI agent workflow setup and recurring research runs', 'Structured intelligence outputs and expert-review workflow', 'Monthly optimization and ongoing Forward-Deployed Operator support', 'Additional workflows can be added as your system matures'] },
 ] as const
 export const SITE_FAQS = [
-  {
-    q: 'What does AI Agentship build?',
-    a: 'We build agentic business research systems for agencies, consultancies, and recruitment firms. The first commercial wedge is GTM account research: turning lead lists into sourced briefs accepted by a named reviewer and used to prepare outreach or a discovery call.'
-  },
-  {
-    q: 'What is an agentic research system?',
-    a: 'It is a repeatable research workflow connecting an organization’s methods, knowledge, approved sources, AI agents, and expert review. Agents gather and compare evidence and prepare briefs. Reviewers assess conclusions before use.'
-  },
-  {
-    q: 'Who is this for?',
-    a: 'AI-native agencies and boutique B2B consultancies, typically 5–50 people, plus recruitment research firms that repeatedly prepare account, client, market, or competitor research for sales, proposals, and client delivery.'
-  },
-  {
-    q: 'What business research systems can AI Agentship build?',
-    a: 'Illustrative workflows include account and buyer research, competitor intelligence, market landscapes, client opportunity briefs, proposal and campaign research, partner assessment, recruitment market research, customer feedback synthesis, industry monitoring, and executive decision briefs. Each is scoped to a business question, approved sources, a repeatable method, and a named reviewer.'
-  },
-  {
-    q: 'How do you choose the first business research workflow?',
-    a: 'Start with a recurring question that has a clear business decision, repeatable inputs, an identifiable reviewer, and an output the team can use. Account research is one common starting point; the first workflow should be selected with the team that owns the work.'
-  },
-  {
-    q: 'What is Research System Starter?',
-    a: 'A free Notion starter workspace with a sample workflow and setup guidance. It includes templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.'
-  },
-  {
-    q: 'What is Research System Builder?',
-    a: 'A $349 one-time set of expanded templates and assets for operators, founders, and teams building and testing their own research workflow. It covers account research, source mapping, agent tasks, evidence tracking, review, testing, and handover documentation.'
-  },
-  {
-    q: 'Do we need engineering skills to get started?',
-    a: 'You can use the starter workspace and builder resources without engineering experience. Connecting live sources and agents may require API configuration, coding, data access, or technical assistance.'
-  },
-  {
-    q: 'Are the research agents already connected to our sources?',
-    a: 'No. Starter and Builder provide templates and guidance. Live source and agent connections require configuration and approved access, followed by testing against agreed review standards.'
-  },
-  {
-    q: 'What is the Research Workflow Audit?',
-    a: 'A $1,250 one-time tailored diagnostic for one recurring research workflow, including a 60-minute walkthrough. It covers the business question and decision, current workflow, sources and gaps, access and data handling, research method and brief format, agent tasks, review and acceptance criteria, TTV milestone, and implementation recommendation. If you begin a Managed Research System within 30 days, the audit fee is credited toward the first month.'
-  },
-  {
-    q: 'What does Managed Research System include?',
-    a: 'For $2,500/month, AI Agentship builds, operates, and improves one recurring research workflow with your team. You provide the question, approved sources, named reviewer, access, and feedback; we own the build, operation, quality process, and ongoing improvement. Output is 4–8 research briefs per month or scope agreed during onboarding.'
-  },
-  {
-    q: 'Can I start with account research?',
-    a: 'Yes. We turn a lead list into sourced, reviewed account briefs your team can use before outreach, discovery calls, and proposals. The first account research TTV milestone is a brief accepted by its named reviewer and used to prepare outreach or a discovery call.'
-  },
-  {
-    q: 'How can I check the research?',
-    a: 'Material claims can include links or document references, and the brief can flag missing or conflicting evidence. Your team decides whether the findings are suitable for its work; review does not guarantee correctness.'
-  },
-  {
-    q: 'What is Research Operations Partnership?',
-    a: 'A separately scoped partnership for agencies and AI businesses that want repeatable research and reporting inside client delivery.'
-  },
-  {
-    q: 'How do you measure Time-to-Value (TTV)?',
-    a: 'Measure Time-to-Value from agreed kickoff to the first research output accepted by its named reviewer. Record actual use separately. Track quality against acceptance criteria, human preparation and review effort, total cost, and reuse of checked evidence and methods. Financial impact must be observed or identified as an estimate; no fixed TTV is promised.'
-  },
-  {
-    q: 'Do you promise a fixed delivery time?',
-    a: 'No. Timing depends on source access, scope, the research method, and adoption. Downloading the free resources is a starting point, not proof of value in a live workflow.'
-  }
+  { q: 'What is a research intelligence system?', a: 'It turns a recurring business question into a repeatable AI-assisted workflow with approved sources, evidence records, and expert review.' },
+  { q: 'Do you build AI agents?', a: 'Yes. AIAgentship builds bounded AI-agent workflows for collecting, comparing, and structuring research. Humans review and approve outputs before use.' },
+  { q: 'Do you replace our team’s judgment?', a: 'No. The system removes repetitive research preparation; your experts retain judgment and approve the intelligence.' },
+  { q: 'What is the difference between this and an AI workspace?', a: 'An AI workspace stores documents and helps draft content. A research intelligence system defines the question, sources, workflow, evidence standards, review process, and recurring operation.' },
+  { q: 'What is the difference between this and a GTM agency?', a: 'AIAgentship does not run campaigns or send outreach. We build the research layer behind your GTM work.' },
+  { q: 'What data sources can we use?', a: 'Approved internal sources, public web sources, CRM data, documents, research databases, and permitted third-party providers may be used, subject to access and permissions.' },
+  { q: 'How do you prevent inaccurate or unsupported claims?', a: 'Approved sources, evidence links, confidence levels, contradiction tracking, acceptance criteria, and named human review help surface unsupported or conflicting claims. Review does not guarantee correctness.' },
+  { q: 'Who reviews the research?', a: 'Your named expert reviews and approves the output before anyone uses it.' },
+  { q: 'How long does implementation take?', a: 'Timing depends on source access, workflow complexity, review requirements, and client availability.' },
+  { q: 'What happens after the first workflow is live?', a: 'AIAgentship monitors quality, maintains sources, handles exceptions, tunes agent instructions, and improves the workflow over time.' },
+  { q: 'Do we need technical staff?', a: 'Not always. More advanced integrations may require support from your team or a technology provider.' },
+  { q: 'Can you work with our existing CRM, data providers, and AI tools?', a: 'Yes, where access and permissions allow.' },
 ]

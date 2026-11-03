@@ -28,6 +28,7 @@ export const metadata: Metadata = {
   creator: 'AI Agentship', publisher: 'AI Agentship',
   icons: { icon: '/logo.png', apple: '/logo.png' },
   category: 'AI business research systems',
+  keywords: ['research intelligence systems', 'AI business research', 'account intelligence', 'GTM research', 'competitive intelligence', 'market research workflows', 'expert-reviewed AI research'],
 }
 
 export const viewport = {

@@ -82,7 +82,7 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Record when the team actually uses the accepted output as a separate measure. Keep access delays, scope changes, and unfinished engagements visible. Track total cost, quality, and review effort alongside elapsed time. Acceptance does not prove business impact, and no fixed delivery time or improvement is guaranteed.'
       ] },
       { id: 'ways-to-start', title: 'Choose a practical starting point', paragraphs: [
-        'The Research System Starter is a free Notion workspace with sample workflow and setup guidance. Research System Builder provides expanded templates and assets for operators building their own research workflow. Managed Research System is built and operated with your team.',
+        'Research Intelligence Starter is a $349 one-time toolkit for building one research workflow. The Managed Research Intelligence System is built and operated with your team.',
         'You do not need engineering experience to inspect the sample workspace. Connecting live tools can require API configuration, coding, or technical assistance. Pick the support level around the actual workflow and the implementation skills your team has.'
       ] },
     ],
@@ -136,8 +136,8 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Record failures as well as successful runs. Missing inputs, permission errors, unavailable tools, and conflicting sources are useful operating signals. An agent-ready system should make exceptions visible so a person can decide what happens next.'
       ] },
       { id: 'free-workspace', title: 'Access the research system resources', paragraphs: [
-        'Research System Starter is a free Notion workspace with a sample workflow and setup guidance. Live source and agent connections require configuration.',
-        'Research System Builder adds templates and assets for self-implementation. Managed Research System includes build, operation, and ongoing improvement; technical configuration, third-party subscriptions, and model usage are scoped or billed separately.'
+        'Research Intelligence Starter is a $349 one-time toolkit for one research workflow. You configure and test the implementation; live integrations and ongoing operation are not included.',
+        'Research Intelligence Starter includes templates and assets for self-implementation. Managed Research Intelligence System includes build, operation, and ongoing improvement; technical configuration, third-party subscriptions, and model usage are scoped or billed separately.'
       ] },
     ],
     checklist: ['Define stable knowledge, task, and output structures.', 'Write instructions with clear input and output requirements.', 'Configure tools and permissions explicitly.', 'Keep sources and exceptions beside each output.', 'Assign a human owner for review and maintenance.'],

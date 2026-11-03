@@ -3,14 +3,16 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
-import { SITE_CTA_URL } from '@/lib/site-content'
+import { SITE_CONSULTATION_URL } from '@/lib/site-content'
 
 const navLinks = [
-  { label: 'Business Research', href: '/research-systems' },
-  { label: 'Plans & support', href: '/#pricing' },
-  { label: 'Process', href: '/#process' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Research Intelligence', href: '/#research-intelligence' },
+  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'Use Cases', href: '/#use-cases' },
+  { label: 'Trust & Governance', href: '/#trust-governance' },
+  { label: 'Pricing', href: '/#pricing' },
   { label: 'Guides', href: '/guides' },
+  { label: 'About', href: '/about' },
 ]
 
 export function Navbar() {
@@ -47,8 +49,8 @@ export function Navbar() {
             {navLinks.map(link => <Link key={link.href} href={link.href} className="nav-link">{link.label}</Link>)}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary hidden sm:inline-flex max-w-[22rem]" aria-label="Get Research System Starter">
-              Get Research System Starter<ArrowUpRight size={15} aria-hidden="true" />
+            <a href={SITE_CONSULTATION_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary hidden sm:inline-flex max-w-[22rem]" aria-label="Discuss a Managed Research Intelligence System">
+              Discuss a Managed Research Intelligence System<ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen(open => !open)} aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="mobile-navigation">
               {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
@@ -57,7 +59,7 @@ export function Navbar() {
         </div>
         {mobileOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="glass-mobile-menu lg:hidden flex flex-col gap-1">
           {navLinks.map(link => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="nav-link">{link.label}</Link>)}
-          <a href={SITE_CTA_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary" onClick={() => setMobileOpen(false)}>Get Research System Starter</a>
+          <a href={SITE_CONSULTATION_URL} data-cta="primary" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary" onClick={() => setMobileOpen(false)}>Discuss a Managed Research Intelligence System</a>
         </nav>}
       </div>
     </header>
