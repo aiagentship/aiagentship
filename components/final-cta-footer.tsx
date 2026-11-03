@@ -1,13 +1,67 @@
-import { SITE_CTA_URL, SITE_CONSULTATION_URL } from '@/lib/site-content'
-import { RunnerGame } from './runner-game'
-export function FinalCTA() {
-  return <section id="contact" className="px-6"><div className="mx-auto max-w-7xl glass-panel glass-strong p-8 sm:p-12 text-center"><h2>Build the research intelligence system behind your team.</h2><p className="text-muted-foreground mt-4">Start with one recurring workflow. Turn scattered research into expert-reviewed intelligence your team can use again and again.</p><a href={SITE_CONSULTATION_URL} className="glass-button glass-button--primary mt-6">Discuss a Managed Research Intelligence System</a><a href={SITE_CTA_URL} className="glass-button mt-6 ml-3">Get the Research Intelligence Starter</a></div></section>
+import Link from 'next/link'
+import { BRAND, NAV_LINKS, CTAS } from '@/lib/offer'
+
+const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
+  Offer: [
+    { label: 'Services', href: '/services' },
+    { label: 'Pricing', href: '/pricing' },
+    { label: 'Agentic Funnel Framework', href: '/framework' },
+    { label: 'Free Agentic Funnel Audit', href: '/audit' },
+  ],
+  Explore: [
+    { label: 'The demo', href: '/#demo' },
+    { label: 'How it works', href: '/#how-it-works' },
+    { label: 'About', href: '/about' },
+    { label: 'FAQ', href: '/faq' },
+  ],
+  'For agents': [
+    { label: 'Agent access & MCP tools', href: '/agents' },
+    { label: 'llms.txt', href: '/llms.txt' },
+    { label: 'company.md', href: '/company.md' },
+    { label: 'services.md', href: '/services.md' },
+    { label: 'pricing.md', href: '/pricing.md' },
+    { label: 'faq.md', href: '/faq.md' },
+    { label: 'security.md', href: '/security.md' },
+    { label: 'contact.md', href: '/contact.md' },
+  ],
 }
-const FOOTER_NAV = {
-  Systems: [{label:'Research Intelligence',href:'/#research-intelligence'},{label:'How It Works',href:'/#how-it-works'},{label:'Use Cases',href:'/#use-cases'},{label:'Trust & Governance',href:'/#trust-governance'}],
-  Explore: [{label:'Pricing',href:'/#pricing'},{label:'About',href:'/about'},{label:'Guides',href:'/guides'},{label:'Business research systems',href:'/research-systems'}],
-  Resources: [{label:'Get the Research Intelligence Starter',href:SITE_CTA_URL},{label:'FAQ',href:'/#faq'},{label:'Agent access',href:'/agents'},{label:'Newsletter',href:'https://aiagentship.substack.com'},{label:'GitHub',href:'https://github.com/aiagentship'}],
-}
+
 export function Footer() {
-  return <footer className="glass-panel glass-footer"><div className="mx-auto max-w-7xl px-6 py-12 space-y-10"><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8"><div className="space-y-4"><a href="#main-content" className="flex items-center gap-2"><img src="/logo.png" alt="" width={28} height={28} className="rounded-full" /><span className="text-sm font-semibold">AI Agentship</span></a><p className="text-sm text-muted-foreground">Research intelligence systems for business research teams.</p><p className="text-sm text-muted-foreground">Approved sources, focused agent tasks, evidence, and expert review for recurring research.</p></div>{Object.entries(FOOTER_NAV).map(([section, links]) => <nav key={section} aria-label={`Footer ${section}`}><p className="section-eyebrow mb-4">{section}</p><div className="flex flex-col gap-3">{links.map(link => <a key={link.label} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">{link.label}</a>)}</div></nav>)}</div><div className="border-t border-hairline pt-8 space-y-6"><RunnerGame /><div className="flex flex-wrap justify-between gap-4 text-sm text-muted-foreground"><p>&copy; 2026 AI Agentship. All rights reserved.</p><p>Built for AI agents. Operated and reviewed by people.</p></div></div></div></footer>
+  return (
+    <footer className="glass-panel glass-footer">
+      <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="space-y-4">
+            <Link href="/" className="flex items-center gap-2">
+              <img src="/logo.png" alt="" width={28} height={28} className="rounded-full" />
+              <span className="text-sm font-semibold">AI Agentship</span>
+            </Link>
+            <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}.</p>
+            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
+              {CTAS.primary.label}
+            </Link>
+          </div>
+          {Object.entries(FOOTER_NAV).map(([section, links]) => (
+            <nav key={section} aria-label={`Footer ${section}`}>
+              <p className="section-eyebrow mb-4">{section}</p>
+              <div className="flex flex-col gap-3">
+                {links.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          ))}
+        </div>
+        <div className="border-t border-hairline pt-8 flex flex-wrap justify-between gap-4 text-sm text-muted-foreground">
+          <p>&copy; 2026 AI Agentship. All rights reserved.</p>
+          <p>
+            We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases. Humans stay in
+            control of high-risk actions.
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
 }

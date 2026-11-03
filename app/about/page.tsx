@@ -1,10 +1,60 @@
-import { Navbar } from '@/components/navbar'
-import { Footer } from '@/components/final-cta-footer'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ContentShell } from '@/components/content-shell'
+import { ABOUT, BRAND, CTAS, GUARDRAILS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
-import { SITE_FOUNDER } from '@/lib/site-content'
 
-export const metadata = metadataForPage('About AI Agentship | Research Intelligence Systems', 'Meet the operator-led team building governed research intelligence systems for business research teams.', '/about')
+export const metadata: Metadata = metadataForPage(`About | ${BRAND.name}`, ABOUT.body, '/about')
 
 export default function AboutPage() {
-  return <><Navbar /><main id="main-content" className="mx-auto max-w-5xl px-6 pt-32 pb-20"><p className="section-eyebrow mb-4">About AI Agentship</p><h1 className="text-4xl sm:text-6xl font-semibold tracking-tight">Research systems built around how your experts work.</h1><p className="text-lg text-muted-foreground mt-7 max-w-3xl">AIAgentship works with business research teams to turn recurring questions into governed, repeatable workflows. A Forward-Deployed Operator helps define the question, map approved sources, configure agent tasks, establish review standards, test the workflow, and document it for ongoing use.</p><div className="glass-panel p-7 mt-10"><h2 className="text-2xl font-semibold">{SITE_FOUNDER.name}</h2><p className="text-muted-foreground mt-2">{SITE_FOUNDER.role}</p><p className="mt-5">{SITE_FOUNDER.thesis}</p><p className="text-muted-foreground mt-3">{SITE_FOUNDER.thesisExplanation}</p></div><div className="mt-6"><div className="glass-inset p-6 text-sm text-muted-foreground"><strong className="text-foreground">[ADD PROOF: founder video explaining who the system is for and who it is not for]</strong><p className="mt-2">Placeholder for a real founder recording.</p></div></div></main><Footer /></>
+  return (
+    <ContentShell>
+      <header className="page-hero !px-0 !pt-0">
+        <span className="section-eyebrow">About</span>
+        <h1 className="mt-3">{ABOUT.h2}</h1>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{ABOUT.body}</p>
+      </header>
+
+      <section className="!py-12">
+        <h2>Principles</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {ABOUT.principles.map((principle) => (
+            <div key={principle.title} className="glass-panel p-7">
+              <h3 className="text-lg font-semibold">{principle.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{principle.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="!py-12">
+        <div className="glass-panel p-8">
+          <h2 className="!text-2xl">What we never claim</h2>
+          <ul className="mt-5 grid gap-2 md:grid-cols-2">
+            {GUARDRAILS.neverClaim.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-[15px] text-muted-foreground">
+                <span aria-hidden="true" style={{ color: 'var(--destructive)' }}>✕</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[13px] text-text-dim">{GUARDRAILS.webmcpNote}</p>
+        </div>
+      </section>
+
+      <section className="!py-12">
+        <div className="glass-panel glass-strong p-10 text-center">
+          <h2>{BRAND.corePromise}.</h2>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
+              {CTAS.primary.label}
+            </Link>
+            <Link href={CTAS.secondary.url} className="glass-button">
+              {CTAS.secondary.label}
+            </Link>
+          </div>
+        </div>
+      </section>
+    </ContentShell>
+  )
 }

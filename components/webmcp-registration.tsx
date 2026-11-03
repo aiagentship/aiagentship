@@ -33,13 +33,16 @@ export function WebMcpRegistration() {
         context = contextOf(document) || contextOf(navigator)
       }
       if (!context || controller.signal.aborted) return
-      for (const tool of createSiteTools(path => router.push(path))) {
+      // WebMCP layer is experimental: register only the browser-agent tool subset
+      // and never let core site functionality depend on it.
+      for (const tool of createSiteTools(path => router.push(path)).filter((tool) => tool.layer === 'webmcp')) {
         if (controller.signal.aborted) break
         await context.registerTool(tool, { signal: controller.signal })
         registered.push(tool.name)
       }
       if (controller.signal.aborted) return
       document.documentElement.dataset.webmcp = 'ready'
+      document.documentElement.dataset.webmcpStatus = 'experimental'
       for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
         const action = Object.entries(SITE_ACTIONS).find(([, value]) => value.url === link.href)
         if (action) { link.dataset.webmcpAction = action[0]; link.dataset.webmcpTool = 'activate-site-action' }
@@ -52,6 +55,7 @@ export function WebMcpRegistration() {
       controller.abort()
       for (const name of registered) context?.unregisterTool?.(name)
       delete document.documentElement.dataset.webmcp
+      delete document.documentElement.dataset.webmcpStatus
     }
   }, [router])
   return null

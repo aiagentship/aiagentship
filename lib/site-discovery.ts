@@ -1,164 +1,436 @@
-import { SITE_TITLE, SITE_DESCRIPTION, SITE_HEADLINE, SITE_SUBHEADLINE, SITE_CAPABILITIES, SITE_PACKAGES, SITE_FAQS, SITE_CTA_URL, SITE_PRO_URL, SITE_MAX_URL, SITE_CONSULTATION_URL, SITE_MAX_SUPPORT, SITE_OPERATOR_COPY, SITE_PROCESS_COPY, SITE_MEASURES, SITE_GAP, SITE_SOLUTION, SITE_FOUNDER, SITE_DEPARTMENTS, SITE_RESEARCH_EXAMPLES } from './site-content'
-import { SITE_GUIDES, guideDates, relatedGuides } from './site-guides'
+// Discovery layer: structured data + machine-readable markdown, all sourced from lib/offer.ts.
+import {
+  BRAND,
+  CATEGORY_LANGUAGE,
+  SERVICES,
+  PRICING,
+  FAQS,
+  PROCESS,
+  SPRINT_DELIVERABLES,
+  AUDIENCES,
+  KNOWLEDGE_BASE,
+  GUARDRAILS,
+  DEMO,
+  CTAS,
+  NAV_LINKS,
+  SITE_ORIGIN,
+  SITE_UPDATED,
+  absoluteUrl,
+  ABOUT,
+  AUDIT_SECTION,
+  FRAMEWORK,
+} from './offer'
 
-export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-11-03'
-export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
+export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
+
 export const SITE_SECTIONS = {
   home: { title: 'Home', path: '/' },
-  operator: { title: 'Forward-Deployed Operator', path: '/#operator' },
-  about: { title: 'About', path: '/about' },
-  systems: { title: 'Research Intelligence', path: '/#research-intelligence' },
-  audience: { title: 'Use Cases', path: '/#use-cases' },
-  departments: { title: 'Business Research Systems', path: '/research-systems#departments' },
-  services: { title: 'Research workflows', path: '/#use-cases' },
-  workspaces: { title: 'Research Intelligence Starter', path: '/#pricing' },
+  problem: { title: 'The problem', path: '/#problem' },
+  solution: { title: 'Build an Agentic Funnel', path: '/#solution' },
+  beforeAfter: { title: 'Before and after', path: '/#before-after' },
+  included: { title: "What's included", path: '/#included' },
+  who: { title: 'Who this is for', path: '/#who' },
+  how: { title: 'How it works', path: '/#how-it-works' },
+  demo: { title: 'Live proof: the demo', path: '/#demo' },
+  audit: { title: 'Free Agentic Funnel Audit', path: '/audit' },
   pricing: { title: 'Pricing', path: '/#pricing' },
-  process: { title: 'How It Works', path: '/#how-it-works' },
-  trust: { title: 'Trust & Governance', path: '/#trust-governance' },
-  partnerships: { title: 'Partnerships', path: '/#contact' },
   faq: { title: 'Questions and answers', path: '/#faq' },
-  contact: { title: 'Next steps', path: '/#contact' },
-  guides: { title: 'Agentic research guides', path: '/guides' },
+  contact: { title: 'Contact and next steps', path: '/contact' },
+  services: { title: 'Services', path: '/services' },
+  about: { title: 'About', path: '/about' },
+  framework: { title: 'Agentic Funnel Framework template', path: '/framework' },
   agents: { title: 'Agent access and tools', path: '/agents' },
 } as const
 export type SectionKey = keyof typeof SITE_SECTIONS
+
 export const SITE_ACTIONS = {
-  workspace: { label: 'Get the Research Intelligence Starter', url: SITE_CTA_URL, section: 'pricing', selector: '#pricing a' },
-  pro: { label: 'Get the Research Intelligence Starter', url: SITE_PRO_URL, section: 'pricing', selector: '#pricing a' },
-  support: { label: 'Discuss a Managed Research Intelligence System', url: SITE_MAX_URL, section: 'pricing', selector: '#pricing a' },
-  consultation: { label: 'Discuss a Managed Research Intelligence System', url: SITE_CONSULTATION_URL, section: 'contact', selector: '#contact a' },
-  implementation: { label: 'Book a free 20-minute Research Workflow Audit', url: SITE_CONSULTATION_URL, section: 'pricing', selector: '#audit-enquiry a' },
-  partnership: { label: 'Discuss a Partnership', url: SITE_CONSULTATION_URL, section: 'contact', selector: '#contact a' },
+  audit: { label: 'Get an Agentic Funnel Audit', url: CTAS.primary.url, section: 'audit', selector: '#audit a' },
+  demo: { label: 'See the AI Agentship Demo', url: CTAS.secondary.url, section: 'demo', selector: '#demo a' },
+  sprint: { label: 'Get an Agentic Funnel Sprint', url: '/contact', section: 'pricing', selector: '#pricing a' },
+  contact: { label: 'Contact AI Agentship', url: '/contact', section: 'contact', selector: '#contact a' },
+  framework: { label: 'Get the Agentic Funnel Framework', url: '/framework', section: 'pricing', selector: '#pricing a' },
 } as const
 
-export const publicPlans = SITE_PACKAGES.map(plan => ({ ...plan, name: plan.title, id: plan.name === 'Managed' ? 'managed' : 'starter', currency: 'USD', amount: Number(plan.price.replace(/[^0-9.]/g, '')), payment: plan.name === 'Managed' ? 'monthly' : 'one-time' }))
-const formatPriceAndCadence = (plan: typeof publicPlans[number]) => `${plan.price}${plan.cadence.startsWith('/') ? '' : plan.cadence ? ' ' : ''}${plan.cadence}`
+export const publicPlans = [
+  {
+    id: 'audit',
+    name: 'audit',
+    title: PRICING.plans[0].name,
+    price: PRICING.plans[0].price,
+    cadence: 'one-time',
+    currency: 'USD',
+    amount: 0,
+    payment: 'none',
+    description: PRICING.plans[0].purpose,
+    features: [...PRICING.plans[0].includes],
+    url: absoluteUrl('/audit'),
+  },
+  {
+    id: 'sprint',
+    name: 'sprint',
+    title: PRICING.plans[1].name,
+    price: PRICING.plans[1].price,
+    cadence: 'from',
+    currency: 'USD',
+    amount: 2500,
+    payment: 'project',
+    description: PRICING.plans[1].purpose,
+    features: [...PRICING.plans[1].includes],
+    url: absoluteUrl('/contact'),
+  },
+]
+
+const formatPriceAndCadence = (plan: (typeof publicPlans)[number]) =>
+  plan.id === 'sprint' ? `${plan.price}` : plan.price
 
 export const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', '@id': absoluteUrl('/#organization'), name: 'AI Agentship', url: absoluteUrl(), logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') }, description: SITE_DESCRIPTION, slogan: SITE_HEADLINE, knowsAbout: SITE_CAPABILITIES, sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship'], founder: { '@type': 'Person', name: SITE_FOUNDER.name, jobTitle: SITE_FOUNDER.role, url: absoluteUrl('/about') } },
-    { '@type': 'WebSite', '@id': absoluteUrl('/#website'), name: 'AI Agentship', url: absoluteUrl(), description: SITE_DESCRIPTION, publisher: { '@id': absoluteUrl('/#organization') }, inLanguage: 'en' },
-    { '@type': 'WebPage', '@id': absoluteUrl('/#webpage'), url: absoluteUrl(), name: SITE_TITLE, description: SITE_DESCRIPTION, isPartOf: { '@id': absoluteUrl('/#website') }, about: { '@id': absoluteUrl('/#organization') }, dateModified: SITE_UPDATED },
-    { '@type': 'Service', '@id': absoluteUrl('/#service'), name: 'Research intelligence systems for business teams', url: absoluteUrl('/'), serviceType: ['Research intelligence systems', ...SITE_CAPABILITIES], description: 'AIAgentship builds the AI-agent research layer behind sales, delivery, and strategy work, turning accounts, markets, competitors, and signals into expert-reviewed intelligence.', provider: { '@id': absoluteUrl('/#organization') }, areaServed: 'Worldwide' },
-    { '@type': 'FAQPage', '@id': absoluteUrl('/#faq'), url: absoluteUrl('/#faq'), mainEntity: SITE_FAQS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
-    ...publicPlans.map(plan => ({ '@type': plan.id === 'managed' ? 'Service' : 'Product', '@id': absoluteUrl('/#offer-' + plan.id), name: plan.title, description: plan.description, url: plan.url, ...(plan.id === 'managed' ? { provider: { '@id': absoluteUrl('/#organization') } } : { brand: { '@type': 'Brand', name: 'AI Agentship' } }), offers: { '@type': 'Offer', url: plan.url, price: plan.amount, priceCurrency: 'USD', ...(plan.id === 'managed' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.amount, priceCurrency: 'USD', billingDuration: 'P1M' } } : {}), seller: { '@id': absoluteUrl('/#organization') } } })),
+    {
+      '@type': 'Organization',
+      '@id': absoluteUrl('/#organization'),
+      name: BRAND.name,
+      url: absoluteUrl(),
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') },
+      description: BRAND.metaDescription,
+      slogan: BRAND.headline,
+      knowsAbout: [...CATEGORY_LANGUAGE],
+      sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship'],
+      founder: {
+        '@type': 'Person',
+        name: 'AI Agentship',
+        jobTitle: BRAND.founderRole,
+        url: absoluteUrl('/about'),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      name: BRAND.name,
+      url: absoluteUrl(),
+      description: BRAND.metaDescription,
+      publisher: { '@id': absoluteUrl('/#organization') },
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': absoluteUrl('/#webpage'),
+      url: absoluteUrl(),
+      name: `${BRAND.headline} | ${BRAND.name}`,
+      description: BRAND.metaDescription,
+      isPartOf: { '@id': absoluteUrl('/#website') },
+      about: { '@id': absoluteUrl('/#organization') },
+      dateModified: SITE_UPDATED,
+    },
+    {
+      '@type': 'Service',
+      '@id': absoluteUrl('/#service'),
+      name: 'Agentic Funnel Sprint',
+      url: absoluteUrl('/services'),
+      serviceType: ['Agentic Funnel design', 'AI-native website design', 'Agent-First Optimization (AEO)'],
+      description: BRAND.positioningNote,
+      provider: { '@id': absoluteUrl('/#organization') },
+      areaServed: 'Worldwide',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': absoluteUrl('/#faq'),
+      url: absoluteUrl('/#faq'),
+      mainEntity: FAQS.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+    {
+      '@type': 'Product',
+      '@id': absoluteUrl('/#offer-framework'),
+      name: 'Agentic Funnel Framework',
+      description: 'A one-time template kit for building Agentic Funnels: starter template, llms.txt generator, Company Brain template, MCP scaffold, WebMCP snippet, and launch checklist.',
+      brand: { '@type': 'Brand', name: BRAND.name },
+      offers: {
+        '@type': 'Offer',
+        url: absoluteUrl('/framework'),
+        price: '299',
+        priceCurrency: 'USD',
+        seller: { '@id': absoluteUrl('/#organization') },
+      },
+    },
   ],
 }
+
 export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
-export const guideMarkdown = (guide: typeof SITE_GUIDES[number]) => [
-  '# ' + guide.title,
-  guide.answer,
-  ...guide.sections.map(section => ['## ' + section.title, ...section.paragraphs].join('\n\n')),
-  '## Implementation checklist\n' + guide.checklist.map(item => '- ' + item).join('\n'),
-  ...(guide.sources?.length ? ['## Sources and further reading\n' + guide.sources.map(source => '- [' + source.title + '](' + source.url + ')').join('\n')] : []),
-  '## Keep learning\n' + relatedGuides(guide).map(item => '- [' + item.title + '](' + absoluteUrl('/guides/' + item.slug) + ')').join('\n'),
-  'Source: ' + absoluteUrl('/guides/' + guide.slug),
-  'Published: ' + guideDates(guide).published + '\nUpdated: ' + guideDates(guide).modified,
-  'Explore plans: ' + absoluteUrl('/#pricing'),
-].join('\n\n') + '\n'
 
-export const homeMarkdown = () => `# AI Agentship
+// ─── Markdown layer ───────────────────────────────────────────────────
 
-## ${SITE_HEADLINE}
+export const companyMarkdown = () => `# ${BRAND.name}
 
-${SITE_SUBHEADLINE}
+> ${BRAND.positioningNote}
 
-Built for agencies, consultancies, recruitment firms, and GTM teams that need evidence-backed research—not another AI demo.
+**Category:** ${CATEGORY_LANGUAGE.join(' · ')}
 
-## Research should not start from zero every time
+**Core promise:** ${BRAND.corePromise}
 
-Before: teams research accounts, clients, candidates, and markets manually; information is scattered across tabs, documents, spreadsheets, CRM notes, and people’s heads; outputs vary and context disappears. AI drafts can be difficult to trust.
+## What we do
 
-After: teams use an approved research method and source map; agents run repeatable workflows; structured briefs include evidence links; named experts review and approve outputs; reusable evidence strengthens future work.
+${BRAND.subheadline}
 
-## Start with account intelligence
+${BRAND.proofLine}
 
-We turn a target-account list into sourced, expert-reviewed account briefs for outreach preparation, discovery calls, proposals, and ABM. Briefs cover account relevance, likely priorities, timing signals, risks, gaps, contradictions, and a recommended conversation angle. AIAgentship does not send outreach or run campaigns.
+## Three audiences
 
-## Other intelligence workflows
-- Signal Intelligence: relevant account and market signals become alerts and updated briefs.
-- Competitive Intelligence: competitor and market changes become decision-ready briefs.
-- Market and Client Research: repeatable research supports proposals, client strategy, market entry, and advisory work.
+${['Human decision-makers', 'AI assistants', 'Agentic workflows']
+  .map((label, index) => `- **${label}** — ${['High-converting, clean, fast visual design.', 'Clear semantic structures, accessible markdown resources, llms.txt, and schema markup.', 'MCP gateways and optional WebMCP tools for approved information and limited pre-authorized actions.'][index]}`)
+  .join('\n')}
+
+## Principles
+
+${ABOUT.principles.map((p) => `- **${p.title}:** ${p.body}`).join('\n')}
+
+## What we never claim
+
+${GUARDRAILS.neverClaim.map((item) => `- ${item}`).join('\n')}
+
+Source: ${absoluteUrl('/company.md')}
+Updated: ${SITE_UPDATED}
+`
+
+export const servicesMarkdown = () => `# Services
+
+${SERVICES.body}
+
+${SERVICES.items.map((item) => `## ${item.title}\n${item.summary}\n\n${item.body}`).join('\n\n')}
+
+## Who this is for
+
+${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## How it works
-1. Define a recurring research question and the decision it supports.
-2. Map permitted sources, data boundaries, and evidence standards.
-3. Configure agents to collect, enrich, compare, and structure research and flag gaps.
-4. Have the named expert review and accept the brief before use.
-5. Operate the workflow, monitor quality, maintain sources, and improve it.
 
-## Trust and governance
-Approved sources; evidence links; confidence levels and assumptions; visible contradictions and gaps; named expert review; an audit-ready research trail; human approval before use; and clear data boundaries and access controls.
+${PROCESS.steps.map((step) => `${step.n}. **${step.title}** — ${step.body}`).join('\n')}
+
+Source: ${absoluteUrl('/services.md')}
+Updated: ${SITE_UPDATED}
+`
+
+export const pricingMarkdown = () => `# Pricing
+
+${PRICING.h2}
+
+${publicPlans
+  .map(
+    (plan) =>
+      `## ${plan.title}: ${formatPriceAndCadence(plan)}\n${plan.description}\n\n${plan.features.map((feature) => '- ' + feature).join('\n')}\n\nLink: ${plan.url}`,
+  )
+  .join('\n\n')}
+
+${PRICING.footnote}
+
+Source: ${absoluteUrl('/pricing.md')}
+Updated: ${SITE_UPDATED}
+`
+
+export const faqMarkdown = () => `# Questions and answers
+
+${FAQS.map((item) => `## ${item.q}\n${item.a}`).join('\n\n')}
+
+Source: ${absoluteUrl('/faq.md')}
+Updated: ${SITE_UPDATED}
+`
+
+export const securityMarkdown = () => `# Security and agent safety
+
+${GUARDRAILS.hitlNote}
+
+## Principles
+
+- Agent-facing tools are read-only by default.
+- Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions.
+- When an agent attempts an action, the interface shows what data the agent accessed and what action it wants to take.
+- Payment, email, and record modification are never completed without explicit authenticated approval.
+- ${GUARDRAILS.webmcpNote}
+- AI Agentship does not claim security or compliance certifications unless already true.
+
+Source: ${absoluteUrl('/security.md')}
+Updated: ${SITE_UPDATED}
+`
+
+export const contactMarkdown = () => `# Contact
+
+${CONTACT_MD_BODY}
+
+## Start here
+
+- Free Agentic Funnel Audit: ${absoluteUrl('/audit')}
+- Contact form: ${absoluteUrl('/contact')}
+
+Source: ${absoluteUrl('/contact.md')}
+Updated: ${SITE_UPDATED}
+`
+
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with an Agentic Funnel Audit: we will show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.`
+
+export const homeMarkdown = () => `# ${BRAND.name}
+
+## ${BRAND.headline}
+
+${BRAND.subheadline}
+
+${BRAND.proofLine}
+
+## The problem
+
+Your website was built for humans and Google. The next buyer may be an agent. If your positioning, docs, pricing, integrations, and FAQs are unclear, AI systems may summarize your company incorrectly—or overlook it entirely.
+
+## The solution: build an Agentic Funnel
+
+An Agentic Funnel is a website designed to convert human buyers while giving AI assistants, developers, and agents structured context and optional tools.
+
+${SPRINT_DELIVERABLES.items.map((item) => '- ' + item).join('\n')}
+
+## Who this is for
+
+${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## Pricing
-${publicPlans.map(plan => `### ${plan.title}: ${formatPriceAndCadence(plan)}\n${plan.description}\n${plan.features.map(feature => '- ' + feature).join('\n')}\nLink: ${plan.url}`).join('\n\n')}
 
-### Free 20-minute Research Workflow Audit
-A qualification call to discuss one recurring research workflow and whether a managed system is a fit. No paid audit deliverable is included. Book: ${SITE_CONSULTATION_URL}
+${publicPlans.map((plan) => `### ${plan.title}: ${formatPriceAndCadence(plan)}\n${plan.description}`).join('\n\n')}
 
 ## Questions and answers
-${SITE_FAQS.map(({ q, a }) => `### ${q}\n${a}`).join('\n\n')}
 
-## Practical guides
-${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)})`).join('\n')}
+${FAQS.map((item) => `### ${item.q}\n${item.a}`).join('\n\n')}
 
 Source: ${absoluteUrl()}
 Updated: ${SITE_UPDATED}
 `
-export const llmsSummary = () => `# AI Agentship
 
-> ${SITE_DESCRIPTION}
+export const llmsSummary = () => `# ${BRAND.name}
 
-## AI business research systems
-${SITE_SUBHEADLINE}
+> ${BRAND.metaDescription}
 
-A Forward-Deployed Operator works with your team to define a research question, map approved sources, configure focused agent tasks, set review standards, test the workflow, and document it for reuse.
+## What AI Agentship is
 
-## Illustrative workflow catalog
-${SITE_DEPARTMENTS.map(item => `- **${item.name}:** ${item.question} Example output: ${item.output}. Named reviewer: ${item.reviewer}.`).join('\n')}
+${BRAND.positioningNote}
 
-Examples describe possible workflows with sample data, not deployed systems or client results.
+## Category
+
+${CATEGORY_LANGUAGE.join(', ')}. Agent-First Optimization (AEO) means optimizing a website for AI discovery, comprehension, and action—it does not replace SEO.
 
 ## Offers
-${publicPlans.map(plan => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
 
-Free 20-minute Research Workflow Audit: qualification call only. Book: ${SITE_CONSULTATION_URL}
+${publicPlans.map((plan) => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
+- [Agentic Funnel Framework](${absoluteUrl('/framework')}): one-time template kit for building Agentic Funnels.
 
-## Practical guides
-${SITE_GUIDES.map(guide => `- [${guide.title}](${absoluteUrl('/guides/' + guide.slug)}): ${guide.description}`).join('\n')}
+## Key facts
+
+${KNOWLEDGE_BASE.map((entry) => `- **${entry.question}** ${entry.answer}`).join('\n')}
+
+## Important
+
+${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).join('\n')}
 
 ## Public resources
-- [Business Research Systems catalog](${absoluteUrl('/research-systems')})
-- [Full public content](${absoluteUrl('/llms-full.txt')})
-- [Agent usage guide](${absoluteUrl('/agents.txt')})
-- [WebMCP tools](${absoluteUrl('/.well-known/mcp.json')})
-- [AI content index](${absoluteUrl('/ai-index.json')})
-- [Questions and answers](${absoluteUrl('/#faq')})
-- [Managed Research System consultation](${SITE_CONSULTATION_URL})
 
-Published prices describe website offers. Confirm checkout terms before purchasing.
+- [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
+- [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
+- [Pricing](${absoluteUrl('/pricing.md')}): ${absoluteUrl('/pricing.md')}
+- [FAQ](${absoluteUrl('/faq.md')}): ${absoluteUrl('/faq.md')}
+- [Security](${absoluteUrl('/security.md')}): ${absoluteUrl('/security.md')}
+- [Contact](${absoluteUrl('/contact.md')}): ${absoluteUrl('/contact.md')}
+- [Full public content](${absoluteUrl('/llms-full.txt')}): ${absoluteUrl('/llms-full.txt')}
+- [Agent usage guide](${absoluteUrl('/agents.txt')}): ${absoluteUrl('/agents.txt')}
+- [MCP tool manifest](${absoluteUrl('/.well-known/mcp.json')}): ${absoluteUrl('/.well-known/mcp.json')}
+- [AI content index](${absoluteUrl('/ai-index.json')}): ${absoluteUrl('/ai-index.json')}
+- [Free AI-readiness audit](${absoluteUrl('/audit')}): ${absoluteUrl('/audit')}
+
+Source: ${absoluteUrl()}
+Updated: ${SITE_UPDATED}
 `
-export const researchSystemsMarkdown = () => `# Business Research Systems\n\nIllustrative workflows with sample data, not client case studies or deployed systems. Each workflow needs approved inputs, a defined method, and a named reviewer.\n\n${SITE_DEPARTMENTS.map(item => `## ${item.name}\nBusiness area: ${item.group}\nResearch question: ${item.question}\nInputs to approve: ${item.inputs}\nIllustrative outputs: ${item.output}\nNamed reviewer: ${item.reviewer}`).join('\n\n')}\n\nSource: ${absoluteUrl('/research-systems')}\nUpdated: ${SITE_UPDATED}\n`
-export const llmsFull = () => [homeMarkdown(), researchSystemsMarkdown(), ...SITE_GUIDES.map(guideMarkdown)].join('\n\n---\n\n')
-export const agentsGuide = () => `# AI Agentship: agent access guide\n\n${SITE_DESCRIPTION}\n\n## Discover\n- Canonical website: ${absoluteUrl()}\n- Human-readable agent guide: ${absoluteUrl('/agents')}\n- Short summary: ${absoluteUrl('/llms.txt')}\n- Full public content: ${absoluteUrl('/llms-full.txt')}\n- Content index: ${absoluteUrl('/ai-index.json')}\n- Structured data: ${absoluteUrl('/schema.json')}\n- Tool manifest: ${absoluteUrl('/.well-known/mcp.json')}\n\n## WebMCP browser tools\nOpen an HTML page in a compatible browser or bridge. Tools are registered on document.modelContext; browser support is provided by the MCP-B runtime when needed. Discover tools with getTools() and call executeTool(descriptor, inputObject). This is browser-session tooling, not a remote HTTP MCP server.\n\n- get-site-overview: identity, capabilities, plans, and destinations.\n- get-plans: compare the $349 one-time Research Intelligence Starter and Managed Research Intelligence System from $2,500/month.\n- get-faqs: retrieve public research system and implementation answers, optionally filtered by query.\n- search-site: search guides, FAQs, plans, and capabilities.\n- find-site-section: return a public section URL.\n- navigate-site: visibly navigate to a listed section or guide index.\n- get-next-step: return an approved Starter, managed system, free qualification call, or partnership destination.\n- activate-site-action: reveal and focus the matching human CTA; return its destination.\n- get-service-cards, reveal-free-fdo-workspace, show-organization-faq, reveal-implementation-support: public tools for service cards, the Research Intelligence Starter, FAQs, and managed system consultation.\n\n## Boundaries\nTools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Checkout and booking happen on Whop or Calendly. Confirm a consequential action with the user there. No credential, email address, or personal data is required by these tools.\n\n## Content for retrieval\nUse /index.md or /llms-full.txt for explicit markdown resources. Public HTML pages also support Accept: text/markdown. Machine-readable guides are informational aids, not authorization to change business systems.\n\nUpdated: ${SITE_UPDATED}\n`
+
+export const agentsGuide = () => `# ${BRAND.name}: agent access guide
+
+${BRAND.positioningNote}
+
+## Discover
+
+- Canonical website: ${absoluteUrl()}
+- Human-readable agent guide: ${absoluteUrl('/agents')}
+- Short summary: ${absoluteUrl('/llms.txt')}
+- Full public content: ${absoluteUrl('/llms-full.txt')}
+- Content index: ${absoluteUrl('/ai-index.json')}
+- Structured data: ${absoluteUrl('/schema.json')}
+- MCP tool manifest: ${absoluteUrl('/.well-known/mcp.json')}
+
+## Read-only MCP tools
+
+${DEMO.mcpTools.map((tool) => `- ${tool}`).join('\n')}
+
+## WebMCP browser tools (experimental)
+
+${GUARDRAILS.webmcpNote}
+
+${DEMO.webmcpTools.map((tool) => `- ${tool}`).join('\n')}
+
+## Boundaries
+
+Tools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Sensitive actions require explicit human approval, authentication, and scoped permissions. No credential or personal information is required to use the read-only tools.
+
+## Published markdown
+
+${DEMO.markdownFiles.map((file) => `- ${absoluteUrl(file)}`).join('\n')}
+`
+
+export const llmsFull = () =>
+  [homeMarkdown(), companyMarkdown(), servicesMarkdown(), pricingMarkdown(), faqMarkdown(), securityMarkdown(), contactMarkdown()].join('\n\n---\n\n')
+
 export const PUBLIC_PAGES = [
-  { path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION },
-  { path: '/about', title: 'About AI Agentship | Research Intelligence Systems', description: 'Meet the operator-led team building governed research intelligence systems for business research teams.' },
-  { path: '/research-systems', title: 'Business Research Workflows for Agencies | AI Agentship', description: 'AI business research systems for agencies, consultancies, and recruitment firms: account, buyer, competitor, market, client, proposal, campaign, partner, and talent research.' },
-  { path: '/guides', title: 'AI Business Research Guides | AI Agentship', description: 'Practical guides to building business research workflows with approved sources, traceable evidence, agent tasks, and expert review.' },
-  ...SITE_GUIDES.map(guide => ({ path: '/guides/' + guide.slug, title: guide.title + ' | AI Agentship', description: guide.description, modifiedAt: guideDates(guide).modified })),
-  { path: '/agents', title: 'Agent Access & WebMCP Tools | AI Agentship', description: 'Access AI Agentship offers and practical guides to agentic research systems, approved sources, and operator implementation.' },
+  { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
+  { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
+  { path: '/audit', title: `Free Agentic Funnel Audit | ${BRAND.name}`, description: 'See your website the way AI sees it. Free technical AI-readiness check with a scored report across Discovery, Data Quality, and Actionability.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Start with a free Agentic Funnel Audit. Launch an Agentic Funnel Sprint from $2,500.' },
+  { path: '/framework', title: `Agentic Funnel Framework | ${BRAND.name}`, description: 'The Agentic Funnel build kit: starter template, llms.txt generator, Company Brain template, MCP scaffold, and launch checklist.' },
+  { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about Agentic Funnels, AI-native websites, AEO, llms.txt, MCP, WebMCP, pricing, and timelines.' },
+  { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
+  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with an Agentic Funnel Audit.' },
+  { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and experimental WebMCP access for AI Agentship.' },
 ]
+
 export const markdownForPath = (path: string): string | undefined => {
-  if (path === '/' || path === '/index.md') return homeMarkdown()
-  if (path === '/research-systems' || path === '/research-systems.md') return researchSystemsMarkdown()
-  if (path === '/agents') return agentsGuide()
-  if (path === '/about') return `# About AI Agentship\n\nResearch intelligence systems for business research teams. A Forward-Deployed Operator works with your team to define research questions, map approved sources, configure agent tasks, establish review standards, test workflows, and document them for repeat use.\n\nFounder: ${SITE_FOUNDER.name}, ${SITE_FOUNDER.role}.\n`
-  if (path === '/guides') return `# Agentic research and operator guides\n\n${SITE_GUIDES.map(guide => `## [${guide.title}](${absoluteUrl('/guides/' + guide.slug)})\n${guide.answer}`).join('\n\n')}`
-  const slug = path.startsWith('/guides/') ? path.slice('/guides/'.length).replace(/\.md$/, '') : ''
-  const guide = SITE_GUIDES.find(item => item.slug === slug)
-  return guide ? guideMarkdown(guide) : undefined
+  const normalized = path.replace(/\.md$/, '')
+  if (normalized === '/' || normalized === '/index') return homeMarkdown()
+  if (normalized === '/company' || normalized === '/about') return companyMarkdown()
+  if (normalized === '/services') return servicesMarkdown()
+  if (normalized === '/pricing') return pricingMarkdown()
+  if (normalized === '/faq') return faqMarkdown()
+  if (normalized === '/security') return securityMarkdown()
+  if (normalized === '/contact') return contactMarkdown()
+  if (normalized === '/agents') return agentsGuide()
+  if (normalized === '/audit') return `# Free Agentic Funnel Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
+  if (normalized === '/framework') return `# Agentic Funnel Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.price}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
+  return undefined
 }
-export const aiIndex = () => ({ name: 'AI Agentship', version: '1.0', updated: SITE_UPDATED, canonical: absoluteUrl(), pages: PUBLIC_PAGES.map(page => ({ ...page, url: absoluteUrl(page.path), content: markdownForPath(page.path), language: 'en' })), resources: { agents: absoluteUrl('/agents.txt'), summary: absoluteUrl('/llms.txt'), full: absoluteUrl('/llms-full.txt'), tools: absoluteUrl('/.well-known/mcp.json') } })
+
+export const aiIndex = () => ({
+  name: BRAND.name,
+  version: '2.0',
+  updated: SITE_UPDATED,
+  canonical: absoluteUrl(),
+  description: BRAND.metaDescription,
+  pages: PUBLIC_PAGES.map((page) => ({
+    ...page,
+    url: absoluteUrl(page.path),
+    content: markdownForPath(page.path),
+    language: 'en',
+  })),
+  resources: {
+    agents: absoluteUrl('/agents.txt'),
+    summary: absoluteUrl('/llms.txt'),
+    full: absoluteUrl('/llms-full.txt'),
+    tools: absoluteUrl('/.well-known/mcp.json'),
+    markdown: DEMO.markdownFiles.map((file) => absoluteUrl(file)),
+    audit: absoluteUrl('/audit'),
+  },
+  claims: { guarantees: false, note: 'AI Agentship does not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.' },
+})
+
+export const navLinks = NAV_LINKS

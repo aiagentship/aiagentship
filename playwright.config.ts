@@ -21,6 +21,6 @@ export default defineConfig({
     url: 'http://127.0.0.1:3100',
     reuseExistingServer: true,
     timeout: 120000,
-    env: { NEXT_TELEMETRY_DISABLED: '1' },
+    env: { NEXT_TELEMETRY_DISABLED: '1', AUDIT_RATE_LIMIT_DISABLED: '1' },
   },
 })

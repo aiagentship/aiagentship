@@ -1,0 +1,77 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ContentShell } from '@/components/content-shell'
+import { FRAMEWORK, CTAS, BRAND } from '@/lib/offer'
+import { metadataForPage } from '@/lib/seo'
+
+export const metadata: Metadata = metadataForPage(
+  `Agentic Funnel Framework | ${BRAND.name}`,
+  FRAMEWORK.body,
+  '/framework',
+)
+
+export default function FrameworkPage() {
+  return (
+    <ContentShell>
+      <header className="page-hero !px-0 !pt-0">
+        <span className="layer-tag">
+          <span className="layer-dot" />
+          {FRAMEWORK.eyebrow}
+        </span>
+        <h1 className="mt-4">{FRAMEWORK.h2}</h1>
+        <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{FRAMEWORK.body}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
+            {CTAS.primary.label}
+          </Link>
+          <span className="glass-chip">{FRAMEWORK.price}</span>
+        </div>
+      </header>
+
+      <section className="!py-12">
+        <h2>What&apos;s in the kit</h2>
+        <div className="glass-panel mt-8 p-8">
+          {FRAMEWORK.includes.map((item) => (
+            <div key={item} className="deliverable">
+              <span className="deliverable-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="!py-12">
+        <h2>Built for</h2>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {FRAMEWORK.audience.map((item) => (
+            <span key={item} className="glass-chip">
+              {item}
+            </span>
+          ))}
+        </div>
+        <p className="mt-6 max-w-2xl text-[13.5px] leading-relaxed text-text-dim">{FRAMEWORK.disclaimer}</p>
+      </section>
+
+      <section className="!py-12">
+        <div className="glass-panel glass-strong p-10 text-center">
+          <h2>Want it built for you instead?</h2>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            The Agentic Funnel Sprint is the done-for-you path: design, copy, and the full AI-native layer.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
+              {CTAS.primary.label}
+            </Link>
+            <Link href="/services" className="glass-button">
+              See services
+            </Link>
+          </div>
+        </div>
+      </section>
+    </ContentShell>
+  )
+}

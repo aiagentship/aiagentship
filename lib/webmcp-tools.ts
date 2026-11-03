@@ -1,106 +1,350 @@
 import { z } from 'zod'
-import { SITE_DESCRIPTION, SITE_CAPABILITIES, SITE_FAQS, SITE_CONSULTATION_URL, SITE_CTA_URL, SITE_MAX_URL, SITE_PRO_URL, SITE_FOUNDER, SITE_DEPARTMENTS } from './site-content'
-import { SERVICES } from './services'
-import { SITE_GUIDES } from './site-guides'
-import { SITE_ACTIONS, SITE_SECTIONS, absoluteUrl, publicPlans } from './site-discovery'
+import {
+  BRAND,
+  SERVICES,
+  PRICING,
+  FAQS,
+  CONTACT,
+  KNOWLEDGE_BASE,
+  CTAS,
+  DEMO,
+  GUARDRAILS,
+  answerFromKnowledgeBase,
+} from './offer'
+import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl, publicPlans } from './site-discovery'
 
 type Input = Record<string, unknown>
 export type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean }
-export type SiteTool = { name: string; description: string; inputSchema: Record<string, unknown>; annotations: { readOnlyHint: boolean; destructiveHint: boolean; openWorldHint: boolean }; execute: (input: unknown) => Promise<ToolResult> }
+export type SiteTool = {
+  name: string
+  description: string
+  inputSchema: Record<string, unknown>
+  annotations: { readOnlyHint: boolean; destructiveHint: boolean; openWorldHint: boolean }
+  layer: 'mcp' | 'webmcp'
+  execute: (input: unknown) => Promise<ToolResult>
+}
+
 const empty = { type: 'object', properties: {}, additionalProperties: false }
-const queryProperties = { query: { type: 'string', maxLength: 160, description: 'Words to match against public content; no personal information is needed.' } }
+const queryProperties = {
+  query: { type: 'string', maxLength: 160, description: 'Words to match against public content; no personal information is needed.' },
+}
 const optionalQuery = { type: 'object', properties: queryProperties, additionalProperties: false }
 const requiredQuery = { ...optionalQuery, required: ['query'] }
-const sections = Object.keys(SITE_SECTIONS)
-const actions = Object.keys(SITE_ACTIONS)
-const sectionSchema = { type: 'object', properties: { section: { type: 'string', enum: sections, description: 'A listed page or homepage section.' } }, required: ['section'], additionalProperties: false }
-const actionSchema = { type: 'object', properties: { action: { type: 'string', enum: actions, description: 'The approved workspace, Pro, support, consultation, implementation, or partnership action.' } }, required: ['action'], additionalProperties: false }
-const descriptor = (name: string, description: string, inputSchema: Record<string, unknown> = empty, readOnlyHint = true) => ({ name, description, inputSchema, annotations: { readOnlyHint, destructiveHint: false, openWorldHint: false } })
+const questionSchema = {
+  type: 'object',
+  properties: {
+    question: { type: 'string', maxLength: 200, description: 'A question about AI Agentship answered from approved public content.' },
+  },
+  required: ['question'],
+  additionalProperties: false,
+}
+const serviceSchema = {
+  type: 'object',
+  properties: {
+    service: {
+      type: 'string',
+      enum: SERVICES.items.map((item) => item.slug),
+      description: 'Which service to describe.',
+    },
+  },
+  required: ['service'],
+  additionalProperties: false,
+}
+const planSchema = {
+  type: 'object',
+  properties: {
+    plan: { type: 'string', enum: ['audit', 'sprint'], description: 'Which plan to describe.' },
+  },
+  additionalProperties: false,
+}
+
+const descriptor = (
+  name: string,
+  description: string,
+  inputSchema: Record<string, unknown> = empty,
+  layer: 'mcp' | 'webmcp' = 'mcp',
+  readOnly = true,
+): Pick<SiteTool, 'name' | 'description' | 'inputSchema' | 'annotations' | 'layer'> => ({
+  name,
+  description,
+  inputSchema,
+  layer,
+  annotations: { readOnlyHint: readOnly, destructiveHint: false, openWorldHint: false },
+})
+
+// Read-only MCP tool layer (server-side or bridge) — approved public information only.
 export const TOOL_DESCRIPTORS = [
-  descriptor('get-site-overview', 'Read how AI Agentship builds repeatable research capability through methods, trusted sources, AI agents, expert review, and operator implementation.'),
-  descriptor('get-service-cards', 'Read service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('find-site-section', 'Return the URL of a listed public page or homepage section without navigating.', sectionSchema),
-  descriptor('reveal-free-fdo-workspace', 'Reveal the Research Intelligence Starter offer and return its checkout URL. Does not enroll or book anything.', empty, false),
-  descriptor('show-organization-faq', 'Navigate to the visible FAQ and return its public questions and answers.', empty, false),
-  descriptor('reveal-implementation-support', 'Reveal the Managed Research Intelligence System (from $2,500/month) and return its consultation URL. Does not book anything.', empty, false),
-  descriptor('get-plans', 'Compare the $349 one-time Research Intelligence Starter and Managed Research Intelligence System from $2,500/month.'),
-  descriptor('get-faqs', 'Read public research system and implementation questions and answers, optionally filtered.', optionalQuery),
-  descriptor('search-site', 'Search public research system examples, guides, FAQs, plans, and service descriptions. Returns excerpts and source URLs.', requiredQuery),
-  descriptor('navigate-site', 'Navigate the human page to a listed section, guides, or agent access page and focus the destination.', sectionSchema, false),
-  descriptor('get-next-step', 'Return an approved CTA label and destination. External enrollment or booking is completed on the destination service.', actionSchema),
-  descriptor('activate-site-action', 'Reveal and focus the human CTA for an approved action and return its destination. Does not click checkout, subscribe, send a message, or book.', actionSchema, false),
+  descriptor('get_company_overview', 'Read who AI Agentship is, what an Agentic Funnel is, and the core promise.'),
+  descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
+  descriptor('get_pricing', 'Compare the free Agentic Funnel Audit and the Agentic Funnel Sprint from $2,500.', planSchema),
+  descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
+  descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
+  descriptor('check_audit_availability', 'Confirm the free Agentic Funnel Audit is available and return its URL. Does not start an audit.'),
 ]
+
+// WebMCP layer — experimental browser-agent tools (Chrome 149+ origin trial where applicable).
+export const WEBMCP_TOOL_DESCRIPTORS = [
+  descriptor('get_company_overview', 'Read who AI Agentship is and what an Agentic Funnel is.', empty, 'webmcp'),
+  descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
+  descriptor('get_pricing', 'Compare the free Agentic Funnel Audit and the Agentic Funnel Sprint from $2,500.', planSchema, 'webmcp'),
+  descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
+  descriptor(
+    'start_audit_request',
+    'Open the free Agentic Funnel Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
+    {
+      type: 'object',
+      properties: {
+        url: { type: 'string', maxLength: 300, description: 'The website URL the human wants to audit.' },
+      },
+      required: ['url'],
+      additionalProperties: false,
+    },
+    'webmcp',
+    false,
+  ),
+]
+
+export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIPTORS]
+
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
-const requiredQueryInput = z.object({ query: z.string().trim().min(1).max(160) }).strict()
-const knownKey = (values: string[]) => z.string().refine(value => values.includes(value), `Choose one of: ${values.join(', ')}.`)
+const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).strict()
+const planInput = z.object({ plan: z.enum(['audit', 'sprint']).optional() }).strict()
+const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
+const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
+
 const validators: Record<string, z.ZodTypeAny> = {
-  'get-service-cards': queryInput, 'get-faqs': queryInput, 'search-site': requiredQueryInput,
-  'find-site-section': z.object({ section: knownKey(sections) }).strict(),
-  'navigate-site': z.object({ section: knownKey(sections) }).strict(),
-  'get-next-step': z.object({ action: knownKey(actions) }).strict(),
-  'activate-site-action': z.object({ action: knownKey(actions) }).strict(),
+  get_company_overview: noInput,
+  get_services: queryInput,
+  get_pricing: planInput,
+  get_faq_answer: questionInput,
+  get_contact_options: noInput,
+  check_audit_availability: noInput,
+  get_service_details: serviceInput,
+  start_audit_request: auditInput,
 }
-const matches = (text: string, query = '') => query.toLowerCase().split(/\s+/).filter(Boolean).every(word => text.toLowerCase().includes(word))
-const faqResults = (query = '') => SITE_FAQS.filter(item => matches(item.q + ' ' + item.a, query)).map(item => ({ question: item.q, answer: item.a, url: absoluteUrl('/#faq') }))
-const serviceResults = (query = '') => SERVICES.filter(item => matches(item.title + ' ' + item.description + ' ' + item.category, query)).map((item, index) => ({ id: 'service-' + (index + 1), ...item, url: absoluteUrl('/#systems') }))
-const result = (value: Record<string, unknown>): ToolResult => ({ content: [{ type: 'text', text: JSON.stringify(value) }], structuredContent: value })
+
+const matches = (text: string, query = '') =>
+  query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => text.toLowerCase().includes(word))
+
+const result = (value: Record<string, unknown>): ToolResult => ({
+  content: [{ type: 'text', text: JSON.stringify(value) }],
+  structuredContent: value,
+})
 const errorResult = (message: string): ToolResult => ({ isError: true, content: [{ type: 'text', text: message }] })
 
+export function companyOverview() {
+  return {
+    name: BRAND.name,
+    founderRole: BRAND.founderRole,
+    corePromise: BRAND.corePromise,
+    headline: BRAND.headline,
+    positioning: BRAND.positioningNote,
+    proofLine: BRAND.proofLine,
+    url: absoluteUrl(),
+    source: absoluteUrl('/company.md'),
+  }
+}
+
+export function serviceDetails(slug: string) {
+  const item = SERVICES.items.find((service) => service.slug === slug)
+  if (!item) return null
+  return { ...item, url: absoluteUrl('/services#' + item.slug), source: absoluteUrl('/services.md') }
+}
+
+export function pricingDetails(plan?: string) {
+  const plans = publicPlans.map((p) => ({
+    id: p.id,
+    name: p.title,
+    price: p.price,
+    description: p.description,
+    includes: p.features,
+    url: p.url,
+  }))
+  return {
+    plans: plan ? plans.filter((p) => p.id === plan) : plans,
+    note: PRICING.footnote,
+    disclaimer: 'Published prices describe website offers. Confirm scope before purchasing.',
+    source: absoluteUrl('/pricing.md'),
+  }
+}
+
+export function faqAnswer(question: string) {
+  const kb = answerFromKnowledgeBase(question)
+  if (kb.answered && kb.entry) {
+    return {
+      answered: true,
+      question: kb.entry.question,
+      answer: kb.entry.answer,
+      source: absoluteUrl(kb.entry.source),
+    }
+  }
+  const direct = FAQS.find((item) => matches(item.q + ' ' + item.a, question))
+  if (direct) {
+    return { answered: true, question: direct.q, answer: direct.a, source: absoluteUrl('/faq.md') }
+  }
+  return {
+    answered: false,
+    answer:
+      'That question is outside the approved AI Agentship knowledge base. Try asking what we do, who it is for, what an Agentic Funnel is, pricing, MCP vs WebMCP, or how to get started.',
+    source: absoluteUrl('/faq.md'),
+  }
+}
+
+export function contactOptions() {
+  return {
+    options: [
+      { label: CTAS.primary.label, url: absoluteUrl(CTAS.primary.url), type: 'audit' },
+      { label: 'Contact form', url: absoluteUrl('/contact'), type: 'contact' },
+      { label: CTAS.secondary.label, url: absoluteUrl(CTAS.secondary.url), type: 'demo' },
+    ],
+    note: 'No message is sent and no call is booked by this tool. The human completes the action on the destination page.',
+    source: absoluteUrl('/contact.md'),
+  }
+}
+
+export function auditAvailability() {
+  return {
+    available: true,
+    label: CTAS.primary.label,
+    url: absoluteUrl('/audit'),
+    price: 'Free',
+    microcopy: 'No signup. No credit card. Results in about 30 seconds.',
+    note: 'This tool does not start an audit. The human enters their own website URL on the audit page.',
+    source: absoluteUrl('/audit'),
+  }
+}
+
 export function searchPublicContent(term: string) {
-      const guides = SITE_GUIDES.filter(guide => matches(guide.title + ' ' + guide.answer + ' ' + guide.sections.flatMap(section => section.paragraphs).join(' '), term)).map(guide => ({ type: 'guide', title: guide.title, excerpt: guide.answer, url: absoluteUrl('/guides/' + guide.slug) }))
-      const answers = faqResults(term).map(item => ({ type: 'answer', title: item.question, excerpt: item.answer, url: item.url }))
-      const plans = publicPlans.filter(plan => matches(plan.title + ' ' + plan.description + ' ' + plan.features.join(' '), term)).map(plan => ({ type: 'plan', title: plan.title, excerpt: `${plan.price} ${plan.cadence}. ${plan.description}`, url: plan.url }))
-      const services = serviceResults(term).map(item => ({ type: 'service', title: item.title, excerpt: item.description, url: item.url }))
-      const systems = SITE_DEPARTMENTS.filter(item => matches(Object.values(item).join(' '), term)).map(item => ({ type: 'business research system', title: item.name, excerpt: `${item.group}. ${item.question} Output: ${item.output}. Reviewer: ${item.reviewer}.`, url: absoluteUrl('/research-systems#' + item.name.toLowerCase().replace(/\s+/g, '-')) }))
-      const items = [...systems, ...guides, ...answers, ...plans, ...services].slice(0, 12)
-      return { query: term, results: items, count: items.length }
+  const faqs = FAQS.filter((item) => matches(item.q + ' ' + item.a, term)).map((item) => ({
+    type: 'answer',
+    title: item.q,
+    excerpt: item.a,
+    url: absoluteUrl('/faq.md'),
+  }))
+  const services = SERVICES.items.filter((item) => matches(item.title + ' ' + item.summary + ' ' + item.body, term)).map((item) => ({
+    type: 'service',
+    title: item.title,
+    excerpt: item.summary,
+    url: absoluteUrl('/services#' + item.slug),
+  }))
+  const plans = publicPlans
+    .filter((plan) => matches(plan.title + ' ' + plan.description + ' ' + plan.features.join(' '), term))
+    .map((plan) => ({ type: 'plan', title: plan.title, excerpt: `${plan.price}. ${plan.description}`, url: plan.url }))
+  const kb = KNOWLEDGE_BASE.filter((entry) => matches(entry.question + ' ' + entry.answer, term)).map((entry) => ({
+    type: 'knowledge',
+    title: entry.question,
+    excerpt: entry.answer,
+    url: absoluteUrl(entry.source),
+  }))
+  const items = [...kb, ...faqs, ...services, ...plans].slice(0, 12)
+  return { query: term, results: items, count: items.length }
+}
+
+type ToolExecutor = (input: Input) => Promise<ToolResult> | ToolResult
+
+export function toolExecutors(): Record<string, ToolExecutor> {
+  return {
+    get_company_overview: () => result(companyOverview()),
+    get_services: ({ query }) =>
+      result({
+        services: query
+          ? SERVICES.items.filter((item) => matches(item.title + ' ' + item.summary + ' ' + item.body, String(query)))
+          : SERVICES.items,
+        source: absoluteUrl('/services.md'),
+      }),
+    get_pricing: ({ plan }) => result(pricingDetails(plan ? String(plan) : undefined)),
+    get_faq_answer: ({ question }) => result(faqAnswer(String(question ?? ''))),
+    get_contact_options: () => result(contactOptions()),
+    check_audit_availability: () => result(auditAvailability()),
+    get_service_details: ({ service }) => {
+      const detail = serviceDetails(String(service ?? ''))
+      return detail ? result(detail) : errorResult('Unknown service.')
+    },
+    start_audit_request: async ({ url }) => {
+      // Human-in-the-loop: never submit an audit on behalf of the user.
+      return result({
+        status: 'approval_required',
+        requestedAction: 'Start a free Agentic Funnel Audit',
+        dataAccessed: ['The website URL the user provided in this tool call.'],
+        url: absoluteUrl('/audit?url=' + encodeURIComponent(String(url ?? ''))),
+        note: 'The human must confirm on the audit page before anything is crawled or stored. No data has been submitted.',
+      })
+    },
+    'search-site': ({ query }) => result(searchPublicContent(String(query ?? ''))),
+    'find-site-section': ({ section }) => {
+      const key = String(section ?? '')
+      const destination = (SITE_SECTIONS as Record<string, { title: string; path: string }>)[key]
+      return destination
+        ? result({ section: key, title: destination.title, url: absoluteUrl(destination.path) })
+        : errorResult('Unknown section.')
+    },
+    'get-next-step': ({ action }) => {
+      const key = String(action ?? '')
+      const step = (SITE_ACTIONS as Record<string, { label: string; url: string }>)[key]
+      return step
+        ? result({
+            action: key,
+            label: step.label,
+            url: absoluteUrl(step.url),
+            completion: 'The human completes the action on the destination page. Tools never submit forms, book calls, or take payment.',
+          })
+        : errorResult('Unknown action.')
+    },
+  }
 }
 
 export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
   const focus = (element: HTMLElement) => {
     if (!element.matches('a,button,input,select,textarea,[tabindex]')) element.tabIndex = -1
-    element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
+    element.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    })
     element.focus({ preventScroll: true })
   }
-  const navigateSection = async (key: keyof typeof SITE_SECTIONS) => {
-    const destination = SITE_SECTIONS[key]
+  const navigateSection = async (key: string) => {
+    const destination = (SITE_SECTIONS as Record<string, { title: string; path: string }>)[key]
+    if (!destination) throw new Error('The requested page section is not available.')
     const target = new URL(destination.path, window.location.origin)
     if (window.location.pathname !== target.pathname) navigate(destination.path)
     else if (window.location.hash !== target.hash) window.history.pushState(null, '', target.pathname + target.hash)
     for (let attempt = 0; attempt < 40; attempt++) {
-      const element = window.location.pathname === target.pathname ? document.getElementById(target.hash.slice(1) || 'main-content') : null
-      if (element) { focus(element); return { section: key, url: absoluteUrl(destination.path), navigationPerformed: true } }
-      await new Promise(resolve => setTimeout(resolve, 50))
+      const element =
+        window.location.pathname === target.pathname
+          ? document.getElementById(target.hash.slice(1) || 'main-content')
+          : null
+      if (element) {
+        focus(element)
+        return { section: key, url: absoluteUrl(destination.path), navigationPerformed: true }
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50))
     }
     throw new Error('The requested page section is not available yet.')
   }
-  const actionInfo = (action: keyof typeof SITE_ACTIONS) => ({ action, label: SITE_ACTIONS[action].label, url: SITE_ACTIONS[action].url, completion: 'External checkout or booking is completed by the user on Whop or Calendly.' })
-  const activate = async (action: keyof typeof SITE_ACTIONS) => {
-    const destination = SITE_ACTIONS[action]
-    await navigateSection(destination.section)
-    const button = document.querySelector<HTMLElement>(destination.selector)
-    if (!button) throw new Error('The requested button is not available.')
-    focus(button)
-    return { ...actionInfo(action), revealed: true, clicked: false }
-  }
-  const handlers: Record<string, (input: Input) => Record<string, unknown> | Promise<Record<string, unknown>>> = {
-    'get-site-overview': () => ({ name: 'AI Agentship', focus: 'Research intelligence systems for business research teams', summary: SITE_DESCRIPTION, capabilities: SITE_CAPABILITIES, founder: SITE_FOUNDER, offers: { starter: 'Research Intelligence Starter: $349 one-time', managed: 'Managed Research Intelligence System: from $2,500/month', qualificationCall: 'Free 20-minute Research Workflow Audit; qualification call only' }, packages: publicPlans, consultationUrl: SITE_CONSULTATION_URL, bookingUrl: SITE_CONSULTATION_URL, starterUrl: SITE_CTA_URL, managedUrl: SITE_MAX_URL, resources: { agents: absoluteUrl('/agents.txt'), content: absoluteUrl('/llms-full.txt'), researchSystems: absoluteUrl('/research-systems') } }),
-    'get-service-cards': ({ query }) => { const cards = serviceResults(query as string); return { cards, count: cards.length, bookingUrl: SITE_CONSULTATION_URL } },
-    'find-site-section': ({ section }) => ({ section, url: absoluteUrl(SITE_SECTIONS[section as keyof typeof SITE_SECTIONS].path) }),
-    'reveal-free-fdo-workspace': () => activate('workspace'),
-    'show-organization-faq': async () => ({ ...await navigateSection('faq'), answers: faqResults() }),
-    'reveal-implementation-support': () => activate('support'),
-    'get-plans': () => ({ plans: publicPlans, researchWorkflowAudit: { price: 'Free', duration: '20 minutes', purpose: 'Qualification call only; no paid audit deliverable' }, partnership: { pricing: 'Scoped separately', url: SITE_CONSULTATION_URL }, thirdPartyUsage: 'Software subscriptions, model usage, API charges, and hosting are separate.' }),
-    'get-faqs': ({ query }) => ({ answers: faqResults(query as string) }),
-    'search-site': ({ query }) => searchPublicContent(query as string),
-    'navigate-site': ({ section }) => navigateSection(section as keyof typeof SITE_SECTIONS),
-    'get-next-step': ({ action }) => actionInfo(action as keyof typeof SITE_ACTIONS),
-    'activate-site-action': ({ action }) => activate(action as keyof typeof SITE_ACTIONS),
-  }
-  return TOOL_DESCRIPTORS.map(tool => ({ ...tool, execute: async (input: unknown) => {
-    const parsed = (validators[tool.name] || noInput).safeParse(input)
-    if (!parsed.success) return errorResult('Invalid input. ' + parsed.error.issues.map(issue => `${issue.path.join('.') || 'input'}: ${issue.message}`).join(' '))
-    try { return result(await handlers[tool.name](parsed.data)) } catch { return errorResult('The requested action could not be completed. Use the corresponding visible link or navigation.') }
-  } }))
+
+  const executors = toolExecutors()
+  return ALL_TOOL_DESCRIPTORS.map((tool) => ({
+    ...tool,
+    execute: async (input: unknown) => {
+      const validator = validators[tool.name]
+      const parsed = validator ? validator.parse(input ?? {}) : (input as Input) ?? {}
+      if (tool.name === 'find-site-section') return navigateSection(String((parsed as Input).section ?? ''))
+      if (tool.name === 'start_audit_request') {
+        // Reveal the audit flow and require the human to press the button.
+        const url = String((parsed as Input).url ?? '')
+        navigate('/audit?url=' + encodeURIComponent(url))
+        return result({
+          status: 'approval_required',
+          requestedAction: 'Start a free Agentic Funnel Audit',
+          dataAccessed: ['The website URL provided in this tool call.'],
+          url: absoluteUrl('/audit?url=' + encodeURIComponent(url)),
+          note: 'The audit page is open. The human must confirm before anything is crawled or stored.',
+        })
+      }
+      const executor = executors[tool.name]
+      if (!executor) return errorResult('Unknown tool.')
+      return executor(parsed as Input)
+    },
+  })) as unknown as SiteTool[]
 }

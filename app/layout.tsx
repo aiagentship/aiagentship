@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { GlassBackground } from '@/components/glass-background'
 import { GlassEffects } from '@/components/glass-effects'
-import { SITE_TITLE, SITE_DESCRIPTION } from '@/lib/site-content'
+import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 import { WebMcpRegistration } from '@/components/webmcp-registration'
 import { LEADFEEDER_TRACKING_SCRIPT } from '@/lib/site-tracking'
@@ -22,13 +22,13 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  ...metadataForPage(SITE_TITLE, SITE_DESCRIPTION),
+  ...metadataForPage(`${BRAND.headline} | ${BRAND.name}`, BRAND.metaDescription),
   applicationName: 'AI Agentship',
   authors: [{ name: 'AI Agentship', url: 'https://www.aiagentship.com/' }],
   creator: 'AI Agentship', publisher: 'AI Agentship',
   icons: { icon: '/logo.png', apple: '/logo.png' },
-  category: 'AI business research systems',
-  keywords: ['research intelligence systems', 'AI business research', 'account intelligence', 'GTM research', 'competitive intelligence', 'market research workflows', 'expert-reviewed AI research'],
+  category: 'AI-native web design',
+  keywords: ['AI-native website', 'agent-ready website', 'Agentic Funnel', 'Agent-First Optimization', 'AEO', 'llms.txt', 'MCP', 'WebMCP', 'Forward-Deployed Designer'],
 }
 
 export const viewport = {

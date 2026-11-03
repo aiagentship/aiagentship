@@ -2,13 +2,22 @@ import { discoveryText } from '@/lib/discovery-response'
 export function GET() {
   return discoveryText(`# AI Agentship public agent access
 
-Public pages, content resources, and WebMCP tools require no account or credentials. Browser tools expose public offer information, search, section navigation, and approved CTA destinations. They do not operate your business tools or provide access to client data.
+Public pages, content resources, and tools require no account or credentials.
 
-This site does not issue OAuth credentials or operate a remote HTTP MCP endpoint. The /.well-known/mcp.json file describes in-page browser tools, not a network MCP transport.
+## Available surfaces
 
-Purchases and subscriptions are completed on Whop; consultations are arranged through Calendly. A returned URL does not authorize a payment, subscription, form submission, or appointment. Confirm consequential actions with the user on the destination service.
+- Read-only MCP tools over streamable HTTP at /api/mcp (also declared in /.well-known/mcp.json).
+- Experimental WebMCP browser tools registered on document.modelContext where supported.
+- Machine-readable content: /llms.txt, /llms-full.txt, /company.md, /services.md, /pricing.md, /faq.md, /security.md, /contact.md.
+- Structured data: /schema.json. Content index: /ai-index.json. Agent guide: /agents.txt.
 
-No public website tool requires an API key, access token, password, email address, or other personal data. Do not submit credentials through tool inputs.
+## Boundaries
+
+Tools inspect public data or update page navigation only. They do not complete purchases, send messages, submit forms, or book appointments. Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions — payment, email, and record modification are never completed without authenticated human approval.
+
+This site does not issue OAuth credentials. No public website tool requires an API key, access token, password, email address, or other personal data. Do not submit credentials through tool inputs.
+
+AI Agentship does not guarantee AI citations, rankings, traffic, leads, revenue, or purchases. WebMCP is experimental and is not a universal agent channel.
 
 For current tools and content links, see /agents and /agents.txt.
 `, 'text/markdown')
