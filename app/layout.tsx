@@ -43,6 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
       <head>
+        <link rel="alternate" type="application/rss+xml" title="AI Agentship Guides" href="/rss.xml" />
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-44R32L26Q6"></script>
         <script dangerouslySetInnerHTML={{ __html: `

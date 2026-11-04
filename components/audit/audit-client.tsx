@@ -137,11 +137,11 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
               labeled Advanced because MCP/WebMCP adoption is still early.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={CTAS.secondary.url} className="glass-button">
-                {CTAS.secondary.label}
+              <Link href={CTAS.booking.url} className="glass-button">
+                {CTAS.booking.label}
               </Link>
               <Link href="/services" className="glass-button">
-                See what a Sprint includes
+                See what a build includes
               </Link>
             </div>
           </div>

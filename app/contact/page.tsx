@@ -16,11 +16,11 @@ export default function ContactPage() {
           <h1 className="mt-3">{CONTACT.h2}</h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">{CONTACT.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-              {CTAS.primary.label}
+            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+              {CTAS.booking.label}
             </Link>
-            <Link href={CTAS.secondary.url} className="glass-button">
-              {CTAS.secondary.label}
+            <Link href={CTAS.primary.url} className="glass-button">
+              {CTAS.primary.label}
             </Link>
           </div>
           <div className="glass-panel mt-10 p-6">

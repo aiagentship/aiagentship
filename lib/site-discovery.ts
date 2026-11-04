@@ -20,6 +20,7 @@ import {
   AUDIT_SECTION,
   FRAMEWORK,
 } from './offer'
+import { ARTICLES, articleToMarkdown } from './articles/registry'
 
 export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
 
@@ -142,6 +143,47 @@ export const structuredData = {
 }
 
 export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
+
+// Pricing page structured data: ItemList of Service entries with parsed price offers.
+export const pricingStructuredData = () => {
+  const parseNumbers = (price: string) =>
+    (price.match(/[\d,]+/g) ?? []).map((value) => Number(value.replace(/,/g, ''))).filter(Number.isFinite)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${BRAND.name} pricing`,
+    itemListElement: publicPlans.map((plan, index) => {
+      const numbers = parseNumbers(plan.price)
+      const offers =
+        numbers.length === 0
+          ? { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: plan.url }
+          : numbers.length === 1
+            ? { '@type': 'Offer', price: String(numbers[0]), priceCurrency: 'USD', url: plan.url }
+            : {
+                '@type': 'Offer',
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: numbers[0],
+                  maxPrice: numbers[numbers.length - 1],
+                  priceCurrency: 'USD',
+                },
+                url: plan.url,
+              }
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Service',
+          name: plan.title,
+          description: plan.description,
+          url: plan.url,
+          provider: { '@id': absoluteUrl('/#organization') },
+          offers,
+        },
+      }
+    }),
+  }
+}
 
 // ─── Markdown layer ───────────────────────────────────────────────────
 
@@ -313,6 +355,8 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 
 ## Public resources
 
+- [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
+${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
 - [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
 - [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
 - [Pricing](${absoluteUrl('/pricing.md')}): ${absoluteUrl('/pricing.md')}
@@ -340,6 +384,7 @@ ${BRAND.positioningNote}
 - Short summary: ${absoluteUrl('/llms.txt')}
 - Full public content: ${absoluteUrl('/llms-full.txt')}
 - Content index: ${absoluteUrl('/ai-index.json')}
+- Guides library: ${absoluteUrl('/guides')}
 - Structured data: ${absoluteUrl('/schema.json')}
 - MCP tool manifest: ${absoluteUrl('/.well-known/mcp.json')}
 
@@ -363,7 +408,24 @@ ${DEMO.markdownFiles.map((file) => `- ${absoluteUrl(file)}`).join('\n')}
 `
 
 export const llmsFull = () =>
-  [homeMarkdown(), companyMarkdown(), servicesMarkdown(), pricingMarkdown(), faqMarkdown(), securityMarkdown(), contactMarkdown()].join('\n\n---\n\n')
+  [homeMarkdown(), companyMarkdown(), servicesMarkdown(), pricingMarkdown(), faqMarkdown(), securityMarkdown(), contactMarkdown(), guidesIndexMarkdown()].join('\n\n---\n\n')
+
+// ─── Guides (SEO + AEO content engine) ───────────────────────────────
+
+export const guidesIndexMarkdown = () => `# Guides
+
+Answer-first playbooks on agent-ready websites, AEO, llms.txt, AI crawlers, schema markup, MCP, and agentic funnels.
+
+${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
+
+Source: ${absoluteUrl('/guides.md')}
+Updated: ${SITE_UPDATED}
+`
+
+export const articleMarkdown = (slug: string): string | undefined => {
+  const article = ARTICLES.find((entry) => entry.slug === slug)
+  return article ? articleToMarkdown(article) : undefined
+}
 
 export const PUBLIC_PAGES = [
   { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
@@ -375,6 +437,19 @@ export const PUBLIC_PAGES = [
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
   { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with a free Agent-Ready Website Audit or discuss an Agent-Ready Website Build.' },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and experimental WebMCP access for AI Agentship.' },
+  {
+    path: '/guides',
+    title: `Guides | ${BRAND.name}`,
+    description:
+      'Answer-first guides on agent-ready websites, AEO, llms.txt, AI crawlers, schema markup, MCP, and agentic funnels.',
+    modifiedAt: SITE_UPDATED,
+  },
+  ...ARTICLES.map((article) => ({
+    path: `/guides/${article.slug}`,
+    title: `${article.title} | ${BRAND.name}`,
+    description: article.description,
+    modifiedAt: article.updated,
+  })),
 ]
 
 export const markdownForPath = (path: string): string | undefined => {
@@ -389,6 +464,8 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/agents') return agentsGuide()
   if (normalized === '/audit') return `# Free Agent-Ready Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
   if (normalized === '/framework') return `# Agentic Funnel Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.price}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
+  if (normalized === '/guides') return guidesIndexMarkdown()
+  if (normalized.startsWith('/guides/')) return articleMarkdown(normalized.slice('/guides/'.length))
   return undefined
 }
 
@@ -411,6 +488,8 @@ export const aiIndex = () => ({
     tools: absoluteUrl('/.well-known/mcp.json'),
     markdown: DEMO.markdownFiles.map((file) => absoluteUrl(file)),
     audit: absoluteUrl('/audit'),
+    guides: absoluteUrl('/guides'),
+    rss: absoluteUrl('/rss.xml'),
   },
   claims: { guarantees: false, note: 'AI Agentship does not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.' },
 })

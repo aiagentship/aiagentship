@@ -1,7 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getAudit } from '@/lib/audit/store'
+import { buildAuditReportEmail } from '@/lib/audit/report-email'
+import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
+import { absoluteUrl } from '@/lib/offer'
 
-// Minimal lead intake: validates input, rate-limits in-memory per IP,
-// forwards to LEAD_WEBHOOK_URL when configured (operator-owned endpoint).
+// Lead intake: validates input, rate-limits in-memory per IP,
+// records the contact and event in Plunk (useplunk.com),
+// emails the full audit report through Plunk when the request is an audit unlock,
+// and forwards to LEAD_WEBHOOK_URL when configured (operator-owned endpoint).
+// PLUNK_SECRET_KEY and PLUNK_PUBLIC_KEY are read from server env only — never exposed to the client.
+export const runtime = 'nodejs'
+
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const RATE_MAX = 5
 const hits = new Map<string, number[]>()
@@ -13,6 +22,14 @@ function rateLimited(ip: string) {
   list.push(now)
   hits.set(ip, list)
   return false
+}
+
+const hostnameOf = (value: string) => {
+  try {
+    return new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`).hostname.replace(/^www\./, '')
+  } catch {
+    return ''
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -32,6 +49,8 @@ export async function POST(request: NextRequest) {
   const email = String(body.email ?? '').trim().slice(0, 320)
   const website = String(body.website ?? '').trim().slice(0, 300)
   const goal = String(body.goal ?? '').trim().slice(0, 2000)
+  const source = body.source === 'audit' ? 'audit' : body.source === 'contact' ? 'contact' : 'contact'
+  const requestedDomain = String(body.domain ?? '').trim().slice(0, 253).replace(/^www\./, '')
 
   if (!name || !email || !website) {
     return NextResponse.json({ error: 'Name, work email, and company website are required.' }, { status: 400 })
@@ -40,7 +59,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Enter a valid work email.' }, { status: 400 })
   }
 
-  const payload = { name, email, website, goal, receivedAt: new Date().toISOString(), ip }
+  const payload = { name, email, website, goal, source, receivedAt: new Date().toISOString(), ip }
 
   const webhook = process.env.LEAD_WEBHOOK_URL
   if (webhook) {
@@ -49,13 +68,48 @@ export async function POST(request: NextRequest) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(8000),
       })
     } catch {
       // Operator-side delivery failure should not surface to the visitor;
       // the lead is still acknowledged and logged below.
     }
   }
-  console.warn('[lead]', JSON.stringify({ ...payload, ip: undefined }))
 
-  return NextResponse.json({ ok: true })
+  // Plunk: upsert the contact and record the conversion event (best-effort).
+  const firstName = name.split(/\s+/)[0] || name
+  const track = await trackPlunkEvent({
+    email,
+    event: source === 'audit' ? 'audit_report_unlocked' : 'contact_submitted',
+    data: { firstName, name, website, ...(goal ? { goal } : {}) },
+  })
+  if (!track.ok) console.warn('[plunk] track failed:', track.error)
+
+  // Audit unlock: email the full report with fixes and tips through Plunk.
+  let emailSent = false
+  if (source === 'audit') {
+    const domain = requestedDomain || hostnameOf(website)
+    const report = domain ? await getAudit(domain) : null
+    if (!report) {
+      console.warn('[plunk] audit report not found for unlock:', domain || '(none)')
+    } else {
+      const html = buildAuditReportEmail({
+        report,
+        firstName,
+        reportUrl: absoluteUrl(`/audit/${report.domain}?unlocked=1`),
+        email,
+      })
+      const sent = await sendPlunkEmail({
+        to: email,
+        subject: `Your full audit for ${report.domain} — ${report.score}/100 + fix list`,
+        body: html,
+      })
+      emailSent = sent.ok
+      if (!sent.ok) console.warn('[plunk] report email failed:', sent.error)
+    }
+  }
+
+  console.warn('[lead]', JSON.stringify({ ...payload, ip: undefined, emailSent }))
+
+  return NextResponse.json({ ok: true, emailSent })
 }

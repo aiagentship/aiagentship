@@ -10,11 +10,12 @@ one-off sprints without becoming a generic agency.
 
 | Tier | Offer | Price | Purpose |
 |---|---|---|---|
-| 0 | Agentic Funnel Audit | Free | Viral loop + qualification. The tool is the marketing. |
-| 1 | Agentic Funnel Sprint | From $2,500 | Landing page / core rebuild with the full AI-native layer. |
-| 2 | Full Agentic Funnel Build | $15,000–25,000 | Multi-page site + Company Brain + MCP integration. *(scope separately, per pricing footnote)* |
-| 3 | AI Visibility Retainer | $3,000–7,500/mo | Monthly AI-comprehension reviews, content/schema upkeep, new agent surfaces. |
-| 4 | Agentic Funnel Framework | $299–499 one-time | Productized template for freelancers, agencies, technical founders. |
+| 0 | Agent-Ready Website Audit | Free | Viral loop + qualification. The tool is the marketing. |
+| 1 | Agent-Ready Website Build or Retrofit | From $2,500 | Conversion-focused site + structured content, schema, machine-readable layer. |
+| 2 | Full Agentic Funnel Build | $15,000–25,000 | Multi-page site + Company Brain pack + server-side MCP integration. |
+| 3 | Agentic Funnel | From $5,000 setup + $3,000–7,500/mo | Agent-assisted qualification, outreach, intake, booking, follow-up. |
+| 4 | Managed Agentic Growth System | From $7,500/mo | Website + funnel + recurring agent workflows as one system. |
+| 5 | Agentic Funnel Framework | $299 one-time | Productized template for freelancers, agencies, technical founders. |
 
 **Rules**
 - Every paid build ships the agent-readiness pack (llms.txt, robots.txt AI allowances, schema, citable

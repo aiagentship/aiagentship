@@ -17,7 +17,7 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
   expect(agents).toContain('get_company_overview')
   const full = await (await page.request.get('/llms-full.txt')).text()
   expect(full).toContain('From $2,500')
-  expect(full).toContain('Agentic Funnel Audit')
+  expect(full).toContain('Agent-Ready Website Audit')
   expect(full).toContain('do not guarantee')
   const index = await (await page.request.get('/ai-index.json')).json()
   expect(index.pages.length).toBeGreaterThan(4)
@@ -78,10 +78,10 @@ test('MCP manifest and endpoint expose the read-only tool layer', async ({ page 
   expect(JSON.stringify(hitl.result.structuredContent)).toContain('does not guarantee')
 })
 
-test('audit tool accepts a URL and returns a scored report without email capture', async ({ page }) => {
+test('audit tool accepts a URL and returns a scored report gated behind name and email', async ({ page }) => {
   await page.goto('/audit')
   await expect(page.locator('h1')).toContainText('AI sees it')
-  await expect(page.getByText('No signup. No credit card.')).toBeVisible()
+  await expect(page.getByText('Free score in about 30 seconds.')).toBeVisible()
   const report = await page.request.post('/api/audit', { data: { url: 'example.com' } })
   const body = await report.json()
   expect(report.status(), body.error).toBe(200)
@@ -99,7 +99,9 @@ test('audit tool accepts a URL and returns a scored report without email capture
   }
   const share = await page.request.get('/audit/example.com')
   expect(share.status()).toBe(200)
-  expect(await share.text()).toContain('AI-Readiness Score')
+  const shareHtml = await share.text()
+  expect(shareHtml).toContain('AI-Readiness Score')
+  expect(shareHtml).toContain('Unlock the full report')
 })
 
 test('SSRF protection rejects private and malformed targets', async ({ page }) => {

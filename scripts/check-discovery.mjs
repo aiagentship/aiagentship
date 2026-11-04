@@ -45,7 +45,7 @@ assert.ok(mcpList.tools.includes('get_company_overview'), 'MCP endpoint lists to
 
 const full = await (await get('/llms-full.txt')).text()
 assert.ok(full.includes('From $2,500'), 'llms-full mentions sprint price')
-assert.ok(full.includes('Agentic Funnel Audit'), 'llms-full mentions audit')
+assert.ok(full.includes('Agent-Ready Website Audit'), 'llms-full mentions audit')
 assert.ok(full.includes('do not guarantee'), 'llms-full carries claims discipline')
 assert.ok(!full.includes('Research Intelligence Starter'), 'old offer language absent')
 

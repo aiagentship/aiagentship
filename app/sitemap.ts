@@ -6,6 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(page.path),
     lastModified: ('modifiedAt' in page ? (page as { modifiedAt?: string }).modifiedAt : SITE_UPDATED) as string,
     changeFrequency: 'monthly' as const,
-    priority: page.path === '/' ? 1 : page.path === '/agents' ? 0.4 : 0.8,
+    priority: page.path === '/' ? 1 : page.path === '/agents' ? 0.4 : page.path.startsWith('/guides/') ? 0.7 : 0.8,
   }))
 }

@@ -9,6 +9,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Free Agent-Ready Website Audit', href: '/audit' },
   ],
   Explore: [
+    { label: 'Guides', href: '/guides' },
     { label: 'The demo', href: '/#demo' },
     { label: 'How it works', href: '/#how-it-works' },
     { label: 'About', href: '/about' },

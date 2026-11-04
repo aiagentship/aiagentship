@@ -46,11 +46,11 @@ export default function AboutPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>{BRAND.corePromise}.</h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-              {CTAS.primary.label}
+            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+              {CTAS.booking.label}
             </Link>
-            <Link href={CTAS.secondary.url} className="glass-button">
-              {CTAS.secondary.label}
+            <Link href={CTAS.primary.url} className="glass-button">
+              {CTAS.primary.label}
             </Link>
           </div>
         </div>

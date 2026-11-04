@@ -21,9 +21,9 @@ export const BRAND = {
   fddNote:
     'Forward-Deployed Designers are independent practitioners who embed with client teams to set up systems inside the client’s environment — a role emerging from the forward-deployed engineer model. AI Agentship publishes the methods and frameworks they can learn from, and may hire Forward-Deployed Designers for client engagements.',
   proofLine:
-    'Built for AI startups, developer-tool companies, technical B2B teams, and premium e-commerce brands preparing for agent-first discovery.',
+    'Built for AI startups, developer-tool companies, agencies, consultancies, and premium B2B and e-commerce brands preparing for agent-first discovery.',
   metaDescription:
-    'AI Agentship builds agent-ready websites, Agentic Funnels, and managed agentic growth systems for AI startups, developer-tool companies, technical B2B teams, and premium e-commerce brands. Start with an Agent-Ready Website Audit and prepare your site for humans, AI assistants, developers, and agents.',
+    'AI Agentship builds agent-ready websites, Agentic Funnels, and managed agentic growth systems for AI startups, developer-tool companies, agencies, consultancies, and premium B2B and e-commerce brands. Start with an Agent-Ready Website Audit and prepare your site for humans, AI assistants, developers, and agents.',
   category: 'Agent-Ready Websites · Agentic Funnels · Agent-First Optimization (AEO)',
   positioningNote:
     'AI Agentship builds agent-ready websites and Agentic Funnels for the agentic era: premium sites that convert human buyers while making your company understandable, discoverable, and actionable for AI assistants, developers, and autonomous agents. Start with the free Agent-Ready Website Audit; the core build is the Agent-Ready Website Build.',
@@ -232,7 +232,7 @@ export const PROCESS = {
     {
       n: 3,
       title: 'Design and build',
-      body: 'We design and build a premium Framer website optimized for clarity, speed, and conversion.',
+      body: 'We design and build a premium, conversion-focused website — Next.js, Framer, or your stack — optimized for clarity, speed, and conversion.',
     },
     {
       n: 4,
@@ -328,8 +328,8 @@ export const AUDIT_SECTION = {
   inputLabel: 'Enter your website URL',
   placeholder: 'yourcompany.com',
   button: 'Run free audit',
-  microcopy: 'No signup. No credit card. Results in about 30 seconds.',
-  heroMicrocopy: 'Free technical AI-readiness check. No signup required.',
+  microcopy: 'Free score in about 30 seconds. Add your name and email to unlock the full report and fix list.',
+  heroMicrocopy: 'Free AI-readiness score in about 30 seconds. The full report unlocks with your name and email.',
 } as const
 
 export const OFFERS: Offer[] = [
@@ -337,7 +337,7 @@ export const OFFERS: Offer[] = [
     id: 'audit',
     name: 'Agent-Ready Website Audit',
     price: 'Free online score',
-    pricingLogic: 'Free online audit',
+    pricingLogic: 'Free · results in ~30 seconds',
     bestFor: 'Companies unsure where to start',
     purpose:
       'Find out whether your website works for humans, AI assistants, developers, and agents — and exactly what to fix first.',
@@ -348,7 +348,7 @@ export const OFFERS: Offer[] = [
       'Schema and FAQ coverage review',
       'Entity clarity: can AI systems understand who you are?',
       'Conversion blocker review',
-      'Prioritized fix list with copy-ready code examples',
+      'Prioritized fix list with copy-ready code examples — full report unlocked with name and email',
     ],
     cta: CTAS.primary.label,
     ctaUrl: CTAS.primary.url,
@@ -357,7 +357,7 @@ export const OFFERS: Offer[] = [
     id: 'build',
     name: 'Agent-Ready Website Build or Retrofit',
     price: 'From $2,500',
-    pricingLogic: 'Project fee',
+    pricingLogic: 'Project fee · 2–4 weeks',
     bestFor: 'B2B SaaS, agencies, professional services',
     purpose:
       'A conversion-focused website plus the structured content, schema, and machine-readable layer that make it agent-ready.',
@@ -372,14 +372,35 @@ export const OFFERS: Offer[] = [
       'Optional MCP endpoint and WebMCP enhancement',
       '30-day post-launch AI visibility review',
     ],
-    cta: CTAS.sprint.label,
-    ctaUrl: CTAS.sprint.url,
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
+  },
+  {
+    id: 'full-build',
+    name: 'Full Agentic Funnel Build',
+    price: '$15,000–25,000',
+    pricingLogic: 'Project fee · multi-page',
+    bestFor: 'Multi-page sites needing depth and agent integration',
+    purpose:
+      'The complete build: a multi-page agent-ready website with the Company Brain pack and MCP integration, scoped end to end.',
+    includes: [
+      'Everything in the Agent-Ready Website Build',
+      'Multi-page site architecture and conversion paths',
+      'Company Brain pack: product facts, use cases, objections, integrations, FAQs',
+      'Server-side MCP endpoint wired to approved business data',
+      'Content migration and messaging workshop',
+      '30-day post-launch review plus 60-day check-in',
+    ],
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
   },
   {
     id: 'funnel',
     name: 'Agentic Funnel',
-    price: 'Setup + monthly retainer',
-    pricingLogic: 'Setup fee + monthly retainer',
+    price: 'From $5,000 setup',
+    pricingLogic: 'Setup fee + $3,000–7,500/mo retainer',
     bestFor: 'Firms with a repeatable sales or research workflow',
     purpose:
       'An agent-assisted demand system: qualification, research-enriched outreach, intake, booking, and follow-up — with humans approving every sensitive action.',
@@ -398,7 +419,7 @@ export const OFFERS: Offer[] = [
   {
     id: 'managed',
     name: 'Managed Agentic Growth System',
-    price: 'Premium retainer',
+    price: 'From $7,500/mo',
     pricingLogic: 'Premium monthly retainer',
     bestFor: 'Established firms wanting ongoing outcomes',
     purpose:
@@ -417,7 +438,7 @@ export const OFFERS: Offer[] = [
 ]
 
 export type Offer = {
-  id: 'audit' | 'build' | 'funnel' | 'managed'
+  id: 'audit' | 'build' | 'full-build' | 'funnel' | 'managed'
   name: string
   price: string
   pricingLogic: string
@@ -445,7 +466,7 @@ export const PRICING = {
     external: offer.external ?? false,
   })),
   footnote:
-    'The online audit is free. The website build starts at $2,500 as a project fee. Agentic Funnel setup and ongoing managed growth are scoped on a strategy call.',
+    'The online audit is free — the full report and fix list unlock with your name and email. Agent-Ready Website Builds start at $2,500; full multi-page builds run $15,000–$25,000. Agentic Funnel setup starts at $5,000 with a $3,000–$7,500/mo retainer, and managed systems start at $7,500/mo. Exact scope is confirmed on a free 30-minute strategy call.',
 } as const
 
 export const FAQS = [
@@ -476,6 +497,26 @@ export const FAQS = [
   {
     q: 'What is the difference between AI-native and SEO-optimized?',
     a: 'SEO optimizes for search engines; AI-native design also optimizes for AI comprehension, developer evaluation, and agent interaction.',
+  },
+  {
+    q: 'What happens after the free audit?',
+    a: 'The score and category breakdown are free on the results page. Add your name and email to unlock the full check-by-check report, every fix with copy-ready code, and prioritized tips — and we email you a copy with a shareable report link.',
+  },
+  {
+    q: 'How do I book a strategy call?',
+    a: 'Book a free 30-minute strategy call at https://calendly.com/chat-aiagentship/30min. We review your audit results, confirm which engagement fits, and send a written scope with pricing — no obligation.',
+  },
+  {
+    q: 'How much does an Agentic Funnel cost?',
+    a: 'Agentic Funnel setup starts at $5,000 with a $3,000–$7,500/mo retainer. A Managed Agentic Growth System starts at $7,500/mo. Website builds start at $2,500, and full multi-page builds run $15,000–$25,000. The audit itself is free.',
+  },
+  {
+    q: 'How do AI assistants find and understand my website?',
+    a: 'AI systems discover pages through crawlers allowed in robots.txt (GPTBot, ClaudeBot, Google-Extended, PerplexityBot), sitemaps, and linked resources, then understand them through titles, headings, schema markup, clear copy, and machine-readable files like llms.txt. The free audit checks all of it and shows what to fix first.',
+  },
+  {
+    q: 'Which industries does AI Agentship work with?',
+    a: 'AI startups, developer-tool and API companies, AI consultancies, agencies, professional service firms, technical B2B teams, and premium B2B and e-commerce brands — especially firms with complex products and high-value decisions where being understood correctly matters.',
   },
   {
     q: 'Do I need WebMCP?',
@@ -535,8 +576,8 @@ export const NAV_LINKS = [
   { label: 'Services', url: '/services' },
   { label: 'Audit', url: '/audit' },
   { label: 'Pricing', url: '/pricing' },
+  { label: 'Guides', url: '/guides' },
   { label: 'Framework', url: '/framework' },
-  { label: 'Demo', url: '/#demo' },
   { label: 'FAQ', url: '/faq' },
   { label: 'About', url: '/about' },
   { label: 'Agents', url: '/agents' },
@@ -562,41 +603,56 @@ export const GUARDRAILS = {
 // ─── SERVICES PAGE CONTENT ────────────────────────────────────────────
 
 export const SERVICES = {
-  h2: 'Four ways to get agent-ready.',
+  h2: 'Four ways to make your business agent-ready.',
   body:
-    'From a fixed-scope audit to a fully managed system — every engagement combines conversion-focused design with the machine-readable structure AI assistants, developers, and agents need.',
+    'From a free audit to a fully managed system — every engagement pairs conversion-focused design with the machine-readable structure AI assistants, developers, and agents use to understand, evaluate, and recommend your business.',
   items: [
     {
       slug: 'agent-ready-audit',
       title: 'Agent-Ready Website Audit',
+      price: 'Free',
       summary:
         'An agent-readiness score with structured-data, content, crawl/access, and conversion findings — the fastest way to see where you stand.',
       body:
-        'We score your site across Discovery, Data Quality, and Actionability, then deliver a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema markup, and more. Best for companies unsure where to start. Fixed fee / low-ticket entry.',
+        'We score your site across Discovery, Data Quality, and Actionability, then deliver a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema markup, and more. The score is free; the full report and fix list unlock with your name and email. Best for companies unsure where to start.',
+      cta: CTAS.auditRun.label,
+      ctaUrl: CTAS.auditRun.url,
     },
     {
       slug: 'agent-ready-build',
       title: 'Agent-Ready Website Build or Retrofit',
+      price: 'From $2,500',
       summary:
         'A conversion-focused site plus structured content, schema, clean information architecture, machine-readable service pages, agent-friendly docs, and tracking.',
       body:
-        'New build or retrofit: premium design for human buyers, structured pages for AI assistants, llms.txt and the Company Brain pack, optional MCP/WebMCP access, and a 30-day post-launch review. Project fee. For B2B SaaS, agencies, and professional services.',
+        'New build or retrofit: premium design for human buyers, structured pages for AI assistants, llms.txt and the Company Brain pack, optional MCP/WebMCP access, and a 30-day post-launch review. Typical project fee, 2–4 weeks. For B2B SaaS, agencies, and professional services.',
+      cta: CTAS.booking.label,
+      ctaUrl: CTAS.booking.url,
+      external: true,
     },
     {
       slug: 'agentic-funnel',
       title: 'Agentic Funnel',
+      price: 'From $5,000 setup + retainer',
       summary:
         'Agent-assisted lead qualification, research-enriched outreach, intake workflow, booking, and follow-up — with human review and approval on every sensitive step.',
       body:
-        'Your repeatable sales or research workflow, run by agents with humans in the loop: qualification, enrichment, intake, booking automation routed to your calendar, and follow-up sequences you approve. Setup + monthly retainer.',
+        'Your repeatable sales or research workflow, run by agents with humans in the loop: qualification, enrichment, intake, booking automation routed to your calendar, and follow-up sequences you approve. Setup from $5,000, then a $3,000–$7,500/mo retainer — scoped on a strategy call.',
+      cta: CTAS.booking.label,
+      ctaUrl: CTAS.booking.url,
+      external: true,
     },
     {
       slug: 'managed-growth',
       title: 'Managed Agentic Growth System',
+      price: 'From $7,500/mo',
       summary:
         'Website + funnel + recurring agent workflows as one system, with reporting, iteration, and governance included.',
       body:
-        'For established firms wanting ongoing outcomes: the agent-ready website and Agentic Funnel run together, with recurring agent workflows, reporting, continuous iteration, and governance — approval gates, data boundaries, audit trails. Premium retainer.',
+        'For established firms wanting ongoing outcomes: the agent-ready website and Agentic Funnel run together, with recurring agent workflows, reporting, continuous iteration, and governance — approval gates, data boundaries, audit trails. Premium retainer from $7,500/mo.',
+      cta: CTAS.booking.label,
+      ctaUrl: CTAS.booking.url,
+      external: true,
     },
   ],
 } as const
@@ -635,9 +691,9 @@ export const ABOUT = {
 // ─── CONTACT ──────────────────────────────────────────────────────────
 
 export const CONTACT = {
-  h2: 'Start with an Agent-Ready Audit.',
+  h2: 'Book a call, or start with the audit.',
   body:
-    'Tell us about your website and what you are trying to improve. We will reply with next steps, or book a strategy call directly for Agentic Funnel and Managed Growth scoping.',
+    'Book a free 30-minute strategy call for Agentic Funnel and Managed Growth scoping — or tell us about your website and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -729,9 +785,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does an AI-native website cost?',
     answer:
-      'The Agent-Ready Website Audit scores your site free online. The Agent-Ready Website Build starts from $2,500 as a project fee, covering design, copy, and the agent-ready layer. Agentic Funnels are setup plus a monthly retainer, and managed systems are a premium retainer — both scoped on a strategy call.',
+      'The Agent-Ready Website Audit is free online — the full report and fix list unlock with your name and email. The Agent-Ready Website Build starts from $2,500 as a project fee, a full multi-page Agentic Funnel Build runs $15,000–$25,000, Agentic Funnel setup starts at $5,000 with a $3,000–$7,500/mo retainer, and a Managed Agentic Growth System starts at $7,500/mo. The Agentic Funnel Framework template starts at $299 one-time.',
     source: '/pricing.md',
-    keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate'],
+    keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
   {
     id: 'no-guarantees',
@@ -819,6 +875,54 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
       'Agent-facing tools are read-only by default. Sensitive or transactional actions require explicit human approval, show what data the agent accessed, and never complete payment, send email, or modify records without authenticated approval. AI Agentship does not claim security or compliance certifications unless already true.',
     source: '/security.md',
     keywords: ['security', 'safe', 'safety', 'permission', 'human', 'loop', 'approval', 'risk', 'trust'],
+  },
+  {
+    id: 'audit-unlock',
+    question: 'What do I get after the free audit?',
+    answer:
+      'The free audit returns an AI-readiness score and category breakdown for Discovery, Data Quality, and Actionability. Add your name and email to unlock the full check-by-check report, every finding with copy-ready fix code, the prioritized fix list, and tips for your site — plus an emailed copy and shareable report link.',
+    source: '/services.md',
+    keywords: ['audit', 'report', 'unlock', 'full', 'after', 'results', 'score', 'fix', 'tips', 'email'],
+  },
+  {
+    id: 'book-call',
+    question: 'How do I book a strategy call?',
+    answer:
+      'Book a free 30-minute strategy call at https://calendly.com/chat-aiagentship/30min. We review your audit results, confirm which engagement fits — build, funnel, or managed system — and send a written scope with pricing.',
+    source: '/contact.md',
+    keywords: ['book', 'call', 'strategy', 'meeting', 'calendly', 'calendar', 'schedule', 'talk', 'consultation'],
+  },
+  {
+    id: 'industries',
+    question: 'Which industries does AI Agentship work with?',
+    answer:
+      'AI startups, developer-tool and API companies, AI consultancies, agencies, professional service firms, technical B2B teams, and premium B2B and e-commerce brands — particularly firms with complex products and high-value decisions where being understood correctly matters.',
+    source: '/services.md',
+    keywords: ['industries', 'sector', 'vertical', 'niche', 'agency', 'agencies', 'consulting', 'professional', 'ecommerce', 'saas'],
+  },
+  {
+    id: 'guides',
+    question: 'Are there guides about AEO and agent-ready websites?',
+    answer:
+      'Yes. The free Guides library at aiagentship.com/guides covers agent-ready website checklists, AEO vs SEO, llms.txt, AI crawlers and robots.txt, schema markup for AI discovery, MCP for websites, agentic commerce, and website pricing — each with an answer-first summary and practical steps.',
+    source: '/faq.md',
+    keywords: ['guides', 'articles', 'blog', 'library', 'learn', 'read', 'aeo', 'checklist', 'documentation'],
+  },
+  {
+    id: 'delete-audit',
+    question: 'Can I delete my audit data?',
+    answer:
+      'Yes. Email us with the domain, or call DELETE /api/audit/yourdomain.com, and the stored audit data for that domain is removed.',
+    source: '/security.md',
+    keywords: ['delete', 'remove', 'privacy', 'data', 'stored', 'gdpr', 'erase', 'audit'],
+  },
+  {
+    id: 'how-ai-finds',
+    question: 'How do AI assistants find and understand my website?',
+    answer:
+      'AI systems discover pages through the crawlers allowed in robots.txt (GPTBot, ClaudeBot, Google-Extended, PerplexityBot), sitemaps, and linked resources such as llms.txt. They understand pages through titles, headings, schema markup, clear copy, and consistent facts — pricing, docs, and FAQs that are easy to find. The free audit checks each of these.',
+    source: '/faq.md',
+    keywords: ['find', 'discover', 'crawl', 'crawlers', 'assistant', 'assistants', 'understand', 'chatgpt', 'perplexity', 'index'],
   },
 ] as const
 

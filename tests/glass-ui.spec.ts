@@ -49,7 +49,7 @@ test('homepage section order is locked to the Agentic Funnel narrative', async (
 
 test('FAQ answers are present and claims discipline holds', async ({ page }) => {
   const items = page.locator('#faq details')
-  expect(await items.count()).toBe(15)
+  expect(await items.count()).toBe(23)
   const guaranteesItem = items.filter({ hasText: 'Will this guarantee AI citations or traffic?' }).first()
   await guaranteesItem.locator('summary').click()
   await expect(guaranteesItem).toHaveAttribute('open', '')
@@ -60,7 +60,7 @@ test('Ask AI answers from the approved knowledge base and cites sources', async 
   await page.locator('#ask-ai-input').fill('What is an Agentic Funnel?')
   await page.getByRole('button', { name: 'Ask', exact: true }).click()
   const thread = page.locator('.ask-ai-thread')
-  await expect(thread.getByText('An Agentic Funnel is a website designed to convert human buyers', { exact: false })).toBeVisible()
+  await expect(thread.getByText('An Agentic Funnel is a demand system designed for the agentic era', { exact: false })).toBeVisible()
   await expect(thread.locator('a.ask-ai-cite').first()).toHaveAttribute('href', '/services.md')
   // Out-of-scope questions are refused
   await page.locator('#ask-ai-input').fill('What is the capital of France?')

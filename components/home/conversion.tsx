@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { AUDIT_SECTION, PRICING, FAQS, FINAL_CTA, CTAS, GUARDRAILS } from '@/lib/offer'
+import { pricingStructuredData, serializeJsonLd } from '@/lib/site-discovery'
 import { AuditForm } from '@/components/audit-form'
 
 export function AuditSection() {
@@ -24,6 +25,7 @@ export function AuditSection() {
 export function PricingSection() {
   return (
     <section id="pricing" aria-labelledby="pricing-h">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(pricingStructuredData()) }} />
       <div className="mx-auto max-w-7xl px-6">
         <div className="section-head">
           <span className="section-eyebrow">Pricing</span>
@@ -39,8 +41,10 @@ export function PricingSection() {
                 </div>
                 <div className="text-right">
                   <div className="text-3xl font-bold tracking-tight">{plan.price}</div>
+                  <p className="mt-1 text-[12.5px] text-text-dim">{plan.pricingLogic}</p>
                 </div>
               </div>
+              <p className="mt-4 text-[13px] font-medium text-text-dim">Best for: {plan.bestFor}</p>
               <ul className="mt-8">
                 {plan.includes.map((item) => (
                   <li key={item} className="deliverable">
@@ -102,11 +106,11 @@ export function FinalCta() {
             {FINAL_CTA.subheadline}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-              {CTAS.primary.label}
+            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+              {CTAS.booking.label}
             </Link>
-            <Link href={CTAS.secondary.url} className="glass-button">
-              {CTAS.secondary.label}
+            <Link href={CTAS.primary.url} className="glass-button">
+              {CTAS.primary.label}
             </Link>
           </div>
         </div>

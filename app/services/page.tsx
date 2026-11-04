@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { SERVICES, AUDIENCES, PROCESS, CTAS, BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
+import { absoluteUrl, serializeJsonLd } from '@/lib/site-discovery'
 
 export const metadata: Metadata = metadataForPage(
   `Services | ${BRAND.name}`,
@@ -10,19 +11,39 @@ export const metadata: Metadata = metadataForPage(
   '/services',
 )
 
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'AI Agentship services',
+  itemListElement: SERVICES.items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: item.title,
+      description: item.summary,
+      url: absoluteUrl(`/services#${item.slug}`),
+      provider: { '@type': 'Organization', name: BRAND.name, url: absoluteUrl('/') },
+      areaServed: 'Worldwide',
+      ...(item.price ? { serviceType: item.price } : {}),
+    },
+  })),
+}
+
 export default function ServicesPage() {
   return (
     <ContentShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(servicesJsonLd) }} />
       <header className="page-hero !px-0 !pt-0">
         <span className="section-eyebrow">Services</span>
         <h1 className="mt-3">{SERVICES.h2}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{SERVICES.body}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-            {CTAS.primary.label}
+          <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+            {CTAS.booking.label}
           </Link>
-          <Link href={CTAS.secondary.url} className="glass-button">
-            {CTAS.secondary.label}
+          <Link href={CTAS.primary.url} className="glass-button">
+            {CTAS.primary.label}
           </Link>
         </div>
       </header>
@@ -31,11 +52,14 @@ export default function ServicesPage() {
         <div className="grid gap-5 md:grid-cols-2">
           {SERVICES.items.map((item) => (
             <article key={item.slug} id={item.slug} className="glass-panel glass-interactive p-8">
-              <h2 className="!text-2xl">{item.title}</h2>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <h2 className="!text-2xl">{item.title}</h2>
+                <span className="glass-chip whitespace-nowrap">{item.price}</span>
+              </div>
               <p className="mt-3 font-medium text-foreground">{item.summary}</p>
               <p className="mt-3 leading-relaxed text-muted-foreground">{item.body}</p>
-              <Link href={CTAS.primary.url} className="glass-button mt-6">
-                {CTAS.primary.label}
+              <Link href={item.ctaUrl} className="glass-button mt-6">
+                {item.cta} →
               </Link>
             </article>
           ))}
@@ -71,13 +95,19 @@ export default function ServicesPage() {
 
       <section className="!py-12">
         <div className="glass-panel glass-strong p-10 text-center">
-          <h2>Start with a free Agent-Ready Website Audit.</h2>
+          <h2>See your site first. Then decide.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            See your website the way AI sees it, then decide which service fits.
+            Run the free audit to see your website the way AI sees it — or skip ahead and book a 30-minute
+            strategy call to scope the work.
           </p>
-          <Link href={CTAS.primary.url} className="glass-button glass-button--primary mt-6">
-            {CTAS.primary.label}
-          </Link>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+              {CTAS.booking.label}
+            </Link>
+            <Link href={CTAS.primary.url} className="glass-button">
+              {CTAS.primary.label}
+            </Link>
+          </div>
         </div>
       </section>
     </ContentShell>

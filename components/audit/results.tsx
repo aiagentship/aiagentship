@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AuditReport, CheckResult } from '@/lib/audit/types'
 import { CTAS } from '@/lib/offer'
 
@@ -16,6 +16,8 @@ const STATUS_CLASS: Record<CheckResult['status'], string> = {
   fail: 'status-pill--fail',
   'not-applicable': 'status-pill--na',
 }
+
+const storageKey = (domain: string) => `audit-unlocked:${domain}`
 
 function ScoreRing({ score }: { score: number }) {
   const radius = 72
@@ -82,79 +84,124 @@ function CodeSnippet({ code }: { code: { language: string; label: string; snippe
   )
 }
 
-function LeadCapture({ domain }: { domain: string }) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+/**
+ * Lead gate: name + email unlocks the full check-by-check report.
+ * The server records the lead, tracks the event in Plunk, and emails the
+ * full report + tips through Plunk (when PLUNK_SECRET_KEY is configured).
+ */
+function UnlockGate({ domain, onUnlocked }: { domain: string; onUnlocked: (emailSent: boolean, email: string) => void }) {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
   const [error, setError] = useState('')
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
+    const email = String(data.email ?? '')
     setStatus('sending')
     try {
       const response = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, website: data.website || domain, goal: `Full audit report for ${domain}` }),
+        body: JSON.stringify({
+          ...data,
+          website: data.website || domain,
+          source: 'audit',
+          domain,
+          goal: '',
+        }),
       })
-      if (!response.ok) throw new Error('Could not save your request. Please try again.')
-      setStatus('sent')
-      form.reset()
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.error || 'Could not save your request. Please try again.')
+      onUnlocked(Boolean(body.emailSent), email)
     } catch (err) {
       setStatus('error')
       setError(err instanceof Error ? err.message : 'Something went wrong.')
     }
   }
 
-  if (status === 'sent') {
-    return (
-      <div className="rounded-2xl p-5" style={{ background: 'rgba(53,101,75,.10)', border: '1px solid rgba(53,101,75,.18)' }}>
-        <p className="text-[15px] font-semibold" style={{ color: '#2c5741' }}>
-          Request received.
-        </p>
-        <p className="mt-1 text-[14px] text-muted-foreground">
-          We&apos;ll email the full report and prioritized fix list to your inbox.
-        </p>
-      </div>
-    )
-  }
-
   return (
-    <form onSubmit={onSubmit} className="glass-panel p-6">
-      <h3 className="text-lg font-semibold">Email me the full report and prioritized fix list.</h3>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+    <section className="glass-panel glass-strong p-8 md:p-10" id="unlock-report">
+      <span className="section-eyebrow">Full report</span>
+      <h2 className="mt-3 !text-2xl">Unlock the full report and fix list.</h2>
+      <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+        Your score and category breakdown above stay free. Add your name and email and we unlock everything
+        below — plus email you a copy with tips for your site.
+      </p>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        {[
+          'Every check with pass/fail, why it matters, and copy-ready fix code',
+          'The prioritized fix list — what to fix first, second, third',
+          'Concrete tips for your site, emailed to your inbox',
+          'A shareable report link you can send to your team',
+        ].map((item) => (
+          <li key={item} className="deliverable">
+            <span className="deliverable-check" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span className="text-[14.5px]">{item}</span>
+          </li>
+        ))}
+      </ul>
+      <form onSubmit={onSubmit} className="mt-7 grid gap-4 md:grid-cols-2">
         <div>
-          <label htmlFor="report-email" className="block text-[13px] font-semibold">
+          <label htmlFor="unlock-name" className="block text-[13px] font-semibold">
+            Name
+          </label>
+          <input
+            id="unlock-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]"
+            placeholder="Jordan Lee"
+          />
+        </div>
+        <div>
+          <label htmlFor="unlock-email" className="block text-[13px] font-semibold">
             Work email
           </label>
-          <input id="report-email" name="email" type="email" required className="glass-input mt-1.5 w-full px-4 py-2.5 text-[15px]" />
+          <input
+            id="unlock-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]"
+            placeholder="you@company.com"
+          />
         </div>
-        <div>
-          <label htmlFor="report-website" className="block text-[13px] font-semibold">
+        <div className="md:col-span-2">
+          <label htmlFor="unlock-website" className="block text-[13px] font-semibold">
             Company website
           </label>
-          <input id="report-website" name="website" defaultValue={domain} className="glass-input mt-1.5 w-full px-4 py-2.5 text-[15px]" />
+          <input
+            id="unlock-website"
+            name="website"
+            type="text"
+            defaultValue={domain}
+            className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]"
+          />
         </div>
-      </div>
-      <div className="mt-3">
-        <label htmlFor="report-goal" className="block text-[13px] font-semibold">
-          What are you trying to improve? <span className="font-normal text-text-dim">(optional)</span>
-        </label>
-        <input id="report-goal" name="goal" className="glass-input mt-1.5 w-full px-4 py-2.5 text-[15px]" />
-      </div>
-      {status === 'error' && (
-        <p role="alert" className="mt-2 text-[13px]" style={{ color: 'var(--destructive)' }}>
-          {error}
-        </p>
-      )}
-      <button type="submit" disabled={status === 'sending'} className="glass-button glass-button--primary mt-4 w-full">
-        {status === 'sending' ? 'Sending…' : 'Email me the full report'}
-      </button>
-      <p className="mt-3 text-[12px] text-text-dim">
-        Optional — the score and every check above stay free and public. We store only what the report needs and
-        delete audit data on request.
-      </p>
-    </form>
+        {status === 'error' && (
+          <p role="alert" className="md:col-span-2 text-[13px]" style={{ color: 'var(--destructive)' }}>
+            {error}
+          </p>
+        )}
+        <div className="md:col-span-2">
+          <button type="submit" disabled={status === 'sending'} className="glass-button glass-button--primary w-full">
+            {status === 'sending' ? 'Unlocking…' : 'Unlock my full report'}
+          </button>
+          <p className="mt-3 text-[12px] text-text-dim">
+            Free — no credit card. We use your details only to send the report and follow up on your audit, and
+            we delete audit data on request.
+          </p>
+        </div>
+      </form>
+    </section>
   )
 }
 
@@ -164,6 +211,31 @@ export function AuditResults({ report }: { report: AuditReport }) {
     { key: 'data-quality', label: 'Data Quality — can AI systems understand the site?' },
     { key: 'actionability', label: 'Actionability — can an agent act on the site? (Advanced)' },
   ]
+
+  const [unlocked, setUnlocked] = useState(false)
+  const [unlockNote, setUnlockNote] = useState<{ emailSent: boolean; email: string } | null>(null)
+
+  useEffect(() => {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get('unlocked') === '1'
+      const fromSession = sessionStorage.getItem(storageKey(report.domain)) === '1'
+      if (fromUrl || fromSession) setUnlocked(true)
+    } catch {
+      // Storage unavailable — the gate simply stays closed until submitted.
+    }
+  }, [report.domain])
+
+  const handleUnlocked = (emailSent: boolean, email: string) => {
+    try {
+      sessionStorage.setItem(storageKey(report.domain), '1')
+    } catch {
+      // Ignore storage failures; the in-memory state still unlocks this view.
+    }
+    setUnlockNote({ emailSent, email })
+    setUnlocked(true)
+  }
+
+  const topPriorities = report.fixList.slice(0, 3)
 
   return (
     <div className="space-y-10">
@@ -204,90 +276,158 @@ export function AuditResults({ report }: { report: AuditReport }) {
         </div>
       </section>
 
-      {/* 3–4. Checks with status + explanations */}
-      {groups.map((group) => (
-        <section key={group.key} className="glass-panel p-8">
-          <h2 className="!text-2xl">{group.label}</h2>
-          <div className="mt-6 space-y-4">
-            {report.checks
-              .filter((item) => item.category === group.key)
-              .map((item) => (
-                <details key={item.id} className="rounded-2xl" style={{ background: 'rgba(255,253,248,.35)', border: '1px solid var(--hairline)' }}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
-                    <span className="text-[15px] font-semibold">{item.title}</span>
-                    <span className={`status-pill ${STATUS_CLASS[item.status]}`}>{STATUS_LABEL[item.status]}</span>
-                  </summary>
-                  <div className="px-5 pb-5">
-                    <p className="text-[14.5px] leading-relaxed text-muted-foreground">{item.explanation}</p>
-                    {/* 5. Business impact */}
-                    <p className="mt-3 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: 'rgba(193,95,60,.07)', color: '#6b4a1a' }}>
-                      <strong>Why it matters:</strong> {item.businessImpact}
-                    </p>
-                    {item.fix && (
-                      <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
-                        <strong>Fix:</strong> {item.fix}
-                      </p>
-                    )}
-                    {item.code && <CodeSnippet code={item.code} />}
-                    {item.evidence && (
-                      <p className="mt-3 text-[12px] text-text-dim">
-                        Evidence: <span style={{ fontFamily: 'var(--font-geist-mono)' }}>{item.evidence}</span>
-                      </p>
-                    )}
-                  </div>
-                </details>
+      {!unlocked && (
+        <>
+          {/* 3. Teaser: top priorities, titles only */}
+          <section className="glass-panel p-8">
+            <h2 className="!text-2xl">Your top priorities</h2>
+            <p className="mt-2 text-[15px] text-muted-foreground">
+              The three fixes with the highest impact on AI discovery and comprehension. The full list — with
+              details and copy-ready code — unlocks below.
+            </p>
+            <div className="mt-6 space-y-3">
+              {topPriorities.map((item, index) => (
+                <div key={index} className="deliverable">
+                  <span className="process-num !h-8 !w-8 !rounded-lg text-[12px]" aria-hidden="true">
+                    P{item.priority}
+                  </span>
+                  <p className="text-[15px] font-semibold">{item.title}</p>
+                </div>
               ))}
-          </div>
-        </section>
-      ))}
-
-      {/* 6. Prioritized fix list */}
-      <section className="glass-panel p-8">
-        <h2 className="!text-2xl">Prioritized fix list</h2>
-        <p className="mt-2 text-[15px] text-muted-foreground">
-          Start at the top. Priority 1 items block AI discovery or comprehension; priority 3 items refine it.
-        </p>
-        <div className="mt-6 space-y-3">
-          {report.fixList.map((item, index) => (
-            <div key={index} className="deliverable">
-              <span className="process-num !h-8 !w-8 !rounded-lg text-[12px]" aria-hidden="true">
-                P{item.priority}
-              </span>
-              <div>
-                <p className="text-[15px] font-semibold">{item.title}</p>
-                <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{item.detail}</p>
-              </div>
+              {topPriorities.length === 0 && (
+                <p className="text-[15px] text-muted-foreground">
+                  No failing or warning checks — open the full report to review every check that passed.
+                </p>
+              )}
             </div>
-          ))}
-          {report.fixList.length === 0 && (
-            <p className="text-[15px] text-muted-foreground">No failing or warning checks — strong foundation.</p>
+          </section>
+
+          {/* 4. Name + email gate */}
+          <UnlockGate domain={report.domain} onUnlocked={handleUnlocked} />
+
+          <p className="text-[12.5px] text-text-dim">
+            The score, category breakdown, and top priorities above are free and public. Want this audit deleted?
+            Email us with the domain and we remove stored audit data, or call{' '}
+            <code style={{ fontFamily: 'var(--font-geist-mono)' }}>DELETE /api/audit/{report.domain}</code>.
+          </p>
+        </>
+      )}
+
+      {unlocked && (
+        <>
+          {unlockNote && (
+            <section
+              className="rounded-2xl p-5"
+              style={{ background: 'rgba(53,101,75,.10)', border: '1px solid rgba(53,101,75,.18)' }}
+              role="status"
+            >
+              <p className="text-[15px] font-semibold" style={{ color: '#2c5741' }}>
+                Full report unlocked.
+              </p>
+              <p className="mt-1 text-[14px] text-muted-foreground">
+                {unlockNote.emailSent
+                  ? `A copy with fixes and tips is on its way to ${unlockNote.email}.`
+                  : 'Your report is below — bookmark or share this page link to open it again anytime.'}
+              </p>
+            </section>
           )}
-        </div>
-      </section>
 
-      {/* 7. CTA + lead capture */}
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="glass-panel glass-strong p-8">
-          <h2 className="!text-2xl">Want this fixed for you?</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-            The Agent-Ready Website Build designs, writes, and builds the fix: premium design for human buyers,
-            structured context for AI assistants, and optional tool access for agents.
-          </p>
-          <a href={CTAS.sprint.url} className="glass-button glass-button--primary mt-6 w-full">
-            {CTAS.sprint.label}
-          </a>
-          <p className="mt-4 text-[12px] text-text-dim">
-            We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.
-          </p>
-        </div>
-        <LeadCapture domain={report.domain} />
-      </section>
+          {/* 3–4. Checks with status + explanations */}
+          {groups.map((group) => (
+            <section key={group.key} className="glass-panel p-8">
+              <h2 className="!text-2xl">{group.label}</h2>
+              <div className="mt-6 space-y-4">
+                {report.checks
+                  .filter((item) => item.category === group.key)
+                  .map((item) => (
+                    <details key={item.id} className="rounded-2xl" style={{ background: 'rgba(255,253,248,.35)', border: '1px solid var(--hairline)' }}>
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
+                        <span className="text-[15px] font-semibold">{item.title}</span>
+                        <span className={`status-pill ${STATUS_CLASS[item.status]}`}>{STATUS_LABEL[item.status]}</span>
+                      </summary>
+                      <div className="px-5 pb-5">
+                        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{item.explanation}</p>
+                        {/* 5. Business impact */}
+                        <p className="mt-3 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: 'rgba(193,95,60,.07)', color: '#6b4a1a' }}>
+                          <strong>Why it matters:</strong> {item.businessImpact}
+                        </p>
+                        {item.fix && (
+                          <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
+                            <strong>Fix:</strong> {item.fix}
+                          </p>
+                        )}
+                        {item.code && <CodeSnippet code={item.code} />}
+                        {item.evidence && (
+                          <p className="mt-3 text-[12px] text-text-dim">
+                            Evidence: <span style={{ fontFamily: 'var(--font-geist-mono)' }}>{item.evidence}</span>
+                          </p>
+                        )}
+                      </div>
+                    </details>
+                  ))}
+              </div>
+            </section>
+          ))}
 
-      {/* Data deletion */}
-      <p className="text-[12.5px] text-text-dim">
-        Want this audit deleted? Email us with the domain and we remove stored audit data, or call{' '}
-        <code style={{ fontFamily: 'var(--font-geist-mono)' }}>DELETE /api/audit/{report.domain}</code>.
-      </p>
+          {/* 6. Prioritized fix list */}
+          <section className="glass-panel p-8">
+            <h2 className="!text-2xl">Prioritized fix list</h2>
+            <p className="mt-2 text-[15px] text-muted-foreground">
+              Start at the top. Priority 1 items block AI discovery or comprehension; priority 3 items refine it.
+            </p>
+            <div className="mt-6 space-y-3">
+              {report.fixList.map((item, index) => (
+                <div key={index} className="deliverable">
+                  <span className="process-num !h-8 !w-8 !rounded-lg text-[12px]" aria-hidden="true">
+                    P{item.priority}
+                  </span>
+                  <div>
+                    <p className="text-[15px] font-semibold">{item.title}</p>
+                    <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{item.detail}</p>
+                  </div>
+                </div>
+              ))}
+              {report.fixList.length === 0 && (
+                <p className="text-[15px] text-muted-foreground">No failing or warning checks — strong foundation.</p>
+              )}
+            </div>
+          </section>
+
+          {/* 7. CTA panels */}
+          <section className="grid gap-6 lg:grid-cols-2">
+            <div className="glass-panel glass-strong p-8">
+              <h2 className="!text-2xl">Want this fixed for you?</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                The Agent-Ready Website Build designs, writes, and builds the fix: premium design for human buyers,
+                structured context for AI assistants, and optional tool access for agents. From $2,500.
+              </p>
+              <a href={CTAS.sprint.url} className="glass-button glass-button--primary mt-6 w-full">
+                {CTAS.sprint.label}
+              </a>
+              <p className="mt-4 text-[12px] text-text-dim">
+                We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.
+              </p>
+            </div>
+            <div className="glass-panel p-8">
+              <h2 className="!text-2xl">Talk through your results</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                Bring your score to a free 30-minute strategy call. We review the fix list together, tell you what
+                is worth doing in-house, and scope the rest — with pricing in writing.
+              </p>
+              <a href={CTAS.booking.url} className="glass-button mt-6 w-full">
+                {CTAS.booking.label}
+              </a>
+              <p className="mt-4 text-[12px] text-text-dim">No obligation. 30 minutes.</p>
+            </div>
+          </section>
+
+          {/* Data deletion */}
+          <p className="text-[12.5px] text-text-dim">
+            Want this audit deleted? Email us with the domain and we remove stored audit data, or call{' '}
+            <code style={{ fontFamily: 'var(--font-geist-mono)' }}>DELETE /api/audit/{report.domain}</code>.
+          </p>
+        </>
+      )}
     </div>
   )
 }

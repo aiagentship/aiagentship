@@ -53,7 +53,7 @@ const serviceSchema = {
 const planSchema = {
   type: 'object',
   properties: {
-    plan: { type: 'string', enum: ['audit', 'build', 'funnel', 'managed'], description: 'Which offer to describe.' },
+    plan: { type: 'string', enum: ['audit', 'build', 'full-build', 'funnel', 'managed'], description: 'Which offer to describe.' },
   },
   additionalProperties: false,
 }
@@ -76,7 +76,7 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what an Agentic Funnel is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Full Agentic Funnel Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
@@ -86,7 +86,7 @@ export const TOOL_DESCRIPTORS = [
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what an Agentic Funnel is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Full Agentic Funnel Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
@@ -109,7 +109,7 @@ export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIP
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
 const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).strict()
-const planInput = z.object({ plan: z.enum(['audit', 'build', 'funnel', 'managed']).optional() }).strict()
+const planInput = z.object({ plan: z.enum(['audit', 'build', 'full-build', 'funnel', 'managed']).optional() }).strict()
 const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
 
