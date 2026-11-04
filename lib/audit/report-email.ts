@@ -82,7 +82,7 @@ export function buildAuditReportEmail(input: {
             <h1 style="margin:10px 0 0 0;font-size:24px;line-height:1.25;color:#09090b;">Your full audit for ${domain}</h1>
           </td></tr>
           <tr><td style="padding:8px 32px 0 32px;">
-            <p style="margin:0;font-size:15px;color:#3f3f46;line-height:1.6;">Hi ${name}, here is your AI-readiness score, category breakdown, top fixes, and tips. The full check-by-check report — with copy-ready code for every fix — is one click away.</p>
+            <p style="margin:0;font-size:15px;color:#3f3f46;line-height:1.6;">Hi ${name}, here is your AI-readiness score, category breakdown, top fixes, and tips. The full check-by-check report, with copy-ready code for every fix, is one click away.</p>
           </td></tr>
           <tr><td style="padding:20px 32px 0 32px;">
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#fafafa;border:1px solid #e4e4e7;border-radius:12px;">
@@ -98,7 +98,7 @@ export function buildAuditReportEmail(input: {
           <tr><td style="padding:24px 32px 0 32px;">
             <h2 style="margin:0 0 12px 0;font-size:17px;color:#09090b;">Your priority fixes</h2>
             <ul style="margin:0;padding:0 0 0 0;list-style:none;">
-              ${fixItems || '<li style="font-size:14px;color:#52525b;">No failing or warning checks — strong foundation. The full report shows every check that passed.</li>'}
+              ${fixItems || '<li style="font-size:14px;color:#52525b;">No failing or warning checks, strong foundation. The full report shows every check that passed.</li>'}
             </ul>
           </td></tr>
           ${tipItems ? `<tr><td style="padding:8px 32px 0 32px;">
@@ -119,7 +119,7 @@ export function buildAuditReportEmail(input: {
             <p style="margin:0;font-size:12.5px;color:#71717a;line-height:1.6;">
               You are receiving this because you requested the full audit report for ${domain} at
               <a href="${absoluteUrl('/audit')}" style="color:#52525b;">aiagentship.com/audit</a>. Reply to this email with questions, or ask us to delete your audit data at any time.
-              We do not guarantee AI citations, rankings, traffic, leads, or purchases — we build sites that are easy for humans to buy from and machines to understand.
+              We do not guarantee AI citations, rankings, traffic, leads, or purchases, we build sites that are easy for humans to buy from and machines to understand.
             </p>
           </td></tr>
         </table>

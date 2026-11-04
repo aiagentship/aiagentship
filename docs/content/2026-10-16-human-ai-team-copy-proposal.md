@@ -43,7 +43,7 @@ Eyebrow: Intelligent systems for agencies and professional firms
 
 Headline: Build the workspace for your human + AI team
 
-Subheadline: Build the systems that make humans and AI a working team. Give people and agents shared knowledge, clear tasks, connected tools, and a review process—so your team can deliver client work with less repeated preparation and a clear owner for every result.
+Subheadline: Build the systems that make humans and AI a working team. Give people and agents shared knowledge, clear tasks, connected tools, and a review process, so your team can deliver client work with less repeated preparation and a clear owner for every result.
 
 Primary CTA: Get Free AI-Native Workspace
 
@@ -63,7 +63,7 @@ Heading: Serve more clients well, at a sustainable delivery cost.
 
 Body: Forward-Deployed Operators organize how people, agents, and software work together toward this goal. They turn repeated client work into defined workflows, connect the knowledge and tools behind it, and make ownership and review clear.
 
-Measure cost per accepted deliverable—including AI usage, software, and human preparation, review, and rework—alongside quality and turnaround time. The aim is to reduce the cost of accepted work while maintaining standards, creating room for stronger margins and more client capacity.
+Measure cost per accepted deliverable, including AI usage, software, and human preparation, review, and rework, alongside quality and turnaround time. The aim is to reduce the cost of accepted work while maintaining standards, creating room for stronger margins and more client capacity.
 
 Keep the FDO definition in the adjacent card:
 
@@ -225,7 +225,7 @@ Consultation body: Bring one repeated task, the result your client expects, and 
 
 Consultation CTA: Discuss Your Workflow
 
-Footer summary: Intelligent systems for human + AI teams. Shared knowledge, connected tools, defined workflows, and human review—built around better client delivery.
+Footer summary: Intelligent systems for human + AI teams. Shared knowledge, connected tools, defined workflows, and human review, built around better client delivery.
 
 ## FAQ changes
 

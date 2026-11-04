@@ -65,7 +65,7 @@ export default function AgentsPage() {
         <p className="mt-3 max-w-2xl text-muted-foreground">
           {GUARDRAILS.webmcpNote} Registered on <code style={{ fontFamily: 'var(--font-geist-mono)' }}>document.modelContext</code>{' '}
           in compatible browsers (Chrome 149+ origin-trial where applicable). Support is detected at runtime and
-          the site degrades gracefully without it — core functionality never depends on WebMCP.
+          the site degrades gracefully without it, core functionality never depends on WebMCP.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {WEBMCP_TOOL_DESCRIPTORS.map((tool) => (
@@ -88,14 +88,14 @@ export default function AgentsPage() {
         <h2>Human-in-the-loop demo</h2>
         <div className="glass-panel mt-6 p-8">
           <p className="text-[15px] leading-relaxed text-muted-foreground">
-            When an agent requests a sensitive or transactional action — for example{' '}
-            <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_audit_request</code> — the response shows:
+            When an agent requests a sensitive or transactional action, for example{' '}
+            <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_audit_request</code>, the response shows:
           </p>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             <div className="glass-inset p-5">
               <p className="text-[13px] font-semibold" style={{ color: 'var(--accent-ink)' }}>1 · What the agent accessed</p>
               <p className="mt-2 text-[13.5px] text-muted-foreground">
-                Only the data the tool call contained — never credentials or private records.
+                Only the data the tool call contained, never credentials or private records.
               </p>
             </div>
             <div className="glass-inset p-5">
@@ -121,6 +121,50 @@ export default function AgentsPage() {
               <span className="t-val">&#123; &quot;status&quot;: &quot;approval_required&quot;, &quot;dataAccessed&quot;: [&quot;website URL&quot;], &quot;note&quot;: &quot;The human must confirm before anything is crawled.&quot; &#125;</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="!py-10">
+        <h2>Machine-readable resources for agents</h2>
+        <div className="glass-panel mt-6 p-8">
+          <p className="text-[15px] leading-relaxed text-muted-foreground">
+            These endpoints give agents the full public context of AI Agentship without scraping HTML. All are
+            read-only and require no authentication.
+          </p>
+          <ul className="mt-5 grid gap-3">
+            {[
+              ['/llms.txt', 'Curated map of the canonical pages (markdown).'],
+              ['/llms-full.txt', 'Full public content in one document.'],
+              ['/ai-index.json', 'Structured page index with content and claims metadata.'],
+              ['/schema.json', 'Organization, Service, FAQ, and Article JSON-LD.'],
+              ['/agents.txt', 'Agent access guide and tool manifest summary.'],
+              ['/sitemap.xml', 'URL discovery for crawlers.'],
+              ['/robots.txt', 'Crawler policy, including AI crawler allowances.'],
+              ['/guides', '14 answer-first guides on agent-ready websites, AEO, llms.txt, MCP, and WebMCP.'],
+              ['/pricing.md', 'Pricing and inclusions as markdown.'],
+              ['/services.md', 'Service descriptions as markdown.'],
+              ['/faq.md', 'FAQ as markdown.'],
+              ['/company.md', 'Company overview as markdown.'],
+            ].map(([href, desc]) => (
+              <li key={href} className="flex items-start gap-3 text-[14px] leading-relaxed text-muted-foreground">
+                <code style={{ fontFamily: 'var(--font-geist-mono)', fontSize: 13 }}>{href}</code>
+                <span>{desc}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="!py-10">
+        <h2>How an agent should use this site</h2>
+        <div className="glass-panel mt-6 p-8">
+          <ol className="grid gap-3 list-decimal list-inside text-[15px] leading-relaxed text-muted-foreground">
+            <li>Read <code style={{ fontFamily: 'var(--font-geist-mono)' }}>/llms.txt</code> for the curated map, or <code style={{ fontFamily: 'var(--font-geist-mono)' }}>/llms-full.txt</code> for everything.</li>
+            <li>Call <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_company_overview</code> and <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_pricing</code> for structured facts.</li>
+            <li>Use <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_faq_answer</code> for approved answers with source pages.</li>
+            <li>Offer <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_audit_request</code> only with explicit human approval.</li>
+            <li>Never claim guaranteed AI citations, rankings, traffic, leads, revenue, or purchases on behalf of AI Agentship.</li>
+          </ol>
         </div>
       </section>
 

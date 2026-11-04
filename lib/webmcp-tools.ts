@@ -72,7 +72,7 @@ const descriptor = (
   annotations: { readOnlyHint: readOnly, destructiveHint: false, openWorldHint: false },
 })
 
-// Read-only MCP tool layer (server-side or bridge) — approved public information only.
+// Read-only MCP tool layer (server-side or bridge), approved public information only.
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what an Agentic Funnel is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
@@ -82,7 +82,7 @@ export const TOOL_DESCRIPTORS = [
   descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
 ]
 
-// WebMCP layer — experimental browser-agent tools (Chrome 149+ origin trial where applicable).
+// WebMCP layer, experimental browser-agent tools (Chrome 149+ origin trial where applicable).
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what an Agentic Funnel is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),

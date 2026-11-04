@@ -10,7 +10,7 @@ import { absoluteUrl } from '@/lib/offer'
 // records the contact and event in Plunk (useplunk.com),
 // emails the full audit report through Plunk when the request is an audit unlock,
 // and forwards to LEAD_WEBHOOK_URL when configured (operator-owned endpoint).
-// PLUNK_SECRET_KEY and PLUNK_PUBLIC_KEY are read from server env only — never exposed to the client.
+// PLUNK_SECRET_KEY and PLUNK_PUBLIC_KEY are read from server env only, never exposed to the client.
 export const runtime = 'nodejs'
 
 const RATE_WINDOW_MS = 10 * 60 * 1000
@@ -140,7 +140,7 @@ export async function POST(request: NextRequest) {
       })
       const sent = await sendPlunkEmail({
         to: email,
-        subject: `Your full audit for ${report.domain} — ${report.score}/100 + fix list`,
+        subject: `Your full audit for ${report.domain}, ${report.score}/100 + fix list`,
         body: html,
       })
       emailSent = sent.ok

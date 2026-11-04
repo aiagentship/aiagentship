@@ -15,7 +15,7 @@ Keep the existing Embedded starting price of $50k. Scope, timing, third-party co
 
 ## Research, reviewed 2026-10-09
 
-- [Edelman–LinkedIn 2025 B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2025-b2b-thought-leadership-report): purchasing involves visible and hidden stakeholders; substantive thinking can build trust with both. Application: show a clear point of view and explain working standards so buyers can assess and share the offer. This is an editorial inference, not a conversion guarantee.
+- [Edelman-LinkedIn 2025 B2B Thought Leadership Impact Report](https://www.edelman.com/expertise/Business-Marketing/2025-b2b-thought-leadership-report): purchasing involves visible and hidden stakeholders; substantive thinking can build trust with both. Application: show a clear point of view and explain working standards so buyers can assess and share the offer. This is an editorial inference, not a conversion guarantee.
 - [Harvey](https://www.harvey.ai/): positioning relates the product to the work and expectations of a specific professional audience. Application: specify expertise-led firms, their delivery workflows, and review needs. Do not borrow Harvey’s customer claims or language.
 - [Intelligent Systems Lite on Whop](https://whop.com/ai-agentship-com/intelligent-systems-lite/): describes learning agent harness setup, context, tools, MCP, knowledge systems, testing, and deployment. Application: make CTA labels and supporting copy match that learning offer. The fetched description did not establish a current price or live-session entitlement.
 

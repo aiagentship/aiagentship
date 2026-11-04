@@ -97,8 +97,8 @@ export default function ServicesPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>See your site first. Then decide.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Run the free audit to see your website the way AI sees it — or skip ahead and book a 30-minute
-            strategy call to scope the work.
+            Run the free audit to see your website the way AI sees it, or skip ahead and book a 30-minute
+            design tour session to scope the work.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href={CTAS.booking.url} className="glass-button glass-button--primary">

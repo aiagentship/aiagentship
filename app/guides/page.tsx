@@ -7,7 +7,7 @@ import { ARTICLES, GUIDE_CATEGORIES, articlesByCategory } from '@/lib/articles/r
 import { serializeJsonLd, absoluteUrl } from '@/lib/site-discovery'
 
 const HUB_DESCRIPTION =
-  'Practical guides on agent-ready websites, AEO, llms.txt, AI crawlers, schema, MCP, and agentic funnels — answer-first playbooks from AI Agentship.'
+  'Practical guides on agent-ready websites, AEO, llms.txt, AI crawlers, schema, MCP, and agentic funnels, answer-first playbooks from AI Agentship.'
 
 export const metadata: Metadata = metadataForPage(
   `Guides | ${BRAND.name}`,
@@ -100,7 +100,7 @@ export default function GuidesPage() {
           <h2>Measure your own site before you optimize it.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
             The free Agent-Ready Website Audit runs every check in these guides against your site in about 30
-            seconds — score, findings, and a prioritized fix list with copy-ready code.
+            seconds, score, findings, and a prioritized fix list with copy-ready code.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href={CTAS.auditRun.url} className="glass-button glass-button--primary">

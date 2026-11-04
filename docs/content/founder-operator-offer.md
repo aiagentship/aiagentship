@@ -1,4 +1,4 @@
-# Founder and operator offer — copy gist and implementation plan
+# Founder and operator offer, copy gist and implementation plan
 
 The promise: learn to implement AI where the work happens. Founders and operators start with one business task and build the skills and intelligent systems to run it.
 

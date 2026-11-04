@@ -1,7 +1,7 @@
 // Server-side Plunk (useplunk.com) client.
-// Keys live only in server environment variables — never in client code, URLs, or logs.
-//   PLUNK_SECRET_KEY (sk_*) — required for sending email (/v1/send).
-//   PLUNK_PUBLIC_KEY  (pk_*) — event tracking (/v1/track); the secret key is preferred when present.
+// Keys live only in server environment variables, never in client code, URLs, or logs.
+//   PLUNK_SECRET_KEY (sk_*), required for sending email (/v1/send).
+//   PLUNK_PUBLIC_KEY  (pk_*), event tracking (/v1/track); the secret key is preferred when present.
 
 const PLUNK_API = 'https://next-api.useplunk.com'
 
@@ -34,7 +34,7 @@ async function plunkPost(
       | { success?: boolean; error?: { code?: string; message?: string } }
       | null
     if (!response.ok || body?.success === false) {
-      // Only the machine-readable error code is surfaced — never request headers or keys.
+      // Only the machine-readable error code is surfaced, never request headers or keys.
       return { ok: false, error: body?.error?.code || `http_${response.status}` }
     }
     return { ok: true }

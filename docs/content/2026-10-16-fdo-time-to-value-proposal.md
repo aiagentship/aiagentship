@@ -55,7 +55,7 @@ Eyebrow: Forward-Deployed Operators for human + AI teams
 
 Headline: Build the workspace for your human + AI team
 
-Subheadline: Build the systems that make humans and AI a working team. A Forward-Deployed Operator connects your knowledge, tools, agent tasks, and human review around one real workflow—with a clear path to your first measurable result.
+Subheadline: Build the systems that make humans and AI a working team. A Forward-Deployed Operator connects your knowledge, tools, agent tasks, and human review around one real workflow, with a clear path to your first measurable result.
 
 Primary CTA: Get Free AI-Native Workspace
 
@@ -75,13 +75,13 @@ Body: Your first milestone is a real business result. A Forward-Deployed Operato
 
 We organize company knowledge, connect approved tools, define agent tasks, and put review and ownership into the process. Then we test the result against the standard you agreed before expanding.
 
-Measurement line: Track the time from kickoff to your first verified result—alongside quality, total delivery cost, and the effort people spend reviewing the work.
+Measurement line: Track the time from kickoff to your first verified result, alongside quality, total delivery cost, and the effort people spend reviewing the work.
 
 Follow-through line: Keep improving until the team can repeat the result in everyday work.
 
 ## FDO definition
 
-A Forward-Deployed Operator works inside the business to turn an AI opportunity into a working, adopted workflow. They connect business understanding, hands-on implementation, and operational ownership—from defining the first valuable result to helping the team repeat it.
+A Forward-Deployed Operator works inside the business to turn an AI opportunity into a working, adopted workflow. They connect business understanding, hands-on implementation, and operational ownership, from defining the first valuable result to helping the team repeat it.
 
 This is AI Agentship's proposed definition and engagement approach, not a universal professional standard. Actual ongoing operating responsibilities remain explicit in each offer or engagement.
 

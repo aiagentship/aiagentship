@@ -204,7 +204,7 @@ ${BRAND.proofLine}
 ## Three audiences
 
 ${['Human decision-makers', 'AI assistants', 'Agentic workflows']
-  .map((label, index) => `- **${label}** — ${['High-converting, clean, fast visual design.', 'Clear semantic structures, accessible markdown resources, llms.txt, and schema markup.', 'MCP gateways and optional WebMCP tools for approved information and limited pre-authorized actions.'][index]}`)
+  .map((label, index) => `- **${label}**, ${['High-converting, clean, fast visual design.', 'Clear semantic structures, accessible markdown resources, llms.txt, and schema markup.', 'MCP gateways and optional WebMCP tools for approved information and limited pre-authorized actions.'][index]}`)
   .join('\n')}
 
 ## Principles
@@ -231,7 +231,7 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## How it works
 
-${PROCESS.steps.map((step) => `${step.n}. **${step.title}** — ${step.body}`).join('\n')}
+${PROCESS.steps.map((step) => `${step.n}. **${step.title}**, ${step.body}`).join('\n')}
 
 Source: ${absoluteUrl('/services.md')}
 Updated: ${SITE_UPDATED}
@@ -304,7 +304,7 @@ ${BRAND.proofLine}
 
 ## The problem
 
-Your website was built for humans and Google. The next buyer may be an agent. If your positioning, docs, pricing, integrations, and FAQs are unclear, AI systems may summarize your company incorrectly—or overlook it entirely.
+Your website was built for humans and Google. The next buyer may be an agent. If your positioning, docs, pricing, integrations, and FAQs are unclear, AI systems may summarize your company incorrectly, or overlook it entirely.
 
 ## The solution: build an Agentic Funnel
 
@@ -338,7 +338,7 @@ ${BRAND.positioningNote}
 
 ## Category
 
-${CATEGORY_LANGUAGE.join(', ')}. Agent-First Optimization (AEO) means optimizing a website for AI discovery, comprehension, and action—it does not replace SEO.
+${CATEGORY_LANGUAGE.join(', ')}. Agent-First Optimization (AEO) means optimizing a website for AI discovery, comprehension, and action, it does not replace SEO.
 
 ## Offers
 

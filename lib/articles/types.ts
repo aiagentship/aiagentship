@@ -26,15 +26,15 @@ export type Article = {
   published: string
   updated: string
   readingTime: string
-  /** Answer-first summary: 40–70 words that directly answer the title question. */
+  /** Answer-first summary: 40-70 words that directly answer the title question. */
   answer: string
-  /** 3–5 bullet takeaways, shown as a card near the top and in JSON-LD-friendly prose. */
+  /** 3-5 bullet takeaways, shown as a card near the top and in JSON-LD-friendly prose. */
   takeaways: string[]
   /** Body sections. Use **bold**, `code`, and [internal links](/path) inside paragraphs. */
   sections: ArticleSection[]
-  /** Visible FAQ block — must match the FAQPage JSON-LD exactly. */
+  /** Visible FAQ block, must match the FAQPage JSON-LD exactly. */
   faqs: ArticleFaq[]
-  /** Related guide slugs (2–4 each). */
+  /** Related guide slugs (2-4 each). */
   related: string[]
   /** Primary conversion for the end-of-article CTA. */
   cta: 'audit' | 'booking' | 'build'

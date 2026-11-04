@@ -126,12 +126,12 @@ function UnlockGate({ domain, onUnlocked }: { domain: string; onUnlocked: (email
       <h2 className="mt-3 !text-2xl">Unlock the full report and fix list.</h2>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
         Your score and category breakdown above stay free. Add your name and email and we unlock everything
-        below — plus email you a copy with tips for your site.
+        below, plus email you a copy with tips for your site.
       </p>
       <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {[
           'Every check with pass/fail, why it matters, and copy-ready fix code',
-          'The prioritized fix list — what to fix first, second, third',
+          'The prioritized fix list, what to fix first, second, third',
           'Concrete tips for your site, emailed to your inbox',
           'A shareable report link you can send to your team',
         ].map((item) => (
@@ -196,7 +196,7 @@ function UnlockGate({ domain, onUnlocked }: { domain: string; onUnlocked: (email
             {status === 'sending' ? 'Unlocking…' : 'Unlock my full report'}
           </button>
           <p className="mt-3 text-[12px] text-text-dim">
-            Free — no credit card. We use your details only to send the report and follow up on your audit, and
+            Free, no credit card. We use your details only to send the report and follow up on your audit, and
             we delete audit data on request.
           </p>
         </div>
@@ -207,9 +207,9 @@ function UnlockGate({ domain, onUnlocked }: { domain: string; onUnlocked: (email
 
 export function AuditResults({ report }: { report: AuditReport }) {
   const groups: { key: CheckResult['category']; label: string }[] = [
-    { key: 'discovery', label: 'Discovery — can AI crawlers and agents find the site?' },
-    { key: 'data-quality', label: 'Data Quality — can AI systems understand the site?' },
-    { key: 'actionability', label: 'Actionability — can an agent act on the site? (Advanced)' },
+    { key: 'discovery', label: 'Discovery, can AI crawlers and agents find the site?' },
+    { key: 'data-quality', label: 'Data Quality, can AI systems understand the site?' },
+    { key: 'actionability', label: 'Actionability, can an agent act on the site? (Advanced)' },
   ]
 
   const [unlocked, setUnlocked] = useState(false)
@@ -221,7 +221,7 @@ export function AuditResults({ report }: { report: AuditReport }) {
       const fromSession = sessionStorage.getItem(storageKey(report.domain)) === '1'
       if (fromUrl || fromSession) setUnlocked(true)
     } catch {
-      // Storage unavailable — the gate simply stays closed until submitted.
+      // Storage unavailable, the gate simply stays closed until submitted.
     }
   }, [report.domain])
 
@@ -282,8 +282,8 @@ export function AuditResults({ report }: { report: AuditReport }) {
           <section className="glass-panel p-8">
             <h2 className="!text-2xl">Your top priorities</h2>
             <p className="mt-2 text-[15px] text-muted-foreground">
-              The three fixes with the highest impact on AI discovery and comprehension. The full list — with
-              details and copy-ready code — unlocks below.
+              The three fixes with the highest impact on AI discovery and comprehension. The full list, with
+              details and copy-ready code, unlocks below.
             </p>
             <div className="mt-6 space-y-3">
               {topPriorities.map((item, index) => (
@@ -296,7 +296,7 @@ export function AuditResults({ report }: { report: AuditReport }) {
               ))}
               {topPriorities.length === 0 && (
                 <p className="text-[15px] text-muted-foreground">
-                  No failing or warning checks — open the full report to review every check that passed.
+                  No failing or warning checks, open the full report to review every check that passed.
                 </p>
               )}
             </div>
@@ -327,12 +327,12 @@ export function AuditResults({ report }: { report: AuditReport }) {
               <p className="mt-1 text-[14px] text-muted-foreground">
                 {unlockNote.emailSent
                   ? `A copy with fixes and tips is on its way to ${unlockNote.email}.`
-                  : 'Your report is below — bookmark or share this page link to open it again anytime.'}
+                  : 'Your report is below, bookmark or share this page link to open it again anytime.'}
               </p>
             </section>
           )}
 
-          {/* 3–4. Checks with status + explanations */}
+          {/* 3-4. Checks with status + explanations */}
           {groups.map((group) => (
             <section key={group.key} className="glass-panel p-8">
               <h2 className="!text-2xl">{group.label}</h2>
@@ -388,7 +388,7 @@ export function AuditResults({ report }: { report: AuditReport }) {
                 </div>
               ))}
               {report.fixList.length === 0 && (
-                <p className="text-[15px] text-muted-foreground">No failing or warning checks — strong foundation.</p>
+                <p className="text-[15px] text-muted-foreground">No failing or warning checks, strong foundation.</p>
               )}
             </div>
           </section>
@@ -411,8 +411,8 @@ export function AuditResults({ report }: { report: AuditReport }) {
             <div className="glass-panel p-8">
               <h2 className="!text-2xl">Talk through your results</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                Bring your score to a free 30-minute strategy call. We review the fix list together, tell you what
-                is worth doing in-house, and scope the rest — with pricing in writing.
+                Bring your score to a free 30-minute design tour session. We review the fix list together, tell you what
+                is worth doing in-house, and scope the rest, with pricing in writing.
               </p>
               <a href={CTAS.booking.url} className="glass-button mt-6 w-full">
                 {CTAS.booking.label}

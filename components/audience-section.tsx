@@ -23,7 +23,7 @@ export function AudienceSection() {
         <div className="max-w-3xl mb-10">
           <p className="section-eyebrow mb-4">Who it’s for</p>
           <h2>For agencies, consultancies, and recruitment firms whose growth depends on well-sourced answers.</h2>
-          <p className="text-muted-foreground mt-5">Especially suited to lean expert teams of 5–50 people, with recurring research behind outbound, proposals, client delivery, and GTM decisions.</p>
+          <p className="text-muted-foreground mt-5">Especially suited to lean expert teams of 5-50 people, with recurring research behind outbound, proposals, client delivery, and GTM decisions.</p>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
           {AUDIENCES.map(item => (

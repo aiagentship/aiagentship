@@ -13,7 +13,7 @@ Public pages, content resources, and tools require no account or credentials.
 
 ## Boundaries
 
-Tools inspect public data or update page navigation only. They do not complete purchases, send messages, submit forms, or book appointments. Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions — payment, email, and record modification are never completed without authenticated human approval.
+Tools inspect public data or update page navigation only. They do not complete purchases, send messages, submit forms, or book appointments. Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions, payment, email, and record modification are never completed without authenticated human approval.
 
 This site does not issue OAuth credentials. No public website tool requires an API key, access token, password, email address, or other personal data. Do not submit credentials through tool inputs.
 

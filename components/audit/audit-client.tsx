@@ -114,15 +114,15 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {[
                 {
-                  title: 'Discovery — 40%',
+                  title: 'Discovery, 40%',
                   body: 'robots.txt, AI crawler access (GPTBot, ClaudeBot, Google-Extended, PerplexityBot), sitemaps, llms.txt, and whether pages work without JavaScript.',
                 },
                 {
-                  title: 'Data Quality — 40%',
+                  title: 'Data Quality, 40%',
                   body: 'Titles, meta descriptions, canonical and OpenGraph tags, JSON-LD schema, heading hierarchy, image alt text, semantic landmarks, internal links, and content depth.',
                 },
                 {
-                  title: 'Actionability — 20% (Advanced)',
+                  title: 'Actionability, 20% (Advanced)',
                   body: 'Docs and API discoverability, MCP and WebMCP signals, SearchAction schema, conversion paths, and safe, permission-bounded agent actions.',
                 },
               ].map((item) => (

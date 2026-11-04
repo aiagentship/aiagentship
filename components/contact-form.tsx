@@ -33,7 +33,7 @@ export function ContactForm() {
   if (status === 'sent') {
     return (
       <div className="glass-panel glass-strong p-8 text-center">
-        <h2 className="!text-2xl">Thanks — message received.</h2>
+        <h2 className="!text-2xl">Thanks, message received.</h2>
         <p className="mt-3 text-muted-foreground">
           We reply within one business day. In the meantime, run the free Agent-Ready Website Audit for an instant
           AI-readiness score.

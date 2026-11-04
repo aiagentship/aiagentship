@@ -49,7 +49,7 @@ test('homepage section order is locked to the Agentic Funnel narrative', async (
 
 test('FAQ answers are present and claims discipline holds', async ({ page }) => {
   const items = page.locator('#faq details')
-  expect(await items.count()).toBe(23)
+  expect(await items.count()).toBe(22)
   const guaranteesItem = items.filter({ hasText: 'Will this guarantee AI citations or traffic?' }).first()
   await guaranteesItem.locator('summary').click()
   await expect(guaranteesItem).toHaveAttribute('open', '')

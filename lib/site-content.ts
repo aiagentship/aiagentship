@@ -8,7 +8,7 @@ export const SITE_CONSULTATION_URL = 'https://calendly.com/chat-aiagentship/30mi
 export const SITE_CONSULTATION_LABEL = 'Discuss a Managed Research Intelligence System'
 export const SITE_TITLE = 'Research Intelligence Systems for Business Teams | AI Agentship'
 export const SITE_HEADLINE = 'Research intelligence systems for business research teams.'
-export const SITE_SUBHEADLINE = 'AIAgentship builds the AI-agent research layer behind your sales, delivery, and strategy work—turning accounts, markets, competitors, and signals into expert-reviewed intelligence.'
+export const SITE_SUBHEADLINE = 'AIAgentship builds the AI-agent research layer behind your sales, delivery, and strategy work, turning accounts, markets, competitors, and signals into expert-reviewed intelligence.'
 export const SITE_DESCRIPTION = 'AI research intelligence systems for GTM teams, agencies, consultancies, and recruiters. Turn recurring account and market research into expert-reviewed briefs.'
 export const SITE_OPERATOR_COPY = {
   eyebrow: 'Forward-Deployed Operator',

@@ -42,7 +42,7 @@ export function metadataForPage(
           url: absoluteUrl('/opengraph-image'),
           width: 1200,
           height: 630,
-          alt: 'AI Agentship — Agentic Funnels and AI-native, agent-ready websites.',
+          alt: 'AI Agentship, Agentic Funnels and AI-native, agent-ready websites.',
         },
       ],
     },

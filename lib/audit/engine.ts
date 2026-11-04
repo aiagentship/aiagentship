@@ -108,7 +108,7 @@ function discoveryChecks(crawl: CrawlResult): CheckResult[] {
       crawl.sitemapFound
         ? `A sitemap was found at ${crawl.sitemapUrl}.`
         : 'No XML sitemap was discovered at the standard locations.',
-      'A sitemap helps all crawlers — search and AI — discover your important pages without guessing.',
+      'A sitemap helps all crawlers, search and AI, discover your important pages without guessing.',
       crawl.sitemapFound
         ? {}
         : {
@@ -147,7 +147,7 @@ function discoveryChecks(crawl: CrawlResult): CheckResult[] {
           ? 'llms.txt was found and starts with a markdown heading.'
           : 'llms.txt exists but does not follow the recommended markdown format (no top-level heading).'
         : 'No llms.txt file was found.',
-      'llms.txt is a curated map of your important pages for AI systems. It is a preparedness and clarity signal — not a ranking factor.',
+      'llms.txt is a curated map of your important pages for AI systems. It is a preparedness and clarity signal, not a ranking factor.',
       crawl.llmsTxt
         ? {}
         : {
@@ -397,7 +397,7 @@ function dataQualityChecks(crawl: CrawlResult): CheckResult[] {
       schemaTypes.has('FAQPage')
         ? 'FAQPage schema was found.'
         : 'No FAQPage schema was found.',
-      'FAQPage schema maps real buyer questions to your approved answers — the raw material AI assistants quote from.',
+      'FAQPage schema maps real buyer questions to your approved answers, the raw material AI assistants quote from.',
       schemaTypes.has('FAQPage')
         ? {}
         : {
@@ -462,7 +462,7 @@ function dataQualityChecks(crawl: CrawlResult): CheckResult[] {
       images.length === 0
         ? 'No images were found on crawled pages.'
         : `${images.length - imagesMissingAlt.length} of ${images.length} images have alt text.`,
-      'Alt text is how AI systems know what your images — product shots, diagrams, screenshots — actually show.',
+      'Alt text is how AI systems know what your images, product shots, diagrams, screenshots, actually show.',
       imagesMissingAlt.length === 0
         ? {}
         : {
@@ -475,7 +475,7 @@ function dataQualityChecks(crawl: CrawlResult): CheckResult[] {
       'data-quality',
       'Semantic HTML landmarks',
       home.hasMainLandmark && home.hasNavLandmark ? 'pass' : home.hasMainLandmark ? 'warning' : 'fail',
-      `Homepage landmarks — main: ${home.hasMainLandmark ? 'yes' : 'no'}, nav: ${home.hasNavLandmark ? 'yes' : 'no'}, footer: ${home.hasFooterLandmark ? 'yes' : 'no'}.`,
+      `Homepage landmarks, main: ${home.hasMainLandmark ? 'yes' : 'no'}, nav: ${home.hasNavLandmark ? 'yes' : 'no'}, footer: ${home.hasFooterLandmark ? 'yes' : 'no'}.`,
       'Semantic landmarks tell AI systems which parts of the page are navigation, content, and chrome.',
       home.hasMainLandmark && home.hasNavLandmark
         ? {}
@@ -496,7 +496,7 @@ function dataQualityChecks(crawl: CrawlResult): CheckResult[] {
       'Internal linking quality',
       uniqueInternal.size >= 5 ? 'pass' : uniqueInternal.size >= 2 ? 'warning' : 'fail',
       `${uniqueInternal.size} unique internal links found across ${pages.length} crawled pages.`,
-      'Internal links are how crawlers and agents find your pricing, docs, and FAQ pages — and how they connect facts across your site.',
+      'Internal links are how crawlers and agents find your pricing, docs, and FAQ pages, and how they connect facts across your site.',
       uniqueInternal.size >= 5
         ? {}
         : {
@@ -514,7 +514,7 @@ function dataQualityChecks(crawl: CrawlResult): CheckResult[] {
       home.wordCount >= 250
         ? {}
         : {
-            fix: 'State what you do, who it is for, what is included, and how to start — in plain text on the page, not only in images or accordions.',
+            fix: 'State what you do, who it is for, what is included, and how to start, in plain text on the page, not only in images or accordions.',
           },
       home.url,
     ),
@@ -566,7 +566,7 @@ function actionabilityChecks(crawl: CrawlResult): CheckResult[] {
       mcpSignals
         ? 'MCP-related signals were found (tool manifest, mentions, or discovery file).'
         : 'No MCP endpoint or discovery signals were found.',
-      'An MCP endpoint lets compatible agents retrieve approved information directly — the difference between being described and being actionable. Adoption is early; treat this as an enhancement.',
+      'An MCP endpoint lets compatible agents retrieve approved information directly, the difference between being described and being actionable. Adoption is early; treat this as an enhancement.',
       mcpSignals
         ? {}
         : {
@@ -597,7 +597,7 @@ function actionabilityChecks(crawl: CrawlResult): CheckResult[] {
       /webmcp|modelcontext|modelcontexttype/i.test(pages.map((p) => p.html).join(' ')) ? 'pass' : 'not-applicable',
       /webmcp|modelcontext/i.test(pages.map((p) => p.html).join(' '))
         ? 'WebMCP-related declarations were found in page HTML.'
-        : 'No WebMCP declarations found — this is optional and experimental.',
+        : 'No WebMCP declarations found, this is optional and experimental.',
       'WebMCP is an experimental browser standard. Absence is not a flaw; presence is an early-adopter enhancement.',
       undefined,
       home?.url,
@@ -610,7 +610,7 @@ function actionabilityChecks(crawl: CrawlResult): CheckResult[] {
       pages.flatMap((p) => p.jsonLd).some((entry) => JSON.stringify(entry).includes('SearchAction'))
         ? 'A SearchAction schema was found.'
         : 'No SearchAction schema was found.',
-      'SearchAction tells agents there is a query endpoint on your site — useful when your catalog or docs are large.',
+      'SearchAction tells agents there is a query endpoint on your site, useful when your catalog or docs are large.',
       {
         fix: 'If your site has a search page, declare it with SearchAction schema.',
         code: {
@@ -647,7 +647,7 @@ function actionabilityChecks(crawl: CrawlResult): CheckResult[] {
       contactSignals
         ? 'A clear contact, audit, or conversion path was found.'
         : 'No obvious contact or conversion path was discovered.',
-      'Humans and agents both need an unambiguous next step — the action your site exists to produce.',
+      'Humans and agents both need an unambiguous next step, the action your site exists to produce.',
       contactSignals
         ? {}
         : {
@@ -677,7 +677,7 @@ function actionabilityChecks(crawl: CrawlResult): CheckResult[] {
       'Authentication and permission boundaries for actionable tools',
       mcpSignals ? 'warning' : 'not-applicable',
       mcpSignals
-        ? 'Agent tools were found — confirm each one documents what it may access and which actions need approval.'
+        ? 'Agent tools were found, confirm each one documents what it may access and which actions need approval.'
         : 'No actionable tools found; boundaries are not applicable yet.',
       'Documented permission boundaries are what make agent access trustworthy instead of risky.',
       {

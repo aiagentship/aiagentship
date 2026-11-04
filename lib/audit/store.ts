@@ -1,5 +1,5 @@
 // File-based audit store: shareable results at /audit/[domain] + deletion support.
-// Stores only what the report needs (scores, checks, page URLs) — never full HTML.
+// Stores only what the report needs (scores, checks, page URLs), never full HTML.
 // On Vercel serverless the bundle dir is read-only, so we write to /tmp (writable
 // but instance-local: shareable lookups fall back to a re-run on cold lambdas).
 import { promises as fs } from 'node:fs'

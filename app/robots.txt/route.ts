@@ -1,7 +1,7 @@
 import { absoluteUrl } from '@/lib/site-discovery'
 import { discoveryText } from '@/lib/discovery-response'
 export function GET() {
-  return discoveryText(`# AI Agentship — crawler policy
+  return discoveryText(`# AI Agentship, crawler policy
 # Humans, search engines, AI assistants, and agents are welcome on public pages.
 
 User-agent: *

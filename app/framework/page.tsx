@@ -29,6 +29,18 @@ export default function FrameworkPage() {
       </header>
 
       <section className="!py-12">
+        <h2>How it makes your site agent-ready</h2>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          {FRAMEWORK.highlights.map((item) => (
+            <div key={item.title} className="glass-panel p-6">
+              <h3 className="text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="!py-12">
         <h2>What&apos;s in the kit</h2>
         <div className="glass-panel mt-8 p-8">
           {FRAMEWORK.includes.map((item) => (

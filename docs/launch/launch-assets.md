@@ -1,4 +1,4 @@
-# AI Agentship — Launch Assets
+# AI Agentship, Launch Assets
 
 Part 5 deliverables for the Agentic Funnel launch. Claims discipline applies everywhere:
 **never** claim guaranteed AI citations, traffic, leads, meetings, revenue, purchases, rankings,
@@ -10,14 +10,14 @@ universal agent compatibility, or certifications.
 
 The brief's three canonical headlines:
 
-1. **Agentic Funnels for the AI-first buying era.** *(current H1 — category creation)*
+1. **Agentic Funnels for the AI-first buying era.** *(current H1, category creation)*
 2. **Make your business easy for humans to buy from and AI agents to understand.** *(core promise)*
 3. **AI-native, agent-ready websites for the agentic era.** *(category language)*
 
 Research-informed alternates for landing-page tests (from `docs/research/aeo-scaling-research.md`):
 
-4. **Your website converts humans. But can AI agents understand it?** — Agentic Funnels: AI-native websites built for the buyers you know and the agents you don't. *(problem/curiosity)*
-5. **Your next buyer will ask ChatGPT about you before they ask you.** — Make your business easy for humans to buy from and AI agents to understand. *(urgency)*
+4. **Your website converts humans. But can AI agents understand it?**, Agentic Funnels: AI-native websites built for the buyers you know and the agents you don't. *(problem/curiosity)*
+5. **Your next buyer will ask ChatGPT about you before they ask you.**, Make your business easy for humans to buy from and AI agents to understand. *(urgency)*
 
 Test protocol: one headline per variant, same subheadline and CTA, measure audit-form submissions.
 
@@ -30,14 +30,14 @@ Test protocol: one headline per variant, same subheadline and CTA, measure audit
 ## 3. LinkedIn post hooks
 
 1. Your website may look great to humans and still be unreadable to AI assistants, developers, and agents.
-2. AI buyers do not always click through your site. They ask an AI assistant what your company does—and receive a summary you did not write.
+2. AI buyers do not always click through your site. They ask an AI assistant what your company does, and receive a summary you did not write.
 3. Most B2B websites are optimized for Google. Very few are structured for the way developers and AI assistants evaluate companies.
 4. An Agentic Funnel is not a robot-themed website. It is premium design for humans plus structured context and safe tools for agents.
 5. WebMCP is interesting, but it is not the starting point. Start by making your company easy for AI to understand.
 
 ## 4. LinkedIn outreach DM
 
-> Hey [Name]—I looked at [Company]'s site and asked an AI assistant to explain what you do. It got [specific issue] wrong or missed [specific detail].
+> Hey [Name], I looked at [Company]'s site and asked an AI assistant to explain what you do. It got [specific issue] wrong or missed [specific detail].
 >
 > I build Agentic Funnels: premium websites for humans, structured context for AI assistants, and optional MCP/WebMCP access for developers and agents.
 >
@@ -45,17 +45,17 @@ Test protocol: one headline per variant, same subheadline and CTA, measure audit
 
 ## 5. Launch asset checklist
 
-- [x] Design system (glass/terracotta identity + layer-stack, agent-terminal, audit-score components — `app/globals.css`)
+- [x] Design system (glass/terracotta identity + layer-stack, agent-terminal, audit-score components, `app/globals.css`)
 - [x] Logo, colors, typography, favicon (`/logo.png`, `/icon.svg`)
-- [ ] Founder photo and bio (placeholder needed — `[ADD PROOF: founder photo and one-line bio]`)
-- [ ] 60–90 second walkthrough video (`[ADD PROOF: walkthrough video of the demo site + audit]`)
-- [ ] Sample Agentic Funnel Audit report (run the live tool against 2–3 reference sites and publish)
-- [x] Sample llms.txt (`/llms.txt` — the site's own file is the sample)
+- [ ] Founder photo and bio (placeholder needed, `[ADD PROOF: founder photo and one-line bio]`)
+- [ ] 60-90 second walkthrough video (`[ADD PROOF: walkthrough video of the demo site + audit]`)
+- [ ] Sample Agentic Funnel Audit report (run the live tool against 2-3 reference sites and publish)
+- [x] Sample llms.txt (`/llms.txt`, the site's own file is the sample)
 - [x] Sample MCP endpoint documentation (`/agents` + `/.well-known/mcp.json`)
 - [ ] Before/after AI assistant summary screenshots (`[ADD PROOF: side-by-side screenshots]`)
-- [x] Demo AI-native landing page (this site is the demo — `/#demo`)
+- [x] Demo AI-native landing page (this site is the demo, `/#demo`)
 - [x] Privacy policy, terms, contact details (contact page + deletion path on audit; add `/privacy` and `/terms` before paid launch)
-- [ ] Calendar booking link (`[ADD PROOF: booking URL]` — wire to CONTACT flow)
+- [ ] Calendar booking link (`[ADD PROOF: booking URL]`, wire to CONTACT flow)
 
 ## 6. QA checklist
 
@@ -94,7 +94,7 @@ Test protocol: one headline per variant, same subheadline and CTA, measure audit
 |---|---|
 | Agentic Funnel Audit | Free |
 | Agentic Funnel Sprint | From $2,500 |
-| Agentic Funnel Framework | $299–$499 one-time |
+| Agentic Funnel Framework | $299-$499 one-time |
 
 Custom MCP integrations, agentic commerce implementations, multi-page builds, and ongoing site
 management are scoped separately.
