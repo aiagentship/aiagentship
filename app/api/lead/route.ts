@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getAudit } from '@/lib/audit/store'
+import { getAudit, saveAudit } from '@/lib/audit/store'
+import { crawlSite, UnsafeUrlError } from '@/lib/audit/crawler'
+import { runChecks, categoryScore, totalScore, buildFixList } from '@/lib/audit/engine'
 import { buildAuditReportEmail } from '@/lib/audit/report-email'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { absoluteUrl } from '@/lib/offer'
@@ -89,7 +91,44 @@ export async function POST(request: NextRequest) {
   let emailSent = false
   if (source === 'audit') {
     const domain = requestedDomain || hostnameOf(website)
-    const report = domain ? await getAudit(domain) : null
+    let report = domain ? await getAudit(domain) : null
+    // On cold serverless instances the persisted report may be missing;
+    // regenerate it on demand so the unlocked email always has content.
+    if (!report && domain) {
+      try {
+        const normalized = /^https?:\/\//i.test(website) ? website : `https://${website || domain}`
+        const crawl = await crawlSite(normalized)
+        const checks = runChecks(crawl)
+        report = {
+          id: `${domain}-${Date.now().toString(36)}`,
+          domain,
+          url: crawl.crawledFrom,
+          createdAt: new Date().toISOString(),
+          score: totalScore(checks),
+          categories: {
+            discovery: categoryScore(checks, 'discovery'),
+            'data-quality': categoryScore(checks, 'data-quality'),
+            actionability: categoryScore(checks, 'actionability'),
+          },
+          categoryLabels: {
+            discovery: 'Discovery',
+            'data-quality': 'Data Quality',
+            actionability: 'Actionability (Advanced)',
+          },
+          checks,
+          pagesCrawled: crawl.pages.map((page) => page.url),
+          fixList: buildFixList(checks),
+        }
+        await saveAudit(report)
+      } catch (error) {
+        if (error instanceof UnsafeUrlError) {
+          console.warn('[plunk] unsafe url for unlock regeneration:', error.message)
+        } else {
+          console.warn('[plunk] could not regenerate audit for unlock:', error instanceof Error ? error.message : error)
+        }
+        report = null
+      }
+    }
     if (!report) {
       console.warn('[plunk] audit report not found for unlock:', domain || '(none)')
     } else {
