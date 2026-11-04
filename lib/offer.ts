@@ -7,7 +7,7 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
   name: 'AI Agentship',
-  founderRole: 'Forward-Deployed Designer',
+  founderRole: 'Founder',
   headline: 'Agentic Funnels for the AI-first buying era.',
   headlineVariations: [
     'Agentic Funnels for the AI-first buying era.',
@@ -17,13 +17,16 @@ export const BRAND = {
   subheadline:
     'AI Agentship designs premium websites that convert human buyers and give AI assistants, developers, and agents the structured context they need to understand, evaluate, and act on your business.',
   corePromise: 'Make your business easy for humans to buy from and AI agents to understand.',
+  heroEyebrow: 'Agent-Ready Websites · Agentic Funnels',
+  fddNote:
+    'Forward-Deployed Designers are independent practitioners who embed with client teams to set up systems inside the client’s environment — a role emerging from the forward-deployed engineer model. AI Agentship publishes the methods and frameworks they can learn from, and may hire Forward-Deployed Designers for client engagements.',
   proofLine:
     'Built for AI startups, developer-tool companies, technical B2B teams, and premium e-commerce brands preparing for agent-first discovery.',
   metaDescription:
-    'AI Agentship designs Agentic Funnels and AI-native, agent-ready websites for AI startups, developer-tool companies, technical B2B teams, and premium e-commerce brands. Get a free AI-readiness audit and prepare your site for humans, AI assistants, developers, and agents.',
-  category: 'Forward-Deployed Design · Agentic Funnels · Agent-First Optimization (AEO)',
+    'AI Agentship builds agent-ready websites, Agentic Funnels, and managed agentic growth systems for AI startups, developer-tool companies, technical B2B teams, and premium e-commerce brands. Start with an Agent-Ready Website Audit and prepare your site for humans, AI assistants, developers, and agents.',
+  category: 'Agent-Ready Websites · Agentic Funnels · Agent-First Optimization (AEO)',
   positioningNote:
-    'AI Agentship is a Forward-Deployed Designer building Agentic Funnels and AI-native, agent-ready websites for the agentic era. We design premium websites that convert human buyers while making a company understandable, discoverable, and actionable for AI assistants, developers, and autonomous agents.',
+    'AI Agentship builds agent-ready websites and Agentic Funnels for the agentic era: premium sites that convert human buyers while making your company understandable, discoverable, and actionable for AI assistants, developers, and autonomous agents. Start with the free Agent-Ready Website Audit; the core build is the Agent-Ready Website Build.',
 } as const
 
 export const CATEGORY_LANGUAGE = [
@@ -61,11 +64,18 @@ export const THREE_AUDIENCES = [
   },
 ] as const
 
+// Booking for premium offers (Agentic Funnel, Managed Growth, builds).
+export const BOOKING_URL = 'https://calendly.com/chat-aiagentship/30min'
+// Free tripwire offered after the audit results are shown.
+export const KIT_URL = 'https://whop.com/ai-agentship-com/agent-ready-kit/'
+
 export const CTAS = {
-  primary: { label: 'Get an Agentic Funnel Audit', url: '/audit' },
+  primary: { label: 'Get an Agent-Ready Audit', url: '/audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
-  sprint: { label: 'Get an Agentic Funnel Sprint', url: '/contact' },
+  sprint: { label: 'Get an Agent-Ready Build', url: '/services#agent-ready-build' },
+  booking: { label: 'Book a strategy call', url: BOOKING_URL },
+  kit: { label: 'Get Free Agent Ready Kit', url: KIT_URL },
 } as const
 
 // ─── HOMEPAGE SECTIONS ────────────────────────────────────────────────
@@ -138,16 +148,17 @@ export const BEFORE_AFTER = {
 } as const
 
 export const SPRINT_DELIVERABLES = {
-  h2: "What's included in an Agentic Funnel Sprint.",
+  h2: "What's included in an Agent-Ready Website Build.",
   items: [
-    'Agentic Funnel Audit of your current website',
-    'Premium Framer website redesign or new landing page',
+    'Agent-Ready Website Audit of your current website',
+    'Conversion-focused website redesign or new landing page',
     'Messaging, positioning, and conversion copy rewrite',
+    'Clean information architecture and machine-readable service pages',
     'llms.txt and machine-readable site map',
     'Structured FAQ, pricing, docs, security, and integration pages',
     'Schema markup and semantic HTML improvements',
     'Company Brain content pack: company overview, product facts, use cases, objections, integrations, and FAQs',
-    'Markdown resource hub and structured .md files',
+    'Agent-friendly documentation and tracking set up',
     'Optional server-side MCP endpoint for docs, product search, pricing, or support questions',
     'Optional WebMCP enhancement for compatible browser agents',
     'Human-in-the-loop rules for sensitive actions',
@@ -156,6 +167,24 @@ export const SPRINT_DELIVERABLES = {
   webmcpNote:
     'WebMCP is optional and experimental. We recommend it only where an agent genuinely needs to complete a task on the site.',
 } as const
+
+// What the two premium offers deliver.
+export const FUNNEL_DELIVERABLES = [
+  'Agent-assisted lead qualification on inbound traffic',
+  'Research-enriched outreach workflows',
+  'Intake workflow with structured qualification',
+  'Booking routed to your calendar',
+  'Follow-up sequences with approved copy',
+  'Human review and approval gates on every sensitive action',
+] as const
+
+export const MANAGED_DELIVERABLES = [
+  'Website + Agentic Funnel operating together',
+  'Recurring agent workflows run and monitored',
+  'Reporting on what the system did and what it learned',
+  'Continuous iteration on copy, structure, and qualification logic',
+  'Governance: approval gates, data boundaries, and audit trails',
+] as const
 
 export const AUDIENCES = {
   h2: 'Built for companies with complex products and high-value decisions.',
@@ -188,11 +217,11 @@ export const AUDIENCES = {
 } as const
 
 export const PROCESS = {
-  h2: 'From audit to Agentic Funnel launch.',
+  h2: 'From audit to agent-ready website launch.',
   steps: [
     {
       n: 1,
-      title: 'Agentic Funnel Audit',
+      title: 'Agent-Ready Website Audit',
       body: 'We review how clearly your current site explains your company to humans, AI assistants, developers, and agents.',
     },
     {
@@ -258,7 +287,7 @@ export const DEMO = {
     'What does AI Agentship do?',
     'Who is AI Agentship for?',
     'What is an Agentic Funnel?',
-    'What is included in an Agentic Funnel Sprint?',
+    'What is included in the Agent-Ready Website Build?',
     'How much does an AI-native website cost?',
     'Does AI Agentship guarantee AI citations?',
     'What is the difference between MCP and WebMCP?',
@@ -292,7 +321,7 @@ export const DEMO = {
 } as const
 
 export const AUDIT_SECTION = {
-  eyebrow: 'Free Agentic Funnel Audit',
+  eyebrow: 'Free Agent-Ready Website Audit',
   h2: 'See your website the way AI sees it.',
   body:
     'Run a free technical AI-readiness check. Find out whether AI assistants, developers, and agents can discover, understand, and act on your website.',
@@ -303,58 +332,138 @@ export const AUDIT_SECTION = {
   heroMicrocopy: 'Free technical AI-readiness check. No signup required.',
 } as const
 
+export const OFFERS: Offer[] = [
+  {
+    id: 'audit',
+    name: 'Agent-Ready Website Audit',
+    price: 'Free online score',
+    pricingLogic: 'Free online audit',
+    bestFor: 'Companies unsure where to start',
+    purpose:
+      'Find out whether your website works for humans, AI assistants, developers, and agents — and exactly what to fix first.',
+    includes: [
+      'Agent-readiness score across Discovery, Data Quality, and Actionability',
+      'Structured-data and content gap analysis',
+      'Crawl and AI-crawler access issues (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)',
+      'Schema and FAQ coverage review',
+      'Entity clarity: can AI systems understand who you are?',
+      'Conversion blocker review',
+      'Prioritized fix list with copy-ready code examples',
+    ],
+    cta: CTAS.primary.label,
+    ctaUrl: CTAS.primary.url,
+  },
+  {
+    id: 'build',
+    name: 'Agent-Ready Website Build or Retrofit',
+    price: 'From $2,500',
+    pricingLogic: 'Project fee',
+    bestFor: 'B2B SaaS, agencies, professional services',
+    purpose:
+      'A conversion-focused website plus the structured content, schema, and machine-readable layer that make it agent-ready.',
+    includes: [
+      'Conversion-focused design (new build or retrofit of your existing site)',
+      'Structured content and schema across key pages',
+      'Clean information architecture',
+      'Machine-readable service pages',
+      'Agent-friendly docs, FAQs, and tracking set up',
+      'Messaging and positioning rewrite',
+      'llms.txt, Company Brain content pack, and markdown resource hub',
+      'Optional MCP endpoint and WebMCP enhancement',
+      '30-day post-launch AI visibility review',
+    ],
+    cta: CTAS.sprint.label,
+    ctaUrl: CTAS.sprint.url,
+  },
+  {
+    id: 'funnel',
+    name: 'Agentic Funnel',
+    price: 'Setup + monthly retainer',
+    pricingLogic: 'Setup fee + monthly retainer',
+    bestFor: 'Firms with a repeatable sales or research workflow',
+    purpose:
+      'An agent-assisted demand system: qualification, research-enriched outreach, intake, booking, and follow-up — with humans approving every sensitive action.',
+    includes: [
+      'Agent-assisted lead qualification',
+      'Research-enriched outreach',
+      'Intake workflow',
+      'Booking automation routed to your calendar',
+      'Follow-up sequences',
+      'Human review and approval on every sensitive step',
+    ],
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
+  },
+  {
+    id: 'managed',
+    name: 'Managed Agentic Growth System',
+    price: 'Premium retainer',
+    pricingLogic: 'Premium monthly retainer',
+    bestFor: 'Established firms wanting ongoing outcomes',
+    purpose:
+      'Website + funnel + recurring agent workflows run as one system, with reporting, iteration, and governance included.',
+    includes: [
+      'Website + Agentic Funnel operating together',
+      'Recurring agent workflow execution and monitoring',
+      'Reporting and analysis',
+      'Continuous iteration',
+      'Governance: approval gates, data boundaries, and audit trails',
+    ],
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
+  },
+]
+
+export type Offer = {
+  id: 'audit' | 'build' | 'funnel' | 'managed'
+  name: string
+  price: string
+  pricingLogic: string
+  bestFor: string
+  purpose: string
+  includes: string[]
+  cta: string
+  ctaUrl: string
+  external?: boolean
+}
+
+// Kept as an alias so existing consumers (markdown layer, MCP tools) stay simple.
 export const PRICING = {
-  h2: 'Start with an audit. Launch an Agentic Funnel.',
-  plans: [
-    {
-      id: 'audit',
-      name: 'Agentic Funnel Audit',
-      price: 'Free',
-      purpose:
-        'Identify how clearly your current website communicates with humans, AI assistants, developers, and agents.',
-      includes: [
-        'Automated technical AI-readiness score',
-        'Review of homepage, product, pricing, docs, and FAQ pages',
-        'AI assistant comprehension recommendations',
-        'llms.txt and structured-content recommendations',
-        'MCP/WebMCP opportunity assessment',
-        'Prioritized improvement plan',
-        'Recommended scope for an Agentic Funnel Sprint',
-      ],
-      cta: CTAS.primary.label,
-      ctaUrl: CTAS.primary.url,
-    },
-    {
-      id: 'sprint',
-      name: 'Agentic Funnel Sprint',
-      price: 'From $2,500',
-      purpose: 'Design, build, and launch an AI-native website or landing page.',
-      includes: [
-        'Premium Framer website redesign or landing page',
-        'Messaging and positioning rewrite',
-        'llms.txt and structured site map',
-        'Company Brain content pack',
-        'Markdown resource hub',
-        'FAQ, docs, pricing, and integration page structure',
-        'Schema and semantic HTML improvements',
-        'Optional MCP endpoint',
-        'Optional WebMCP enhancement',
-        'Human-in-the-loop rules for sensitive actions',
-        'Launch walkthrough',
-        '30-day post-launch AI visibility review',
-      ],
-      cta: CTAS.primary.label,
-      ctaUrl: CTAS.primary.url,
-    },
-  ],
+  h2: 'Start with an audit. Scale to a managed system.',
+  plans: OFFERS.map((offer) => ({
+    id: offer.id,
+    name: offer.name,
+    price: offer.price,
+    purpose: offer.purpose,
+    includes: [...offer.includes],
+    cta: offer.cta,
+    ctaUrl: offer.ctaUrl,
+    bestFor: offer.bestFor,
+    pricingLogic: offer.pricingLogic,
+    external: offer.external ?? false,
+  })),
   footnote:
-    'Custom MCP integrations, agentic commerce implementations, multi-page builds, and ongoing site management are scoped separately.',
+    'The online audit is free. The website build starts at $2,500 as a project fee. Agentic Funnel setup and ongoing managed growth are scoped on a strategy call.',
 } as const
 
 export const FAQS = [
   {
     q: 'What is an Agentic Funnel?',
-    a: 'An Agentic Funnel is a website designed to convert human buyers while giving AI assistants, developers, and agents structured context and optional tools.',
+    a: 'An Agentic Funnel is a demand system designed for the agentic era: an agent-ready website converts human buyers while agents assist lead qualification, research-enriched outreach, intake, booking, and follow-up — with humans approving every sensitive action.',
+  },
+  {
+    q: 'What does AI Agentship offer?',
+    a: 'The core offer is the Agent-Ready Website Build: a conversion-focused website retrofit or new build with structured content, schema, clean information architecture, machine-readable service pages, agent-friendly docs, and tracking. Start with the free agent-readiness score, then build.',
+  },
+  {
+    q: 'What is a Forward-Deployed Designer?',
+    a: BRAND.fddNote,
+  },
+  {
+    q: 'What is the difference between an Agentic Funnel and a Managed Agentic Growth System?',
+    a: 'An Agentic Funnel is the agent-assisted demand workflow — qualification, outreach, intake, booking, and follow-up — built and launched with setup plus a monthly retainer. A Managed Agentic Growth System is the premium tier where the website, the funnel, and recurring agent workflows run as one system with reporting, iteration, and governance included.',
   },
   {
     q: 'What is an AI-native website?',
@@ -398,7 +507,7 @@ export const FAQS = [
   },
   {
     q: 'Do you write the website copy?',
-    a: 'Yes, we can write or rewrite website copy as part of the sprint.',
+    a: 'Yes. Messaging and website copy are included in an Agent-Ready Website Build.',
   },
   {
     q: 'Can you integrate with our docs, CRM, commerce platform, or support tools?',
@@ -417,7 +526,7 @@ export const FAQS = [
 export const FINAL_CTA = {
   h2: 'Make your business easy for humans to buy from and AI agents to understand.',
   subheadline:
-    "Start with an Agentic Funnel Audit. We'll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
+    "Start with an Agent-Ready Audit. We'll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
 } as const
 
 // ─── NAVIGATION ───────────────────────────────────────────────────────
@@ -453,41 +562,41 @@ export const GUARDRAILS = {
 // ─── SERVICES PAGE CONTENT ────────────────────────────────────────────
 
 export const SERVICES = {
-  h2: 'Design, context, and tools for the agentic buying era.',
+  h2: 'Four ways to get agent-ready.',
   body:
-    'Every engagement combines premium conversion design with the machine-readable structure that AI assistants, developers, and agents need.',
+    'From a fixed-scope audit to a fully managed system — every engagement combines conversion-focused design with the machine-readable structure AI assistants, developers, and agents need.',
   items: [
     {
-      slug: 'agentic-funnel-audit',
-      title: 'Agentic Funnel Audit',
+      slug: 'agent-ready-audit',
+      title: 'Agent-Ready Website Audit',
       summary:
-        'A technical AI-readiness review of how clearly your site explains your company to humans, AI assistants, developers, and agents.',
+        'An agent-readiness score with structured-data, content, crawl/access, and conversion findings — the fastest way to see where you stand.',
       body:
-        'We score your site across Discovery, Data Quality, and Actionability, then deliver a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema markup, and more.',
+        'We score your site across Discovery, Data Quality, and Actionability, then deliver a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema markup, and more. Best for companies unsure where to start. Fixed fee / low-ticket entry.',
     },
     {
-      slug: 'agentic-funnel-sprint',
-      title: 'Agentic Funnel Sprint',
+      slug: 'agent-ready-build',
+      title: 'Agent-Ready Website Build or Retrofit',
       summary:
-        'Design, copy, and build of a premium AI-native website or landing page with the full machine-readable layer.',
+        'A conversion-focused site plus structured content, schema, clean information architecture, machine-readable service pages, agent-friendly docs, and tracking.',
       body:
-        'A focused engagement that rebuilds your web presence as an Agentic Funnel: premium Framer design, rewritten positioning, llms.txt, structured pages, schema markup, markdown resources, and optional MCP/WebMCP access.',
+        'New build or retrofit: premium design for human buyers, structured pages for AI assistants, llms.txt and the Company Brain pack, optional MCP/WebMCP access, and a 30-day post-launch review. Project fee. For B2B SaaS, agencies, and professional services.',
     },
     {
-      slug: 'company-brain',
-      title: 'Company Brain content pack',
+      slug: 'agentic-funnel',
+      title: 'Agentic Funnel',
       summary:
-        'The approved source of truth about your company, written once and reused everywhere.',
+        'Agent-assisted lead qualification, research-enriched outreach, intake workflow, booking, and follow-up — with human review and approval on every sensitive step.',
       body:
-        'Company overview, product facts, use cases, objections, integrations, and FAQs—structured as markdown and schema so humans, assistants, and agents all read the same story.',
+        'Your repeatable sales or research workflow, run by agents with humans in the loop: qualification, enrichment, intake, booking automation routed to your calendar, and follow-up sequences you approve. Setup + monthly retainer.',
     },
     {
-      slug: 'mcp-webmcp',
-      title: 'MCP and WebMCP layer',
+      slug: 'managed-growth',
+      title: 'Managed Agentic Growth System',
       summary:
-        'Optional tool access so compatible agents can retrieve approved information and take limited pre-authorized actions.',
+        'Website + funnel + recurring agent workflows as one system, with reporting, iteration, and governance included.',
       body:
-        'Server-side MCP endpoints for docs, pricing, and support questions, plus an experimental WebMCP enhancement where a browser agent genuinely needs to complete a task. Read-only by default, with human-in-the-loop rules for sensitive actions.',
+        'For established firms wanting ongoing outcomes: the agent-ready website and Agentic Funnel run together, with recurring agent workflows, reporting, continuous iteration, and governance — approval gates, data boundaries, audit trails. Premium retainer.',
     },
   ],
 } as const
@@ -495,9 +604,10 @@ export const SERVICES = {
 // ─── ABOUT ────────────────────────────────────────────────────────────
 
 export const ABOUT = {
-  h2: 'A Forward-Deployed Designer for the agentic era.',
+  h2: 'Agent-ready websites and Agentic Funnels, shipped properly.',
   body:
-    'AI Agentship is built around one idea: your website now has three audiences—human buyers, AI assistants, and autonomous agents—and most sites are only designed for one of them. We design for all three without turning your brand into a robot-themed gimmick.',
+    'AI Agentship is built around one idea: your website now has three audiences—human buyers, AI assistants, and autonomous agents—and most sites are only designed for one of them. We build for all three, without turning your brand into a robot-themed gimmick. Audit first, build the agent-ready website, then run an Agentic Funnel when you have a repeatable workflow. ' +
+    BRAND.fddNote,
   principles: [
     {
       title: 'Premium first',
@@ -509,11 +619,15 @@ export const ABOUT = {
     },
     {
       title: 'No false guarantees',
-      body: 'We do not promise AI citations, rankings, or revenue. We promise a site that is easier for humans to buy from and for machines to understand.',
+      body: 'We do not promise AI citations, rankings, or revenue. We promise a system that is easier for humans to buy from and for machines to understand.',
     },
     {
       title: 'Humans stay in control',
-      body: 'Agent access is scoped, read-only by default, and gated by explicit human approval for anything sensitive.',
+      body: 'Agent workflows are scoped, and every sensitive action — outreach, booking, records — requires explicit human approval.',
+    },
+    {
+      title: 'Hands-on delivery',
+      body: 'We work inside your workflow with your data and constraints — not specifications thrown over a wall.',
     },
   ],
 } as const
@@ -521,9 +635,9 @@ export const ABOUT = {
 // ─── CONTACT ──────────────────────────────────────────────────────────
 
 export const CONTACT = {
-  h2: 'Start with an Agentic Funnel Audit.',
+  h2: 'Start with an Agent-Ready Audit.',
   body:
-    'Tell us about your website and what you are trying to improve. We will reply with next steps and, if it is a fit, scope for an Agentic Funnel Sprint.',
+    'Tell us about your website and what you are trying to improve. We will reply with next steps, or book a strategy call directly for Agentic Funnel and Managed Growth scoping.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -583,9 +697,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'what-we-do',
     question: 'What does AI Agentship do?',
     answer:
-      'AI Agentship is a Forward-Deployed Designer that builds Agentic Funnels and AI-native, agent-ready websites. We design premium websites that convert human buyers while making a company understandable, discoverable, and actionable for AI assistants, developers, and autonomous agents.',
+      'AI Agentship builds agent-ready websites for companies selling to both humans and machines. The core offer is the Agent-Ready Website Build: a conversion-focused website retrofit or new build with structured content, schema, machine-readable service pages, agent-friendly docs, and tracking — plus a free Agent-Ready Website Audit to see where you stand. We also design Agentic Funnels for firms with repeatable sales workflows.',
     source: '/company.md',
-    keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer'],
+    keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer', 'build'],
   },
   {
     id: 'who-for',
@@ -599,23 +713,23 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'agentic-funnel',
     question: 'What is an Agentic Funnel?',
     answer:
-      'An Agentic Funnel is a website designed to convert human buyers while giving AI assistants, developers, and agents structured context and optional tools. It combines human-first conversion design, AI-native context, developer-ready architecture, and agent-ready access.',
+      'An Agentic Funnel is a demand system designed for the agentic era: an agent-ready website converts human buyers while agents assist lead qualification, research-enriched outreach, intake, booking, and follow-up — with humans approving every sensitive action.',
     source: '/services.md',
     keywords: ['agentic', 'funnel', 'what', 'is', 'definition', 'mean'],
   },
   {
-    id: 'sprint-includes',
-    question: 'What is included in an Agentic Funnel Sprint?',
+    id: 'build-includes',
+    question: 'What is included in the Agent-Ready Website Build?',
     answer:
-      'The sprint includes an audit of your current site, a premium Framer redesign or landing page, a messaging and positioning rewrite, llms.txt and a machine-readable site map, structured FAQ/pricing/docs/security pages, schema markup, a Company Brain content pack, a markdown resource hub, optional MCP and WebMCP layers, human-in-the-loop rules, a launch walkthrough, and a 30-day post-launch AI visibility review.',
+      'The build covers a conversion-focused website retrofit or new build, structured content and schema across key pages, clean information architecture, machine-readable service pages, agent-friendly docs and tracking, a messaging and positioning rewrite, llms.txt and a Company Brain content pack, optional MCP/WebMCP layers, and a 30-day post-launch AI visibility review.',
     source: '/pricing.md',
-    keywords: ['included', 'sprint', 'deliverables', 'get', 'what', 'package', 'scope'],
+    keywords: ['included', 'build', 'retrofit', 'deliverables', 'get', 'what', 'package', 'scope'],
   },
   {
     id: 'pricing',
     question: 'How much does an AI-native website cost?',
     answer:
-      'The Agentic Funnel Audit is free. The Agentic Funnel Sprint starts from $2,500 and covers design, copy, and the AI-native layer for a website or landing page. Custom MCP integrations, agentic commerce implementations, multi-page builds, and ongoing site management are scoped separately.',
+      'The Agent-Ready Website Audit scores your site free online. The Agent-Ready Website Build starts from $2,500 as a project fee, covering design, copy, and the agent-ready layer. Agentic Funnels are setup plus a monthly retainer, and managed systems are a premium retainer — both scoped on a strategy call.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate'],
   },
@@ -647,7 +761,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'llms-txt',
     question: 'What is llms.txt?',
     answer:
-      'llms.txt is a markdown file, published at /llms.txt, that helps AI systems discover and understand the important pages on a website. AI Agentship generates and maintains it as part of every sprint.',
+      'llms.txt is a markdown file, published at /llms.txt, that helps AI systems discover and understand the important pages on a website. AI Agentship generates and maintains it as part of every Agent-Ready Website Build.',
     source: '/faq.md',
     keywords: ['llms', 'txt', 'llms.txt', 'file', 'markdown', 'what', 'is'],
   },
@@ -663,7 +777,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'existing-site',
     question: 'Can you work with my existing website?',
     answer:
-      'Yes. We can improve an existing website or build a new one, depending on the platform and scope. The free Agentic Funnel Audit is the fastest way to find out which path fits.',
+      'Yes. We can retrofit an existing website or build a new one, depending on the platform and scope. The free Agent-Ready Website Audit is the fastest way to find out which path fits.',
     source: '/contact.md',
     keywords: ['existing', 'current', 'website', 'redesign', 'rebuild', 'improve', 'platform', 'framer'],
   },
@@ -671,7 +785,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'timeline',
     question: 'How long does a project take?',
     answer:
-      'Timeline depends on scope, content readiness, and integrations. A single landing-page sprint is typically the fastest path to launch; multi-page builds and MCP integrations take longer.',
+      'Timeline depends on scope, content readiness, and integrations. A single landing-page build is typically the fastest path to launch; multi-site retrofits and MCP integrations take longer. Agentic Funnel setup typically runs over the first retainer month.',
     source: '/faq.md',
     keywords: ['long', 'timeline', 'time', 'how', 'duration', 'weeks', 'deliver', 'when'],
   },
@@ -679,7 +793,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'after-launch',
     question: 'What happens after launch?',
     answer:
-      'After launch, we review how AI assistants comprehend your site, monitor issues, and recommend improvements. Every sprint includes a 30-day post-launch AI visibility review.',
+      'After launch, we review how AI assistants comprehend your site, monitor issues, and recommend improvements. Every Agent-Ready Website Build includes a 30-day post-launch AI visibility review; managed systems include continuous reporting and iteration.',
     source: '/faq.md',
     keywords: ['after', 'launch', 'post', 'support', 'review', 'monitor', 'maintenance'],
   },
@@ -687,9 +801,16 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free Agentic Funnel Audit at aiagentship.com/audit. Enter your website URL for an instant technical AI-readiness score, or use the contact page to ask about an Agentic Funnel Sprint.',
+      'Start with the free Agent-Ready Website Audit at aiagentship.com/audit. Enter your website URL for an instant agent-readiness score, then book a strategy call to scope the Agent-Ready Website Build or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
+  },
+  {
+    id: 'fdd',
+    question: 'What is a Forward-Deployed Designer?',
+    answer: BRAND.fddNote,
+    source: '/faq.md',
+    keywords: ['forward', 'deployed', 'designer', 'fdd', 'embedded', 'independent', 'practitioner'],
   },
   {
     id: 'security',

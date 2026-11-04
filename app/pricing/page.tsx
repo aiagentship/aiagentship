@@ -6,7 +6,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Pricing | ${BRAND.name}`,
-  'Start with a free Agentic Funnel Audit. Launch an Agentic Funnel Sprint from $2,500.',
+  'Start with a free Agent-Ready Website Audit. Build or retrofit your website from $2,500, or discuss an Agentic Funnel or managed growth system.',
   '/pricing',
 )
 

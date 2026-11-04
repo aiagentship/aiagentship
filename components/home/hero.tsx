@@ -9,7 +9,7 @@ export function Hero() {
           <div>
             <span className="layer-tag">
               <span className="layer-dot" />
-              {BRAND.founderRole}
+              {BRAND.heroEyebrow}
             </span>
             <h1 className="hero-title mt-6">{BRAND.headline}</h1>
             <p className="mt-7 max-w-xl text-lg text-muted-foreground">{BRAND.subheadline}</p>
@@ -89,7 +89,7 @@ function HumanLayerPreview() {
         <div className="mt-1.5 h-2 w-5/6 rounded-full" style={{ background: 'rgba(92,68,49,.12)' }} />
         <div className="mt-4 flex gap-2">
           <span className="glass-chip" style={{ color: '#492419', background: 'rgba(193,95,60,.22)' }}>
-            Get an Agentic Funnel Audit
+            Get an Agent-Ready Audit
           </span>
           <span className="glass-chip">See the Demo</span>
         </div>
@@ -125,11 +125,11 @@ function AgentLayerPreview() {
       <div className="agent-terminal rounded-2xl p-4" style={{ background: 'rgba(24,22,20,.55)', border: '1px solid rgba(193,95,60,.25)' }}>
         <div className="agent-line">
           <span className="t-cmd">$</span>
-          <span className="t-val">get_pricing &#123; &quot;product&quot;: &quot;sprint&quot; &#125;</span>
+          <span className="t-val">get_pricing &#123; &quot;plan&quot;: &quot;build&quot; &#125;</span>
         </div>
         <div className="agent-line">
           <span className="t-dim">→</span>
-          <span className="t-val">&#123; &quot;price&quot;: &quot;from $2,500&quot;, &quot;mode&quot;: &quot;read-only&quot; &#125;</span>
+          <span className="t-val">&#123; &quot;price&quot;: &quot;From $2,500&quot;, &quot;type&quot;: &quot;project fee&quot; &#125;</span>
         </div>
         <div className="agent-line mt-1.5">
           <span className="t-dim">status</span>

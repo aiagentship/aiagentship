@@ -60,14 +60,14 @@ export default function FrameworkPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want it built for you instead?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            The Agentic Funnel Sprint is the done-for-you path: design, copy, and the full AI-native layer.
+            The Agent-Ready Website Build is the done-for-you path: design, copy, and the full agent-ready layer.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
               {CTAS.primary.label}
             </Link>
-            <Link href="/services" className="glass-button">
-              See services
+            <Link href={CTAS.sprint.url} className="glass-button">
+              {CTAS.sprint.label}
             </Link>
           </div>
         </div>

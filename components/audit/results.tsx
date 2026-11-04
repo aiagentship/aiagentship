@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { AuditReport, CheckResult } from '@/lib/audit/types'
+import { CTAS } from '@/lib/offer'
 
 const STATUS_LABEL: Record<CheckResult['status'], string> = {
   pass: 'Pass',
@@ -269,11 +270,11 @@ export function AuditResults({ report }: { report: AuditReport }) {
         <div className="glass-panel glass-strong p-8">
           <h2 className="!text-2xl">Want this fixed for you?</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-            The Agentic Funnel Sprint designs, writes, and builds the fix: premium design for human buyers,
+            The Agent-Ready Website Build designs, writes, and builds the fix: premium design for human buyers,
             structured context for AI assistants, and optional tool access for agents.
           </p>
-          <a href="/contact" className="glass-button glass-button--primary mt-6 w-full">
-            Get an Agentic Funnel Sprint
+          <a href={CTAS.sprint.url} className="glass-button glass-button--primary mt-6 w-full">
+            {CTAS.sprint.label}
           </a>
           <p className="mt-4 text-[12px] text-text-dim">
             We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.

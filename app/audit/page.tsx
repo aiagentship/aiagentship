@@ -5,7 +5,7 @@ import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
-  `Free Agentic Funnel Audit | ${BRAND.name}`,
+  `Free Agent-Ready Website Audit | ${BRAND.name}`,
   'See your website the way AI sees it. Free technical AI-readiness check with a scored report across Discovery, Data Quality, and Actionability.',
   '/audit',
 )

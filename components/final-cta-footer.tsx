@@ -6,7 +6,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Agentic Funnel Framework', href: '/framework' },
-    { label: 'Free Agentic Funnel Audit', href: '/audit' },
+    { label: 'Free Agent-Ready Website Audit', href: '/audit' },
   ],
   Explore: [
     { label: 'The demo', href: '/#demo' },

@@ -27,7 +27,7 @@ export default async function AuditResultPage({ params }: Props) {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
-        <span className="section-eyebrow">Agentic Funnel Audit</span>
+        <span className="section-eyebrow">Agent-Ready Website Audit</span>
         <h1 className="mt-3">AI-readiness report for {report ? report.domain : domain}</h1>
       </header>
 

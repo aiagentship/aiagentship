@@ -53,7 +53,7 @@ const serviceSchema = {
 const planSchema = {
   type: 'object',
   properties: {
-    plan: { type: 'string', enum: ['audit', 'sprint'], description: 'Which plan to describe.' },
+    plan: { type: 'string', enum: ['audit', 'build', 'funnel', 'managed'], description: 'Which offer to describe.' },
   },
   additionalProperties: false,
 }
@@ -76,21 +76,21 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what an Agentic Funnel is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Compare the free Agentic Funnel Audit and the Agentic Funnel Sprint from $2,500.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
-  descriptor('check_audit_availability', 'Confirm the free Agentic Funnel Audit is available and return its URL. Does not start an audit.'),
+  descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
 ]
 
 // WebMCP layer — experimental browser-agent tools (Chrome 149+ origin trial where applicable).
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what an Agentic Funnel is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Compare the free Agentic Funnel Audit and the Agentic Funnel Sprint from $2,500.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
-    'Open the free Agentic Funnel Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
+    'Open the free Agent-Ready Website Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
     {
       type: 'object',
       properties: {
@@ -109,7 +109,7 @@ export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIP
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
 const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).strict()
-const planInput = z.object({ plan: z.enum(['audit', 'sprint']).optional() }).strict()
+const planInput = z.object({ plan: z.enum(['audit', 'build', 'funnel', 'managed']).optional() }).strict()
 const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
 
@@ -265,7 +265,7 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       // Human-in-the-loop: never submit an audit on behalf of the user.
       return result({
         status: 'approval_required',
-        requestedAction: 'Start a free Agentic Funnel Audit',
+        requestedAction: 'Start a free Agent-Ready Website Audit',
         dataAccessed: ['The website URL the user provided in this tool call.'],
         url: absoluteUrl('/audit?url=' + encodeURIComponent(String(url ?? ''))),
         note: 'The human must confirm on the audit page before anything is crawled or stored. No data has been submitted.',
@@ -336,7 +336,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
         navigate('/audit?url=' + encodeURIComponent(url))
         return result({
           status: 'approval_required',
-          requestedAction: 'Start a free Agentic Funnel Audit',
+          requestedAction: 'Start a free Agent-Ready Website Audit',
           dataAccessed: ['The website URL provided in this tool call.'],
           url: absoluteUrl('/audit?url=' + encodeURIComponent(url)),
           note: 'The audit page is open. The human must confirm before anything is crawled or stored.',

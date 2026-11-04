@@ -71,7 +71,7 @@ export default function ServicesPage() {
 
       <section className="!py-12">
         <div className="glass-panel glass-strong p-10 text-center">
-          <h2>Start with an Agentic Funnel Audit.</h2>
+          <h2>Start with a free Agent-Ready Website Audit.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
             See your website the way AI sees it, then decide which service fits.
           </p>

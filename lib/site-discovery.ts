@@ -32,7 +32,7 @@ export const SITE_SECTIONS = {
   who: { title: 'Who this is for', path: '/#who' },
   how: { title: 'How it works', path: '/#how-it-works' },
   demo: { title: 'Live proof: the demo', path: '/#demo' },
-  audit: { title: 'Free Agentic Funnel Audit', path: '/audit' },
+  audit: { title: 'Free Agent-Ready Website Audit', path: '/audit' },
   pricing: { title: 'Pricing', path: '/#pricing' },
   faq: { title: 'Questions and answers', path: '/#faq' },
   contact: { title: 'Contact and next steps', path: '/contact' },
@@ -44,44 +44,26 @@ export const SITE_SECTIONS = {
 export type SectionKey = keyof typeof SITE_SECTIONS
 
 export const SITE_ACTIONS = {
-  audit: { label: 'Get an Agentic Funnel Audit', url: CTAS.primary.url, section: 'audit', selector: '#audit a' },
+  audit: { label: CTAS.primary.label, url: CTAS.primary.url, section: 'audit', selector: '#audit a' },
   demo: { label: 'See the AI Agentship Demo', url: CTAS.secondary.url, section: 'demo', selector: '#demo a' },
-  sprint: { label: 'Get an Agentic Funnel Sprint', url: '/contact', section: 'pricing', selector: '#pricing a' },
+  sprint: { label: CTAS.sprint.label, url: CTAS.sprint.url, section: 'pricing', selector: '#pricing a' },
   contact: { label: 'Contact AI Agentship', url: '/contact', section: 'contact', selector: '#contact a' },
   framework: { label: 'Get the Agentic Funnel Framework', url: '/framework', section: 'pricing', selector: '#pricing a' },
 } as const
 
-export const publicPlans = [
-  {
-    id: 'audit',
-    name: 'audit',
-    title: PRICING.plans[0].name,
-    price: PRICING.plans[0].price,
-    cadence: 'one-time',
-    currency: 'USD',
-    amount: 0,
-    payment: 'none',
-    description: PRICING.plans[0].purpose,
-    features: [...PRICING.plans[0].includes],
-    url: absoluteUrl('/audit'),
-  },
-  {
-    id: 'sprint',
-    name: 'sprint',
-    title: PRICING.plans[1].name,
-    price: PRICING.plans[1].price,
-    cadence: 'from',
-    currency: 'USD',
-    amount: 2500,
-    payment: 'project',
-    description: PRICING.plans[1].purpose,
-    features: [...PRICING.plans[1].includes],
-    url: absoluteUrl('/contact'),
-  },
-]
+export const publicPlans = PRICING.plans.map((plan) => ({
+  id: plan.id,
+  name: plan.id,
+  title: plan.name,
+  price: plan.price,
+  cadence: plan.pricingLogic,
+  currency: 'USD',
+  description: plan.purpose,
+  features: [...plan.includes],
+  url: /^https?:\/\//.test(plan.ctaUrl) ? plan.ctaUrl : absoluteUrl(plan.ctaUrl),
+}))
 
-const formatPriceAndCadence = (plan: (typeof publicPlans)[number]) =>
-  plan.id === 'sprint' ? `${plan.price}` : plan.price
+const formatPriceAndCadence = (plan: (typeof publicPlans)[number]) => plan.price
 
 export const structuredData = {
   '@context': 'https://schema.org',
@@ -125,9 +107,9 @@ export const structuredData = {
     {
       '@type': 'Service',
       '@id': absoluteUrl('/#service'),
-      name: 'Agentic Funnel Sprint',
+      name: 'Agent-Ready Website Build',
       url: absoluteUrl('/services'),
-      serviceType: ['Agentic Funnel design', 'AI-native website design', 'Agent-First Optimization (AEO)'],
+      serviceType: ['Agent-ready website build', 'Agentic Funnel design', 'Agent-First Optimization (AEO)'],
       description: BRAND.positioningNote,
       provider: { '@id': absoluteUrl('/#organization') },
       areaServed: 'Worldwide',
@@ -261,14 +243,14 @@ ${CONTACT_MD_BODY}
 
 ## Start here
 
-- Free Agentic Funnel Audit: ${absoluteUrl('/audit')}
+- Free Agent-Ready Website Audit: ${absoluteUrl('/audit')}
 - Contact form: ${absoluteUrl('/contact')}
 
 Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with an Agentic Funnel Audit: we will show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free Agent-Ready Website Audit to see where your site is unclear and what to improve for human buyers, AI assistants, and agents.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -386,12 +368,12 @@ export const llmsFull = () =>
 export const PUBLIC_PAGES = [
   { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
   { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
-  { path: '/audit', title: `Free Agentic Funnel Audit | ${BRAND.name}`, description: 'See your website the way AI sees it. Free technical AI-readiness check with a scored report across Discovery, Data Quality, and Actionability.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Start with a free Agentic Funnel Audit. Launch an Agentic Funnel Sprint from $2,500.' },
+  { path: '/audit', title: `Free Agent-Ready Website Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Get a free Agent-Ready Website Audit. Agent-Ready Website Builds start at $2,500; Agentic Funnels and managed growth are scoped separately.' },
   { path: '/framework', title: `Agentic Funnel Framework | ${BRAND.name}`, description: 'The Agentic Funnel build kit: starter template, llms.txt generator, Company Brain template, MCP scaffold, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about Agentic Funnels, AI-native websites, AEO, llms.txt, MCP, WebMCP, pricing, and timelines.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
-  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with an Agentic Funnel Audit.' },
+  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with a free Agent-Ready Website Audit or discuss an Agent-Ready Website Build.' },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and experimental WebMCP access for AI Agentship.' },
 ]
 
@@ -405,7 +387,7 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/security') return securityMarkdown()
   if (normalized === '/contact') return contactMarkdown()
   if (normalized === '/agents') return agentsGuide()
-  if (normalized === '/audit') return `# Free Agentic Funnel Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
+  if (normalized === '/audit') return `# Free Agent-Ready Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
   if (normalized === '/framework') return `# Agentic Funnel Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.price}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
   return undefined
 }
