@@ -3,8 +3,8 @@ import dns from 'node:dns/promises'
 import net from 'node:net'
 import { AuditPage } from './types'
 
-const FETCH_TIMEOUT_MS = 10_000
-const MAX_PAGES = 20
+const FETCH_TIMEOUT_MS = 6_000
+const MAX_PAGES = 8
 const MAX_HTML_BYTES = 1_500_000
 const USER_AGENT = 'AIAgentshipAuditBot/1.0 (+https://www.aiagentship.com/audit)'
 
@@ -257,22 +257,24 @@ export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
   const sitemapInRobots = (robots?.sitemaps ?? []).length > 0
 
   // BFS from the entry page, same-host links only, respecting robots.txt.
+  // Fetches up to 4 pages concurrently to keep the audit fast.
   const visited = new Set<string>()
   const queue = [url.href.split('#')[0]]
   const pages: AuditPage[] = []
   const host = url.hostname
+  const CONCURRENCY = 4
 
-  while (queue.length > 0 && pages.length < MAX_PAGES) {
-    const next = queue.shift() as string
-    if (visited.has(next)) continue
+  const fetchOne = async (next: string) => {
+    if (visited.has(next)) return
     visited.add(next)
-    const parsed = new URL(next)
-    if (parsed.hostname !== host) continue
-    if (!robotsAllows(robots, parsed.pathname + parsed.search)) continue
+    let parsed: URL
+    try { parsed = new URL(next) } catch { return }
+    if (parsed.hostname !== host) return
+    if (!robotsAllows(robots, parsed.pathname + parsed.search)) return
     try {
       const { response, finalUrl } = await safeFetch(parsed)
       const contentType = response.headers.get('content-type') ?? ''
-      if (!response.ok || !/html/i.test(contentType)) continue
+      if (!response.ok || !/html/i.test(contentType)) return
       const html = (await response.text()).slice(0, MAX_HTML_BYTES)
       const page = parseHtml(html, finalUrl.href)
       pages.push(page)
@@ -290,6 +292,12 @@ export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
     } catch {
       // skip unreachable pages
     }
+  }
+
+  while (queue.length > 0 && pages.length < MAX_PAGES) {
+    const batch = queue.splice(0, CONCURRENCY).filter((u) => !visited.has(u))
+    if (batch.length === 0) continue
+    await Promise.all(batch.map(fetchOne))
   }
 
   const crawlableWithoutJs =
