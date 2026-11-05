@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { DEMO, GUARDRAILS } from '@/lib/offer'
-import { AskAI } from '@/components/ask-ai'
+import { JotformAgent } from '@/components/jotform-agent'
 
 export function DemoSection() {
   return (
@@ -25,7 +25,7 @@ export function DemoSection() {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
-          <AskAI />
+          <JotformAgent />
 
           <div className="grid gap-6">
             {/* MCP tool layer */}
@@ -57,8 +57,8 @@ export function DemoSection() {
                 <span className="status-pill status-pill--exp">Experimental</span>
               </div>
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-                An early-adopter enhancement that exposes tools to compatible browser agents. Core site
-                functionality never depends on it.
+                A standard deliverable that turns the site into an executable interface for compatible browser
+                agents, with human approval on every sensitive action. Core site functionality never depends on it.
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {DEMO.webmcpTools.map((tool) => (

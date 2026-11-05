@@ -159,13 +159,13 @@ export const SPRINT_DELIVERABLES = {
     'Schema markup and semantic HTML improvements',
     'Company Brain content pack: company overview, product facts, use cases, objections, integrations, and FAQs',
     'Agent-friendly documentation and tracking set up',
-    'Optional server-side MCP endpoint for docs, product search, pricing, or support questions',
-    'Optional WebMCP enhancement for compatible browser agents',
-    'Human-in-the-loop rules for sensitive actions',
+    'Server-side MCP endpoint exposing approved docs, pricing, and case studies (read-only, permission-scoped)',
+    'WebMCP active action layer: client-side tools that let agents check availability, submit intake, and initiate authorized bookings',
+    'Human-in-the-loop approval gates on every sensitive action',
     '30-day post-launch AI visibility review',
   ],
   webmcpNote:
-    'WebMCP is optional and experimental. We recommend it only where an agent genuinely needs to complete a task on the site.',
+    'WebMCP is a standard deliverable of the build. It runs only in compatible browsers and core functionality never depends on it, so the site works fully without it.',
 } as const
 
 // What the two premium offers deliver.
@@ -600,62 +600,58 @@ export const GUARDRAILS = {
 // ─── SERVICES PAGE CONTENT ────────────────────────────────────────────
 
 export const SERVICES = {
-  h2: 'Four ways to make your business agent-ready.',
+  h2: 'The Core Standard: The 3-Tier Agentic Architecture',
   body:
-    'From a free audit to a fully managed system, every engagement pairs conversion-focused design with the machine-readable structure AI assistants, developers, and agents use to understand, evaluate, and recommend your business.',
+    'Every engagement ships the same three layers. They are not add-ons or experiments, they are the standard. A great site first, machine-readable context second, executable agent tools third, with humans in control of every sensitive step.',
   items: [
+    {
+      slug: 'semantic-layer',
+      title: 'Tier 1: Semantic Layer & Context Infrastructure',
+      price: 'Included in every build',
+      summary:
+        'llms.txt, schema markup, and markdown resource hubs that eliminate hallucinations and make your company quotable by AI assistants.',
+      body:
+        'We publish the machine-readable layer that AI systems actually read: a curated llms.txt index, complete schema (Organization, Service, FAQ, Article), semantic HTML, and markdown mirrors of your key pages. The result is consistent positioning across humans and assistants, with no guessing and no hedging.',
+      cta: CTAS.auditRun.label,
+      ctaUrl: CTAS.auditRun.url,
+    },
+    {
+      slug: 'mcp-integration',
+      title: 'Tier 2: Server-Side MCP Tool Integration',
+      price: 'Included in full builds',
+      summary:
+        'Production-grade, read-only MCP endpoints that securely expose documentation, pricing matrices, and case studies to external developer setups.',
+      body:
+        'A server-side MCP endpoint (JSON-RPC 2.0) exposing get_services, get_pricing, get_faq_answer, check_audit_availability, and get_company_overview, scoped to read-only data with permission boundaries and a kill switch. Compatible agents retrieve approved facts instead of scraping stale pages.',
+      cta: CTAS.booking.label,
+      ctaUrl: CTAS.booking.url,
+      external: true,
+    },
+    {
+      slug: 'webmcp-action-layer',
+      title: 'Tier 3: WebMCP Active Action Layer',
+      price: 'Standard deliverable',
+      summary:
+        'Client-side browser WebMCP tools that turn the website into an executable software interface: check availability, submit intake, and initiate authorized bookings under strict human-in-the-loop control.',
+      body:
+        'WebMCP tools register on document.modelContext in compatible browsers and let agents pre-fill forms, open the audit flow, and initiate a Calendly booking, with explicit human approval before anything is submitted, paid, or sent. Core site functionality never depends on WebMCP, so the page works fully without it.',
+      cta: CTAS.booking.label,
+      ctaUrl: CTAS.booking.url,
+      external: true,
+    },
     {
       slug: 'agent-ready-audit',
       title: 'Agent-Ready Website Audit',
       price: 'Free',
       summary:
-        'An agent-readiness score with structured-data, content, crawl/access, and conversion findings, the fastest way to see where you stand.',
+        'An agent-readiness score across Discovery, Data Quality, and Actionability, with a prioritized fix list and copy-ready code.',
       body:
-        'We score your site across Discovery, Data Quality, and Actionability, then deliver a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema markup, and more. The score is free; the full report and fix list unlock with your name and email. Best for companies unsure where to start.',
+        'The free audit scores your site and hands you a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema, and more. The full check-by-check report and tips unlock with your name and email.',
       cta: CTAS.auditRun.label,
       ctaUrl: CTAS.auditRun.url,
     },
-    {
-      slug: 'agent-ready-build',
-      title: 'Agent-Ready Website Build or Retrofit',
-      price: 'From $2,500',
-      summary:
-        'A conversion-focused site plus structured content, schema, clean information architecture, machine-readable service pages, agent-friendly docs, and tracking.',
-      body:
-        'New build or retrofit: premium design for human buyers, structured pages for AI assistants, llms.txt and the Company Brain pack, optional MCP/WebMCP access, and a 30-day post-launch review. Typical project fee, 2-4 weeks. For B2B SaaS, agencies, and professional services.',
-      cta: CTAS.booking.label,
-      ctaUrl: CTAS.booking.url,
-      external: true,
-    },
-    {
-      slug: 'agentic-funnel',
-      title: 'Agentic Funnel',
-      price: 'From $5,000 setup + retainer',
-      summary:
-        'Agent-assisted lead qualification, research-enriched outreach, intake workflow, booking, and follow-up, with human review and approval on every sensitive step.',
-      body:
-        'Your repeatable sales or research workflow, run by agents with humans in the loop: qualification, enrichment, intake, booking automation routed to your calendar, and follow-up sequences you approve. Setup from $5,000, then a $3,000-$7,500/mo retainer, scoped on a design tour session.',
-      cta: CTAS.booking.label,
-      ctaUrl: CTAS.booking.url,
-      external: true,
-    },
-    {
-      slug: 'managed-growth',
-      title: 'Managed Agentic Growth System',
-      price: 'From $7,500/mo',
-      summary:
-        'Website + funnel + recurring agent workflows as one system, with reporting, iteration, and governance included.',
-      body:
-        'For established firms wanting ongoing outcomes: the agent-ready website and Agentic Funnel run together, with recurring agent workflows, reporting, continuous iteration, and governance, approval gates, data boundaries, audit trails. Premium retainer from $7,500/mo.',
-      cta: CTAS.booking.label,
-      ctaUrl: CTAS.booking.url,
-      external: true,
-    },
   ],
 } as const
-
-// ─── ABOUT ────────────────────────────────────────────────────────────
-
 export const ABOUT = {
   h2: 'Agent-ready websites and Agentic Funnels, shipped properly.',
   body:

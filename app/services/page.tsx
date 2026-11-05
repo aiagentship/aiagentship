@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { SERVICES, AUDIENCES, PROCESS, CTAS, BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
+import { CalendlyWebMCP } from '@/components/calendly-webmcp'
 import { absoluteUrl, serializeJsonLd } from '@/lib/site-discovery'
 
 export const metadata: Metadata = metadataForPage(
@@ -107,6 +108,18 @@ export default function ServicesPage() {
             <Link href={CTAS.primary.url} className="glass-button">
               {CTAS.primary.label}
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="!py-12">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-center">Book a design tour session</h2>
+          <p className="mt-3 text-center text-muted-foreground">
+            Pick a time that works for you. An agent can pre-fill your details via the WebMCP active action layer.
+          </p>
+          <div className="mt-8">
+            <CalendlyWebMCP />
           </div>
         </div>
       </section>

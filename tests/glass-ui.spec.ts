@@ -56,17 +56,10 @@ test('FAQ answers are present and claims discipline holds', async ({ page }) => 
   await expect(guaranteesItem.getByText('We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.')).toBeVisible()
 })
 
-test('Ask AI answers from the approved knowledge base and cites sources', async ({ page }) => {
-  await page.locator('#ask-ai-input').fill('What is an Agentic Funnel?')
-  await page.getByRole('button', { name: 'Ask', exact: true }).click()
-  const thread = page.locator('.ask-ai-thread')
-  await expect(thread.getByText('An Agentic Funnel is a demand system designed for the agentic era', { exact: false })).toBeVisible()
-  await expect(thread.locator('a.ask-ai-cite').first()).toHaveAttribute('href', '/services.md')
-  // Out-of-scope questions are refused
-  await page.locator('#ask-ai-input').fill('What is the capital of France?')
-  await page.getByRole('button', { name: 'Ask', exact: true }).click()
-  await expect(thread.getByText('outside the approved AI Agentship knowledge base', { exact: false })).toBeVisible()
-  await expect(page.getByText('may contain errors', { exact: false })).toBeVisible()
+test('Jotform AI agent widget is embedded in the demo section', async ({ page }) => {
+  const iframe = page.locator("iframe[id='JotFormIFrame-019e120506a47a1491cf35b365634d500074']")
+  await expect(iframe).toBeAttached()
+  await expect(iframe).toHaveAttribute('src', /agent\.jotform\.com/)
 })
 
 test('WebMCP is labeled experimental and degrades gracefully', async ({ page }) => {
