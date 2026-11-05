@@ -74,7 +74,7 @@ export const CTAS = {
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#agent-ready-build' },
-  booking: { label: 'Book a design tour session', url: BOOKING_URL },
+  booking: { label: 'Book a design tour session', url: '/services#talk-to-agent' },
   kit: { label: 'Get Free Agent Ready Kit', url: KIT_URL },
 } as const
 
@@ -165,7 +165,7 @@ export const SPRINT_DELIVERABLES = {
     '30-day post-launch AI visibility review',
   ],
   webmcpNote:
-    'WebMCP is a standard deliverable of the build. It runs only in compatible browsers and core functionality never depends on it, so the site works fully without it.',
+    'WebMCP is a standard deliverable of the build and an agentic web standard. It runs in compatible browsers and core functionality never depends on it, so the site works fully without it.',
 } as const
 
 // What the two premium offers deliver.
@@ -275,7 +275,7 @@ export const DEMO = {
     {
       n: 5,
       title: 'WebMCP demo',
-      body: 'An experimental WebMCP layer for compatible browser agents, with graceful degradation and no dependency in core flows.',
+      body: 'An WebMCP agentic web standard layer for compatible browser agents, with graceful degradation and no dependency in core flows.',
     },
     {
       n: 6,
@@ -592,7 +592,7 @@ export const GUARDRAILS = {
     'Security or compliance certifications unless already true',
   ],
   webmcpNote:
-    'WebMCP is experimental and is positioned as an early-adopter enhancement, not a universal standard or guaranteed agent channel.',
+    'WebMCP is an agentic web standard deliverable. It runs in compatible browsers, and core site functionality never depends on it.',
   hitlNote:
     'Humans stay in control of high-risk actions. Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions.',
 } as const
@@ -707,7 +707,7 @@ export const FRAMEWORK = {
   h2: 'The build kit behind every Agentic Funnel we ship.',
   body:
     'A one-time template kit for freelance developers, web designers, agency operators, technical founders, and AI-native service businesses who want to ship Agentic Funnels themselves. It is the exact system we use internally, packaged so you can run it without us.',
-  price: '$299 one-time',
+  price: '',
   disclaimer:
     'The template is a build system and checklist. It is not a guaranteed way to get AI traffic, citations, or agent purchases.',
   highlights: [

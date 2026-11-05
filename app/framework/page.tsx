@@ -24,7 +24,7 @@ export default function FrameworkPage() {
           <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
             {CTAS.primary.label}
           </Link>
-          <span className="glass-chip">{FRAMEWORK.price}</span>
+          {FRAMEWORK.price ? <span className="glass-chip">{FRAMEWORK.price}</span> : null}
         </div>
       </header>
 

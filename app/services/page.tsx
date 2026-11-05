@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { SERVICES, AUDIENCES, PROCESS, CTAS, BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
-import { CalendlyWebMCP } from '@/components/calendly-webmcp'
+import { JotformAgent } from '@/components/jotform-agent'
 import { absoluteUrl, serializeJsonLd } from '@/lib/site-discovery'
 
 export const metadata: Metadata = metadataForPage(
@@ -112,14 +112,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="!py-12">
+      <section className="!py-12" id="talk-to-agent">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-center">Book a design tour session</h2>
+          <h2 className="text-center">Talk to our AI agent</h2>
           <p className="mt-3 text-center text-muted-foreground">
-            Pick a time that works for you. An agent can pre-fill your details via the WebMCP active action layer.
+            Ask anything about AI Agentship, agent-ready websites, or your own site. The agent answers from our approved
+            knowledge base and can hand off to a human or book a design tour session for you.
           </p>
           <div className="mt-8">
-            <CalendlyWebMCP />
+            <JotformAgent />
           </div>
         </div>
       </section>

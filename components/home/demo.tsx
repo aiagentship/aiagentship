@@ -54,7 +54,7 @@ export function DemoSection() {
             <div className="glass-panel p-7">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-lg font-semibold">WebMCP</h3>
-                <span className="status-pill status-pill--exp">Experimental</span>
+                <span className="status-pill status-pill--pass">Agentic Web Standard</span>
               </div>
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
                 A standard deliverable that turns the site into an executable interface for compatible browser

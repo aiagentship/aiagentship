@@ -82,7 +82,7 @@ export const TOOL_DESCRIPTORS = [
   descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
 ]
 
-// WebMCP layer, experimental browser-agent tools (Chrome 149+ origin trial where applicable).
+// WebMCP layer, agentic web standard tools (Chrome 149+ origin trial where applicable).
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what an Agentic Funnel is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),

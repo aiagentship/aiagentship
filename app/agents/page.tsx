@@ -8,7 +8,7 @@ import { absoluteUrl } from '@/lib/site-discovery'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Access & MCP Tools | ${BRAND.name}`,
-  'Read-only MCP tools and experimental WebMCP access for AI Agentship: company overview, services, pricing, FAQ, contact, and audit availability.',
+  'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship: company overview, services, pricing, FAQ, contact, and audit availability.',
   '/agents',
 )
 
@@ -60,7 +60,7 @@ export default function AgentsPage() {
       <section className="!py-10">
         <div className="flex items-center justify-between gap-3">
           <h2>WebMCP browser tools</h2>
-          <span className="status-pill status-pill--exp">Experimental</span>
+          <span className="status-pill status-pill--pass">Agentic Web Standard</span>
         </div>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           {GUARDRAILS.webmcpNote} Registered on <code style={{ fontFamily: 'var(--font-geist-mono)' }}>document.modelContext</code>{' '}

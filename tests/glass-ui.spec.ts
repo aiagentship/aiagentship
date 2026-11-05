@@ -62,8 +62,8 @@ test('Jotform AI agent widget is embedded in the demo section', async ({ page })
   await expect(iframe).toHaveAttribute('src', /agent\.jotform\.com/)
 })
 
-test('WebMCP is labeled experimental and degrades gracefully', async ({ page }) => {
-  await expect(page.getByText('Experimental').first()).toBeVisible()
+test('WebMCP is labeled as an agentic web standard and degrades gracefully', async ({ page }) => {
+  await expect(page.getByText('Agentic Web Standard').first()).toBeVisible()
   // Registration attempt never breaks the page; unsupported browsers get data-webmcp=unavailable.
   await page.waitForTimeout(500)
   const state = await page.evaluate(() => document.documentElement.dataset.webmcp)

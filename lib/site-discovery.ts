@@ -436,7 +436,7 @@ export const PUBLIC_PAGES = [
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about Agentic Funnels, AI-native websites, AEO, llms.txt, MCP, WebMCP, pricing, and timelines.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
   { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with a free Agent-Ready Website Audit or discuss an Agent-Ready Website Build.' },
-  { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and experimental WebMCP access for AI Agentship.' },
+  { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship.' },
   {
     path: '/guides',
     title: `Guides | ${BRAND.name}`,
@@ -463,7 +463,7 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/contact') return contactMarkdown()
   if (normalized === '/agents') return agentsGuide()
   if (normalized === '/audit') return `# Free Agent-Ready Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
-  if (normalized === '/framework') return `# Agentic Funnel Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.price}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
+  if (normalized === '/framework') return `# Agentic Funnel Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
   if (normalized === '/guides') return guidesIndexMarkdown()
   if (normalized.startsWith('/guides/')) return articleMarkdown(normalized.slice('/guides/'.length))
   return undefined
