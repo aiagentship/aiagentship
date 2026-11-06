@@ -24,7 +24,7 @@ export function Hero() {
             </div>
 
             <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
-              <form action="/audit" method="get" className="flex flex-wrap items-center gap-3">
+              <form action="/audit" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label htmlFor="hero-audit-url" className="sr-only">
                   {AUDIT_SECTION.inputLabel}
                 </label>
@@ -35,9 +35,9 @@ export function Hero() {
                   inputMode="url"
                   required
                   placeholder={AUDIT_SECTION.placeholder}
-                  className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px]"
+                  className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
                 />
-                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap">
+                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
                   Audit my website
                 </button>
               </form>
@@ -48,7 +48,7 @@ export function Hero() {
           </div>
 
           {/* Three-layer interface: human web / AI context / agent tools */}
-          <div className="layer-stack" aria-hidden="true">
+          <div className="layer-stack hidden lg:block" aria-hidden="true">
             {THREE_AUDIENCES.map((layer, index) => (
               <div
                 key={layer.id}

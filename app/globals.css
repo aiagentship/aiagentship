@@ -241,3 +241,18 @@ main .text-foreground\/40,main .text-foreground\/50,main .text-foreground\/60,ma
   .score-ring { width:136px; height:136px; }
   .score-number { font-size:2.1rem; }
 }
+
+/* Mobile responsiveness improvements */
+@media (max-width: 639px) {
+  .hero-section { padding: 100px 16px 40px; }
+  .hero-title { font-size: 2rem; line-height: 1.1; }
+  .page-hero { padding: 100px 16px 32px; }
+  .glass-panel { border-radius: 20px; }
+  .glass-button { min-height: 44px; padding: 10px 16px; font-size: 14px; }
+  .glass-button--primary { min-height: 44px; }
+  section { padding-left: 16px; padding-right: 16px; }
+  .max-w-7xl { padding-left: 16px; padding-right: 16px; }
+  input, select, textarea { font-size: 16px; }
+  .score-ring { width: 120px; height: 120px; }
+  .score-number { font-size: 1.9rem; }
+}
