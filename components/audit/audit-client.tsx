@@ -55,7 +55,7 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
       </header>
 
       <section className="!py-8">
-        <div className="glass-panel glass-strong mx-auto max-w-2xl p-8">
+        <div className="glass-panel glass-strong mx-auto max-w-2xl p-5 sm:p-8">
           <form
             onSubmit={(event) => {
               event.preventDefault()

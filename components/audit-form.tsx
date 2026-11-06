@@ -35,7 +35,7 @@ export function AuditForm({ variant = 'section', id = 'audit-form' }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={variant === 'hero' ? '' : 'glass-panel glass-inset p-6'}>
+    <form onSubmit={onSubmit} className={variant === 'hero' ? '' : 'glass-panel glass-inset p-5 sm:p-6'}>
       <label htmlFor={`${id}-url`} className="block text-sm font-semibold">
         {AUDIT_SECTION.inputLabel}
       </label>
