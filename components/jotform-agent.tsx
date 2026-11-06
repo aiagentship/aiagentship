@@ -23,13 +23,8 @@ export function JotformAgent() {
   }, [])
 
   return (
-    <div className="glass-panel p-5 sm:p-6">
-      <h3 className="text-lg font-semibold">Talk to our AI agent</h3>
-      <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
-        Ask anything about AI Agentship, agent-ready websites, or your own site. The agent answers from our approved
-        knowledge base and can hand off to a human or book a design tour session for you.
-      </p>
-      <div className="mt-6 flex justify-center">
+    <div className="glass-panel p-4 sm:p-5">
+      <div className="flex justify-center">
         <iframe
           id="JotFormIFrame-019e120506a47a1491cf35b365634d500074"
           title="Rajiv Bhusal: Agentic Web Consultant"
@@ -38,7 +33,7 @@ export function JotformAgent() {
           src="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074?embedMode=iframe&autofocus=1&background=0&shadow=1"
           frameBorder={0}
           scrolling="no"
-          className="w-full sm:w-1/2 h-[400px] sm:h-[450px] max-w-full"
+          className="w-full h-[500px] sm:h-[560px] max-w-full"
           style={{ border: 'none' }}
         />
       </div>
