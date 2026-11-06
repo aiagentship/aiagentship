@@ -178,6 +178,112 @@ function discoveryChecks(crawl: CrawlResult): CheckResult[] {
     ),
   )
 
+  // MCP manifest check
+  const mcpManifest = crawl.mcpManifest as { tools?: unknown[] } | null
+  const mcpTools = Array.isArray(mcpManifest?.tools) ? mcpManifest!.tools : []
+  checks.push(
+    check(
+      'mcp-manifest',
+      'discovery',
+      'MCP manifest and tool listing',
+      mcpTools.length > 0 ? 'pass' : 'warning',
+      mcpTools.length > 0
+        ? 'MCP manifest found at /.well-known/mcp.json exposing ' + mcpTools.length + ' tool(s).'
+        : 'No MCP manifest found at /.well-known/mcp.json, or it exposes no tools.',
+      'An MCP manifest lets compatible agents discover your tools without scraping. Even a small read-only set (pricing, FAQ, audit availability) makes the site agent-operable.',
+      mcpTools.length > 0 ? {} : { fix: 'Publish a /.well-known/mcp.json declaring your read-only MCP tools, and expose them via /api/mcp.' },
+      crawl.origin + '/.well-known/mcp.json',
+    ),
+  )
+
+  // Agent-friendly 404
+  const notFoundHasMarkdown = /text\/markdown/i.test(crawl.notFoundBody) || /^#\s/m.test(crawl.notFoundBody) || /llms\.txt/i.test(crawl.notFoundBody)
+  checks.push(
+    check(
+      'agent-friendly-404',
+      'discovery',
+      'Agent-friendly 404 responses',
+      crawl.notFoundStatus === 404 && notFoundHasMarkdown ? 'pass' : crawl.notFoundStatus === 404 ? 'warning' : 'fail',
+      crawl.notFoundStatus === 404
+        ? notFoundHasMarkdown
+          ? 'Missing pages return 404 with a markdown body agents can parse.'
+          : 'Missing pages return 404, but the body is not markdown or does not help an agent recover.'
+        : 'Missing pages did not return a clean 404 status.',
+      'Agents frequently hit dead links. A 404 with a short markdown body (site map, where to look next) lets them recover instead of stalling.',
+      crawl.notFoundStatus === 404 && notFoundHasMarkdown ? {} : { fix: 'Return a 404 status with a short markdown body listing your key pages and /llms.txt.' },
+      crawl.origin + '/this-page-does-not-exist',
+    ),
+  )
+
+  // og:image metadata check
+  const hasOgImage = /<meta[^>]+property=["']og:image["']/i.test(home?.html ?? '')
+  checks.push(
+    check(
+      'og-image',
+      'data-quality',
+      'Open Graph image (og:image)',
+      hasOgImage ? 'pass' : 'warning',
+      hasOgImage ? 'An og:image meta tag was found on the homepage.' : 'No og:image meta tag was found on the homepage.',
+      'og:image gives AI assistants and social previews a visual anchor. Missing it reduces click-through and makes the site harder to represent in rich cards.',
+      hasOgImage ? {} : { fix: 'Add <meta property="og:image" content="https://www.yourcompany.com/og.png" /> to your homepage head.' },
+      crawl.origin,
+    ),
+  )
+
+  // JSON-LD Organization completeness
+  const orgSchema = (home?.jsonLd ?? []).find((j) => {
+    const t = (j as { '@type'?: string })['@type']
+    return t === 'Organization' || (Array.isArray(t) && t.includes('Organization'))
+  }) as Record<string, unknown> | undefined
+  const orgFields = ['url', 'sameAs', 'logo', 'address', 'contactPoint']
+  const orgPresent = orgFields.filter((f) => orgSchema && orgSchema[f] !== undefined)
+  checks.push(
+    check(
+      'org-schema-completeness',
+      'data-quality',
+      'Organization schema completeness',
+      orgPresent.length >= 3 ? 'pass' : orgPresent.length >= 1 ? 'warning' : 'fail',
+      orgSchema
+        ? 'Organization schema found with ' + orgPresent.length + ' of ' + orgFields.length + ' recommended fields (' + orgFields.join(', ') + ').'
+        : 'No Organization JSON-LD schema found on the homepage.',
+      'Complete Organization schema (url, sameAs, logo, address, contactPoint) lets agents disambiguate your brand and verify legitimacy.',
+      orgPresent.length >= 3 ? {} : { fix: 'Add url, sameAs, logo, address, and contactPoint to your Organization JSON-LD.' },
+      crawl.origin,
+    ),
+  )
+
+  // Schema type breadth
+  const schemaTypes = new Set((home?.jsonLd ?? []).map((j) => (j as { '@type'?: string })['@type']).filter(Boolean))
+  const hasFaq = schemaTypes.has('FAQPage')
+  const hasService = schemaTypes.has('Service') || schemaTypes.has('ProfessionalService')
+  checks.push(
+    check(
+      'schema-type-breadth',
+      'data-quality',
+      'Schema type breadth',
+      hasFaq && hasService ? 'pass' : hasFaq || hasService ? 'warning' : 'fail',
+      'Schema types found: ' + (schemaTypes.size ? [...schemaTypes].join(', ') : 'none') + '.',
+      'Broad schema coverage (Organization, Service, FAQPage, Article) lets agents answer a wider range of questions about your business.',
+      hasFaq && hasService ? {} : { fix: 'Add FAQPage and Service (or ProfessionalService) JSON-LD to your homepage.' },
+      crawl.origin,
+    ),
+  )
+
+  // MCP manifest handshake
+  const mcpHandshake = mcpTools.length > 0
+  checks.push(
+    check(
+      'mcp-handshake',
+      'actionability',
+      'MCP manifest handshake',
+      mcpHandshake ? 'pass' : 'warning',
+      mcpHandshake ? 'MCP manifest exposes ' + mcpTools.length + ' tool(s).' : 'MCP manifest missing or empty.',
+      'A working MCP manifest lets agents call your tools. A broken handshake means agents cannot use the integration.',
+      mcpHandshake ? {} : { fix: 'Ensure /.well-known/mcp.json is valid JSON with a tools array, and /api/mcp responds to initialize and tools/list.' },
+      crawl.origin + '/.well-known/mcp.json',
+    ),
+  )
+
   return checks
 }
 

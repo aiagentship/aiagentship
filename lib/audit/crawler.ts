@@ -210,6 +210,9 @@ export function parseHtml(html: string, pageUrl: string): AuditPage {
 
 export type CrawlResult = {
   origin: string
+  mcpManifest: Record<string, unknown> | null
+  notFoundStatus: number
+  notFoundBody: string
   pages: AuditPage[]
   robots: RobotsRules | null
   robotsFound: boolean
@@ -303,8 +306,29 @@ export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
   const crawlableWithoutJs =
     pages.length > 0 && pages[0].wordCount > 120
 
+  // Probe well-known agent resources.
+  let mcpManifest: Record<string, unknown> | null = null
+  try {
+    const { response } = await safeFetch(new URL('/.well-known/mcp.json', origin))
+    if (response.ok) {
+      const text = await response.text()
+      try { mcpManifest = JSON.parse(text) } catch { mcpManifest = null }
+    }
+  } catch { mcpManifest = null }
+
+  let notFoundStatus = 0
+  let notFoundBody = ''
+  try {
+    const { response } = await safeFetch(new URL('/this-page-does-not-exist-aiagentship-audit', origin))
+    notFoundStatus = response.status
+    notFoundBody = (await response.text()).slice(0, 2000)
+  } catch { notFoundStatus = 0; notFoundBody = '' }
+
   return {
     origin,
+    mcpManifest,
+    notFoundStatus,
+    notFoundBody,
     pages,
     robots,
     robotsFound: robots !== null,
