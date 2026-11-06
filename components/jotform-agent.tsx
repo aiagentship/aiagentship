@@ -38,7 +38,7 @@ export function JotformAgent() {
           src="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074?embedMode=iframe&autofocus=1&background=0&shadow=1"
           frameBorder={0}
           scrolling="no"
-          className="w-full h-[500px] sm:h-[560px] max-w-full"
+          className="w-full h-[600px] sm:h-[650px] max-w-full"
           style={{ border: 'none' }}
         />
       </div>

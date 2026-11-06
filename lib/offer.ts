@@ -86,12 +86,10 @@ export const PROBLEM = {
   body:
     'Buyers, developers, and AI assistants increasingly try to understand companies through AI. If your positioning, docs, pricing, integrations, and FAQs are unclear, AI systems may summarize your company incorrectly, or overlook it entirely.',
   pains: [
-    'AI assistants misunderstand what your company does',
-    'Developers struggle to find docs, integrations, pricing, or security details',
-    'Your best content is buried in PDFs, Notion pages, or old blog posts',
-    'Your site looks modern but is difficult for machines to interpret',
-    'Your positioning changes depending on who summarizes it',
-    'Autonomous agents cannot safely understand your product, pricing, or purchase path',
+    'AI assistants describe your firm generically or get your services wrong.',
+    'Your best thinking is buried in PDFs, decks and old blog posts.',
+    'Your positioning changes depending on who summarizes it.',
+    'Your site looks credible but is hard for machines to read.',
   ],
 } as const
 
@@ -99,7 +97,7 @@ export const SOLUTION = {
   eyebrow: 'The solution',
   h2: 'Build an Agentic Funnel.',
   body:
-    'AI Agentship rebuilds your web presence as an Agentic Funnel: premium design for human buyers, structured context for AI assistants, and optional tool access for agents.',
+    'After we build your agent-ready website, AI assistants describe your firm accurately, your expertise becomes quotable, and qualified buyers find you through AI search and agent workflows. Premium design for human buyers, structured context for AI assistants, and optional tool access for agents.',
   pillars: [
     {
       title: 'Human-first conversion design',
@@ -187,35 +185,22 @@ export const MANAGED_DELIVERABLES = [
 ] as const
 
 export const AUDIENCES = {
-  h2: 'Built for companies with complex products and high-value decisions.',
+  h2: 'Built for firms that sell expertise.',
   cards: [
     {
-      title: 'AI and tech startups',
-      body: 'Make your product, use cases, and differentiation clear to buyers and AI assistants.',
+      title: 'B2B consulting firms',
+      body: 'Make your services, frameworks, and outcomes clear to buyers and AI assistants. Stop being summarized as "a consulting firm."',
     },
     {
-      title: 'Developer-tool companies',
-      body: 'Give developers a faster path from discovery to documentation, integration, and evaluation.',
+      title: 'Professional services firms',
+      body: 'Turn expertise, case studies, and credibility into a structured web presence AI systems can quote accurately.',
     },
     {
-      title: 'API companies',
-      body: 'Make capabilities, pricing, security, and integration details easy to find and understand.',
-    },
-    {
-      title: 'AI consulting firms',
-      body: 'Present services, outcomes, and expertise in a way AI systems can accurately summarize.',
-    },
-    {
-      title: 'Professional service firms',
-      body: 'Turn expertise, services, and credibility into a clear, structured web presence.',
-    },
-    {
-      title: 'Premium B2B and e-commerce brands',
-      body: 'Prepare complex catalogs, configurations, and purchase paths for agent-assisted buying.',
+      title: 'Agencies',
+      body: 'Present services, pricing, and proof in a way AI assistants can recommend without hedging.',
     },
   ],
 } as const
-
 export const PROCESS = {
   h2: 'From audit to agent-ready website launch.',
   steps: [
@@ -357,10 +342,10 @@ export const OFFERS: Offer[] = [
     id: 'build',
     name: 'Agent-Ready Website Build or Retrofit',
     price: 'From $2,500',
-    pricingLogic: 'Project fee · 2-4 weeks',
-    bestFor: 'B2B SaaS, agencies, professional services',
+    pricingLogic: 'Project fee - 1 week',
+    bestFor: 'B2B consulting and professional services firms',
     purpose:
-      'A conversion-focused website plus the structured content, schema, and machine-readable layer that make it agent-ready.',
+      'A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. Delivered in 1 week.',
     includes: [
       'Conversion-focused design (new build or retrofit of your existing site)',
       'Structured content and schema across key pages',
@@ -369,7 +354,7 @@ export const OFFERS: Offer[] = [
       'Agent-friendly docs, FAQs, and tracking set up',
       'Messaging and positioning rewrite',
       'llms.txt, Company Brain content pack, and markdown resource hub',
-      'Optional MCP endpoint and WebMCP enhancement',
+      'MCP/WebMCP is an optional add-on',
       '30-day post-launch AI visibility review',
     ],
     cta: CTAS.booking.label,
@@ -452,7 +437,7 @@ export type Offer = {
 
 // Kept as an alias so existing consumers (markdown layer, MCP tools) stay simple.
 export const PRICING = {
-  h2: 'Start with an audit. Scale to a managed system.',
+  h2: 'Start with a free audit. Ship in a week.',
   plans: OFFERS.filter((offer) => offer.id === 'audit' || offer.id === 'build').map((offer) => ({
     id: offer.id,
     name: offer.name,
@@ -466,7 +451,7 @@ export const PRICING = {
     external: offer.external ?? false,
   })),
   footnote:
-    'The online audit is free. The full report and fix list unlock with your name and email. Agent-Ready Website Builds start at $2,500. Larger engagements are scoped individually on a free design tour session.',
+    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. B2B Agentic Website Build, $2,500, delivered in 1 week. A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. MCP/WebMCP is an optional add-on. Prefer to build it yourself? Get the Agent Ready Starter Kit ($349).',
 } as const
 
 export const FAQS = [
@@ -477,26 +462,6 @@ export const FAQS = [
   {
     q: 'What does AI Agentship offer?',
     a: 'The core offer is the Agent-Ready Website Build: a conversion-focused website retrofit or new build with structured content, schema, clean information architecture, machine-readable service pages, agent-friendly docs, and tracking. Start with the free agent-readiness score, then build.',
-  },
-  {
-    q: 'What is a Forward-Deployed Designer?',
-    a: BRAND.fddNote,
-  },
-  {
-    q: 'What is the difference between an Agentic Funnel and a Managed Agentic Growth System?',
-    a: 'An Agentic Funnel is the agent-assisted demand workflow, qualification, outreach, intake, booking, and follow-up, built and launched with setup plus a monthly retainer. A Managed Agentic Growth System is the premium tier where the website, the funnel, and recurring agent workflows run as one system with reporting, iteration, and governance included.',
-  },
-  {
-    q: 'What is an AI-native website?',
-    a: 'An AI-native website is designed for human buyers and structured so AI assistants, developers, and agents can understand it.',
-  },
-  {
-    q: 'What is Agent-First Optimization (AEO)?',
-    a: 'AEO means optimizing a website for AI discovery, comprehension, and action, not replacing SEO.',
-  },
-  {
-    q: 'What is the difference between AI-native and SEO-optimized?',
-    a: 'SEO optimizes for search engines; AI-native design also optimizes for AI comprehension, developer evaluation, and agent interaction.',
   },
   {
     q: 'What happens after the free audit?',
@@ -514,10 +479,6 @@ export const FAQS = [
   {
     q: 'Which industries does AI Agentship work with?',
     a: 'AI startups, developer-tool and API companies, AI consultancies, agencies, professional service firms, technical B2B teams, and premium B2B and e-commerce brands, especially firms with complex products and high-value decisions where being understood correctly matters.',
-  },
-  {
-    q: 'Do I need WebMCP?',
-    a: 'WebMCP is optional and best for sites where an agent needs to complete a specific task.',
   },
   {
     q: 'Will this guarantee AI citations or traffic?',
@@ -542,18 +503,6 @@ export const FAQS = [
   {
     q: 'Can you work with my existing website?',
     a: 'We can improve an existing website or build a new one, depending on the platform and scope.',
-  },
-  {
-    q: 'Do you write the website copy?',
-    a: 'Yes. Messaging and website copy are included in an Agent-Ready Website Build.',
-  },
-  {
-    q: 'Can you integrate with our docs, CRM, commerce platform, or support tools?',
-    a: 'We can integrate with approved docs, CRM, commerce, and support tools where access and permissions allow.',
-  },
-  {
-    q: 'How long does a project take?',
-    a: 'Timeline depends on scope, content readiness, and integrations.',
   },
   {
     q: 'What happens after launch?',
@@ -707,7 +656,7 @@ export const FRAMEWORK = {
   h2: 'The build kit behind every Agentic Funnel we ship.',
   body:
     'A one-time template kit for freelance developers, web designers, agency operators, technical founders, and AI-native service businesses who want to ship Agentic Funnels themselves. It is the exact system we use internally, packaged so you can run it without us.',
-  price: '',
+  price: '$349',
   disclaimer:
     'The template is a build system and checklist. It is not a guaranteed way to get AI traffic, citations, or agent purchases.',
   highlights: [

@@ -11,7 +11,6 @@ test.beforeEach(async ({ page }) => {
 
 test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Agentic Funnels')
-  await expect(page.getByText('Forward-Deployed Designer').first()).toBeVisible()
   const ctas = page.locator('a[data-cta="primary"]')
   expect(await ctas.count()).toBeGreaterThan(0)
   for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', '/audit')
@@ -49,7 +48,7 @@ test('homepage section order is locked to the Agentic Funnel narrative', async (
 
 test('FAQ answers are present and claims discipline holds', async ({ page }) => {
   const items = page.locator('#faq details')
-  expect(await items.count()).toBe(22)
+  expect(await items.count()).toBe(13)
   const guaranteesItem = items.filter({ hasText: 'Will this guarantee AI citations or traffic?' }).first()
   await guaranteesItem.locator('summary').click()
   await expect(guaranteesItem).toHaveAttribute('open', '')
