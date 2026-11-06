@@ -65,7 +65,7 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
             <label htmlFor="audit-url" className="block text-sm font-semibold">
               {AUDIT_SECTION.inputLabel}
             </label>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
                 id="audit-url"
                 type="text"
@@ -74,9 +74,9 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
                 onChange={(event) => setUrl(event.target.value)}
                 placeholder={AUDIT_SECTION.placeholder}
                 required
-                className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px]"
+                className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
               />
-              <button type="submit" disabled={state === 'running'} className="glass-button glass-button--primary whitespace-nowrap">
+              <button type="submit" disabled={state === 'running'} className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
                 {state === 'running' ? 'Auditing…' : AUDIT_SECTION.button}
               </button>
             </div>

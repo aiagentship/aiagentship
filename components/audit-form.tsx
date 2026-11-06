@@ -39,7 +39,7 @@ export function AuditForm({ variant = 'section', id = 'audit-form' }: Props) {
       <label htmlFor={`${id}-url`} className="block text-sm font-semibold">
         {AUDIT_SECTION.inputLabel}
       </label>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
           id={`${id}-url`}
           type="text"
@@ -47,10 +47,10 @@ export function AuditForm({ variant = 'section', id = 'audit-form' }: Props) {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder={AUDIT_SECTION.placeholder}
-          className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px]"
+          className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
           required
         />
-        <button type="submit" className="glass-button glass-button--primary whitespace-nowrap">
+        <button type="submit" className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
           {AUDIT_SECTION.button}
         </button>
       </div>
