@@ -4,10 +4,10 @@ import { useEffect } from 'react'
 
 export function JotformAgent() {
   useEffect(() => {
-    const existing = document.querySelector("script[src='https://cdn.jotfor.ms/s/umd/3ca8852cd79/for-form-embed-handler.js']")
+    const existing = document.querySelector("script[src='https://cdn.jotfor.ms/s/umd/fdc54ebd57f/for-form-embed-handler.js']")
     if (!existing) {
       const s = document.createElement('script')
-      s.src = 'https://cdn.jotfor.ms/s/umd/3ca8852cd79/for-form-embed-handler.js'
+      s.src = 'https://cdn.jotfor.ms/s/umd/fdc54ebd57f/for-form-embed-handler.js'
       s.async = true
       document.body.appendChild(s)
     }
@@ -23,11 +23,11 @@ export function JotformAgent() {
   }, [])
 
   return (
-    <div className="glass-panel p-6">
+    <div className="glass-panel p-5 sm:p-6">
       <h3 className="text-lg font-semibold">Talk to our AI agent</h3>
       <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
         Ask anything about AI Agentship, agent-ready websites, or your own site. The agent answers from our approved
-        knowledge base and can hand off to a human when needed.
+        knowledge base and can hand off to a human or book a design tour session for you.
       </p>
       <div className="mt-6 flex justify-center">
         <iframe
@@ -35,10 +35,11 @@ export function JotformAgent() {
           title="Rajiv Bhusal: Agentic Web Consultant"
           allowTransparency={true}
           allow="geolocation; microphone; camera; fullscreen"
-          src="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074/voice?embedMode=iframe&autofocus=1&background=0&shadow=1"
+          src="https://agent.jotform.com/019e120506a47a1491cf35b365634d500074?embedMode=iframe&autofocus=1&background=0&shadow=1"
           frameBorder={0}
           scrolling="no"
-          style={{ maxWidth: '100%', height: 450, border: 'none', width: '50%' }}
+          className="w-full sm:w-1/2 h-[400px] sm:h-[450px] max-w-full"
+          style={{ border: 'none' }}
         />
       </div>
     </div>
