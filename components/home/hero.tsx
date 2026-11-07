@@ -24,7 +24,7 @@ export function Hero() {
             </div>
 
             <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
-              <form action="/audit" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <form action="/ai-native-org-audit" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label htmlFor="hero-audit-url" className="sr-only">
                   {AUDIT_SECTION.inputLabel}
                 </label>

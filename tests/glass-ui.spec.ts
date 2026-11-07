@@ -13,7 +13,7 @@ test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Agentic Funnels')
   const ctas = page.locator('a[data-cta="primary"]')
   expect(await ctas.count()).toBeGreaterThan(0)
-  for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', '/audit')
+  for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', '/ai-native-org-audit')
   // Inline audit form
   await expect(page.locator('#hero-audit-url')).toHaveAttribute('placeholder', 'yourcompany.com')
   await expect(page.getByRole('button', { name: 'Audit my website' })).toBeVisible()
@@ -35,27 +35,26 @@ test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo
   await page.locator('#pricing').screenshot({ path: testInfo.outputPath('pricing.png'), animations: 'disabled' })
 })
 
-test('homepage section order is locked to the Agentic Funnel narrative', async ({ page }) => {
-  const ids = await page.locator('main > section[id]').evaluateAll(nodes => nodes.map(node => node.id))
-  const expected = ['problem', 'solution', 'before-after', 'included', 'who', 'how-it-works', 'demo', 'audit', 'pricing', 'faq', 'contact']
-  let cursor = -1
-  for (const id of expected) {
-    const index = ids.indexOf(id)
-    expect(index, `section #${id}`).toBeGreaterThan(cursor)
-    cursor = index
-  }
+test('homepage renders the new positioning sections', async ({ page }) => {
+  await expect(page.getByText('See what your AI-native organization would look like.')).toBeVisible()
+  await expect(page.getByText('What you get')).toBeVisible()
+  await expect(page.getByText('How it works')).toBeVisible()
+  await expect(page.getByText('Why a company brain')).toBeVisible()
+  await expect(page.getByText('What we build')).toBeVisible()
+  await expect(page.getByText('Start free')).toBeVisible()
 })
 
 test('FAQ answers are present and claims discipline holds', async ({ page }) => {
   const items = page.locator('#faq details')
-  expect(await items.count()).toBe(13)
+  expect(await items.count()).toBe(5)
   const guaranteesItem = items.filter({ hasText: 'Will this guarantee AI citations or traffic?' }).first()
   await guaranteesItem.locator('summary').click()
   await expect(guaranteesItem).toHaveAttribute('open', '')
   await expect(guaranteesItem.getByText('We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.')).toBeVisible()
 })
 
-test('Jotform AI agent widget is embedded in the demo section', async ({ page }) => {
+test('Jotform AI agent widget is embedded on the services page', async ({ page }) => {
+  await page.goto('/services')
   const iframe = page.locator("iframe[id='JotFormIFrame-019e120506a47a1491cf35b365634d500074']")
   await expect(iframe).toBeAttached()
   await expect(iframe).toHaveAttribute('src', /agent\.jotform\.com/)

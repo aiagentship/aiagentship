@@ -33,10 +33,10 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
 test('markdown layer serves semantic content with canonical parity', async ({ page }) => {
   const markdown = await page.request.get('/services.md')
   expect(markdown.headers()['content-type']).toContain('text/markdown')
-  expect(await markdown.text()).toContain('Tier 1')
+  expect(await markdown.text()).toContain('AI-Native Company Brain')
   const negotiated = await page.request.get('/faq', { headers: { Accept: 'text/markdown' } })
   expect(negotiated.headers()['content-type']).toContain('text/markdown')
-  expect(await negotiated.text()).toContain('What is an Agentic Funnel?')
+  expect(await negotiated.text()).toContain('What do I get from the AI-Native Org Audit?')
   await page.goto('/faq')
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.aiagentship.com/faq')
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /opengraph-image/)

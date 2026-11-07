@@ -17,14 +17,14 @@ export const BRAND = {
   subheadline:
     'AI Agentship designs premium websites that convert human buyers and give AI assistants, developers, and agents the structured context they need to understand, evaluate, and act on your business.',
   corePromise: 'Make your business easy for humans to buy from and AI agents to understand.',
-  heroEyebrow: 'Agent-Ready Websites · Agentic Funnels',
+  heroEyebrow: 'Agent-Ready Websites Ã‚Â· Agentic Funnels',
   fddNote:
-    'Forward-Deployed Designers are independent practitioners who embed with client teams to set up systems inside the client’s environment, a role emerging from the forward-deployed engineer model. AI Agentship publishes the methods and frameworks they can learn from, and may hire Forward-Deployed Designers for client engagements.',
+    'Forward-Deployed Designers are independent practitioners who embed with client teams to set up systems inside the clientÃ¢â‚¬â„¢s environment, a role emerging from the forward-deployed engineer model. AI Agentship publishes the methods and frameworks they can learn from, and may hire Forward-Deployed Designers for client engagements.',
   proofLine:
     'Built for AI startups, developer-tool companies, agencies, consultancies, and premium B2B and e-commerce brands preparing for agent-first discovery.',
   metaDescription:
     'AI Agentship builds agent-ready websites, Agentic Funnels, and managed agentic growth systems for AI startups, developer-tool companies, agencies, consultancies, and premium B2B and e-commerce brands. Start with an Agent-Ready Website Audit and prepare your site for humans, AI assistants, developers, and agents.',
-  category: 'Agent-Ready Websites · Agentic Funnels · Agent-First Optimization (AEO)',
+  category: 'Agent-Ready Websites Ã‚Â· Agentic Funnels Ã‚Â· Agent-First Optimization (AEO)',
   positioningNote:
     'AI Agentship builds agent-ready websites and Agentic Funnels for the agentic era: premium sites that convert human buyers while making your company understandable, discoverable, and actionable for AI assistants, developers, and autonomous agents. Start with the free Agent-Ready Website Audit; the core build is the Agent-Ready Website Build.',
 } as const
@@ -41,7 +41,7 @@ export const THREE_AUDIENCES = [
   {
     id: 'humans',
     label: 'Human decision-makers',
-    layer: 'Layer 1 · Human web',
+    layer: 'Layer 1 Ã‚Â· Human web',
     summary: 'High-converting, clean, fast visual design.',
     detail:
       'Premium visual design, clear positioning, and conversion paths that make your value obvious to the people who sign the contract.',
@@ -49,7 +49,7 @@ export const THREE_AUDIENCES = [
   {
     id: 'assistants',
     label: 'AI assistants',
-    layer: 'Layer 2 · AI context',
+    layer: 'Layer 2 Ã‚Â· AI context',
     summary: 'Clear semantic structure and machine-readable context.',
     detail:
       'llms.txt, structured pages, semantic HTML, schema markup, and markdown-friendly resources that help AI systems understand your company correctly.',
@@ -57,7 +57,7 @@ export const THREE_AUDIENCES = [
   {
     id: 'agents',
     label: 'Agentic workflows',
-    layer: 'Layer 3 · Agent tools',
+    layer: 'Layer 3 Ã‚Â· Agent tools',
     summary: 'Optional tool access for compatible agents.',
     detail:
       'Server-side or client-side MCP gateways and optional WebMCP tools that let compatible coding assistants and agents retrieve approved information and complete limited pre-authorized actions.',
@@ -70,7 +70,7 @@ export const BOOKING_URL = 'https://calendly.com/chat-aiagentship/30min'
 export const KIT_URL = 'https://whop.com/ai-agentship-com/agent-ready-kit/'
 
 export const CTAS = {
-  primary: { label: 'Get an Agent-Ready Audit', url: '/audit' },
+  primary: { label: 'Get my AI-Native Org Audit', url: '/ai-native-org-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#agent-ready-build' },
@@ -78,7 +78,7 @@ export const CTAS = {
   kit: { label: 'Get Free Agent Ready Kit', url: KIT_URL },
 } as const
 
-// ─── HOMEPAGE SECTIONS ────────────────────────────────────────────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ HOMEPAGE SECTIONS Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export const PROBLEM = {
   eyebrow: 'The problem',
@@ -322,7 +322,7 @@ export const OFFERS: Offer[] = [
     id: 'audit',
     name: 'Agent-Ready Website Audit',
     price: 'Free online score',
-    pricingLogic: 'Free · results in ~30 seconds',
+    pricingLogic: 'Free Ã‚Â· results in ~30 seconds',
     bestFor: 'Companies unsure where to start',
     purpose:
       'Find out whether your website works for humans, AI assistants, developers, and agents, and exactly what to fix first.',
@@ -365,7 +365,7 @@ export const OFFERS: Offer[] = [
     id: 'full-build',
     name: 'Full Agentic Funnel Build',
     price: '$15,000-25,000',
-    pricingLogic: 'Project fee · multi-page',
+    pricingLogic: 'Project fee Ã‚Â· multi-page',
     bestFor: 'Multi-page sites needing depth and agent integration',
     purpose:
       'The complete build: a multi-page agent-ready website with the Company Brain pack and MCP integration, scoped end to end.',
@@ -436,6 +436,17 @@ export type Offer = {
 }
 
 // Kept as an alias so existing consumers (markdown layer, MCP tools) stay simple.
+export const ORG_AUDIT_SECTION = {
+  eyebrow: 'Free AI-Native Org Audit',
+  h2: 'See what your AI-native organization would look like.',
+  body: 'Enter your website. We read your public pages and send you a plan for the company brain and agent workforce your business needs, and where to start.',
+  inputLabel: 'Enter your website URL',
+  placeholder: 'yourcompany.com',
+  button: 'Get my AI-Native Org Audit',
+  heroMicrocopy: 'Free. Results by email. No signup required.',
+  microcopy: 'Free. We read your public pages and email you a blueprint. No signup required.',
+} as const
+
 export const PRICING = {
   h2: 'Start with a free audit. Ship in a week.',
   plans: OFFERS.filter((offer) => offer.id === 'audit' || offer.id === 'build').map((offer) => ({
@@ -456,57 +467,24 @@ export const PRICING = {
 
 export const FAQS = [
   {
-    q: 'What is an Agentic Funnel?',
-    a: 'An Agentic Funnel is a demand system designed for the agentic era: an agent-ready website converts human buyers while agents assist lead qualification, research-enriched outreach, intake, booking, and follow-up, with humans approving every sensitive action.',
+    q: 'What do I get from the AI-Native Org Audit?',
+    a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need about your business, 5-8 recommended agents with their jobs and review steps, and a clear start-here recommendation. Delivered by email.',
   },
   {
-    q: 'What does AI Agentship offer?',
-    a: 'The core offer is the Agent-Ready Website Build: a conversion-focused website retrofit or new build with structured content, schema, clean information architecture, machine-readable service pages, agent-friendly docs, and tracking. Start with the free agent-readiness score, then build.',
+    q: 'Is it free?',
+    a: 'Yes. The AI-Native Org Audit is free. We read your public pages and email you a blueprint. No signup required.',
   },
   {
-    q: 'What happens after the free audit?',
-    a: 'The score and category breakdown are free on the results page. Add your name and email to unlock the full check-by-check report, every fix with copy-ready code, and prioritized tips, and we email you a copy with a shareable report link.',
+    q: 'What do you read from my site?',
+    a: 'Only what is already public: your homepage, services, about, pricing, and FAQ pages. We do not access anything behind a login.',
   },
   {
-    q: 'How do I book a design tour session?',
-    a: 'Book a free 30-minute design tour session at https://calendly.com/chat-aiagentship/30min. We review your audit results, confirm which engagement fits, and send a written scope with pricing, no obligation.',
-  },
-
-  {
-    q: 'How do AI assistants find and understand my website?',
-    a: 'AI systems discover pages through crawlers allowed in robots.txt (GPTBot, ClaudeBot, Google-Extended, PerplexityBot), sitemaps, and linked resources, then understand them through titles, headings, schema markup, clear copy, and machine-readable files like llms.txt. The free audit checks all of it and shows what to fix first.',
+    q: 'Do you guarantee results?',
+    a: 'No. Audits and blueprints are guidance, not guaranteed outcomes. We do not guarantee revenue, traffic, AI citations, or ROI.',
   },
   {
-    q: 'Which industries does AI Agentship work with?',
-    a: 'AI startups, developer-tool and API companies, AI consultancies, agencies, professional service firms, technical B2B teams, and premium B2B and e-commerce brands, especially firms with complex products and high-value decisions where being understood correctly matters.',
-  },
-  {
-    q: 'Will this guarantee AI citations or traffic?',
-    a: 'We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.',
-  },
-  {
-    q: 'What is llms.txt?',
-    a: 'llms.txt is a markdown file that helps AI systems discover and understand important pages on a website.',
-  },
-  {
-    q: 'What is MCP?',
-    a: 'MCP is a protocol that lets AI models connect to external tools and data.',
-  },
-  {
-    q: 'What is WebMCP?',
-    a: 'WebMCP is an experimental browser standard that lets websites expose structured tools to compatible AI agents.',
-  },
-  {
-    q: 'Can agents buy from my website?',
-    a: 'Agents may be able to retrieve information or complete limited actions, but high-risk actions such as payments require explicit human approval, authentication, and scoped permissions.',
-  },
-  {
-    q: 'Can you work with my existing website?',
-    a: 'We can improve an existing website or build a new one, depending on the platform and scope.',
-  },
-  {
-    q: 'What happens after launch?',
-    a: 'After launch, we review AI comprehension, monitor issues, and recommend improvements.',
+    q: 'How long does the build take?',
+    a: 'The AI-Native Company Brain is delivered in about two weeks, including a training session and an update process.',
   },
 ] as const
 
@@ -516,11 +494,12 @@ export const FINAL_CTA = {
     "Start with an Agent-Ready Audit. We'll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
 } as const
 
-// ─── NAVIGATION ───────────────────────────────────────────────────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ NAVIGATION Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export const NAV_LINKS = [
   { label: 'Services', url: '/services' },
-  { label: 'Audit', url: '/audit' },
+  { label: 'Org Audit', url: '/ai-native-org-audit' },
+  { label: 'Site Audit', url: '/audit' },
   { label: 'Pricing', url: '/pricing' },
   { label: 'Guides', url: '/guides' },
   { label: 'Framework', url: '/framework' },
@@ -529,7 +508,7 @@ export const NAV_LINKS = [
   { label: 'Agents', url: '/agents' },
 ] as const
 
-// ─── TRUST & GUARDRAILS (claims discipline) ───────────────────────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ TRUST & GUARDRAILS (claims discipline) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export const GUARDRAILS = {
   neverClaim: [
@@ -546,61 +525,35 @@ export const GUARDRAILS = {
     'Humans stay in control of high-risk actions. Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions.',
 } as const
 
-// ─── SERVICES PAGE CONTENT ────────────────────────────────────────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ SERVICES PAGE CONTENT Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export const SERVICES = {
-  h2: 'The Core Standard: The 3-Tier Agentic Architecture',
-  body:
-    'Every engagement ships the same three layers. They are not add-ons or experiments, they are the standard. A great site first, machine-readable context second, executable agent tools third, with humans in control of every sensitive step.',
+  h2: 'What we build',
+  body: 'The AI-Native Company Brain: a structured, maintained knowledge layer of your company plus an agent doing one real job with it.',
   items: [
     {
-      slug: 'semantic-layer',
-      title: 'Tier 1: Semantic Layer & Context Infrastructure',
-      price: 'Included in every build',
-      summary:
-        'llms.txt, schema markup, and markdown resource hubs that eliminate hallucinations and make your company quotable by AI assistants.',
-      body:
-        'We publish the machine-readable layer that AI systems actually read: a curated llms.txt index, complete schema (Organization, Service, FAQ, Article), semantic HTML, and markdown mirrors of your key pages. The result is consistent positioning across humans and assistants, with no guessing and no hedging.',
-      cta: CTAS.auditRun.label,
-      ctaUrl: CTAS.auditRun.url,
-    },
-    {
-      slug: 'mcp-integration',
-      title: 'Tier 2: Server-Side MCP Tool Integration',
-      price: 'Included in full builds',
-      summary:
-        'Production-grade, read-only MCP endpoints that securely expose documentation, pricing matrices, and case studies to external developer setups.',
-      body:
-        'A server-side MCP endpoint (JSON-RPC 2.0) exposing get_services, get_pricing, get_faq_answer, check_audit_availability, and get_company_overview, scoped to read-only data with permission boundaries and a kill switch. Compatible agents retrieve approved facts instead of scraping stale pages.',
+      slug: 'ai-native-company-brain',
+      title: 'AI-Native Company Brain',
+      price: '\,500 one time',
+      summary: 'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus one connected agent and a training session.',
+      body: 'We organize your company knowledge once so agents can work from it: services, past work, processes, voice, and pricing. Includes one connected agent doing a real job, a training session, and an update process. Optional monthly support after delivery.',
       cta: CTAS.booking.label,
       ctaUrl: CTAS.booking.url,
       external: true,
     },
     {
-      slug: 'webmcp-action-layer',
-      title: 'Tier 3: WebMCP Active Action Layer',
-      price: 'Standard deliverable',
-      summary:
-        'Client-side browser WebMCP tools that turn the website into an executable software interface: check availability, submit intake, and initiate authorized bookings under strict human-in-the-loop control.',
-      body:
-        'WebMCP tools register on document.modelContext in compatible browsers and let agents pre-fill forms, open the audit flow, and initiate a Calendly booking, with explicit human approval before anything is submitted, paid, or sent. Core site functionality never depends on WebMCP, so the page works fully without it.',
+      slug: 'agent-ready-website',
+      title: 'Agent-Ready Website',
+      price: 'From \,500',
+      summary: 'A conversion-focused site with structured content, schema, llms.txt and the Company Brain content pack. MCP/WebMCP is an optional add-on.',
+      body: 'A conversion-focused website plus the structured content, schema, and machine-readable layer that make it agent-ready. Delivered in 1 week. MCP/WebMCP is an optional add-on.',
       cta: CTAS.booking.label,
       ctaUrl: CTAS.booking.url,
       external: true,
-    },
-    {
-      slug: 'agent-ready-audit',
-      title: 'Agent-Ready Website Audit',
-      price: 'Free',
-      summary:
-        'An agent-readiness score across Discovery, Data Quality, and Actionability, with a prioritized fix list and copy-ready code.',
-      body:
-        'The free audit scores your site and hands you a prioritized fix list with copy-ready code examples for robots.txt, llms.txt, schema, and more. The full check-by-check report and tips unlock with your name and email.',
-      cta: CTAS.auditRun.label,
-      ctaUrl: CTAS.auditRun.url,
     },
   ],
 } as const
+
 export const ABOUT = {
   h2: 'Agent-ready websites and Agentic Funnels, shipped properly.',
   body:
@@ -630,7 +583,7 @@ export const ABOUT = {
   ],
 } as const
 
-// ─── CONTACT ──────────────────────────────────────────────────────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ CONTACT Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export const CONTACT = {
   h2: 'Book a call, or start with the audit.',
@@ -649,7 +602,7 @@ export const CONTACT = {
   ],
 } as const
 
-// ─── FRAMEWORK TEMPLATE (Part 4) ──────────────────────────────────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ FRAMEWORK TEMPLATE (Part 4) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export const FRAMEWORK = {
   eyebrow: 'Agentic Funnel Framework',
@@ -722,7 +675,7 @@ export const FRAMEWORK = {
   ],
 } as const
 
-// ─── COMPANY BRAIN (approved knowledge base for Ask AI + MCP) ─────────
+// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ COMPANY BRAIN (approved knowledge base for Ask AI + MCP) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 export type KnowledgeEntry = {
   id: string

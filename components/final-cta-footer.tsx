@@ -7,6 +7,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Pricing', href: '/pricing' },
     { label: 'Agentic Funnel Framework', href: '/framework' },
     { label: 'Free Agent-Ready Website Audit', href: '/audit' },
+    { label: 'Agent Ready Starter Kit', href: 'https://whop.com/ai-agentship-com/agent-ready-kit/' },
   ],
   Explore: [
     { label: 'Guides', href: '/guides' },

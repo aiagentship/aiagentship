@@ -4,10 +4,11 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { AuditReport } from '@/lib/audit/types'
 import { AuditResults } from '@/components/audit/results'
-import { AUDIT_SECTION, CTAS } from '@/lib/offer'
+import { AUDIT_SECTION, ORG_AUDIT_SECTION, CTAS } from '@/lib/offer'
 import Link from 'next/link'
 
-function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
+type AuditSectionType = { eyebrow: string; h2: string; body: string; inputLabel: string; placeholder: string; button: string; heroMicrocopy?: string; microcopy: string }
+function AuditPageInner({ autoUrl, section = AUDIT_SECTION, apiUrl = '/api/audit' }: { autoUrl?: string; section?: AuditSectionType; apiUrl?: string }) {
   const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
   const [state, setState] = useState<'idle' | 'running' | 'done' | 'error'>('idle')
@@ -20,7 +21,7 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
     setState('running')
     setError('')
     try {
-      const response = await fetch('/api/audit', {
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: normalized }),
@@ -49,9 +50,9 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
   return (
     <>
       <header className="page-hero !px-0 !pt-0 text-center">
-        <span className="section-eyebrow">{AUDIT_SECTION.eyebrow}</span>
-        <h1 className="mx-auto mt-3 max-w-3xl">{AUDIT_SECTION.h2}</h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">{AUDIT_SECTION.body}</p>
+        <span className="section-eyebrow">{section.eyebrow}</span>
+        <h1 className="mx-auto mt-3 max-w-3xl">{section.h2}</h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">{section.body}</p>
       </header>
 
       <section className="!py-8">
@@ -63,7 +64,7 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
             }}
           >
             <label htmlFor="audit-url" className="block text-sm font-semibold">
-              {AUDIT_SECTION.inputLabel}
+              {section.inputLabel}
             </label>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
@@ -72,15 +73,15 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
                 inputMode="url"
                 value={url}
                 onChange={(event) => setUrl(event.target.value)}
-                placeholder={AUDIT_SECTION.placeholder}
+                placeholder={section.placeholder}
                 required
                 className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
               />
               <button type="submit" disabled={state === 'running'} className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
-                {state === 'running' ? 'Auditing…' : AUDIT_SECTION.button}
+                {state === 'running' ? 'Auditing…' : section.button}
               </button>
             </div>
-            <p className="mt-3 text-[13px] text-text-dim">{AUDIT_SECTION.microcopy}</p>
+            <p className="mt-3 text-[13px] text-text-dim">{section.microcopy}</p>
           </form>
 
           {state === 'running' && (
@@ -151,10 +152,10 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
   )
 }
 
-export function AuditClient({ autoUrl }: { autoUrl?: string }) {
+export function AuditClient({ autoUrl, section, apiUrl }: { autoUrl?: string; section?: AuditSectionType; apiUrl?: string }) {
   return (
     <Suspense fallback={<div className="page-hero">Loading audit...</div>}>
-      <AuditPageInner autoUrl={autoUrl} />
+      <AuditPageInner autoUrl={autoUrl} section={section} apiUrl={apiUrl} />
     </Suspense>
   )
 }

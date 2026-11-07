@@ -1,0 +1,241 @@
+import Link from 'next/link'
+import { BRAND, CTAS, ORG_AUDIT_SECTION } from '@/lib/offer'
+import { JotformAgent } from '@/components/jotform-agent'
+
+export function HomepageOrg() {
+  return (
+    <main id="main-content" tabIndex={-1}>
+      {/* 1. Hero */}
+      <section className="hero-section">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="max-w-3xl">
+            <span className="layer-tag">
+              <span className="layer-dot" />
+              AI-Native Company Brains
+            </span>
+            <h1 className="hero-title mt-6">{BRAND.headline}</h1>
+            <p className="mt-7 max-w-xl text-lg text-muted-foreground">{BRAND.subheadline}</p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
+                {CTAS.primary.label}
+              </Link>
+              <Link href="/audit" className="glass-button">
+                Or check how AI reads your website: Agent-Ready Audit
+              </Link>
+            </div>
+
+            <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
+              <form action="/ai-native-org-audit" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <label htmlFor="hero-audit-url" className="sr-only">
+                  {ORG_AUDIT_SECTION.inputLabel}
+                </label>
+                <input
+                  id="hero-audit-url"
+                  name="url"
+                  type="text"
+                  inputMode="url"
+                  required
+                  placeholder={ORG_AUDIT_SECTION.placeholder}
+                  className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
+                />
+                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
+                  {ORG_AUDIT_SECTION.button}
+                </button>
+              </form>
+              <p className="mt-3 text-[13px] text-text-dim">{ORG_AUDIT_SECTION.heroMicrocopy}</p>
+            </div>
+
+            <p className="mt-7 max-w-xl text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. What you get */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">What you get</span>
+            <h2>Three deliverables from your AI-Native Org Audit.</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: 'Company Brain map',
+                body: 'The knowledge AI agents would need about your business, and what is missing. Services, past work, processes, voice, pricing.',
+              },
+              {
+                title: 'Agent workforce',
+                body: '5-8 recommended agents with their jobs and review steps. Each one does a real job with the brain.',
+              },
+              {
+                title: 'Start-here plan',
+                body: 'The first agent to build and the minimum brain it needs. A clear sequence, not a 40-page deck.',
+              },
+            ].map((card) => (
+              <div key={card.title} className="glass-panel p-7">
+                <h3 className="text-lg font-semibold">{card.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. How it works */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">How it works</span>
+            <h2>Three steps. No call required.</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { n: '01', title: 'Enter your domain', body: 'Paste your website URL. That is all we need to start.' },
+              { n: '02', title: 'We read your public pages', body: 'We read what is already public and map the knowledge your agents would need.' },
+              { n: '03', title: 'You receive your blueprint by email', body: 'A plan for your company brain and agent workforce, with a clear start-here recommendation.' },
+            ].map((step) => (
+              <div key={step.n} className="glass-panel p-7">
+                <span className="process-num mb-4" aria-hidden="true">
+                  {step.n}
+                </span>
+                <h3 className="text-lg font-semibold">{step.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Why a company brain */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-3xl">
+          <div className="section-head">
+            <span className="section-eyebrow">Why a company brain</span>
+            <h2>Your knowledge is scattered. AI gives generic answers.</h2>
+          </div>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            Your services, past work, processes, pricing, and voice live in decks, PDFs, and people's heads. So AI tools
+            answer generically, agents cannot act, and every new hire relearns from scratch. Organize it once and agents
+            can work from it.
+          </p>
+        </div>
+      </section>
+
+      {/* 5. What we build */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">What we build</span>
+            <h2>AI-Native Company Brain</h2>
+            <p className="mt-4 text-lg text-muted-foreground">$2,500 one time</p>
+          </div>
+          <div className="mt-8 glass-panel p-8">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                'Structured knowledge base of your company',
+                'One connected agent doing a real job',
+                'Training session for your team',
+                'Update process so the brain stays current',
+                'Optional monthly support after delivery',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-muted-foreground">
+                  <span aria-hidden="true" style={{ color: 'var(--success)', marginTop: 2 }}>✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+                Book a call
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Start free */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">Start free</span>
+            <h2>Two free audits. Pick one.</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="glass-panel p-7">
+              <h3 className="text-lg font-semibold">AI-Native Org Audit</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                A plan for the company brain and agent workforce your business needs.
+              </p>
+              <Link href="/ai-native-org-audit" className="glass-button glass-button--primary mt-5 w-full sm:w-auto">
+                Get my AI-Native Org Audit
+              </Link>
+            </div>
+            <div className="glass-panel p-7">
+              <h3 className="text-lg font-semibold">Agent-Ready Audit</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                See how AI assistants read your website and what to fix first.
+              </p>
+              <Link href="/audit" className="glass-button mt-5 w-full sm:w-auto">
+                Run Agent-Ready Audit
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-3xl">
+          <div className="section-head">
+            <span className="section-eyebrow">FAQ</span>
+            <h2>Questions, answered.</h2>
+          </div>
+          <div className="mt-8 space-y-3">
+            {[
+              { q: 'What do I get?', a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need, 5-8 recommended agents with their jobs, and a clear start-here recommendation. Delivered by email.' },
+              { q: 'Is it free?', a: 'Yes. The AI-Native Org Audit is free. We read your public pages and email you a blueprint. No signup required.' },
+              { q: 'What do you read from my site?', a: 'Only what is already public: your homepage, services, about, pricing, and FAQ pages. We do not access anything behind a login.' },
+              { q: 'Do you guarantee results?', a: 'No. Audits and blueprints are guidance, not guaranteed outcomes. We do not guarantee revenue, traffic, AI citations, or ROI.' },
+              { q: 'How long does the build take?', a: 'The AI-Native Company Brain is delivered in about two weeks, including a training session and an update process.' },
+            ].map((faq) => (
+              <details key={faq.q} className="glass-faq-item">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
+                  <span className="font-semibold">{faq.q}</span>
+                  <span aria-hidden="true" className="text-text-dim">+</span>
+                </summary>
+                <div className="px-5 pb-5 text-[14.5px] leading-relaxed text-muted-foreground">{faq.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Footer CTA with Whop link */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2>Ready to build your company brain?</h2>
+          <p className="mt-4 text-muted-foreground">Start with a free AI-Native Org Audit. Or talk to us.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">
+              Get my AI-Native Org Audit
+            </Link>
+            <Link href="/services" className="glass-button">
+              Book a call
+            </Link>
+          </div>
+          <p className="mt-6 text-[12.5px] text-text-dim">
+            Prefer to build it yourself?{' '}
+            <a href="https://whop.com/ai-agentship-com/agent-ready-kit/" className="underline" target="_blank" rel="noopener noreferrer">
+              Get the Agent Ready Starter Kit
+            </a>
+            .
+          </p>
+          <p className="mt-4 text-[12px] text-text-dim">
+            Audits and blueprints are guidance, not guaranteed outcomes.
+          </p>
+        </div>
+      </section>
+    </main>
+  )
+}
