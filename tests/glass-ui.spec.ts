@@ -10,13 +10,13 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo) => {
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Agentic Funnels')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('See what your AI-native organization')
   const ctas = page.locator('a[data-cta="primary"]')
   expect(await ctas.count()).toBeGreaterThan(0)
   for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', '/ai-native-org-audit')
   // Inline audit form
   await expect(page.locator('#hero-audit-url')).toHaveAttribute('placeholder', 'yourcompany.com')
-  await expect(page.getByRole('button', { name: 'Audit my website' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Get my AI-Native Org Audit' })).toBeVisible()
   // Three-layer interface motif
   await expect(page.getByText('Layer 1 · Human web')).toBeVisible()
   await expect(page.getByText('Layer 2 · AI context')).toBeVisible()
@@ -38,7 +38,7 @@ test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo
 test('homepage renders the new positioning sections', async ({ page }) => {
   await expect(page.getByText('See what your AI-native organization would look like.')).toBeVisible()
   await expect(page.getByText('What you get')).toBeVisible()
-  await expect(page.getByText('How it works')).toBeVisible()
+  await expect(page.getByText('How it works').first()).toBeVisible()
   await expect(page.getByText('Why a company brain')).toBeVisible()
   await expect(page.getByText('What we build')).toBeVisible()
   await expect(page.getByText('Start free')).toBeVisible()
@@ -47,10 +47,10 @@ test('homepage renders the new positioning sections', async ({ page }) => {
 test('FAQ answers are present and claims discipline holds', async ({ page }) => {
   const items = page.locator('#faq details')
   expect(await items.count()).toBe(5)
-  const guaranteesItem = items.filter({ hasText: 'Will this guarantee AI citations or traffic?' }).first()
+  const guaranteesItem = items.filter({ hasText: 'Do you guarantee results?' }).first()
   await guaranteesItem.locator('summary').click()
   await expect(guaranteesItem).toHaveAttribute('open', '')
-  await expect(guaranteesItem.getByText('We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.')).toBeVisible()
+  await expect(guaranteesItem.getByText('Audits and blueprints are guidance, not guaranteed outcomes.')).toBeVisible()
 })
 
 test('Jotform AI agent widget is embedded on the services page', async ({ page }) => {
@@ -61,6 +61,7 @@ test('Jotform AI agent widget is embedded on the services page', async ({ page }
 })
 
 test('WebMCP is labeled as an agentic web standard and degrades gracefully', async ({ page }) => {
+  await page.goto('/agents')
   await expect(page.getByText('Agentic Web Standard').first()).toBeVisible()
   // Registration attempt never breaks the page; unsupported browsers get data-webmcp=unavailable.
   await page.waitForTimeout(500)
@@ -70,6 +71,6 @@ test('WebMCP is labeled as an agentic web standard and degrades gracefully', asy
 
 test('audit form routes to the audit tool', async ({ page }) => {
   await page.locator('#hero-audit-url').fill('example.com')
-  await page.getByRole('button', { name: 'Audit my website' }).click()
-  await expect(page).toHaveURL(/\/audit\?url=/)
+  await page.getByRole('button', { name: 'Get my AI-Native Org Audit' }).click()
+  await expect(page).toHaveURL(/\/ai-native-org-audit\?url=/)
 })

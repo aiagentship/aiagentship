@@ -185,7 +185,7 @@ export function HomepageOrg() {
       </section>
 
       {/* 7. FAQ */}
-      <section className="py-20 px-6">
+      <section id="faq" className="py-20 px-6">
         <div className="mx-auto max-w-3xl">
           <div className="section-head">
             <span className="section-eyebrow">FAQ</span>
