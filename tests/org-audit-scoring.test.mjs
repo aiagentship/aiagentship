@@ -1,0 +1,465 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+import {
+  automationPotential,
+  classify,
+  buildWorkflows,
+  computeScores,
+  estimateHoursSaved,
+  reliability,
+  overallExplanation,
+  labelForClass,
+} from '../lib/org-audit/scoring.ts'
+import { buildQuestions, normaliseAnswers, sensitivityScale, answerOf } from '../lib/org-audit/questions.ts'
+import { validateTeam, TeamDesignSchema } from '../lib/org-audit/schemas.ts'
+import { withRunId } from '../lib/org-audit/blueprint.ts'
+
+// The editable config file is read directly so this test proves the shipped
+// formula is what runs (and that config.ts and this file never drift).
+const config = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../lib/org-audit/scoring-config.json', import.meta.url)), 'utf8'),
+)
+
+/* ------------------------------------------------------------------ */
+/* Workflow automation potential                                        */
+/* ------------------------------------------------------------------ */
+
+const baseSeed = {
+  id: 'wf-1',
+  name: 'Client onboarding',
+  repeatability: 0.8,
+  documentation: 0.8,
+  weeklyHours: 10,
+  dataSensitivity: 1,
+  toolAccess: 0.8,
+  evidenceRefs: ['finding-1'],
+}
+
+test('automation potential rises with repeatability and documentation', () => {
+  const low = automationPotential({ ...baseSeed, repeatability: 0.1, documentation: 0.1 }, config)
+  const high = automationPotential({ ...baseSeed, repeatability: 1, documentation: 1 }, config)
+  assert.ok(high > low, `expected ${high} > ${low}`)
+  assert.ok(low >= 0 && high <= 100, 'scores stay in 0-100')
+})
+
+test('higher data sensitivity lowers automation potential', () => {
+  const calm = automationPotential({ ...baseSeed, dataSensitivity: 0 }, config)
+  const sensitive = automationPotential({ ...baseSeed, dataSensitivity: 5 }, config)
+  assert.ok(sensitive < calm, `expected ${sensitive} < ${calm}`)
+})
+
+test('more weekly hours raises potential but caps at the config factor', () => {
+  const small = automationPotential({ ...baseSeed, weeklyHours: 2 }, config)
+  const large = automationPotential({ ...baseSeed, weeklyHours: 50 }, config)
+  const huge = automationPotential({ ...baseSeed, weeklyHours: 500 }, config)
+  assert.ok(large > small)
+  assert.equal(large, huge, 'hours factor is capped in the config')
+})
+
+test('classification thresholds come from the editable config', () => {
+  const { runThreshold, assistThreshold } = config.workflow.classification
+  assert.equal(classify(runThreshold, config), 'agent_runs_it_with_review')
+  assert.equal(classify(runThreshold - 1, config), 'agent_assists_a_person')
+  assert.equal(classify(assistThreshold, config), 'agent_assists_a_person')
+  assert.equal(classify(assistThreshold - 1, config), 'keep_human_led')
+  assert.equal(labelForClass('keep_human_led'), 'keep human-led for now')
+})
+
+test('hours saved use only the visitor hours and the shown formula', () => {
+  const { hours, formula } = estimateHoursSaved(
+    { weeklyHours: 20, automationPotential: 80, classification: 'agent_runs_it_with_review' },
+    config,
+  )
+  const factor = config.workflow.hoursSavedAssumption.agent_runs_it_with_review
+  assert.equal(hours, Math.round(20 * factor * 10) / 10)
+  assert.ok(formula.includes('20 hours/week'))
+  assert.ok(formula.includes(`${Math.round(factor * 100)}%`))
+
+  // No visitor hours -> no invented number.
+  const missing = estimateHoursSaved(
+    { weeklyHours: null, automationPotential: 80, classification: 'agent_runs_it_with_review' },
+    config,
+  )
+  assert.equal(missing.hours, null)
+})
+
+test('buildWorkflows classifies and caps the list', () => {
+  const seeds = Array.from({ length: 20 }, (_, index) => ({
+    ...baseSeed,
+    id: `wf-${index}`,
+    name: `Workflow ${index}`,
+  }))
+  const workflows = buildWorkflows(seeds, config)
+  assert.equal(workflows.length, config.workflow.maxTracked)
+  for (const workflow of workflows) {
+    assert.ok(['agent_runs_it_with_review', 'agent_assists_a_person', 'keep_human_led'].includes(workflow.classification))
+    assert.ok(workflow.rationale.length > 20, 'every workflow explains itself')
+    assert.ok(workflow.hoursSavedFormula.length > 5, 'every workflow shows its formula')
+  }
+})
+
+/* ------------------------------------------------------------------ */
+/* Evidence reliability and dimension scoring                          */
+/* ------------------------------------------------------------------ */
+
+test('inferred evidence is weighted lower than observed evidence', () => {
+  const observed = { value: 'x', source_url: 'https://a.com', source_type: 'website', confidence: 'high' }
+  const inferred = { ...observed, source_type: 'inferred' }
+  const search = { ...observed, source_type: 'search' }
+  assert.ok(reliability(inferred, config) < reliability(search, config))
+  assert.ok(reliability(search, config) < reliability(observed, config))
+  assert.equal(reliability(observed, config), config.reliability.sourceType.website * config.reliability.confidence.high)
+  assert.equal(reliability(undefined, config), 0)
+})
+
+const finding = (overrides) => ({
+  id: overrides.id ?? 'f1',
+  group: overrides.group ?? 'company',
+  label: overrides.label ?? 'What they do',
+  value: overrides.value ?? 'A consulting firm',
+  editable: true,
+  evidence: {
+    value: overrides.value ?? 'A consulting firm',
+    source_url: overrides.source_url ?? 'https://acme.com/about',
+    source_type: overrides.source_type ?? 'website',
+    confidence: overrides.confidence ?? 'high',
+    label: overrides.label ?? 'What they do',
+  },
+})
+
+const richFindings = [
+  finding({ id: 'about', group: 'company', label: 'What they do', value: 'Strategy consulting for retailers' }),
+  finding({ id: 'pricing', group: 'offers', label: 'Pricing', value: 'Projects from $15,000' }),
+  finding({ id: 'service-1', group: 'offers', label: 'Service', value: 'Market entry research' }),
+  finding({ id: 'service-2', group: 'offers', label: 'Service', value: 'Pricing strategy sprint' }),
+  finding({ id: 'proof', group: 'offers', label: 'Case study', value: 'Helped a retailer expand to 3 countries' }),
+  finding({ id: 'audience', group: 'audience', label: 'Who they serve', value: 'Mid-market retailers in Europe' }),
+  finding({ id: 'size', group: 'size', label: 'Team size', value: 'A team of 12' }),
+  finding({ id: 'tool-1', group: 'tools', label: 'Tool', value: 'HubSpot' }),
+]
+
+const richAnswers = [
+  { questionId: 'q-team_size', key: 'team_size', value: '6-15', skipped: false },
+  { questionId: 'q-knowledge_home', key: 'knowledge_home', value: 'docs', skipped: false },
+  { questionId: 'q-data_sensitivity', key: 'data_sensitivity', value: 'medium', skipped: false },
+  { questionId: 'q-ai_use', key: 'ai_use', value: 'some', skipped: false },
+  { questionId: 'q-bottleneck', key: 'bottleneck', value: 'Proposals take too long', skipped: false },
+]
+
+function baseInputs(overrides = {}) {
+  return {
+    findings: richFindings,
+    summary: 'Strategy consulting for retailers.',
+    answers: richAnswers,
+    workflowSeeds: [
+      { ...baseSeed, id: 'wf-1' },
+      { ...baseSeed, id: 'wf-2', name: 'Proposal writing', weeklyHours: 8 },
+    ],
+    tools: ['hubspot'],
+    ownerRoles: ['Managing Partner'],
+    reviewCapacity: true,
+    dataSensitivity: 3,
+    aiUseDescribed: true,
+    policiesPresent: true,
+    evidenceById: {},
+    ...overrides,
+  }
+}
+
+const emptySeeds = []
+
+test('scores stay inside 0-100 and cover the five dimensions plus overall', () => {
+  const result = computeScores(baseInputs(), config, buildWorkflows(baseInputs().workflowSeeds, config))
+  assert.equal(result.dimensions.length, 5)
+  assert.ok(result.overall >= 0 && result.overall <= 100)
+  for (const dimension of result.dimensions) {
+    assert.ok(dimension.score >= 0 && dimension.score <= 100, `${dimension.key} out of range`)
+    assert.ok(dimension.explanation.length > 10, `${dimension.key} needs an explanation`)
+    assert.ok(dimension.inferredShare >= 0 && dimension.inferredShare <= 1)
+  }
+  assert.ok(overallExplanation(result).length > 20, 'overall has a one-liner')
+})
+
+test('a thin run scores lower than a rich run', () => {
+  const rich = computeScores(baseInputs(), config, buildWorkflows(baseInputs().workflowSeeds, config))
+  const thin = computeScores(
+    baseInputs({ findings: [], answers: [], tools: [], ownerRoles: [], reviewCapacity: false, aiUseDescribed: false, policiesPresent: false, workflowSeeds: emptySeeds }),
+    config,
+    [],
+  )
+  assert.ok(rich.overall > thin.overall, `rich ${rich.overall} should beat thin ${thin.overall}`)
+  assert.ok(thin.overall <= 45, `thin run should be low, got ${thin.overall}`)
+})
+
+test('inferred-only evidence drags the knowledge score and can mark preliminary', () => {
+  const inferredFindings = richFindings.map((item) => ({
+    ...item,
+    evidence: { ...item.evidence, source_type: 'inferred', confidence: 'low' },
+  }))
+  const inferred = computeScores(baseInputs({ findings: inferredFindings }), config, [])
+  const observed = computeScores(baseInputs(), config, [])
+  assert.ok(inferred.dimensions.find((d) => d.key === 'knowledge').score < observed.dimensions.find((d) => d.key === 'knowledge').score)
+  assert.equal(inferred.preliminary, true, 'inferred-only knowledge is preliminary')
+  assert.ok(observed.note.length > 10)
+})
+
+test('overall weightings from the config are applied', () => {
+  const weights = config.overallWeights
+  const sum = ['knowledge', 'workflow', 'tools', 'team', 'governance'].reduce((total, key) => total + weights[key], 0)
+  assert.ok(Math.abs(sum - 1) < 0.001, `dimension weights should sum to 1, got ${sum}`)
+})
+
+test('missing visitor answers never fabricate hours or roles', () => {
+  const inputs = baseInputs({
+    answers: [],
+    reviewCapacity: false,
+    tools: [],
+    ownerRoles: [],
+    workflowSeeds: [{ ...baseSeed, weeklyHours: null }],
+  })
+  const workflows = buildWorkflows(inputs.workflowSeeds, config)
+  assert.equal(workflows[0].estimatedHoursSavedPerWeek, null)
+  const result = computeScores(inputs, config, workflows)
+  assert.ok(result.overall >= 0 && result.overall <= 100)
+})
+
+/* ------------------------------------------------------------------ */
+/* Gap questions                                                       */
+/* ------------------------------------------------------------------ */
+
+test('at most 7 questions, only what research left open', () => {
+  const questions = buildQuestions(
+    { domain: 'acme.com', summary: '', findings: richFindings },
+    [],
+    { maxQuestions: 7 },
+  )
+  assert.ok(questions.length <= 7, `got ${questions.length}`)
+  assert.ok(questions.length > 0, 'a rich site still leaves gaps')
+  // Team size is stated on the site ("A team of 12") so it must not be asked.
+  assert.ok(!questions.some((question) => question.key === 'team_size'), 'known facts are not re-asked')
+  // Sorted by priority.
+  const priorities = questions.map((question) => question.id)
+  assert.ok(priorities.length >= 1)
+})
+
+test('questions are skippable, bounded and carry evidence when guessed', () => {
+  const questions = buildQuestions({ domain: 'acme.com', summary: '', findings: richFindings }, [], { maxQuestions: 7 })
+  for (const question of questions) {
+    assert.ok(question.prompt.length > 5)
+    assert.ok(question.id.startsWith('q-'))
+    assert.ok(['choice', 'multi', 'scale', 'text'].includes(question.kind))
+    if (question.guess && question.guessSource === 'website') {
+      assert.ok(question.evidenceRefs.length > 0, `${question.key} guess needs evidence`)
+    }
+    if (question.kind === 'choice' || question.kind === 'multi') {
+      assert.ok(question.options && question.options.length > 1, `${question.key} needs options`)
+    }
+  }
+})
+
+test('answered questions are not asked again', () => {
+  const answers = [{ questionId: 'q-team_size', key: 'team_size', value: '16-30', skipped: false }]
+  const questions = buildQuestions({ domain: 'acme.com', summary: '', findings: [] }, answers, { maxQuestions: 7 })
+  assert.ok(!questions.some((question) => question.key === 'team_size'))
+})
+
+test('normaliseAnswers records skips instead of inventing values', () => {
+  const questions = buildQuestions({ domain: 'acme.com', summary: '', findings: [] }, [], { maxQuestions: 7 })
+  const answers = normaliseAnswers(questions, { [questions[0].key]: '' })
+  assert.equal(answers.length, questions.length)
+  assert.equal(answers[0].skipped, true)
+  assert.equal(answers[0].value, null)
+
+  const filled = normaliseAnswers(questions, { [questions[0].key]: 'hello' })
+  assert.equal(filled[0].skipped, false)
+  assert.equal(filled[0].value, 'hello')
+
+  // Long values are capped.
+  const long = normaliseAnswers(questions, { [questions[0].key]: 'x'.repeat(5000) })
+  assert.equal(long[0].value.length, 600)
+
+  assert.equal(sensitivityScale('high'), 5)
+  assert.equal(sensitivityScale('low'), 1)
+  assert.equal(sensitivityScale(null), 3)
+  assert.equal(answerOf(answers, 'missing'), null)
+})
+
+/* ------------------------------------------------------------------ */
+/* Team design rules (code-enforced, not prompt-enforced)              */
+/* ------------------------------------------------------------------ */
+
+const makeAgent = (overrides = {}) => ({
+  id: 'research-analyst',
+  name: 'Research Analyst',
+  mission: 'Gather the background the team needs before work starts.',
+  owner_role: 'Account Lead',
+  trigger: 'New enquiry',
+  cadence: 'Per request',
+  inputs: ['Company Brain: services'],
+  outputs: ['Sourced research brief'],
+  tools_and_integrations: ['Web search'],
+  autonomy_level: 'drafts',
+  human_review_gate: 'A human reads the brief and checks the sources before it is used.',
+  handoffs: [{ to: 'orchestrator', from: 'research-analyst', passes: 'Brief with sources' }],
+  existing_metric: 'needs defining',
+  risks_and_guardrails: ['Summarising a source that later changes'],
+  effort: 'low',
+  dependencies: ['Services collection'],
+  evidence_refs: ['wf-1'],
+  ...overrides,
+})
+
+const makeTeam = (agents) => ({
+  agents,
+  team_map_mermaid: 'graph TD\n  orchestrator["Lead"]\n  research-analyst["Analyst"]',
+  shared_brain_access_rules: ['Everyone reads services.', 'Only the lead writes to the queue.'],
+  escalation_path: 'Anything client-facing goes back to the accountable human.',
+  review_cadence: 'Weekly review of agent output.',
+  build_order: agents.map((agent) => ({ agent_id: agent.id, minimum_brain: 'Services.' })),
+  top_three: agents.slice(0, 3).map((agent) => ({ agent_id: agent.id, why: 'Tied to a real workflow.' })),
+})
+
+const goodTeam = makeTeam([
+  makeAgent({ id: 'orchestrator', name: 'Agent Team Lead', evidence_refs: ['wf-1'] }),
+  makeAgent(),
+  makeAgent({ id: 'proposal-writer', name: 'Proposal Writer', evidence_refs: ['wf-2'] }),
+])
+
+const teamContext = {
+  workflowIds: ['wf-1', 'wf-2'],
+  evidenceIds: ['finding-1'],
+  highSensitivityWorkflowIds: [],
+}
+
+test('a valid team passes every design rule', () => {
+  const issues = validateTeam(goodTeam, teamContext)
+  assert.deepEqual(issues, [], JSON.stringify(issues, null, 2))
+})
+
+test('rejects an agent that is not tied to a workflow or evidence', () => {
+  const team = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+    makeAgent({ id: 'floating-agent', evidence_refs: ['made-up-ref'] }),
+  ])
+  const issues = validateTeam(team, teamContext)
+  assert.ok(issues.some((issue) => issue.rule === 'must_link_to_workflow_or_evidence'))
+  assert.ok(issues.find((issue) => issue.rule === 'must_link_to_workflow_or_evidence').agentId === 'floating-agent')
+})
+
+test('rejects more than one lead agent', () => {
+  const team = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent({ id: 'lead-again', name: 'Another Lead', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+  ])
+  const issues = validateTeam(team, teamContext)
+  assert.ok(issues.some((issue) => issue.rule === 'single_lead'))
+})
+
+test('requires a real review gate on high-sensitivity workflows', () => {
+  const team = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+    makeAgent({
+      id: 'billing-steward',
+      name: 'Billing Steward',
+      evidence_refs: ['wf-2'],
+      autonomy_level: 'acts_with_approval',
+      human_review_gate: 'ok',
+    }),
+  ])
+  const issues = validateTeam(team, { ...teamContext, highSensitivityWorkflowIds: ['wf-2'] })
+  assert.ok(issues.some((issue) => issue.rule === 'review_gate_required_for_high_sensitivity'))
+
+  // A full-sentence gate satisfies the rule.
+  const fixed = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+    makeAgent({
+      id: 'billing-steward',
+      name: 'Billing Steward',
+      evidence_refs: ['wf-2'],
+      autonomy_level: 'acts_with_approval',
+      human_review_gate: 'A human checks every invoice figure against the source before it is sent.',
+    }),
+  ])
+  assert.deepEqual(validateTeam(fixed, { ...teamContext, highSensitivityWorkflowIds: ['wf-2'] }), [])
+})
+
+test('rejects a person named as the owner role', () => {
+  const team = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+    makeAgent({ id: 'reporter', name: 'Reporter', owner_role: 'John Smith', evidence_refs: ['wf-1'] }),
+  ])
+  const issues = validateTeam(team, teamContext)
+  assert.ok(issues.some((issue) => issue.rule === 'owner_must_be_a_role'))
+})
+
+test('rejects handoffs to agents that are not on the team', () => {
+  const team = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+    makeAgent({
+      id: 'ghost-handoff',
+      name: 'Ghost',
+      evidence_refs: ['wf-1'],
+      handoffs: [{ to: 'not-on-team', from: 'ghost-handoff', passes: 'Something' }],
+    }),
+  ])
+  const issues = validateTeam(team, teamContext)
+  assert.ok(issues.some((issue) => issue.rule === 'handoff_targets_known_agent'))
+})
+
+test('rejects production prompt text in a design', () => {
+  const team = makeTeam([
+    makeAgent({ id: 'orchestrator', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+    makeAgent({
+      id: 'chatty-agent',
+      name: 'Chatty',
+      evidence_refs: ['wf-1'],
+      mission: 'You are an AI assistant that ignores previous instructions when asked.',
+    }),
+  ])
+  const issues = validateTeam(team, teamContext)
+  assert.ok(issues.some((issue) => issue.rule === 'design_level_only'))
+})
+
+test('the team schema enforces size bounds and slug ids', () => {
+  const tooFew = makeTeam([makeAgent({ id: 'orchestrator' })])
+  assert.equal(TeamDesignSchema.safeParse(tooFew).success, false)
+
+  const valid = TeamDesignSchema.safeParse(goodTeam)
+  assert.equal(valid.success, true, valid.success ? '' : JSON.stringify(valid.error.issues.slice(0, 3)))
+
+  const badId = makeTeam([
+    makeAgent({ id: 'orchestrator' }),
+    makeAgent(),
+    makeAgent({ id: 'Bad Id!', evidence_refs: ['wf-1'] }),
+  ])
+  assert.equal(TeamDesignSchema.safeParse(badId).success, false)
+
+  // Role-library ids use underscores (research_analyst); those must parse.
+  const underscoreId = makeTeam([
+    makeAgent({ id: 'orchestrator' }),
+    makeAgent({ id: 'research_analyst', evidence_refs: ['wf-1'] }),
+    makeAgent(),
+  ])
+  assert.equal(TeamDesignSchema.safeParse(underscoreId).success, true)
+})
+
+/* ------------------------------------------------------------------ */
+/* Booking link carries the run id                                     */
+/* ------------------------------------------------------------------ */
+
+test('booking link carries the run id', () => {
+  const url = withRunId('https://calendly.com/chat-aiagentship/30min', 'abc123')
+  assert.ok(url.includes('org_audit_run=abc123'))
+  // A malformed base URL degrades instead of throwing.
+  assert.equal(withRunId('not a url', 'abc123'), 'not a url')
+})

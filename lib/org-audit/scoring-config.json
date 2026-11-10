@@ -1,0 +1,117 @@
+{
+  "$comment": "AI-Native Org Audit — scoring configuration. Edit weights and thresholds here; no code changes required. Scores are computed in code, never by the LLM.",
+  "version": 1,
+  "reliability": {
+    "$comment": "Multiplier applied to every signal. Inferred evidence is weighted lower on purpose.",
+    "sourceType": {
+      "website": 1,
+      "user_answer": 1,
+      "search": 0.8,
+      "inferred": 0.5
+    },
+    "confidence": {
+      "high": 1,
+      "medium": 0.8,
+      "low": 0.6
+    }
+  },
+  "dimensions": {
+    "knowledge": {
+      "label": "Knowledge readiness",
+      "explanation": "How much usable company knowledge already exists in a findable place.",
+      "signals": {
+        "has_about": { "weight": 1, "value": 1 },
+        "has_services": { "weight": 1.4, "value": 1 },
+        "has_pricing": { "weight": 1.2, "value": 1 },
+        "has_proof": { "weight": 1.4, "value": 1 },
+        "has_faq": { "weight": 0.8, "value": 1 },
+        "has_team": { "weight": 0.6, "value": 1 },
+        "has_resources": { "weight": 0.8, "value": 1 },
+        "offers_are_specific": { "weight": 1.2, "value": 1 },
+        "audience_is_specific": { "weight": 1.2, "value": 1 }
+      }
+    },
+    "workflow": {
+      "label": "Workflow readiness",
+      "explanation": "How clearly the repeatable work is identified and how much of it is written down.",
+      "signals": {
+        "workflow_count": { "weight": 1.5, "valueFrom": "workflowCountRatio" },
+        "workflow_documentation": { "weight": 1.5, "valueFrom": "workflowDocumentationAvg" },
+        "workflow_hours_known": { "weight": 1, "valueFrom": "workflowHoursKnownRatio" },
+        "processes_described": { "weight": 1, "value": 1 }
+      }
+    },
+    "tools": {
+      "label": "Tool and data access",
+      "explanation": "Whether the tools an agent would need are known and reachable.",
+      "signals": {
+        "tools_detected": { "weight": 1.4, "valueFrom": "toolCountRatio" },
+        "tool_access": { "weight": 1.6, "valueFrom": "toolAccessAvg" },
+        "data_sensitivity_headroom": { "weight": 1.2, "valueFrom": "dataSensitivityHeadroom" }
+      }
+    },
+    "team": {
+      "label": "Team readiness",
+      "explanation": "Whether someone can own an agent and review its work.",
+      "signals": {
+        "team_size_known": { "weight": 1, "valueFrom": "teamSizeKnown" },
+        "owner_roles_identified": { "weight": 1.6, "valueFrom": "ownerRoleRatio" },
+        "review_capacity": { "weight": 1.4, "valueFrom": "reviewCapacity" }
+      }
+    },
+    "governance": {
+      "label": "Governance",
+      "explanation": "How clear the guardrails are for letting an agent do real work.",
+      "signals": {
+        "sensitivity_is_manageable": { "weight": 1.5, "valueFrom": "dataSensitivityHeadroom" },
+        "ai_use_documented": { "weight": 1, "valueFrom": "aiUseClarity" },
+        "review_gate_defined": { "weight": 1.5, "valueFrom": "reviewGateDefined" },
+        "policies_present": { "weight": 1, "valueFrom": "policiesPresent" }
+      }
+    }
+  },
+  "overallWeights": {
+    "$comment": "How the six dimensions combine into the overall score.",
+    "knowledge": 0.24,
+    "workflow": 0.24,
+    "tools": 0.18,
+    "team": 0.16,
+    "governance": 0.18
+  },
+  "preliminaryThreshold": 0.6,
+  "workflow": {
+    "automationPotential": {
+      "repeatability": 0.26,
+      "documentation": 0.22,
+      "weeklyHours": 0.2,
+      "dataSensitivityHeadroom": 0.18,
+      "toolAccess": 0.14
+    },
+    "hoursFactorCap": 10,
+    "classification": {
+      "$comment": "agent_runs_it_with_review >= runThreshold, agent_assists_a_person >= assistThreshold, else keep_human_led",
+      "runThreshold": 70,
+      "assistThreshold": 40
+    },
+    "hoursSavedAssumption": {
+      "$comment": "Assumed share of reported weekly hours an agent could take over. Shown to the visitor as an assumption, never as a guarantee.",
+      "agent_runs_it_with_review": 0.6,
+      "agent_assists_a_person": 0.35,
+      "keep_human_led": 0.05
+    },
+    "maxTracked": 12
+  },
+  "limits": {
+    "maxPages": 15,
+    "maxSearches": 6,
+    "maxToolCalls": 12,
+    "maxQuestions": 7,
+    "maxFindings": 40,
+    "maxBrainCards": 10,
+    "minBrainCards": 6,
+    "maxAgents": 8,
+    "minAgents": 3,
+    "pageCharBudget": 6000,
+    "runTokenBudget": 120000
+  }
+}

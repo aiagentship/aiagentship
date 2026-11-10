@@ -1,0 +1,640 @@
+'use client'
+
+// The AI-Native Org Audit results page: scores first, then the full blueprint.
+// Preview before email confirmation; brain cards, downloads and the full export
+// after.
+
+import { useState } from 'react'
+import Link from 'next/link'
+import { MermaidView } from './mermaid-view'
+import { labelForClass } from '@/lib/org-audit/scoring'
+import type { ResultPayload } from '@/lib/org-audit/serialize'
+
+type Scores = {
+  overall: number
+  preliminary: boolean
+  note: string
+  dimensions: { key: string; label: string; score: number; explanation: string; inferredShare: number }[]
+}
+
+type Workflow = {
+  id: string
+  name: string
+  classification: string
+  automationPotential: number
+  weeklyHours: number | null
+  estimatedHoursSavedPerWeek: number | null
+  hoursSavedFormula: string
+  rationale: string
+}
+
+type BrainMapEntry = { name: string; exists: string; detail: string; only_company_can_supply: string }
+
+type RoadmapPhase = { phase: string; title: string; goals: string[]; agents: string[]; brain_needed: string[] }
+
+type DesignedAgent = {
+  id: string
+  name: string
+  mission: string
+  owner_role: string
+  trigger: string
+  cadence: string
+  inputs: string[]
+  outputs: string[]
+  tools_and_integrations: string[]
+  autonomy_level: string
+  human_review_gate: string
+  handoffs: { to: string; from: string; passes: string }[]
+  existing_metric: string
+  risks_and_guardrails: string[]
+  effort: string
+  dependencies: string[]
+  evidence_refs: string[]
+}
+
+type Team = {
+  agents: DesignedAgent[]
+  team_map_mermaid: string
+  shared_brain_access_rules: string[]
+  escalation_path: string
+  review_cadence: string
+  build_order: { agent_id: string; minimum_brain: string }[]
+  top_three: { agent_id: string; why: string }[]
+}
+
+type BrainCard = {
+  id: string
+  title: string
+  content: string
+  status: string
+  sources: { url: string; label?: string }[]
+  confidence: string
+}
+
+const BRAIN_COLLECTION_LABELS: Record<string, string> = {
+  services: 'Services',
+  past_work_and_cases: 'Past work and cases',
+  processes_and_sops: 'Processes and SOPs',
+  icp_and_objections: 'Ideal clients and objections',
+  brand_voice: 'Brand voice',
+  pricing_and_policies: 'Pricing and policies',
+  client_history: 'Client history',
+}
+
+const STATE_LABEL: Record<string, string> = {
+  exists: 'In place today',
+  partial: 'Partly there',
+  missing: 'Missing',
+}
+
+const AUTONOMY_LABEL: Record<string, string> = {
+  suggests: 'Suggests',
+  drafts: 'Drafts',
+  acts_with_approval: 'Acts with approval',
+}
+
+const CONFIDENCE_LABEL: Record<string, string> = {
+  high: 'High confidence',
+  medium: 'Medium confidence',
+  low: 'Low confidence',
+}
+
+function ScoreBar({ label, score, explanation }: { label: string; score: number; explanation: string }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-[14px] font-semibold">{label}</span>
+        <span className="text-[14px] tabular-nums text-text-dim">{score}/100</span>
+      </div>
+      <div className="cat-bar mt-2" aria-hidden="true">
+        <span style={{ width: `${score}%` }} />
+      </div>
+      <p className="mt-1.5 text-[12.5px] leading-relaxed text-text-dim">{explanation}</p>
+    </div>
+  )
+}
+
+export function OrgAuditResult({ initial }: { initial: ResultPayload }) {
+  const [payload, setPayload] = useState(initial)
+  const [email, setEmail] = useState('')
+  const [unlocking, setUnlocking] = useState(false)
+  const [unlockError, setUnlockError] = useState('')
+  const [openAgent, setOpenAgent] = useState<string | null>(null)
+
+  const scores = payload.scores as Scores
+  const workflows = payload.workflows as Workflow[]
+  const brainMap = payload.brainMap as BrainMapEntry[]
+  const roadmap = payload.roadmap as RoadmapPhase[]
+  const team = payload.team as Team
+  const cards = payload.brainPreview as BrainCard[]
+  const confirmed = payload.confirmed
+
+  const topAgentNames = team.top_three.map(
+    (entry) => team.agents.find((agent) => agent.id === entry.agent_id)?.name ?? entry.agent_id,
+  )
+
+  async function unlock() {
+    if (unlocking) return
+    setUnlockError('')
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+      setUnlockError('Enter a valid email address.')
+      return
+    }
+    setUnlocking(true)
+    try {
+      const response = await fetch('/api/org-audit/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: payload.resultId, email: email.trim().toLowerCase() }),
+      })
+      const body = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(body.error || 'We could not confirm that email. Please try again.')
+      // Refetch to get the unlocked payload (brain card bodies, downloads).
+      const fresh = await fetch(`/api/org-audit/result?id=${encodeURIComponent(payload.resultId)}`)
+      if (fresh.ok) setPayload((await fresh.json()) as ResultPayload)
+    } catch (err) {
+      setUnlockError(err instanceof Error ? err.message : 'Something went wrong.')
+    } finally {
+      setUnlocking(false)
+    }
+  }
+
+  return (
+    <>
+      {/* ---------------------------------------------------------- header */}
+      <header className="page-hero !px-0 !pt-0">
+        <span className="section-eyebrow">AI-Native Org Blueprint</span>
+        <h1 className="mt-3">{payload.domain}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          Generated {new Date(payload.generatedAt).toLocaleDateString('en-GB')} · Run {payload.resultId}
+        </p>
+        {scores.preliminary && (
+          <p className="mt-3 inline-block rounded-full border border-border/60 px-3 py-1 text-[12.5px] text-text-dim">
+            Preliminary · {scores.note}
+          </p>
+        )}
+      </header>
+
+      {payload.partial && (
+        <div className="glass-inset mt-6 p-4 text-[13.5px] text-muted-foreground">
+          This run could only be partly produced{payload.warnings.length ? `: ${payload.warnings[0]}` : '.'}{' '}
+          Everything below is built from what we did gather plus your answers.
+        </div>
+      )}
+
+      {/* ------------------------------------------------------- score card */}
+      <section className="mt-8 grid gap-5 md:grid-cols-[minmax(0,320px)_1fr]">
+        <div className="glass-panel glass-strong p-6">
+          <span className="text-[13px] uppercase tracking-wide text-text-dim">Overall readiness</span>
+          <div className="mt-2 flex items-end gap-2">
+            <span className="text-6xl font-semibold leading-none tabular-nums">{scores.overall}</span>
+            <span className="pb-1 text-lg text-text-dim">/100</span>
+          </div>
+          <div className="cat-bar mt-4" aria-hidden="true">
+            <span style={{ width: `${scores.overall}%` }} />
+          </div>
+          <p className="mt-3 text-[13px] leading-relaxed text-text-dim">{scores.note}</p>
+        </div>
+
+        <div className="glass-panel p-6">
+          <h2 className="text-[16px] font-semibold">Readiness by area</h2>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            {scores.dimensions.map((dimension) => (
+              <ScoreBar
+                key={dimension.key}
+                label={dimension.label}
+                score={dimension.score}
+                explanation={dimension.explanation}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- exec summary */}
+      <section className="mt-6 glass-panel p-6">
+        <h2 className="text-[17px] font-semibold">Executive summary</h2>
+        <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{payload.executiveSummary}</p>
+      </section>
+
+      {/* --------------------------------------------------- workflow map */}
+      <section className="mt-10">
+        <h2 className="section-head !mb-4">Workflow map</h2>
+        <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+          Each workflow is scored for automation potential in code, then classified. Hours saved are estimates
+          from the hours you gave us, using the formula shown on each row.
+        </p>
+        <div className="space-y-3">
+          {workflows.map((workflow) => (
+            <div key={workflow.id} className="glass-panel p-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-[15.5px] font-semibold">{workflow.name}</h3>
+                  <span className="mt-1 inline-block rounded-full border border-border/60 px-2.5 py-0.5 text-[12px] text-text-dim">
+                    {labelForClass(workflow.classification as never)}
+                  </span>
+                </div>
+                <div className="text-right">
+                  <div className="text-[20px] font-semibold tabular-nums">{workflow.automationPotential}</div>
+                  <div className="text-[12px] text-text-dim">automation potential</div>
+                </div>
+              </div>
+              <div className="cat-bar mt-3" aria-hidden="true">
+                <span style={{ width: `${workflow.automationPotential}%` }} />
+              </div>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">{workflow.rationale}</p>
+              <p className="mt-2 text-[12.5px] text-text-dim">
+                {workflow.estimatedHoursSavedPerWeek !== null
+                  ? `Estimated ${workflow.estimatedHoursSavedPerWeek} hours a week back · ${workflow.hoursSavedFormula}`
+                  : `Hours saved need your weekly hours · ${workflow.hoursSavedFormula}`}
+              </p>
+            </div>
+          ))}
+          {!workflows.length && (
+            <div className="glass-inset p-5 text-[14px] text-muted-foreground">
+              No workflows were identified. Tell us your top tasks on the next run and we will map them.
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- brain map */}
+      <section className="mt-10">
+        <h2 className="section-head !mb-4">Company Brain map</h2>
+        <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+          Seven collections an agent workforce would work from. Anything only you can supply says so plainly.
+        </p>
+        <div className="grid gap-3 md:grid-cols-2">
+          {brainMap.map((entry) => (
+            <div key={entry.name} className="glass-panel p-5">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-[15px] font-semibold">
+                  {BRAIN_COLLECTION_LABELS[entry.name] ?? entry.name}
+                </h3>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[11.5px] ${
+                    entry.exists === 'missing'
+                      ? 'border border-border/60 text-text-dim'
+                      : 'border border-[var(--brand,#c35f3c)]/40 text-[var(--brand,#c35f3c)]'
+                  }`}
+                >
+                  {STATE_LABEL[entry.exists] ?? entry.exists}
+                </span>
+              </div>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{entry.detail}</p>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-text-dim">
+                Only the company can supply: {entry.only_company_can_supply}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- agent team */}
+      <section className="mt-10">
+        <h2 className="section-head !mb-4">Your agent team</h2>
+        <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+          {team.agents.length} agents designed from a fixed role library, each tied to one of your real
+          workflows. Design level only: no production prompts or tool configuration.
+        </p>
+
+        <MermaidView chart={team.team_map_mermaid} className="mb-5" />
+
+        <div className="space-y-3">
+          {team.agents.map((agent) => {
+            const open = openAgent === agent.id
+            return (
+              <div key={agent.id} className="glass-panel p-5">
+                <button
+                  type="button"
+                  onClick={() => setOpenAgent(open ? null : agent.id)}
+                  className="flex w-full items-center justify-between gap-4 text-left"
+                  aria-expanded={open}
+                >
+                  <div>
+                    <h3 className="text-[15.5px] font-semibold">{agent.name}</h3>
+                    <p className="mt-1 text-[13px] text-text-dim">Owner: {agent.owner_role}</p>
+                  </div>
+                  <span className="text-[13px] text-text-dim">{open ? '− Less' : '+ More'}</span>
+                </button>
+
+                <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{agent.mission}</p>
+
+                <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
+                  <span className="rounded-full border border-border/60 px-2.5 py-0.5">
+                    Autonomy: {AUTONOMY_LABEL[agent.autonomy_level] ?? agent.autonomy_level}
+                  </span>
+                  <span className="rounded-full border border-border/60 px-2.5 py-0.5">
+                    Effort: {agent.effort}
+                  </span>
+                  <span className="rounded-full border border-border/60 px-2.5 py-0.5">
+                    Measure: {agent.existing_metric}
+                  </span>
+                </div>
+
+                {open && (
+                  <div className="mt-4 space-y-3 border-t border-border/50 pt-4 text-[13.5px] leading-relaxed text-muted-foreground">
+                    <div>
+                      <strong className="text-foreground">Trigger:</strong> {agent.trigger} · {agent.cadence}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Inputs:</strong> {agent.inputs.join('; ')}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Outputs:</strong> {agent.outputs.join('; ')}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Tools:</strong>{' '}
+                      {agent.tools_and_integrations.join('; ') || 'none named'}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Human review gate:</strong> {agent.human_review_gate}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Handoffs:</strong>{' '}
+                      {agent.handoffs.length
+                        ? agent.handoffs.map((handoff) => `${handoff.from} → ${handoff.to}: ${handoff.passes}`).join(' · ')
+                        : 'none'}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Risks and guardrails:</strong>{' '}
+                      {agent.risks_and_guardrails.join('; ')}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Depends on:</strong>{' '}
+                      {agent.dependencies.join('; ') || 'nothing'}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Linked to:</strong> {agent.evidence_refs.join(', ')}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          <div className="glass-inset p-5">
+            <h3 className="text-[14.5px] font-semibold">Shared brain access rules</h3>
+            <ul className="mt-2 space-y-1.5 text-[13.5px] text-muted-foreground">
+              {team.shared_brain_access_rules.map((rule) => (
+                <li key={rule}>• {rule}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="glass-inset p-5">
+            <h3 className="text-[14.5px] font-semibold">Escalation and review</h3>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{team.escalation_path}</p>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+              Review cadence: {team.review_cadence}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-3 md:grid-cols-2">
+          <div className="glass-inset p-5">
+            <h3 className="text-[14.5px] font-semibold">Build order</h3>
+            <ol className="mt-2 space-y-2 text-[13.5px] text-muted-foreground">
+              {team.build_order.map((entry, index) => (
+                <li key={entry.agent_id}>
+                  <span className="tabular-nums text-foreground">{index + 1}.</span>{' '}
+                  {team.agents.find((agent) => agent.id === entry.agent_id)?.name ?? entry.agent_id}
+                  <span className="block">Minimum brain: {entry.minimum_brain}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="glass-inset p-5">
+            <h3 className="text-[14.5px] font-semibold">Start with these three</h3>
+            <ul className="mt-2 space-y-2 text-[13.5px] text-muted-foreground">
+              {team.top_three.map((entry) => (
+                <li key={entry.agent_id}>
+                  <strong className="text-foreground">
+                    {team.agents.find((agent) => agent.id === entry.agent_id)?.name ?? entry.agent_id}:
+                  </strong>{' '}
+                  {entry.why}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- roadmap */}
+      <section className="mt-10">
+        <h2 className="section-head !mb-4">30 / 60 / 90 day roadmap</h2>
+        <div className="grid gap-3 md:grid-cols-3">
+          {roadmap.map((phase) => (
+            <div key={phase.phase} className="glass-panel p-5">
+              <span className="text-[12.5px] uppercase tracking-wide text-text-dim">Days {phase.phase}</span>
+              <h3 className="mt-1 text-[15.5px] font-semibold">{phase.title}</h3>
+              <ul className="mt-3 space-y-1.5 text-[13.5px] text-muted-foreground">
+                {phase.goals.map((goal) => (
+                  <li key={goal}>• {goal}</li>
+                ))}
+              </ul>
+              {phase.brain_needed.length > 0 && (
+                <p className="mt-3 text-[12.5px] text-text-dim">
+                  Brain first: {phase.brain_needed.join(', ')}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- risks */}
+      <section className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="glass-panel p-5">
+          <h2 className="text-[16px] font-semibold">Risks and guardrails</h2>
+          <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-muted-foreground">
+            {payload.risksAndGuardrails.map((risk) => (
+              <li key={risk}>• {risk}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="glass-panel p-5">
+          <h2 className="text-[16px] font-semibold">What we need from you</h2>
+          <ul className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-muted-foreground">
+            {payload.whatWeNeedFromYou.map((item) => (
+              <li key={item}>• {item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* --------------------------------------------------- brain preview */}
+      <section className="mt-10">
+        <h2 className="section-head !mb-4">Company Brain preview</h2>
+
+        {!confirmed ? (
+          <div className="glass-panel glass-strong p-6">
+            <p className="max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground">
+              {cards.length} starter knowledge cards are drafted from public information. Confirm your email to
+              read them, and to unlock the Markdown and JSON downloads.
+            </p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {cards.map((card) => (
+                <div key={card.id} className="glass-inset flex items-center justify-between gap-3 p-4">
+                  <span className="text-[14px] font-medium">{card.title}</span>
+                  <span className="text-[12px] text-text-dim">
+                    {card.status === 'needs_input' ? 'Needs your input' : 'Draft from public information'}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
+              <div className="flex-1">
+                <label htmlFor="unlock-email" className="block text-sm font-semibold">
+                  Confirm your email to unlock
+                </label>
+                <input
+                  id="unlock-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="you@yourcompany.com"
+                  className="glass-input mt-2 w-full px-4 py-3 text-[15px]"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => void unlock()}
+                disabled={unlocking}
+                className="glass-button glass-button--primary whitespace-nowrap"
+              >
+                {unlocking ? 'Unlocking…' : 'Unlock my blueprint'}
+              </button>
+            </div>
+            {unlockError && (
+              <p role="alert" className="mt-3 text-[13.5px]" style={{ color: 'var(--destructive)' }}>
+                {unlockError}
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="grid gap-3 md:grid-cols-2">
+            {cards.map((card) => (
+              <div key={card.id} className="glass-panel p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-[15px] font-semibold">{card.title}</h3>
+                  <span className="shrink-0 rounded-full border border-border/60 px-2 py-0.5 text-[11.5px] text-text-dim">
+                    {card.status === 'needs_input'
+                      ? 'Needs your input'
+                      : `Draft from public information · ${CONFIDENCE_LABEL[card.confidence] ?? card.confidence}`}
+                  </span>
+                </div>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{card.content}</p>
+                {card.sources.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {card.sources.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="text-[12px] underline text-text-dim hover:text-foreground"
+                      >
+                        {source.label || 'Source'}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+
+            <div className="glass-inset p-5 md:col-span-2">
+              <h3 className="text-[14.5px] font-semibold">Download your blueprint</h3>
+              <p className="mt-1 text-[13px] text-text-dim">
+                Framework-neutral: the team design and full blueprint as Markdown plus JSON.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a
+                  href={`/api/org-audit/download?id=${encodeURIComponent(payload.resultId)}&format=md`}
+                  className="glass-button"
+                >
+                  Download Markdown
+                </a>
+                <a
+                  href={`/api/org-audit/download?id=${encodeURIComponent(payload.resultId)}&format=json`}
+                  className="glass-button"
+                >
+                  Download JSON
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* --------------------------------------------------- next step + upgrades */}
+      <section className="mt-10 glass-panel glass-strong p-6">
+        <h2 className="text-[17px] font-semibold">Next step</h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+          {payload.nextStep.text}
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            href={`/services#talk-to-agent?org_audit_run=${encodeURIComponent(payload.resultId)}`}
+            className="glass-button glass-button--primary"
+          >
+            Book a call
+          </Link>
+          <a href={payload.nextStep.bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button">
+            Book directly
+          </a>
+        </div>
+      </section>
+
+      <section className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="glass-panel p-5">
+          <h3 className="text-[15.5px] font-semibold">Want this team’s ready-to-use prompts and templates?</h3>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+            The Agent Workforce Kit, $349: the prompts and templates behind the agents above, ready to adapt.
+          </p>
+          <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="glass-button mt-4 inline-block">
+            Get the Agent Workforce Kit ($349)
+          </a>
+        </div>
+        <div className="glass-panel p-5">
+          <h3 className="text-[15.5px] font-semibold">Want it built for you?</h3>
+          <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+            The AI-Native Company Brain build, $2,500 one time: the brain, the first agents and the review
+            rhythm, built with you.
+          </p>
+          <a
+            href={payload.upgrade.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-button glass-button--primary mt-4 inline-block"
+          >
+            Book the AI-Native Company Brain ($2,500)
+          </a>
+        </div>
+      </section>
+
+      <section className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-[12.5px] leading-relaxed text-text-dim">
+          This audit is guidance based on public information and your answers. It does not guarantee outcomes.
+        </p>
+        <a
+          href={payload.upgrade.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="glass-button glass-button--primary"
+        >
+          Book a call
+        </a>
+      </section>
+
+      {topAgentNames.length > 0 && (
+        <p className="sr-only">
+          Top agents: {topAgentNames.join(', ')}. Top workflows: {workflows.slice(0, 3).map((w) => w.name).join(', ')}.
+        </p>
+      )}
+    </>
+  )
+}

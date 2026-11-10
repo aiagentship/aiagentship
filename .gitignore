@@ -29,7 +29,6 @@ test-results/
 playwright-report/
 .DS_Store
 .vercel
-.env*
 
 # Audit tool runtime data (local store)
 data/
