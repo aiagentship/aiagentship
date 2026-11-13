@@ -27,7 +27,7 @@ export async function GET() {
     <title>${escapeXml(`${BRAND.name} Guides`)}</title>
     <link>${absoluteUrl('/guides')}</link>
     <atom:link href="${absoluteUrl('/rss.xml')}" rel="self" type="application/rss+xml"/>
-    <description>Answer-first guides on agent-ready websites, AEO, llms.txt, AI crawlers, schema, MCP, and agentic funnels.</description>
+    <description>Answer-first guides on AI-native organizations, llms.txt, AI crawlers, schema, MCP, and agent-ready websites.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}

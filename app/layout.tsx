@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   authors: [{ name: 'AI Agentship', url: 'https://www.aiagentship.com/' }],
   creator: 'AI Agentship', publisher: 'AI Agentship',
   icons: { icon: '/logo.png', apple: '/logo.png' },
-  category: 'AI-native web design',
-  keywords: ['AI-native website', 'agent-ready website', 'Agentic Funnel', 'Agent-First Optimization', 'AEO', 'llms.txt', 'MCP', 'WebMCP', 'Forward-Deployed Designer'],
+  category: 'AI consulting',
+  keywords: ['AI-native organization', 'company brain', 'agent workforce', 'AI-native audit', 'B2B consulting', 'professional services'],
 }
 
 export const viewport = {

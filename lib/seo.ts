@@ -42,11 +42,16 @@ export function metadataForPage(
           url: absoluteUrl('/opengraph-image'),
           width: 1200,
           height: 630,
-          alt: 'AI Agentship, Agentic Funnels and AI-native, agent-ready websites.',
+          alt: 'AI Agentship, AI-native company brains and agent workforces for B2B service firms.',
         },
       ],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [absoluteUrl('/opengraph-image')] },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [{ url: absoluteUrl('/opengraph-image'), alt: 'AI Agentship, AI-native company brains and agent workforces for B2B service firms.' }],
+    },
     robots: {
       index: true,
       follow: true,

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND, CTAS, ORG_AUDIT_SECTION } from '@/lib/offer'
+import { BRAND, CTAS, KIT_URL, ORG_AUDIT_SECTION } from '@/lib/offer'
 import { JotformAgent } from '@/components/jotform-agent'
 
 export function HomepageOrg() {
@@ -24,6 +24,11 @@ export function HomepageOrg() {
                 Or check how AI reads your website: Agent-Ready Audit
               </Link>
             </div>
+            <p className="mt-4 text-[13px]">
+              <Link href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
+                See a sample blueprint
+              </Link>
+            </p>
 
             <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
               <form action="/ai-native-org-audit" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -128,7 +133,7 @@ export function HomepageOrg() {
           <div className="section-head">
             <span className="section-eyebrow">What we build</span>
             <h2>AI-Native Company Brain</h2>
-            <p className="mt-4 text-lg text-muted-foreground">$2,500 one time</p>
+            <p className="mt-4 text-lg text-muted-foreground">$2,500 one time, delivered in about two weeks</p>
           </div>
           <div className="mt-8 glass-panel p-8">
             <ul className="grid gap-3 sm:grid-cols-2">
@@ -194,8 +199,8 @@ export function HomepageOrg() {
           <div className="mt-8 space-y-3">
             {[
               { q: 'What do I get?', a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need, 5-8 recommended agents with their jobs, and a clear start-here recommendation. Delivered by email.' },
-              { q: 'Is it free?', a: 'Yes. The AI-Native Org Audit is free. We read your public pages and email you a blueprint. No signup required.' },
-              { q: 'What do you read from my site?', a: 'Only what is already public: your homepage, services, about, pricing, and FAQ pages. We do not access anything behind a login.' },
+              { q: 'Is it free?', a: 'Yes. The AI-Native Org Audit is free. We email you the results. No account needed.' },
+              { q: 'What do you read from my site?', a: 'We read your public pages (such as homepage, services, about, pricing, case studies, blog, careers and team pages) and run a few public web searches about your company. We store role titles and counts, not personal details about individuals. We never access anything behind a login.' },
               { q: 'Do you guarantee results?', a: 'No. Audits and blueprints are guidance, not guaranteed outcomes. We do not guarantee revenue, traffic, AI citations, or ROI.' },
               { q: 'How long does the build take?', a: 'The AI-Native Company Brain is delivered in about two weeks, including a training session and an update process.' },
             ].map((faq) => (
@@ -220,14 +225,19 @@ export function HomepageOrg() {
             <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">
               Get my AI-Native Org Audit
             </Link>
-            <Link href="/services" className="glass-button">
+            <Link href={CTAS.booking.url} className="glass-button">
               Book a call
             </Link>
           </div>
+          <p className="mt-5 text-[13px]">
+            <Link href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
+              See a sample blueprint
+            </Link>
+          </p>
           <p className="mt-6 text-[12.5px] text-text-dim">
             Prefer to build it yourself?{' '}
-            <a href="https://whop.com/ai-agentship-com/agent-ready-kit/" className="underline" target="_blank" rel="noopener noreferrer">
-              Get the Agent Ready Starter Kit
+            <a href={KIT_URL} className="underline" target="_blank" rel="noopener noreferrer">
+              Get the Agent Ready Kit (free)
             </a>
             .
           </p>

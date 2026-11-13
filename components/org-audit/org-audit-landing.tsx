@@ -65,6 +65,11 @@ export function OrgAuditLanding({ initialDomain = '' }: { initialDomain?: string
         <span className="section-eyebrow">{section.eyebrow}</span>
         <h1 className="mx-auto mt-3 max-w-3xl">{section.h2}</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">{section.body}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-[14px]">
+          <a href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
+            See a sample blueprint
+          </a>
+        </p>
       </header>
 
       <section className="!py-8">
@@ -113,9 +118,11 @@ export function OrgAuditLanding({ initialDomain = '' }: { initialDomain?: string
                 className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand,#c35f3c)]"
               />
               <span>
-                I agree to the privacy note: only public pages are read, nothing confidential should be entered,
-                and the AI providers that process this audit handle the information entered. I can ask for
-                deletion at any time.
+                I agree to the privacy note: we read your public pages (such as homepage, services, about, pricing,
+                case studies, blog, careers and team pages) and run a few public web searches about your company.
+                We store role titles and counts, not personal details about individuals. We never access anything
+                behind a login. Nothing confidential should be entered, and the AI providers that process this audit
+                handle the information entered. I can ask for deletion at any time.
               </span>
             </label>
 

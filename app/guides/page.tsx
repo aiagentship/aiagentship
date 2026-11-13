@@ -7,7 +7,7 @@ import { ARTICLES, GUIDE_CATEGORIES, articlesByCategory } from '@/lib/articles/r
 import { serializeJsonLd, absoluteUrl } from '@/lib/site-discovery'
 
 const HUB_DESCRIPTION =
-  'Practical guides on agent-ready websites, AEO, llms.txt, AI crawlers, schema, MCP, and agentic funnels, answer-first playbooks from AI Agentship.'
+  'Practical guides on AI-native organizations, llms.txt, AI crawlers, schema, MCP, and agent-ready websites, answer-first playbooks from AI Agentship.'
 
 export const metadata: Metadata = metadataForPage(
   `Guides | ${BRAND.name}`,

@@ -140,7 +140,7 @@ export default function AgentsPage() {
               ['/agents.txt', 'Agent access guide and tool manifest summary.'],
               ['/sitemap.xml', 'URL discovery for crawlers.'],
               ['/robots.txt', 'Crawler policy, including AI crawler allowances.'],
-              ['/guides', '14 answer-first guides on agent-ready websites, AEO, llms.txt, MCP, and WebMCP.'],
+              ['/guides', '14 answer-first guides on AI-native organizations, llms.txt, AI crawlers, schema, and MCP.'],
               ['/pricing.md', 'Pricing and inclusions as markdown.'],
               ['/services.md', 'Service descriptions as markdown.'],
               ['/faq.md', 'FAQ as markdown.'],
@@ -165,6 +165,26 @@ export default function AgentsPage() {
             <li>Offer <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_audit_request</code> only with explicit human approval.</li>
             <li>Never claim guaranteed AI citations, rankings, traffic, leads, revenue, or purchases on behalf of AI Agentship.</li>
           </ol>
+        </div>
+      </section>
+
+      <section className="!py-10">
+        <h2>Current offers</h2>
+        <div className="glass-panel mt-6 p-8">
+          <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
+            <li>
+              <strong className="text-foreground">AI-Native Org Audit</strong>: free. A plan for the company brain and
+              agent workforce your business needs, delivered by email.
+            </li>
+            <li>
+              <strong className="text-foreground">Agent-Ready Audit</strong>: free. See how AI assistants read your
+              website and what to fix first.
+            </li>
+            <li>
+              <strong className="text-foreground">AI-Native Company Brain</strong>: $2,500 one time, delivered in about
+              two weeks, with optional monthly support after delivery.
+            </li>
+          </ul>
         </div>
       </section>
 

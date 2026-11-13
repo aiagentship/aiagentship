@@ -6,7 +6,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `FAQ | ${BRAND.name}`,
-  'Questions about Agentic Funnels, AI-native websites, AEO, llms.txt, MCP, WebMCP, pricing, and timelines.',
+  'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.',
   '/faq',
 )
 
@@ -15,7 +15,7 @@ export default function FaqPage() {
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
         <span className="section-eyebrow">FAQ</span>
-        <h1 className="mt-3">Questions about Agentic Funnels, answered.</h1>
+        <h1 className="mt-3">Questions about AI-native organizations, answered.</h1>
       </header>
       <FaqSection />
       <FinalCta />

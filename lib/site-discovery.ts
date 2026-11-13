@@ -16,6 +16,7 @@ import {
   SITE_ORIGIN,
   SITE_UPDATED,
   absoluteUrl,
+  SOLUTION,
   ABOUT,
   AUDIT_SECTION,
   FRAMEWORK,
@@ -27,7 +28,7 @@ export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
 export const SITE_SECTIONS = {
   home: { title: 'Home', path: '/' },
   problem: { title: 'The problem', path: '/#problem' },
-  solution: { title: 'Build an Agentic Funnel', path: '/#solution' },
+  solution: { title: 'Build a company brain', path: '/#solution' },
   beforeAfter: { title: 'Before and after', path: '/#before-after' },
   included: { title: "What's included", path: '/#included' },
   who: { title: 'Who this is for', path: '/#who' },
@@ -108,12 +109,18 @@ export const structuredData = {
     {
       '@type': 'Service',
       '@id': absoluteUrl('/#service'),
-      name: 'Agent-Ready Website Build',
+      name: 'AI-Native Company Brain',
       url: absoluteUrl('/services'),
-      serviceType: ['Agent-ready website build', 'Agentic Funnel design', 'Agent-First Optimization (AEO)'],
+      serviceType: ['AI-native organization setup', 'Company brain build', 'Agent workforce design'],
       description: BRAND.positioningNote,
       provider: { '@id': absoluteUrl('/#organization') },
       areaServed: 'Worldwide',
+      offers: {
+        '@type': 'Offer',
+        price: '2500',
+        priceCurrency: 'USD',
+        url: absoluteUrl('/pricing'),
+      },
     },
     {
       '@type': 'FAQPage',
@@ -124,20 +131,6 @@ export const structuredData = {
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
       })),
-    },
-    {
-      '@type': 'Product',
-      '@id': absoluteUrl('/#offer-framework'),
-      name: 'Agentic Funnel Framework',
-      description: 'A one-time template kit for building Agentic Funnels: starter template, llms.txt generator, Company Brain template, MCP scaffold, WebMCP snippet, and launch checklist.',
-      brand: { '@type': 'Brand', name: BRAND.name },
-      offers: {
-        '@type': 'Offer',
-        url: absoluteUrl('/framework'),
-        price: '299',
-        priceCurrency: 'USD',
-        seller: { '@id': absoluteUrl('/#organization') },
-      },
     },
   ],
 }
@@ -285,14 +278,16 @@ ${CONTACT_MD_BODY}
 
 ## Start here
 
+- Free AI-Native Org Audit: ${absoluteUrl('/ai-native-org-audit')}
 - Free Agent-Ready Website Audit: ${absoluteUrl('/audit')}
+- Book a call: ${CTAS.booking.url}
 - Contact form: ${absoluteUrl('/contact')}
 
 Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free Agent-Ready Website Audit to see where your site is unclear and what to improve for human buyers, AI assistants, and agents.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Org Audit to get a plan for your company brain and agent workforce, or the free Agent-Ready Website Audit to see where your site is unclear. Book a call to scope the AI-Native Company Brain.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -306,11 +301,11 @@ ${BRAND.proofLine}
 
 Your website was built for humans and Google. The next buyer may be an agent. If your positioning, docs, pricing, integrations, and FAQs are unclear, AI systems may summarize your company incorrectly, or overlook it entirely.
 
-## The solution: build an Agentic Funnel
+## The solution: build a company brain
 
-An Agentic Funnel is a website designed to convert human buyers while giving AI assistants, developers, and agents structured context and optional tools.
+${SOLUTION.body}
 
-${SPRINT_DELIVERABLES.items.map((item) => '- ' + item).join('\n')}
+${SOLUTION.pillars.map((pillar) => `- **${pillar.title}:** ${pillar.summary}`).join('\n')}
 
 ## Who this is for
 
@@ -338,12 +333,12 @@ ${BRAND.positioningNote}
 
 ## Category
 
-${CATEGORY_LANGUAGE.join(', ')}. Agent-First Optimization (AEO) means optimizing a website for AI discovery, comprehension, and action, it does not replace SEO.
+${CATEGORY_LANGUAGE.join(', ')}.
 
 ## Offers
 
 ${publicPlans.map((plan) => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
-- [Agentic Funnel Framework](${absoluteUrl('/framework')}): one-time template kit for building Agentic Funnels.
+
 
 ## Key facts
 
@@ -431,17 +426,17 @@ export const PUBLIC_PAGES = [
   { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
   { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
   { path: '/audit', title: `Free Agent-Ready Website Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Get a free Agent-Ready Website Audit. Agent-Ready Website Builds start at $2,500; Agentic Funnels and managed growth are scoped separately.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Company Brain is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.' },
   { path: '/framework', title: `Agentic Funnel Framework | ${BRAND.name}`, description: 'The Agentic Funnel build kit: starter template, llms.txt generator, Company Brain template, MCP scaffold, and launch checklist.' },
-  { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about Agentic Funnels, AI-native websites, AEO, llms.txt, MCP, WebMCP, pricing, and timelines.' },
+  { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
-  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with a free Agent-Ready Website Audit or discuss an Agent-Ready Website Build.' },
+  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with the free AI-Native Org Audit or book a call to scope the AI-Native Company Brain.' },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship.' },
   {
     path: '/guides',
     title: `Guides | ${BRAND.name}`,
     description:
-      'Answer-first guides on agent-ready websites, AEO, llms.txt, AI crawlers, schema markup, MCP, and agentic funnels.',
+      'Answer-first guides on AI-native organizations, llms.txt, AI crawlers, schema markup, MCP, and agent-ready websites.',
     modifiedAt: SITE_UPDATED,
   },
   ...ARTICLES.map((article) => ({

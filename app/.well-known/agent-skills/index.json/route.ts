@@ -9,7 +9,7 @@ export function GET() {
           name: 'ai-agentship-discovery',
           type: 'reference',
           description:
-            "Discover AI Agentship's Agentic Funnel offer: AI-native website design, Agent-First Optimization (AEO), pricing, the free AI-readiness audit, and the contact path.",
+            "Discover AI Agentship's AI-native organization offer: company brain and agent workforce for B2B service firms, the free AI-Native Org Audit, the free Agent-Ready Audit, pricing, and the contact path.",
           url: 'https://www.aiagentship.com/agents.txt',
           sha256: 'not-applicable-public-reference',
         },

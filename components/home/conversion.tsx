@@ -75,7 +75,7 @@ export function FaqSection() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="section-head">
           <span className="section-eyebrow">FAQ</span>
-          <h2 id="faq-h">Questions about agent-ready websites and Agentic Funnels.</h2>
+          <h2 id="faq-h">Questions about AI-native organizations, answered.</h2>
         </div>
         <div className="mx-auto max-w-3xl">
           {FAQS.map((item) => (

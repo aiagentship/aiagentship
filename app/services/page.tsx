@@ -98,8 +98,8 @@ export default function ServicesPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>See your site first. Then decide.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Run the free audit to see your website the way AI sees it, or skip ahead and book a 30-minute
-            design tour session to scope the work.
+            Run the free audit to see your website the way AI sees it, or skip ahead and book a free 30-minute
+            call to scope the work.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
@@ -116,8 +116,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-center">Talk to our AI agent</h2>
           <p className="mt-3 text-center text-muted-foreground">
-            Ask anything about AI Agentship, agent-ready websites, or your own site. The agent answers from our approved
-            knowledge base and can hand off to a human or book a design tour session for you.
+            Ask anything about AI Agentship, the free audits, or your own site. The agent answers from our approved
+            knowledge base and can hand off to a human or book a call for you.
           </p>
           <div className="mt-8">
             <JotformAgent />

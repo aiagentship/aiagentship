@@ -53,7 +53,7 @@ const serviceSchema = {
 const planSchema = {
   type: 'object',
   properties: {
-    plan: { type: 'string', enum: ['audit', 'build', 'full-build', 'funnel', 'managed'], description: 'Which offer to describe.' },
+    plan: { type: 'string', enum: ['audit', 'org-audit', 'brain', 'build', 'full-build', 'funnel', 'managed'], description: 'Which offer to describe.' },
   },
   additionalProperties: false,
 }
@@ -74,9 +74,9 @@ const descriptor = (
 
 // Read-only MCP tool layer (server-side or bridge), approved public information only.
 export const TOOL_DESCRIPTORS = [
-  descriptor('get_company_overview', 'Read who AI Agentship is, what an Agentic Funnel is, and the core promise.'),
+  descriptor('get_company_overview', 'Read who AI Agentship is, what the company brain and agent workforce offer is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Full Agentic Funnel Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Company Brain.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
@@ -84,9 +84,9 @@ export const TOOL_DESCRIPTORS = [
 
 // WebMCP layer, agentic web standard tools (Chrome 149+ origin trial where applicable).
 export const WEBMCP_TOOL_DESCRIPTORS = [
-  descriptor('get_company_overview', 'Read who AI Agentship is and what an Agentic Funnel is.', empty, 'webmcp'),
+  descriptor('get_company_overview', 'Read who AI Agentship is and what the company brain and agent workforce offer is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read pricing and inclusions for the Agent-Ready Website Audit, Website Build, Full Agentic Funnel Build, Agentic Funnel, and Managed Agentic Growth System.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Company Brain.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
@@ -109,7 +109,7 @@ export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIP
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
 const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).strict()
-const planInput = z.object({ plan: z.enum(['audit', 'build', 'full-build', 'funnel', 'managed']).optional() }).strict()
+const planInput = z.object({ plan: z.enum(['audit', 'org-audit', 'brain', 'build', 'full-build', 'funnel', 'managed']).optional() }).strict()
 const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
 
@@ -186,7 +186,7 @@ export function faqAnswer(question: string) {
   return {
     answered: false,
     answer:
-      'That question is outside the approved AI Agentship knowledge base. Try asking what we do, who it is for, what an Agentic Funnel is, pricing, MCP vs WebMCP, or how to get started.',
+      'That question is outside the approved AI Agentship knowledge base. Try asking what we do, who it is for, what the company brain is, pricing, MCP vs WebMCP, or how to get started.',
     source: absoluteUrl('/faq.md'),
   }
 }

@@ -19,7 +19,7 @@ export function CalendlyWebMCP() {
         w.webmcp.registerTool({
           name: 'book_meeting',
           description:
-            'Allows an AI agent to pre-fill and initiate a 30-minute design tour session on Calendly on behalf of a human user.',
+            'Allows an AI agent to pre-fill and initiate a 30-minute call on Calendly on behalf of a human user.',
           parameters: {
             type: 'object',
             properties: {

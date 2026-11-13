@@ -1,4 +1,4 @@
-// AI Agentship, single source of truth for the Agentic Funnel offer.
+// AI Agentship, single source of truth for site copy and offers.
 // Feeds: website pages, llms.txt + markdown layer, MCP/WebMCP tools, Ask AI, audit tool.
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
@@ -29,10 +29,12 @@ export const BRAND = {
     'AI Agentship builds AI-native company brains and agent workforces for small B2B service businesses: a structured, maintained knowledge layer of the company (services, past work, processes, voice, pricing) plus agents doing real jobs with it. Start with the free AI-Native Org Audit.',
 } as const
 export const CATEGORY_LANGUAGE = [
-  'AI-native website',
-  'Agent-ready website',
-  'Agentic Funnel',
-  'Agent-First Optimization (AEO)',
+  'AI-native organization',
+  'company brain',
+  'agent workforce',
+  'AI-native audit',
+  'B2B consulting',
+  'professional services',
 ] as const
 
 // The three audiences every Agentic Funnel serves.
@@ -63,18 +65,20 @@ export const THREE_AUDIENCES = [
   },
 ] as const
 
-// Booking for premium offers (Agentic Funnel, Managed Growth, builds).
+// The one booking link used by every "Book a call" button on the site.
 export const BOOKING_URL = 'https://calendly.com/chat-aiagentship/30min'
-// Free tripwire offered after the audit results are shown.
+// Free kit offered after the audit results are shown.
 export const KIT_URL = 'https://whop.com/ai-agentship-com/agent-ready-kit/'
+// Paid kit: Agent Workforce Kit, $349.
+export const WORKFORCE_KIT_URL = 'https://whop.com/ai-agentship-com/agent-workforce-kit'
 
 export const CTAS = {
   primary: { label: 'Get my AI-Native Org Audit', url: '/ai-native-org-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#agent-ready-build' },
-  booking: { label: 'Book a design tour session', url: '/services#talk-to-agent' },
-  kit: { label: 'Get Free Agent Ready Kit', url: KIT_URL },
+  booking: { label: 'Book a call', url: BOOKING_URL },
+  kit: { label: 'Get the free Agent Ready Kit', url: KIT_URL },
 } as const
 
 // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ HOMEPAGE SECTIONS ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
@@ -260,9 +264,9 @@ export const DEMO = {
   askAiQuestions: [
     'What does AI Agentship do?',
     'Who is AI Agentship for?',
-    'What is an Agentic Funnel?',
-    'What is included in the Agent-Ready Website Build?',
-    'How much does an AI-native website cost?',
+    'What is the AI-Native Org Audit?',
+    'What is included in the AI-Native Company Brain?',
+    'How much does AI Agentship cost?',
     'Does AI Agentship guarantee AI citations?',
     'What is the difference between MCP and WebMCP?',
   ],
@@ -326,6 +330,43 @@ export const OFFERS: Offer[] = [
     ],
     cta: CTAS.primary.label,
     ctaUrl: CTAS.primary.url,
+  },
+  {
+    id: 'org-audit',
+    name: 'AI-Native Org Audit',
+    price: 'Free',
+    pricingLogic: 'Free Ãƒâ€šÃ‚Â· plan delivered by email',
+    bestFor: 'Firms that want a plan for a company brain and an agent workforce',
+    purpose:
+      'Enter your website and get a plan for the company brain and agent workforce your business needs, and where to start. We email you the blueprint.',
+    includes: [
+      'Readiness scores across knowledge, workflows, tools, team and governance',
+      'Workflow map with automation potential and estimated hours saved',
+      'Company Brain map: seven collections, what exists and what only you can supply',
+      'A designed agent team with owners, review gates and build order',
+      'A 30/60/90 start-here roadmap',
+    ],
+    cta: CTAS.primary.label,
+    ctaUrl: CTAS.primary.url,
+  },
+  {
+    id: 'brain',
+    name: 'AI-Native Company Brain',
+    price: '$2,500 one time',
+    pricingLogic: 'One-time fee - about two weeks',
+    bestFor: 'B2B consulting and professional services firms',
+    purpose:
+      'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus one connected agent, delivered in about two weeks. Optional monthly support after delivery.',
+    includes: [
+      'Your company knowledge organized once: services, past work, processes, voice, pricing',
+      'One connected agent doing a real job with the brain',
+      'A training session for your team',
+      'An update process so the brain stays current',
+      'Optional monthly support after delivery',
+    ],
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
   },
   {
     id: 'build',
@@ -412,7 +453,7 @@ export const OFFERS: Offer[] = [
 ]
 
 export type Offer = {
-  id: 'audit' | 'build' | 'full-build' | 'funnel' | 'managed'
+  id: 'audit' | 'org-audit' | 'brain' | 'build' | 'full-build' | 'funnel' | 'managed'
   name: string
   price: string
   pricingLogic: string
@@ -432,13 +473,13 @@ export const ORG_AUDIT_SECTION = {
   inputLabel: 'Enter your website URL',
   placeholder: 'yourcompany.com',
   button: 'Get my AI-Native Org Audit',
-  heroMicrocopy: 'Free. Results by email. No signup required.',
-  microcopy: 'Free. We read your public pages and email you a blueprint. No signup required.',
+  heroMicrocopy: 'Free. We email you the results. No account needed.',
+  microcopy: 'Free. We email you the results. No account needed.',
 } as const
 
 export const PRICING = {
-  h2: 'Start with a free audit. Ship in a week.',
-  plans: OFFERS.filter((offer) => offer.id === 'audit' || offer.id === 'build').map((offer) => ({
+  h2: 'Start with a free audit. Build the company brain in about two weeks.',
+  plans: OFFERS.filter((offer) => offer.id === 'audit' || offer.id === 'org-audit' || offer.id === 'brain').map((offer) => ({
     id: offer.id,
     name: offer.name,
     price: offer.price,
@@ -451,7 +492,7 @@ export const PRICING = {
     external: offer.external ?? false,
   })),
   footnote:
-    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. B2B Agentic Website Build, $2,500, delivered in 1 week. A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. MCP/WebMCP is an optional add-on. Prefer to build it yourself? Get the Agent Ready Starter Kit ($349).',
+    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. The AI-Native Company Brain is $2,500 one time, delivered in about two weeks. Prefer to build it yourself? Get the Agent Ready Kit (free).',
 } as const
 
 export const FAQS = [
@@ -461,11 +502,11 @@ export const FAQS = [
   },
   {
     q: 'Is it free?',
-    a: 'Yes. The AI-Native Org Audit is free. We read your public pages and email you a blueprint. No signup required.',
+    a: 'Yes. The AI-Native Org Audit is free. We email you the results. No account needed.',
   },
   {
     q: 'What do you read from my site?',
-    a: 'Only what is already public: your homepage, services, about, pricing, and FAQ pages. We do not access anything behind a login.',
+    a: 'We read your public pages (such as homepage, services, about, pricing, case studies, blog, careers and team pages) and run a few public web searches about your company. We store role titles and counts, not personal details about individuals. We never access anything behind a login.',
   },
   {
     q: 'Do you guarantee results?',
@@ -488,13 +529,8 @@ export const FINAL_CTA = {
 export const NAV_LINKS = [
   { label: 'Services', url: '/services' },
   { label: 'Org Audit', url: '/ai-native-org-audit' },
-  { label: 'Site Audit', url: '/audit' },
   { label: 'Pricing', url: '/pricing' },
-  { label: 'Guides', url: '/guides' },
-  { label: 'Framework', url: '/framework' },
-  { label: 'FAQ', url: '/faq' },
   { label: 'About', url: '/about' },
-  { label: 'Agents', url: '/agents' },
 ] as const
 
 // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ TRUST & GUARDRAILS (claims discipline) ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
@@ -521,11 +557,29 @@ export const SERVICES = {
   body: 'The AI-Native Company Brain: a structured, maintained knowledge layer of your company plus an agent doing one real job with it.',
   items: [
     {
+      slug: 'ai-native-org-audit',
+      title: 'AI-Native Org Audit',
+      price: 'Free',
+      summary: 'Enter your website and get a plan for the company brain and agent workforce your business needs, and where to start.',
+      body: 'We read your public pages, map your workflows, design an agent team with owners and review gates, and email you a 30/60/90 blueprint. No account needed.',
+      cta: CTAS.primary.label,
+      ctaUrl: CTAS.primary.url,
+    },
+    {
+      slug: 'agent-ready-audit',
+      title: 'Agent-Ready Audit',
+      price: 'Free',
+      summary: 'See how AI assistants read your website and what to fix first.',
+      body: 'An instant AI-readiness score across Discovery, Data Quality, and Actionability, with a prioritized fix list. The full report unlocks with your name and email.',
+      cta: CTAS.auditRun.label,
+      ctaUrl: CTAS.auditRun.url,
+    },
+    {
       slug: 'ai-native-company-brain',
       title: 'AI-Native Company Brain',
-      price: '\,500 one time',
+      price: '$2,500 one time',
       summary: 'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus one connected agent and a training session.',
-      body: 'We organize your company knowledge once so agents can work from it: services, past work, processes, voice, and pricing. Includes one connected agent doing a real job, a training session, and an update process. Optional monthly support after delivery.',
+      body: 'We organize your company knowledge once so agents can work from it: services, past work, processes, voice, and pricing. Delivered in about two weeks. Includes one connected agent doing a real job, a training session, and an update process. Optional monthly support after delivery.',
       cta: CTAS.booking.label,
       ctaUrl: CTAS.booking.url,
       external: true,
@@ -533,7 +587,7 @@ export const SERVICES = {
     {
       slug: 'agent-ready-website',
       title: 'Agent-Ready Website',
-      price: 'From \,500',
+      price: 'From $2,500',
       summary: 'A conversion-focused site with structured content, schema, llms.txt and the Company Brain content pack. MCP/WebMCP is an optional add-on.',
       body: 'A conversion-focused website plus the structured content, schema, and machine-readable layer that make it agent-ready. Delivered in 1 week. MCP/WebMCP is an optional add-on.',
       cta: CTAS.booking.label,
@@ -576,7 +630,7 @@ export const ABOUT = {
 export const CONTACT = {
   h2: 'Book a call, or start with the audit.',
   body:
-    'Book a free 30-minute design tour session for Agentic Funnel and Managed Growth scoping, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
+    'Book a free 30-minute call to scope the AI-Native Company Brain, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -678,7 +732,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'what-we-do',
     question: 'What does AI Agentship do?',
     answer:
-      'AI Agentship builds agent-ready websites for companies selling to both humans and machines. The core offer is the Agent-Ready Website Build: a conversion-focused website retrofit or new build with structured content, schema, machine-readable service pages, agent-friendly docs, and tracking, plus a free Agent-Ready Website Audit to see where you stand. We also design Agentic Funnels for firms with repeatable sales workflows.',
+      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company) and an agent workforce that works from it. Start with the free AI-Native Org Audit, or the free Agent-Ready Website Audit to see how AI reads your site. The paid offer is the AI-Native Company Brain: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
     source: '/company.md',
     keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer', 'build'],
   },
@@ -700,17 +754,17 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'build-includes',
-    question: 'What is included in the Agent-Ready Website Build?',
+    question: 'What is included in the AI-Native Company Brain?',
     answer:
-      'The build covers a conversion-focused website retrofit or new build, structured content and schema across key pages, clean information architecture, machine-readable service pages, agent-friendly docs and tracking, a messaging and positioning rewrite, llms.txt and a Company Brain content pack, optional MCP/WebMCP layers, and a 30-day post-launch AI visibility review.',
+      'The AI-Native Company Brain organizes your company knowledge once (services, past work, processes, voice, pricing), includes one connected agent doing a real job, a training session, and an update process. It is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
     source: '/pricing.md',
-    keywords: ['included', 'build', 'retrofit', 'deliverables', 'get', 'what', 'package', 'scope'],
+    keywords: ['included', 'brain', 'deliverables', 'get', 'what', 'package', 'scope'],
   },
   {
     id: 'pricing',
-    question: 'How much does an AI-native website cost?',
+    question: 'How much does AI Agentship cost?',
     answer:
-      'The Agent-Ready Website Audit is free online, the full report and fix list unlock with your name and email. The Agent-Ready Website Build starts from $2,500 as a project fee, a full multi-page Agentic Funnel Build runs $15,000-$25,000, Agentic Funnel setup starts at $5,000 with a $3,000-$7,500/mo retainer, and a Managed Agentic Growth System starts at $7,500/mo. The Agentic Funnel Framework template starts at $299 one-time.',
+      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Company Brain is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a call at https://calendly.com/chat-aiagentship/30min to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -782,7 +836,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free Agent-Ready Website Audit at aiagentship.com/audit. Enter your website URL for an instant agent-readiness score, then book a design tour session to scope the Agent-Ready Website Build or use the contact page.',
+      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a call at https://calendly.com/chat-aiagentship/30min to scope the AI-Native Company Brain, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },
@@ -811,9 +865,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'book-call',
-    question: 'How do I book a design tour session?',
+    question: 'How do I book a call?',
     answer:
-      'Book a free 30-minute design tour session at https://calendly.com/chat-aiagentship/30min. We review your audit results, confirm which engagement fits, build, funnel, or managed system, and send a written scope with pricing.',
+      'Book a free 30-minute call at https://calendly.com/chat-aiagentship/30min. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
     source: '/contact.md',
     keywords: ['book', 'call', 'strategy', 'meeting', 'calendly', 'calendar', 'schedule', 'talk', 'consultation'],
   },

@@ -1,17 +1,17 @@
 import Link from 'next/link'
-import { BRAND, NAV_LINKS, CTAS } from '@/lib/offer'
+import { BRAND, NAV_LINKS, CTAS, KIT_URL, WORKFORCE_KIT_URL } from '@/lib/offer'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
     { label: 'Services', href: '/services' },
+    { label: 'Org Audit', href: '/ai-native-org-audit' },
     { label: 'Pricing', href: '/pricing' },
-    { label: 'Agentic Funnel Framework', href: '/framework' },
-    { label: 'Free Agent-Ready Website Audit', href: '/audit' },
-    { label: 'Agent Ready Starter Kit', href: 'https://whop.com/ai-agentship-com/agent-ready-kit/' },
+    { label: 'Site Audit', href: '/audit' },
+    { label: 'Agent Ready Kit (free)', href: KIT_URL },
+    { label: 'Agent Workforce Kit ($349)', href: WORKFORCE_KIT_URL },
   ],
   Explore: [
     { label: 'Guides', href: '/guides' },
-    { label: 'The demo', href: '/#demo' },
     { label: 'How it works', href: '/#how-it-works' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
@@ -38,7 +38,7 @@ export function Footer() {
               <img src="/logo.png" alt="" width={28} height={28} className="rounded-full" />
               <span className="text-sm font-semibold">AI Agentship</span>
             </Link>
-            <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
             <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
               {CTAS.primary.label}
             </Link>

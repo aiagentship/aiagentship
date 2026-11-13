@@ -114,7 +114,7 @@ function ScoreBar({ label, score, explanation }: { label: string; score: number;
   )
 }
 
-export function OrgAuditResult({ initial }: { initial: ResultPayload }) {
+export function OrgAuditResult({ initial, sample = false }: { initial: ResultPayload; sample?: boolean }) {
   const [payload, setPayload] = useState(initial)
   const [email, setEmail] = useState('')
   const [unlocking, setUnlocking] = useState(false)
@@ -163,10 +163,18 @@ export function OrgAuditResult({ initial }: { initial: ResultPayload }) {
     <>
       {/* ---------------------------------------------------------- header */}
       <header className="page-hero !px-0 !pt-0">
+        {sample && (
+          <div className="glass-inset mb-5 p-4 text-[13.5px] leading-relaxed text-muted-foreground">
+            <strong className="text-foreground">Sample: fictional company.</strong> This blueprint was generated for a
+            fictional company to show what the AI-Native Org Audit produces. The names and numbers are illustrative.
+            Audits and blueprints are guidance, not guaranteed outcomes.
+          </div>
+        )}
         <span className="section-eyebrow">AI-Native Org Blueprint</span>
         <h1 className="mt-3">{payload.domain}</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Generated {new Date(payload.generatedAt).toLocaleDateString('en-GB')} · Run {payload.resultId}
+          Generated {new Date(payload.generatedAt).toLocaleDateString('en-GB')}
+          {!sample && ` · Run ${payload.resultId}`}
         </p>
         {scores.preliminary && (
           <p className="mt-3 inline-block rounded-full border border-border/60 px-3 py-1 text-[12.5px] text-text-dim">
@@ -546,26 +554,28 @@ export function OrgAuditResult({ initial }: { initial: ResultPayload }) {
               </div>
             ))}
 
-            <div className="glass-inset p-5 md:col-span-2">
-              <h3 className="text-[14.5px] font-semibold">Download your blueprint</h3>
-              <p className="mt-1 text-[13px] text-text-dim">
-                Framework-neutral: the team design and full blueprint as Markdown plus JSON.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-3">
-                <a
-                  href={`/api/org-audit/download?id=${encodeURIComponent(payload.resultId)}&format=md`}
-                  className="glass-button"
-                >
-                  Download Markdown
-                </a>
-                <a
-                  href={`/api/org-audit/download?id=${encodeURIComponent(payload.resultId)}&format=json`}
-                  className="glass-button"
-                >
-                  Download JSON
-                </a>
+            {!sample && (
+              <div className="glass-inset p-5 md:col-span-2">
+                <h3 className="text-[14.5px] font-semibold">Download your blueprint</h3>
+                <p className="mt-1 text-[13px] text-text-dim">
+                  Framework-neutral: the team design and full blueprint as Markdown plus JSON.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <a
+                    href={`/api/org-audit/download?id=${encodeURIComponent(payload.resultId)}&format=md`}
+                    className="glass-button"
+                  >
+                    Download Markdown
+                  </a>
+                  <a
+                    href={`/api/org-audit/download?id=${encodeURIComponent(payload.resultId)}&format=json`}
+                    className="glass-button"
+                  >
+                    Download JSON
+                  </a>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
       </section>
@@ -577,15 +587,17 @@ export function OrgAuditResult({ initial }: { initial: ResultPayload }) {
           {payload.nextStep.text}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link
-            href={`/services#talk-to-agent?org_audit_run=${encodeURIComponent(payload.resultId)}`}
+          <a
+            href={payload.nextStep.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
             Book a call
-          </Link>
-          <a href={payload.nextStep.bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button">
-            Book directly
           </a>
+          <Link href="/services#talk-to-agent" className="glass-button">
+            Talk to the agent instead
+          </Link>
         </div>
       </section>
 
@@ -602,8 +614,8 @@ export function OrgAuditResult({ initial }: { initial: ResultPayload }) {
         <div className="glass-panel p-5">
           <h3 className="text-[15.5px] font-semibold">Want it built for you?</h3>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            The AI-Native Company Brain build, $2,500 one time: the brain, the first agents and the review
-            rhythm, built with you.
+            The AI-Native Company Brain build, $2,500 one time, delivered in about two weeks: the brain, the first
+            agents and the review rhythm, built with you.
           </p>
           <a
             href={payload.upgrade.bookingUrl}
