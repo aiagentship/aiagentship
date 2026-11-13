@@ -605,26 +605,36 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
         <div className="glass-panel p-5">
           <h3 className="text-[15.5px] font-semibold">Want this team’s ready-to-use prompts and templates?</h3>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            The Agent Workforce Kit, $349: the prompts and templates behind the agents above, ready to adapt.
+            The Agent Workforce Kit, $350: the prompts and templates behind the agents above, ready to adapt.
           </p>
           <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="glass-button mt-4 inline-block">
-            Get the Agent Workforce Kit ($349)
+            Get the Agent Workforce Kit ($350)
           </a>
         </div>
         <div className="glass-panel p-5">
           <h3 className="text-[15.5px] font-semibold">Want it built for you?</h3>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            The AI-Native Company Brain build, $2,500 one time, delivered in about two weeks: the brain, the first
-            agents and the review rhythm, built with you.
+            The AI-Native Org Build, $2,500 one time, delivered in about two weeks: your company brain plus an agent
+            team, built for you.
           </p>
-          <a
-            href={payload.upgrade.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-button glass-button--primary mt-4 inline-block"
-          >
-            Book the AI-Native Company Brain ($2,500)
-          </a>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a
+              href={payload.upgrade.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-button glass-button--primary"
+            >
+              Book the AI-Native Org Build ($2,500)
+            </a>
+            <a
+              href={payload.upgrade.orgBuildUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-button"
+            >
+              Buy the Org Build
+            </a>
+          </div>
         </div>
       </section>
 

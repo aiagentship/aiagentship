@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND, CTAS, KIT_URL, ORG_AUDIT_SECTION } from '@/lib/offer'
+import { BRAND, CTAS, WORKFORCE_KIT_URL, ORG_AUDIT_SECTION, ORG_BUILD_URL } from '@/lib/offer'
 import { JotformAgent } from '@/components/jotform-agent'
 
 export function HomepageOrg() {
@@ -11,7 +11,7 @@ export function HomepageOrg() {
           <div className="max-w-3xl">
             <span className="layer-tag">
               <span className="layer-dot" />
-              AI-Native Company Brains
+              AI-Native Organizations
             </span>
             <h1 className="hero-title mt-6">{BRAND.headline}</h1>
             <p className="mt-7 max-w-xl text-lg text-muted-foreground">{BRAND.subheadline}</p>
@@ -132,16 +132,17 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What we build</span>
-            <h2>AI-Native Company Brain</h2>
+            <h2>AI-Native Org Build</h2>
             <p className="mt-4 text-lg text-muted-foreground">$2,500 one time, delivered in about two weeks</p>
+            <p className="mt-2 text-[15px] text-muted-foreground">Your company brain plus an agent team, built for you.</p>
           </div>
           <div className="mt-8 glass-panel p-8">
             <ul className="grid gap-3 sm:grid-cols-2">
               {[
-                'Structured knowledge base of your company',
-                'One connected agent doing a real job',
-                'Training session for your team',
-                'Update process so the brain stays current',
+                'Your company knowledge organized once: services, past work, processes, voice, pricing',
+                'A designed agent team with owners, review gates and build order',
+                'A training session for your team',
+                'An update process so the brain stays current',
                 'Optional monthly support after delivery',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-muted-foreground">
@@ -154,6 +155,9 @@ export function HomepageOrg() {
               <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
                 Book a call
               </Link>
+              <a href={ORG_BUILD_URL} target="_blank" rel="noopener noreferrer" className="glass-button">
+                Buy the Org Build
+              </a>
             </div>
           </div>
         </div>
@@ -202,7 +206,7 @@ export function HomepageOrg() {
               { q: 'Is it free?', a: 'Yes. The AI-Native Org Audit is free. We email you the results. No account needed.' },
               { q: 'What do you read from my site?', a: 'We read your public pages (such as homepage, services, about, pricing, case studies, blog, careers and team pages) and run a few public web searches about your company. We store role titles and counts, not personal details about individuals. We never access anything behind a login.' },
               { q: 'Do you guarantee results?', a: 'No. Audits and blueprints are guidance, not guaranteed outcomes. We do not guarantee revenue, traffic, AI citations, or ROI.' },
-              { q: 'How long does the build take?', a: 'The AI-Native Company Brain is delivered in about two weeks, including a training session and an update process.' },
+              { q: 'How long does the build take?', a: 'The AI-Native Org Build is delivered in about two weeks, including a training session and an update process.' },
             ].map((faq) => (
               <details key={faq.q} className="glass-faq-item">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
@@ -236,8 +240,8 @@ export function HomepageOrg() {
           </p>
           <p className="mt-6 text-[12.5px] text-text-dim">
             Prefer to build it yourself?{' '}
-            <a href={KIT_URL} className="underline" target="_blank" rel="noopener noreferrer">
-              Get the Agent Ready Kit (free)
+            <a href={WORKFORCE_KIT_URL} className="underline" target="_blank" rel="noopener noreferrer">
+              Get the Agent Workforce Kit ($350)
             </a>
             .
           </p>

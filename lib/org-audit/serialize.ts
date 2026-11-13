@@ -22,7 +22,7 @@ export type ResultPayload = {
   resultUrl: string
   team: unknown
   brainPreview: unknown[]
-  upgrade: { kitUrl: string; bookingUrl: string }
+  upgrade: { kitUrl: string; bookingUrl: string; orgBuildUrl: string }
 }
 
 /** Build the public payload for a result id, or null when it does not exist. */
@@ -61,8 +61,9 @@ export async function resultPayload(id: string): Promise<ResultPayload | null> {
           confidence: card.confidence,
         })),
     upgrade: {
-      kitUrl: process.env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit',
+      kitUrl: process.env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit/',
       bookingUrl: process.env.BOOKING_URL?.trim() || 'https://calendly.com/chat-aiagentship/30min',
+      orgBuildUrl: process.env.ORG_BUILD_URL?.trim() || 'https://whop.com/ai-agentship-com/ai-native-org-build/',
     },
   }
 }

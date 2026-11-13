@@ -17,14 +17,14 @@ export const BRAND = {
   subheadline:
     'Enter your website. Get a plan for the company brain and agent workforce your business needs, and where to start.',
   corePromise: 'Build the company brain your agents need to work.',
-  heroEyebrow: 'AI-Native Company Brains',
+  heroEyebrow: 'AI-Native Organizations',
   fddNote:
     'Forward-Deployed Designers are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to run on a company brain and an agent workforce.',
   metaDescription:
     'AI Agentship builds AI-native company brains and agent workforces for small B2B service businesses. Start with a free AI-Native Org Audit and get a plan for the knowledge layer and agents your business needs.',
-  category: 'AI-Native Company Brain Â· Agent Workforce Â· Agent-Ready Websites',
+  category: 'AI consulting',
   positioningNote:
     'AI Agentship builds AI-native company brains and agent workforces for small B2B service businesses: a structured, maintained knowledge layer of the company (services, past work, processes, voice, pricing) plus agents doing real jobs with it. Start with the free AI-Native Org Audit.',
 } as const
@@ -67,19 +67,19 @@ export const THREE_AUDIENCES = [
 
 // The one booking link used by every "Book a call" button on the site.
 export const BOOKING_URL = 'https://calendly.com/chat-aiagentship/30min'
-// Free kit offered after the audit results are shown.
-export const KIT_URL = 'https://whop.com/ai-agentship-com/agent-ready-kit/'
-// Paid kit: Agent Workforce Kit, $349.
-export const WORKFORCE_KIT_URL = 'https://whop.com/ai-agentship-com/agent-workforce-kit'
-
+// Agent Workforce Kit (paid, $350) on Whop.
+export const WORKFORCE_KIT_URL = 'https://whop.com/ai-agentship-com/agent-workforce-kit/'
+// AI-Native Org Build (paid, $2,500 one time) on Whop.
+export const ORG_BUILD_URL = 'https://whop.com/ai-agentship-com/ai-native-org-build/'
 export const CTAS = {
   primary: { label: 'Get my AI-Native Org Audit', url: '/ai-native-org-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#agent-ready-build' },
   booking: { label: 'Book a call', url: BOOKING_URL },
-  kit: { label: 'Get the free Agent Ready Kit', url: KIT_URL },
+  kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
+
 
 // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ HOMEPAGE SECTIONS ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 
@@ -99,7 +99,7 @@ export const SOLUTION = {
   eyebrow: 'The solution',
   h2: 'Build a company brain. Run an agent workforce on it.',
   body:
-    'AI Agentship builds the AI-Native Company Brain: a structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus an agent doing one real job with it. Organize it once so agents can work from it.',
+    'AI Agentship builds the AI-Native Org Build: a structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus an agent doing one real job with it. Organize it once so agents can work from it.',
   pillars: [
     {
       title: 'Company Brain',
@@ -265,7 +265,7 @@ export const DEMO = {
     'What does AI Agentship do?',
     'Who is AI Agentship for?',
     'What is the AI-Native Org Audit?',
-    'What is included in the AI-Native Company Brain?',
+    'What is included in the AI-Native Org Build?',
     'How much does AI Agentship cost?',
     'Does AI Agentship guarantee AI citations?',
     'What is the difference between MCP and WebMCP?',
@@ -350,22 +350,38 @@ export const OFFERS: Offer[] = [
     ctaUrl: CTAS.primary.url,
   },
   {
-    id: 'brain',
-    name: 'AI-Native Company Brain',
+    id: 'org-build',
+    name: 'AI-Native Org Build',
     price: '$2,500 one time',
     pricingLogic: 'One-time fee - about two weeks',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
-      'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus one connected agent, delivered in about two weeks. Optional monthly support after delivery.',
+      'Your company brain plus an agent team, built for you. A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus a designed agent team, delivered in about two weeks. Optional monthly support after delivery.',
     includes: [
       'Your company knowledge organized once: services, past work, processes, voice, pricing',
-      'One connected agent doing a real job with the brain',
+      'A designed agent team with owners, review gates and build order',
       'A training session for your team',
       'An update process so the brain stays current',
       'Optional monthly support after delivery',
     ],
     cta: CTAS.booking.label,
     ctaUrl: CTAS.booking.url,
+    external: true,
+  },
+  {
+    id: 'kit',
+    name: 'Agent Workforce Kit',
+    price: '$350 one time',
+    pricingLogic: 'One-time purchase on Whop',
+    bestFor: 'Teams that want to build their own agent workforce',
+    purpose:
+      'The prompts and templates behind an agent team, ready to adapt. Buy on Whop and run it yourself.',
+    includes: [
+      'Prompts and templates for an agent team',
+      'Ready to adapt to your company',
+    ],
+    cta: 'Get the Agent Workforce Kit ($350)',
+    ctaUrl: WORKFORCE_KIT_URL,
     external: true,
   },
   {
@@ -453,7 +469,7 @@ export const OFFERS: Offer[] = [
 ]
 
 export type Offer = {
-  id: 'audit' | 'org-audit' | 'brain' | 'build' | 'full-build' | 'funnel' | 'managed'
+  id: 'audit' | 'org-audit' | 'org-build' | 'kit' | 'build' | 'full-build' | 'funnel' | 'managed'
   name: string
   price: string
   pricingLogic: string
@@ -478,8 +494,8 @@ export const ORG_AUDIT_SECTION = {
 } as const
 
 export const PRICING = {
-  h2: 'Start with a free audit. Build the company brain in about two weeks.',
-  plans: OFFERS.filter((offer) => offer.id === 'audit' || offer.id === 'org-audit' || offer.id === 'brain').map((offer) => ({
+  h2: 'Start with a free audit. Build the Org Build in about two weeks.',
+  plans: OFFERS.filter((offer) => offer.id === 'org-build' || offer.id === 'kit').map((offer) => ({
     id: offer.id,
     name: offer.name,
     price: offer.price,
@@ -492,7 +508,7 @@ export const PRICING = {
     external: offer.external ?? false,
   })),
   footnote:
-    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. The AI-Native Company Brain is $2,500 one time, delivered in about two weeks. Prefer to build it yourself? Get the Agent Ready Kit (free).',
+    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. The AI-Native Org Build is $2,500 one time, delivered in about two weeks. Prefer to build it yourself? Get the Agent Workforce Kit ($350).',
 } as const
 
 export const FAQS = [
@@ -514,7 +530,7 @@ export const FAQS = [
   },
   {
     q: 'How long does the build take?',
-    a: 'The AI-Native Company Brain is delivered in about two weeks, including a training session and an update process.',
+    a: 'The AI-Native Org Build is delivered in about two weeks, including a training session and an update process.',
   },
 ] as const
 
@@ -554,44 +570,26 @@ export const GUARDRAILS = {
 
 export const SERVICES = {
   h2: 'What we build',
-  body: 'The AI-Native Company Brain: a structured, maintained knowledge layer of your company plus an agent doing one real job with it.',
+  body: 'The AI-Native Org Build, done for you, and the Agent Workforce Kit, for teams that want to build it themselves.',
   items: [
     {
-      slug: 'ai-native-org-audit',
-      title: 'AI-Native Org Audit',
-      price: 'Free',
-      summary: 'Enter your website and get a plan for the company brain and agent workforce your business needs, and where to start.',
-      body: 'We read your public pages, map your workflows, design an agent team with owners and review gates, and email you a 30/60/90 blueprint. No account needed.',
-      cta: CTAS.primary.label,
-      ctaUrl: CTAS.primary.url,
-    },
-    {
-      slug: 'agent-ready-audit',
-      title: 'Agent-Ready Audit',
-      price: 'Free',
-      summary: 'See how AI assistants read your website and what to fix first.',
-      body: 'An instant AI-readiness score across Discovery, Data Quality, and Actionability, with a prioritized fix list. The full report unlocks with your name and email.',
-      cta: CTAS.auditRun.label,
-      ctaUrl: CTAS.auditRun.url,
-    },
-    {
-      slug: 'ai-native-company-brain',
-      title: 'AI-Native Company Brain',
+      slug: 'ai-native-org-build',
+      title: 'AI-Native Org Build',
       price: '$2,500 one time',
-      summary: 'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus one connected agent and a training session.',
-      body: 'We organize your company knowledge once so agents can work from it: services, past work, processes, voice, and pricing. Delivered in about two weeks. Includes one connected agent doing a real job, a training session, and an update process. Optional monthly support after delivery.',
+      summary: 'Your company brain plus an agent team, built for you.',
+      body: 'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus a designed agent team, built with you and delivered in about two weeks. Optional monthly support after delivery. Buy on Whop or book a call.',
       cta: CTAS.booking.label,
       ctaUrl: CTAS.booking.url,
       external: true,
     },
     {
-      slug: 'agent-ready-website',
-      title: 'Agent-Ready Website',
-      price: 'From $2,500',
-      summary: 'A conversion-focused site with structured content, schema, llms.txt and the Company Brain content pack. MCP/WebMCP is an optional add-on.',
-      body: 'A conversion-focused website plus the structured content, schema, and machine-readable layer that make it agent-ready. Delivered in 1 week. MCP/WebMCP is an optional add-on.',
-      cta: CTAS.booking.label,
-      ctaUrl: CTAS.booking.url,
+      slug: 'agent-workforce-kit',
+      title: 'Agent Workforce Kit',
+      price: '$350 one time',
+      summary: 'The prompts and templates behind an agent team, ready to adapt.',
+      body: 'Buy on Whop and run it yourself: prompts and templates for an agent team, ready to adapt to your company.',
+      cta: 'Get the Agent Workforce Kit ($350)',
+      ctaUrl: WORKFORCE_KIT_URL,
       external: true,
     },
   ],
@@ -630,7 +628,7 @@ export const ABOUT = {
 export const CONTACT = {
   h2: 'Book a call, or start with the audit.',
   body:
-    'Book a free 30-minute call to scope the AI-Native Company Brain, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
+    'Book a free 30-minute call to scope the AI-Native Org Build, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -732,7 +730,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'what-we-do',
     question: 'What does AI Agentship do?',
     answer:
-      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company) and an agent workforce that works from it. Start with the free AI-Native Org Audit, or the free Agent-Ready Website Audit to see how AI reads your site. The paid offer is the AI-Native Company Brain: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
+      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company) and an agent workforce that works from it. Start with the free AI-Native Org Audit, or the free Agent-Ready Website Audit to see how AI reads your site. The paid offer is the AI-Native Org Build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
     source: '/company.md',
     keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer', 'build'],
   },
@@ -754,9 +752,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'build-includes',
-    question: 'What is included in the AI-Native Company Brain?',
+    question: 'What is included in the AI-Native Org Build?',
     answer:
-      'The AI-Native Company Brain organizes your company knowledge once (services, past work, processes, voice, pricing), includes one connected agent doing a real job, a training session, and an update process. It is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
+      'The AI-Native Org Build organizes your company knowledge once (services, past work, processes, voice, pricing), includes a designed agent team with owners, review gates and build order, a training session, and an update process. It is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
     source: '/pricing.md',
     keywords: ['included', 'brain', 'deliverables', 'get', 'what', 'package', 'scope'],
   },
@@ -764,7 +762,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Company Brain is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a call at https://calendly.com/chat-aiagentship/30min to scope any engagement.',
+      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a call at https://calendly.com/chat-aiagentship/30min to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -836,7 +834,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a call at https://calendly.com/chat-aiagentship/30min to scope the AI-Native Company Brain, or use the contact page.',
+      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a call at https://calendly.com/chat-aiagentship/30min to scope the AI-Native Org Build, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },

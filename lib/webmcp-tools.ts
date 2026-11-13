@@ -76,7 +76,7 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what the company brain and agent workforce offer is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Company Brain.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Org Build.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
@@ -86,7 +86,7 @@ export const TOOL_DESCRIPTORS = [
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what the company brain and agent workforce offer is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Company Brain.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Org Build.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',

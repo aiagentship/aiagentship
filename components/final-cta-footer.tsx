@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND, NAV_LINKS, CTAS, KIT_URL, WORKFORCE_KIT_URL } from '@/lib/offer'
+import { BRAND, NAV_LINKS, CTAS, WORKFORCE_KIT_URL } from '@/lib/offer'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
@@ -7,8 +7,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Org Audit', href: '/ai-native-org-audit' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Site Audit', href: '/audit' },
-    { label: 'Agent Ready Kit (free)', href: KIT_URL },
-    { label: 'Agent Workforce Kit ($349)', href: WORKFORCE_KIT_URL },
+    { label: 'Agent Workforce Kit ($350)', href: WORKFORCE_KIT_URL },
   ],
   Explore: [
     { label: 'Guides', href: '/guides' },

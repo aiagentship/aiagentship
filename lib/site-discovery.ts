@@ -109,7 +109,7 @@ export const structuredData = {
     {
       '@type': 'Service',
       '@id': absoluteUrl('/#service'),
-      name: 'AI-Native Company Brain',
+      name: 'AI-Native Org Build',
       url: absoluteUrl('/services'),
       serviceType: ['AI-native organization setup', 'Company brain build', 'Agent workforce design'],
       description: BRAND.positioningNote,
@@ -287,7 +287,7 @@ Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Org Audit to get a plan for your company brain and agent workforce, or the free Agent-Ready Website Audit to see where your site is unclear. Book a call to scope the AI-Native Company Brain.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Org Audit to get a plan for your company brain and agent workforce, or the free Agent-Ready Website Audit to see where your site is unclear. Book a call to scope the AI-Native Org Build.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -338,6 +338,7 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 ## Offers
 
 ${publicPlans.map((plan) => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
+- [Agent Workforce Kit](https://whop.com/ai-agentship-com/agent-workforce-kit/): $350 one time. The prompts and templates behind an agent team, ready to adapt.
 
 
 ## Key facts
@@ -426,11 +427,11 @@ export const PUBLIC_PAGES = [
   { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
   { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
   { path: '/audit', title: `Free Agent-Ready Website Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Company Brain is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.' },
   { path: '/framework', title: `Agentic Funnel Framework | ${BRAND.name}`, description: 'The Agentic Funnel build kit: starter template, llms.txt generator, Company Brain template, MCP scaffold, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
-  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with the free AI-Native Org Audit or book a call to scope the AI-Native Company Brain.' },
+  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with the free AI-Native Org Audit or book a call to scope the AI-Native Org Build.' },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship.' },
   {
     path: '/guides',

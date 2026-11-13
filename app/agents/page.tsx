@@ -181,7 +181,11 @@ export default function AgentsPage() {
               website and what to fix first.
             </li>
             <li>
-              <strong className="text-foreground">AI-Native Company Brain</strong>: $2,500 one time, delivered in about
+              <strong className="text-foreground">Agent Workforce Kit</strong>: $350 one time. The prompts and
+              templates behind an agent team, ready to adapt.
+            </li>
+            <li>
+              <strong className="text-foreground">AI-Native Org Build</strong>: $2,500 one time, delivered in about
               two weeks, with optional monthly support after delivery.
             </li>
           </ul>

@@ -6,7 +6,7 @@
 // guarantee. It mirrors the real ResultPayload shape exactly so the sample page
 // and the real results page can never drift apart.
 
-import { BOOKING_URL, WORKFORCE_KIT_URL, absoluteUrl } from '../offer.ts'
+import { BOOKING_URL, WORKFORCE_KIT_URL, ORG_BUILD_URL, absoluteUrl } from '../offer.ts'
 import type { ResultPayload } from './serialize.ts'
 
 const GENERATED_AT = '2026-10-06T09:00:00.000Z'
@@ -198,7 +198,7 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
   ],
 
   nextStep: {
-    text: 'If you would rather have this built for you, book a call and we will walk through the AI-Native Company Brain build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
+    text: 'If you would rather have this built for you, book a call and we will walk through the AI-Native Org Build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
     bookingUrl: `${BOOKING_URL}?org_audit_run=sample`,
   },
 
@@ -414,5 +414,6 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
   upgrade: {
     kitUrl: WORKFORCE_KIT_URL,
     bookingUrl: BOOKING_URL,
+    orgBuildUrl: ORG_BUILD_URL,
   },
 }

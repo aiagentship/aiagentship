@@ -101,7 +101,7 @@ export const RESEARCH = {
 /** Booking and kit links used in the blueprint and results page. */
 export const LINKS = {
   bookingUrl: env.BOOKING_URL?.trim() || 'https://calendly.com/chat-aiagentship/30min',
-  whopUrl: env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit',
+  whopUrl: env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit/',
 } as const
 
 /** Plunk sender, shared with the rest of the site but used only by this module's templates. */
