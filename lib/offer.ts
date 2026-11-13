@@ -328,8 +328,8 @@ export const OFFERS: Offer[] = [
       'Conversion blocker review',
       'Prioritized fix list with copy-ready code examples, full report unlocked with name and email',
     ],
-    cta: CTAS.primary.label,
-    ctaUrl: CTAS.primary.url,
+    cta: CTAS.auditRun.label,
+    ctaUrl: CTAS.auditRun.url,
   },
   {
     id: 'org-audit',

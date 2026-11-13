@@ -409,7 +409,7 @@ export const llmsFull = () =>
 
 export const guidesIndexMarkdown = () => `# Guides
 
-Answer-first playbooks on agent-ready websites, AEO, llms.txt, AI crawlers, schema markup, MCP, and agentic funnels.
+Answer-first playbooks on AI-native organizations, llms.txt, AI crawlers, schema markup, MCP, and agent-ready websites.
 
 ${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
 
