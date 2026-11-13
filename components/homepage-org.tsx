@@ -21,11 +21,6 @@ export function HomepageOrg() {
               case studies.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-                {CTAS.primary.label}
-              </Link>
-            </div>
             <p className="mt-4 text-[13px]">
               <Link href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
                 See a sample blueprint
@@ -55,15 +50,75 @@ export function HomepageOrg() {
 
             <p className="mt-7 max-w-xl text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>
           </div>
-            <div className="hidden lg:flex justify-center">
-              <img
-                src="/logo.png"
-                alt="AI Agentship logo"
-                width={320}
-                height={320}
-                className="rounded-3xl shadow-lg"
-              />
+          <div className="hidden lg:flex justify-center items-center">
+            <div className="relative w-64 h-64 lg:w-80 lg:h-80">
+              <svg
+                className="w-full h-full drop-shadow-lg"
+                viewBox="0 0 600 600"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Company brain and agent network"
+              >
+                <defs>
+                  <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#c15f3c" />
+                    <stop offset="100%" stopColor="#e8835a" />
+                  </linearGradient>
+                  <linearGradient id="slateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#64748b" />
+                    <stop offset="100%" stopColor="#94a3b8" />
+                  </linearGradient>
+                  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="12" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+                {/* Background mesh */}
+                <circle cx="120" cy="180" r="140" fill="#f1f5f9" opacity="0.6" />
+                <circle cx="480" cy="420" r="160" fill="#f1f5f9" opacity="0.5" />
+                <circle cx="300" cy="300" r="100" fill="#c15f3c" opacity="0.08" />
+                {/* Connection lines */}
+                <line x1="100" y1="100" x2="220" y2="200" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="100" y1="100" x2="200" y2="140" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="220" y1="200" x2="340" y2="160" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="200" y1="140" x2="320" y2="240" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="340" y1="160" x2="460" y2="220" stroke="#c15f3c" strokeWidth="3" />
+                <line x1="320" y1="240" x2="440" y2="340" stroke="#c15f3c" strokeWidth="3" />
+                <line x1="460" y1="220" x2="500" y2="380" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="440" y1="340" x2="520" y2="460" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="500" y1="380" x2="420" y2="480" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="520" y1="460" x2="380" y2="520" stroke="#c15f3c" strokeWidth="3" />
+                <line x1="420" y1="480" x2="260" y2="440" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="380" y1="520" x2="140" y2="480" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="260" y1="440" x2="80" y2="340" stroke="#c15f3c" strokeWidth="3" />
+                <line x1="140" y1="480" x2="60" y2="260" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="80" y1="340" x2="140" y2="220" stroke="#94a3b8" strokeWidth="2" />
+                <line x1="60" y1="260" x2="100" y2="100" stroke="#94a3b8" strokeWidth="2" />
+                {/* Nodes */}
+                <circle cx="100" cy="100" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="220" cy="200" r="12" fill="#64748b" />
+                <circle cx="200" cy="140" r="10" fill="#64748b" />
+                <circle cx="340" cy="160" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="320" cy="240" r="12" fill="#64748b" />
+                <circle cx="460" cy="220" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="440" cy="340" r="12" fill="#64748b" />
+                <circle cx="500" cy="380" r="10" fill="#64748b" />
+                <circle cx="520" cy="460" r="12" fill="#64748b" />
+                <circle cx="420" cy="480" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="380" cy="520" r="10" fill="#64748b" />
+                <circle cx="260" cy="440" r="12" fill="#64748b" />
+                <circle cx="140" cy="480" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="60" cy="260" r="10" fill="#64748b" />
+                <circle cx="140" cy="220" r="12" fill="#64748b" />
+                {/* Central hub */}
+                <circle cx="300" cy="300" r="18" fill="url(#brandGrad)" filter="url(#glow)" />
+                <circle cx="300" cy="300" r="6" fill="#ffffff" />
+              </svg>
+              <p className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[11px] text-text-dim uppercase tracking-wider">
+                Agent network · Company brain
+              </p>
             </div>
+          </div>
           </div>
         </div>
       </section>
