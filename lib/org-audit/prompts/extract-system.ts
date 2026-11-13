@@ -33,7 +33,9 @@ WHAT TO EXTRACT
   proposals, triage, review, admin). For each give weekly_hours ONLY if a page states
   it, otherwise null, plus repeatability (0-1) and documentation (0-1) judged from how
   clearly the process is written down.
-- tools: lower-cased product and platform names the company says it uses.
+- tools: lower-cased product and platform names the company says it uses. Exclude deprecated or
+  rebranded tools (for example "Google Bard", "Bing Chat", "GPT-3") unless the page is explicitly
+  about a legacy migration. Never duplicate the same tool twice.
 - role_titles: job titles only, as written. NEVER a person's name.
 - hiring_signals: short phrases showing hiring or growth.
 - knowledge_locations: where the company says its knowledge currently sits

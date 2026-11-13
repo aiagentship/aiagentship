@@ -51,7 +51,10 @@ TEAM-LEVEL OUTPUT
 - shared_brain_access_rules: which collections each kind of agent may read or write.
 - escalation_path: when work goes back to a human.
 - review_cadence: how often a human reviews agent output.
-- build_order: every agent with the minimum brain it needs before it can start.
+- build_order: every agent with the minimum brain it needs before it can start. minimum_brain MUST list the specific
+  Company Brain collections the agent reads (for example 'Services, Past Work & Cases, Pricing & Policies'), never
+  another agent's name such as 'orchestrator'. Keep the Team Orchestrator entry lightweight
+  (for example 'Routing Rules & Escalation Policy').
 - top_three: the three agents to build first and why, in priority order.
 
 TONE

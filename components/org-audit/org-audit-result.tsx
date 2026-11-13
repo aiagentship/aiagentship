@@ -178,7 +178,10 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
         </p>
         {scores.preliminary && (
           <p className="mt-3 inline-block rounded-full border border-border/60 px-3 py-1 text-[12.5px] text-text-dim">
-            Preliminary · {scores.note}
+            Preliminary · {scores.note}{' '}
+            <a href={payload.nextStep.bookingUrl} className="underline">
+              Book 15 mins to plug in your internal SOPs &amp; pricing.
+            </a>
           </p>
         )}
       </header>
@@ -223,6 +226,31 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
       <section className="mt-6 glass-panel p-6">
         <h2 className="text-[17px] font-semibold">Executive summary</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{payload.executiveSummary}</p>
+      </section>
+
+      {/* --------------------------------------------------- contextual CTA */}
+      <section className="mt-6 glass-panel glass-strong p-6">
+        <p className="text-[15px] leading-relaxed text-muted-foreground">
+          We already drafted {(payload.brainPreview as { status: string }[]).filter((c) => c.status !== 'needs_input').length}/
+          {(payload.brainPreview as { status: string }[]).length} of {payload.domain}&apos;s Company Brain from public pages. In our 14-day
+          AI-Native Org Foundation Build ($2,500), we extract the remaining{' '}
+          {(payload.brainPreview as { status: string }[]).filter((c) => c.status === 'needs_input').length} internal
+          collections and deploy your live{' '}
+          {(() => {
+            const team = payload.team as { top_three: { agent_id: string }[]; agents: { id: string; name: string }[] } | null
+            const topId = team?.top_three?.[0]?.agent_id
+            return team?.agents.find((a) => a.id === topId)?.name ?? 'agent'
+          })()}{' '}
+          wired into your existing stack.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <a href={payload.upgrade.bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
+            Book a 30-Min Blueprint Walkthrough
+          </a>
+          <a href={payload.upgrade.orgBuildUrl} target="_blank" rel="noopener noreferrer" className="glass-button">
+            Buy the Foundation Build ($2,500)
+          </a>
+        </div>
       </section>
 
       {/* --------------------------------------------------- workflow map */}
@@ -444,7 +472,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
               </ul>
               {phase.brain_needed.length > 0 && (
                 <p className="mt-3 text-[12.5px] text-text-dim">
-                  Brain first: {phase.brain_needed.join(', ')}
+                  Brain first: {phase.brain_needed.map((name) => BRAIN_COLLECTION_LABELS[name] ?? name).join(', ')}
                 </p>
               )}
             </div>
@@ -593,12 +621,24 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-            Book a call
+            Book a 30-Min Blueprint Walkthrough
           </a>
-          <Link href="/services#talk-to-agent" className="glass-button">
-            Talk to the agent instead
-          </Link>
+          <a
+            href={payload.upgrade.orgBuildUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-button"
+          >
+            Buy the Foundation Build ($2,500)
+          </a>
         </div>
+        <p className="mt-4 text-[13px] text-text-dim">
+          Prefer to build it yourself?{' '}
+          <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="underline">
+            Get the Agent Workforce Kit ($350)
+          </a>
+          .
+        </p>
       </section>
 
       <section className="mt-4 grid gap-4 md:grid-cols-2">
