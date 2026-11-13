@@ -1,16 +1,25 @@
 // Persistence for the AI-Native Org Audit.
 //
-// Four tables, all prefixed `org_audit_` and stored in their own files:
-//   org_audit_runs.json       run metadata, stage, progress, cost
-//   org_audit_evidence.json   research bundle + editable findings per run
-//   org_audit_answers.json    gap-question answers per run
-//   org_audit_results.json    finished blueprints, keyed by unguessable id
+// Four tables, all prefixed `org_audit_`:
+//   runs       run metadata, stage, progress, cost
+//   evidence   research bundle + editable findings per run
+//   answers    gap-question answers per run
+//   results    finished blueprints, keyed by unguessable id
+//
+// Two backends behind the same row API:
+//   - Blob (`blobEnabled`, i.e. every Vercel deployment): one blob per row
+//     under `org_audit/`, shared by every serverless instance. Without this,
+//     `create` and `start` land on different lambdas and the run is "not
+//     found" — the file below only ever sees its own instance.
+//   - File (local dev and tests): whole-table JSON files under DATA_DIR with
+//     an in-memory mirror, exactly as before.
 //
 // This module never touches lib/audit/store.ts or its files.
 
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { createHash, randomBytes } from 'node:crypto'
+import { blobEnabled, blobListRows, blobRead, blobRemove, blobWrite } from './blob.ts'
 import type { Answer, FindingSet, OrgAuditRun, ResearchBundle, Blueprint, GapQuestion } from './types.ts'
 
 const DATA_DIR =
@@ -60,6 +69,34 @@ async function writeTable<T>(name: TableName, table: Record<string, T>): Promise
 }
 
 /* ------------------------------------------------------------------ */
+/* Row access — the single persistence path the functions below use    */
+/* ------------------------------------------------------------------ */
+
+async function getRow<T>(table: TableName, id: string): Promise<T | null> {
+  if (!id) return null
+  if (blobEnabled) return blobRead<T>(table, id)
+  const row = (await readTable<T>(table))[id]
+  return row ?? null
+}
+
+async function putRow<T>(table: TableName, id: string, row: T): Promise<void> {
+  if (blobEnabled) {
+    // Blob errors propagate on purpose: a swallowed write would resurface as
+    // a missing run, which is the bug this backend exists to fix.
+    await blobWrite(table, id, row)
+    return
+  }
+  const data = await readTable<T>(table)
+  data[id] = row
+  await writeTable(table, data)
+}
+
+async function rowIds(table: TableName): Promise<string[]> {
+  if (blobEnabled) return (await blobListRows(table)).map((entry) => entry.id)
+  return Object.keys(await readTable(table))
+}
+
+/* ------------------------------------------------------------------ */
 /* Identifiers                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -101,24 +138,19 @@ export async function createRun(
     emailSent: false,
     confirmedAt: null,
   }
-  const table = await readTable<OrgAuditRun>('runs')
-  table[run.id] = run
-  await writeTable('runs', table)
+  await putRow('runs', run.id, run)
   return run
 }
 
 export async function getRun(id: string): Promise<OrgAuditRun | null> {
-  if (!id) return null
-  const table = await readTable<OrgAuditRun>('runs')
-  return table[id] ?? null
+  return getRow<OrgAuditRun>('runs', id)
 }
 
 export async function updateRun(
   id: string,
   patch: Partial<OrgAuditRun>,
 ): Promise<OrgAuditRun | null> {
-  const table = await readTable<OrgAuditRun>('runs')
-  const existing = table[id]
+  const existing = await getRow<OrgAuditRun>('runs', id)
   if (!existing) return null
   const updated: OrgAuditRun = {
     ...existing,
@@ -126,8 +158,7 @@ export async function updateRun(
     id: existing.id,
     updatedAt: new Date().toISOString(),
   }
-  table[id] = updated
-  await writeTable('runs', table)
+  await putRow('runs', id, updated)
   return updated
 }
 
@@ -141,12 +172,26 @@ export async function addRunWarning(id: string, warning: string): Promise<void> 
 
 /** Keep the newest runs only so the table cannot grow without bound. */
 export async function pruneRuns(keep = 500): Promise<void> {
-  const table = await readTable<OrgAuditRun>('runs')
-  const keys = Object.keys(table)
-  if (keys.length <= keep) return
-  const sorted = keys.sort((a, b) => (table[a].createdAt < table[b].createdAt ? -1 : 1))
-  for (const key of sorted.slice(0, keys.length - keep)) delete table[key]
-  await writeTable('runs', table)
+  if (!blobEnabled) {
+    const table = await readTable<OrgAuditRun>('runs')
+    const keys = Object.keys(table)
+    if (keys.length <= keep) return
+    const sorted = keys.sort((a, b) => (table[a].createdAt < table[b].createdAt ? -1 : 1))
+    for (const key of sorted.slice(0, keys.length - keep)) delete table[key]
+    await writeTable('runs', table)
+    return
+  }
+  const ids = await rowIds('runs')
+  if (ids.length <= keep) return
+  const rows = await Promise.all(
+    ids.map(async (id) => ({ id, run: await getRow<OrgAuditRun>('runs', id) })),
+  )
+  const dated = rows.filter((entry): entry is { id: string; run: OrgAuditRun } => entry.run !== null)
+  if (dated.length <= keep) return
+  dated.sort((a, b) => (a.run.createdAt < b.run.createdAt ? -1 : 1))
+  for (const stale of dated.slice(0, dated.length - keep)) {
+    await blobRemove('runs', stale.id)
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -156,27 +201,21 @@ export async function pruneRuns(keep = 500): Promise<void> {
 type EvidenceRow = { research: ResearchBundle; findings: FindingSet }
 
 export async function saveEvidence(runId: string, row: EvidenceRow): Promise<void> {
-  const table = await readTable<EvidenceRow>('evidence')
-  table[runId] = row
-  await writeTable('evidence', table)
+  await putRow('evidence', runId, row)
 }
 
 export async function getEvidence(runId: string): Promise<EvidenceRow | null> {
-  const table = await readTable<EvidenceRow>('evidence')
-  return table[runId] ?? null
+  return getRow<EvidenceRow>('evidence', runId)
 }
 
 type AnswerRow = { questions: GapQuestion[]; answers: Answer[] }
 
 export async function saveAnswers(runId: string, row: AnswerRow): Promise<void> {
-  const table = await readTable<AnswerRow>('answers')
-  table[runId] = row
-  await writeTable('answers', table)
+  await putRow('answers', runId, row)
 }
 
 export async function getAnswers(runId: string): Promise<AnswerRow | null> {
-  const table = await readTable<AnswerRow>('answers')
-  return table[runId] ?? null
+  return getRow<AnswerRow>('answers', runId)
 }
 
 type ResultRow = {
@@ -189,24 +228,19 @@ type ResultRow = {
 }
 
 export async function saveResult(row: ResultRow): Promise<void> {
-  const table = await readTable<ResultRow>('results')
-  table[resultIdFor(row.runId)] = row
-  await writeTable('results', table)
+  await putRow('results', resultIdFor(row.runId), row)
 }
 
 export async function getResult(resultId: string): Promise<ResultRow | null> {
   if (!resultId || !/^[a-f0-9]{16,64}$/.test(resultId)) return null
-  const table = await readTable<ResultRow>('results')
-  return table[resultId] ?? null
+  return getRow<ResultRow>('results', resultId)
 }
 
 export async function markResultConfirmed(runId: string): Promise<void> {
-  const table = await readTable<ResultRow>('results')
   const key = resultIdFor(runId)
-  const row = table[key]
+  const row = await getRow<ResultRow>('results', key)
   if (!row) return
-  row.confirmedAt = new Date().toISOString()
-  await writeTable('results', table)
+  await putRow('results', key, { ...row, confirmedAt: new Date().toISOString() })
 }
 
 /* ------------------------------------------------------------------ */

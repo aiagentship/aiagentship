@@ -1,9 +1,15 @@
 // 24-hour research cache, keyed by domain.
 // A repeat run on the same domain inside the TTL reuses the fetched pages and
 // searches, which keeps provider cost and latency down.
+//
+// On Vercel the cache lives in the shared Blob store (one blob per domain), so
+// every instance benefits instead of only the one that happened to research
+// the domain first. Locally it stays a JSON file with an in-memory mirror.
+// Writes are best-effort either way: a cache miss only costs a repeat fetch.
 
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { blobEnabled, blobListRows, blobRead, blobRemove, blobWrite } from './blob.ts'
 import { CACHE_TTL_HOURS } from './config.ts'
 import type { ResearchBundle } from './types.ts'
 
@@ -17,6 +23,99 @@ type CacheRow = { at: number; bundle: ResearchBundle }
 const memory = new Map<string, CacheRow>()
 
 const ttlMs = () => CACHE_TTL_HOURS * 60 * 60 * 1000
+
+const normalize = (domain: string) =>
+  domain.toLowerCase().replace(/^www\./, '').replace(/\/.*$/, '')
+
+/** Cap on cached domains, oldest first (blob backend). */
+const MAX_BLOB_ENTRIES = 300
+
+/** Returns a fresh-enough bundle for the domain, or null. */
+export async function getCachedResearch(domain: string): Promise<ResearchBundle | null> {
+  const key = normalize(domain)
+  if (blobEnabled) {
+    let row: CacheRow | null
+    try {
+      row = await blobRead<CacheRow>('cache', key)
+    } catch {
+      return null // The cache is optional; a miss just costs a repeat fetch.
+    }
+    if (!row || typeof row.at !== 'number' || !row.bundle) return null
+    if (Date.now() - row.at > ttlMs()) {
+      await blobRemove('cache', key).catch(() => undefined)
+      return null
+    }
+    return row.bundle
+  }
+  const table = await readCache()
+  const row = table[key]
+  if (!row) return null
+  if (Date.now() - row.at > ttlMs()) {
+    delete table[key]
+    await writeCache(table)
+    return null
+  }
+  return row.bundle
+}
+
+export async function setCachedResearch(bundle: ResearchBundle): Promise<void> {
+  const key = normalize(bundle.domain)
+  if (blobEnabled) {
+    try {
+      await blobWrite('cache', key, { at: Date.now(), bundle } satisfies CacheRow)
+      await capBlobCache()
+    } catch {
+      // Best-effort: a miss only costs a repeat fetch.
+    }
+    return
+  }
+  const table = await readCache()
+  table[key] = { at: Date.now(), bundle }
+  // Cap the cache at 300 domains, oldest first.
+  const keys = Object.keys(table)
+  if (keys.length > 300) {
+    const sorted = keys.sort((a, b) => table[a].at - table[b].at)
+    for (const stale of sorted.slice(0, keys.length - 300)) delete table[stale]
+  }
+  await writeCache(table)
+}
+
+/** Keep only the newest 300 domains in the shared cache (blob backend). */
+async function capBlobCache(): Promise<void> {
+  const rows = await blobListRows('cache')
+  if (rows.length <= MAX_BLOB_ENTRIES) return
+  rows.sort((a, b) => a.uploadedAt.getTime() - b.uploadedAt.getTime())
+  for (const stale of rows.slice(0, rows.length - MAX_BLOB_ENTRIES)) {
+    await blobRemove('cache', stale.id).catch(() => undefined)
+  }
+}
+
+/** Test/ops helper: drop everything older than the TTL. */
+export async function pruneCache(): Promise<void> {
+  if (blobEnabled) {
+    try {
+      const rows = await blobListRows('cache')
+      const cutoff = Date.now() - ttlMs()
+      for (const row of rows) {
+        if (row.uploadedAt.getTime() < cutoff) {
+          await blobRemove('cache', row.id).catch(() => undefined)
+        }
+      }
+    } catch {
+      // Best-effort: expired rows are also dropped on read.
+    }
+    return
+  }
+  const table = await readCache()
+  let changed = false
+  for (const [key, row] of Object.entries(table)) {
+    if (Date.now() - row.at > ttlMs()) {
+      delete table[key]
+      changed = true
+    }
+  }
+  if (changed) await writeCache(table)
+}
 
 async function readCache(): Promise<Record<string, CacheRow>> {
   if (memory.size) return Object.fromEntries(memory)
@@ -38,47 +137,4 @@ async function writeCache(table: Record<string, CacheRow>): Promise<void> {
   } catch {
     // Best-effort; the in-memory copy still serves warm instances.
   }
-}
-
-const normalize = (domain: string) =>
-  domain.toLowerCase().replace(/^www\./, '').replace(/\/.*$/, '')
-
-/** Returns a fresh-enough bundle for the domain, or null. */
-export async function getCachedResearch(domain: string): Promise<ResearchBundle | null> {
-  const key = normalize(domain)
-  const table = await readCache()
-  const row = table[key]
-  if (!row) return null
-  if (Date.now() - row.at > ttlMs()) {
-    delete table[key]
-    await writeCache(table)
-    return null
-  }
-  return row.bundle
-}
-
-export async function setCachedResearch(bundle: ResearchBundle): Promise<void> {
-  const key = normalize(bundle.domain)
-  const table = await readCache()
-  table[key] = { at: Date.now(), bundle }
-  // Cap the cache at 300 domains, oldest first.
-  const keys = Object.keys(table)
-  if (keys.length > 300) {
-    const sorted = keys.sort((a, b) => table[a].at - table[b].at)
-    for (const stale of sorted.slice(0, keys.length - 300)) delete table[stale]
-  }
-  await writeCache(table)
-}
-
-/** Test/ops helper: drop everything older than the TTL. */
-export async function pruneCache(): Promise<void> {
-  const table = await readCache()
-  let changed = false
-  for (const [key, row] of Object.entries(table)) {
-    if (Date.now() - row.at > ttlMs()) {
-      delete table[key]
-      changed = true
-    }
-  }
-  if (changed) await writeCache(table)
 }

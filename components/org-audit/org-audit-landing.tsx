@@ -9,10 +9,10 @@ import { ORG_AUDIT_SECTION } from '@/lib/offer'
 
 type Phase = 'idle' | 'submitting'
 
-export function OrgAuditLanding() {
+export function OrgAuditLanding({ initialDomain = '' }: { initialDomain?: string } = {}) {
   const router = useRouter()
   const [phase, setPhase] = useState<Phase>('idle')
-  const [domain, setDomain] = useState('')
+  const [domain, setDomain] = useState(initialDomain)
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')

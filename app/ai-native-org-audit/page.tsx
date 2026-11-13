@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { ContentShell } from '@/components/content-shell'
 import { OrgAuditLanding } from '@/components/org-audit/org-audit-landing'
 import { BRAND } from '@/lib/offer'
+import { tryParsePublicDomain } from '@/lib/org-audit/domain'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
@@ -10,10 +11,28 @@ export const metadata: Metadata = metadataForPage(
   '/ai-native-org-audit',
 )
 
-export default function OrgAuditPage() {
+/**
+ * The homepage hero form submits `?url=…`. Prefill the form with it so the
+ * visitor does not have to type their domain twice: normalise to the bare
+ * domain when it parses, otherwise pass the raw value through so they can
+ * correct it.
+ */
+function prefillDomain(raw: string | undefined): string {
+  const value = String(raw ?? '').trim().slice(0, 400)
+  if (!value) return ''
+  const parsed = tryParsePublicDomain(value)
+  return parsed ? parsed.domain : value
+}
+
+export default async function OrgAuditPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ url?: string }>
+}) {
+  const params = await searchParams
   return (
     <ContentShell>
-      <OrgAuditLanding />
+      <OrgAuditLanding initialDomain={prefillDomain(params.url)} />
     </ContentShell>
   )
 }
