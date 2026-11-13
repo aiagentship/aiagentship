@@ -8,26 +8,29 @@ export function HomepageOrg() {
       {/* 1. Hero */}
       <section className="hero-section">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div className="max-w-3xl">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div className="max-w-5xl">
             <span className="layer-tag">
               <span className="layer-dot" />
               AI-Native Organizations
             </span>
-            <h1 className="hero-title mt-6">{BRAND.headline}</h1>
-            <p className="mt-7 max-w-xl text-lg text-muted-foreground">{BRAND.subheadline}</p>
-            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-text-dim">
-              Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past
-              case studies.
+            <h1 className="hero-title mt-8 leading-tight">
+              <span className="block text-[48px] lg:text-[60px] font-bold tracking-tight">Turn your scattered</span>
+              <span className="block text-[48px] lg:text-[60px] font-bold tracking-tight">company knowledge into</span>
+              <span className="block text-[48px] lg:text-[60px] font-bold tracking-tight">a working AI agent team.</span>
+            </h1>
+            <p className="mt-10 max-w-[560px] text-lg text-muted-foreground leading-relaxed">{BRAND.subheadline}</p>
+            <p className="mt-6 max-w-[560px] text-[14px] leading-relaxed text-text-dim">
+              Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past case studies.
             </p>
 
-            <p className="mt-4 text-[13px]">
+            <p className="mt-8 text-[13px]">
               <Link href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
                 See a sample blueprint
               </Link>
             </p>
 
-            <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
+            <div className="glass-panel glass-inset mt-12 max-w-[560px] p-6 sm:p-8">
               <form action="/ai-native-org-audit/calibrate" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label htmlFor="hero-audit-url" className="sr-only">
                   {ORG_AUDIT_SECTION.inputLabel}
@@ -41,20 +44,20 @@ export function HomepageOrg() {
                   placeholder={ORG_AUDIT_SECTION.placeholder}
                   className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
                 />
-                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
+                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap px-6 py-3 text-sm sm:text-base">
                   {ORG_AUDIT_SECTION.button}
                 </button>
               </form>
               <p className="mt-3 text-[13px] text-text-dim">{ORG_AUDIT_SECTION.heroMicrocopy}</p>
             </div>
 
-            <p className="mt-7 max-w-xl text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>
+            <p className="mt-12 max-w-[560px] text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>
           </div>
           <div className="hidden lg:flex justify-center items-center">
-            <div className="relative w-64 h-64 lg:w-80 lg:h-80">
+            <div className="relative w-80 h-80 lg:w-[640px] lg:h-[520px] max-w-full max-h-[600px]">
               <svg
-                className="w-full h-full drop-shadow-lg"
-                viewBox="0 0 600 600"
+                className="w-full h-full drop-shadow-2xl"
+                viewBox="0 0 800 600"
                 xmlns="http://www.w3.org/2000/svg"
                 role="img"
                 aria-label="Company brain and agent network"
@@ -68,53 +71,80 @@ export function HomepageOrg() {
                     <stop offset="0%" stopColor="#64748b" />
                     <stop offset="100%" stopColor="#94a3b8" />
                   </linearGradient>
-                  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="12" result="blur" />
+                  <radialGradient id="meshGrad" cx="50%" cy="50%" r="70%">
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="100%" stopColor="#f8fafc" />
+                  </radialGradient>
+                  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="16" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                  <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="30" result="blur" />
                     <feComposite in="SourceGraphic" in2="blur" operator="over" />
                   </filter>
                 </defs>
+
                 {/* Background mesh */}
-                <circle cx="120" cy="180" r="140" fill="#f1f5f9" opacity="0.6" />
-                <circle cx="480" cy="420" r="160" fill="#f1f5f9" opacity="0.5" />
-                <circle cx="300" cy="300" r="100" fill="#c15f3c" opacity="0.08" />
-                {/* Connection lines */}
-                <line x1="100" y1="100" x2="220" y2="200" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="100" y1="100" x2="200" y2="140" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="220" y1="200" x2="340" y2="160" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="200" y1="140" x2="320" y2="240" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="340" y1="160" x2="460" y2="220" stroke="#c15f3c" strokeWidth="3" />
-                <line x1="320" y1="240" x2="440" y2="340" stroke="#c15f3c" strokeWidth="3" />
-                <line x1="460" y1="220" x2="500" y2="380" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="440" y1="340" x2="520" y2="460" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="500" y1="380" x2="420" y2="480" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="520" y1="460" x2="380" y2="520" stroke="#c15f3c" strokeWidth="3" />
-                <line x1="420" y1="480" x2="260" y2="440" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="380" y1="520" x2="140" y2="480" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="260" y1="440" x2="80" y2="340" stroke="#c15f3c" strokeWidth="3" />
-                <line x1="140" y1="480" x2="60" y2="260" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="80" y1="340" x2="140" y2="220" stroke="#94a3b8" strokeWidth="2" />
-                <line x1="60" y1="260" x2="100" y2="100" stroke="#94a3b8" strokeWidth="2" />
-                {/* Nodes */}
-                <circle cx="100" cy="100" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="220" cy="200" r="12" fill="#64748b" />
-                <circle cx="200" cy="140" r="10" fill="#64748b" />
-                <circle cx="340" cy="160" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="320" cy="240" r="12" fill="#64748b" />
-                <circle cx="460" cy="220" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="440" cy="340" r="12" fill="#64748b" />
-                <circle cx="500" cy="380" r="10" fill="#64748b" />
-                <circle cx="520" cy="460" r="12" fill="#64748b" />
-                <circle cx="420" cy="480" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="380" cy="520" r="10" fill="#64748b" />
-                <circle cx="260" cy="440" r="12" fill="#64748b" />
-                <circle cx="140" cy="480" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="60" cy="260" r="10" fill="#64748b" />
-                <circle cx="140" cy="220" r="12" fill="#64748b" />
+                <rect width="800" height="600" fill="url(#meshGrad)" />
+                <circle cx="100" cy="100" r="220" fill="#f1f5f9" opacity="0.35" />
+                <circle cx="700" cy="520" r="280" fill="#f1f5f9" opacity="0.3" />
+                <circle cx="400" cy="300" r="180" fill="#c15f3c" opacity="0.06" />
+
+                {/* Subtle connection lines */}
+                <line x1="120" y1="140" x2="280" y2="220" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="120" y1="140" x2="200" y2="180" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="280" y1="220" x2="420" y2="180" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="200" y1="180" x2="380" y2="260" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="420" y1="180" x2="560" y2="220" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
+                <line x1="380" y1="260" x2="520" y2="340" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
+                <line x1="560" y1="220" x2="620" y2="380" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="520" y1="340" x2="640" y2="460" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="620" y1="380" x2="540" y2="480" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="640" y1="460" x2="500" y2="520" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
+                <line x1="540" y1="480" x2="420" y2="440" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="500" y1="520" x2="380" y2="540" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="420" y1="440" x2="300" y2="420" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
+                <line x1="380" y1="540" x2="240" y2="500" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="300" y1="420" x2="160" y2="460" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="240" y1="500" x2="100" y2="440" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
+                <line x1="160" y1="460" x2="80" y2="300" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="100" y1="440" x2="140" y2="280" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+                <line x1="80" y1="300" x2="120" y2="140" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
+
+                {/* Central hub connections */}
+                <line x1="400" y1="300" x2="280" y2="220" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
+                <line x1="400" y1="300" x2="420" y2="180" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
+                <line x1="400" y1="300" x2="520" y2="340" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
+                <line x1="400" y1="300" x2="420" y2="440" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
+                <line x1="400" y1="300" x2="240" y2="500" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
+                <line x1="400" y1="300" x2="140" y2="280" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
+
+                {/* Outer ring nodes - brand accent */}
+                <circle cx="120" cy="140" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="280" cy="220" r="11" fill="#64748b" />
+                <circle cx="200" cy="180" r="9" fill="#64748b" />
+                <circle cx="420" cy="180" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="380" cy="260" r="11" fill="#64748b" />
+                <circle cx="560" cy="220" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="520" cy="340" r="11" fill="#64748b" />
+                <circle cx="620" cy="380" r="9" fill="#64748b" />
+                <circle cx="640" cy="460" r="11" fill="#64748b" />
+                <circle cx="540" cy="480" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="420" cy="440" r="11" fill="#64748b" />
+                <circle cx="380" cy="540" r="9" fill="#64748b" />
+                <circle cx="300" cy="420" r="11" fill="#64748b" />
+                <circle cx="240" cy="500" r="14" fill="#c15f3c" filter="url(#glow)" />
+                <circle cx="160" cy="460" r="9" fill="#64748b" />
+                <circle cx="100" cy="440" r="11" fill="#64748b" />
+                <circle cx="140" cy="280" r="11" fill="#64748b" />
+                <circle cx="80" cy="300" r="9" fill="#64748b" />
+
                 {/* Central hub */}
-                <circle cx="300" cy="300" r="18" fill="url(#brandGrad)" filter="url(#glow)" />
-                <circle cx="300" cy="300" r="6" fill="#ffffff" />
+                <circle cx="400" cy="300" r="26" fill="url(#brandGrad)" filter="url(#glow)" />
+                <circle cx="400" cy="300" r="10" fill="#ffffff" filter="url(#softGlow)" />
               </svg>
-              <p className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[11px] text-text-dim uppercase tracking-wider">
+              <p className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[11px] text-text-dim uppercase tracking-wider">
                 Agent network · Company brain
               </p>
             </div>
