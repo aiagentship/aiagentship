@@ -27,12 +27,17 @@ function prefillDomain(raw: string | undefined): string {
 export default async function OrgAuditPage({
   searchParams,
 }: {
-  searchParams: Promise<{ url?: string }>
+  searchParams: Promise<{ url?: string; team_size?: string; primary_bottleneck?: string; tool_stack?: string }>
 }) {
   const params = await searchParams
   return (
     <ContentShell>
-      <OrgAuditLanding initialDomain={prefillDomain(params.url)} />
+      <OrgAuditLanding
+        initialDomain={prefillDomain(params.url)}
+        initialTeamSize={params.team_size}
+        initialBottleneck={params.primary_bottleneck}
+        initialTools={params.tool_stack?.split(',').filter(Boolean)}
+      />
     </ContentShell>
   )
 }

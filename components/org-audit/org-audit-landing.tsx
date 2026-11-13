@@ -9,7 +9,17 @@ import { ORG_AUDIT_SECTION } from '@/lib/offer'
 
 type Phase = 'idle' | 'submitting'
 
-export function OrgAuditLanding({ initialDomain = '' }: { initialDomain?: string } = {}) {
+export function OrgAuditLanding({
+  initialDomain = '',
+  initialTeamSize,
+  initialBottleneck,
+  initialTools,
+}: {
+  initialDomain?: string
+  initialTeamSize?: string
+  initialBottleneck?: string
+  initialTools?: string[]
+} = {}) {
   const router = useRouter()
   const [phase, setPhase] = useState<Phase>('idle')
   const [domain, setDomain] = useState(initialDomain)
@@ -17,6 +27,9 @@ export function OrgAuditLanding({ initialDomain = '' }: { initialDomain?: string
   const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')
   const [startedAt] = useState(() => Date.now())
+  const [teamSize, setTeamSize] = useState<string | undefined>(initialTeamSize)
+  const [bottleneck, setBottleneck] = useState<string | undefined>(initialBottleneck)
+  const [tools, setTools] = useState<string[] | undefined>(initialTools)
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -46,6 +59,9 @@ export function OrgAuditLanding({ initialDomain = '' }: { initialDomain?: string
           email: email.trim().toLowerCase(),
           consent: true,
           startedAt,
+          ...(teamSize ? { team_size: teamSize } : {}),
+          ...(bottleneck ? { primary_bottleneck: bottleneck } : {}),
+          ...(tools?.length ? { tool_stack: tools } : {}),
         }),
       })
       const body = await response.json().catch(() => ({}))

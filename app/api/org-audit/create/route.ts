@@ -39,6 +39,9 @@ export async function POST(request: Request) {
     domain: input.domain,
     email: input.email,
     consent: input.consent,
+    team_size: input.team_size,
+    primary_bottleneck: input.primary_bottleneck,
+    tool_stack: input.tool_stack,
   })
 
   return NextResponse.json({ runId: run.id, domain: run.domain })

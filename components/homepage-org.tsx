@@ -8,7 +8,8 @@ export function HomepageOrg() {
       {/* 1. Hero */}
       <section className="hero-section">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-3xl">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div className="max-w-3xl">
             <span className="layer-tag">
               <span className="layer-dot" />
               AI-Native Organizations
@@ -32,7 +33,7 @@ export function HomepageOrg() {
             </p>
 
             <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
-              <form action="/ai-native-org-audit" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <form action="/ai-native-org-audit/calibrate" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label htmlFor="hero-audit-url" className="sr-only">
                   {ORG_AUDIT_SECTION.inputLabel}
                 </label>
@@ -53,6 +54,16 @@ export function HomepageOrg() {
             </div>
 
             <p className="mt-7 max-w-xl text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>
+          </div>
+            <div className="hidden lg:flex justify-center">
+              <img
+                src="/logo.png"
+                alt="AI Agentship logo"
+                width={320}
+                height={320}
+                className="rounded-3xl shadow-lg"
+              />
+            </div>
           </div>
         </div>
       </section>

@@ -329,6 +329,12 @@ export type OrgAuditRun = {
   warnings: string[]
   emailSent: boolean
   confirmedAt: string | null
+  /** Pre-audit calibration answers from the visitor (optional). */
+  calibration?: {
+    team_size?: string
+    primary_bottleneck?: string
+    tool_stack?: string[]
+  }
 }
 
 /** Persisted cost ledger entry (per-run and daily caps read from these). */

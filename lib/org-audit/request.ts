@@ -29,6 +29,10 @@ export type CreateInput = {
   consent: boolean
   /** Timestamp the form was rendered, used for the bot check. */
   startedAt: number
+  /** Optional pre-audit calibration answers. */
+  team_size?: string
+  primary_bottleneck?: string
+  tool_stack?: string[]
 }
 
 /** Validate and cap everything a visitor can send us. */
@@ -57,7 +61,17 @@ export function parseCreateInput(body: Record<string, unknown> | null): CreateIn
     return { error: 'Please try the form again.' }
   }
 
-  return { domain, email, consent: true, startedAt }
+  return {
+    domain,
+    email,
+    consent: true,
+    startedAt,
+    ...(body.team_size ? { team_size: String(body.team_size).slice(0, 40) } : {}),
+    ...(body.primary_bottleneck ? { primary_bottleneck: String(body.primary_bottleneck).slice(0, 80) } : {}),
+    ...(Array.isArray(body.tool_stack)
+      ? { tool_stack: body.tool_stack.map((t) => String(t).slice(0, 40)).filter(Boolean).slice(0, 6) }
+      : {}),
+  }
 }
 
 /** True when the submission arrived impossibly fast to be human. */

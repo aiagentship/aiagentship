@@ -30,6 +30,8 @@ export type BlueprintInput = {
   answers: Answer[]
   workflowSeeds: WorkflowSeed[]
   scoreInputs: ScoreInputs
+  /** Optional pre-audit calibration answers from the visitor. */
+  calibration?: { team_size?: string; primary_bottleneck?: string; tool_stack?: string[] }
   /** Set when the run could only be partially produced. */
   partial?: boolean
   warnings?: string[]
@@ -73,6 +75,18 @@ function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: R
     'VISITOR ANSWERS:',
     answered.length ? answered.map((answer) => `- ${answer.key}: ${answer.value}`).join('\n') : '(none)',
     '',
+    ...(input.calibration && Object.values(input.calibration).some((value) => value)
+      ? [
+          'PRE-AUDIT CALIBRATION (use these to tailor the blueprint):',
+          `- Team size: ${input.calibration.team_size ?? 'not specified'}`,
+          `- Primary bottleneck: ${input.calibration.primary_bottleneck ?? 'not specified'}`,
+          `- Tool stack: ${(input.calibration.tool_stack ?? []).join(', ') || 'not specified'}`,
+          'Make the agent whose charter matches the primary bottleneck Agent #1 (the first build step). Scale weekly-hour '
+          + 'estimates by team size (smaller teams run fewer hours, larger teams more). Wire the named tools into the 30-day '
+          + 'roadmap and the starter agent.skill.md preview where relevant.',
+          '',
+        ]
+      : []),
     `ALLOWED agent ids (role library): ${roleIds.join(', ')}`,
     'Reply with one JSON object only.',
   ].join('\n')

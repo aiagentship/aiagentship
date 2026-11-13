@@ -119,7 +119,11 @@ export function resultIdFor(runId: string): string {
 /* ------------------------------------------------------------------ */
 
 export async function createRun(
-  input: Pick<OrgAuditRun, 'id' | 'domain' | 'email' | 'consent'>,
+  input: Pick<OrgAuditRun, 'id' | 'domain' | 'email' | 'consent'> & {
+    team_size?: string
+    primary_bottleneck?: string
+    tool_stack?: string[]
+  },
 ): Promise<OrgAuditRun> {
   const now = new Date().toISOString()
   const run: OrgAuditRun = {
@@ -137,6 +141,15 @@ export async function createRun(
     warnings: [],
     emailSent: false,
     confirmedAt: null,
+    ...(input.team_size || input.primary_bottleneck || input.tool_stack
+      ? {
+          calibration: {
+            ...(input.team_size ? { team_size: input.team_size } : {}),
+            ...(input.primary_bottleneck ? { primary_bottleneck: input.primary_bottleneck } : {}),
+            ...(input.tool_stack ? { tool_stack: input.tool_stack } : {}),
+          },
+        }
+      : {}),
   }
   await putRow('runs', run.id, run)
   return run

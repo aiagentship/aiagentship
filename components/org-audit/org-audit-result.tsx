@@ -230,16 +230,43 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
 
       {/* --------------------------------------------------- contextual CTA */}
       <section className="mt-6 glass-panel glass-strong p-6">
+        {/* Cost of scattered knowledge */}
+        {(() => {
+          const totalHours = (workflows as { weeklyHours: number | null }[]).reduce(
+            (sum, w) => sum + (w.weeklyHours ?? 0),
+            0,
+          )
+          if (!totalHours) return null
+          const monthlyHours = Math.round(totalHours * 4)
+          const monthlyCost = monthlyHours * 125
+          return (
+            <div className="mb-4 p-4 rounded-lg border border-brand/20 bg-brand/5">
+              <p className="text-[13px] font-semibold text-brand">Cost of scattered knowledge</p>
+              <p className="mt-1 text-[15px] text-foreground">
+                ≈ {monthlyHours} hrs/mo lost across your detected workflows
+              </p>
+              <p className="mt-1 text-[13px] text-muted-foreground">
+                At a conservative $125/hr blended rate, that&apos;s{' '}
+                <strong>{monthlyCost.toLocaleString()}/mo</strong>
+                spent on manual context gathering before any agent work begins.
+              </p>
+            </div>
+          )
+        })()}
         <p className="text-[15px] leading-relaxed text-muted-foreground">
-          We already drafted {(payload.brainPreview as { status: string }[]).filter((c) => c.status !== 'needs_input').length}/
-          {(payload.brainPreview as { status: string }[]).length} of {payload.domain}&apos;s Company Brain from public pages. In our 14-day
-          AI-Native Org Foundation Build ($2,500), we extract the remaining{' '}
+          We already drafted{' '}
+          {(payload.brainPreview as { status: string }[]).filter((c) => c.status !== 'needs_input').length}/
+          {(payload.brainPreview as { status: string }[]).length}
+          of {payload.domain}&apos;s Company Brain from public pages. In our 14-day AI-Native Org Foundation Build
+          ($2,500), we extract the remaining{' '}
           {(payload.brainPreview as { status: string }[]).filter((c) => c.status === 'needs_input').length} internal
           collections and deploy your live{' '}
           {(() => {
-            const team = payload.team as { top_three: { agent_id: string }[]; agents: { id: string; name: string }[] } | null
+            const team = payload.team as
+              | { top_three: { agent_id: string }[]; agents: { id: string; name: string }[] }
+              | null
             const topId = team?.top_three?.[0]?.agent_id
-            return team?.agents.find((a) => a.id === topId)?.name ?? 'agent'
+            return team?.agents.find((a) => a.id === topId)?.name ?? 'starter agent'
           })()}{' '}
           wired into your existing stack.
         </p>
@@ -251,6 +278,13 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
             Buy the Foundation Build ($2,500)
           </a>
         </div>
+        <p className="mt-4 text-[13px] text-text-dim">
+          Prefer to build it yourself?{' '}
+          <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="underline">
+            Get the Agent Workforce Kit ($350)
+          </a>
+          .
+        </p>
       </section>
 
       {/* --------------------------------------------------- workflow map */}

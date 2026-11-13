@@ -270,6 +270,7 @@ export async function runBlueprintStage(runId: string): Promise<{ partial: boole
       findingSet,
       answers,
       workflowSeeds,
+      calibration: run.calibration,
       scoreInputs: {
         ...baseInputs,
         workflowSeeds,
@@ -316,6 +317,7 @@ export async function runBlueprintStage(runId: string): Promise<{ partial: boole
         findingSet,
         answers,
         workflowSeeds,
+        calibration: run.calibration,
         scoreInputs: {
           ...baseInputs,
           workflowSeeds,
