@@ -15,13 +15,14 @@ export function HomepageOrg() {
             </span>
             <h1 className="hero-title mt-6">{BRAND.headline}</h1>
             <p className="mt-7 max-w-xl text-lg text-muted-foreground">{BRAND.subheadline}</p>
+            <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-text-dim">
+              Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past
+              case studies.
+            </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
                 {CTAS.primary.label}
-              </Link>
-              <Link href="/audit" className="glass-button">
-                Or check how AI reads your website: Agent-Ready Audit
               </Link>
             </div>
             <p className="mt-4 text-[13px]">
@@ -132,18 +133,19 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What we build</span>
-            <h2>AI-Native Org Build</h2>
-            <p className="mt-4 text-lg text-muted-foreground">$2,500 one time, delivered in about two weeks</p>
-            <p className="mt-2 text-[15px] text-muted-foreground">Your company brain plus an agent team, built for you.</p>
+            <h2>AI-Native Org Foundation Build</h2>
+            <p className="mt-4 text-lg text-muted-foreground">$2,500 one time · Delivered in 14 days</p>
+            <p className="mt-2 text-[15px] text-muted-foreground">Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team.</p>
           </div>
           <div className="mt-8 glass-panel p-8">
             <ul className="grid gap-3 sm:grid-cols-2">
               {[
-                'Your company knowledge organized once: services, past work, processes, voice, pricing',
-                'A designed agent team with owners, review gates and build order',
-                'A training session for your team',
-                'An update process so the brain stays current',
-                'Optional monthly support after delivery',
+                'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
+                '1 Production Operator Agent (live and wired) with skill.md files and MCP/API connectors',
+                'Human-in-the-loop approval gates with Slack/email review checkpoints',
+                '5-Agent expansion roadmap with tool dependencies and build order',
+                '90-minute team handoff and maintenance SOP',
+                '100% owned infrastructure, zero monthly lock-in',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-muted-foreground">
                   <span aria-hidden="true" style={{ color: 'var(--success)', marginTop: 2 }}>✓</span>
@@ -151,6 +153,9 @@ export function HomepageOrg() {
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-[13px] text-text-dim">
+              Deploys inside your existing stack (GitHub/Markdown, Claude Code, Notion, or Slack). No proprietary lock-in.
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
                 Book a call
@@ -205,7 +210,7 @@ export function HomepageOrg() {
               { q: 'What do I get?', a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need, 5-8 recommended agents with their jobs, and a clear start-here recommendation. Delivered by email.' },
               { q: 'Is it free?', a: 'Yes. The AI-Native Org Audit is free. We email you the results. No account needed.' },
               { q: 'What do you read from my site?', a: 'We read your public pages (such as homepage, services, about, pricing, case studies, blog, careers and team pages) and run a few public web searches about your company. We store role titles and counts, not personal details about individuals. We never access anything behind a login.' },
-              { q: 'Do you guarantee results?', a: 'No. Audits and blueprints are guidance, not guaranteed outcomes. We do not guarantee revenue, traffic, AI citations, or ROI.' },
+              { q: 'Do you guarantee results?', a: 'Delivered in 14 days with full team handoff, or we keep working until your first agent runs.' },
               { q: 'How long does the build take?', a: 'The AI-Native Org Build is delivered in about two weeks, including a training session and an update process.' },
             ].map((faq) => (
               <details key={faq.q} className="glass-faq-item">

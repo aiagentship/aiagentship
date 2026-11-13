@@ -614,8 +614,8 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
         <div className="glass-panel p-5">
           <h3 className="text-[15.5px] font-semibold">Want it built for you?</h3>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            The AI-Native Org Build, $2,500 one time, delivered in about two weeks: your company brain plus an agent
-            team, built for you.
+            The AI-Native Org Foundation Build, $2,500 one time, delivered in 14 days: your company brain plus your
+            first production operator agent, wired into your existing tools.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
@@ -624,7 +624,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Book the AI-Native Org Build ($2,500)
+              Book the AI-Native Org Foundation Build ($2,500)
             </a>
             <a
               href={payload.upgrade.orgBuildUrl}

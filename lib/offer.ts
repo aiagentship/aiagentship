@@ -8,18 +8,18 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'See what your AI-native organization would look like.',
+  headline: 'Turn your scattered company knowledge into a working AI agent team.',
   headlineVariations: [
-    'See what your AI-native organization would look like.',
+    'Turn your scattered company knowledge into a working AI agent team.',
     'Build the company brain your agents need to work.',
     'AI-native company brains and agent workforces for service businesses.',
   ],
   subheadline:
-    'Enter your website. Get a plan for the company brain and agent workforce your business needs, and where to start.',
+    'Enter your website URL. In 2 minutes, an AI agent maps your missing company context, designs your starter AI agent team, and shows you which workflow to automate first.',
   corePromise: 'Build the company brain your agents need to work.',
   heroEyebrow: 'AI-Native Organizations',
   fddNote:
-    'Forward-Deployed Designers are independent practitioners who embed with client teams to set up systems inside the client environment.',
+    'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to run on a company brain and an agent workforce.',
   metaDescription:
@@ -351,18 +351,38 @@ export const OFFERS: Offer[] = [
   },
   {
     id: 'org-build',
-    name: 'AI-Native Org Build',
+    name: 'AI-Native Org Foundation Build',
     price: '$2,500 one time',
-    pricingLogic: 'One-time fee - about two weeks',
+    pricingLogic: 'One-time fee - 14 days',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
-      'Your company brain plus an agent team, built for you. A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus a designed agent team, delivered in about two weeks. Optional monthly support after delivery.',
+      'Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team. Delivered in 14 days with full team handoff, or we keep working until your first agent runs.',
     includes: [
-      'Your company knowledge organized once: services, past work, processes, voice, pricing',
-      'A designed agent team with owners, review gates and build order',
-      'A training session for your team',
-      'An update process so the brain stays current',
-      'Optional monthly support after delivery',
+      'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
+      '1 Production Operator Agent (live and wired) with executable skill.md files and MCP/API tool connectors',
+      'Human-in-the-loop approval gates with Slack/email review checkpoints and audit logs',
+      '5-Agent expansion roadmap with tool dependencies and build order',
+      '90-minute team handoff and maintenance SOP',
+      '100% owned infrastructure, zero monthly lock-in',
+    ],
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
+  },
+  {
+    id: 'org-build-full',
+    name: 'AI-Native Org Full Build',
+    price: 'From $10,000',
+    pricingLogic: 'Scoped project - multi-week',
+    bestFor: 'Established firms wanting a full multi-agent workspace',
+    purpose:
+      'Full Multi-Agent workspace plus custom MCP/CRM integrations, built for you. A complete company brain and agent team across your whole operation, with custom integrations into your tools.',
+    includes: [
+      'Everything in the Foundation Build',
+      'Full Multi-Agent workspace across your operation',
+      'Custom MCP/CRM integrations',
+      'Multi-agent expansion and FinOps optimization',
+      'Dedicated forward-deployed operator support',
     ],
     cta: CTAS.booking.label,
     ctaUrl: CTAS.booking.url,
@@ -466,10 +486,11 @@ export const OFFERS: Offer[] = [
     ctaUrl: CTAS.booking.url,
     external: true,
   },
-]
+
+] as const
 
 export type Offer = {
-  id: 'audit' | 'org-audit' | 'org-build' | 'kit' | 'build' | 'full-build' | 'funnel' | 'managed'
+  id: 'audit' | 'org-audit' | 'org-build' | 'org-build-full' | 'kit' | 'build' | 'full-build' | 'funnel' | 'managed'
   name: string
   price: string
   pricingLogic: string
@@ -489,7 +510,7 @@ export const ORG_AUDIT_SECTION = {
   inputLabel: 'Enter your website URL',
   placeholder: 'yourcompany.com',
   button: 'Get my AI-Native Org Audit',
-  heroMicrocopy: 'Free. We email you the results. No account needed.',
+  heroMicrocopy: 'Live AI Agent Audit · Free · Blueprint ready in ~2 minutes (no call required).',
   microcopy: 'Free. We email you the results. No account needed.',
 } as const
 
@@ -526,7 +547,7 @@ export const FAQS = [
   },
   {
     q: 'Do you guarantee results?',
-    a: 'No. Audits and blueprints are guidance, not guaranteed outcomes. We do not guarantee revenue, traffic, AI citations, or ROI.',
+    a: 'Delivered in 14 days with full team handoff, or we keep working until your first agent runs.',
   },
   {
     q: 'How long does the build take?',
@@ -574,10 +595,10 @@ export const SERVICES = {
   items: [
     {
       slug: 'ai-native-org-build',
-      title: 'AI-Native Org Build',
+      title: 'AI-Native Org Foundation Build',
       price: '$2,500 one time',
-      summary: 'Your company brain plus an agent team, built for you.',
-      body: 'A structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus a designed agent team, built with you and delivered in about two weeks. Optional monthly support after delivery. Buy on Whop or book a call.',
+      summary: 'Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team.',
+      body: 'Version-controlled Company Brain (Markdown repo): we extract, clean, and structure your services, pricing rules, case studies, SOPs, and brand voice into a modular knowledge repository inside your own GitHub, Notion, or Claude Code workspace. 1 Production Operator Agent (live and wired): we build, test, and deploy your highest-ROI workflow (automated RFP/proposal drafting, B2B lead enrichment, or client onboarding) with executable skill.md files and MCP/API tool connectors. Human-in-the-loop approval gates: every agent action has explicit authority boundaries, Slack/email review checkpoints, and audit logs. 5-Agent expansion roadmap: a prioritized architecture blueprint mapping your next 4 operational agents, tool dependencies, and build order. 90-minute team handoff and maintenance SOP: live operator training plus a repeatable update workflow. 100% owned infrastructure, zero monthly lock-in. Optional Forward-Deployed Ops Retainer available post-launch.',
       cta: CTAS.booking.label,
       ctaUrl: CTAS.booking.url,
       external: true,
@@ -839,8 +860,8 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },
   {
-    id: 'fdd',
-    question: 'What is a Forward-Deployed Designer?',
+    id: 'fdo',
+    question: 'What is a Forward-Deployed Operator?',
     answer: BRAND.fddNote,
     source: '/faq.md',
     keywords: ['forward', 'deployed', 'designer', 'fdd', 'embedded', 'independent', 'practitioner'],

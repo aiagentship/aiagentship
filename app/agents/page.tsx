@@ -185,7 +185,7 @@ export default function AgentsPage() {
               templates behind an agent team, ready to adapt.
             </li>
             <li>
-              <strong className="text-foreground">AI-Native Org Build</strong>: $2,500 one time, delivered in about
+              <strong className="text-foreground">AI-Native Org Foundation Build</strong>: $2,500 one time, delivered in about
               two weeks, with optional monthly support after delivery.
             </li>
           </ul>

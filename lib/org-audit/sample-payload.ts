@@ -198,7 +198,7 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
   ],
 
   nextStep: {
-    text: 'If you would rather have this built for you, book a call and we will walk through the AI-Native Org Build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
+    text: 'If you would rather have this built for you, book a call and we will walk through the AI-Native Org Foundation Build: $2,500 one time, delivered in 14 days, with optional monthly support after delivery.',
     bookingUrl: `${BOOKING_URL}?org_audit_run=sample`,
   },
 
