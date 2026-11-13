@@ -35,6 +35,12 @@ async function plunkPost(
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
     if (!response.ok) return { ok: false, error: `plunk_http_${response.status}` }
+    // Plunk can answer 200 with success:false; treat that as a failure too so
+    // `emailSent` never reports a send that did not happen.
+    const body = (await response.json().catch(() => null)) as
+      | { success?: boolean; error?: { code?: string } }
+      | null
+    if (body?.success === false) return { ok: false, error: body.error?.code || 'plunk_rejected' }
     return { ok: true }
   } catch {
     return { ok: false, error: 'plunk_unreachable' }
@@ -162,13 +168,13 @@ export function buildOperatorEmail(input: OperatorEmailInput): { subject: string
   return { subject, body }
 }
 
-function fromFields(): Record<string, string> {
+function fromFields(): Record<string, unknown> {
   const name = process.env.PLUNK_FROM_NAME?.trim()
   const email = process.env.PLUNK_FROM_EMAIL?.trim()
-  return {
-    ...(name ? { fromName: name } : {}),
-    ...(email ? { from: email } : {}),
-  }
+  if (!email) return {}
+  // Plunk's /v1/send takes the sender as `from`: a string or {name, email}.
+  // (A top-level `name` exists but is deprecated; `fromName` is not a field.)
+  return { from: name ? { name, email } : email }
 }
 
 /** Send a transactional email through Plunk. */
@@ -179,7 +185,9 @@ export async function sendEmail(input: {
   type: string
 }): Promise<PlunkOutcome> {
   return plunkPost('send', '/v1/send', {
-    email: input.to,
+    // The recipient field on /v1/send is `to` (not `email`); sending `email`
+    // instead is a 422 validation error and the mail never goes out.
+    to: input.to,
     subject: input.subject,
     body: input.body,
     ...fromFields(),
