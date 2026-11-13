@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'AI Agentship, AI-native company brains and agent workforces for B2B service firms.'
+export const alt = 'AI Agentship, AI-native organizations for B2B service firms: company brain and agent workforce.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

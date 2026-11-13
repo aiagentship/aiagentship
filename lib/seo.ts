@@ -42,7 +42,7 @@ export function metadataForPage(
           url: absoluteUrl('/opengraph-image'),
           width: 1200,
           height: 630,
-          alt: 'AI Agentship, AI-native company brains and agent workforces for B2B service firms.',
+          alt: 'AI Agentship, AI-native organizations for B2B service firms: company brain and agent workforce.',
         },
       ],
     },
@@ -50,7 +50,7 @@ export function metadataForPage(
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: absoluteUrl('/opengraph-image'), alt: 'AI Agentship, AI-native company brains and agent workforces for B2B service firms.' }],
+      images: [{ url: absoluteUrl('/opengraph-image'), alt: 'AI Agentship, AI-native organizations for B2B service firms: company brain and agent workforce.' }],
     },
     robots: {
       index: true,
