@@ -37,6 +37,8 @@ function agentSection(agent: DesignedAgent): string {
     `- Inputs: ${agent.inputs.join('; ')}`,
     `- Outputs: ${agent.outputs.join('; ')}`,
     `- Tools: ${agent.tools_and_integrations.join('; ')}`,
+    `- Skills: ${(agent.skills ?? []).join('; ')}`,
+    `- Suggested tools: ${(agent.recommended_tools ?? []).map((entry) => `${entry.tool} (${entry.use})`).join('; ') || 'none named'}`,
     `- Autonomy: ${agent.autonomy_level}`,
     `- Human review gate: ${agent.human_review_gate}`,
     `- Handoffs: ${agent.handoffs.map((handoff) => `${handoff.from} → ${handoff.to}: ${handoff.passes}`).join('; ') || 'none'}`,
@@ -82,6 +84,24 @@ export function blueprintToMarkdown(blueprint: Blueprint, options: { emailConfir
     lines.push('')
   }
 
+  lines.push(heading(2, 'Department map'))
+  const departments = team.departments ?? []
+  if (departments.length) {
+    for (const department of departments) {
+      lines.push(heading(3, department.name.replace(/_/g, ' ')))
+      lines.push(`- Focus: ${department.focus}`)
+      lines.push(
+        `- Agents stemming from this department: ${
+          department.agents.length ? department.agents.join(', ') : 'none yet'
+        }`,
+      )
+      lines.push('')
+    }
+  } else {
+    lines.push('Not produced for this run.')
+    lines.push('')
+  }
+
   lines.push(heading(2, 'Agent team design'))
   lines.push(team.agents.map(agentSection).join('\n\n'))
   lines.push('')
@@ -112,7 +132,18 @@ export function blueprintToMarkdown(blueprint: Blueprint, options: { emailConfir
   }).join('\n'))
   lines.push('')
 
-  lines.push(heading(2, '30 / 60 / 90 day roadmap'))
+  const toolRecommendations = team.tool_recommendations ?? []
+  if (toolRecommendations.length) {
+    lines.push(heading(3, 'Suggested tools for the organization'))
+    lines.push(
+      toolRecommendations
+        .map((entry) => `- **${entry.category}**: ${entry.why} (examples: ${entry.examples.join(', ')})`)
+        .join('\n'),
+    )
+    lines.push('')
+  }
+
+  lines.push(heading(2, '14-day roadmap'))
   for (const phase of blueprint.roadmap) {
     lines.push(heading(3, `Days ${phase.phase}: ${phase.title}`))
     lines.push(bullet(phase.goals))
@@ -199,6 +230,8 @@ export function blueprintToJson(blueprint: Blueprint): unknown {
     brainMap: blueprint.workflowBrainMap ?? [],
     agentTeam: {
       agents: blueprint.team.agents,
+      departments: blueprint.team.departments ?? [],
+      toolRecommendations: blueprint.team.tool_recommendations ?? [],
       map: blueprint.team.team_map_mermaid,
       accessRules: blueprint.team.shared_brain_access_rules,
       escalationPath: blueprint.team.escalation_path,

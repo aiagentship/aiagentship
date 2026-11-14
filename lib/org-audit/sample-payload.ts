@@ -159,27 +159,31 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
 
   roadmap: [
     {
-      phase: '30',
+      phase: '1-5',
       title: 'One agent, minimum brain',
       goals: [
         'Publish services and processes into one place',
-        'Start the first agent on a single repeatable workflow',
+        'Start the proposal drafter on a single repeatable workflow',
       ],
       agents: ['proposal-drafter'],
       brain_needed: ['services', 'processes_and_sops'],
     },
     {
-      phase: '60',
+      phase: '6-10',
       title: 'Second agent and shared access',
-      goals: ['Add a specialist agent', 'Agree what each agent may read and write'],
-      agents: ['research-analyst'],
+      goals: ['Add the onboarding coordinator', 'Agree what each agent may read and write'],
+      agents: ['onboarding-coordinator'],
       brain_needed: ['past_work_and_cases', 'icp_and_objections'],
     },
     {
-      phase: '90',
-      title: 'Review cadence in place',
-      goals: ['Add a third agent', 'Set the weekly review the team actually keeps'],
-      agents: ['quality-reviewer'],
+      phase: '11-14',
+      title: 'Review cadence and handoff',
+      goals: [
+        'Add the report assembler',
+        'Set the weekly review the team actually keeps',
+        'Hand the system over with a written maintenance routine',
+      ],
+      agents: ['report-assembler'],
       brain_needed: ['brand_voice', 'pricing_and_policies'],
     },
   ],
@@ -216,6 +220,15 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         inputs: ['Request for proposal', 'Services collection', 'Past cases collection'],
         outputs: ['Proposal draft with sources'],
         tools_and_integrations: ['Document workspace', 'CRM'],
+        skills: [
+          'Matching past case studies to a new brief',
+          'Drafting scope and deliverables from approved services',
+          'Applying approved fee ranges without improvising',
+        ],
+        recommended_tools: [
+          { tool: 'Document workspace', use: 'Assemble the proposal draft from templates' },
+          { tool: 'CRM', use: 'Read the enquiry and record the next step' },
+        ],
         autonomy_level: 'drafts',
         human_review_gate: 'The owning partner rewrites scope and price and approves before it is sent.',
         handoffs: [{ to: 'quality-reviewer', from: 'proposal-drafter', passes: 'Draft with its sources attached' }],
@@ -235,6 +248,15 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         inputs: ['Signed contract', 'Client answers'],
         outputs: ['Kickoff checklist', 'Document request list'],
         tools_and_integrations: ['Project tracker', 'Email'],
+        skills: [
+          'Running a fixed kickoff checklist without skipping steps',
+          'Collecting missing client documents',
+          'Drafting kickoff agendas and reminder messages',
+        ],
+        recommended_tools: [
+          { tool: 'Project tracker', use: 'Create and track the kickoff checklist' },
+          { tool: 'Email', use: 'Draft document requests for the delivery lead to send' },
+        ],
         autonomy_level: 'acts_with_approval',
         human_review_gate: 'The delivery lead approves every message that goes to the client.',
         handoffs: [],
@@ -254,6 +276,15 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         inputs: ['Project tracker export', 'Report template'],
         outputs: ['Report draft'],
         tools_and_integrations: ['Project tracker', 'Spreadsheet'],
+        skills: [
+          'Pulling figures from structured sources into the report template',
+          'Spotting anomalies and figures that need a human check',
+          'Writing a plain-language narrative around the numbers',
+        ],
+        recommended_tools: [
+          { tool: 'Spreadsheet', use: 'Pull the month’s figures into the report template' },
+          { tool: 'Project tracker', use: 'Read project status and hours' },
+        ],
         autonomy_level: 'drafts',
         human_review_gate: 'A consultant checks every figure before the report reaches the client.',
         handoffs: [{ to: 'quality-reviewer', from: 'report-assembler', passes: 'Report draft with figures linked to sources' }],
@@ -273,6 +304,15 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         inputs: ['Engagement brief', 'Public sources'],
         outputs: ['Research brief with citations'],
         tools_and_integrations: ['Web search', 'Document workspace'],
+        skills: [
+          'Finding and assessing sources for a brief',
+          'Summarising background material with citations',
+          'Separating confirmed facts from assumptions',
+        ],
+        recommended_tools: [
+          { tool: 'Web search', use: 'Gather current background on a new engagement' },
+          { tool: 'Document workspace', use: 'Save the sourced brief next to the engagement' },
+        ],
         autonomy_level: 'drafts',
         human_review_gate: 'The engagement lead reads the brief and checks the sources before work starts.',
         handoffs: [],
@@ -292,6 +332,14 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         inputs: ['Agent drafts', 'Brand voice collection'],
         outputs: ['Review notes on each draft'],
         tools_and_integrations: ['Document workspace'],
+        skills: [
+          'Checking drafts against the brand voice and standards',
+          'Flagging claims that have no source',
+          'Returning work with specific, actionable notes',
+        ],
+        recommended_tools: [
+          { tool: 'Document workspace', use: 'Read each draft with its sources attached' },
+        ],
         autonomy_level: 'suggests',
         human_review_gate: 'Suggestions only; the human decides what changes.',
         handoffs: [],
@@ -311,6 +359,15 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         inputs: ['Shared inbox', 'Ideal client collection'],
         outputs: ['Suggested reply draft', 'Priority flag'],
         tools_and_integrations: ['Email'],
+        skills: [
+          'Classifying inbound messages by intent and urgency',
+          'Drafting routine replies in the brand voice',
+          'Escalating anything unusual with context attached',
+        ],
+        recommended_tools: [
+          { tool: 'Email', use: 'Sort the shared inbox and draft routine replies' },
+          { tool: 'CRM', use: 'Look up who is writing in and what they bought' },
+        ],
         autonomy_level: 'suggests',
         human_review_gate: 'No reply is sent without a person pressing send.',
         handoffs: [{ to: 'research-analyst', from: 'inbox-triager', passes: 'Account background for a priority enquiry' }],
@@ -319,6 +376,75 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
         effort: 'low',
         dependencies: ['Ideal client and objection collections'],
         evidence_refs: ['wf-inbound-triage'],
+      },
+    ],
+    departments: [
+      {
+        name: 'leadership',
+        focus: 'Owns what gets automated next, the review gates, and anything that leaves the firm.',
+        agents: [],
+      },
+      {
+        name: 'research',
+        focus: 'Gathers the background new engagements need and keeps sources attached to every claim.',
+        agents: ['research-analyst'],
+      },
+      {
+        name: 'sales',
+        focus: 'Drafts proposals and keeps pipeline records accurate after every conversation.',
+        agents: ['proposal-drafter'],
+      },
+      {
+        name: 'marketing',
+        focus: 'Keeps published content and positioning consistent with the brand voice.',
+        agents: [],
+      },
+      {
+        name: 'operations',
+        focus: 'Runs onboarding, reporting and the shared inbox day to day.',
+        agents: ['onboarding-coordinator', 'report-assembler', 'inbox-triager'],
+      },
+      {
+        name: 'customer_support',
+        focus: 'Answers client questions with the same approved wording every time.',
+        agents: [],
+      },
+      {
+        name: 'finance',
+        focus: 'Tracks invoicing and fee ranges; pricing stays human-approved.',
+        agents: [],
+      },
+      {
+        name: 'agent_workforce',
+        focus: 'Houses the agents themselves: their jobs, limits and weekly review.',
+        agents: ['quality-reviewer'],
+      },
+    ],
+    tool_recommendations: [
+      {
+        category: 'Knowledge base',
+        why: 'Where the seven Company Brain collections live so every agent reads the same facts.',
+        examples: ['Notion', 'GitHub', 'Google Docs'],
+      },
+      {
+        category: 'CRM',
+        why: 'Holds the enquiry, client and pipeline records the proposal and triage agents read.',
+        examples: ['HubSpot', 'Pipedrive', 'Airtable'],
+      },
+      {
+        category: 'Task and queue tracking',
+        why: 'Gives each agent a work queue and the owners a place to see what is pending review.',
+        examples: ['ClickUp', 'Asana', 'Linear'],
+      },
+      {
+        category: 'Team chat',
+        why: 'Where review gates and escalations reach the accountable human.',
+        examples: ['Slack', 'Microsoft Teams'],
+      },
+      {
+        category: 'Documents and spreadsheets',
+        why: 'Where drafts are assembled and the monthly figures are pulled from.',
+        examples: ['Google Workspace', 'Microsoft 365'],
       },
     ],
     team_map_mermaid:

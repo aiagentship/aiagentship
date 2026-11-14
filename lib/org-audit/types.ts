@@ -211,6 +211,35 @@ export type Workflow = {
 
 export type AutonomyLevel = 'suggests' | 'drafts' | 'acts_with_approval'
 
+/** Departments a company can have. Agents stem from the ones that apply. */
+export type DepartmentName =
+  | 'research'
+  | 'product'
+  | 'design'
+  | 'marketing'
+  | 'sales'
+  | 'finance'
+  | 'customer_support'
+  | 'hr'
+  | 'agent_workforce'
+  | 'legal'
+  | 'operations'
+  | 'leadership'
+
+export type Department = {
+  name: DepartmentName
+  /** One line on what this department owns for this company. */
+  focus: string
+  /** Role library agent ids that stem from this department. May be empty. */
+  agents: string[]
+}
+
+/** A tool suggested for one agent, with what it is used for. */
+export type RecommendedTool = { tool: string; use: string }
+
+/** A tool category for the organization as a whole, with example tools. */
+export type ToolRecommendation = { category: string; why: string; examples: string[] }
+
 export type DesignedAgent = {
   id: string
   name: string
@@ -225,6 +254,10 @@ export type DesignedAgent = {
   outputs: string[]
   /** Generic integration names only, never vendor secrets. */
   tools_and_integrations: string[]
+  /** Concrete capabilities this agent needs to do its job well. */
+  skills: string[]
+  /** Suggested tools for this agent: well-known names or generic categories. */
+  recommended_tools: RecommendedTool[]
   autonomy_level: AutonomyLevel
   human_review_gate: string
   handoffs: { to: string; from: string; passes: string }[]
@@ -239,6 +272,10 @@ export type DesignedAgent = {
 
 export type TeamDesign = {
   agents: DesignedAgent[]
+  /** The departments that apply to this company; agents stem from them. */
+  departments: Department[]
+  /** Suggested tool categories for the organization as a whole. */
+  tool_recommendations: ToolRecommendation[]
   /** Mermaid graph of agents, owners and handoffs. */
   team_map_mermaid: string
   shared_brain_access_rules: string[]
@@ -268,7 +305,8 @@ export type BrainCard = {
 /* ------------------------------------------------------------------ */
 
 export type RoadmapPhase = {
-  phase: '30' | '60' | '90'
+  /** Day ranges of the 14-day Foundation Build. */
+  phase: '1-5' | '6-10' | '11-14'
   title: string
   goals: string[]
   agents: string[]

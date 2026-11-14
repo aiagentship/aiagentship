@@ -173,7 +173,7 @@ export function OrgAuditLanding({
             },
             {
               title: '3. You get the blueprint',
-              body: 'Readiness scores, a workflow map, your Company Brain map, a designed agent team and a 30/60/90 roadmap.',
+              body: 'Readiness scores, a workflow map, your Company Brain map, a department map, a designed agent team with skills and tool suggestions, and a 14-day roadmap.',
             },
           ].map((step) => (
             <div key={step.title} className="glass-inset p-5">

@@ -1,5 +1,5 @@
 {
-  "$format": "AI-Native Org Audit — AGENT ROLE LIBRARY. The agent picks roles from this file and adapts them to the company's real workflows. It may NOT invent a role that is not here. To add your own, append to the `roles` array using exactly these fields, or replace the seed roles entirely — the engine reads this file at runtime and needs no code change. `bestForWorkflowTags` is how a role is matched to a workflow the visitor described; use lowercase tags. `missionTemplate` may contain {company} and {workflow}, which the agent fills in. Every role keeps `ownerRole` (the accountable human job title, never a person's name) and `reviewGate` (what a human must check before anything ships).",
+  "$format": "AI-Native Org Audit — AGENT ROLE LIBRARY. The agent picks roles from this file and adapts them to the company's real workflows. It may NOT invent a role that is not here. To add your own, append to the `roles` array using exactly these fields, or replace the seed roles entirely — the engine reads this file at runtime and needs no code change. `bestForWorkflowTags` is how a role is matched to a workflow the visitor described; use lowercase tags. `missionTemplate` may contain {company} and {workflow}, which the agent fills in. `skills` are the concrete capabilities the agent needs to do the job well (never tool names). Every role keeps `ownerRole` (the accountable human job title, never a person's name) and `reviewGate` (what a human must check before anything ships).",
   "version": 1,
   "roles": [
     {
@@ -12,6 +12,11 @@
       "inputs": ["Company Brain: processes", "Company Brain: services", "Work queue"],
       "outputs": ["Prioritised work queue", "Escalations to the owner"],
       "tools": ["Task queue", "Team chat", "Shared documents"],
+      "skills": [
+        "Routing work to the right specialist agent",
+        "Summarising the queue and open escalations for the owner",
+        "Spotting stalled reviews and nudging the accountable human"
+      ],
       "autonomyDefault": "suggests",
       "reviewGate": "Owner approves anything that leaves the company or touches a client.",
       "effort": "medium",
@@ -29,6 +34,11 @@
       "inputs": ["Company Brain: target audience", "Company Brain: past work and cases", "Public web sources"],
       "outputs": ["Sourced research brief", "Open questions for the human"],
       "tools": ["Web search", "Document library", "Notes"],
+      "skills": [
+        "Finding and assessing sources for a brief",
+        "Summarising background material with citations",
+        "Separating confirmed facts from assumptions"
+      ],
       "autonomyDefault": "drafts",
       "reviewGate": "A human reads the brief and checks the sources before it is used.",
       "effort": "low",
@@ -46,6 +56,11 @@
       "inputs": ["Company Brain: services", "Company Brain: pricing and policies", "Company Brain: past work and cases"],
       "outputs": ["First-draft proposal", "Pricing summary for review"],
       "tools": ["Document editor", "CRM", "Template library"],
+      "skills": [
+        "Matching past case studies to a new brief",
+        "Drafting scope and deliverables from approved services",
+        "Applying approved pricing language without improvising"
+      ],
       "autonomyDefault": "drafts",
       "reviewGate": "A human approves scope, price and every client-facing sentence before sending.",
       "effort": "medium",
@@ -63,6 +78,11 @@
       "inputs": ["Company Brain: processes", "Company Brain: services", "Signed engagement details"],
       "outputs": ["Onboarding checklist status", "Kickoff agenda", "Missing-information request"],
       "tools": ["CRM", "Task tracker", "Calendar", "Shared documents"],
+      "skills": [
+        "Running a fixed kickoff checklist without skipping steps",
+        "Collecting missing client documents",
+        "Drafting kickoff agendas and reminder messages"
+      ],
       "autonomyDefault": "acts_with_approval",
       "reviewGate": "A human confirms the kickoff date and the documents sent to the client.",
       "effort": "medium",
@@ -80,6 +100,11 @@
       "inputs": ["Company Brain: services", "Client data sources", "Company Brain: past work and cases"],
       "outputs": ["Draft report", "Figures flagged for human check"],
       "tools": ["Spreadsheet", "BI dashboard", "Document editor"],
+      "skills": [
+        "Pulling figures from structured sources into a template",
+        "Spotting anomalies and figures that need a human check",
+        "Writing a plain-language narrative around the numbers"
+      ],
       "autonomyDefault": "drafts",
       "reviewGate": "A human checks every number against the source before it reaches a client.",
       "effort": "high",
@@ -97,6 +122,11 @@
       "inputs": ["All Company Brain collections", "Change signals from the team"],
       "outputs": ["Stale-entry list", "Missing-knowledge list", "Draft updates for approval"],
       "tools": ["Document library", "Version history", "Team chat"],
+      "skills": [
+        "Spotting stale or contradictory entries",
+        "Drafting updates with their source for approval",
+        "Keeping collection owners and knowledge gaps visible"
+      ],
       "autonomyDefault": "suggests",
       "reviewGate": "A human approves every change to a stored fact.",
       "effort": "low",
@@ -114,6 +144,11 @@
       "inputs": ["Shared inbox", "Company Brain: services", "Company Brain: pricing and policies"],
       "outputs": ["Categorised queue", "Draft replies", "Escalations with context"],
       "tools": ["Email", "CRM", "Team chat"],
+      "skills": [
+        "Classifying inbound messages by intent and urgency",
+        "Drafting routine replies in the brand voice",
+        "Escalating anything unusual with context attached"
+      ],
       "autonomyDefault": "acts_with_approval",
       "reviewGate": "A human sends anything that goes to a client or commits the company.",
       "effort": "medium",
@@ -131,6 +166,11 @@
       "inputs": ["Company Brain: brand voice", "Company Brain: processes", "Draft output from other agents"],
       "outputs": ["Review notes", "Pass or return decision"],
       "tools": ["Document editor", "Checklist library"],
+      "skills": [
+        "Checking drafts against the brand voice and standards",
+        "Flagging claims that have no source",
+        "Returning work with specific, actionable notes"
+      ],
       "autonomyDefault": "suggests",
       "reviewGate": "The human owner makes the final call on anything returned or passed.",
       "effort": "low",
@@ -148,6 +188,11 @@
       "inputs": ["CRM records", "Shared inbox", "Company Brain: services"],
       "outputs": ["Updated records", "Next-step nudges", "Stale-opportunity list"],
       "tools": ["CRM", "Email", "Calendar"],
+      "skills": [
+        "Keeping CRM records accurate after every conversation",
+        "Nudging the next step on open opportunities",
+        "Flagging stale opportunities for a human decision"
+      ],
       "autonomyDefault": "acts_with_approval",
       "reviewGate": "A human confirms any message sent to a prospect.",
       "effort": "low",

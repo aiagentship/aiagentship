@@ -22,6 +22,8 @@ export type RoleEntry = {
   inputs: string[]
   outputs: string[]
   tools: string[]
+  /** Concrete capabilities the agent needs; never tool names. */
+  skills: string[]
   autonomyDefault: string
   reviewGate: string
   effort: 'low' | 'medium' | 'high'
@@ -47,6 +49,8 @@ export type TeamContext = {
   allowedRefs: string[]
   /** Workflow ids whose data sensitivity is high (4-5 on the 0-5 scale). */
   highSensitivityWorkflowIds: string[]
+  /** Optional pre-audit calibration answers (team size, bottleneck, tool stack). */
+  calibration?: { team_size?: string; primary_bottleneck?: string; tool_stack?: string[] }
 }
 
 function summariseFindings(findings: Finding[], limit = 8): string {
@@ -84,6 +88,7 @@ export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRol
     inputs: role.inputs,
     outputs: role.outputs,
     tools: role.tools,
+    skills: role.skills,
     autonomyDefault: role.autonomyDefault,
     reviewGate: role.reviewGate,
     effort: role.effort,
@@ -107,6 +112,17 @@ export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRol
     'VISITOR ANSWERS:',
     summariseAnswers(ctx.answers),
     '',
+    ...(ctx.calibration && Object.values(ctx.calibration).some((value) => value)
+      ? [
+          'PRE-AUDIT CALIBRATION (use these to tailor the design):',
+          `- Team size: ${ctx.calibration.team_size ?? 'not specified'}`,
+          `- Primary bottleneck: ${ctx.calibration.primary_bottleneck ?? 'not specified'}`,
+          `- Tool stack the visitor already uses: ${(ctx.calibration.tool_stack ?? []).join(', ') || 'not specified'}`,
+          'Prefer tools from the visitor’s stated stack in recommended_tools and tool_recommendations. '
+          + 'Make the department and agent that match the primary bottleneck the first build step.',
+          '',
+        ]
+      : []),
     `ALLOWED evidence_refs (only these may be referenced): ${ctx.allowedRefs.join(', ') || '(none)'}`,
     ctx.highSensitivityWorkflowIds.length
       ? `HIGH-SENSITIVITY workflows: ${ctx.highSensitivityWorkflowIds.join(', ')}. Agents tied to these need a real review gate and autonomy "suggests" or "drafts".`
@@ -210,6 +226,8 @@ export async function runTeamDesign(ctx: TeamContext): Promise<TeamResult | null
 
   const normalised: TeamDesign = {
     agents: team.agents.map(normaliseAgent),
+    departments: (team.departments ?? []).slice(0, 12),
+    tool_recommendations: (team.tool_recommendations ?? []).slice(0, 6),
     team_map_mermaid: sanitiseMermaid(team.team_map_mermaid, team.agents),
     shared_brain_access_rules: team.shared_brain_access_rules,
     escalation_path: team.escalation_path,
@@ -234,6 +252,8 @@ function normaliseAgent(agent: DesignedAgent): DesignedAgent {
     inputs: agent.inputs.slice(0, 8),
     outputs: agent.outputs.slice(0, 8),
     tools_and_integrations: agent.tools_and_integrations.slice(0, 8),
+    skills: (agent.skills ?? []).slice(0, 6),
+    recommended_tools: (agent.recommended_tools ?? []).slice(0, 5),
     handoffs: agent.handoffs.slice(0, 12),
     risks_and_guardrails: agent.risks_and_guardrails.slice(0, 6),
     dependencies: agent.dependencies.slice(0, 8),

@@ -82,7 +82,7 @@ function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: R
           `- Primary bottleneck: ${input.calibration.primary_bottleneck ?? 'not specified'}`,
           `- Tool stack: ${(input.calibration.tool_stack ?? []).join(', ') || 'not specified'}`,
           'Make the agent whose charter matches the primary bottleneck Agent #1 (the first build step). Scale weekly-hour '
-          + 'estimates by team size (smaller teams run fewer hours, larger teams more). Wire the named tools into the 30-day '
+          + 'estimates by team size (smaller teams run fewer hours, larger teams more). Wire the named tools into the 14-day '
           + 'roadmap and the starter agent.skill.md preview where relevant.',
           '',
         ]
@@ -183,6 +183,7 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
       ...input.findingSet.findings.map((finding) => finding.id),
     ],
     highSensitivityWorkflowIds: highSensitivityIds(workflows, input.answers),
+    calibration: input.calibration,
   }
 
   let teamResult = await runTeamDesign(teamContext)
@@ -277,9 +278,9 @@ function fallbackCore(
       { name: 'client_history', exists: 'missing', detail: 'Not found. Needs input from the company.', only_company_can_supply: 'Who the client is, what they bought and where things stand.' },
     ],
     roadmap: [
-      { phase: '30', title: 'One agent, minimum brain', goals: ['Publish services and processes into one place', 'Start the first agent on a single repeatable workflow'], agents: ['orchestrator'], brain_needed: ['services', 'processes_and_sops'] },
-      { phase: '60', title: 'Second agent and shared access', goals: ['Add a specialist agent', 'Agree what each agent may read and write'], agents: ['research_analyst'], brain_needed: ['past_work_and_cases', 'icp_and_objections'] },
-      { phase: '90', title: 'Review cadence in place', goals: ['Add a third agent', 'Set the weekly review the team actually keeps'], agents: ['quality_reviewer'], brain_needed: ['brand_voice', 'pricing_and_policies'] },
+      { phase: '1-5', title: 'One agent, minimum brain', goals: ['Publish services and processes into one place', 'Start the first agent on a single repeatable workflow'], agents: ['orchestrator'], brain_needed: ['services', 'processes_and_sops'] },
+      { phase: '6-10', title: 'Second agent and shared access', goals: ['Add a specialist agent', 'Agree what each agent may read and write'], agents: ['research_analyst'], brain_needed: ['past_work_and_cases', 'icp_and_objections'] },
+      { phase: '11-14', title: 'Review cadence and handoff', goals: ['Add a third agent', 'Set the weekly review the team actually keeps', 'Hand the system over with a written maintenance routine'], agents: ['quality_reviewer'], brain_needed: ['brand_voice', 'pricing_and_policies'] },
     ],
     risks_and_guardrails: [
       'An agent quoting an out-of-date price: keep pricing in one reviewed place and require a human on anything client-facing.',
@@ -313,6 +314,15 @@ function fallbackTeam(
     inputs: ['Company Brain: processes', 'Company Brain: services', 'Work queue'],
     outputs: ['Prioritised work queue', 'Escalations to the owner'],
     tools_and_integrations: ['Task queue', 'Team chat', 'Shared documents'],
+    skills: [
+      'Routing work to the right specialist agent',
+      'Summarising the queue and open escalations for the owner',
+      'Spotting stalled reviews and nudging the accountable human',
+    ],
+    recommended_tools: [
+      { tool: 'Task queue', use: 'Track queued jobs, owners and due dates' },
+      { tool: 'Team chat', use: 'Reach the accountable human for approvals' },
+    ],
     autonomy_level: 'suggests',
     human_review_gate: 'The owner approves anything that leaves the company or touches a client.',
     handoffs: first
@@ -335,6 +345,11 @@ function fallbackTeam(
     inputs: ['Company Brain: services', 'Company Brain: past work and cases'],
     outputs: ['Draft work for human review'],
     tools_and_integrations: ['Document editor', 'Shared documents'],
+    skills: ['Sourcing and summarising background material', 'Attaching sources to every claim'],
+    recommended_tools: [
+      { tool: 'Document editor', use: 'Draft work for human review' },
+      { tool: 'Shared documents', use: 'Read the Company Brain collections' },
+    ],
     autonomy_level: 'drafts',
     human_review_gate: 'A human reads the output and checks it before it is used.',
     handoffs: [{ to: 'orchestrator', from: id, passes: 'Draft output with its sources' }],
@@ -358,6 +373,40 @@ function fallbackTeam(
   return {
     team: {
       agents,
+      departments: [
+        {
+          name: 'leadership',
+          focus: 'Owns what gets automated next, the review gates, and anything that leaves the company.',
+          agents: ['orchestrator'],
+        },
+        {
+          name: 'operations',
+          focus: 'Runs the day-to-day workflows the first agents take on.',
+          agents: [],
+        },
+        {
+          name: 'agent_workforce',
+          focus: 'Houses the agents themselves: their jobs, limits and weekly review.',
+          agents: agents.filter((agent) => agent.id !== 'orchestrator').map((agent) => agent.id),
+        },
+      ],
+      tool_recommendations: [
+        {
+          category: 'Knowledge base',
+          why: 'Where the Company Brain collections live so every agent reads the same facts.',
+          examples: ['Notion', 'GitHub', 'Google Docs'],
+        },
+        {
+          category: 'Task and queue tracking',
+          why: 'Gives the lead agent a work queue and the owner a place to see it.',
+          examples: ['ClickUp', 'Asana', 'Linear'],
+        },
+        {
+          category: 'Team chat',
+          why: 'Where review gates and escalations reach the accountable human.',
+          examples: ['Slack', 'Microsoft Teams'],
+        },
+      ],
       team_map_mermaid: `graph TD\n${nodes}\n  human["Human owner"]\n${agents
         .map((agent) => `  ${agent.id} --> human`)
         .join('\n')}`,

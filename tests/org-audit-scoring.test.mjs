@@ -14,7 +14,7 @@ import {
   labelForClass,
 } from '../lib/org-audit/scoring.ts'
 import { buildQuestions, normaliseAnswers, sensitivityScale, answerOf } from '../lib/org-audit/questions.ts'
-import { validateTeam, TeamDesignSchema } from '../lib/org-audit/schemas.ts'
+import { validateTeam, TeamDesignSchema, RoadmapPhaseSchema, DEPARTMENT_NAMES } from '../lib/org-audit/schemas.ts'
 import { withRunId } from '../lib/org-audit/blueprint.ts'
 
 // The editable config file is read directly so this test proves the shipped
@@ -301,6 +301,8 @@ const makeAgent = (overrides = {}) => ({
   inputs: ['Company Brain: services'],
   outputs: ['Sourced research brief'],
   tools_and_integrations: ['Web search'],
+  skills: ['Finding and assessing sources', 'Summarising with citations'],
+  recommended_tools: [{ tool: 'Web search', use: 'Gather background for a brief' }],
   autonomy_level: 'drafts',
   human_review_gate: 'A human reads the brief and checks the sources before it is used.',
   handoffs: [{ to: 'orchestrator', from: 'research-analyst', passes: 'Brief with sources' }],
@@ -314,6 +316,22 @@ const makeAgent = (overrides = {}) => ({
 
 const makeTeam = (agents) => ({
   agents,
+  departments: [
+    {
+      name: 'operations',
+      focus: 'Runs the day-to-day workflows the agents take on.',
+      agents: ['research-analyst'],
+    },
+    {
+      name: 'leadership',
+      focus: 'Owns what gets automated next and the review gates.',
+      agents: [],
+    },
+  ],
+  tool_recommendations: [
+    { category: 'Knowledge base', why: 'Where the Company Brain collections live.', examples: ['Notion', 'GitHub'] },
+    { category: 'Team chat', why: 'Where review gates reach the accountable human.', examples: ['Slack'] },
+  ],
   team_map_mermaid: 'graph TD\n  orchestrator["Lead"]\n  research-analyst["Analyst"]',
   shared_brain_access_rules: ['Everyone reads services.', 'Only the lead writes to the queue.'],
   escalation_path: 'Anything client-facing goes back to the accountable human.',
@@ -462,4 +480,50 @@ test('booking link carries the run id', () => {
   assert.ok(url.includes('org_audit_run=abc123'))
   // A malformed base URL degrades instead of throwing.
   assert.equal(withRunId('not a url', 'abc123'), 'not a url')
+})
+
+/* ------------------------------------------------------------------ */
+/* 14-day roadmap and the department model                             */
+/* ------------------------------------------------------------------ */
+
+test('the roadmap is phased across 14 days, not 30/60/90', () => {
+  const base = { title: 'One agent', goals: ['Start'], agents: ['orchestrator'], brain_needed: ['services'] }
+  assert.equal(RoadmapPhaseSchema.safeParse({ ...base, phase: '1-5' }).success, true)
+  assert.equal(RoadmapPhaseSchema.safeParse({ ...base, phase: '6-10' }).success, true)
+  assert.equal(RoadmapPhaseSchema.safeParse({ ...base, phase: '11-14' }).success, true)
+  assert.equal(RoadmapPhaseSchema.safeParse({ ...base, phase: '30' }).success, false)
+  assert.equal(RoadmapPhaseSchema.safeParse({ ...base, phase: '90' }).success, false)
+})
+
+test('the department model covers all twelve departments', () => {
+  assert.deepEqual(
+    [...DEPARTMENT_NAMES].sort(),
+    [
+      'agent_workforce',
+      'customer_support',
+      'design',
+      'finance',
+      'hr',
+      'leadership',
+      'legal',
+      'marketing',
+      'operations',
+      'product',
+      'research',
+      'sales',
+    ],
+  )
+})
+
+test('every role in the library carries skills', () => {
+  const library = JSON.parse(
+    readFileSync(fileURLToPath(new URL('../lib/org-audit/role-library.json', import.meta.url)), 'utf8'),
+  )
+  assert.ok(library.roles.length >= 9)
+  for (const role of library.roles) {
+    assert.ok(
+      Array.isArray(role.skills) && role.skills.length >= 3,
+      `${role.id} needs at least 3 skills`,
+    )
+  }
 })

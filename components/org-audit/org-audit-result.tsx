@@ -32,6 +32,12 @@ type BrainMapEntry = { name: string; exists: string; detail: string; only_compan
 
 type RoadmapPhase = { phase: string; title: string; goals: string[]; agents: string[]; brain_needed: string[] }
 
+type RecommendedTool = { tool: string; use: string }
+
+type Department = { name: string; focus: string; agents: string[] }
+
+type ToolRecommendation = { category: string; why: string; examples: string[] }
+
 type DesignedAgent = {
   id: string
   name: string
@@ -42,6 +48,8 @@ type DesignedAgent = {
   inputs: string[]
   outputs: string[]
   tools_and_integrations: string[]
+  skills?: string[]
+  recommended_tools?: RecommendedTool[]
   autonomy_level: string
   human_review_gate: string
   handoffs: { to: string; from: string; passes: string }[]
@@ -54,6 +62,8 @@ type DesignedAgent = {
 
 type Team = {
   agents: DesignedAgent[]
+  departments?: Department[]
+  tool_recommendations?: ToolRecommendation[]
   team_map_mermaid: string
   shared_brain_access_rules: string[]
   escalation_path: string
@@ -85,6 +95,21 @@ const STATE_LABEL: Record<string, string> = {
   exists: 'In place today',
   partial: 'Partly there',
   missing: 'Missing',
+}
+
+const DEPARTMENT_LABELS: Record<string, string> = {
+  research: 'Research',
+  product: 'Product',
+  design: 'Design',
+  marketing: 'Marketing',
+  sales: 'Sales',
+  finance: 'Finance',
+  customer_support: 'Customer support',
+  hr: 'HR',
+  agent_workforce: 'Agent workforce',
+  legal: 'Legal',
+  operations: 'Operations',
+  leadership: 'Leadership',
 }
 
 const AUTONOMY_LABEL: Record<string, string> = {
@@ -132,6 +157,20 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
   const topAgentNames = team.top_three.map(
     (entry) => team.agents.find((agent) => agent.id === entry.agent_id)?.name ?? entry.agent_id,
   )
+
+  const departments = team.departments ?? []
+  const toolRecommendations = team.tool_recommendations ?? []
+
+  // Resolve a role-library id (or an adapted id) to the designed agent's name.
+  const agentNameFor = (ref: string): string => {
+    const norm = (value: string) => value.toLowerCase().replace(/[-_\s]/g, '')
+    const hit = team.agents.find((agent) => {
+      const agentId = norm(agent.id)
+      const target = norm(ref)
+      return agentId === target || agentId.startsWith(target) || target.startsWith(agentId)
+    })
+    return hit?.name ?? ref.replace(/_/g, ' ')
+  }
 
   async function unlock() {
     if (unlocking) return
@@ -360,6 +399,41 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
         </div>
       </section>
 
+      {/* --------------------------------------------------- departments */}
+      {departments.length > 0 && (
+        <section className="mt-10">
+          <h2 className="section-head !mb-4">Department map</h2>
+          <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+            The departments that apply to {payload.domain}, and the agents that stem from each. Companies differ:
+            some run all of these, some a few, based on what the audit found.
+          </p>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {departments.map((department) => (
+              <div key={department.name} className="glass-panel p-5">
+                <h3 className="text-[15px] font-semibold">
+                  {DEPARTMENT_LABELS[department.name] ?? department.name}
+                </h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{department.focus}</p>
+                <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
+                  {department.agents.length ? (
+                    department.agents.map((agentId) => (
+                      <span
+                        key={agentId}
+                        className="rounded-full border border-[var(--brand,#c35f3c)]/40 px-2.5 py-0.5 text-[var(--brand,#c35f3c)]"
+                      >
+                        {agentNameFor(agentId)}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-text-dim">No agent stems from this department yet</span>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* --------------------------------------------------- agent team */}
       <section className="mt-10">
         <h2 className="section-head !mb-4">Your agent team</h2>
@@ -402,6 +476,20 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                   </span>
                 </div>
 
+                {(agent.skills ?? []).length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-[12px]">
+                    <span className="text-text-dim">Skills:</span>
+                    {(agent.skills ?? []).map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-full border border-[var(--brand,#c35f3c)]/40 px-2.5 py-0.5 text-[var(--brand,#c35f3c)]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
                 {open && (
                   <div className="mt-4 space-y-3 border-t border-border/50 pt-4 text-[13.5px] leading-relaxed text-muted-foreground">
                     <div>
@@ -416,6 +504,14 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                     <div>
                       <strong className="text-foreground">Tools:</strong>{' '}
                       {agent.tools_and_integrations.join('; ') || 'none named'}
+                    </div>
+                    <div>
+                      <strong className="text-foreground">Suggested tools:</strong>{' '}
+                      {(agent.recommended_tools ?? []).length
+                        ? (agent.recommended_tools ?? [])
+                            .map((entry) => `${entry.tool} (${entry.use})`)
+                            .join(' · ')
+                        : 'none named'}
                     </div>
                     <div>
                       <strong className="text-foreground">Human review gate:</strong> {agent.human_review_gate}
@@ -491,9 +587,39 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
         </div>
       </section>
 
+      {/* --------------------------------------------------- suggested tools */}
+      {toolRecommendations.length > 0 && (
+        <section className="mt-10">
+          <h2 className="section-head !mb-4">Tools your organization can use</h2>
+          <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+            Suggested by category for the departments and agents above. Prefer what you already pay for;
+            nothing here is required to start.
+          </p>
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {toolRecommendations.map((entry) => (
+              <div key={entry.category} className="glass-panel p-5">
+                <h3 className="text-[15px] font-semibold">{entry.category}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{entry.why}</p>
+                <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
+                  {entry.examples.map((example) => (
+                    <span key={example} className="rounded-full border border-border/60 px-2.5 py-0.5">
+                      {example}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* --------------------------------------------------- roadmap */}
       <section className="mt-10">
-        <h2 className="section-head !mb-4">30 / 60 / 90 day roadmap</h2>
+        <h2 className="section-head !mb-4">14-day roadmap</h2>
+        <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+          Three phases across 14 days, matching the AI-Native Org Foundation Build ($2,500, delivered in
+          14 days). Day one starts with one agent and the minimum brain it needs.
+        </p>
         <div className="grid gap-3 md:grid-cols-3">
           {roadmap.map((phase) => (
             <div key={phase.phase} className="glass-panel p-5">

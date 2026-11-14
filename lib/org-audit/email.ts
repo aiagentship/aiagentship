@@ -122,7 +122,7 @@ export function buildVisitorEmail(input: VisitorEmailInput): { subject: string; 
   const body = `
 <p>Hi,</p>
 <p>Your AI-Native Org Audit for <strong>${escapeHtml(input.domain)}</strong> is ready.</p>
-<p><a href="${escapeHtml(input.resultUrl)}">Open your blueprint</a> to see your readiness scores, workflow map, Company Brain map, agent team design and 30/60/90 roadmap.</p>
+<p><a href="${escapeHtml(input.resultUrl)}">Open your blueprint</a> to see your readiness scores, workflow map, Company Brain map, department map, agent team design with skills and suggested tools, and the 14-day roadmap.</p>
 <p><strong>Overall readiness: ${input.overallScore}/100.</strong> That is ${scoreWord(input.overallScore)}.</p>
 <p>Your top workflows to look at first:</p>
 <ul>${workflows}</ul>

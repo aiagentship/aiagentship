@@ -3,6 +3,7 @@
 // then the fallback model, then a graceful partial result.
 
 import { z } from 'zod'
+import type { DepartmentName } from './types.ts'
 
 /**
  * Schema bounds. These are validation limits, kept local so this module stays
@@ -125,8 +126,40 @@ export const BrainCollectionSchema = z.object({
   only_company_can_supply: z.string().trim().min(3).max(400),
 })
 
+/** The departments a company can have. Agents stem from the ones that apply. */
+export const DEPARTMENT_NAMES = [
+  'research',
+  'product',
+  'design',
+  'marketing',
+  'sales',
+  'finance',
+  'customer_support',
+  'hr',
+  'agent_workforce',
+  'legal',
+  'operations',
+  'leadership',
+] as const satisfies readonly DepartmentName[]
+
+export const DepartmentSchema = z.object({
+  name: z.enum(DEPARTMENT_NAMES),
+  /** One line on what this department owns for THIS company. */
+  focus: z.string().trim().min(10).max(300),
+  /** Role library agent ids that stem from this department. May be empty. */
+  agents: z.array(z.string().trim().min(2).max(120)).max(6),
+})
+
+/** Tool categories for the organization as a whole, with example tools. */
+export const ToolRecommendationSchema = z.object({
+  category: z.string().trim().min(2).max(80),
+  why: z.string().trim().min(5).max(240),
+  examples: z.array(z.string().trim().min(2).max(60)).min(1).max(5),
+})
+
 export const RoadmapPhaseSchema = z.object({
-  phase: z.enum(['30', '60', '90']),
+  /** Day ranges of the 14-day Foundation Build. */
+  phase: z.enum(['1-5', '6-10', '11-14']),
   title: z.string().trim().min(3).max(160),
   goals: z.array(z.string().trim().min(3).max(300)).min(1).max(6),
   /** Role library ids only. */
@@ -164,6 +197,18 @@ export const DesignedAgentSchema = z.object({
   inputs: z.array(z.string().trim().min(2).max(160)).min(1).max(8),
   outputs: z.array(z.string().trim().min(2).max(160)).min(1).max(8),
   tools_and_integrations: z.array(z.string().trim().min(2).max(120)).max(8),
+  /** Concrete capabilities this agent needs to do its job well. */
+  skills: z.array(z.string().trim().min(3).max(140)).min(1).max(6),
+  /** Suggested tools for this agent: well-known names or generic categories. */
+  recommended_tools: z
+    .array(
+      z.object({
+        tool: z.string().trim().min(2).max(80),
+        use: z.string().trim().min(3).max(160),
+      }),
+    )
+    .min(1)
+    .max(5),
   autonomy_level: z.enum(['suggests', 'drafts', 'acts_with_approval']),
   human_review_gate: z.string().trim().min(5).max(300),
   handoffs: z
@@ -189,6 +234,10 @@ export const TeamDesignSchema = z.object({
     .array(DesignedAgentSchema)
     .min(LIMITS.minAgents)
     .max(LIMITS.maxAgents),
+  /** The departments that apply to this company; agents stem from them. */
+  departments: z.array(DepartmentSchema).min(2).max(12),
+  /** Suggested tool categories for the organization as a whole. */
+  tool_recommendations: z.array(ToolRecommendationSchema).min(2).max(6),
   team_map_mermaid: z.string().trim().min(20).max(4000),
   shared_brain_access_rules: z.array(z.string().trim().min(3).max(300)).min(2).max(8),
   escalation_path: z.string().trim().min(10).max(600),
