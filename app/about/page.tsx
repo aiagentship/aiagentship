@@ -4,7 +4,7 @@ import { ContentShell } from '@/components/content-shell'
 import { ABOUT, BRAND, CTAS, GUARDRAILS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`About | ${BRAND.name}`, ABOUT.body, '/about')
+export const metadata: Metadata = metadataForPage(`About | ${BRAND.name}`, ABOUT.metaDescription, '/about')
 
 export default function AboutPage() {
   return (
@@ -13,6 +13,7 @@ export default function AboutPage() {
         <span className="section-eyebrow">About</span>
         <h1 className="mt-3">{ABOUT.h2}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{ABOUT.body}</p>
+        <p className="mt-4 max-w-2xl text-[13.5px] leading-relaxed text-text-dim">{ABOUT.fddNote}</p>
       </header>
 
       <section className="!py-12">

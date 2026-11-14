@@ -430,7 +430,7 @@ export const PUBLIC_PAGES = [
   { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days, with optional monthly support after delivery.' },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
-  { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.body },
+  { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },
   { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with the free AI-Native Org Audit or book a call to scope the AI-Native Org Foundation Build.' },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship.' },
   {

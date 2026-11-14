@@ -138,7 +138,7 @@ export const BEFORE_AFTER = {
 } as const
 
 export const SPRINT_DELIVERABLES = {
-  h2: "What's included in an Agent-Ready Website Build.",
+  h2: "What’s included in an Agent-Ready Website Build.",
   items: [
     'Agent-Ready Website Audit of your current website',
     'Conversion-focused website redesign or new landing page',
@@ -270,7 +270,7 @@ export const DEMO = {
     'What is the difference between MCP and WebMCP?',
   ],
   askAiDisclaimer:
-    "Answers are generated from AI Agentship's public website content and may contain errors.",
+    "Answers are generated from AI Agentship’s public website content and may contain errors.",
   markdownFiles: [
     '/llms.txt',
     '/company.md',
@@ -557,7 +557,7 @@ export const FAQS = [
 export const FINAL_CTA = {
   h2: 'Make your business easy for humans to buy from and AI agents to understand.',
   subheadline:
-    "Start with an Agent-Ready Audit. We'll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
+    "Start with an Agent-Ready Audit. We’ll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
 } as const
 
 // NAVIGATION
@@ -629,8 +629,10 @@ export const SERVICES = {
 export const ABOUT = {
   h2: 'We build AI-native organizations.',
   body:
-    'AI Agentship exists for service firms that sell expertise and want AI to run on ground truth, not guesses. We design the company brain, ship a production agent into your real tools, and hand your team a system they own. Audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate. ' +
-    BRAND.fddNote,
+    'AI Agentship exists for service firms that sell expertise and want AI to run on ground truth, not guesses. We design the company brain, ship a production agent into your real tools, and hand your team a system they own. Audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate.',
+  metaDescription:
+    'About AI Agentship: we build AI-native organizations for service firms, a company brain plus an agent workforce you own, starting with a free audit.',
+  fddNote: BRAND.fddNote,
   principles: [
     {
       title: 'Knowledge before automation',
@@ -735,16 +737,55 @@ export const FRAMEWORK = {
     },
   ],
   includes: [
-    'Framer or Next.js starter template with premium landing-page layout',
-    'llms.txt generator and checklist',
-    'Company Brain content template',
-    'Markdown resource hub structure',
-    'MCP tool scaffold (read-only)',
-    'WebMCP progressive-enhancement snippet',
-    'AI-readiness audit checklist',
-    'FAQ, docs, pricing, and integration page templates',
-    'Human-in-the-loop action pattern',
-    'Launch checklist',
+    'A company brain behind it: services, past work, processes, brand voice, and pricing rules in one maintained place',
+    'llms.txt and markdown mirrors so AI fetchers get facts instead of a JavaScript shell',
+    'Schema and semantic page shells that pass the Discovery, Data Quality, and Actionability checks',
+    'FAQ, services, pricing, and integration pages that answer buyer and machine questions directly',
+    'Read-only MCP tools so compatible agents can query your services, pricing, and FAQ',
+    'Markdown mirrors of your key pages served through content negotiation (Accept: text/markdown)',
+    'Human approval gates on anything sensitive: agents propose, humans approve',
+    'A launch and maintenance checklist that keeps all of the above from going stale',
+  ],
+  frameworksTitle: 'Frameworks behind the build',
+  frameworksIntro:
+    'Our build system draws on the frameworks shaping how AI-native organizations are designed and governed. Each one maps to a part of the kit.',
+  frameworks: [
+    {
+      title: 'The Agentic Operating Model',
+      body:
+        'Four interdependent layers, cognitive (specialized agent roles), coordination (how agents hand work off), control (real-time guardrails), and governance (owners, decision rights, audit). Failure in one layer shows up as failure in the others. The kit gives you a build artifact for each layer: skill files, roadmap, thresholds, and owner fields.',
+      source: 'Layer structure as described in California Management Review (2026)',
+    },
+    {
+      title: 'Human-on-the-loop supervision',
+      body:
+        'Approving every action by hand collapses under volume. Mature teams set boundaries and thresholds up front, let routine work run, and escalate only what crosses a line. Sensitive actions (sends, payments, record changes) still require explicit human approval.',
+      source: 'Supervision-by-exception pattern from current agent governance research',
+    },
+    {
+      title: 'One workflow first',
+      body:
+        'Proven org design: pick the highest-frequency, best-documented workflow, ship one production agent to it, and expand only after it runs. Our roadmap encodes this as 30, 60, and 90-day phases instead of an org chart of unused bots.',
+      source: 'The sequencing used on every AI Agentship client build',
+    },
+    {
+      title: 'The seven-collection company brain',
+      body:
+        'Services, past work and cases, processes and SOPs, ICP and objections, brand voice, pricing and policies, client history. Seven canonical collections give agents confirmed facts to read instead of marketing copy, and make gaps visible as missing files rather than silent hallucination.',
+      source: 'The collection model our AI-Native Org Audit scores against',
+    },
+    {
+      title: 'Agent-ready site layer (Discovery, Data Quality, Actionability)',
+      body:
+        'The evaluation model behind our free audits: can machines find your pages, is the data there and correct, and can they act on it. The checklist in the kit lets you self-audit before and after launch without us.',
+      source: 'The scoring model behind both AI Agentship audits',
+    },
+    {
+      title: 'Guardrails and delegated decision rights',
+      body:
+        'Every agent gets a written charter: what it may read, what it may do, which thresholds it may not cross alone, and who owns it. Delegated authority without written boundaries is how agents become organizational orphans.',
+      source: 'Decision-rights framing from current agentic operating model research',
+    },
   ],
   audience: [
     'Freelance developers',

@@ -12,7 +12,7 @@ export const BATCH_1: Article[] = [
     keywords: ['what is an agentic funnel', 'agentic funnel', 'agentic marketing funnel', 'ai agent funnel'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       'An agentic funnel is a demand system built for the AI-first buying era: a conversion-focused website that sells to human buyers, machine-readable context that lets AI assistants understand your company correctly, and optional agent tools that let compatible agents retrieve information or complete pre-authorized actions, with humans approving every sensitive step.',
     takeaways: [

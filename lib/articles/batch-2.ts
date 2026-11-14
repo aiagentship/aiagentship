@@ -12,7 +12,7 @@ export const BATCH_2: Article[] = [
     keywords: ['llms.txt', 'llms.txt template', 'how to write llms.txt', 'what is llms.txt'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '6 min read',
+    readingTime: '2 min read',
     answer:
       'llms.txt is a markdown file at your site root that gives compatible AI clients a curated map of your most important pages. It does not change rankings and no study shows a measured citation lift, adoption is roughly 10% of sites. Ship it as curation and preparedness for clients that read it, never as an SEO hack.',
     takeaways: [
@@ -121,7 +121,7 @@ export const BATCH_2: Article[] = [
     keywords: ['GPTBot robots.txt', 'allow AI crawlers', 'ai bots robots.txt', 'should I block GPTBot'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       "Nine user-agents cover most AI traffic: GPTBot, OAI-SearchBot, and ChatGPT-User for OpenAI; ClaudeBot and anthropic-ai for Anthropic; PerplexityBot for Perplexity; Google-Extended for Gemini; Applebot-Extended for Apple; and CCBot for Common Crawl. Allow them unless you have a specific reason not to: blocking does not affect Google rankings, but it does opt your site out of that ecosystem's understanding.",
     takeaways: [
@@ -230,7 +230,7 @@ export const BATCH_2: Article[] = [
     keywords: ['schema markup for AI', 'JSON-LD for AI search', 'structured data for AI assistants', 'schema markup for services'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '6 min read',
+    readingTime: '2 min read',
     answer:
       'JSON-LD is structured data that names your entities for machines: who you are (Organization), what you sell (Service), and what buyers ask (FAQPage). It helps AI systems resolve your business to a consistent fact set instead of guessing. Start with those three, but schema must mirror visible page content, and schema alone is not a strategy.',
     takeaways: [
@@ -334,7 +334,7 @@ export const BATCH_2: Article[] = [
     keywords: ['how does chatgpt see my website', 'how ai assistants browse the web', 'how ai chooses what to cite'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       'AI assistants see your site in four steps: a crawler checks robots.txt, a system retrieves your page from an index or a live fetch, a model comprehends the title, headings, schema, and depth, then a summarizer selects claims worth citing. A JavaScript-only site breaks step three; contradictory positioning breaks step four.',
     takeaways: [

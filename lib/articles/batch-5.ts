@@ -18,7 +18,7 @@ export const BATCH_5: Article[] = [
     ],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       'You get cited by AI search by being the clearest, most retrievable source on a specific question: publish direct answers near the top of each page, back them with structured data and a machine-readable site index, earn mentions from sources models already trust, and keep facts consistent everywhere your company appears. No vendor can guarantee citations, but every one of these levers is measurable and within your control.',
     takeaways: [

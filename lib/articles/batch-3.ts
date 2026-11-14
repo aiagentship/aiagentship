@@ -12,7 +12,7 @@ export const BATCH_3: Article[] = [
     keywords: ['mcp for websites', 'model context protocol website', 'website mcp server', 'mcp endpoint'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       'MCP (Model Context Protocol) is an open standard that lets AI agents discover and call scoped tools on your systems. A website MCP endpoint exposes read-only tools like get_pricing, check_audit_availability, or fetch_case_study behind explicit permission boundaries, so compatible agents can answer questions about your business accurately without guessing. You need one when agents are a real distribution channel for you; most firms start with the context layer (schema, llms.txt) and add MCP later.',
     takeaways: [
@@ -90,7 +90,7 @@ export const BATCH_3: Article[] = [
     keywords: ['webmcp', 'web mcp', 'browser mcp', 'in-browser agent tools'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '6 min read',
+    readingTime: '2 min read',
     answer:
       'WebMCP is the browser-side counterpart to MCP: instead of an agent calling a server, the agent (or an in-page assistant) calls tools running in the visitor’s browser, scoped to that page and that session. It is useful for interactive demos, calculators, and page-specific actions where server calls would be overkill, and it inherits the same rule: read-only by default, human approval for anything sensitive.',
     takeaways: [
@@ -167,7 +167,7 @@ export const BATCH_3: Article[] = [
     keywords: ['agentic funnel vs traditional funnel', 'traditional marketing funnel', 'ai funnel comparison'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '6 min read',
+    readingTime: '2 min read',
     answer:
       'A traditional funnel optimizes for sessions: traffic in, form fills out, humans do the rest. An agentic funnel optimizes for understanding, because the summarizing step now happens in a model, and adds agent-assisted qualification, research-enriched outreach, intake, booking, and follow-up behind human approval gates. The website stays the source of truth; agents work from it. Most firms start by auditing and fixing the context layer, not by replacing the funnel.',
     takeaways: [
@@ -243,7 +243,7 @@ export const BATCH_3: Article[] = [
     keywords: ['how much does an ai website cost', 'ai native website cost', 'agent ready website price', 'ai website pricing'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '6 min read',
+    readingTime: '2 min read',
     answer:
       'An AI-native website ranges from a $2,500 retrofit of an existing site up to $15,000-$25,000 for a full multi-page build, with managed systems from $7,500/mo. The cost is driven by page count, whether you need MCP integration, and how much messaging and positioning work is required. Start free with the audit to find out whether you need a retrofit or a rebuild at all.',
     takeaways: [

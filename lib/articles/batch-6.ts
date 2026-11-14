@@ -17,7 +17,7 @@ export const BATCH_6: Article[] = [
     ],
     published: '2026-11-14',
     updated: '2026-11-14',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       'An AI-native organization is a company whose operating knowledge lives in one maintained company brain and whose workflows run through a governed agent workforce. Humans set strategy, approve sensitive actions, and own outcomes. Agents handle research, drafting, routing, and reporting from that shared brain, so answers stay consistent and work does not depend on whoever happens to be free.',
     takeaways: [
@@ -98,7 +98,7 @@ export const BATCH_6: Article[] = [
     ],
     published: '2026-11-14',
     updated: '2026-11-14',
-    readingTime: '8 min read',
+    readingTime: '2 min read',
     answer:
       'A company brain is a single, maintained, machine-readable source of truth about how your business works: services, past work, processes, voice, pricing, and the rules agents must follow. You build it by extracting what already exists (decks, SOPs, CRM notes), filling gaps with the people who own the work, storing it as structured markdown in a tool your team already uses, and reviewing it on a fixed cadence so it does not rot.',
     takeaways: [
@@ -181,7 +181,7 @@ export const BATCH_6: Article[] = [
     ],
     published: '2026-11-14',
     updated: '2026-11-14',
-    readingTime: '8 min read',
+    readingTime: '2 min read',
     answer:
       'Build an agent workforce by choosing one high-ROI workflow, defining the minimum company brain that workflow needs, designing one production agent with a named owner and a human review gate, wiring only the tools it needs, and measuring cycle time and error rate for two weeks before you add the next agent. Expand from proof, not from an org chart of bots.',
     takeaways: [
@@ -260,7 +260,7 @@ export const BATCH_6: Article[] = [
     ],
     published: '2026-11-14',
     updated: '2026-11-14',
-    readingTime: '9 min read',
+    readingTime: '2 min read',
     answer:
       'You are ready for an AI-native operating model when your company facts live in one owned place, at least one workflow is fully documented, agents have a single production job with a human review gate, tools are connected read-only first, pricing and voice are unambiguous, and your public site is legible to both people and machines. Score yourself across the 24 checks below, then run the free audit for an external pass.',
     takeaways: [

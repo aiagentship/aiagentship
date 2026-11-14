@@ -12,7 +12,7 @@ export const BATCH_4: Article[] = [
     keywords: ['agent ready website checklist', 'ai ready website', 'website checklist for AI search', 'ai optimization checklist'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '8 min read',
+    readingTime: '2 min read',
     answer:
       'Before you publish, run 27 checks across three groups: Discovery (can crawlers like GPTBot, ClaudeBot, and Google-Extended fetch your pages), Data Quality (are titles, schema, pricing, and links clear), and Actionability (can an assistant answer, quote, and act). These checks make your site easier for AI systems to read; they do not guarantee citations, rankings, or traffic.',
     takeaways: [
@@ -131,7 +131,7 @@ export const BATCH_4: Article[] = [
     keywords: ['ai readiness audit', 'website ai audit', 'how to check my website for AI search', 'ai visibility audit'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '8 min read',
+    readingTime: '2 min read',
     answer:
       'An AI-readiness audit scores how well AI assistants and crawlers can find, understand, and act on your site: Discovery 40%, Data Quality 40%, Actionability 20%. You can run it manually with curl and view-source in about an hour, or use the free audit, roughly 40 checks in 30 seconds, with a score and prioritized fix list. A score measures legibility, not citations or traffic.',
     takeaways: [
@@ -220,7 +220,7 @@ export const BATCH_4: Article[] = [
     keywords: ['AEO vs SEO', 'agent first optimization', 'generative engine optimization vs SEO', 'what is AEO'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       'SEO optimizes for ranking in search results; AEO, answer engine optimization, optimizes for being understood, quoted, and used correctly by AI assistants, answer engines, and agents. They share technical health, clear content, and authority, but AEO adds conversational extraction, entity clarity, and machine-readable resources. AEO does not replace SEO, and neither guarantees citations, rankings, or traffic.',
     takeaways: [
@@ -321,7 +321,7 @@ export const BATCH_4: Article[] = [
     keywords: ['agentic commerce', 'ai agents buying online', 'agent commerce', 'how to sell to AI agents'],
     published: '2026-11-04',
     updated: '2026-11-04',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     answer:
       "Agentic commerce is buying in which AI agents research vendors, compare options, and initiate purchases on a user's behalf. To participate, a business must publish clear pricing, structured product or service data, and machine-readable policies, then expose scoped tools, with payments and record changes always requiring explicit human approval, authentication, and permission limits. Start with clarity, then structure, then tools, then transactions.",
     takeaways: [
