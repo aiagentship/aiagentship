@@ -590,14 +590,22 @@ export const GUARDRAILS = {
 // SERVICES PAGE CONTENT
 export const SERVICES = {
   h2: 'What we build',
-  body: 'The AI-Native Org Build, done for you, and the Agent Workforce Kit, for teams that want to build it themselves.',
+  body: 'AI-native organization building, done for you, plus a self-serve kit for teams who want to run it themselves.',
   items: [
     {
       slug: 'ai-native-org-build',
       title: 'AI-Native Org Foundation Build',
       price: '$2,500 one time',
-      summary: 'Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team.',
-      body: 'Version-controlled Company Brain (Markdown repo): we extract, clean, and structure your services, pricing rules, case studies, SOPs, and brand voice into a modular knowledge repository inside your own GitHub, Notion, or Claude Code workspace. 1 Production Operator Agent (live and wired): we build, test, and deploy your highest-ROI workflow (automated RFP/proposal drafting, B2B lead enrichment, or client onboarding) with executable skill.md files and MCP/API tool connectors. Human-in-the-loop approval gates: every agent action has explicit authority boundaries, Slack/email review checkpoints, and audit logs. 5-Agent expansion roadmap: a prioritized architecture blueprint mapping your next 4 operational agents, tool dependencies, and build order. 90-minute team handoff and maintenance SOP: live operator training plus a repeatable update workflow. 100% owned infrastructure, zero monthly lock-in. Optional Forward-Deployed Ops Retainer available post-launch.',
+      summary: 'Your company brain plus your first production agent, wired into the tools you already use and owned 100% by your team.',
+      body: '',
+      includes: [
+        'Version-controlled Company Brain in your own GitHub, Notion, or Claude Code workspace',
+        '1 Production Operator Agent, live and wired, with skill files and MCP/API connectors',
+        'Human-in-the-loop approval gates with Slack or email review checkpoints and audit logs',
+        '5-Agent expansion roadmap with tool dependencies and build order',
+        '90-minute team handoff and a maintenance SOP your team can run',
+        '100% owned infrastructure, zero monthly lock-in',
+      ],
       cta: CTAS.booking.label,
       ctaUrl: CTAS.booking.url,
       external: true,
@@ -607,7 +615,11 @@ export const SERVICES = {
       title: 'Agent Workforce Kit',
       price: '$350 one time',
       summary: 'The prompts and templates behind an agent team, ready to adapt.',
-      body: 'Buy on Whop and run it yourself: prompts and templates for an agent team, ready to adapt to your company.',
+      body: 'Buy on Whop and run it yourself. Prompts and templates for an agent team, ready to adapt to your company.',
+      includes: [
+        'Prompts and templates for a starter agent team',
+        'Structure you can adapt to your company brain',
+      ],
       cta: 'Get the Agent Workforce Kit ($350)',
       ctaUrl: WORKFORCE_KIT_URL,
       external: true,
@@ -615,30 +627,34 @@ export const SERVICES = {
   ],
 } as const
 export const ABOUT = {
-  h2: 'Agent-ready websites and Agentic Funnels, shipped properly.',
+  h2: 'We build AI-native organizations.',
   body:
-    'AI Agentship is built around one idea: your website now has three audiences, human buyers, AI assistants, and autonomous agents, and most sites are only designed for one of them. We build for all three, without turning your brand into a robot-themed gimmick. Audit first, build the agent-ready website, then run an Agentic Funnel when you have a repeatable workflow. ' +
+    'AI Agentship exists for service firms that sell expertise and want AI to run on ground truth, not guesses. We design the company brain, ship a production agent into your real tools, and hand your team a system they own. Audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate. ' +
     BRAND.fddNote,
   principles: [
     {
-      title: 'Premium first',
-      body: 'Human conversion design is the foundation. Machine-readable layers enhance a great site; they never replace one.',
+      title: 'Knowledge before automation',
+      body: 'Agents act from a maintained company brain: services, past work, processes, voice, and pricing. No brain, no workforce.',
     },
     {
-      title: 'Structure over tricks',
-      body: 'We win through clarity: clean semantics, honest positioning, and content that answers real buyer questions.',
+      title: 'One workflow first',
+      body: 'We start with the highest-ROI job and expand from measured results, not from an org chart of unused bots.',
+    },
+    {
+      title: 'Premium human design',
+      body: 'Conversion design is the foundation. Machine-readable layers make a great site legible; they never replace it.',
     },
     {
       title: 'No false guarantees',
-      body: 'We do not promise AI citations, rankings, or revenue. We promise a system that is easier for humans to buy from and for machines to understand.',
+      body: 'We do not promise AI citations, rankings, or revenue. We promise a system humans can buy from and machines can understand.',
     },
     {
       title: 'Humans stay in control',
-      body: 'Agent workflows are scoped, and every sensitive action, outreach, booking, records, requires explicit human approval.',
+      body: 'Every sensitive action, outreach, booking, or record change requires explicit human approval and leaves an audit trail.',
     },
     {
-      title: 'Hands-on delivery',
-      body: 'We work inside your workflow with your data and constraints, not specifications thrown over a wall.',
+      title: 'Owned, not rented',
+      body: 'Your brain and agents live in your workspace. Zero platform lock-in. Optional support after handoff if you want it.',
     },
   ],
 } as const
@@ -673,9 +689,14 @@ export const FRAMEWORK = {
     'This is a build system and checklist. It does not guarantee AI traffic, citations, or agent purchases.',
   highlights: [
     {
-      title: 'WebMCP, ready to drop in',
+      title: 'Company Brain template',
       body:
-        'A progressive-enhancement snippet that registers read-only tools via navigator.modelContext, so compatible browser agents (ChatGPT desktop, Chrome 149+ origin trial) can discover and call them on your live page. Runs client-side, no backend required.',
+        'Structured collections for services, past work, processes, voice, and pricing, with owner fields and a gap list so agents read confirmed facts instead of marketing copy.',
+    },
+    {
+      title: 'Agent workforce patterns',
+      body:
+        'Job descriptions, review gates, and escalation paths for a first production agent, plus a five-agent roadmap template you can fill in as proof lands.',
     },
     {
       title: 'Server-side MCP scaffold',
@@ -688,9 +709,9 @@ export const FRAMEWORK = {
         'A curated markdown index of your canonical pages with one-line descriptions, plus the maintenance checklist that keeps it from going stale.',
     },
     {
-      title: 'Company Brain content pack',
+      title: 'Agent-ready site layer',
       body:
-        'The approved source of truth about your company, written once and reused across humans, assistants, and agents: overview, product facts, use cases, objections, integrations, FAQs.',
+        'Schema, semantic shells, and markdown mirrors so the same facts power your humans, AI assistants, and agents without three content systems.',
     },
     {
       title: 'Markdown resource hub',

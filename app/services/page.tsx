@@ -58,7 +58,17 @@ export default function ServicesPage() {
                 <span className="glass-chip whitespace-nowrap">{item.price}</span>
               </div>
               <p className="mt-3 font-medium text-foreground">{item.summary}</p>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{item.body}</p>
+              {'includes' in item && item.includes?.length ? (
+                <ul className="pricing-dots mt-4">
+                  {item.includes.map((line: string) => (
+                    <li key={line} className="pricing-dots__item text-[15px] leading-relaxed text-muted-foreground">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              ) : item.body ? (
+                <p className="mt-3 leading-relaxed text-muted-foreground">{item.body}</p>
+              ) : null}
               <Link href={item.ctaUrl} className="glass-button mt-6">
                 {item.cta} →
               </Link>

@@ -32,3 +32,6 @@ playwright-report/
 
 # Audit tool runtime data (local store)
 data/
+
+# Local code-analysis cache
+.enola/

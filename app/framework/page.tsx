@@ -5,7 +5,7 @@ import { FRAMEWORK, CTAS, BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
-  `Agentic Funnel Framework | ${BRAND.name}`,
+  `AI-Native Org Framework | ${BRAND.name}`,
   FRAMEWORK.body,
   '/framework',
 )
@@ -29,7 +29,7 @@ export default function FrameworkPage() {
       </header>
 
       <section className="!py-12">
-        <h2>How it makes your site agent-ready</h2>
+        <h2>How it builds an AI-native organization</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {FRAMEWORK.highlights.map((item) => (
             <div key={item.title} className="glass-panel p-6">

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { BRAND, CTAS, WORKFORCE_KIT_URL, ORG_AUDIT_SECTION, ORG_BUILD_URL } from '@/lib/offer'
+import { TrustBar } from '@/components/trust-bar'
 
 export function HomepageOrg() {
   return (
@@ -66,6 +67,8 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <TrustBar />
 
       {/* 2. What you get */}
       <section className="py-20 px-6">
@@ -226,6 +229,40 @@ export function HomepageOrg() {
                 Run Agent-Ready Audit
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6b. Stack */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">Your stack, not ours</span>
+            <h2>Built to sit inside the tools you already run.</h2>
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+              The company brain lives where your team works. Agents connect through MCP and APIs. No forced migration,
+              no proprietary runtime holding your knowledge hostage.
+            </p>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-3">
+            {[
+              'GitHub',
+              'Notion',
+              'Claude Code',
+              'Slack',
+              'CRM',
+              'Google Workspace',
+              'ClickUp',
+              'Airtable',
+              'Zapier',
+              'MCP',
+              'Email',
+              'Webhooks',
+            ].map((tool) => (
+              <span key={tool} className="glass-chip">
+                {tool}
+              </span>
+            ))}
           </div>
         </div>
       </section>

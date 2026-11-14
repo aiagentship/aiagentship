@@ -7,7 +7,7 @@ import { ARTICLES, GUIDE_CATEGORIES, articlesByCategory } from '@/lib/articles/r
 import { serializeJsonLd, absoluteUrl } from '@/lib/site-discovery'
 
 const HUB_DESCRIPTION =
-  'Answer-first playbooks for AI-native organizations: company brains, agent workforces, llms.txt, AI crawlers, schema, MCP, AEO, and agent-ready websites, written by AI Agentship.'
+  'Answer-first playbooks for AI-native organizations: company brains, agent workforces, org readiness, llms.txt, AI crawlers, schema, MCP, and AEO.'
 
 export const metadata: Metadata = metadataForPage(
   `Guides | ${BRAND.name}`,
@@ -50,7 +50,8 @@ export default function GuidesPage() {
         <span className="section-eyebrow">Guides</span>
         <h1 className="mt-3">Playbooks for building AI-native organizations.</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-          {HUB_DESCRIPTION} Every guide opens with a direct answer, then the steps, checks, and copy you need to act on it.
+          {HUB_DESCRIPTION} Each guide opens with a direct answer, then the steps, checks, and copy you need to act.
+          Written by AI Agentship for founders and operators building AI-native organizations.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={CTAS.auditRun.url} className="glass-button glass-button--primary">
