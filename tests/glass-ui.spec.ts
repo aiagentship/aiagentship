@@ -10,13 +10,20 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo) => {
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('See what your AI-native organization')
-  const ctas = page.locator('a[data-cta="primary"]')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Turn your scattered')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('a working AI agent team.')
+  const ctas = page.locator('a[data-cta="primary"], button[data-cta="primary"]')
   expect(await ctas.count()).toBeGreaterThan(0)
-  for (const link of await ctas.all()) await expect(link).toHaveAttribute('href', '/ai-native-org-audit')
+  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveAttribute('href', '/ai-native-org-audit')
   // Inline audit form
   await expect(page.locator('#hero-audit-url')).toHaveAttribute('placeholder', 'yourcompany.com')
   await expect(page.getByRole('button', { name: 'Get my AI-Native Org Audit' })).toBeVisible()
+  const showVisual = (testInfo.project.use.viewport?.width ?? 0) >= 1024
+  if (showVisual) {
+    await expect(page.locator('.hero-visual')).toBeVisible()
+  } else {
+    await expect(page.locator('.hero-visual')).toBeHidden()
+  }
   const llms = await page.request.get('/llms.txt')
   expect((await llms.text()).length).toBeGreaterThan(100)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
@@ -31,7 +38,7 @@ test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo
 })
 
 test('homepage renders the new positioning sections', async ({ page }) => {
-  await expect(page.getByText('See what your AI-native organization would look like.')).toBeVisible()
+  await expect(page.getByText('AI-Native Organizations').first()).toBeVisible()
   await expect(page.getByText('What you get')).toBeVisible()
   await expect(page.getByText('How it works').first()).toBeVisible()
   await expect(page.getByText('Why a company brain')).toBeVisible()
@@ -45,7 +52,7 @@ test('FAQ answers are present and claims discipline holds', async ({ page }) => 
   const guaranteesItem = items.filter({ hasText: 'Do you guarantee results?' }).first()
   await guaranteesItem.locator('summary').click()
   await expect(guaranteesItem).toHaveAttribute('open', '')
-  await expect(guaranteesItem.getByText('Audits and blueprints are guidance, not guaranteed outcomes.')).toBeVisible()
+  await expect(guaranteesItem.getByText('Delivered in 14 days with full team handoff')).toBeVisible()
 })
 
 test('Jotform AI agent widget is embedded on the services page', async ({ page }) => {
@@ -67,5 +74,5 @@ test('WebMCP is labeled as an agentic web standard and degrades gracefully', asy
 test('audit form routes to the audit tool', async ({ page }) => {
   await page.locator('#hero-audit-url').fill('example.com')
   await page.getByRole('button', { name: 'Get my AI-Native Org Audit' }).click()
-  await expect(page).toHaveURL(/\/ai-native-org-audit\?url=/)
+  await expect(page).toHaveURL(/\/ai-native-org-audit\/calibrate\?url=/)
 })

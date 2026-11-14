@@ -1,154 +1,68 @@
 import Link from 'next/link'
 import { BRAND, CTAS, WORKFORCE_KIT_URL, ORG_AUDIT_SECTION, ORG_BUILD_URL } from '@/lib/offer'
-import { JotformAgent } from '@/components/jotform-agent'
 
 export function HomepageOrg() {
   return (
     <main id="main-content" tabIndex={-1}>
       {/* 1. Hero */}
       <section className="hero-section">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-            <div className="max-w-5xl">
-            <span className="layer-tag">
-              <span className="layer-dot" />
-              AI-Native Organizations
-            </span>
-            <h1 className="hero-title mt-8 leading-tight">
-              <span className="block text-[48px] lg:text-[60px] font-bold tracking-tight">Turn your scattered</span>
-              <span className="block text-[48px] lg:text-[60px] font-bold tracking-tight">company knowledge into</span>
-              <span className="block text-[48px] lg:text-[60px] font-bold tracking-tight">a working AI agent team.</span>
-            </h1>
-            <p className="mt-10 max-w-[560px] text-lg text-muted-foreground leading-relaxed">{BRAND.subheadline}</p>
-            <p className="mt-6 max-w-[560px] text-[14px] leading-relaxed text-text-dim">
-              Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past case studies.
-            </p>
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
+            <div className="hero-copy">
+              <span className="layer-tag">
+                <span className="layer-dot" />
+                {BRAND.heroEyebrow}
+              </span>
 
-            <p className="mt-8 text-[13px]">
-              <Link href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
-                See a sample blueprint
-              </Link>
-            </p>
+              <h1 className="hero-title mt-5">
+                <span className="hero-title__line">Turn your scattered</span>
+                <span className="hero-title__line">company knowledge into</span>
+                <span className="hero-title__line">a working AI agent team.</span>
+              </h1>
 
-            <div className="glass-panel glass-inset mt-12 max-w-[560px] p-6 sm:p-8">
-              <form action="/ai-native-org-audit/calibrate" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label htmlFor="hero-audit-url" className="sr-only">
-                  {ORG_AUDIT_SECTION.inputLabel}
-                </label>
-                <input
-                  id="hero-audit-url"
-                  name="url"
-                  type="text"
-                  inputMode="url"
-                  required
-                  placeholder={ORG_AUDIT_SECTION.placeholder}
-                  className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
-                />
-                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap px-6 py-3 text-sm sm:text-base">
-                  {ORG_AUDIT_SECTION.button}
-                </button>
-              </form>
-              <p className="mt-3 text-[13px] text-text-dim">{ORG_AUDIT_SECTION.heroMicrocopy}</p>
-            </div>
-
-            <p className="mt-12 max-w-[560px] text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>
-          </div>
-          <div className="hidden lg:flex justify-center items-center">
-            <div className="relative w-80 h-80 lg:w-[640px] lg:h-[520px] max-w-full max-h-[600px]">
-              <svg
-                className="w-full h-full drop-shadow-2xl"
-                viewBox="0 0 800 600"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="Company brain and agent network"
-              >
-                <defs>
-                  <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#c15f3c" />
-                    <stop offset="100%" stopColor="#e8835a" />
-                  </linearGradient>
-                  <linearGradient id="slateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#64748b" />
-                    <stop offset="100%" stopColor="#94a3b8" />
-                  </linearGradient>
-                  <radialGradient id="meshGrad" cx="50%" cy="50%" r="70%">
-                    <stop offset="0%" stopColor="#ffffff" />
-                    <stop offset="100%" stopColor="#f8fafc" />
-                  </radialGradient>
-                  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="16" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                  <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-                    <feGaussianBlur stdDeviation="30" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                </defs>
-
-                {/* Background mesh */}
-                <rect width="800" height="600" fill="url(#meshGrad)" />
-                <circle cx="100" cy="100" r="220" fill="#f1f5f9" opacity="0.35" />
-                <circle cx="700" cy="520" r="280" fill="#f1f5f9" opacity="0.3" />
-                <circle cx="400" cy="300" r="180" fill="#c15f3c" opacity="0.06" />
-
-                {/* Subtle connection lines */}
-                <line x1="120" y1="140" x2="280" y2="220" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="120" y1="140" x2="200" y2="180" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="280" y1="220" x2="420" y2="180" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="200" y1="180" x2="380" y2="260" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="420" y1="180" x2="560" y2="220" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
-                <line x1="380" y1="260" x2="520" y2="340" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
-                <line x1="560" y1="220" x2="620" y2="380" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="520" y1="340" x2="640" y2="460" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="620" y1="380" x2="540" y2="480" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="640" y1="460" x2="500" y2="520" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
-                <line x1="540" y1="480" x2="420" y2="440" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="500" y1="520" x2="380" y2="540" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="420" y1="440" x2="300" y2="420" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
-                <line x1="380" y1="540" x2="240" y2="500" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="300" y1="420" x2="160" y2="460" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="240" y1="500" x2="100" y2="440" stroke="#c15f3c" strokeWidth="3" opacity="0.9" />
-                <line x1="160" y1="460" x2="80" y2="300" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="100" y1="440" x2="140" y2="280" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-                <line x1="80" y1="300" x2="120" y2="140" stroke="#cbd5e1" strokeWidth="1.5" opacity="0.5" />
-
-                {/* Central hub connections */}
-                <line x1="400" y1="300" x2="280" y2="220" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
-                <line x1="400" y1="300" x2="420" y2="180" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
-                <line x1="400" y1="300" x2="520" y2="340" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
-                <line x1="400" y1="300" x2="420" y2="440" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
-                <line x1="400" y1="300" x2="240" y2="500" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
-                <line x1="400" y1="300" x2="140" y2="280" stroke="#94a3b8" strokeWidth="1.5" opacity="0.3" />
-
-                {/* Outer ring nodes - brand accent */}
-                <circle cx="120" cy="140" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="280" cy="220" r="11" fill="#64748b" />
-                <circle cx="200" cy="180" r="9" fill="#64748b" />
-                <circle cx="420" cy="180" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="380" cy="260" r="11" fill="#64748b" />
-                <circle cx="560" cy="220" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="520" cy="340" r="11" fill="#64748b" />
-                <circle cx="620" cy="380" r="9" fill="#64748b" />
-                <circle cx="640" cy="460" r="11" fill="#64748b" />
-                <circle cx="540" cy="480" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="420" cy="440" r="11" fill="#64748b" />
-                <circle cx="380" cy="540" r="9" fill="#64748b" />
-                <circle cx="300" cy="420" r="11" fill="#64748b" />
-                <circle cx="240" cy="500" r="14" fill="#c15f3c" filter="url(#glow)" />
-                <circle cx="160" cy="460" r="9" fill="#64748b" />
-                <circle cx="100" cy="440" r="11" fill="#64748b" />
-                <circle cx="140" cy="280" r="11" fill="#64748b" />
-                <circle cx="80" cy="300" r="9" fill="#64748b" />
-
-                {/* Central hub */}
-                <circle cx="400" cy="300" r="26" fill="url(#brandGrad)" filter="url(#glow)" />
-                <circle cx="400" cy="300" r="10" fill="#ffffff" filter="url(#softGlow)" />
-              </svg>
-              <p className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[11px] text-text-dim uppercase tracking-wider">
-                Agent network · Company brain
+              <p className="hero-lede mt-5">{BRAND.subheadline}</p>
+              <p className="hero-example mt-4">
+                Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past
+                case studies.
               </p>
+
+              <p className="mt-5 text-[13.5px]">
+                <Link href="/ai-native-org-audit/sample" className="hero-text-link">
+                  See a sample blueprint
+                </Link>
+              </p>
+
+              <div className="glass-panel glass-inset hero-form mt-7">
+                <form action="/ai-native-org-audit/calibrate" method="get" className="hero-form__row">
+                  <label htmlFor="hero-audit-url" className="sr-only">
+                    {ORG_AUDIT_SECTION.inputLabel}
+                  </label>
+                  <input
+                    id="hero-audit-url"
+                    name="url"
+                    type="text"
+                    inputMode="url"
+                    required
+                    placeholder={ORG_AUDIT_SECTION.placeholder}
+                    className="glass-input hero-form__input"
+                  />
+                  <button
+                    type="submit"
+                    data-cta="primary"
+                    className="glass-button glass-button--primary hero-form__submit"
+                  >
+                    {ORG_AUDIT_SECTION.button}
+                  </button>
+                </form>
+                <p className="hero-form__micro">{ORG_AUDIT_SECTION.heroMicrocopy}</p>
+              </div>
+
+              <p className="hero-proof mt-6">{BRAND.proofLine}</p>
             </div>
-          </div>
+
+            <div className="hero-visual-wrap">
+              <CompanyBrainVisual />
+            </div>
           </div>
         </div>
       </section>
@@ -352,5 +266,178 @@ export function HomepageOrg() {
         </div>
       </section>
     </main>
+  )
+}
+
+type BrainNode = { x: number; y: number; r: number; label: string; primary?: boolean }
+
+const BRAIN_NODES: BrainNode[] = [
+  { x: 168, y: 128, r: 16, label: 'Services', primary: true },
+  { x: 312, y: 96, r: 13, label: 'Past work' },
+  { x: 438, y: 132, r: 14, label: 'Processes', primary: true },
+  { x: 548, y: 210, r: 12, label: 'Voice' },
+  { x: 560, y: 330, r: 14, label: 'Pricing', primary: true },
+  { x: 470, y: 418, r: 13, label: 'Ops' },
+  { x: 300, y: 440, r: 12, label: 'Proof' },
+  { x: 160, y: 360, r: 14, label: 'Team', primary: true },
+  { x: 120, y: 230, r: 11, label: 'Data' },
+]
+
+const BRAIN_EDGES: Array<{ a: number; b: number; accent?: boolean }> = [
+  { a: 0, b: 1 }, { a: 1, b: 2, accent: true }, { a: 2, b: 3 }, { a: 3, b: 4, accent: true },
+  { a: 4, b: 5 }, { a: 5, b: 6, accent: true }, { a: 6, b: 7 }, { a: 7, b: 8 }, { a: 8, b: 0, accent: true },
+  { a: 0, b: 4, accent: true }, { a: 2, b: 6, accent: true }, { a: 1, b: 5 }, { a: 3, b: 7 }, { a: 8, b: 5 },
+  { a: -1, b: 0, accent: true }, { a: -1, b: 2, accent: true }, { a: -1, b: 4, accent: true },
+  { a: -1, b: 6, accent: true }, { a: -1, b: 8 },
+]
+
+function CompanyBrainVisual() {
+  const hub = { x: 340, y: 270 }
+  const point = (index: number): { x: number; y: number } =>
+    index === -1 ? hub : BRAIN_NODES[index]
+
+  return (
+    <div className="hero-visual">
+      <div className="glass-panel glass-strong glass-interactive hero-visual__panel">
+        <div className="hero-visual__chrome">
+          <span className="layer-tag">
+            <span className="layer-dot" />
+            Company brain
+          </span>
+          <span className="hero-visual__meta">Agent network · Live blueprint</span>
+        </div>
+
+        <div className="hero-visual__stage">
+          <svg
+            viewBox="0 0 680 520"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Company brain connected to service, process, pricing and agent knowledge nodes"
+            className="hero-visual__svg"
+          >
+            <defs>
+              <linearGradient id="brainHub" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#c15f3c" />
+                <stop offset="100%" stopColor="#e0a682" />
+              </linearGradient>
+              <radialGradient id="brainWash" cx="50%" cy="48%" r="55%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+                <stop offset="55%" stopColor="#f7f1e8" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#efe6da" stopOpacity="0.35" />
+              </radialGradient>
+              <filter id="brainGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="10" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+              <filter id="brainSoft" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="18" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <rect width="680" height="520" fill="url(#brainWash)" />
+            <circle cx="120" cy="90" r="150" fill="#e8dccf" opacity="0.35" />
+            <circle cx="560" cy="430" r="170" fill="#f0d5c4" opacity="0.28" />
+            <circle cx={hub.x} cy={hub.y} r="150" fill="#c15f3c" opacity="0.05" />
+
+            <circle
+              cx={hub.x}
+              cy={hub.y}
+              r="175"
+              fill="none"
+              stroke="rgba(92,68,49,.12)"
+              strokeWidth="1"
+              strokeDasharray="4 10"
+            />
+            <circle
+              cx={hub.x}
+              cy={hub.y}
+              r="118"
+              fill="none"
+              stroke="rgba(193,95,60,.14)"
+              strokeWidth="1"
+            />
+
+            {BRAIN_EDGES.map((edge, i) => {
+              const from = point(edge.a)
+              const to = point(edge.b)
+              return (
+                <line
+                  key={`e-${i}`}
+                  x1={from.x}
+                  y1={from.y}
+                  x2={to.x}
+                  y2={to.y}
+                  stroke={edge.accent ? 'rgba(193,95,60,.72)' : 'rgba(92,68,49,.28)'}
+                  strokeWidth={edge.accent ? 2.4 : 1.4}
+                  strokeLinecap="round"
+                />
+              )
+            })}
+
+            {BRAIN_NODES.map((node) => (
+              <g key={node.label}>
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={node.r + 6}
+                  fill={node.primary ? 'rgba(193,95,60,.12)' : 'rgba(255,253,248,.7)'}
+                  stroke={node.primary ? 'rgba(193,95,60,.28)' : 'rgba(255,255,255,.9)'}
+                  strokeWidth="1"
+                />
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={node.r}
+                  fill={node.primary ? 'url(#brainHub)' : '#b1ada1'}
+                  filter={node.primary ? 'url(#brainGlow)' : undefined}
+                />
+                <circle
+                  cx={node.x - node.r * 0.25}
+                  cy={node.y - node.r * 0.3}
+                  r={node.r * 0.28}
+                  fill="#fff"
+                  opacity="0.35"
+                />
+                <text
+                  x={node.x}
+                  y={node.y + node.r + 18}
+                  textAnchor="middle"
+                  fontSize="12"
+                  fontWeight="600"
+                  fill="#565149"
+                >
+                  {node.label}
+                </text>
+              </g>
+            ))}
+
+            <circle cx={hub.x} cy={hub.y} r="54" fill="rgba(193,95,60,.14)" filter="url(#brainSoft)" />
+            <circle cx={hub.x} cy={hub.y} r="40" fill="url(#brainHub)" filter="url(#brainGlow)" />
+            <circle cx={hub.x - 10} cy={hub.y - 12} r="12" fill="#fff" opacity="0.28" />
+            <circle cx={hub.x} cy={hub.y} r="14" fill="#fffdf8" opacity="0.92" />
+            <text
+              x={hub.x}
+              y={hub.y + 68}
+              textAnchor="middle"
+              fontSize="13"
+              fontWeight="700"
+              fill="#492419"
+              letterSpacing="0.04em"
+            >
+              COMPANY BRAIN
+            </text>
+          </svg>
+        </div>
+
+        <div className="hero-visual__footer" aria-hidden="true">
+          <span className="glass-chip">Services</span>
+          <span className="glass-chip">Past work</span>
+          <span className="glass-chip">Processes</span>
+          <span className="glass-chip">Pricing</span>
+          <span className="glass-chip glass-chip--accent">Agents ready</span>
+        </div>
+      </div>
+    </div>
   )
 }
