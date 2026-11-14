@@ -80,13 +80,14 @@ function summariseAnswers(answers: Answer[]): string {
 }
 
 export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRoleLibrary()): string {
+  // inputs/outputs are deliberately left out: they are generic per role, and
+  // every token of prompt counts against Groq's 8k-per-minute window and eats
+  // into the completion budget the team JSON needs.
   const roles = library.roles.map((role) => ({
     id: role.id,
     title: role.title,
     missionTemplate: role.missionTemplate,
     ownerRole: role.ownerRole,
-    inputs: role.inputs,
-    outputs: role.outputs,
     tools: role.tools,
     skills: role.skills,
     autonomyDefault: role.autonomyDefault,
@@ -96,7 +97,7 @@ export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRol
 
   return [
     `Company: ${ctx.domain}`,
-    `Agents to design: ${LIMITS.minAgents} to ${LIMITS.maxAgents}, including exactly one lead.`,
+    `Agents to design: 3 to 6 for most companies (never more than ${LIMITS.maxAgents}), including exactly one lead.`,
     '',
     'ROLE LIBRARY (choose only from these ids):',
     // Compact JSON: the pretty-printed form roughly doubles the token cost of
@@ -227,7 +228,7 @@ export async function runTeamDesign(ctx: TeamContext): Promise<TeamResult | null
   const normalised: TeamDesign = {
     agents: team.agents.map(normaliseAgent),
     departments: (team.departments ?? []).slice(0, 12),
-    tool_recommendations: (team.tool_recommendations ?? []).slice(0, 6),
+    tool_recommendations: (team.tool_recommendations ?? []).slice(0, 5),
     team_map_mermaid: sanitiseMermaid(team.team_map_mermaid, team.agents),
     shared_brain_access_rules: team.shared_brain_access_rules,
     escalation_path: team.escalation_path,
@@ -252,8 +253,8 @@ function normaliseAgent(agent: DesignedAgent): DesignedAgent {
     inputs: agent.inputs.slice(0, 8),
     outputs: agent.outputs.slice(0, 8),
     tools_and_integrations: agent.tools_and_integrations.slice(0, 8),
-    skills: (agent.skills ?? []).slice(0, 6),
-    recommended_tools: (agent.recommended_tools ?? []).slice(0, 5),
+    skills: (agent.skills ?? []).slice(0, 5),
+    recommended_tools: (agent.recommended_tools ?? []).slice(0, 4),
     handoffs: agent.handoffs.slice(0, 12),
     risks_and_guardrails: agent.risks_and_guardrails.slice(0, 6),
     dependencies: agent.dependencies.slice(0, 8),

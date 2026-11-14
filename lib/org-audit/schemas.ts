@@ -198,7 +198,7 @@ export const DesignedAgentSchema = z.object({
   outputs: z.array(z.string().trim().min(2).max(160)).min(1).max(8),
   tools_and_integrations: z.array(z.string().trim().min(2).max(120)).max(8),
   /** Concrete capabilities this agent needs to do its job well. */
-  skills: z.array(z.string().trim().min(3).max(140)).min(1).max(6),
+  skills: z.array(z.string().trim().min(3).max(140)).min(1).max(5),
   /** Suggested tools for this agent: well-known names or generic categories. */
   recommended_tools: z
     .array(
@@ -208,7 +208,7 @@ export const DesignedAgentSchema = z.object({
       }),
     )
     .min(1)
-    .max(5),
+    .max(4),
   autonomy_level: z.enum(['suggests', 'drafts', 'acts_with_approval']),
   human_review_gate: z.string().trim().min(5).max(300),
   handoffs: z
@@ -237,7 +237,7 @@ export const TeamDesignSchema = z.object({
   /** The departments that apply to this company; agents stem from them. */
   departments: z.array(DepartmentSchema).min(2).max(12),
   /** Suggested tool categories for the organization as a whole. */
-  tool_recommendations: z.array(ToolRecommendationSchema).min(2).max(6),
+  tool_recommendations: z.array(ToolRecommendationSchema).min(2).max(5),
   team_map_mermaid: z.string().trim().min(20).max(4000),
   shared_brain_access_rules: z.array(z.string().trim().min(3).max(300)).min(2).max(8),
   escalation_path: z.string().trim().min(10).max(600),

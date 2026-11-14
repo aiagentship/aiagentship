@@ -10,7 +10,9 @@ import { createSSEResponse } from '@/lib/org-audit/sse'
 import { CostCapExceededError } from '@/lib/org-audit/cost'
 
 export const runtime = 'nodejs'
-export const maxDuration = 300
+// The blueprint pipeline (core + team + brain, paced against Groq's 8k/min
+// window) can exceed five minutes; give it headroom instead of being killed.
+export const maxDuration = 600
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: NextRequest) {
