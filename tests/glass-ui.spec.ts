@@ -74,5 +74,5 @@ test('WebMCP is labeled as an agentic web standard and degrades gracefully', asy
 test('audit form routes to the audit tool', async ({ page }) => {
   await page.locator('#hero-audit-url').fill('example.com')
   await page.getByRole('button', { name: 'Get my AI-Native Org Audit' }).click()
-  await expect(page).toHaveURL(/\/ai-native-org-audit\/calibrate\?url=/)
+  await expect(page).toHaveURL(/\/ai-native-org-audit\?url=/)
 })

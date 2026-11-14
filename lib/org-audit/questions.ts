@@ -50,6 +50,35 @@ const AI_USE: QuestionOption[] = [
   { value: 'structured', label: 'Shared tools and agreed ways of working' },
 ]
 
+/** Departments a visitor can prioritise. Values match DEPARTMENT_NAMES in schemas.ts. */
+const DEPARTMENT_FOCUS: QuestionOption[] = [
+  { value: 'research', label: 'Research and discovery' },
+  { value: 'product', label: 'Product and delivery' },
+  { value: 'design', label: 'Design' },
+  { value: 'marketing', label: 'Marketing and content' },
+  { value: 'sales', label: 'Sales and proposals' },
+  { value: 'operations', label: 'Operations and admin' },
+  { value: 'customer_support', label: 'Customer support' },
+  { value: 'finance', label: 'Finance and invoicing' },
+  { value: 'hr', label: 'Hiring and HR' },
+]
+
+/** Autonomy levels match the DesignedAgent autonomy type, plus an "you decide". */
+const AUTONOMY_LEVELS: QuestionOption[] = [
+  { value: 'suggests', label: 'Suggests only: a human does the work' },
+  { value: 'drafts', label: 'Drafts, then a human reviews before anything moves' },
+  { value: 'acts_with_approval', label: 'Acts on routine work, a human approves the sensitive parts' },
+  { value: 'unsure', label: 'Not sure yet, recommend the right mix' },
+]
+
+const OVERSIGHT_OWNER: QuestionOption[] = [
+  { value: 'founder', label: 'The founder or owner' },
+  { value: 'ops_lead', label: 'An operations or practice lead' },
+  { value: 'dedicated_ops', label: 'A dedicated operations or PM person' },
+  { value: 'team_lead', label: 'The lead of the affected team' },
+  { value: 'unsure', label: 'Not sure yet' },
+]
+
 /**
  * The required-fields checklist. Edit this list to change what gets asked;
  * it needs no code change beyond adding an entry.
@@ -58,7 +87,7 @@ export const QUESTION_CHECKLIST: QuestionDefinition[] = [
   {
     key: 'team_size',
     prompt: 'How many people work at your company?',
-    help: 'Used to size the agent team realistically.',
+    help: 'Sizes the agent team and the departments around it realistically.',
     kind: 'choice',
     options: TEAM_BANDS,
     priority: 1,
@@ -68,8 +97,8 @@ export const QUESTION_CHECKLIST: QuestionDefinition[] = [
   },
   {
     key: 'top_workflows',
-    prompt: 'Which tasks eat the most time every week?',
-    help: 'Pick up to five. These become the workflow map.',
+    prompt: 'Which workflows should your agent team take on first?',
+    help: 'Pick up to five. They become your workflow map and the jobs your first agents own.',
     kind: 'multi',
     options: [
       { value: 'proposals', label: 'Proposals and estimates' },
@@ -105,7 +134,7 @@ export const QUESTION_CHECKLIST: QuestionDefinition[] = [
   {
     key: 'tools',
     prompt: 'Which tools does your team live in day to day?',
-    help: 'Pick the ones that matter for the tasks you chose.',
+    help: 'Pick the ones your agents will need. We suggest tools around what you already pay for.',
     kind: 'multi',
     options: [
       { value: 'email', label: 'Email' },
@@ -126,6 +155,7 @@ export const QUESTION_CHECKLIST: QuestionDefinition[] = [
   {
     key: 'knowledge_home',
     prompt: 'Where does your company knowledge live today?',
+    help: 'This is where your Company Brain starts.',
     kind: 'choice',
     options: [
       { value: 'in_heads', label: 'Mostly in people’s heads' },
@@ -159,9 +189,37 @@ export const QUESTION_CHECKLIST: QuestionDefinition[] = [
   {
     key: 'bottleneck',
     prompt: 'What is the single biggest bottleneck in the business right now?',
-    help: 'One sentence is plenty.',
+    help: 'One sentence is plenty. It decides which agent gets built first.',
     kind: 'text',
     priority: 8,
+    guessFromGroups: [],
+  },
+  {
+    key: 'department_focus',
+    prompt: 'Which departments should your agent team help first?',
+    help: 'Pick the ones that matter most. The department map is shaped by what the audit found, so this sets the order, not the contents.',
+    kind: 'multi',
+    options: DEPARTMENT_FOCUS,
+    priority: 9,
+    guessFromGroups: ['offers', 'company'],
+    knownWhen: [/department/i],
+  },
+  {
+    key: 'agent_autonomy',
+    prompt: 'How much should an agent be allowed to do before a human steps in?',
+    help: 'Sets the default autonomy of every agent in your design. Sensitive work always gets a review gate.',
+    kind: 'choice',
+    options: AUTONOMY_LEVELS,
+    priority: 10,
+    guessFromGroups: [],
+  },
+  {
+    key: 'oversight_owner',
+    prompt: 'Who will own the agent team week to week?',
+    help: 'A job title, never a person’s name. It becomes the accountable owner on every agent.',
+    kind: 'choice',
+    options: OVERSIGHT_OWNER,
+    priority: 11,
     guessFromGroups: [],
   },
 ]

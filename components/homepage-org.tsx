@@ -34,7 +34,7 @@ export function HomepageOrg() {
               </p>
 
               <div className="glass-panel glass-inset hero-form mt-7">
-                <form action="/ai-native-org-audit/calibrate" method="get" className="hero-form__row">
+                <form action="/ai-native-org-audit" method="get" className="hero-form__row">
                   <label htmlFor="hero-audit-url" className="sr-only">
                     {ORG_AUDIT_SECTION.inputLabel}
                   </label>

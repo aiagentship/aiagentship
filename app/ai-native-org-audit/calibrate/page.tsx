@@ -1,24 +1,16 @@
-import type { Metadata } from 'next'
-import { ContentShell } from '@/components/content-shell'
-import { Calibrate } from '@/components/org-audit/calibrate'
-import { BRAND } from '@/lib/offer'
-import { metadataForPage } from '@/lib/seo'
+import { redirect } from 'next/navigation'
 
-export const metadata: Metadata = metadataForPage(
-  `Calibrate your AI-Native Org Blueprint | ${BRAND.name}`,
-  'Answer three quick questions so your agent team is built for your team size, bottleneck and tool stack.',
-  '/ai-native-org-audit/calibrate',
-)
-
+/**
+ * The pre-audit calibration step was removed: the hero form now goes straight
+ * to the audit page, where the submitted domain is prefilled. This route stays
+ * as a redirect so old links and shared URLs keep working.
+ */
 export default async function CalibratePage({
   searchParams,
 }: {
   searchParams: Promise<{ url?: string }>
 }) {
   const params = await searchParams
-  return (
-    <ContentShell>
-      <Calibrate initialUrl={params.url} />
-    </ContentShell>
-  )
+  const url = String(params.url ?? '').trim().slice(0, 400)
+  redirect(url ? `/ai-native-org-audit?url=${encodeURIComponent(url)}` : '/ai-native-org-audit')
 }

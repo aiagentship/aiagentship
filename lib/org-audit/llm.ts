@@ -1,12 +1,14 @@
 // Model access for the AI-Native Org Audit.
 //
-// Two OpenAI-compatible chat endpoints behind a `generate()` seam so a
-// self-hosted model can be swapped in later without touching callers:
+// Three OpenAI-compatible chat endpoints behind a `generate()` seam so a
+// provider can be swapped without touching callers:
 //   groq   — default (LLM_PROVIDER=groq, GROQ_API_KEY)
 //   nvidia — selected with LLM_PROVIDER=nvidia (NVIDIA_API_KEY)
+//   ollama — Ollama cloud (LLM_PROVIDER=ollama, OLLAMA_API_KEY), or any tier
+//            with an `ollama/<model>` slug, e.g. ollama/glm-5.3-flash
 // Each tier can be overridden individually through its own env variable, a
-// slug may name its provider explicitly (`groq/<model>`), and BLUEPRINT_MODEL
-// can be pinned on its own.
+// slug may name its provider explicitly (`groq/<model>`, `ollama/<model>`),
+// and BLUEPRINT_MODEL can be pinned on its own.
 //
 // Every call returns strict JSON validated against a zod schema:
 //   parse -> validate -> one repair retry -> fallback tier -> graceful partial.
@@ -18,19 +20,26 @@ import { shapeBlock } from './schema-shape.ts'
 
 const GROQ_CHAT = 'https://api.groq.com/openai/v1/chat/completions'
 const NVIDIA_CHAT = 'https://integrate.api.nvidia.com/v1/chat/completions'
+// Ollama cloud, OpenAI-compatible surface (docs.ollama.com: base https://ollama.com/v1),
+// authenticated with OLLAMA_API_KEY as a Bearer token. Server-side only.
+const OLLAMA_CHAT = 'https://ollama.com/v1/chat/completions'
 
 /** Which endpoint a model slug is served by. */
-export type Provider = 'groq' | 'nvidia'
+export type Provider = 'groq' | 'nvidia' | 'ollama'
 
 /**
  * Resolve a tier slug to a provider + model id.
- * The `groq/<model>` prefix names Groq; anything else is served by the
- * configured default provider. NVIDIA model ids already contain a `nvidia/`
- * segment, so that prefix is deliberately NOT a switch.
+ * The `groq/<model>` and `ollama/<model>` prefixes name their provider;
+ * anything else is served by the configured default provider. NVIDIA model
+ * ids already contain a `nvidia/` segment, so that prefix is deliberately
+ * NOT a switch.
  */
 export function resolveModel(slug: string): { provider: Provider; model: string } {
   if (slug.startsWith('groq/')) return { provider: 'groq', model: slug.slice('groq/'.length) }
-  return { provider: LLM_PROVIDER === 'nvidia' ? 'nvidia' : 'groq', model: slug }
+  if (slug.startsWith('ollama/')) return { provider: 'ollama', model: slug.slice('ollama/'.length) }
+  const provider: Provider =
+    LLM_PROVIDER === 'nvidia' ? 'nvidia' : LLM_PROVIDER === 'ollama' ? 'ollama' : 'groq'
+  return { provider, model: slug }
 }
 
 export type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: string }
@@ -46,6 +55,8 @@ export type GenerateOptions<T> = {
   label?: string
   temperature?: number
   maxTokens?: number
+  /** Groq gpt-oss only: low/medium/high. Low keeps reasoning from eating the completion budget. */
+  reasoningEffort?: 'low' | 'medium' | 'high'
 }
 
 export type GenerateResult<T> = {
@@ -81,7 +92,7 @@ export function resetRunBudget(runId: string): void {
 
 type ChatResponse = {
   model?: string
-  choices?: { message?: { content?: string | null } }[]
+  choices?: { message?: { content?: string | null }; finish_reason?: string | null }[]
   usage?: { prompt_tokens?: number; completion_tokens?: number; total_tokens?: number }
   error?: { message?: string }
 }
@@ -89,7 +100,7 @@ type ChatResponse = {
 async function callModel(
   slug: string,
   messages: ChatMessage[],
-  options: { temperature?: number; maxTokens?: number },
+  options: { temperature?: number; maxTokens?: number; reasoningEffort?: 'low' | 'medium' | 'high' },
 ): Promise<{
   content: string
   model: string
@@ -98,10 +109,15 @@ async function callModel(
   completionTokens: number
 }> {
   const { provider, model } = resolveModel(slug)
-  const key = provider === 'groq' ? process.env.GROQ_API_KEY : process.env.NVIDIA_API_KEY
+  const key =
+    provider === 'groq'
+      ? process.env.GROQ_API_KEY
+      : provider === 'ollama'
+        ? process.env.OLLAMA_API_KEY
+        : process.env.NVIDIA_API_KEY
   if (!key) throw new GenerationError('Model provider is not configured.', 'provider_missing')
 
-  const endpoint = provider === 'groq' ? GROQ_CHAT : NVIDIA_CHAT
+  const endpoint = provider === 'groq' ? GROQ_CHAT : provider === 'ollama' ? OLLAMA_CHAT : NVIDIA_CHAT
   // gpt-oss models only accept the default temperature.
   const sendTemperature = options.temperature !== undefined && !model.includes('gpt-oss')
 
@@ -124,11 +140,28 @@ async function callModel(
         ? { max_completion_tokens: maxTokens }
         : { max_tokens: maxTokens }
       : {}),
+    // gpt-oss reasoning tokens count against max_completion_tokens; lowering
+    // the effort keeps them from eating the whole completion budget. Only
+    // sent where the provider/model accepts it (verified against Groq).
+    ...(options.reasoningEffort && provider === 'groq' && model.includes('gpt-oss')
+      ? { reasoning_effort: options.reasoningEffort }
+      : {}),
+    // NVIDIA NIM Nemotron thinking models spend their whole token budget on
+    // reasoning unless disabled via the chat template. Disable it for JSON
+    // generation so the content budget is actually available.
+    ...(provider === 'nvidia' && model.toLowerCase().includes('nemotron')
+      ? { chat_template_kwargs: { enable_thinking: false } }
+      : {}),
   }
 
-  // Up to two attempts: Groq occasionally returns an empty body under load,
-  // and a single retry almost always succeeds.
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  // Up to three attempts. Two known empty-body modes: Groq occasionally
+  // returns an empty body under load (a retry usually fixes that), and a
+  // reasoning model can burn its whole token reservation before writing any
+  // content (finish_reason: length) — that case gets one retry with the rest
+  // of the 8k/min window instead of the same doomed payload.
+  let lastFinish: string | null = null
+  let lastCompletion = 0
+  for (let attempt = 0; attempt < 3; attempt += 1) {
     if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 3_000))
     const response = await fetchWithRateLimitRetry(endpoint, key, payload)
     const body = (await response.json().catch(() => null)) as ChatResponse | null
@@ -136,7 +169,10 @@ async function callModel(
       const message = body?.error?.message || `http_${response.status}`
       throw new GenerationError(`Model error: ${message}`, `http_${response.status}`)
     }
-    const content = body?.choices?.[0]?.message?.content
+    const choice = body?.choices?.[0]
+    const content = choice?.message?.content
+    if (choice?.finish_reason) lastFinish = choice.finish_reason
+    if (body?.usage?.completion_tokens) lastCompletion = body.usage.completion_tokens
     if (typeof content === 'string' && content.trim()) {
       return {
         content,
@@ -146,8 +182,27 @@ async function callModel(
         completionTokens: body?.usage?.completion_tokens ?? 0,
       }
     }
+    // Empty because the reservation ran out: reasoning tokens count against
+    // max_completion_tokens. Ask for the rest of the window once.
+    if (lastFinish === 'length' && provider === 'groq' && options.maxTokens) {
+      const chars = messages.reduce((sum, message) => sum + message.content.length, 0)
+      const estimatedPromptTokens = Math.ceil(chars / 4.0) + 16
+      const ceiling = Math.max(512, 7_700 - estimatedPromptTokens - 64)
+      if (maxTokens !== undefined && ceiling > maxTokens) {
+        maxTokens = ceiling
+        payload.max_completion_tokens = ceiling
+        console.error(
+          `[org-audit] ${provider}/${model} ran out of token budget (finish_reason: length, `
+          + `${lastCompletion} completion tokens); retrying with max_completion_tokens=${ceiling}`,
+        )
+        continue
+      }
+    }
   }
-  throw new GenerationError('The model returned an empty answer.', 'empty_response')
+  throw new GenerationError(
+    `The model returned an empty answer${lastFinish ? ` (finish_reason: ${lastFinish}, ${lastCompletion} completion tokens)` : ''}.`,
+    'empty_response',
+  )
 }
 
 /** Provider rate limits (429) and oversized requests (413) are worth waiting out. */
@@ -284,6 +339,7 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
       const result = await callModel(attempt.model, attempt.messages, {
         temperature: options.temperature ?? 0.2,
         maxTokens: options.maxTokens,
+        reasoningEffort: options.reasoningEffort,
       })
       runTokens.set(runId, runTokenSpend(runId) + result.promptTokens + result.completionTokens)
 
@@ -304,7 +360,9 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
           promptTokens: result.promptTokens,
           completionTokens: result.completionTokens,
           repaired: attempt.repaired,
-          usedFallback: false,
+          // The fallback attempt runs through this same branch; its tier is
+          // tagged 'fallback' when it was pushed (repair keeps the original).
+          usedFallback: attempt.tier === 'fallback',
         }
       }
 

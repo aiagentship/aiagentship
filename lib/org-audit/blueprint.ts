@@ -10,7 +10,7 @@ import { BLUEPRINT_SYSTEM_PROMPT } from './prompts/blueprint-system.ts'
 import { runTeamDesign, type TeamContext, type TeamResult } from './team.ts'
 import { runBrainPreview, type BrainContext } from './brain.ts'
 import { buildWorkflows, computeScores, type ScoringConfig, type ScoreInputs, type WorkflowSeed } from './scoring.ts'
-import { LINKS, LIMITS, SCORING } from './config.ts'
+import { LINKS, LIMITS, SCORING, LLM_PROVIDER } from './config.ts'
 import type {
   Answer,
   Blueprint,
@@ -45,6 +45,18 @@ export type BlueprintOutcome = {
 function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: ReturnType<typeof computeScores>): string {
   const answered = input.answers.filter((answer) => !answer.skipped && answer.value)
   const roleIds = ['orchestrator', 'research_analyst', 'proposal_writer', 'onboarding_coordinator', 'reporting_analyst', 'knowledge_curator', 'inbox_triage', 'quality_reviewer', 'crm_steward']
+  const answerValue = (key: string): string | null => answered.find((answer) => answer.key === key)?.value ?? null
+  const hasCalibration = Boolean(input.calibration && Object.values(input.calibration).some((value) => value))
+  // Org-shaping answers the new questionnaire collects. They reach the model
+  // raw via VISITOR ANSWERS; these lines make the model act on them.
+  const departmentFocus = answerValue('department_focus')
+  const autonomy = answerValue('agent_autonomy')
+  const oversightOwner = answerValue('oversight_owner')
+  // Tailoring that used to come from pre-audit calibration; now derived from
+  // the gap answers so the guidance survives without the removed calibrate step.
+  const bottleneck = answerValue('bottleneck')
+  const teamSize = answerValue('team_size')
+  const tools = answerValue('tools')
 
   return [
     `Company: ${input.domain}`,
@@ -84,6 +96,26 @@ function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: R
           'Make the agent whose charter matches the primary bottleneck Agent #1 (the first build step). Scale weekly-hour '
           + 'estimates by team size (smaller teams run fewer hours, larger teams more). Wire the named tools into the 14-day '
           + 'roadmap and the starter agent.skill.md preview where relevant.',
+          '',
+        ]
+      : []),
+    ...(departmentFocus || autonomy || oversightOwner
+      ? [
+          'ORG PRIORITIES (from the visitor’s answers; respect them in the roadmap and the team):',
+          ...(departmentFocus ? [`- Departments to help first, in this order: ${departmentFocus}.`] : []),
+          ...(autonomy ? [`- Autonomy the visitor wants: ${autonomy}. Apply it as the design’s default autonomy level.`] : []),
+          ...(oversightOwner ? [`- Accountable owner for the agents: ${oversightOwner} (a job title, never a person’s name).`] : []),
+          '',
+        ]
+      : []),
+    ...(!hasCalibration && (bottleneck || teamSize || tools)
+      ? [
+          'TAILORING (derived from the visitor’s answers):',
+          ...(bottleneck
+            ? [`- Make the agent whose charter matches this bottleneck Agent #1, the first build step: ${bottleneck}`]
+            : []),
+          ...(teamSize ? ['- Scale weekly-hour estimates by team size: smaller teams run fewer hours, larger teams more.'] : []),
+          ...(tools ? [`- Wire these named tools into the 14-day roadmap where relevant: ${tools}`] : []),
           '',
         ]
       : []),
@@ -167,10 +199,13 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
   }
 
   /* ---- 2. Agent team ---------------------------------------------------- */
-  // Pace the calls: Groq's per-minute window is shared across all three
+  // Pace the calls. Groq shares an 8k-per-minute window across the three
   // blueprint calls, and a burst trips a 429 that pushes us onto the weaker
-  // fallback model. A short pause lets the window drain.
-  await new Promise((resolve) => setTimeout(resolve, 8_000))
+  // fallback model; a pause lets the window drain. Other providers (NVIDIA
+  // NIM, Ollama) have no such window, so keep the pause short there to
+  // maximise throughput.
+  const paceMs = LLM_PROVIDER === 'groq' ? 8_000 : 1_000
+  await new Promise((resolve) => setTimeout(resolve, paceMs))
 
   const teamContext: TeamContext = {
     runId: input.runId,

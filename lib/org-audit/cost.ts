@@ -49,19 +49,29 @@ const NVIDIA_PRICES: Record<string, ModelPrice> = {
   'z-ai/glm-5.3-flash': { prompt: 0, completion: 0 },
   'deepseek-ai/deepseek-v4.1-flash': { prompt: 0, completion: 0 },
   'minimaxai/minimax-m3.1-flash': { prompt: 0, completion: 0 },
+  'nvidia/nemotron-3.5-super-vl-120b-a12b': { prompt: 0, completion: 0 },
 }
+
+/**
+ * Ollama cloud serves many models under one key; per-model pricing is not
+ * pinned here yet, so unknown models fall through to the conservative
+ * FALLBACK_PRICE and the run/daily caps still bite. Edit when confirmed.
+ */
+const OLLAMA_PRICES: Record<string, ModelPrice> = {}
 
 /** USD cost of one completion, from the model and token counts it reported. */
 export async function costOf(
   model: string,
   promptTokens: number,
   completionTokens: number,
-  provider: 'groq' | 'nvidia' = 'groq',
+  provider: 'groq' | 'nvidia' | 'ollama' = 'groq',
 ): Promise<number> {
   const price =
     provider === 'groq'
       ? GROQ_PRICES[model] ?? GROQ_FALLBACK_PRICE
-      : NVIDIA_PRICES[model] ?? FALLBACK_PRICE
+      : provider === 'ollama'
+        ? OLLAMA_PRICES[model] ?? FALLBACK_PRICE
+        : NVIDIA_PRICES[model] ?? FALLBACK_PRICE
   const cost = promptTokens * price.prompt + completionTokens * price.completion
   // Round to a stable precision so caps compare cleanly.
   return Math.round(cost * 1e6) / 1e6

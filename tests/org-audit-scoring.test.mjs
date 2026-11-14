@@ -15,6 +15,7 @@ import {
 } from '../lib/org-audit/scoring.ts'
 import { buildQuestions, normaliseAnswers, sensitivityScale, answerOf } from '../lib/org-audit/questions.ts'
 import { validateTeam, TeamDesignSchema, RoadmapPhaseSchema, DEPARTMENT_NAMES } from '../lib/org-audit/schemas.ts'
+import { buildTeamPrompt } from '../lib/org-audit/team.ts'
 import { withRunId } from '../lib/org-audit/blueprint.ts'
 
 // The editable config file is read directly so this test proves the shipped
@@ -264,6 +265,50 @@ test('answered questions are not asked again', () => {
   const answers = [{ questionId: 'q-team_size', key: 'team_size', value: '16-30', skipped: false }]
   const questions = buildQuestions({ domain: 'acme.com', summary: '', findings: [] }, answers, { maxQuestions: 7 })
   assert.ok(!questions.some((question) => question.key === 'team_size'))
+})
+
+test('the questionnaire covers departments, agent autonomy and oversight', () => {
+  const questions = buildQuestions({ domain: 'acme.com', summary: '', findings: [] }, [])
+  const byKey = Object.fromEntries(questions.map((question) => [question.key, question]))
+
+  // The org/agent-team questions are asked when research left them open.
+  assert.ok(byKey.department_focus, 'department_focus must be asked')
+  assert.ok(byKey.agent_autonomy, 'agent_autonomy must be asked')
+  assert.ok(byKey.oversight_owner, 'oversight_owner must be asked')
+
+  // Department options are real members of the department model.
+  const names = new Set(DEPARTMENT_NAMES)
+  for (const option of byKey.department_focus.options) {
+    assert.ok(names.has(option.value), `${option.value} is not a department`)
+  }
+
+  // Autonomy options map onto the designed-agent autonomy type (plus "you decide").
+  for (const option of byKey.agent_autonomy.options) {
+    assert.ok(['suggests', 'drafts', 'acts_with_approval', 'unsure'].includes(option.value))
+  }
+
+  // The whole checklist fits inside the configured cap.
+  assert.ok(questions.length <= 11, `got ${questions.length}`)
+})
+
+test('the team prompt surfaces the visitor’s org priorities', () => {
+  const answers = [
+    { questionId: 'q-department_focus', key: 'department_focus', value: 'marketing,sales', skipped: false },
+    { questionId: 'q-agent_autonomy', key: 'agent_autonomy', value: 'drafts', skipped: false },
+    { questionId: 'q-oversight_owner', key: 'oversight_owner', value: 'founder', skipped: false },
+  ]
+  const prompt = buildTeamPrompt({
+    runId: 'test-priorities',
+    domain: 'acme.com',
+    findings: [],
+    workflows: [],
+    answers,
+    allowedRefs: [],
+    highSensitivityWorkflowIds: [],
+  })
+  assert.ok(prompt.includes('ORG PRIORITIES'), 'priorities are surfaced explicitly')
+  assert.ok(prompt.includes('marketing,sales'))
+  assert.ok(prompt.includes('founder'))
 })
 
 test('normaliseAnswers records skips instead of inventing values', () => {

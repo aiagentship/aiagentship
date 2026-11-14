@@ -56,10 +56,7 @@ export type TeamContext = {
 function summariseFindings(findings: Finding[], limit = 8): string {
   return findings
     .slice(0, limit)
-    .map(
-      (finding) =>
-        `- [${finding.id}] (${finding.group}) ${finding.label}: ${finding.value} (source: ${finding.evidence.source_url}, ${finding.evidence.source_type})`,
-    )
+    .map((finding) => `- [${finding.id}] (${finding.group}) ${finding.label}: ${finding.value}`)
     .join('\n')
 }
 
@@ -79,6 +76,33 @@ function summariseAnswers(answers: Answer[]): string {
   return answered.map((answer) => `- ${answer.key}: ${answer.value}`).join('\n')
 }
 
+/**
+ * The org-shaping gap answers (departments, autonomy, oversight owner),
+ * surfaced explicitly so the design respects them instead of burying them in
+ * the raw answer list. Returns [] when none were answered.
+ */
+function orgPriorities(answers: Answer[]): string[] {
+  const pick = (key: string): string | null =>
+    answers.find((entry) => entry.key === key && !entry.skipped && entry.value)?.value ?? null
+  const departments = pick('department_focus')
+  const autonomy = pick('agent_autonomy')
+  const owner = pick('oversight_owner')
+  if (!departments && !autonomy && !owner) return []
+  return [
+    'ORG PRIORITIES (respect these in the design):',
+    ...(departments
+      ? [`- Departments to help first (the visitor chose these, so they apply): ${departments}. Include each in the department map, plus any others the analysis adds. Every agent belongs under exactly one.`]
+      : []),
+    ...(autonomy
+      ? [`- Autonomy the visitor wants: ${autonomy}. Use it as the default autonomy_level (if unsure, choose per role), always lowered for sensitive work.`]
+      : []),
+    ...(owner
+      ? [`- Accountable owner: ${owner}. Use this job title as owner_role where it fits; never a person’s name.`]
+      : []),
+    '',
+  ]
+}
+
 export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRoleLibrary()): string {
   // inputs/outputs are deliberately left out: they are generic per role, and
   // every token of prompt counts against Groq's 8k-per-minute window and eats
@@ -90,14 +114,11 @@ export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRol
     ownerRole: role.ownerRole,
     tools: role.tools,
     skills: role.skills,
-    autonomyDefault: role.autonomyDefault,
-    reviewGate: role.reviewGate,
-    effort: role.effort,
   }))
 
   return [
     `Company: ${ctx.domain}`,
-    `Agents to design: 3 to 6 for most companies (never more than ${LIMITS.maxAgents}), including exactly one lead.`,
+    `Agents to design: 3 to 4 for most companies (never more than 6), including exactly one lead.`,
     '',
     'ROLE LIBRARY (choose only from these ids):',
     // Compact JSON: the pretty-printed form roughly doubles the token cost of
@@ -113,6 +134,7 @@ export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRol
     'VISITOR ANSWERS:',
     summariseAnswers(ctx.answers),
     '',
+    ...orgPriorities(ctx.answers),
     ...(ctx.calibration && Object.values(ctx.calibration).some((value) => value)
       ? [
           'PRE-AUDIT CALIBRATION (use these to tailor the design):',
@@ -164,6 +186,7 @@ export async function runTeamDesign(ctx: TeamContext): Promise<TeamResult | null
       label: 'team-design',
       temperature: 0.3,
       maxTokens: 5_000,
+      reasoningEffort: 'low',
     })
   } catch (error) {
     // Log the failure reason server-side (never the prompt or the answer).

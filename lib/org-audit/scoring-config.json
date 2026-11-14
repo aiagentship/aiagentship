@@ -105,7 +105,7 @@
     "maxPages": 15,
     "maxSearches": 6,
     "maxToolCalls": 12,
-    "maxQuestions": 7,
+    "maxQuestions": 11,
     "maxFindings": 40,
     "maxBrainCards": 10,
     "minBrainCards": 6,

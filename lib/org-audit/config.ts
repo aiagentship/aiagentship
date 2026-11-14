@@ -15,11 +15,13 @@ function num({ raw, fallback, min, max }: EnvNum): number {
 const env = process.env
 
 /**
- * Which model provider serves the tiers. Two providers are wired:
+ * Which model provider serves the tiers. Three providers are wired:
  *   groq        — the OpenAI-compatible Groq endpoint (GROQ_API_KEY); the default
  *   nvidia      — the OpenAI-compatible NVIDIA Build endpoint (NVIDIA_API_KEY)
+ *   ollama      — Ollama cloud (OLLAMA_API_KEY), OpenAI-compatible at ollama.com/v1
  * The default comes from LLM_PROVIDER. A tier slug may also name its own
- * provider explicitly with a `groq/` prefix, which wins over the default.
+ * provider explicitly with a `groq/` or `ollama/` prefix, which wins over the
+ * default.
  */
 export const LLM_PROVIDER = (env.LLM_PROVIDER?.trim() || 'groq').toLowerCase()
 
@@ -27,7 +29,9 @@ export const LLM_PROVIDER = (env.LLM_PROVIDER?.trim() || 'groq').toLowerCase()
 const DEFAULT_MODEL =
   LLM_PROVIDER === 'nvidia'
     ? env.NVIDIA_DEFAULT_MODEL?.trim() || 'openai/gpt-oss-20b'
-    : env.GROQ_DEFAULT_MODEL?.trim() || 'openai/gpt-oss-120b'
+    : LLM_PROVIDER === 'ollama'
+      ? env.OLLAMA_DEFAULT_MODEL?.trim() || 'glm-5.3-flash'
+      : env.GROQ_DEFAULT_MODEL?.trim() || 'openai/gpt-oss-120b'
 
 /** Model tier slugs. Every tier defaults to the provider's default model. */
 export const MODELS = {
