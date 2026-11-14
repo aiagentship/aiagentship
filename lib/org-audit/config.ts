@@ -28,7 +28,7 @@ export const LLM_PROVIDER = (env.LLM_PROVIDER?.trim() || 'groq').toLowerCase()
 /** The default model when the chosen provider has no per-tier override. */
 const DEFAULT_MODEL =
   LLM_PROVIDER === 'nvidia'
-    ? env.NVIDIA_DEFAULT_MODEL?.trim() || 'openai/gpt-oss-20b'
+    ? env.NVIDIA_DEFAULT_MODEL?.trim() || 'nvidia/nemotron-3.5-super-vl-120b-a12b'
     : LLM_PROVIDER === 'ollama'
       ? env.OLLAMA_DEFAULT_MODEL?.trim() || 'glm-5.3-flash'
       : env.GROQ_DEFAULT_MODEL?.trim() || 'openai/gpt-oss-120b'
