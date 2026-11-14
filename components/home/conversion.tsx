@@ -45,15 +45,10 @@ export function PricingSection() {
                 </div>
               </div>
               <p className="mt-4 text-[13px] font-medium text-text-dim">Best for: {plan.bestFor}</p>
-              <ul className="mt-8">
+              <ul className="pricing-dots mt-8">
                 {plan.includes.map((item) => (
-                  <li key={item} className="deliverable">
-                    <span className="deliverable-check" aria-hidden="true">
-                      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                        <path d="M2.5 6.5l2.5 2.5 4.5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    <span>{item}</span>
+                  <li key={item} className="pricing-dots__item text-[15px] leading-relaxed text-muted-foreground">
+                    {item}
                   </li>
                 ))}
               </ul>

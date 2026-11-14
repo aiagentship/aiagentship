@@ -11,6 +11,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   ],
   Explore: [
     { label: 'Guides', href: '/guides' },
+    { label: 'Framework', href: '/framework' },
     { label: 'How it works', href: '/#how-it-works' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },

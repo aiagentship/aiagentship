@@ -356,7 +356,7 @@ export const OFFERS: Offer[] = [
     pricingLogic: 'One-time fee - 14 days',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
-      'Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team. Delivered in 14 days with full team handoff, or we keep working until your first agent runs.',
+      'Your company brain plus your first production operator agent — wired into the tools you already use, owned 100% by your team. Fixed $2,500, delivered in 14 days, with full handoff or we keep working until your first agent runs.',
     includes: [
       'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
       '1 Production Operator Agent (live and wired) with executable skill.md files and MCP/API tool connectors',

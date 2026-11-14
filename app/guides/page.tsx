@@ -48,7 +48,7 @@ export default function GuidesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(hubJsonLd) }} />
       <header className="page-hero !px-0 !pt-0">
         <span className="section-eyebrow">Guides</span>
-        <h1 className="mt-3">Playbooks for the agentic buying era.</h1>
+        <h1 className="mt-3">Playbooks for AI-native firms and the agentic buying era.</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
           {HUB_DESCRIPTION} Every guide opens with a direct answer, then the steps, checks, and copy you need to act on it.
         </p>

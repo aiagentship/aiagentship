@@ -148,7 +148,7 @@ export function HomepageOrg() {
             <p className="mt-2 text-[15px] text-muted-foreground">Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team.</p>
           </div>
           <div className="mt-8 glass-panel p-8">
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="pricing-dots grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {[
                 'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
                 '1 Production Operator Agent (live and wired) with skill.md files and MCP/API connectors',
@@ -157,8 +157,7 @@ export function HomepageOrg() {
                 '90-minute team handoff and maintenance SOP',
                 '100% owned infrastructure, zero monthly lock-in',
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[15px] leading-relaxed text-muted-foreground">
-                  <span aria-hidden="true" style={{ color: 'var(--success)', marginTop: 2 }}>✓</span>
+                <li key={item} className="pricing-dots__item text-[15px] leading-relaxed text-muted-foreground">
                   {item}
                 </li>
               ))}
@@ -269,32 +268,149 @@ export function HomepageOrg() {
   )
 }
 
-type BrainNode = { x: number; y: number; r: number; label: string; primary?: boolean }
+type BrainNode = { x: number; y: number; r: number; label?: string; kind?: 'hub' | 'tool' | 'knowledge' | 'channel' }
 
-const BRAIN_NODES: BrainNode[] = [
-  { x: 168, y: 128, r: 16, label: 'Services', primary: true },
-  { x: 312, y: 96, r: 13, label: 'Past work' },
-  { x: 438, y: 132, r: 14, label: 'Processes', primary: true },
-  { x: 548, y: 210, r: 12, label: 'Voice' },
-  { x: 560, y: 330, r: 14, label: 'Pricing', primary: true },
-  { x: 470, y: 418, r: 13, label: 'Ops' },
-  { x: 300, y: 440, r: 12, label: 'Proof' },
-  { x: 160, y: 360, r: 14, label: 'Team', primary: true },
-  { x: 120, y: 230, r: 11, label: 'Data' },
+/** Deterministic mulberry32 PRNG so SSR and client render the same dense mesh. */
+function mulberry32(seed: number) {
+  let t = seed >>> 0
+  return () => {
+    t = (t + 0x6d2b79f5) >>> 0
+    let r = Math.imul(t ^ (t >>> 15), 1 | t)
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+const VIEW_W = 720
+const VIEW_H = 560
+const HUB = { x: 360, y: 275 }
+
+// Primary labeled nodes: knowledge + tool + channel components of a company brain.
+const PRIMARY_NODES: BrainNode[] = [
+  { x: 148, y: 120, r: 15, label: 'Services', kind: 'knowledge' },
+  { x: 300, y: 78, r: 13, label: 'Past work', kind: 'knowledge' },
+  { x: 470, y: 100, r: 14, label: 'Processes', kind: 'knowledge' },
+  { x: 590, y: 175, r: 13, label: 'Voice', kind: 'knowledge' },
+  { x: 620, y: 320, r: 14, label: 'Pricing', kind: 'knowledge' },
+  { x: 540, y: 430, r: 13, label: 'Proof', kind: 'knowledge' },
+  { x: 360, y: 480, r: 14, label: 'Team', kind: 'knowledge' },
+  { x: 180, y: 450, r: 13, label: 'Data', kind: 'knowledge' },
+  { x: 95, y: 320, r: 14, label: 'Ops', kind: 'knowledge' },
+  { x: 100, y: 210, r: 15, label: 'MCP tools', kind: 'tool' },
+  { x: 230, y: 175, r: 12, label: 'Skills', kind: 'tool' },
+  { x: 520, y: 70, r: 12, label: 'Slack', kind: 'channel' },
+  { x: 640, y: 250, r: 13, label: 'CRM', kind: 'channel' },
+  { x: 470, y: 500, r: 12, label: 'Notion', kind: 'channel' },
+  { x: 90, y: 400, r: 12, label: 'GitHub', kind: 'channel' },
+  { x: 250, y: 520, r: 12, label: 'Agents', kind: 'tool' },
 ]
 
-const BRAIN_EDGES: Array<{ a: number; b: number; accent?: boolean }> = [
-  { a: 0, b: 1 }, { a: 1, b: 2, accent: true }, { a: 2, b: 3 }, { a: 3, b: 4, accent: true },
-  { a: 4, b: 5 }, { a: 5, b: 6, accent: true }, { a: 6, b: 7 }, { a: 7, b: 8 }, { a: 8, b: 0, accent: true },
-  { a: 0, b: 4, accent: true }, { a: 2, b: 6, accent: true }, { a: 1, b: 5 }, { a: 3, b: 7 }, { a: 8, b: 5 },
+const PRIMARY_EDGES: Array<{ a: number; b: number; accent?: boolean }> = [
   { a: -1, b: 0, accent: true }, { a: -1, b: 2, accent: true }, { a: -1, b: 4, accent: true },
-  { a: -1, b: 6, accent: true }, { a: -1, b: 8 },
+  { a: -1, b: 6, accent: true }, { a: -1, b: 8, accent: true }, { a: -1, b: 9, accent: true },
+  { a: -1, b: 12, accent: true }, { a: -1, b: 15, accent: true },
+  { a: 0, b: 1 }, { a: 1, b: 2, accent: true }, { a: 2, b: 3 }, { a: 3, b: 4, accent: true },
+  { a: 4, b: 5 }, { a: 5, b: 6, accent: true }, { a: 6, b: 7 }, { a: 7, b: 8, accent: true },
+  { a: 8, b: 0 }, { a: 9, b: 10, accent: true }, { a: 10, b: 1 },
+  { a: 11, b: 2 }, { a: 12, b: 4 }, { a: 13, b: 6 }, { a: 14, b: 8 }, { a: 15, b: 6, accent: true },
+  { a: 9, b: 0 }, { a: 11, b: 12 }, { a: 14, b: 15 },
 ]
+
+type MeshDot = { x: number; y: number; r: number; o: number }
+type MeshEdge = { x1: number; y1: number; x2: number; y2: number; o: number }
+
+/** ~900 micro-nodes + sparse edges → dense “thousands of nodes” premium mesh. */
+function buildMesh(): { dots: MeshDot[]; edges: MeshEdge[] } {
+  const rand = mulberry32(0xa1c5e7)
+  const dots: MeshDot[] = []
+  const cols = 36
+  const rows = 28
+  const padX = 18
+  const padY = 16
+  const cellW = (VIEW_W - padX * 2) / (cols - 1)
+  const cellH = (VIEW_H - padY * 2) / (rows - 1)
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < cols; col++) {
+      // Skip cells too close to the hub so the center stays readable.
+      const jx = (rand() - 0.5) * cellW * 0.7
+      const jy = (rand() - 0.5) * cellH * 0.7
+      const x = padX + col * cellW + jx
+      const y = padY + row * cellH + jy
+      const dx = x - HUB.x
+      const dy = y - HUB.y
+      const dist = Math.hypot(dx, dy)
+      if (dist < 78) continue
+      // Outer ring denser, inner slightly sparser.
+      const edgeBias = Math.min(1, dist / 220)
+      if (rand() > 0.55 + edgeBias * 0.4) continue
+      dots.push({
+        x,
+        y,
+        r: 0.7 + rand() * 1.6,
+        o: 0.18 + rand() * 0.42,
+      })
+    }
+  }
+
+  // Extra free-floating dust particles for volume.
+  for (let i = 0; i < 280; i++) {
+    const x = padX + rand() * (VIEW_W - padX * 2)
+    const y = padY + rand() * (VIEW_H - padY * 2)
+    if (Math.hypot(x - HUB.x, y - HUB.y) < 70) continue
+    dots.push({ x, y, r: 0.5 + rand() * 1.1, o: 0.12 + rand() * 0.3 })
+  }
+
+  // Connect nearby dots (k-nearest within radius) for a living mesh.
+  const edges: MeshEdge[] = []
+  const maxEdges = 1100
+  for (let i = 0; i < dots.length && edges.length < maxEdges; i++) {
+    const a = dots[i]
+    let linked = 0
+    for (let j = i + 1; j < dots.length && linked < 3; j++) {
+      const b = dots[j]
+      const d = Math.hypot(a.x - b.x, a.y - b.y)
+      if (d > 48) continue
+      if (rand() > 0.42) continue
+      edges.push({
+        x1: a.x,
+        y1: a.y,
+        x2: b.x,
+        y2: b.y,
+        o: 0.08 + rand() * 0.16,
+      })
+      linked++
+    }
+  }
+
+  // Hub spokes into the mesh for depth.
+  for (let i = 0; i < dots.length && i < 40; i += 3) {
+    const d = dots[i]
+    if (Math.hypot(d.x - HUB.x, d.y - HUB.y) < 110) continue
+    edges.push({
+      x1: HUB.x,
+      y1: HUB.y,
+      x2: d.x,
+      y2: d.y,
+      o: 0.06 + rand() * 0.1,
+    })
+  }
+
+  return { dots, edges }
+}
+
+const MESH = buildMesh()
+
+function nodeFill(kind: BrainNode['kind']) {
+  if (kind === 'tool') return '#c15f3c'
+  if (kind === 'channel') return '#8a7a68'
+  if (kind === 'knowledge') return '#b1ada1'
+  return 'url(#brainHub)'
+}
 
 function CompanyBrainVisual() {
-  const hub = { x: 340, y: 270 }
   const point = (index: number): { x: number; y: number } =>
-    index === -1 ? hub : BRAIN_NODES[index]
+    index === -1 ? HUB : PRIMARY_NODES[index]
 
   return (
     <div className="hero-visual">
@@ -304,15 +420,15 @@ function CompanyBrainVisual() {
             <span className="layer-dot" />
             Company brain
           </span>
-          <span className="hero-visual__meta">Agent network · Live blueprint</span>
+          <span className="hero-visual__meta">MCP · Skills · Slack · CRM · Live</span>
         </div>
 
         <div className="hero-visual__stage">
           <svg
-            viewBox="0 0 680 520"
+            viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
             xmlns="http://www.w3.org/2000/svg"
             role="img"
-            aria-label="Company brain connected to service, process, pricing and agent knowledge nodes"
+            aria-label="Company brain network connecting services, MCP tools, skills, Slack, CRM, pricing and agent knowledge"
             className="hero-visual__svg"
           >
             <defs>
@@ -320,10 +436,10 @@ function CompanyBrainVisual() {
                 <stop offset="0%" stopColor="#c15f3c" />
                 <stop offset="100%" stopColor="#e0a682" />
               </linearGradient>
-              <radialGradient id="brainWash" cx="50%" cy="48%" r="55%">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
-                <stop offset="55%" stopColor="#f7f1e8" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#efe6da" stopOpacity="0.35" />
+              <radialGradient id="brainWash" cx="50%" cy="48%" r="58%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                <stop offset="55%" stopColor="#f7f1e8" stopOpacity="0.78" />
+                <stop offset="100%" stopColor="#efe6da" stopOpacity="0.4" />
               </radialGradient>
               <filter id="brainGlow" x="-40%" y="-40%" width="180%" height="180%">
                 <feGaussianBlur stdDeviation="10" result="blur" />
@@ -335,30 +451,43 @@ function CompanyBrainVisual() {
               </filter>
             </defs>
 
-            <rect width="680" height="520" fill="url(#brainWash)" />
-            <circle cx="120" cy="90" r="150" fill="#e8dccf" opacity="0.35" />
-            <circle cx="560" cy="430" r="170" fill="#f0d5c4" opacity="0.28" />
-            <circle cx={hub.x} cy={hub.y} r="150" fill="#c15f3c" opacity="0.05" />
+            <rect width={VIEW_W} height={VIEW_H} fill="url(#brainWash)" />
+            <circle cx="110" cy="80" r="160" fill="#e8dccf" opacity="0.32" />
+            <circle cx="600" cy="470" r="180" fill="#f0d5c4" opacity="0.26" />
+            <circle cx={HUB.x} cy={HUB.y} r="170" fill="#c15f3c" opacity="0.05" />
 
-            <circle
-              cx={hub.x}
-              cy={hub.y}
-              r="175"
-              fill="none"
-              stroke="rgba(92,68,49,.12)"
-              strokeWidth="1"
-              strokeDasharray="4 10"
-            />
-            <circle
-              cx={hub.x}
-              cy={hub.y}
-              r="118"
-              fill="none"
-              stroke="rgba(193,95,60,.14)"
-              strokeWidth="1"
-            />
+            {/* Dense micro-mesh */}
+            <g aria-hidden="true">
+              {MESH.edges.map((e, i) => (
+                <line
+                  key={`me-${i}`}
+                  x1={e.x1}
+                  y1={e.y1}
+                  x2={e.x2}
+                  y2={e.y2}
+                  stroke="rgba(92,68,49,.55)"
+                  strokeWidth="0.7"
+                  opacity={e.o}
+                />
+              ))}
+              {MESH.dots.map((d, i) => (
+                <circle
+                  key={`md-${i}`}
+                  cx={d.x}
+                  cy={d.y}
+                  r={d.r}
+                  fill={i % 7 === 0 ? '#c15f3c' : '#6b6357'}
+                  opacity={d.o}
+                />
+              ))}
+            </g>
 
-            {BRAIN_EDGES.map((edge, i) => {
+            {/* Orbital rings */}
+            <circle cx={HUB.x} cy={HUB.y} r="188" fill="none" stroke="rgba(92,68,49,.12)" strokeWidth="1" strokeDasharray="4 10" />
+            <circle cx={HUB.x} cy={HUB.y} r="128" fill="none" stroke="rgba(193,95,60,.14)" strokeWidth="1" />
+
+            {/* Primary edges */}
+            {PRIMARY_EDGES.map((edge, i) => {
               const from = point(edge.a)
               const to = point(edge.b)
               return (
@@ -368,29 +497,30 @@ function CompanyBrainVisual() {
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke={edge.accent ? 'rgba(193,95,60,.72)' : 'rgba(92,68,49,.28)'}
-                  strokeWidth={edge.accent ? 2.4 : 1.4}
+                  stroke={edge.accent ? 'rgba(193,95,60,.75)' : 'rgba(92,68,49,.32)'}
+                  strokeWidth={edge.accent ? 2.5 : 1.5}
                   strokeLinecap="round"
                 />
               )
             })}
 
-            {BRAIN_NODES.map((node) => (
+            {/* Primary labeled nodes */}
+            {PRIMARY_NODES.map((node) => (
               <g key={node.label}>
                 <circle
                   cx={node.x}
                   cy={node.y}
-                  r={node.r + 6}
-                  fill={node.primary ? 'rgba(193,95,60,.12)' : 'rgba(255,253,248,.7)'}
-                  stroke={node.primary ? 'rgba(193,95,60,.28)' : 'rgba(255,255,255,.9)'}
+                  r={node.r + 7}
+                  fill={node.kind === 'tool' || node.kind === 'channel' ? 'rgba(193,95,60,.1)' : 'rgba(255,253,248,.75)'}
+                  stroke={node.kind === 'tool' || node.kind === 'channel' ? 'rgba(193,95,60,.3)' : 'rgba(255,255,255,.92)'}
                   strokeWidth="1"
                 />
                 <circle
                   cx={node.x}
                   cy={node.y}
                   r={node.r}
-                  fill={node.primary ? 'url(#brainHub)' : '#b1ada1'}
-                  filter={node.primary ? 'url(#brainGlow)' : undefined}
+                  fill={nodeFill(node.kind)}
+                  filter={node.kind === 'tool' ? 'url(#brainGlow)' : undefined}
                 />
                 <circle
                   cx={node.x - node.r * 0.25}
@@ -412,13 +542,14 @@ function CompanyBrainVisual() {
               </g>
             ))}
 
-            <circle cx={hub.x} cy={hub.y} r="54" fill="rgba(193,95,60,.14)" filter="url(#brainSoft)" />
-            <circle cx={hub.x} cy={hub.y} r="40" fill="url(#brainHub)" filter="url(#brainGlow)" />
-            <circle cx={hub.x - 10} cy={hub.y - 12} r="12" fill="#fff" opacity="0.28" />
-            <circle cx={hub.x} cy={hub.y} r="14" fill="#fffdf8" opacity="0.92" />
+            {/* Hub */}
+            <circle cx={HUB.x} cy={HUB.y} r="56" fill="rgba(193,95,60,.14)" filter="url(#brainSoft)" />
+            <circle cx={HUB.x} cy={HUB.y} r="42" fill="url(#brainHub)" filter="url(#brainGlow)" />
+            <circle cx={HUB.x - 10} cy={HUB.y - 12} r="12" fill="#fff" opacity="0.28" />
+            <circle cx={HUB.x} cy={HUB.y} r="14" fill="#fffdf8" opacity="0.92" />
             <text
-              x={hub.x}
-              y={hub.y + 68}
+              x={HUB.x}
+              y={HUB.y + 70}
               textAnchor="middle"
               fontSize="13"
               fontWeight="700"
@@ -431,10 +562,10 @@ function CompanyBrainVisual() {
         </div>
 
         <div className="hero-visual__footer" aria-hidden="true">
-          <span className="glass-chip">Services</span>
-          <span className="glass-chip">Past work</span>
-          <span className="glass-chip">Processes</span>
-          <span className="glass-chip">Pricing</span>
+          <span className="glass-chip">MCP tools</span>
+          <span className="glass-chip">Skills</span>
+          <span className="glass-chip">Slack</span>
+          <span className="glass-chip">CRM</span>
           <span className="glass-chip glass-chip--accent">Agents ready</span>
         </div>
       </div>

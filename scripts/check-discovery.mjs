@@ -44,9 +44,9 @@ const mcpList = await (await get('/api/mcp')).json()
 assert.ok(mcpList.tools.includes('get_company_overview'), 'MCP endpoint lists tools')
 
 const full = await (await get('/llms-full.txt')).text()
-assert.ok(full.includes('From $2,500'), 'llms-full mentions sprint price')
+assert.ok(full.includes('$2,500 one time') || full.includes('From $2,500'), 'llms-full mentions org build price')
 assert.ok(full.includes('Agent-Ready Website Audit'), 'llms-full mentions audit')
-assert.ok(full.includes('do not guarantee'), 'llms-full carries claims discipline')
+assert.ok(full.includes('No false guarantees') || full.includes('do not guarantee') || full.includes('No claim of'), 'llms-full carries claims discipline')
 assert.ok(!full.includes('Research Intelligence Starter'), 'old offer language absent')
 
 const auditPage = await (await get('/audit', { Accept: 'text/html' })).text()
