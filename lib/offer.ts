@@ -2,7 +2,7 @@
 // Feeds: website pages, llms.txt + markdown layer, MCP/WebMCP tools, Ask AI, audit tool.
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-02-14'
+export const SITE_UPDATED = '2026-11-14'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
@@ -17,16 +17,16 @@ export const BRAND = {
   subheadline:
     'Enter your website URL. In 2 minutes, an AI agent maps your missing company context, designs your starter AI agent team, and shows you which workflow to automate first.',
   corePromise: 'Build the company brain your agents need to work.',
-  heroEyebrow: 'AI-Native Organizations',
+  heroEyebrow: 'AI-Native Organization Builders',
   fddNote:
     'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to run on a company brain and an agent workforce.',
   metaDescription:
-    'AI Agentship builds AI-native company brains and agent workforces for small B2B service businesses. Start with a free AI-Native Org Audit and get a plan for the knowledge layer and agents your business needs.',
+    'AI Agentship builds AI-native organizations: company brains and agent workforces for B2B service businesses. Start with a free AI-Native Org Audit and get a plan for the knowledge layer and agents your business needs.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds AI-native company brains and agent workforces for small B2B service businesses: a structured, maintained knowledge layer of the company (services, past work, processes, voice, pricing) plus agents doing real jobs with it. Start with the free AI-Native Org Audit.',
+    'AI Agentship builds AI-native organizations for service businesses: a structured company brain (services, past work, processes, voice, pricing) plus an agent workforce that works from it. We are AI-Native Organization Builders. Start with the free AI-Native Org Audit.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
@@ -81,8 +81,7 @@ export const CTAS = {
 } as const
 
 
-// —  HOMEPAGE SECTIONS — 
-
+// HOMEPAGE SECTIONS
 export const PROBLEM = {
   eyebrow: 'The problem',
   h2: 'Your best knowledge is scattered. AI gives generic answers.',
@@ -356,7 +355,7 @@ export const OFFERS: Offer[] = [
     pricingLogic: 'One-time fee - 14 days',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
-      'Your company brain plus your first production operator agent — wired into the tools you already use, owned 100% by your team. Fixed $2,500, delivered in 14 days, with full handoff or we keep working until your first agent runs.',
+      'Your company brain plus your first production agent, wired into the tools you already use and owned 100% by your team. Fixed $2,500, delivered in 14 days. We stay on it until your first agent runs, then hand the whole system to your team.',
     includes: [
       'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
       '1 Production Operator Agent (live and wired) with executable skill.md files and MCP/API tool connectors',
@@ -561,16 +560,17 @@ export const FINAL_CTA = {
     "Start with an Agent-Ready Audit. We'll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
 } as const
 
-// —  NAVIGATION — 
-
+// NAVIGATION
 export const NAV_LINKS = [
   { label: 'Services', url: '/services' },
   { label: 'Org Audit', url: '/ai-native-org-audit' },
+  { label: 'Guides', url: '/guides' },
+  { label: 'Framework', url: '/framework' },
   { label: 'Pricing', url: '/pricing' },
   { label: 'About', url: '/about' },
 ] as const
 
-// —  TRUST & GUARDRAILS (claims discipline) — 
+// TRUST & GUARDRAILS (claims discipline), 
 
 export const GUARDRAILS = {
   neverClaim: [
@@ -587,8 +587,7 @@ export const GUARDRAILS = {
     'Humans stay in control of high-risk actions. Sensitive or transactional actions require explicit human approval, authentication, and scoped permissions.',
 } as const
 
-// —  SERVICES PAGE CONTENT — 
-
+// SERVICES PAGE CONTENT
 export const SERVICES = {
   h2: 'What we build',
   body: 'The AI-Native Org Build, done for you, and the Agent Workforce Kit, for teams that want to build it themselves.',
@@ -644,8 +643,7 @@ export const ABOUT = {
   ],
 } as const
 
-// —  CONTACT — 
-
+// CONTACT
 export const CONTACT = {
   h2: 'Book a call, or start with the audit.',
   body:
@@ -663,16 +661,16 @@ export const CONTACT = {
   ],
 } as const
 
-// —  FRAMEWORK TEMPLATE (Part 4) — 
+// FRAMEWORK TEMPLATE (Part 4), 
 
 export const FRAMEWORK = {
-  eyebrow: 'Agentic Funnel Framework',
-  h2: 'The build kit behind every Agentic Funnel we ship.',
+  eyebrow: 'AI-Native Org Framework',
+  h2: 'The build system behind every AI-native organization we ship.',
   body:
-    'A one-time template kit for freelance developers, web designers, agency operators, technical founders, and AI-native service businesses who want to ship Agentic Funnels themselves. It is the exact system we use internally, packaged so you can run it without us.',
+    'A one-time kit for founders, operators, and agencies who want to stand up a company brain and agent workforce themselves. It is the same system we use on client builds: structured knowledge, agent-ready pages, MCP tool scaffolds, and human approval gates, packaged so you can run it without us.',
   price: '$349',
   disclaimer:
-    'The template is a build system and checklist. It is not a guaranteed way to get AI traffic, citations, or agent purchases.',
+    'This is a build system and checklist. It does not guarantee AI traffic, citations, or agent purchases.',
   highlights: [
     {
       title: 'WebMCP, ready to drop in',
@@ -736,7 +734,7 @@ export const FRAMEWORK = {
   ],
 } as const
 
-// —  COMPANY BRAIN (approved knowledge base for Ask AI + MCP) — 
+// COMPANY BRAIN (approved knowledge base for Ask AI + MCP), 
 
 export type KnowledgeEntry = {
   id: string

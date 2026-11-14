@@ -72,7 +72,7 @@ export default function FrameworkPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want it built for you instead?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full team handoff — $2,500 one time, 14 days.
+            The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full team handoff for $2,500, delivered in 14 days.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href={CTAS.primary.url} className="glass-button glass-button--primary">

@@ -38,7 +38,7 @@ test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo
 })
 
 test('homepage renders the new positioning sections', async ({ page }) => {
-  await expect(page.getByText('AI-Native Organizations').first()).toBeVisible()
+  await expect(page.getByText('AI-Native Organization Builders').first()).toBeVisible()
   await expect(page.getByText('What you get')).toBeVisible()
   await expect(page.getByText('How it works').first()).toBeVisible()
   await expect(page.getByText('Why a company brain')).toBeVisible()

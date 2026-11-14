@@ -159,7 +159,7 @@ export function SocialSection() {
             Follow the build in public.
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            Company brains, agent-ready sites, and Agentic Funnels — notes on what we ship, what we learn, and how AI-native firms stay legible to both humans and agents.
+            Company brains, agent-ready sites, and Agentic Funnels. Notes on what we ship, what we learn, and how AI-native firms stay legible to both humans and agents.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -158,7 +158,7 @@ export function Calibrate({ initialUrl = '' }: { initialUrl?: string }) {
           </div>
 
           <p className="mt-6 text-[12.5px] text-text-dim">
-            Skipping is fine — we’ll still map your public pages and suggest a starter agent team.
+            Skipping is fine. We will still map your public pages and suggest a starter agent team.
           </p>
         </div>
       </div>

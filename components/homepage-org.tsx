@@ -72,7 +72,10 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What you get</span>
-            <h2>Three deliverables from your AI-Native Org Audit.</h2>
+            <h2>Three deliverables. One clear path to a working agent team.</h2>
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+              Most teams do not need more prompts. They need a company brain their agents can trust, a small team of agents with real jobs, and a sequence that starts with one workflow instead of a forty-page roadmap.
+            </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
@@ -128,13 +131,29 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-3xl">
           <div className="section-head">
             <span className="section-eyebrow">Why a company brain</span>
-            <h2>Your knowledge is scattered. AI gives generic answers.</h2>
+            <h2>Raw AI breaks on real work. Your knowledge is the fix.</h2>
           </div>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Your services, past work, processes, pricing, and voice live in decks, PDFs, and people's heads. So AI tools
-            answer generically, agents cannot act, and every new hire relearns from scratch. Organize it once and agents
-            can work from it.
+            Models keep improving, but agents still guess about your operations. They hallucinate your pricing, invent
+            your process, and re-read the same context until the tokens run out. The durable advantage is not a newer
+            model. It is the orchestration layer: a company brain your agents read before every action, governed tool
+            access, and humans who approve anything that leaves the building.
           </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { t: 'Knowledge before automation', b: 'Agents act from structured services, past work, processes, voice, and pricing. No guessing, no drift.' },
+              { t: 'One workflow first', b: 'We start with the highest-ROI job (proposals, onboarding, reporting) and expand from proof, not theory.' },
+              { t: 'Humans stay in control', b: 'Approval gates on anything client-facing or financial. Agents propose. Your team decides.' },
+              { t: 'Owned, not rented', b: 'Your brain lives in your GitHub, Notion, or Claude Code workspace. Zero monthly lock-in.' },
+              { t: 'Built for service firms', b: 'B2B consulting, agencies, and professional teams of 5 to 50 who sell expertise, not widgets.' },
+              { t: 'Machine-readable by default', b: 'The same structure that powers your agents also makes your site legible to AI assistants.' },
+            ].map((item) => (
+              <div key={item.t} className="glass-panel p-6">
+                <h3 className="text-base font-semibold">{item.t}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{item.b}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -145,7 +164,11 @@ export function HomepageOrg() {
             <span className="section-eyebrow">What we build</span>
             <h2>AI-Native Org Foundation Build</h2>
             <p className="mt-4 text-lg text-muted-foreground">$2,500 one time · Delivered in 14 days</p>
-            <p className="mt-2 text-[15px] text-muted-foreground">Your company brain plus your first production operator agent, wired directly into your existing tools, owned 100% by your team.</p>
+            <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
+              We turn scattered company knowledge into a version-controlled brain, wire one production agent into the
+              tools you already use, and hand your team a system they own. No retainer required. No platform lock-in.
+              Just a working agent team on ground truth.
+            </p>
           </div>
           <div className="mt-8 glass-panel p-8">
             <ul className="pricing-dots grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -188,7 +211,7 @@ export function HomepageOrg() {
             <div className="glass-panel p-7">
               <h3 className="text-lg font-semibold">AI-Native Org Audit</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                A plan for the company brain and agent workforce your business needs.
+                Free. We read your public pages, map the company brain your agents need, design a starter agent team, and email a start-here plan. No account required.
               </p>
               <Link href="/ai-native-org-audit" className="glass-button glass-button--primary mt-5 w-full sm:w-auto">
                 Get my AI-Native Org Audit
@@ -197,7 +220,7 @@ export function HomepageOrg() {
             <div className="glass-panel p-7">
               <h3 className="text-lg font-semibold">Agent-Ready Audit</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                See how AI assistants read your website and what to fix first.
+                Free. Score your site on Discovery, Data Quality, and Actionability in about thirty seconds, with a prioritized fix list you can hand to any developer.
               </p>
               <Link href="/audit" className="glass-button mt-5 w-full sm:w-auto">
                 Run Agent-Ready Audit
