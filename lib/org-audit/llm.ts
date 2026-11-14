@@ -223,7 +223,7 @@ async function fetchWithRateLimitRetry(
         method: 'POST',
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(90_000),
+        signal: AbortSignal.timeout(120_000),
       })
     } catch (error) {
       const timedOut = error instanceof Error && error.name === 'TimeoutError'
