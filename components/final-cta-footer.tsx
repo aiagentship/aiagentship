@@ -16,6 +16,9 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
   ],
+  'Agent apps': [
+    { label: 'Agent Skill Generator', href: '/agent-skills' },
+  ],
   'For agents': [
     { label: 'Agent access & MCP tools', href: '/agents' },
     { label: 'llms.txt', href: '/llms.txt' },
@@ -32,7 +35,7 @@ export function Footer() {
   return (
     <footer className="glass-panel glass-footer">
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2">
               <img src="/logo.png" alt="" width={28} height={28} className="rounded-full" />
