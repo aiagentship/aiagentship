@@ -109,13 +109,19 @@ async function callModel(
   completionTokens: number
 }> {
   const { provider, model } = resolveModel(slug)
-  const key =
+  // Groq accounts are stacked: when one account's daily token pool (TPD) is
+  // exhausted the same model is retried on the next account before the
+  // caller escalates to a weaker model. Keys live in env only (GROQ_API_KEY,
+  // GROQ_API_KEY_2, ...) and are never logged.
+  const keys: string[] =
     provider === 'groq'
-      ? process.env.GROQ_API_KEY
-      : provider === 'ollama'
-        ? process.env.OLLAMA_API_KEY
-        : process.env.NVIDIA_API_KEY
-  if (!key) throw new GenerationError('Model provider is not configured.', 'provider_missing')
+      ? [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2, process.env.GROQ_API_KEY_3].filter(
+          (value): value is string => Boolean(value),
+        )
+      : [provider === 'ollama' ? process.env.OLLAMA_API_KEY : process.env.NVIDIA_API_KEY].filter(
+          (value): value is string => Boolean(value),
+        )
+  if (!keys.length) throw new GenerationError('Model provider is not configured.', 'provider_missing')
 
   const endpoint = provider === 'groq' ? GROQ_CHAT : provider === 'ollama' ? OLLAMA_CHAT : NVIDIA_CHAT
   // gpt-oss models only accept the default temperature.
@@ -154,55 +160,85 @@ async function callModel(
       : {}),
   }
 
-  // Up to three attempts. Two known empty-body modes: Groq occasionally
-  // returns an empty body under load (a retry usually fixes that), and a
-  // reasoning model can burn its whole token reservation before writing any
-  // content (finish_reason: length) — that case gets one retry with the rest
-  // of the 8k/min window instead of the same doomed payload.
+  // Up to three attempts per account. Two known empty-body modes: Groq
+  // occasionally returns an empty body under load (a retry usually fixes
+  // that), and a reasoning model can burn its whole token reservation before
+  // writing any content (finish_reason: length) — that case gets one retry
+  // with the rest of the 8k/min window instead of the same doomed payload.
   let lastFinish: string | null = null
   let lastCompletion = 0
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 3_000))
-    const response = await fetchWithRateLimitRetry(endpoint, key, payload)
-    const body = (await response.json().catch(() => null)) as ChatResponse | null
-    if (!response.ok || body?.error) {
-      const message = body?.error?.message || `http_${response.status}`
-      throw new GenerationError(`Model error: ${message}`, `http_${response.status}`)
-    }
-    const choice = body?.choices?.[0]
-    const content = choice?.message?.content
-    if (choice?.finish_reason) lastFinish = choice.finish_reason
-    if (body?.usage?.completion_tokens) lastCompletion = body.usage.completion_tokens
-    if (typeof content === 'string' && content.trim()) {
-      return {
-        content,
-        model: body?.model || model,
-        provider,
-        promptTokens: body?.usage?.prompt_tokens ?? 0,
-        completionTokens: body?.usage?.completion_tokens ?? 0,
+
+  const runAttempts = async (key: string): Promise<{
+    content: string
+    model: string
+    provider: Provider
+    promptTokens: number
+    completionTokens: number
+  }> => {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, 3_000))
+      const response = await fetchWithRateLimitRetry(endpoint, key, payload)
+      const body = (await response.json().catch(() => null)) as ChatResponse | null
+      if (!response.ok || body?.error) {
+        const message = body?.error?.message || `http_${response.status}`
+        throw new GenerationError(`Model error: ${message}`, `http_${response.status}`)
+      }
+      const choice = body?.choices?.[0]
+      const content = choice?.message?.content
+      if (choice?.finish_reason) lastFinish = choice.finish_reason
+      if (body?.usage?.completion_tokens) lastCompletion = body.usage.completion_tokens
+      if (typeof content === 'string' && content.trim()) {
+        return {
+          content,
+          model: body?.model || model,
+          provider,
+          promptTokens: body?.usage?.prompt_tokens ?? 0,
+          completionTokens: body?.usage?.completion_tokens ?? 0,
+        }
+      }
+      // Empty because the reservation ran out: reasoning tokens count against
+      // max_completion_tokens. Ask for the rest of the window once.
+      if (lastFinish === 'length' && provider === 'groq' && options.maxTokens) {
+        const chars = messages.reduce((sum, message) => sum + message.content.length, 0)
+        const estimatedPromptTokens = Math.ceil(chars / 4.0) + 16
+        const ceiling = Math.max(512, 7_700 - estimatedPromptTokens - 64)
+        if (maxTokens !== undefined && ceiling > maxTokens) {
+          maxTokens = ceiling
+          payload.max_completion_tokens = ceiling
+          console.error(
+            `[org-audit] ${provider}/${model} ran out of token budget (finish_reason: length, `
+            + `${lastCompletion} completion tokens); retrying with max_completion_tokens=${ceiling}`,
+          )
+          continue
+        }
       }
     }
-    // Empty because the reservation ran out: reasoning tokens count against
-    // max_completion_tokens. Ask for the rest of the window once.
-    if (lastFinish === 'length' && provider === 'groq' && options.maxTokens) {
-      const chars = messages.reduce((sum, message) => sum + message.content.length, 0)
-      const estimatedPromptTokens = Math.ceil(chars / 4.0) + 16
-      const ceiling = Math.max(512, 7_700 - estimatedPromptTokens - 64)
-      if (maxTokens !== undefined && ceiling > maxTokens) {
-        maxTokens = ceiling
-        payload.max_completion_tokens = ceiling
-        console.error(
-          `[org-audit] ${provider}/${model} ran out of token budget (finish_reason: length, `
-          + `${lastCompletion} completion tokens); retrying with max_completion_tokens=${ceiling}`,
-        )
+    throw new GenerationError(
+      `The model returned an empty answer${lastFinish ? ` (finish_reason: ${lastFinish}, ${lastCompletion} completion tokens)` : ''}.`,
+      'empty_response',
+    )
+  }
+
+  for (let keyIndex = 0; keyIndex < keys.length; keyIndex += 1) {
+    try {
+      return await runAttempts(keys[keyIndex])
+    } catch (error) {
+      // A daily pool belongs to the account, not the model: retrying the
+      // same model on the next account can still succeed. Anything else
+      // escalates straight to the next model in the chain.
+      if (
+        error instanceof GenerationError
+        && error.code === 'daily_limit'
+        && keyIndex < keys.length - 1
+      ) {
+        console.error('[org-audit] daily pool exhausted on this Groq account; rotating accounts')
         continue
       }
+      throw error
     }
   }
-  throw new GenerationError(
-    `The model returned an empty answer${lastFinish ? ` (finish_reason: ${lastFinish}, ${lastCompletion} completion tokens)` : ''}.`,
-    'empty_response',
-  )
+  /* c8 ignore next */
+  throw new GenerationError('The model could not be reached.', 'unknown')
 }
 
 /** Provider rate limits (429) and oversized requests (413) are worth waiting out. */

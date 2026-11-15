@@ -9,9 +9,12 @@ import assert from 'node:assert/strict'
 import { z } from 'zod'
 
 // Point the cost ledger and any file caches at a throwaway location before
-// the modules under test read their configuration.
+// the modules under test read their configuration. Extra Groq accounts are
+// cleared so rotation tests control the key list themselves.
 process.env.ORG_AUDIT_DATA_DIR = 'data-test-failover'
 process.env.GROQ_API_KEY = 'test-key'
+delete process.env.GROQ_API_KEY_2
+delete process.env.GROQ_API_KEY_3
 
 const { generate, resetRunBudget, GenerationError } = await import('../lib/org-audit/llm.ts')
 const { MODEL_CHAIN } = await import('../lib/org-audit/config.ts')
@@ -74,6 +77,49 @@ test('a daily token pool 429 fails fast and the next chain model serves the call
   assert.ok(elapsedMs < 5_000, `escalation took ${elapsedMs}ms; expected a fast failover`)
   assert.equal(calls.length, 2)
   assert.notEqual(calls[0].model, calls[1].model)
+})
+
+test('a daily pool exhaustion rotates to the next Groq account before changing model', async () => {
+  resetRunBudget('test-rotate')
+  process.env.GROQ_API_KEY_2 = 'test-key-2'
+  const seen = []
+  globalThis.fetch = async (_url, init) => {
+    const auth = init.headers.Authorization
+    const model = JSON.parse(init.body).model
+    if (seen.length === 0) {
+      seen.push({ auth, model })
+      return new Response(
+        JSON.stringify({
+          error: {
+            message:
+              'Rate limit reached for model `openai/gpt-oss-120b` on tokens per day (TPD): Limit 200000, Used 200000. Please try again in 20m',
+          },
+        }),
+        { status: 429, headers: { 'Content-Type': 'application/json' } },
+      )
+    }
+    seen.push({ auth, model })
+    return new Response(JSON.stringify(okBody(model)), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+
+  const result = await generate({
+    tier: 'blueprint',
+    system: 'sys',
+    user: 'usr',
+    schema: TinySchema,
+    runId: 'test-rotate',
+  })
+
+  assert.equal(result.data.ok, true)
+  assert.equal(seen.length, 2)
+  // Same model, second account, no wasted waits between the two requests.
+  assert.equal(seen[0].model, seen[1].model)
+  assert.ok(seen[0].auth.includes('test-key'), 'first request uses the primary account')
+  assert.ok(seen[1].auth.includes('test-key-2'), 'second request uses the alternate account')
+  delete process.env.GROQ_API_KEY_2
 })
 
 test('an output reservation above the model OTPM limit is shrunk and retried on the same model', async () => {
