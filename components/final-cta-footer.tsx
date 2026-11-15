@@ -18,7 +18,8 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   ],
   'Agent apps': [
     { label: 'Agent Skill Generator', href: '/agent-skills' },
-    { label: 'AI Cost Estimator', href: '/token-cost-estimator' },
+    { label: 'AI Cost Estimator', href: '/ai-cost-estimator' },
+    { label: 'Model Recommender', href: '/model-recommender' },
   ],
   'For agents': [
     { label: 'Agent access & MCP tools', href: '/agents' },
