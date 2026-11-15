@@ -9,6 +9,7 @@ import { generate, type GenerateResult } from './llm.ts'
 import { TeamDesignSchema, validateTeam, type TeamDesignParsed, type TeamValidationIssue } from './schemas.ts'
 import { TEAM_SYSTEM_PROMPT } from './prompts/team-system.ts'
 import { LIMITS } from './config.ts'
+import { detectIndustry } from './industry.ts'
 import roleLibrary from './role-library.json' with { type: 'json' }
 import type { Answer, Finding, Workflow, DesignedAgent, TeamDesign } from './types.ts'
 
@@ -103,6 +104,20 @@ function orgPriorities(answers: Answer[]): string[] {
   ]
 }
 
+/**
+ * The detected industry, surfaced explicitly so the design speaks the
+ * industry's language instead of defaulting to a generic services firm.
+ */
+function industryLines(ctx: TeamContext): string[] {
+  const industry = detectIndustry({ domain: ctx.domain, findings: ctx.findings })
+  if (!industry) return []
+  return [
+    `DETECTED INDUSTRY: ${industry.label}. ${industry.hint}`,
+    'Agent names, missions, skills, tools and departments must read as if written by someone who works in this industry.',
+    '',
+  ]
+}
+
 export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRoleLibrary()): string {
   // inputs/outputs are deliberately left out: they are generic per role, and
   // every token of prompt counts against Groq's 8k-per-minute window and eats
@@ -118,6 +133,7 @@ export function buildTeamPrompt(ctx: TeamContext, library: RoleLibrary = loadRol
 
   return [
     `Company: ${ctx.domain}`,
+    ...industryLines(ctx),
     `Agents to design: 3 to 4 for most companies (never more than 6), including exactly one lead.`,
     '',
     'ROLE LIBRARY (choose only from these ids):',
@@ -252,7 +268,7 @@ export async function runTeamDesign(ctx: TeamContext): Promise<TeamResult | null
     agents: team.agents.map(normaliseAgent),
     departments: (team.departments ?? []).slice(0, 12),
     tool_recommendations: (team.tool_recommendations ?? []).slice(0, 5),
-    team_map_mermaid: sanitiseMermaid(team.team_map_mermaid, team.agents),
+    team_map_mermaid: buildTeamMermaid(team),
     shared_brain_access_rules: team.shared_brain_access_rules,
     escalation_path: team.escalation_path,
     review_cadence: team.review_cadence,
@@ -287,27 +303,81 @@ function normaliseAgent(agent: DesignedAgent): DesignedAgent {
 }
 
 /**
- * Keep the Mermaid diagram safe to render: strip anything outside a flowchart
- * block and ensure every agent id appears as a node.
+ * Build the team diagram deterministically from the team data instead of
+ * trusting the model's Mermaid. The model's version caused parse errors
+ * (quoted labels as node tokens, stray punctuation), so every node and edge
+ * here is emitted by code: safe ids, quoted labels, no edge labels.
  */
-export function sanitiseMermaid(raw: string, agents: DesignedAgent[]): string {
-  const cleaned = String(raw ?? '')
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/javascript:/gi, '')
-    .replace(/[\u0000-\u0008\u000B-\u001F]/g, '')
-    .trim()
-
-  const hasGraph = /^\s*graph\s+(TD|TB|LR|RL|BT)\b/m.test(cleaned)
-  const base = hasGraph ? cleaned : `graph TD\n${cleaned}`
-
-  // Ensure every agent appears somewhere in the diagram.
-  const missing = agents.filter((agent) => !base.includes(agent.id))
-  if (missing.length) {
-    const lines = missing.map((agent) => `  ${agent.id}["${escapeLabel(agent.name)}"]`)
-    return `${base}\n${lines.join('\n')}`
-  }
-  return base
+type MermaidTeam = {
+  agents: Pick<DesignedAgent, 'id' | 'name' | 'owner_role' | 'handoffs'>[]
+  departments: { name: string; agents: string[] }[]
 }
 
-const escapeLabel = (value: string): string =>
-  value.replace(/["<>]/g, '').replace(/\(/g, '[').replace(/\)/g, ']')
+export function buildTeamMermaid(team: MermaidTeam): string {
+  const agents = team.agents ?? []
+  if (!agents.length) return ''
+
+  // Safe Mermaid node ids: letters, digits, underscore and hyphen only.
+  const safeId = (raw: string): string => {
+    const cleaned = String(raw ?? '').replace(/[^a-zA-Z0-9_-]/g, '_')
+    return cleaned && /^[a-zA-Z_]/.test(cleaned) ? cleaned : `n_${cleaned}`
+  }
+  const label = (raw: string): string =>
+    String(raw ?? '').replace(/["<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60)
+
+  const idMap = new Map<string, string>()
+  for (const agent of agents) {
+    idMap.set(agent.id, safeId(agent.id))
+  }
+  const resolve = (raw: string): string | null => {
+    if (idMap.has(raw)) return idMap.get(raw)!
+    return null
+  }
+
+  const lead = agents.find((agent) => /orchestrator|lead/i.test(agent.id)) ?? agents[0]
+  const ownerId = 'human_owner'
+  const lines: string[] = [
+    'graph TD',
+    `  ${ownerId}["Accountable owner: ${label(lead.owner_role)}"]`,
+  ]
+
+  // Departments become subgraphs; agents the model left unassigned render outside.
+  const assigned = new Set<string>()
+  const departments = (team.departments ?? []).filter((department) =>
+    (department.agents ?? []).some((agentId) => idMap.has(agentId)),
+  )
+  departments.forEach((department, index) => {
+    lines.push(`  subgraph dept_${index}["${label(department.name)}"]`)
+    for (const agentId of department.agents) {
+      if (!idMap.has(agentId) || assigned.has(agentId)) continue
+      const agent = agents.find((entry) => entry.id === agentId)!
+      lines.push(`    ${idMap.get(agentId)}["${label(agent.name)}"]`)
+      assigned.add(agentId)
+    }
+    lines.push('  end')
+  })
+  for (const agent of agents) {
+    if (assigned.has(agent.id)) continue
+    lines.push(`  ${idMap.get(agent.id)}["${label(agent.name)}"]`)
+  }
+
+  // Edges: the owner drives the lead; handoffs between agents, or back to the
+  // owner when the handoff target is a human. Deduplicated, capped.
+  const seen = new Set<string>([`${ownerId}|${idMap.get(lead.id)}`])
+  const edge = (from: string, to: string): void => {
+    const key = `${from}|${to}`
+    if (seen.has(key) || from === to) return
+    seen.add(key)
+    lines.push(`  ${from} --> ${to}`)
+  }
+  edge(ownerId, idMap.get(lead.id)!)
+  for (const agent of agents) {
+    for (const handoff of agent.handoffs ?? []) {
+      const from = resolve(handoff.from) ?? idMap.get(agent.id)!
+      const to = resolve(handoff.to) ?? ownerId
+      edge(from, to)
+    }
+  }
+
+  return lines.join('\n')
+}

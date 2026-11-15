@@ -199,6 +199,138 @@
       "bestForWorkflowTags": ["sales", "follow up", "scheduling", "triage", "renewals"],
       "existingMetric": "Open opportunities updated this week",
       "risks": ["Marking a deal dead too early", "Sending a follow-up at the wrong moment"]
+    },
+    {
+      "id": "grant_researcher",
+      "title": "Research and Grants Coordinator",
+      "missionTemplate": "Track, summarise and qualify the funding calls, literature and partner opportunities {company} could pursue, with sources on every claim.",
+      "ownerRole": "Principal Investigator or Research Lead",
+      "typicalTrigger": "New funding call, publication or partnership opportunity",
+      "typicalCadence": "Weekly",
+      "inputs": ["Company Brain: past work and cases", "Public funding databases", "Literature sources"],
+      "outputs": ["Call and grant shortlist", "Literature summaries with citations", "Deadline calendar"],
+      "tools": ["Web search", "Document library", "Reference manager", "Calendar"],
+      "skills": [
+        "Matching funding criteria to the firm's track record",
+        "Summarising literature and evidence with exact citations",
+        "Keeping a shared deadline calendar for calls and submissions"
+      ],
+      "autonomyDefault": "drafts",
+      "reviewGate": "A qualified human reviews every summary before it informs a submission or a claim.",
+      "effort": "medium",
+      "bestForWorkflowTags": ["research", "literature", "grants", "funding", "proposals", "reports"],
+      "existingMetric": "Briefs produced per week",
+      "risks": ["Citing a source that does not say what is claimed", "Missing a submission deadline"]
+    },
+    {
+      "id": "regulatory_coordinator",
+      "title": "Regulatory Submissions Coordinator",
+      "missionTemplate": "Keep {company}'s regulatory and compliance submissions complete, on template and on time, with every deviation flagged for a human.",
+      "ownerRole": "Regulatory Lead or Quality Manager",
+      "typicalTrigger": "Submission window, audit date or new requirement",
+      "typicalCadence": "Per submission and monthly check",
+      "inputs": ["Company Brain: processes", "Controlled document templates", "Regulatory guidance"],
+      "outputs": ["Submission checklist status", "Draft sections on template", "Deviation and gap list"],
+      "tools": ["Document library", "Task tracker", "Version history"],
+      "skills": [
+        "Checking draft documents against the required template and checklist",
+        "Spotting missing sections, signatures and supporting documents",
+        "Drafting routine correspondence on the approved wording"
+      ],
+      "autonomyDefault": "suggests",
+      "reviewGate": "A qualified human signs off anything that goes to a regulator, auditor or certification body.",
+      "effort": "high",
+      "bestForWorkflowTags": ["compliance", "regulatory", "audit", "submissions", "quality", "certification"],
+      "existingMetric": "Submissions delivered on time",
+      "risks": ["Sending an unapproved claim to a regulator", "Using an out-of-date template"]
+    },
+    {
+      "id": "case_law_analyst",
+      "title": "Case and Precedent Analyst",
+      "missionTemplate": "Find and summarise the precedents, rules and past matter work {company} needs before advice or drafting starts, with sources attached.",
+      "ownerRole": "Partner or Senior Counsel",
+      "typicalTrigger": "New matter, new question or client update",
+      "typicalCadence": "Per request",
+      "inputs": ["Company Brain: past work and cases", "Legal research sources", "Company Brain: services"],
+      "outputs": ["Research memo with citations", "Precedent shortlist", "Open questions for the lawyer"],
+      "tools": ["Legal research library", "Document editor", "Notes"],
+      "skills": [
+        "Finding the governing rules and precedents for a question",
+        "Distinguishing binding authority from commentary",
+        "Flagging where the law is unclear or disputed"
+      ],
+      "autonomyDefault": "drafts",
+      "reviewGate": "A qualified lawyer reads every memo; nothing reaches a client without sign-off.",
+      "effort": "medium",
+      "bestForWorkflowTags": ["research", "legal", "drafting", "compliance", "due diligence"],
+      "existingMetric": "Memos delivered per week",
+      "risks": ["Citing an overturned or wrong-jurisdiction case", "Overstating how settled the law is"]
+    },
+    {
+      "id": "data_room_analyst",
+      "title": "Document and Data Room Analyst",
+      "missionTemplate": "Organise, summarise and check the client documents {company} works from, so the humans start from a clean, indexed set.",
+      "ownerRole": "Engagement Lead or Compliance Officer",
+      "typicalTrigger": "New client engagement, audit or periodic review",
+      "typicalCadence": "Per engagement and weekly check",
+      "inputs": ["Client document set", "Company Brain: processes", "Company Brain: past work and cases"],
+      "outputs": ["Indexed document list", "Document summaries", "Missing-document request"],
+      "tools": ["Document library", "Spreadsheet", "Secure client portal"],
+      "skills": [
+        "Indexing and categorising document sets against a checklist",
+        "Extracting the figures and dates each summary needs",
+        "Flagging inconsistencies and missing documents precisely"
+      ],
+      "autonomyDefault": "drafts",
+      "reviewGate": "A human checks any extracted figure against the source document before it is used.",
+      "effort": "medium",
+      "bestForWorkflowTags": ["due diligence", "kyc", "audit", "documentation", "review", "claims"],
+      "existingMetric": "Engagements processed per week",
+      "risks": ["Mixing two clients' documents", "Extracting a figure out of context"]
+    },
+    {
+      "id": "field_ops_coordinator",
+      "title": "Field and Site Reporting Coordinator",
+      "missionTemplate": "Turn {company}'s site notes, equipment logs and survey data into structured, standards-compliant reports for a human to sign off.",
+      "ownerRole": "Project Manager or Operations Lead",
+      "typicalTrigger": "Site visit, inspection or maintenance round",
+      "typicalCadence": "Per site visit",
+      "inputs": ["Field notes and photos", "Company Brain: processes", "Report templates and standards"],
+      "outputs": ["Draft site or inspection report", "Equipment log entries", "Actions needing a decision"],
+      "tools": ["Document editor", "Photo library", "Task tracker"],
+      "skills": [
+        "Converting handwritten or dictated field notes into structured text",
+        "Checking drafts against the report standard and checklist",
+        "Flagging safety or compliance issues for immediate escalation"
+      ],
+      "autonomyDefault": "drafts",
+      "reviewGate": "A qualified engineer or manager signs off anything safety, compliance or client-facing.",
+      "effort": "medium",
+      "bestForWorkflowTags": ["site reports", "inspections", "maintenance", "compliance", "reporting"],
+      "existingMetric": "Reports delivered on time",
+      "risks": ["Misreading a field note and recording a wrong observation", "Missing a safety flag"]
+    },
+    {
+      "id": "product_ops_analyst",
+      "title": "Product and Documentation Steward",
+      "missionTemplate": "Keep {company}'s product documentation, release notes and runbooks current, and summarise what support themes are recurring.",
+      "ownerRole": "Product Lead or Support Lead",
+      "typicalTrigger": "Release, incident review or recurring support theme",
+      "typicalCadence": "Weekly",
+      "inputs": ["Company Brain: processes", "Support tickets", "Release information"],
+      "outputs": ["Draft release notes", "Updated help articles", "Recurring-theme summary"],
+      "tools": ["Document library", "Help desk", "Version history"],
+      "skills": [
+        "Writing release notes in plain language from release information",
+        "Spotting where documentation and reality have drifted",
+        "Grouping support tickets into themes worth fixing"
+      ],
+      "autonomyDefault": "drafts",
+      "reviewGate": "A human approves every published article and note.",
+      "effort": "low",
+      "bestForWorkflowTags": ["documentation", "support", "release notes", "knowledge", "quality"],
+      "existingMetric": "Docs updated per month",
+      "risks": ["Publishing a note that mismatches the release", "Documenting an internal detail externally"]
     }
   ]
 }

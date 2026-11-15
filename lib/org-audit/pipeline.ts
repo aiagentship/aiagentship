@@ -51,7 +51,7 @@ export async function runResearchStage(
         runId,
         onProgress: (status) => progress(runId, status),
         decide: createAgentDecider({ runId, domain: run.domain, origin: `https://${run.domain}` }),
-        deadlineMs: 75_000,
+        deadlineMs: 65_000,
       })
       if (research.pages.length || research.searches.length) {
         await setCachedResearch(research)

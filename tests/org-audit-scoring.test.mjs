@@ -572,3 +572,110 @@ test('every role in the library carries skills', () => {
     )
   }
 })
+
+/* ------------------------------------------------------------------ */
+/* Industry awareness                                                   */
+/* ------------------------------------------------------------------ */
+
+import { detectIndustry } from '../lib/org-audit/industry.ts'
+import { buildTeamMermaid } from '../lib/org-audit/team.ts'
+
+test('industry detection recognises the main service sectors', () => {
+  const cases = [
+    { domain: 'coozmoo.com', text: 'We are a digital marketing agency running campaigns for retail brands', id: 'agency' },
+    { domain: 'acme-books.co.uk', text: 'Accounting, tax returns and bookkeeping for small firms', id: 'accounting' },
+    { domain: 'lexpractise.com', text: 'Law firm providing legal advice and contract drafting', id: 'legal' },
+    { domain: 'genpath.bio', text: 'Biotech clinical research and drug discovery lab', id: 'life_sciences' },
+    { domain: 'cloudworks.io', text: 'SaaS platform and managed IT services with 24/7 support', id: 'tech' },
+    { domain: 'underwrite.co', text: 'Insurance brokerage and underwriting services', id: 'financial' },
+    { domain: 'freightline.com', text: 'Logistics and freight forwarding with warehousing', id: 'supply_chain' },
+    { domain: 'terraeng.co', text: 'Civil and structural engineering consultancy for site surveys', id: 'industrial' },
+    { domain: 'strategy-boutique.com', text: 'Management consulting and market entry advisory', id: 'consulting' },
+  ]
+  for (const testCase of cases) {
+    const profile = detectIndustry({
+      domain: testCase.domain,
+      findings: [finding({ id: 'about', value: testCase.text })],
+    })
+    assert.equal(profile?.id, testCase.id, `${testCase.domain} should detect ${testCase.id}`)
+  }
+})
+
+test('undetectable industries return null and keep the generic questionnaire', () => {
+  const profile = detectIndustry({
+    domain: 'acme.com',
+    findings: [finding({ id: 'about', value: 'Strategy consulting for retailers' })],
+  })
+  // "consulting" IS detectable; assert it is, then a nonsense firm is not.
+  assert.ok(profile)
+  const none = detectIndustry({
+    domain: 'zzqx-plant-hire.example',
+    findings: [finding({ id: 'about', value: 'We sell things' })],
+  })
+  assert.equal(none, null)
+})
+
+test('the questionnaire adapts to the detected industry', () => {
+  const accounting = buildQuestions(
+    { domain: 'acme-books.co.uk', summary: '', findings: [finding({ id: 'a', value: 'Accounting and tax services, bookkeeping and payroll' })] },
+    [],
+    { maxQuestions: 11 },
+  )
+  const workflowQuestion = accounting.find((question) => question.key === 'top_workflows')
+  assert.ok(workflowQuestion, 'workflow question present')
+  assert.ok(
+    workflowQuestion.options.some((option) => option.label.toLowerCase().includes('bookkeeping') || option.label.toLowerCase().includes('engagement')),
+    'workflow labels are industry-specific',
+  )
+  assert.ok(accounting.some((question) => question.key === 'engagement_mix'), 'industry question is asked')
+  assert.ok(accounting.length <= 11, 'still inside the cap')
+
+  const generic = buildQuestions({ domain: 'zzqx-plant-hire.example', summary: '', findings: [finding({ id: 'a', value: 'We sell things' })] }, [], { maxQuestions: 11 })
+  assert.ok(!generic.some((question) => question.key === 'engagement_mix'), 'no industry question when undetected')
+})
+
+test('the team prompt carries the detected industry', () => {
+  const prompt = buildTeamPrompt({
+    runId: 'test-industry',
+    domain: 'genpath.bio',
+    findings: [finding({ id: 'about', value: 'Biotech clinical research and drug discovery' })],
+    workflows: [],
+    answers: [],
+    allowedRefs: [],
+    highSensitivityWorkflowIds: [],
+  })
+  assert.ok(prompt.includes('DETECTED INDUSTRY'), 'industry is surfaced explicitly')
+  assert.ok(prompt.includes('Life sciences'))
+})
+
+test('the team mermaid diagram is always parseable', () => {
+  const chart = buildTeamMermaid({
+    agents: [
+      { id: 'orchestrator', name: 'Agent Team Lead', owner_role: 'Founder or Managing Partner', handoffs: [] },
+      {
+        id: 'research_analyst-1',
+        name: 'Research Analyst (grants)',
+        owner_role: 'Research Lead',
+        handoffs: [
+          { to: 'orchestrator', from: 'research_analyst-1', passes: 'Draft with sources' },
+          { to: 'human', from: 'research_analyst-1', passes: 'Escalation' },
+        ],
+      },
+    ],
+    departments: [
+      { name: 'leadership', agents: ['orchestrator'] },
+      { name: 'research', agents: ['research_analyst-1'] },
+    ],
+  })
+  assert.ok(chart.startsWith('graph TD'))
+  // Every line is a node (id["Label"]), an edge (id --> id), a subgraph or end.
+  for (const line of chart.split('\n').slice(1)) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed === 'end' || trimmed.startsWith('subgraph ')) continue
+    const isNode = /^[a-zA-Z_][a-zA-Z0-9_-]*\["[^"]*"\]$/.test(trimmed)
+    const isEdge = /^[a-zA-Z_][a-zA-Z0-9_-]*\s-->\s[a-zA-Z_][a-zA-Z0-9_-]*$/.test(trimmed)
+    assert.ok(isNode || isEdge, `unexpected line: ${trimmed}`)
+  }
+  assert.ok(chart.includes('research_analyst-1'), 'every agent appears')
+  assert.ok(chart.includes('human_owner'), 'the owner node exists')
+})

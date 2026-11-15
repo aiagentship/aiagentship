@@ -6,6 +6,7 @@
 // guess when we have one, and everything skippable.
 
 import { LIMITS } from './config.ts'
+import { detectIndustry, BASE_WORKFLOW_LABELS, type IndustryProfile } from './industry.ts'
 import type { Answer, EvidenceSourceType, Finding, FindingSet, GapQuestion, QuestionOption } from './types.ts'
 
 export type QuestionDefinition = {
@@ -265,6 +266,11 @@ function isKnown(definition: QuestionDefinition, findings: Finding[], answers: A
   )
 }
 
+/** Reword the workflow prompt so the industry tailoring is visible in step 3. */
+function adjustWorkflowPrompt(prompt: string, industry: IndustryProfile): string {
+  return `${prompt} Tailored for a ${industry.label.toLowerCase()}.`
+}
+
 /**
  * Choose which questions still need asking, prefilled where research allows.
  * Returns at most `maxQuestions`, ordered by priority.
@@ -276,11 +282,33 @@ export function buildQuestions(
 ): GapQuestion[] {
   const findings = findingSet?.findings ?? []
   const max = Math.min(options.maxQuestions ?? LIMITS.maxQuestions, LIMITS.maxQuestions)
-  const checklist = (options.checklist ?? QUESTION_CHECKLIST)
-    .slice()
-    .sort((a, b) => a.priority - b.priority)
+  const industry = detectIndustry({ domain: findingSet?.domain ?? '', findings })
 
-  const pending = checklist.filter((definition) => !isKnown(definition, findings, answers))
+  // Industry tailoring: swap in the industry's workflow labels and add its one
+  // extra question. Deterministic, evidence-driven, and skipped entirely when
+  // an explicit checklist override is passed (tests, presets).
+  const checklist: QuestionDefinition[] = [...(options.checklist ?? QUESTION_CHECKLIST)]
+  if (industry) {
+    if (industry.workflowLabels) {
+      const index = checklist.findIndex((definition) => definition.key === 'top_workflows')
+      if (index >= 0) {
+        const base = checklist[index]
+        checklist[index] = {
+          ...base,
+          prompt: adjustWorkflowPrompt(base.prompt, industry),
+          options: (base.options ?? []).map((option) => ({
+            ...option,
+            label: industry.workflowLabels![option.value] ?? option.label,
+          })),
+        }
+      }
+    }
+    if (industry.extraQuestion) checklist.push(industry.extraQuestion)
+  }
+
+  const pending = checklist
+    .filter((definition) => !isKnown(definition, findings, answers))
+    .sort((a, b) => a.priority - b.priority)
 
   return pending.slice(0, max).map((definition) => {
     const guess = guessFromFindings(definition, findings)

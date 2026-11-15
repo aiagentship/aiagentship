@@ -7,10 +7,11 @@
 import { generate, type GenerateResult } from './llm.ts'
 import { BlueprintCoreSchema, type BlueprintCore } from './schemas.ts'
 import { BLUEPRINT_SYSTEM_PROMPT } from './prompts/blueprint-system.ts'
-import { runTeamDesign, type TeamContext, type TeamResult } from './team.ts'
+import { runTeamDesign, buildTeamMermaid, type TeamContext, type TeamResult } from './team.ts'
 import { runBrainPreview, type BrainContext } from './brain.ts'
 import { buildWorkflows, computeScores, type ScoringConfig, type ScoreInputs, type WorkflowSeed } from './scoring.ts'
 import { LINKS, LIMITS, SCORING, LLM_PROVIDER } from './config.ts'
+import { detectIndustry } from './industry.ts'
 import type {
   Answer,
   Blueprint,
@@ -44,7 +45,23 @@ export type BlueprintOutcome = {
 
 function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: ReturnType<typeof computeScores>): string {
   const answered = input.answers.filter((answer) => !answer.skipped && answer.value)
-  const roleIds = ['orchestrator', 'research_analyst', 'proposal_writer', 'onboarding_coordinator', 'reporting_analyst', 'knowledge_curator', 'inbox_triage', 'quality_reviewer', 'crm_steward']
+  const roleIds = [
+    'orchestrator',
+    'research_analyst',
+    'proposal_writer',
+    'onboarding_coordinator',
+    'reporting_analyst',
+    'knowledge_curator',
+    'inbox_triage',
+    'quality_reviewer',
+    'crm_steward',
+    'grant_researcher',
+    'regulatory_coordinator',
+    'case_law_analyst',
+    'data_room_analyst',
+    'field_ops_coordinator',
+    'product_ops_analyst',
+  ]
   const answerValue = (key: string): string | null => answered.find((answer) => answer.key === key)?.value ?? null
   const hasCalibration = Boolean(input.calibration && Object.values(input.calibration).some((value) => value))
   // Org-shaping answers the new questionnaire collects. They reach the model
@@ -60,6 +77,7 @@ function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: R
 
   return [
     `Company: ${input.domain}`,
+    ...industryLines(input),
     '',
     'READINESS SCORES (already computed in code; explain them, never recalculate):',
     `- Overall: ${scores.overall}/100${scores.preliminary ? ' (preliminary: mostly website evidence)' : ''}`,
@@ -122,6 +140,19 @@ function buildCorePrompt(input: BlueprintInput, workflows: Workflow[], scores: R
     `ALLOWED agent ids (role library): ${roleIds.join(', ')}`,
     'Reply with one JSON object only.',
   ].join('\n')
+}
+
+/**
+ * The detected industry, surfaced explicitly so the narrative speaks the
+ * industry's language instead of defaulting to a generic services firm.
+ */
+function industryLines(input: BlueprintInput): string[] {
+  const industry = detectIndustry({ domain: input.domain, findings: input.findingSet.findings })
+  if (!industry) return []
+  return [
+    `DETECTED INDUSTRY: ${industry.label}. ${industry.hint}`,
+    'Every section must read as if written for this industry, not for a generic services firm.',
+  ]
 }
 
 function toRoadmap(core: BlueprintCore): RoadmapPhase[] {
@@ -230,7 +261,9 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
   }
 
   /* ---- 3. Brain preview ------------------------------------------------- */
-  await new Promise((resolve) => setTimeout(resolve, 8_000))
+  // A short pause lets the shared Groq window drain; other providers need none.
+  const brainPaceMs = LLM_PROVIDER === 'groq' ? 4_000 : 0
+  if (brainPaceMs) await new Promise((resolve) => setTimeout(resolve, brainPaceMs))
 
   const brainContext: BrainContext = {
     runId: input.runId,
@@ -413,50 +446,48 @@ function fallbackTeam(
     specialist('quality-reviewer', 'Quality Reviewer', `Check drafted work against ${input.domain}'s standards before a person sees it.`, second),
   ].filter((agent) => agent.evidence_refs.length > 0)
 
-  const nodes = agents
-    .map((agent) => `  ${agent.id}["${agent.name.replace(/"/g, '')}"]`)
-    .join('\n')
+  const departments = [
+    {
+      name: 'leadership' as const,
+      focus: 'Owns what gets automated next, the review gates, and anything that leaves the company.',
+      agents: ['orchestrator'],
+    },
+    {
+      name: 'operations' as const,
+      focus: 'Runs the day-to-day workflows the first agents take on.',
+      agents: [],
+    },
+    {
+      name: 'agent_workforce' as const,
+      focus: 'Houses the agents themselves: their jobs, limits and weekly review.',
+      agents: agents.filter((agent) => agent.id !== 'orchestrator').map((agent) => agent.id),
+    },
+  ]
+  const toolRecommendations = [
+    {
+      category: 'Knowledge base',
+      why: 'Where the Company Brain collections live so every agent reads the same facts.',
+      examples: ['Notion', 'GitHub', 'Google Docs'],
+    },
+    {
+      category: 'Task and queue tracking',
+      why: 'Gives the lead agent a work queue and the owner a place to see it.',
+      examples: ['ClickUp', 'Asana', 'Linear'],
+    },
+    {
+      category: 'Team chat',
+      why: 'Where review gates and escalations reach the accountable human.',
+      examples: ['Slack', 'Microsoft Teams'],
+    },
+  ]
+  const mermaidTeam = { agents, departments, team_map_mermaid: '' }
 
   return {
     team: {
       agents,
-      departments: [
-        {
-          name: 'leadership',
-          focus: 'Owns what gets automated next, the review gates, and anything that leaves the company.',
-          agents: ['orchestrator'],
-        },
-        {
-          name: 'operations',
-          focus: 'Runs the day-to-day workflows the first agents take on.',
-          agents: [],
-        },
-        {
-          name: 'agent_workforce',
-          focus: 'Houses the agents themselves: their jobs, limits and weekly review.',
-          agents: agents.filter((agent) => agent.id !== 'orchestrator').map((agent) => agent.id),
-        },
-      ],
-      tool_recommendations: [
-        {
-          category: 'Knowledge base',
-          why: 'Where the Company Brain collections live so every agent reads the same facts.',
-          examples: ['Notion', 'GitHub', 'Google Docs'],
-        },
-        {
-          category: 'Task and queue tracking',
-          why: 'Gives the lead agent a work queue and the owner a place to see it.',
-          examples: ['ClickUp', 'Asana', 'Linear'],
-        },
-        {
-          category: 'Team chat',
-          why: 'Where review gates and escalations reach the accountable human.',
-          examples: ['Slack', 'Microsoft Teams'],
-        },
-      ],
-      team_map_mermaid: `graph TD\n${nodes}\n  human["Human owner"]\n${agents
-        .map((agent) => `  ${agent.id} --> human`)
-        .join('\n')}`,
+      departments,
+      tool_recommendations: toolRecommendations,
+      team_map_mermaid: buildTeamMermaid(mermaidTeam),
       shared_brain_access_rules: [
         'Every agent may read the services and processes collections.',
         'Only the lead agent writes to the work queue; a human approves every change to a stored fact.',
