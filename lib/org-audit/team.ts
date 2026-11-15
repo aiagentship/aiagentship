@@ -270,8 +270,10 @@ export async function runTeamDesign(ctx: TeamContext): Promise<TeamResult | null
     tool_recommendations: (team.tool_recommendations ?? []).slice(0, 5),
     team_map_mermaid: buildTeamMermaid(team),
     shared_brain_access_rules: team.shared_brain_access_rules,
-    escalation_path: team.escalation_path,
-    review_cadence: team.review_cadence,
+    escalation_path:
+      team.escalation_path.trim() ||
+      'Any output that leaves the company, or any figure a client would see, goes back to the accountable human before it is sent.',
+    review_cadence: team.review_cadence.trim() || 'A short weekly review of agent output, plus a live check on anything client-facing.',
     build_order: team.build_order,
     top_three: team.top_three,
   }
@@ -294,6 +296,7 @@ function normaliseAgent(agent: DesignedAgent): DesignedAgent {
     tools_and_integrations: agent.tools_and_integrations.slice(0, 8),
     skills: (agent.skills ?? []).slice(0, 5),
     recommended_tools: (agent.recommended_tools ?? []).slice(0, 4),
+    human_review_gate: agent.human_review_gate.trim() || 'A human reviews the output before it is used or sent.',
     handoffs: agent.handoffs.slice(0, 12),
     risks_and_guardrails: agent.risks_and_guardrails.slice(0, 6),
     dependencies: agent.dependencies.slice(0, 8),

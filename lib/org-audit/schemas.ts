@@ -180,18 +180,20 @@ export const AutomationRecipeSchema = z.object({
   connectors: z.array(z.string().trim().min(2).max(80)).min(1).max(6),
   /** What a human still reviews before anything ships. */
   human_review: z.string().trim().min(3).max(240),
-  /** Realistic weekly hours saved, as an estimate. */
-  estimated_hours_saved_per_week: z.string().trim().min(2).max(80),
+  /** Realistic weekly hours saved, as an estimate. An empty string is repaired in code. */
+  estimated_hours_saved_per_week: z.string().trim().max(80).default(''),
 })
 
 export const BlueprintCoreSchema = z.object({
   /** 7-9 plain-language sentences. */
   executive_summary: z.string().trim().min(80).max(2000),
   workflow_map: z.array(WorkflowMapEntrySchema).min(1).max(LIMITS.maxTracked ?? 12),
-  brain_map: z.array(BrainCollectionSchema).min(4).max(7),
-  roadmap: z.array(RoadmapPhaseSchema).length(3),
-  risks_and_guardrails: z.array(z.string().trim().min(5).max(300)).min(2).max(8),
-  what_we_need_from_you: z.array(z.string().trim().min(5).max(300)).min(2).max(7),
+  // The prompt asks for exactly the seven collections and three roadmap phases;
+  // a short delivery is repaired in code rather than discarding the whole call.
+  brain_map: z.array(BrainCollectionSchema).min(1).max(7),
+  roadmap: z.array(RoadmapPhaseSchema).min(1).max(4),
+  risks_and_guardrails: z.array(z.string().trim().min(5).max(300)).min(1).max(8),
+  what_we_need_from_you: z.array(z.string().trim().min(5).max(300)).min(1).max(7),
   next_step: z.string().trim().min(10).max(400),
   /** 3-6 concrete automation recipes the firm can build, each with trigger, steps, connectors and review gate. */
   automation_recipes: z.array(AutomationRecipeSchema).min(2).max(6).default([]),
@@ -229,7 +231,8 @@ export const DesignedAgentSchema = z.object({
     .min(1)
     .max(4),
   autonomy_level: z.enum(['suggests', 'drafts', 'acts_with_approval']),
-  human_review_gate: z.string().trim().min(5).max(300),
+  /** An empty gate is repaired in code with the standard review line. */
+  human_review_gate: z.string().trim().max(300).default(''),
   handoffs: z
     .array(
       z.object({
@@ -254,13 +257,14 @@ export const TeamDesignSchema = z.object({
     .min(LIMITS.minAgents)
     .max(LIMITS.maxAgents),
   /** The departments that apply to this company; agents stem from them. */
-  departments: z.array(DepartmentSchema).min(2).max(12),
+  departments: z.array(DepartmentSchema).min(1).max(12),
   /** Suggested tool categories for the organization as a whole. */
-  tool_recommendations: z.array(ToolRecommendationSchema).min(2).max(5),
-  team_map_mermaid: z.string().trim().min(20).max(4000),
-  shared_brain_access_rules: z.array(z.string().trim().min(3).max(300)).min(2).max(8),
-  escalation_path: z.string().trim().min(10).max(600),
-  review_cadence: z.string().trim().min(5).max(300),
+  tool_recommendations: z.array(ToolRecommendationSchema).min(1).max(5),
+  /** The model's own diagram attempt; ignored, the diagram is rebuilt in code. */
+  team_map_mermaid: z.string().trim().max(4000).default(''),
+  shared_brain_access_rules: z.array(z.string().trim().min(3).max(300)).min(1).max(8),
+  escalation_path: z.string().trim().max(600).default(''),
+  review_cadence: z.string().trim().max(300).default(''),
   build_order: z
     .array(z.object({ agent_id: z.string().trim().min(2).max(80), minimum_brain: z.string().trim().min(3).max(300) }))
     .min(1)

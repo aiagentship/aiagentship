@@ -293,7 +293,10 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
     risksAndGuardrails: core.risks_and_guardrails,
     whatWeNeedFromYou: core.what_we_need_from_you,
     nextStep: { text: core.next_step, bookingUrl },
-    automationRecipes: core.automation_recipes ?? [],
+    automationRecipes: (core.automation_recipes ?? []).map((recipe) => ({
+      ...recipe,
+      estimated_hours_saved_per_week: recipe.estimated_hours_saved_per_week.trim() || 'Needs estimating with the team',
+    })),
     model: modelsUsed.find((entry) => entry.tier === 'blueprint')?.model,
     costUsd: Math.round(modelsUsed.reduce((sum, entry) => sum + entry.costUsd, 0) * 1e6) / 1e6,
     ...(partial ? { partial: true } : {}),
