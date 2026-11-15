@@ -5,6 +5,7 @@
 import { NextResponse } from 'next/server'
 import { clientIp, looksLikeBot, parseCreateInput, readJson } from '@/lib/org-audit/request'
 import { createRun, newRunId, orgRateLimit } from '@/lib/org-audit/store'
+import { pushLeadToAttio } from '@/lib/attio'
 
 export const runtime = 'nodejs'
 export const maxDuration = 30
@@ -43,6 +44,13 @@ export async function POST(request: Request) {
     primary_bottleneck: input.primary_bottleneck,
     tool_stack: input.tool_stack,
   })
+
+  // Push lead to Attio CRM (fire-and-forget; never blocks the response).
+  void pushLeadToAttio({
+    domain: input.domain,
+    email: input.email,
+    companyName: run.domain,
+  }).catch(() => {})
 
   return NextResponse.json({ runId: run.id, domain: run.domain })
 }

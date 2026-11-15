@@ -92,18 +92,51 @@ export async function runResearchStage(
   }
 
   if (!findingSet) {
+    // Build a minimal findingSet from whatever we did manage to read, so the
+    // blueprint still has industry context instead of a blank slate.
+    const pageTitles = research.pages
+      .map((p) => p.title || p.url)
+      .filter(Boolean)
+      .slice(0, 8)
+    const pageSnippets = research.pages
+      .map((p) => (p.text || '').slice(0, 200).trim())
+      .filter(Boolean)
+      .slice(0, 4)
     findingSet = {
       domain: research.domain,
-      summary: `We were not able to read enough of ${run.domain} to summarise it. Your answers will carry the blueprint.`,
-      findings: [],
+      summary:
+        research.pages.length > 0
+          ? `${run.domain} is a business whose public site we could only partially read (${research.pages.length} pages). ` +
+            `Page titles seen: ${pageTitles.join(', ') || 'none'}. ` +
+            `Your answers below will carry most of the blueprint.`
+          : `We were not able to read ${run.domain} directly, so your answers will carry the blueprint. ` +
+            `If the site is reachable, try again in a few minutes.`,
+      findings: research.pages.length
+        ? [
+            {
+              id: 'f-homepage',
+              group: 'company' as const,
+              label: 'Company',
+              value: pageSnippets[0] || run.domain,
+              editable: true,
+              evidence: {
+                value: pageSnippets[0] || run.domain,
+                source_url: research.pages[0]?.url || `https://${run.domain}`,
+                source_type: 'website' as const,
+                confidence: 'low' as const,
+                label: 'Company',
+              },
+            },
+          ]
+        : [],
     }
   }
 
-  await saveEvidence(runId, { research, findings: findingSet })
-  await updateRun(runId, { research, findings: findingSet })
+  await saveEvidence(runId, { research, findings: findingSet! })
+  await updateRun(runId, { research, findings: findingSet! })
   if (warnings.length) await addRunWarning(runId, warnings[0])
 
-  return { research, findingSet, warnings }
+  return { research, findingSet: findingSet!, warnings }
 }
 
 /* ------------------------------------------------------------------ */

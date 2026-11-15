@@ -185,8 +185,8 @@ export const AutomationRecipeSchema = z.object({
 })
 
 export const BlueprintCoreSchema = z.object({
-  /** 5-7 plain-language sentences. */
-  executive_summary: z.string().trim().min(80).max(1600),
+  /** 7-9 plain-language sentences. */
+  executive_summary: z.string().trim().min(80).max(2000),
   workflow_map: z.array(WorkflowMapEntrySchema).min(1).max(LIMITS.maxTracked ?? 12),
   brain_map: z.array(BrainCollectionSchema).min(4).max(7),
   roadmap: z.array(RoadmapPhaseSchema).length(3),

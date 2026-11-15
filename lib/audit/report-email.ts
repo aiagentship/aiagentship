@@ -121,6 +121,10 @@ export function buildAuditReportEmail(input: {
               <a href="${absoluteUrl('/audit')}" style="color:#52525b;">aiagentship.com/audit</a>. Reply to this email with questions, or ask us to delete your audit data at any time.
               We do not guarantee AI citations, rankings, traffic, leads, or purchases, we build sites that are easy for humans to buy from and machines to understand.
             </p>
+            <p style="margin:8px 0 0 0;font-size:12px;color:#a1a1aa;line-height:1.6;">
+              AI Agentship &middot; aiagentship.com<br />
+              To unsubscribe from future emails, reply with &quot;unsubscribe&quot; or email hello@aiagentship.com.
+            </p>
           </td></tr>
         </table>
       </td></tr>

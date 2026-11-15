@@ -185,7 +185,7 @@ function RunFlow() {
           </ul>
 
           <p className="mt-6 text-[12.5px] leading-relaxed text-text-dim">
-            This usually takes under 90 seconds. We only read public pages, and we never fetch logins, admin
+            This usually takes under 3 minutes. We only read public pages, and we never fetch logins, admin
             areas or social profiles.
           </p>
         </div>
@@ -210,6 +210,11 @@ function RunFlow() {
         <div className="mx-auto max-w-3xl">
           <span className="section-eyebrow">Step 2 of 3</span>
           <h1 className="mt-3">What we found about {payload?.domain}</h1>
+
+          <div className="mt-4 rounded-lg border border-brand/20 bg-brand/5 p-3 text-[13.5px] text-foreground">
+            Review the findings below and edit anything that looks off. Your answers in the next step will
+            carry the blueprint, so accuracy here matters.
+          </div>
 
           {payload?.summary && (
             <p className="mt-4 text-[15.5px] leading-relaxed text-muted-foreground">{payload.summary}</p>

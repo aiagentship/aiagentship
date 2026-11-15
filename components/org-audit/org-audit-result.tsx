@@ -623,8 +623,9 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           <h2 className="section-head !mb-4">Tools your organization can use</h2>
           <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
             Suggested by category for the departments and agents above. Prefer what you already pay for;
-            nothing here is required to start. Connectors like Zapier, n8n, Make, Merge or Composio
-            let your agents reach 2000+ tools without custom code.
+            nothing here is required to start. Your agents can connect to these tools directly, and an
+            integration layer (Zapier, n8n, Make, Merge or Composio) lets them reach 2000+ connectors
+            without custom code.
           </p>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {toolRecommendations.map((entry) => (

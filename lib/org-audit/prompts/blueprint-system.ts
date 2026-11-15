@@ -38,7 +38,7 @@ TONE — non-negotiable
 SECTION REQUIREMENTS
 1. executive_summary — 5 to 7 sentences. What the company does, what its knowledge
    situation looks like, what an agent workforce would take on first, and what the
-   first realistic step is. No restating the scores as numbers.
+   first realistic step is. Weave in the visitor's own answers (team size, bottleneck, tool stack) where they sharpen the picture. No restating the scores as numbers.
 2. workflow_map — one entry per workflow you were given, in the order given. Copy the
    "classification" value exactly as provided; do not reclassify. Choose a
    recommended_agent that is one of the role library ids you were given, and give a

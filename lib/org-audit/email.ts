@@ -129,6 +129,12 @@ export function buildVisitorEmail(input: VisitorEmailInput): { subject: string; 
 <p>If you would rather have it built for you, <a href="${escapeHtml(input.bookingUrl)}">book a call</a> and we will walk through the AI-Native Org Foundation Build.</p>
 <p>This audit is guidance based on public information and your answers. It does not guarantee outcomes.</p>
 <p>Want it deleted? Reply to this email and we will remove your run.</p>
+<hr style="border:none;border-top:1px solid #e5e5e5;margin:24px 0" />
+<p style="font-size:12px;color:#666">
+  AI Agentship &middot; aiagentship.com &middot; Building AI-native organizations for B2B service firms.<br />
+  You are receiving this because you requested an AI-Native Org Audit. To unsubscribe from future emails,
+  <a href="mailto:hello@aiagentship.com?subject=Unsubscribe" style="color:#666">click here</a>.
+</p>
 `.trim()
 
   return { subject, body }
