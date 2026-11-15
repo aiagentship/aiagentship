@@ -428,6 +428,7 @@ export const PUBLIC_PAGES = [
   { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
   { path: '/audit', title: `Free Agent-Ready Website Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
   { path: '/agent-skills', title: `Free Agent Skill Generator | ${BRAND.name}`, description: 'Describe an agent you want and get a complete, copy-paste-ready SKILL.md for Claude Code, OpenCode, Cursor and similar harnesses. Free, no sign-up.' },
+  { path: '/token-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days, with optional monthly support after delivery.' },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
