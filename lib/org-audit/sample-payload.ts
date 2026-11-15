@@ -542,4 +542,21 @@ export const SAMPLE_PAYLOAD: ResultPayload = {
     bookingUrl: BOOKING_URL,
     orgBuildUrl: ORG_BUILD_URL,
   },
+  visitorAnswers: [
+    { key: 'team_size', value: '16-30' },
+    { key: 'department_focus', value: 'research,sales,operations' },
+    { key: 'agent_autonomy', value: 'drafts' },
+    { key: 'oversight_owner', value: 'founder' },
+  ],
+  automationRecipes: [
+    {
+      name: 'Proposal draft from brief',
+      targets: 'Slow proposal turnaround',
+      trigger: 'New qualified lead or RFP received',
+      steps: ['Pull past similar proposals from the brain', 'Draft a proposal using the firm template', 'Route to a human for pricing and final review'],
+      connectors: ['Zapier', 'Google Docs', 'CRM'],
+      human_review: 'A human checks pricing, scope and tone before anything is sent.',
+      estimated_hours_saved_per_week: '3-6 hours',
+    },
+  ],
 }

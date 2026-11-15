@@ -260,6 +260,7 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
     risksAndGuardrails: core.risks_and_guardrails,
     whatWeNeedFromYou: core.what_we_need_from_you,
     nextStep: { text: core.next_step, bookingUrl },
+    automationRecipes: core.automation_recipes ?? [],
     model: modelsUsed.find((entry) => entry.tier === 'blueprint')?.model,
     costUsd: Math.round(modelsUsed.reduce((sum, entry) => sum + entry.costUsd, 0) * 1e6) / 1e6,
     ...(partial ? { partial: true } : {}),
@@ -326,6 +327,17 @@ function fallbackCore(
       'One written process for each workflow you want an agent to take on.',
     ],
     next_step: 'Book a call and we will walk through building this as an AI-Native Org Build.',
+    automation_recipes: [
+      {
+        name: 'Proposal draft from brief',
+        targets: 'Slow proposal turnaround',
+        trigger: 'New qualified lead or RFP received',
+        steps: ['Pull past similar proposals from the brain', 'Draft a proposal using the firm template', 'Route to a human for pricing and final review'],
+        connectors: ['Zapier', 'Google Docs', 'CRM'],
+        human_review: 'A human checks pricing, scope and tone before anything is sent.',
+        estimated_hours_saved_per_week: '3-6 hours',
+      },
+    ],
   }
 }
 

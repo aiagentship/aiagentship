@@ -38,6 +38,18 @@ type Department = { name: string; focus: string; agents: string[] }
 
 type ToolRecommendation = { category: string; why: string; examples: string[] }
 
+type AutomationRecipe = {
+  name: string
+  targets: string
+  trigger: string
+  steps: string[]
+  connectors: string[]
+  human_review: string
+  estimated_hours_saved_per_week: string
+}
+
+type VisitorAnswer = { key: string; value: string }
+
 type DesignedAgent = {
   id: string
   name: string
@@ -260,6 +272,24 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           </div>
         </div>
       </section>
+
+      {/* --------------------------------------------------- visitor answers */}
+      {(payload.visitorAnswers as VisitorAnswer[] | undefined)?.length ? (
+        <section className="mt-6 glass-panel p-6">
+          <h2 className="text-[17px] font-semibold">What you told us</h2>
+          <p className="mt-2 text-[13px] text-text-dim">
+            Your questionnaire answers shaped the team, the roadmap and the automations below.
+          </p>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+            {(payload.visitorAnswers as VisitorAnswer[]).map((answer) => (
+              <div key={answer.key} className="rounded-lg border border-border/60 bg-surface/40 p-3">
+                <dt className="text-[12px] font-mono uppercase tracking-wide text-text-dim">{answer.key.replace(/_/g, ' ')}</dt>
+                <dd className="mt-1 text-[14px] text-foreground">{answer.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
 
       {/* --------------------------------------------------- exec summary */}
       <section className="mt-6 glass-panel p-6">
@@ -593,7 +623,8 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           <h2 className="section-head !mb-4">Tools your organization can use</h2>
           <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
             Suggested by category for the departments and agents above. Prefer what you already pay for;
-            nothing here is required to start.
+            nothing here is required to start. Connectors like Zapier, n8n, Make, Merge or Composio
+            let your agents reach 2000+ tools without custom code.
           </p>
           <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {toolRecommendations.map((entry) => (
@@ -612,6 +643,55 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           </div>
         </section>
       )}
+
+      {/* --------------------------------------------------- automation recipes */}
+      {(payload.automationRecipes as AutomationRecipe[] | undefined)?.length ? (
+        <section className="mt-10">
+          <h2 className="section-head !mb-4">Automation recipes you can build</h2>
+          <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
+            Concrete automations mapped to your workflows. Each one names the trigger, the steps,
+            the connectors (Zapier, n8n, Make, Merge, Composio or a vendor API) and what a human
+            still reviews before anything ships.
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            {(payload.automationRecipes as AutomationRecipe[]).map((recipe, i) => (
+              <div key={i} className="glass-panel p-5">
+                <h3 className="text-[15px] font-semibold">{recipe.name}</h3>
+                <p className="mt-1 text-[12px] text-text-dim">{recipe.targets}</p>
+                <div className="mt-3">
+                  <p className="text-[12px] font-mono uppercase tracking-wide text-text-dim">Trigger</p>
+                  <p className="mt-1 text-[13.5px] text-foreground">{recipe.trigger}</p>
+                </div>
+                <div className="mt-3">
+                  <p className="text-[12px] font-mono uppercase tracking-wide text-text-dim">Steps</p>
+                  <ol className="mt-1 list-decimal pl-5 text-[13.5px] leading-relaxed text-muted-foreground">
+                    {recipe.steps.map((step, j) => (
+                      <li key={j}>{step}</li>
+                    ))}
+                  </ol>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 text-[12px]">
+                  {recipe.connectors.map((c) => (
+                    <span key={c} className="rounded-full border border-brand/40 bg-brand/5 px-2.5 py-0.5 text-brand">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
+                  <div>
+                    <p className="font-mono uppercase tracking-wide text-text-dim">Human review</p>
+                    <p className="mt-1 text-muted-foreground">{recipe.human_review}</p>
+                  </div>
+                  <div>
+                    <p className="font-mono uppercase tracking-wide text-text-dim">Hours saved / week</p>
+                    <p className="mt-1 text-muted-foreground">{recipe.estimated_hours_saved_per_week}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* --------------------------------------------------- roadmap */}
       <section className="mt-10">

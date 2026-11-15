@@ -336,6 +336,16 @@ export type Blueprint = {
   risksAndGuardrails: string[]
   whatWeNeedFromYou: string[]
   nextStep: { text: string; bookingUrl: string }
+  /** Concrete automation recipes the firm can build. */
+  automationRecipes: {
+    name: string
+    targets: string
+    trigger: string
+    steps: string[]
+    connectors: string[]
+    human_review: string
+    estimated_hours_saved_per_week: string
+  }[]
   /** Model that served the blueprint call, for the operator report. */
   model?: string
   costUsd?: number

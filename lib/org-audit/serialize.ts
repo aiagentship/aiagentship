@@ -1,7 +1,7 @@
 // Shared serializer for the results payload, used by both the API route and
 // the server-rendered results page so the two can never drift.
 
-import { getResult, getRun } from './store.ts'
+import { getResult, getRun, getAnswers } from './store.ts'
 import { absoluteUrl } from '../offer.ts'
 
 export type ResultPayload = {
@@ -23,6 +23,8 @@ export type ResultPayload = {
   team: unknown
   brainPreview: unknown[]
   upgrade: { kitUrl: string; bookingUrl: string; orgBuildUrl: string }
+  visitorAnswers: { key: string; value: string }[]
+  automationRecipes: unknown[]
 }
 
 /** Build the public payload for a result id, or null when it does not exist. */
@@ -31,6 +33,7 @@ export async function resultPayload(id: string): Promise<ResultPayload | null> {
   if (!row) return null
   const run = await getRun(row.runId)
   const blueprint = row.blueprint
+  const answerRow = await getAnswers(row.runId)
   const confirmed = Boolean(row.confirmedAt)
 
   return {
@@ -60,6 +63,10 @@ export async function resultPayload(id: string): Promise<ResultPayload | null> {
           sources: [],
           confidence: card.confidence,
         })),
+    visitorAnswers: (answerRow?.answers ?? [])
+      .filter((a: any) => !a.skipped && a.value)
+      .map((a: any) => ({ key: a.key, value: String(a.value) })),
+    automationRecipes: (blueprint as any).automationRecipes ?? [],
     upgrade: {
       kitUrl: process.env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit/',
       bookingUrl: process.env.BOOKING_URL?.trim() || 'https://calendly.com/chat-aiagentship/30min',

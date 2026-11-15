@@ -167,6 +167,23 @@ export const RoadmapPhaseSchema = z.object({
   brain_needed: z.array(z.string().trim().min(2).max(160)).max(8),
 })
 
+export const AutomationRecipeSchema = z.object({
+  /** Short name for the recipe, e.g. "Proposal draft from brief". */
+  name: z.string().trim().min(3).max(120),
+  /** Which workflow or agent this automates. */
+  targets: z.string().trim().min(3).max(200),
+  /** The trigger that starts it. */
+  trigger: z.string().trim().min(3).max(240),
+  /** Steps the automation performs, in order. */
+  steps: z.array(z.string().trim().min(3).max(300)).min(2).max(8),
+  /** Tools/connectors used (Zapier, n8n, Make, Merge, Composio, native APIs). */
+  connectors: z.array(z.string().trim().min(2).max(80)).min(1).max(6),
+  /** What a human still reviews before anything ships. */
+  human_review: z.string().trim().min(3).max(240),
+  /** Realistic weekly hours saved, as an estimate. */
+  estimated_hours_saved_per_week: z.string().trim().min(2).max(80),
+})
+
 export const BlueprintCoreSchema = z.object({
   /** 5-7 plain-language sentences. */
   executive_summary: z.string().trim().min(80).max(1600),
@@ -176,6 +193,8 @@ export const BlueprintCoreSchema = z.object({
   risks_and_guardrails: z.array(z.string().trim().min(5).max(300)).min(2).max(8),
   what_we_need_from_you: z.array(z.string().trim().min(5).max(300)).min(2).max(7),
   next_step: z.string().trim().min(10).max(400),
+  /** 3-6 concrete automation recipes the firm can build, each with trigger, steps, connectors and review gate. */
+  automation_recipes: z.array(AutomationRecipeSchema).min(2).max(6).default([]),
 })
 export type BlueprintCore = z.infer<typeof BlueprintCoreSchema>
 
