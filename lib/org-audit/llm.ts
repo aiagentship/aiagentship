@@ -72,6 +72,7 @@ export type GenerateResult<T> = {
   usedFallback: boolean
 }
 
+// header doc update
 export class GenerationError extends Error {
   readonly code: string
   constructor(message: string, code: string) {
@@ -97,6 +98,40 @@ type ChatResponse = {
   error?: { message?: string }
 }
 
+/**
+ * Load balancing across Groq accounts.
+ *
+ * Groq bills each API key (account) its own daily token pool (TPD) and its own
+ * per-minute (TPM) window, so spreading calls across accounts both delays
+ * exhaustion and reduces the burst pressure that trips 429s. The balancer:
+ *   - round-robins the starting account for every call (module-level pointer),
+ *   - skips accounts that are in a cooldown after a daily-pool exhaustion,
+ *   - rotates to the next account immediately on a daily-limit 429 (instead of
+ *     waiting out a window that will not refill during the run),
+ *   - falls back to retrying the cooled accounts if every account is cooling.
+ * Account keys live in env only (GROQ_API_KEY, GROQ_API_KEY_2, ...) and are
+ * never logged — only account *indices* appear in logs.
+ */
+let groqRrIndex = 0
+const groqCooldown = new Map<number, number>()
+const GROQ_COOLDOWN_DEFAULT_MS = 5 * 60_000
+const GROQ_COOLDOWN_MAX_MS = 24 * 60 * 60_000
+
+function cooldownFromMessage(message: string): number {
+  const match = /try again in (?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?/i.exec(message)
+  if (!match || (!match[1] && !match[2])) return GROQ_COOLDOWN_DEFAULT_MS
+  const minutes = match[1] ? Number(match[1]) : 0
+  const seconds = match[2] ? Number(match[2]) : 0
+  const ms = minutes * 60_000 + seconds * 1_000
+  if (!Number.isFinite(ms) || ms <= 0) return GROQ_COOLDOWN_DEFAULT_MS
+  return Math.min(GROQ_COOLDOWN_MAX_MS, Math.max(60_000, ms))
+}
+
+export function __resetGroqBalancerForTests(): void {
+  groqRrIndex = 0
+  groqCooldown.clear()
+}
+
 async function callModel(
   slug: string,
   messages: ChatMessage[],
@@ -109,10 +144,9 @@ async function callModel(
   completionTokens: number
 }> {
   const { provider, model } = resolveModel(slug)
-  // Groq accounts are stacked: when one account's daily token pool (TPD) is
-  // exhausted the same model is retried on the next account before the
-  // caller escalates to a weaker model. Keys live in env only (GROQ_API_KEY,
-  // GROQ_API_KEY_2, ...) and are never logged.
+  // Groq accounts are pooled: spreading calls across them balances load so no
+  // single account exhausts first. Keys live in env only (GROQ_API_KEY,
+  // GROQ_API_KEY_2, ...) and are never logged — only their indices appear.
   const keys: string[] =
     provider === 'groq'
       ? [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2, process.env.GROQ_API_KEY_3].filter(
@@ -219,19 +253,34 @@ async function callModel(
     )
   }
 
-  for (let keyIndex = 0; keyIndex < keys.length; keyIndex += 1) {
+  // Load-balanced account order: round-robin the starting account so demand
+  // spreads evenly, skip accounts still in a daily-pool cooldown, and fall
+  // back to retrying cooled accounts if every one of them is cooling.
+  const now = Date.now()
+  const baseOrder = Array.from({ length: keys.length }, (_, i) => (groqRrIndex + i) % keys.length)
+  const freshOrder = baseOrder.filter((index) => (groqCooldown.get(index) ?? 0) <= now)
+  const tryOrder = freshOrder.length ? freshOrder : baseOrder
+
+  for (const keyIndex of tryOrder) {
     try {
-      return await runAttempts(keys[keyIndex])
+      const result = await runAttempts(keys[keyIndex])
+      // Advance the round-robin pointer on success so the next call starts
+      // on the following account. (On failure we leave it untouched so the
+      // cooled account is retried later, not abandoned forever.)
+      if (provider === 'groq') groqRrIndex = (keyIndex + 1) % keys.length
+      return result
     } catch (error) {
-      // A daily pool belongs to the account, not the model: retrying the
-      // same model on the next account can still succeed. Anything else
-      // escalates straight to the next model in the chain.
+      // A daily pool belongs to the account, not the model: cool that
+      // account down and try the next one instead of escalating models.
       if (
         error instanceof GenerationError
         && error.code === 'daily_limit'
-        && keyIndex < keys.length - 1
       ) {
-        console.error('[org-audit] daily pool exhausted on this Groq account; rotating accounts')
+        groqCooldown.set(keyIndex, now + cooldownFromMessage(error.message))
+        console.error(
+          `[org-audit] Groq account #${keyIndex + 1} daily pool exhausted; `
+            + `cooling down and load-balancing to the next account`,
+        )
         continue
       }
       throw error

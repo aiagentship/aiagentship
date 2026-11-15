@@ -16,7 +16,7 @@ process.env.GROQ_API_KEY = 'test-key'
 delete process.env.GROQ_API_KEY_2
 delete process.env.GROQ_API_KEY_3
 
-const { generate, resetRunBudget, GenerationError } = await import('../lib/org-audit/llm.ts')
+const { generate, resetRunBudget, GenerationError, __resetGroqBalancerForTests } = await import('../lib/org-audit/llm.ts')
 const { MODEL_CHAIN } = await import('../lib/org-audit/config.ts')
 
 const TinySchema = z.object({ ok: z.boolean() })
@@ -46,6 +46,7 @@ const okBody = (model) => ({
 })
 
 test('a daily token pool 429 fails fast and the next chain model serves the call', async () => {
+  __resetGroqBalancerForTests()
   resetRunBudget('test-tpd')
   const calls = stubFetch([
     {
@@ -80,6 +81,7 @@ test('a daily token pool 429 fails fast and the next chain model serves the call
 })
 
 test('a daily pool exhaustion rotates to the next Groq account before changing model', async () => {
+  __resetGroqBalancerForTests()
   resetRunBudget('test-rotate')
   process.env.GROQ_API_KEY_2 = 'test-key-2'
   const seen = []
@@ -120,6 +122,98 @@ test('a daily pool exhaustion rotates to the next Groq account before changing m
   assert.ok(seen[0].auth.includes('test-key'), 'first request uses the primary account')
   assert.ok(seen[1].auth.includes('test-key-2'), 'second request uses the alternate account')
   delete process.env.GROQ_API_KEY_2
+})
+
+test('three accounts round-robin so demand spreads instead of exhausting one first', async () => {
+  __resetGroqBalancerForTests()
+  resetRunBudget('test-rr')
+  process.env.GROQ_API_KEY_2 = 'test-key-2'
+  process.env.GROQ_API_KEY_3 = 'test-key-3'
+  const authors = []
+  globalThis.fetch = async (_url, init) => {
+    const auth = init.headers.Authorization
+    authors.push(auth)
+    const model = JSON.parse(init.body).model
+    return new Response(JSON.stringify(okBody(model)), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+
+  for (let i = 0; i < 3; i += 1) {
+    await generate({
+      tier: 'blueprint',
+      system: 'sys',
+      user: 'usr',
+      schema: TinySchema,
+      runId: `test-rr-${i}`,
+    })
+    resetRunBudget(`test-rr-${i}`)
+  }
+
+  const unique = new Set(authors)
+  assert.equal(unique.size, 3, `expected all three accounts used, saw: ${[...unique].join(' | ')}`)
+  assert.ok(authors[0].includes('test-key'), 'first call starts on account 1')
+  assert.ok(authors[1].includes('test-key-2'), 'second call moves to account 2')
+  assert.ok(authors[2].includes('test-key-3'), 'third call moves to account 3')
+
+  delete process.env.GROQ_API_KEY_2
+  delete process.env.GROQ_API_KEY_3
+})
+
+test('a cooled account is skipped until its cooldown elapses', async () => {
+  __resetGroqBalancerForTests()
+  resetRunBudget('test-cool')
+  process.env.GROQ_API_KEY_2 = 'test-key-2'
+  process.env.GROQ_API_KEY_3 = 'test-key-3'
+  const authors = []
+  globalThis.fetch = async (_url, init) => {
+    const auth = init.headers.Authorization
+    const model = JSON.parse(init.body).model
+    authors.push(auth)
+    if (auth.includes('test-key') && authors.length === 1) {
+      return new Response(
+        JSON.stringify({
+          error: {
+            message:
+              'Rate limit reached for model `openai/gpt-oss-120b` on tokens per day (TPD): Limit 200000, Used 200000. Please try again in 32m',
+          },
+        }),
+        { status: 429, headers: { 'Content-Type': 'application/json' } },
+      )
+    }
+    return new Response(JSON.stringify(okBody(model)), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+
+  // First call: account 1 is exhausted -> rotates to account 2, account 1 cools.
+  await generate({
+    tier: 'blueprint',
+    system: 'sys',
+    user: 'usr',
+    schema: TinySchema,
+    runId: 'test-cool',
+  })
+  resetRunBudget('test-cool')
+
+  // Second call: account 1 is still cooling, so it must not be the first pick.
+  await generate({
+    tier: 'blueprint',
+    system: 'sys',
+    user: 'usr',
+    schema: TinySchema,
+    runId: 'test-cool-2',
+  })
+
+  // The last request belongs to the second call and must not come from the
+  // cooled account 1.
+  const last = authors[authors.length - 1]
+  assert.ok(!last.endsWith('test-key'), 'cooled account 1 is skipped on the next call')
+
+  delete process.env.GROQ_API_KEY_2
+  delete process.env.GROQ_API_KEY_3
 })
 
 test('an output reservation above the model OTPM limit is shrunk and retried on the same model', async () => {
