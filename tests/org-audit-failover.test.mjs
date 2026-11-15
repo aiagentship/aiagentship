@@ -76,6 +76,52 @@ test('a daily token pool 429 fails fast and the next chain model serves the call
   assert.notEqual(calls[0].model, calls[1].model)
 })
 
+test('an output reservation above the model OTPM limit is shrunk and retried on the same model', async () => {
+  resetRunBudget('test-otpm')
+  let requested = 0
+  let sawShrunkRequest = false
+  const calls = []
+  globalThis.fetch = async (_url, init) => {
+    const payload = JSON.parse(init.body)
+    calls.push(payload.model)
+    if (calls.length === 1) {
+      requested = payload.max_completion_tokens
+      return new Response(
+        JSON.stringify({
+          error: {
+            message:
+              'Rate limit reached for model `qwen/qwen3.8-27b` on output tokens per minute (OTPM): Limit 1000, Requested 2000. reduce max_tokens',
+          },
+        }),
+        { status: 429, headers: { 'Content-Type': 'application/json' } },
+      )
+    }
+    sawShrunkRequest = payload.max_completion_tokens < requested
+    return new Response(JSON.stringify(okBody('qwen/qwen3.8-27b')), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+
+  const startedAt = Date.now()
+  const result = await generate({
+    tier: 'blueprint',
+    system: 'sys',
+    user: 'usr',
+    schema: TinySchema,
+    runId: 'test-otpm',
+    maxTokens: 2000,
+  })
+  const elapsedMs = Date.now() - startedAt
+
+  assert.equal(result.data.ok, true)
+  assert.ok(sawShrunkRequest, 'the retry should carry a shrunk output reservation')
+  // No 10s/25s waits: the fixed request goes out immediately.
+  assert.ok(elapsedMs < 3_000, `OTPM retry took ${elapsedMs}ms; expected an immediate retry`)
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0], calls[1])
+})
+
 test('a repeated schema mismatch escalates down the chain instead of stopping', async () => {
   resetRunBudget('test-schema')
   const badBody = (model) => ({

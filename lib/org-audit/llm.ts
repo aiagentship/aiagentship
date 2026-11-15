@@ -261,6 +261,23 @@ async function fetchWithRateLimitRetry(
         'daily_limit',
       )
     }
+    // An output-tokens-per-minute limit that the request can never fit (its
+    // reservation alone exceeds the cap) is fixed by shrinking the
+    // reservation, not by waiting: retry immediately with the smaller cap.
+    if (response.status === 429) {
+      const otpm = /output tokens per minute \(OTPM\): Limit (\d+)/i.exec(bodyText)
+      const requested = Number(payload.max_completion_tokens ?? payload.max_tokens ?? 0)
+      if (otpm && requested > Number(otpm[1])) {
+        const cap = Math.max(256, Number(otpm[1]) - 64)
+        if (payload.max_completion_tokens !== undefined) payload.max_completion_tokens = cap
+        else if (payload.max_tokens !== undefined) payload.max_tokens = cap
+        console.error(
+          `[org-audit] output reservation ${requested} exceeds the model's OTPM limit `
+            + `${otpm[1]}; retrying with ${cap}`,
+        )
+        continue
+      }
+    }
     lastStatus = response.status
     await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]))
   }

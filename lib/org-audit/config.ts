@@ -55,7 +55,7 @@ export const MODEL_CHAIN: string[] =
   MODEL_CHAIN_RAW !== undefined && MODEL_CHAIN_RAW !== ''
     ? MODEL_CHAIN_RAW.split(',').map((slug) => slug.trim()).filter(Boolean)
     : LLM_PROVIDER === 'groq'
-      ? ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
+      ? ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-safeguard-20b']
       : []
 
 /** Cost ceilings. Enforced from the usage + model reported in each response. */
