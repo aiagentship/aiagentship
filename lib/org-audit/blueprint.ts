@@ -262,7 +262,7 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
 
   /* ---- 3. Brain preview ------------------------------------------------- */
   // A short pause lets the shared Groq window drain; other providers need none.
-  const brainPaceMs = LLM_PROVIDER === 'groq' ? 4_000 : 0
+  const brainPaceMs = LLM_PROVIDER === 'groq' ? 6_000 : 0
   if (brainPaceMs) await new Promise((resolve) => setTimeout(resolve, brainPaceMs))
 
   const brainContext: BrainContext = {

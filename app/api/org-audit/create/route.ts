@@ -2,7 +2,7 @@
 // Validates the visitor's domain + email, applies rate limits and bot checks,
 // and creates the run. Research starts on /api/org-audit/start so this stays fast.
 
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
 import { clientIp, looksLikeBot, parseCreateInput, readJson } from '@/lib/org-audit/request'
 import { createRun, newRunId, orgRateLimit } from '@/lib/org-audit/store'
 import { pushLeadToAttio } from '@/lib/attio'
@@ -45,12 +45,17 @@ export async function POST(request: Request) {
     tool_stack: input.tool_stack,
   })
 
-  // Push lead to Attio CRM (fire-and-forget; never blocks the response).
-  void pushLeadToAttio({
-    domain: input.domain,
-    email: input.email,
-    companyName: run.domain,
-  }).catch(() => {})
+  // Push lead to Attio CRM after the response completes. A bare floating
+  // promise gets frozen by the serverless runtime, so use after(): it keeps
+  // the response fast while the CRM write still happens.
+  after(async () => {
+    const outcome = await pushLeadToAttio({
+      domain: input.domain,
+      email: input.email,
+      companyName: run.domain,
+    })
+    if (!outcome.ok) console.error('[attio] lead push failed:', outcome.error)
+  })
 
   return NextResponse.json({ runId: run.id, domain: run.domain })
 }
