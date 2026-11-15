@@ -131,7 +131,7 @@ export async function runExtraction(
       runId,
       label: 'extract',
       temperature: 0.1,
-      maxTokens: 2_000,
+      maxTokens: 1_500,
     })
   } catch (error) {
     // Log the failure reason server-side (never the prompt or the answer).

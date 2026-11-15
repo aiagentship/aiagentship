@@ -184,7 +184,7 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
       runId: input.runId,
       label: 'blueprint-core',
       temperature: 0.4,
-      maxTokens: 5_000,
+      maxTokens: 3_000,
     })
     core = result.data
     track('blueprint', result.model, result.costUsd)
@@ -204,8 +204,8 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
   // fallback model; a pause lets the window drain. Other providers (NVIDIA
   // NIM, Ollama) have no such window, so keep the pause short there to
   // maximise throughput.
-  const paceMs = LLM_PROVIDER === 'groq' ? 8_000 : 1_000
-  await new Promise((resolve) => setTimeout(resolve, paceMs))
+  const paceMs = LLM_PROVIDER === 'groq' ? 8_000 : 0
+  if (paceMs) await new Promise((resolve) => setTimeout(resolve, paceMs))
 
   const teamContext: TeamContext = {
     runId: input.runId,

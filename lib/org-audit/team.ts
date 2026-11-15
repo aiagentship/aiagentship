@@ -185,7 +185,7 @@ export async function runTeamDesign(ctx: TeamContext): Promise<TeamResult | null
       runId: ctx.runId,
       label: 'team-design',
       temperature: 0.3,
-      maxTokens: 5_000,
+      maxTokens: 3_500,
       reasoningEffort: 'low',
     })
   } catch (error) {

@@ -59,7 +59,7 @@ export async function runBrainPreview(ctx: BrainContext): Promise<{
       runId: ctx.runId,
       label: 'brain-preview',
       temperature: 0.3,
-      maxTokens: 4_000,
+      maxTokens: 2_500,
     })
   } catch (error) {
     // Log the failure reason server-side (never the prompt or the answer).

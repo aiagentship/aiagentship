@@ -102,7 +102,7 @@
     "maxTracked": 12
   },
   "limits": {
-    "maxPages": 8,
+    "maxPages": 5,
     "maxSearches": 6,
     "maxToolCalls": 12,
     "maxQuestions": 11,
@@ -111,7 +111,7 @@
     "minBrainCards": 6,
     "maxAgents": 8,
     "minAgents": 3,
-    "pageCharBudget": 3000,
+    "pageCharBudget": 2000,
     "runTokenBudget": 120000
   }
 }
