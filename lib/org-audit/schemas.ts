@@ -187,7 +187,8 @@ export const AutomationRecipeSchema = z.object({
 export const BlueprintCoreSchema = z.object({
   /** 7-9 plain-language sentences. */
   executive_summary: z.string().trim().min(80).max(2000),
-  workflow_map: z.array(WorkflowMapEntrySchema).min(1).max(LIMITS.maxTracked ?? 12),
+  /** The model copies the code-computed workflows; an empty map stays empty rather than failing the call. */
+  workflow_map: z.array(WorkflowMapEntrySchema).max(LIMITS.maxTracked ?? 12),
   // The prompt asks for exactly the seven collections and three roadmap phases;
   // a short delivery is repaired in code rather than discarding the whole call.
   brain_map: z.array(BrainCollectionSchema).min(1).max(7),
@@ -195,8 +196,8 @@ export const BlueprintCoreSchema = z.object({
   risks_and_guardrails: z.array(z.string().trim().min(5).max(300)).min(1).max(8),
   what_we_need_from_you: z.array(z.string().trim().min(5).max(300)).min(1).max(7),
   next_step: z.string().trim().min(10).max(400),
-  /** 3-6 concrete automation recipes the firm can build, each with trigger, steps, connectors and review gate. */
-  automation_recipes: z.array(AutomationRecipeSchema).min(2).max(6).default([]),
+  /** 3-6 concrete automation recipes; fewer is repaired in code, not fatal. */
+  automation_recipes: z.array(AutomationRecipeSchema).max(6).default([]),
 })
 export type BlueprintCore = z.infer<typeof BlueprintCoreSchema>
 
@@ -215,11 +216,11 @@ export const DesignedAgentSchema = z.object({
   owner_role: z.string().trim().min(3).max(120),
   trigger: z.string().trim().min(3).max(240),
   cadence: z.string().trim().min(2).max(120),
-  inputs: z.array(z.string().trim().min(2).max(160)).min(1).max(8),
-  outputs: z.array(z.string().trim().min(2).max(160)).min(1).max(8),
+  inputs: z.array(z.string().trim().min(2).max(160)).max(8),
+  outputs: z.array(z.string().trim().min(2).max(160)).max(8),
   tools_and_integrations: z.array(z.string().trim().min(2).max(120)).max(8),
   /** Concrete capabilities this agent needs to do its job well. */
-  skills: z.array(z.string().trim().min(3).max(140)).min(1).max(5),
+  skills: z.array(z.string().trim().min(3).max(140)).max(5),
   /** Suggested tools for this agent: well-known names or generic categories. */
   recommended_tools: z
     .array(
@@ -228,7 +229,6 @@ export const DesignedAgentSchema = z.object({
         use: z.string().trim().min(3).max(160),
       }),
     )
-    .min(1)
     .max(4),
   autonomy_level: z.enum(['suggests', 'drafts', 'acts_with_approval']),
   /** An empty gate is repaired in code with the standard review line. */
@@ -244,7 +244,7 @@ export const DesignedAgentSchema = z.object({
     .max(12),
   /** A measure the company already tracks, else the literal "needs defining". */
   existing_metric: z.string().trim().min(3).max(200),
-  risks_and_guardrails: z.array(z.string().trim().min(5).max(260)).min(1).max(6),
+  risks_and_guardrails: z.array(z.string().trim().min(5).max(260)).max(6),
   effort: z.enum(['low', 'medium', 'high']),
   dependencies: z.array(z.string().trim().min(2).max(160)).max(8),
   /** Workflow ids or evidence ids. Empty is rejected by the team validator. */
