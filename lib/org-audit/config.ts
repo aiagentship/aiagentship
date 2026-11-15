@@ -43,6 +43,21 @@ export const MODELS = {
 
 export type ModelTier = keyof typeof MODELS
 
+/**
+ * Failover chain for the audit's model calls, in try order. Groq gives each
+ * model its own daily token pool (TPD), so when one pool runs dry mid-run the
+ * call escalates to the next model instead of waiting out a window that will
+ * not refill during the run. Override with LLM_MODEL_CHAIN (comma-separated
+ * slugs). Other providers keep a single default, so no chain there.
+ */
+const MODEL_CHAIN_RAW = env.LLM_MODEL_CHAIN?.trim()
+export const MODEL_CHAIN: string[] =
+  MODEL_CHAIN_RAW !== undefined && MODEL_CHAIN_RAW !== ''
+    ? MODEL_CHAIN_RAW.split(',').map((slug) => slug.trim()).filter(Boolean)
+    : LLM_PROVIDER === 'groq'
+      ? ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
+      : []
+
 /** Cost ceilings. Enforced from the usage + model reported in each response. */
 export const COST = {
   runCapUsd: num({ raw: env.ORG_AUDIT_RUN_COST_CAP_USD, fallback: 0.75, min: 0.01, max: 50 }),

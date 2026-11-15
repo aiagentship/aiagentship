@@ -1,0 +1,118 @@
+// Failover behaviour of the model seam:
+//   - a Groq daily-token-pool (TPD) 429 fails fast and escalates to the next
+//     model in the chain instead of waiting out a window that never refills
+//   - a repeated schema mismatch also escalates down the chain
+// The provider is stubbed at fetch level; no network is touched.
+
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { z } from 'zod'
+
+// Point the cost ledger and any file caches at a throwaway location before
+// the modules under test read their configuration.
+process.env.ORG_AUDIT_DATA_DIR = 'data-test-failover'
+process.env.GROQ_API_KEY = 'test-key'
+
+const { generate, resetRunBudget, GenerationError } = await import('../lib/org-audit/llm.ts')
+const { MODEL_CHAIN } = await import('../lib/org-audit/config.ts')
+
+const TinySchema = z.object({ ok: z.boolean() })
+
+/**
+ * Stub global fetch. `script` maps the nth request to a canned response;
+ * every request is recorded so tests can assert the escalation order.
+ */
+function stubFetch(script) {
+  const calls = []
+  globalThis.fetch = async (_url, init) => {
+    const payload = JSON.parse(init.body)
+    const step = script[Math.min(calls.length, script.length - 1)]
+    calls.push({ model: payload.model, ...step.record })
+    return new Response(JSON.stringify(step.body), {
+      status: step.status,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
+  return calls
+}
+
+const okBody = (model) => ({
+  model,
+  choices: [{ message: { content: '{"ok":true}' }, finish_reason: 'stop' }],
+  usage: { prompt_tokens: 10, completion_tokens: 5 },
+})
+
+test('a daily token pool 429 fails fast and the next chain model serves the call', async () => {
+  resetRunBudget('test-tpd')
+  const calls = stubFetch([
+    {
+      status: 429,
+      body: {
+        error: {
+          message:
+            'Rate limit reached for model `openai/gpt-oss-120b` on tokens per day (TPD): Limit 200000, Used 200000. Please try again in 32m',
+        },
+      },
+      record: {},
+    },
+    { status: 200, body: okBody('openai/gpt-oss-20b'), record: {} },
+  ])
+
+  const startedAt = Date.now()
+  const result = await generate({
+    tier: 'blueprint',
+    system: 'sys',
+    user: 'usr',
+    schema: TinySchema,
+    runId: 'test-tpd',
+  })
+  const elapsedMs = Date.now() - startedAt
+
+  assert.equal(result.data.ok, true)
+  assert.equal(result.model, 'openai/gpt-oss-20b')
+  // Fail-fast: no 15s/45s waits before escalating.
+  assert.ok(elapsedMs < 5_000, `escalation took ${elapsedMs}ms; expected a fast failover`)
+  assert.equal(calls.length, 2)
+  assert.notEqual(calls[0].model, calls[1].model)
+})
+
+test('a repeated schema mismatch escalates down the chain instead of stopping', async () => {
+  resetRunBudget('test-schema')
+  const badBody = (model) => ({
+    model,
+    choices: [{ message: { content: 'not json at all' }, finish_reason: 'stop' }],
+    usage: { prompt_tokens: 10, completion_tokens: 5 },
+  })
+  const chainModels = ['openai/gpt-oss-120b', ...MODEL_CHAIN, 'openai/gpt-oss-120b']
+  const uniqueModels = [...new Set(chainModels)]
+  const calls = stubFetch(
+    uniqueModels.map((model) => ({ status: 200, body: badBody(model), record: {} })),
+  )
+
+  await assert.rejects(
+    generate({
+      tier: 'blueprint',
+      system: 'sys',
+      user: 'usr',
+      schema: TinySchema,
+      runId: 'test-schema',
+    }),
+    (error) => error instanceof GenerationError && error.code === 'schema_mismatch',
+  )
+
+  // Every untried chain model got one shot (plus one repair retry on the
+  // first model), then the error surfaced.
+  const requested = new Set(calls.map((call) => call.model))
+  assert.ok(
+    requested.size >= 2,
+    `expected escalation across models, only saw: ${[...requested].join(', ')}`,
+  )
+})
+
+test('the Groq chain lists models that differ from the primary', () => {
+  assert.ok(Array.isArray(MODEL_CHAIN))
+  if (process.env.LLM_PROVIDER === undefined || process.env.LLM_PROVIDER === 'groq') {
+    assert.ok(MODEL_CHAIN.length >= 2, 'the Groq chain should offer real failover depth')
+    assert.ok(MODEL_CHAIN.every((slug) => typeof slug === 'string' && slug.length > 0))
+  }
+})

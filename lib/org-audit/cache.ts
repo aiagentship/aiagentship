@@ -1,6 +1,7 @@
-// 24-hour research cache, keyed by domain.
+// 24-hour research and findings cache, keyed by domain.
 // A repeat run on the same domain inside the TTL reuses the fetched pages and
-// searches, which keeps provider cost and latency down.
+// searches plus the extracted findings, which keeps provider cost and latency
+// down.
 //
 // On Vercel the cache lives in the shared Blob store (one blob per domain), so
 // every instance benefits instead of only the one that happened to research
@@ -11,7 +12,7 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { blobEnabled, blobListRows, blobRead, blobRemove, blobWrite } from './blob.ts'
 import { CACHE_TTL_HOURS } from './config.ts'
-import type { ResearchBundle } from './types.ts'
+import type { FindingSet, ResearchBundle } from './types.ts'
 
 const DATA_DIR =
   process.env.ORG_AUDIT_DATA_DIR ||
@@ -87,6 +88,84 @@ async function capBlobCache(): Promise<void> {
   rows.sort((a, b) => a.uploadedAt.getTime() - b.uploadedAt.getTime())
   for (const stale of rows.slice(0, rows.length - MAX_BLOB_ENTRIES)) {
     await blobRemove('cache', stale.id).catch(() => undefined)
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Findings cache: the extracted FindingSet per domain                  */
+/* ------------------------------------------------------------------ */
+// Extraction is the one LLM call in the research stage; caching its output
+// (same 24h TTL, same domain key) lets a repeat run skip it entirely. The
+// research cache and this cache are written together, so they expire
+// together and never describe different snapshots of the site.
+
+type FindingsRow = { at: number; findings: FindingSet }
+
+const findingsMemory = new Map<string, FindingsRow>()
+const FINDINGS_FILE = path.join(DATA_DIR, 'org_audit_findings_cache.json')
+
+/** Returns a fresh-enough extracted FindingSet for the domain, or null. */
+export async function getCachedFindings(domain: string): Promise<FindingSet | null> {
+  const key = normalize(domain)
+  if (blobEnabled) {
+    let row: FindingsRow | null
+    try {
+      row = await blobRead<FindingsRow>('findings', key)
+    } catch {
+      return null
+    }
+    if (!row || typeof row.at !== 'number' || !row.findings) return null
+    if (Date.now() - row.at > ttlMs()) {
+      await blobRemove('findings', key).catch(() => undefined)
+      return null
+    }
+    return row.findings
+  }
+  const table = await readFindingsCache()
+  const row = table[key]
+  if (!row) return null
+  if (Date.now() - row.at > ttlMs()) {
+    delete table[key]
+    await writeFindingsCache(table)
+    return null
+  }
+  return row.findings
+}
+
+export async function setCachedFindings(domain: string, findings: FindingSet): Promise<void> {
+  const key = normalize(domain)
+  if (blobEnabled) {
+    try {
+      await blobWrite('findings', key, { at: Date.now(), findings } satisfies FindingsRow)
+    } catch {
+      // Best-effort: a miss only costs a repeat extraction.
+    }
+    return
+  }
+  const table = await readFindingsCache()
+  table[key] = { at: Date.now(), findings }
+  await writeFindingsCache(table)
+}
+
+async function readFindingsCache(): Promise<Record<string, FindingsRow>> {
+  if (findingsMemory.size) return Object.fromEntries(findingsMemory)
+  try {
+    const raw = await fs.readFile(FINDINGS_FILE, 'utf8')
+    const parsed = JSON.parse(raw) as Record<string, FindingsRow>
+    for (const [key, row] of Object.entries(parsed)) findingsMemory.set(key, row)
+    return parsed
+  } catch {
+    return {}
+  }
+}
+
+async function writeFindingsCache(table: Record<string, FindingsRow>): Promise<void> {
+  for (const [key, row] of Object.entries(table)) findingsMemory.set(key, row)
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true })
+    await fs.writeFile(FINDINGS_FILE, JSON.stringify(table), 'utf8')
+  } catch {
+    // Best-effort; the in-memory copy still serves warm instances.
   }
 }
 

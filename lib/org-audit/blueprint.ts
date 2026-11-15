@@ -229,12 +229,15 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
     core = fallbackCore(input, workflows, scores.overall)
   }
 
-  /* ---- 2. Agent team ---------------------------------------------------- */
-  // Pace the calls. Groq shares an 8k-per-minute window across the three
-  // blueprint calls, and a burst trips a 429 that pushes us onto the weaker
-  // fallback model; a pause lets the window drain. Other providers (NVIDIA
-  // NIM, Ollama) have no such window, so keep the pause short there to
-  // maximise throughput.
+  /* ---- 2. Agent team + brain preview, in parallel ----------------------- */
+  // Pace the calls. Groq shares an 8k-per-minute window across the blueprint
+  // calls, and a burst trips a 429 that pushes us onto the weaker fallback
+  // model; a pause after the core call lets the window drain. Other providers
+  // (NVIDIA NIM, Ollama) have no such window.
+  //
+  // Team and brain are independent of each other and of the core narrative,
+  // so they run concurrently with a short stagger: two prompts landing in the
+  // same minute would otherwise trip the shared window.
   const paceMs = LLM_PROVIDER === 'groq' ? 8_000 : 0
   if (paceMs) await new Promise((resolve) => setTimeout(resolve, paceMs))
 
@@ -252,19 +255,6 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
     calibration: input.calibration,
   }
 
-  let teamResult = await runTeamDesign(teamContext)
-  if (teamResult) track('blueprint', teamResult.model, teamResult.costUsd)
-  if (!teamResult) {
-    partial = true
-    teamResult = fallbackTeam(input, workflows)
-    track('fallback', 'built-in', 0)
-  }
-
-  /* ---- 3. Brain preview ------------------------------------------------- */
-  // A short pause lets the shared Groq window drain; other providers need none.
-  const brainPaceMs = LLM_PROVIDER === 'groq' ? 6_000 : 0
-  if (brainPaceMs) await new Promise((resolve) => setTimeout(resolve, brainPaceMs))
-
   const brainContext: BrainContext = {
     runId: input.runId,
     domain: input.domain,
@@ -272,7 +262,27 @@ export async function buildBlueprint(input: BlueprintInput): Promise<BlueprintOu
     answers: input.answers,
     allowedRefs: input.findingSet.findings.map((finding) => finding.id),
   }
-  const brainResult = await runBrainPreview(brainContext)
+
+  const [teamOutcome, brainOutcome] = await Promise.all([
+    runTeamDesign(teamContext),
+    (async () => {
+      // Stagger the second call so the two prompts do not hit the shared
+      // Groq tokens-per-minute window at the same instant.
+      const staggerMs = LLM_PROVIDER === 'groq' ? 3_000 : 0
+      if (staggerMs) await new Promise((resolve) => setTimeout(resolve, staggerMs))
+      return runBrainPreview(brainContext)
+    })(),
+  ])
+
+  let teamResult = teamOutcome
+  if (teamResult) track('blueprint', teamResult.model, teamResult.costUsd)
+  if (!teamResult) {
+    partial = true
+    teamResult = fallbackTeam(input, workflows)
+    track('fallback', 'built-in', 0)
+  }
+
+  const brainResult = brainOutcome
   if (brainResult) track('blueprint', brainResult.model, brainResult.costUsd)
   if (!brainResult) partial = true
 

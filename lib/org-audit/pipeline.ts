@@ -11,7 +11,7 @@ import { buildQuestions, normaliseAnswers, answerOf, sensitivityScale, answerLis
 import { deriveInputs, buildWorkflows, type WorkflowSeed } from './scoring.ts'
 import { buildBlueprint } from './blueprint.ts'
 import { createWebAccess, type WebAccess } from './web-access.ts'
-import { getCachedResearch, setCachedResearch } from './cache.ts'
+import { getCachedFindings, getCachedResearch, setCachedFindings, setCachedResearch } from './cache.ts'
 import { CostCapExceededError } from './cost.ts'
 import { SCORING, LIMITS } from './config.ts'
 import { addRunWarning, getAnswers, getEvidence, getRun, saveAnswers, saveEvidence, saveResult, updateRun } from './store.ts'
@@ -34,10 +34,12 @@ export async function runResearchStage(
 
   const warnings: string[] = []
   let research: ResearchBundle
+  let researchFromCache = false
 
   const cached = await getCachedResearch(run.domain)
   if (cached && cached.pages.length) {
     research = cached
+    researchFromCache = true
     await progress(runId, {
       stage: 'researching',
       message: 'Using recent findings for this domain',
@@ -78,17 +80,27 @@ export async function runResearchStage(
   })
 
   let findingSet: FindingSet | null = null
-  try {
-    const extracted = await runExtraction(runId, research)
-    if (extracted) {
-      findingSet = extracted.findings
-      if (extracted.costUsd) {
-        // Cost is recorded inside generate(); nothing else to do here.
-      }
+  // A cached research bundle pairs with a cached extraction written at the
+  // same time: reuse it and skip the extraction call entirely.
+  if (researchFromCache) {
+    findingSet = await getCachedFindings(run.domain)
+    if (findingSet) {
+      console.error(`[org-audit] ${runId}: reusing cached findings for ${run.domain}`)
     }
-  } catch (error) {
-    if (error instanceof CostCapExceededError) warnings.push(error.message)
-    else warnings.push('We could not structure the findings this time.')
+  }
+  if (!findingSet) {
+    try {
+      const extracted = await runExtraction(runId, research)
+      if (extracted) {
+        findingSet = extracted.findings
+        if (findingSet.findings.length) {
+          await setCachedFindings(run.domain, findingSet)
+        }
+      }
+    } catch (error) {
+      if (error instanceof CostCapExceededError) warnings.push(error.message)
+      else warnings.push('We could not structure the findings this time.')
+    }
   }
 
   if (!findingSet) {

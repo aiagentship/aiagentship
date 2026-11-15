@@ -14,7 +14,7 @@
 //   parse -> validate -> one repair retry -> fallback tier -> graceful partial.
 
 import type { z } from 'zod'
-import { LLM_PROVIDER, MODELS, type ModelTier } from './config.ts'
+import { LLM_PROVIDER, MODELS, MODEL_CHAIN, type ModelTier } from './config.ts'
 import { assertWithinCaps, CostCapExceededError, costOf, recordCost } from './cost.ts'
 import { shapeBlock } from './schema-shape.ts'
 
@@ -207,7 +207,20 @@ async function callModel(
 
 /** Provider rate limits (429) and oversized requests (413) are worth waiting out. */
 const RETRYABLE_STATUS = new Set([413, 429])
-const RETRY_DELAYS_MS = [15_000, 45_000]
+const RETRY_DELAYS_MS = [10_000, 25_000]
+/** A Groq daily token pool (TPD) never refills during a run: do not wait it out. */
+const DAILY_LIMIT_PATTERN = /tokens per day|\(TPD\)/i
+
+/** Pull a readable message out of an error body, never printing credentials. */
+function errorBodyMessage(text: string): string {
+  try {
+    const parsed = JSON.parse(text) as { error?: { message?: string } }
+    if (parsed.error?.message) return parsed.error.message
+  } catch {
+    // Fall through to the raw body.
+  }
+  return text.slice(0, 200)
+}
 
 /** One fetch against the resolved provider, retrying rate limits twice. */
 async function fetchWithRateLimitRetry(
@@ -236,9 +249,19 @@ async function fetchWithRateLimitRetry(
     if (!RETRYABLE_STATUS.has(response.status) || attempt === RETRY_DELAYS_MS.length) {
       return response
     }
+    // Drain the body so the connection can be reused, then decide: wait out
+    // the window (a per-minute limit refills in seconds) or fail fast so the
+    // caller can escalate to another model (a daily pool does not refill
+    // during a run, and waiting only burns the visitor's time).
+    const bodyText = await response.text().catch(() => '')
+    if (response.status === 429 && DAILY_LIMIT_PATTERN.test(bodyText)) {
+      console.error(`[org-audit] model daily token pool exhausted; escalating without waiting`)
+      throw new GenerationError(
+        `Model daily token pool exhausted: ${errorBodyMessage(bodyText)}`,
+        'daily_limit',
+      )
+    }
     lastStatus = response.status
-    // Drain the body so the connection can be reused, then wait out the window.
-    await response.text().catch(() => '')
     await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]))
   }
   /* c8 ignore next */
@@ -312,6 +335,13 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
   const systemWithShape = `${system}${shapeBlock(schema)}`
   const primary = MODELS[tier]
   const fallback = MODELS.fallback
+  // Failover order: the tier's primary model first, then every chain model
+  // (each Groq model has its own daily token pool), then the fallback tier.
+  // A model that has already been tried is never retried on escalation.
+  const chain = [primary, ...MODEL_CHAIN, fallback].filter(
+    (model, index, all) => model && all.indexOf(model) === index,
+  )
+  const tried = new Set<string>()
 
   const alreadySpent = runTokenSpend(runId)
   if (alreadySpent > 0) {
@@ -335,6 +365,7 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
 
   for (let index = 0; index < attempts.length; index += 1) {
     const attempt = attempts[index]
+    tried.add(attempt.model)
     try {
       const result = await callModel(attempt.model, attempt.messages, {
         temperature: options.temperature ?? 0.2,
@@ -389,18 +420,8 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
         continue
       }
 
-      // Repair failed — move to the fallback tier once.
-      if (attempt.model !== fallback && index === attempts.length - 1) {
-        attempts.push({
-          model: fallback,
-          messages: [
-            { role: 'system', content: systemWithShape },
-            { role: 'user', content: user },
-          ],
-          repaired: false,
-          tier: 'fallback',
-        })
-      }
+      // Repair failed — escalate to the next untried model in the chain.
+      escalate(attempt)
     } catch (error) {
       if (error instanceof CostCapExceededError) throw error
       lastError =
@@ -408,22 +429,27 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
           ? error
           : new GenerationError('The model could not be reached.', 'unknown')
 
-      // Transport failures also escalate to the fallback tier once.
-      if (attempt.model !== fallback && index === attempts.length - 1) {
-        attempts.push({
-          model: fallback,
-          messages: [
-            { role: 'system', content: systemWithShape },
-            { role: 'user', content: user },
-          ],
-          repaired: false,
-          tier: 'fallback',
-        })
-      }
+      // Transport failures also escalate to the next untried chain model.
+      escalate(attempt)
     }
   }
 
   throw lastError ?? new GenerationError('Generation failed.', 'unknown')
+
+  /** Queue the next untried model from the chain, if any is left. */
+  function escalate(failed: (typeof attempts)[number]): void {
+    const nextModel = chain.find((model) => !tried.has(model))
+    if (!nextModel) return
+    attempts.push({
+      model: nextModel,
+      messages: [
+        { role: 'system', content: systemWithShape },
+        { role: 'user', content: user },
+      ],
+      repaired: false,
+      tier: nextModel === fallback ? 'fallback' : failed.tier,
+    })
+  }
 }
 
 function parseAndValidate<T>(
