@@ -40,6 +40,8 @@ export async function POST(request: Request) {
   try {
     const result = await generate({
       tier: 'blueprint',
+      model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+      provider: 'nvidia',
       system: AGENT_SKILL_SYSTEM_PROMPT,
       user: buildSkillUserPrompt(input),
       schema: AgentSkillSchema,

@@ -34,7 +34,10 @@ export type Provider = 'groq' | 'nvidia' | 'ollama'
  * ids already contain a `nvidia/` segment, so that prefix is deliberately
  * NOT a switch.
  */
-export function resolveModel(slug: string): { provider: Provider; model: string } {
+export function resolveModel(slug: string, providerOverride?: Provider): { provider: Provider; model: string } {
+  if (providerOverride) {
+    return { provider: providerOverride, model: slug }
+  }
   if (slug.startsWith('groq/')) return { provider: 'groq', model: slug.slice('groq/'.length) }
   if (slug.startsWith('ollama/')) return { provider: 'ollama', model: slug.slice('ollama/'.length) }
   const provider: Provider =
@@ -46,6 +49,8 @@ export type ChatMessage = { role: 'system' | 'user' | 'assistant'; content: stri
 
 export type GenerateOptions<T> = {
   tier: ModelTier
+  /** Override the tier's default model slug (e.g. to pin a specific model). */
+  model?: string
   system: string
   user: string
   /** Parsed from the model's JSON; typed by the schema's OUTPUT (input may be looser). */
@@ -57,6 +62,8 @@ export type GenerateOptions<T> = {
   maxTokens?: number
   /** Groq gpt-oss only: low/medium/high. Low keeps reasoning from eating the completion budget. */
   reasoningEffort?: 'low' | 'medium' | 'high'
+  /** Force a specific provider for the primary model (e.g. 'nvidia'), overriding the global LLM_PROVIDER. */
+  provider?: Provider
 }
 
 export type GenerateResult<T> = {
@@ -136,6 +143,7 @@ async function callModel(
   slug: string,
   messages: ChatMessage[],
   options: { temperature?: number; maxTokens?: number; reasoningEffort?: 'low' | 'medium' | 'high' },
+  providerOverride?: Provider,
 ): Promise<{
   content: string
   model: string
@@ -143,7 +151,7 @@ async function callModel(
   promptTokens: number
   completionTokens: number
 }> {
-  const { provider, model } = resolveModel(slug)
+  const { provider, model } = resolveModel(slug, providerOverride)
   // Groq accounts are pooled: spreading calls across them balances load so no
   // single account exhausts first. Keys live in env only (GROQ_API_KEY,
   // GROQ_API_KEY_2, ...) and are never logged — only their indices appear.
@@ -435,7 +443,7 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
   // The exact field names travel with every call; prompts alone leave the
   // model free to invent a structure that fails validation.
   const systemWithShape = `${system}${shapeBlock(schema)}`
-  const primary = MODELS[tier]
+  const primary = options.model ?? MODELS[tier]
   const fallback = MODELS.fallback
   // Failover order: the tier's primary model first, then every chain model
   // (each Groq model has its own daily token pool), then the fallback tier.
@@ -473,7 +481,7 @@ export async function generate<T>(options: GenerateOptions<T>): Promise<Generate
         temperature: options.temperature ?? 0.2,
         maxTokens: options.maxTokens,
         reasoningEffort: options.reasoningEffort,
-      })
+      }, attempt.model === primary ? options.provider : undefined)
       runTokens.set(runId, runTokenSpend(runId) + result.promptTokens + result.completionTokens)
 
       const parsed = parseAndValidate(result.content, schema)
