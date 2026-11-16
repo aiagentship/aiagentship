@@ -7,7 +7,7 @@ const PLUNK_API = 'https://next-api.useplunk.com'
 
 const TIMEOUT_MS = 10_000
 
-type PlunkResult = { ok: boolean; error?: string }
+type PlunkResult = { ok: boolean; error?: string; emailId?: string; status?: string }
 
 function serverKey(mode: 'send' | 'track'): string | undefined {
   if (mode === 'send') return process.env.PLUNK_SECRET_KEY
@@ -31,13 +31,14 @@ async function plunkPost(
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
     const body = (await response.json().catch(() => null)) as
-      | { success?: boolean; error?: { code?: string; message?: string } }
+      | { success?: boolean; error?: { code?: string; message?: string }; data?: { emails?: { email?: string; status?: string }[] } }
       | null
     if (!response.ok || body?.success === false) {
       // Only the machine-readable error code is surfaced, never request headers or keys.
       return { ok: false, error: body?.error?.code || `http_${response.status}` }
     }
-    return { ok: true }
+    const first = body?.data?.emails?.[0]
+    return { ok: true, emailId: first?.email, status: first?.status }
   } catch {
     return { ok: false, error: 'network_error' }
   }

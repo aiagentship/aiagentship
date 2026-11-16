@@ -267,6 +267,7 @@ export async function POST(request: Request) {
     })
     emailSent = sent.ok
     if (!sent.ok) console.warn('[plunk] cookbook blueprint email failed:', sent.error)
+    else console.log('[plunk] cookbook blueprint email queued:', sent.emailId, sent.status)
   }
 
   console.warn('[lead]', JSON.stringify({ source: 'cookbook', email, recipe: recipeSlug || 'custom', ip, emailSent }))
