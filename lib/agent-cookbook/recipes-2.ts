@@ -1,4 +1,5 @@
-// Agent recipes: Finance, Engineering, People, Legal, Healthcare.
+// Agent recipes: Finance, Engineering, People, Legal (plus healthcare workflows,
+// filed under Operations with Healthcare as the industry).
 // Same content rules as recipes-1.ts: no em dashes, typographic apostrophes
 // in prose, no invented statistics, time-to-value is an estimate.
 
@@ -10,6 +11,7 @@ export const RECIPES_2: CookbookRecipe[] = [
     slug: 'invoice-capture-and-gl-coding',
     title: 'Invoice capture and GL coding',
     department: 'Finance',
+    industry: 'General',
     bottleneck: 'Manual invoice entry',
     summary:
       'Read invoices from a shared inbox, extract vendor, amount, tax and line items, suggest the GL code from your own coding history, and queue them for approval. Nothing hits the ledger without a human click.',
@@ -104,6 +106,7 @@ description: Extract invoice fields, suggest GL codes from your own history, ded
     slug: 'saas-spend-anomaly-audit',
     title: 'SaaS spend anomaly audit',
     department: 'Finance',
+    industry: 'B2B SaaS',
     bottleneck: 'FinOps and auditing',
     summary:
       'Watch subscription spend against your baseline, catch renewals before they hit, flag seat bloat and duplicate tools, and deliver one monthly audit memo with the evidence attached. Numbers first, opinions second.',
@@ -199,6 +202,7 @@ description: Audit monthly SaaS spend against a baseline: anomalies, renewals, s
     slug: 'crash-and-bug-triage-to-linear',
     title: 'Crash and bug triage to Linear',
     department: 'Engineering',
+    industry: 'B2B SaaS',
     bottleneck: 'Issue backlog rot',
     summary:
       'Turn raw error reports and support reports into triaged Linear issues: deduplicated, severity-rated, with the stack trace, the likely component and a first hypothesis attached. Engineers start at the fix, not the parsing.',
@@ -292,6 +296,7 @@ description: Deduplicate, severity-rate and contextualize raw errors into Linear
     slug: 'first-pass-pr-review',
     title: 'First-pass PR review',
     department: 'Engineering',
+    industry: 'B2B SaaS',
     bottleneck: 'Review latency',
     summary:
       'Give every pull request an instant first pass: style and test-coverage checks, a list of concrete questions for the author, and a risk flag when the diff touches sensitive paths. A reviewer opens the PR with a head start.',
@@ -384,6 +389,7 @@ description: Run an instant first pass on a pull request: convention checks, mis
     slug: 'interview-scheduling-without-ping-pong',
     title: 'Interview scheduling without the ping-pong',
     department: 'People',
+    industry: 'General',
     bottleneck: 'Scheduling churn',
     summary:
       'Take a candidate from "interested" to a confirmed interview loop with rooms, interviewers and time zones settled, then handle reschedules without the thread of reply-all chaos. Everyone gets one clear confirmation.',
@@ -477,6 +483,7 @@ description: Schedule and reschedule interview loops from stage changes: propose
     slug: 'new-hire-onboarding-orchestration',
     title: 'New hire onboarding orchestration',
     department: 'People',
+    industry: 'General',
     bottleneck: 'Onboarding consistency',
     summary:
       'Run the same solid first week for every new hire: accounts requested on time, checklist tracked per person, day-one agenda ready, and a daily status for the manager. Nothing depends on one coordinator remembering.',
@@ -572,6 +579,7 @@ description: Orchestrate a new hir’ first week: timed account requests, per-pe
     slug: 'contract-intake-and-clause-extraction',
     title: 'Contract intake and clause extraction',
     department: 'Legal',
+    industry: 'General',
     bottleneck: 'Contract review queue',
     summary:
       'Read incoming contracts, extract the clauses that matter into a comparison table, flag deviations from your standard positions, and route by risk. Counsel reviews a diff of what changed, not the whole document cold.',
@@ -664,6 +672,7 @@ description: Extract key clauses from an incoming contract, diff them against yo
     slug: 'nda-first-pass-review',
     title: 'NDA first-pass review',
     department: 'Legal',
+    industry: 'General',
     bottleneck: 'Routine NDA volume',
     summary:
       'Handle the routine NDA queue: classify the template, check it against your fallback positions clause by clause, and hand counsel a short list of what differs. Standard NDAs clear fast; the odd ones get attention early.',
@@ -756,7 +765,8 @@ description: Classify an incoming NDA, diff it against your fallback positions, 
     id: 'r-health-trial-intake',
     slug: 'clinical-trial-intake-automation',
     title: 'Clinical trial intake automation',
-    department: 'Healthcare',
+    department: 'Operations',
+    industry: 'Healthcare',
     bottleneck: 'Healthtech ops',
     summary:
       'Screen inbound trial inquiries against your eligibility criteria, assemble the candidate packet from the referral, and route qualified inquiries to the right coordinator with the criteria that matched. The determination stays with your staff.',
@@ -850,7 +860,8 @@ description: Screen trial inquiries against protocol criteria and assemble coord
     id: 'r-health-prior-auth',
     slug: 'prior-authorization-packet-assembly',
     title: 'Prior authorization packet assembly',
-    department: 'Healthcare',
+    department: 'Operations',
+    industry: 'Healthcare',
     bottleneck: 'Payer paperwork',
     summary:
       'Assemble prior authorization packets from the chart: required forms per payer, the documentation checklist, and what is still missing before submission. Staff submit; the agent makes sure nothing is missing when they do.',

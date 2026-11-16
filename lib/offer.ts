@@ -75,7 +75,7 @@ export const CTAS = {
   primary: { label: 'Get my AI-Native Org Audit', url: '/ai-native-org-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
-  sprint: { label: 'Get an Agent-Ready Build', url: '/services#agent-ready-build' },
+  sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const

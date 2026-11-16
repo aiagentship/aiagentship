@@ -5,11 +5,15 @@ import Link from 'next/link'
 import {
   RECIPES,
   DEPARTMENTS,
+  INDUSTRIES,
   filterRecipes,
   departmentCounts,
+  industryCounts,
   stackCounts,
+  suggestRecipes,
+  commonTools,
 } from '@/lib/agent-cookbook/recipes'
-import type { RecipeDepartment } from '@/lib/agent-cookbook/types'
+import type { RecipeDepartment, RecipeIndustry } from '@/lib/agent-cookbook/types'
 import type { CookbookRecipe } from '@/lib/agent-cookbook/recipes'
 import type { GeneratedRecipe } from '@/lib/agent-cookbook/schema'
 import { BlueprintGate, RecipeCard, RecipeCode, RecipeFlow, RecipeMeta } from './recipe-parts'
@@ -32,6 +36,7 @@ function slugify(s: string): string {
 export function CookbookClient() {
   const [query, setQuery] = useState('')
   const [department, setDepartment] = useState<RecipeDepartment | 'All'>('All')
+  const [industry, setIndustry] = useState<RecipeIndustry | 'All'>('All')
   const [stack, setStack] = useState<string | 'All'>('All')
 
   const [genState, setGenState] = useState<'idle' | 'running' | 'error'>('idle')
@@ -39,13 +44,21 @@ export function CookbookClient() {
   const [generated, setGenerated] = useState<CookbookRecipe | null>(null)
   const generatedRef = useRef<HTMLDivElement | null>(null)
 
+  const trimmed = query.trim()
+
   const results = useMemo(
-    () => filterRecipes({ query, department, stack }),
-    [query, department, stack],
+    () => filterRecipes({ query, department, industry, stack }),
+    [query, department, industry, stack],
   )
   const deptChips = useMemo(() => departmentCounts(), [])
+  const industryChips = useMemo(() => industryCounts(), [])
   const stackChips = useMemo(() => stackCounts(), [])
-  const trimmed = query.trim()
+  const suggestionPool = useMemo(
+    () => (filterRecipes({ department, industry }).length > 0 ? filterRecipes({ department, industry }) : RECIPES),
+    [department, industry],
+  )
+  const suggestions = useMemo(() => suggestRecipes(trimmed, 3, suggestionPool), [trimmed, suggestionPool])
+  const suggestedTools = useMemo(() => commonTools(suggestionPool, 4), [suggestionPool])
 
   async function generate() {
     if (trimmed.length < 10) {
@@ -63,6 +76,7 @@ export function CookbookClient() {
         body: JSON.stringify({
           problem: trimmed,
           ...(department !== 'All' ? { departmentHint: department } : {}),
+          ...(industry !== 'All' ? { industryHint: industry } : {}),
         }),
       })
       const body = await response.json().catch(() => ({}))
@@ -84,11 +98,12 @@ export function CookbookClient() {
         <span className="section-eyebrow">Free agent app · {RECIPES.length} recipes</span>
         <h1 className="mx-auto mt-3 max-w-3xl">Agent Cookbook</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          Copy-ready agent recipes for the work you actually do. Filter by department or tech stack, open a recipe for
+          Copy-ready agent recipes for the work you actually do. Filter by department, industry or tech stack, open a recipe for
           its trigger, tools, time-to-value and handoff flow, then copy the SKILL.md or workflow JSON. Free, no sign-up.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2 text-[12px] text-text-dim">
-          <span className="glass-chip">Sales · Marketing · Support · Operations · Finance · Engineering · People · Legal · Healthcare</span>
+          <span className="glass-chip">Sales · Marketing · Support · Operations · Finance · Engineering · People · Legal</span>
+            <span className="glass-chip">Industries: B2B SaaS · Agencies · Professional services · Healthcare · E-commerce · Financial services</span>
         </div>
       </header>
 
@@ -156,7 +171,7 @@ export function CookbookClient() {
                 <span className="glass-chip py-0.5 text-[10.5px]" style={{ background: 'rgba(193,95,60,.16)', color: '#492419' }}>
                   Generated for your problem
                 </span>
-                <span className="text-[11.5px] text-text-dim">{generated.department} · {generated.bottleneck}</span>
+                <span className="text-[11.5px] text-text-dim">{generated.department} · {generated.industry} · {generated.bottleneck}</span>
               </div>
               <div>
                 <h3 className="text-xl font-semibold">{generated.title}</h3>
@@ -211,6 +226,26 @@ export function CookbookClient() {
               ))}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-text-dim">Industry</span>
+              <button
+                type="button"
+                onClick={() => setIndustry('All')}
+                className={`glass-chip cursor-pointer ${industry === 'All' ? 'glass-chip--accent' : ''}`}
+              >
+                All
+              </button>
+              {industryChips.map((i) => (
+                <button
+                  key={i.industry}
+                  type="button"
+                  onClick={() => setIndustry(industry === i.industry ? 'All' : i.industry)}
+                  className={`glass-chip cursor-pointer ${industry === i.industry ? 'glass-chip--accent' : ''}`}
+                >
+                  {i.industry} <span className="opacity-60">{i.count}</span>
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-[11px] font-semibold uppercase tracking-wide text-text-dim">Tech stack</span>
               <button
                 type="button"
@@ -259,6 +294,23 @@ export function CookbookClient() {
                 Describe the problem above and the generator will build a recipe card for it: steps, SKILL.md, workflow
                 JSON and blueprint.
               </p>
+              {suggestions.length > 0 && (
+                <div className="mx-auto mt-4 max-w-lg">
+                  <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">Closest matches in the library</p>
+                  <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                    {suggestions.map((r) => (
+                      <Link key={r.slug} href={`/agent-cookbook/${r.slug}`} className="glass-chip cursor-pointer">
+                        {r.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {suggestedTools.length > 0 && (
+                <p className="mx-auto mt-3 max-w-md text-[13px] text-muted-foreground">
+                  Tools that commonly power this kind of workflow: {suggestedTools.join(', ')}.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => {

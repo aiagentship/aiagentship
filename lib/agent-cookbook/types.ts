@@ -29,6 +29,8 @@ export type CookbookRecipe = {
   slug: string
   title: string
   department: RecipeDepartment
+  /** Industry the recipe is written for (cross-industry recipes use 'General'). */
+  industry: RecipeIndustry
   /** The bottleneck this recipe clears, shown as the card's kicker. */
   bottleneck: string
   summary: string
@@ -60,10 +62,24 @@ export const DEPARTMENTS = [
   'Engineering',
   'People',
   'Legal',
-  'Healthcare',
 ] as const
 
 export type RecipeDepartment = (typeof DEPARTMENTS)[number]
+
+// Industries a recipe is written for. 'General' means the workflow is
+// industry-agnostic; healthcare recipes live under the Operations department
+// with Healthcare as their industry, since healthcare is not a department.
+export const INDUSTRIES = [
+  'General',
+  'B2B SaaS',
+  'Agencies',
+  'Professional services',
+  'E-commerce',
+  'Healthcare',
+  'Financial services',
+] as const
+
+export type RecipeIndustry = (typeof INDUSTRIES)[number]
 
 /** Every stack tag used across the cookbook (kept sorted for filter chips). */
 export const STACKS = [

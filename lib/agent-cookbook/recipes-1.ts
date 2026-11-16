@@ -10,6 +10,7 @@ export const RECIPES_1: CookbookRecipe[] = [
     slug: 'b2b-outbound-research-first-touch',
     title: 'B2B outbound research + first touch',
     department: 'Sales',
+    industry: 'B2B SaaS',
     bottleneck: 'B2B outbound',
     summary:
       'Research a target account from live signals and draft a personalized first-touch email that a rep reviews and sends. The agent stops and says so when there is no credible angle.',
@@ -106,6 +107,7 @@ description: Research a target account and draft a personalized first-touch emai
     slug: 'inbound-lead-triage-routing',
     title: 'Inbound lead triage and routing',
     department: 'Sales',
+    industry: 'General',
     bottleneck: 'Lead response time',
     summary:
       'Score every inbound form fill against your ideal customer profile, enrich what is missing, and route it to the right rep in Slack with a suggested opening line. Reps get context instead of a raw notification.',
@@ -200,6 +202,7 @@ description: Score, enrich and route inbound leads with a written rationale and 
     slug: 'webinar-to-content-engine',
     title: 'Webinar to content engine',
     department: 'Marketing',
+    industry: 'B2B SaaS',
     bottleneck: 'Content throughput',
     summary:
       'Turn one recorded webinar into a week of assets: a recap post, quote cards, an email, three short clips written as scripts, and a blog draft, all from one transcript with the speaker’s voice preserved.',
@@ -294,6 +297,7 @@ description: Turn one webinar recording into a pack of draft assets with quotes 
     slug: 'seo-content-briefs-serp-research',
     title: 'SEO content briefs from live SERP research',
     department: 'Marketing',
+    industry: 'Agencies',
     bottleneck: 'Brief creation',
     summary:
       'Research the live search results for a target query and produce a content brief a writer can execute: angle, outline, questions to answer, sources to cite, and what every current result misses.',
@@ -385,6 +389,7 @@ description: Build a writer-ready content brief from live search results, includ
     slug: 'tier-1-ticket-triage-draft-replies',
     title: 'Tier 1 ticket triage with draft replies',
     department: 'Support',
+    industry: 'B2B SaaS',
     bottleneck: 'Ticket backlog',
     summary:
       'Classify every incoming ticket, answer the known ones from your docs with a cited draft reply, and escalate the rest to the right human with a summary. Nothing is sent without an agent or rep approving it.',
@@ -478,6 +483,7 @@ description: Classify inbound tickets, draft doc-sourced replies for known issue
     slug: 'weekly-voice-of-customer-digest',
     title: 'Weekly voice-of-customer digest',
     department: 'Support',
+    industry: 'B2B SaaS',
     bottleneck: 'Feedback buried in tickets',
     summary:
       'Cluster a week of tickets, chats and cancellation notes into themes with verbatim quotes, and send one digest your product team actually reads. Trends come with the evidence attached.',
@@ -571,6 +577,7 @@ description: Cluster a week of customer feedback into themes with verified quote
     slug: 'client-onboarding-kickoff',
     title: 'Client onboarding kickoff',
     department: 'Operations',
+    industry: 'Professional services',
     bottleneck: 'Client onboarding',
     summary:
       'From signed contract to first working session: collect the intake answers, provision the shared spaces, draft the kickoff agenda from the scope, and chase the missing pieces. One owner, one checklist, no dropped balls.',
@@ -665,6 +672,7 @@ description: Run onboarding from closed-won to scheduled kickoff: provision spac
     slug: 'meetings-to-decisions-and-actions',
     title: 'Meetings to decisions and action items',
     department: 'Operations',
+    industry: 'General',
     bottleneck: 'Meetings without follow-through',
     summary:
       'Turn each meeting recording into three things people actually use: the decisions made, the action items with owners and dates, and the open questions. Posted where the work happens, not buried in a transcript.',

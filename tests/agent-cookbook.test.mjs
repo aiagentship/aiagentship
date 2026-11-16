@@ -4,12 +4,16 @@ import assert from 'node:assert/strict'
 import {
   RECIPES,
   DEPARTMENTS,
+  INDUSTRIES,
   STACKS,
   getRecipe,
   searchRecipes,
   filterRecipes,
   departmentCounts,
+  industryCounts,
   stackCounts,
+  suggestRecipes,
+  commonTools,
   findCoveringRecipe,
 } from '../lib/agent-cookbook/recipes.ts'
 import { COOKBOOK_SYSTEM_PROMPT, buildCookbookUserPrompt } from '../lib/agent-cookbook/prompt.ts'
@@ -31,9 +35,10 @@ test('recipe ids and slugs are unique and url-safe', () => {
   }
 })
 
-test('every recipe belongs to a known department and its stacks are all filterable', () => {
+test('every recipe belongs to a known department and industry, and its stacks are all filterable', () => {
   for (const r of RECIPES) {
     assert.ok(DEPARTMENTS.includes(r.department), `${r.slug} has unknown department ${r.department}`)
+    assert.ok(INDUSTRIES.includes(r.industry), `${r.slug} has unknown industry ${r.industry}`)
     assert.ok(r.stack.length >= 1, `${r.slug} has no stack tags`)
     for (const tag of r.stack) {
       assert.ok(STACKS.includes(tag), `${r.slug} uses stack tag "${tag}" missing from STACKS chips`)
@@ -192,6 +197,38 @@ test('every stack tag in use shows up in the stack chips', () => {
   }
 })
 
+test('filters compose: department, industry, stack and query together', () => {
+  const healthcare = filterRecipes({ industry: 'Healthcare' })
+  assert.ok(healthcare.length > 0)
+  assert.ok(healthcare.every((r) => r.industry === 'Healthcare'))
+
+  const both = filterRecipes({ department: 'Operations', industry: 'Healthcare' })
+  assert.ok(both.length > 0)
+  assert.ok(both.every((r) => r.department === 'Operations' && r.industry === 'Healthcare'))
+
+  const all = filterRecipes({ department: 'All', industry: 'All', stack: 'All', query: '' })
+  assert.equal(all.length, RECIPES.length)
+})
+
+test('industry chips count every recipe exactly once', () => {
+  const counts = industryCounts()
+  const total = counts.reduce((sum, i) => sum + i.count, 0)
+  assert.equal(total, RECIPES.length)
+  for (const c of counts) assert.ok(c.count > 0)
+})
+
+test('suggestRecipes returns the closest matches when a search misses', () => {
+  const hits = suggestRecipes('automate clinical trial intake for our research site', 3)
+  assert.ok(hits.length > 0)
+  assert.ok(hits.some((r) => r.slug === 'clinical-trial-intake-automation'))
+  assert.equal(suggestRecipes('').length, 0)
+})
+
+test('commonTools returns real stack tags grounded in the recipe set', () => {
+  const tools = commonTools(RECIPES, 3)
+  assert.equal(tools.length, 3)
+  for (const t of tools) assert.ok(STACKS.includes(t), `unknown tool ${t}`)
+})
 test('findCoveringRecipe detects an already-covered problem', () => {
   const hit = findCoveringRecipe('automate clinical trial intake')
   assert.equal(hit?.slug, 'clinical-trial-intake-automation')
@@ -215,12 +252,15 @@ test('the user prompt carries the workflow problem verbatim', () => {
   assert.ok(prompt.includes('Department hint: none'))
   const withHint = buildCookbookUserPrompt({ problem: 'Triage inbound leads fast', departmentHint: 'Sales' })
   assert.ok(withHint.includes('Department hint: Sales'))
+  const withIndustry = buildCookbookUserPrompt({ problem: 'Triage inbound leads fast', industryHint: 'Healthcare' })
+  assert.ok(withIndustry.includes('Industry hint: Healthcare'))
 })
 
 test('the generated recipe schema accepts a full recipe and rejects an empty one', () => {
   const valid = {
     title: 'Automate contract renewal reminders',
     department: 'Legal',
+    industry: 'General',
     bottleneck: 'Renewal chasing',
     summary: 'Track renewal dates across your contract register and remind the owner before anything lapses, with the key terms attached to each reminder.',
     trigger: 'A contract enters its renewal window 60 days before expiry.',

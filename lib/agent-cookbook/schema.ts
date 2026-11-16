@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { DEPARTMENTS } from './types.ts'
+import { DEPARTMENTS, INDUSTRIES } from './types.ts'
 
 /**
  * Output of the Agent Cookbook's custom recipe generator.
@@ -12,6 +12,7 @@ import { DEPARTMENTS } from './types.ts'
 export const GeneratedRecipeSchema = z.object({
   title: z.string().min(8).max(120),
   department: z.enum(DEPARTMENTS),
+  industry: z.enum(INDUSTRIES),
   bottleneck: z.string().min(3).max(40),
   summary: z.string().min(40).max(400),
   trigger: z.string().min(10).max(300),

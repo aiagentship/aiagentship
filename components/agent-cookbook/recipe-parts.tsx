@@ -35,6 +35,7 @@ export function RecipeMeta({ recipe }: { recipe: CookbookRecipe }) {
   const items: { label: string; value: string }[] = [
     { label: 'Trigger', value: recipe.trigger },
     { label: 'Required tools & APIs', value: recipe.tools.join(' · ') },
+    { label: 'Built for', value: recipe.industry === 'General' ? 'Any industry' : recipe.industry },
     { label: 'Time-to-value (typical)', value: recipe.timeToValue },
     { label: 'Build size', value: DIFFICULTY_LABELS[recipe.difficulty] },
   ]
@@ -265,6 +266,9 @@ export function RecipeCard({ recipe }: { recipe: CookbookRecipe }) {
     >
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="glass-chip py-0.5 text-[10.5px]">{recipe.department}</span>
+        {recipe.industry !== 'General' && (
+          <span className="glass-chip py-0.5 text-[10.5px]">{recipe.industry}</span>
+        )}
         <span className="text-[11px] font-semibold" style={{ color: 'var(--accent-ink)' }}>
           {recipe.bottleneck}
         </span>

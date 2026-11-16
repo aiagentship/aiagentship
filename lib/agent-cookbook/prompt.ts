@@ -18,6 +18,7 @@ Copy rules (these apply to every string you write):
 
 Recipe rules:
 - Ground the recipe in the problem the visitor described. Use their vocabulary, their department, their constraints.
+- "department" is the owning function (Sales, Marketing, Support, Operations, Finance, Engineering, People, Legal). "industry" is the world the recipe serves: pick the closest of General, B2B SaaS, Agencies, Professional services, E-commerce, Healthcare, Financial services. Industry and department are independent: a healthcare workflow is Operations + Healthcare; an industry-agnostic workflow is General.
 - Be concrete: name realistic tools and APIs, write steps an engineer could build this week, never vague verbs like "leverage AI".
 - "steps" is the handoff flow: each step names the agent, one concrete action, and where the work goes next. Four to six steps reads best.
 - "skill" is a complete SKILL.md with YAML frontmatter (name, description) and sections: When to use, Inputs, Process, Outputs, Tools and integrations, Guardrails, Examples. It must be copy-paste-ready for Claude Code, OpenCode or Cursor.
@@ -30,12 +31,14 @@ Reply with one JSON object only, no prose, no markdown fences around the JSON.`
 export function buildCookbookUserPrompt(input: {
   problem: string
   departmentHint?: string
+  industryHint?: string
 }): string {
   return [
     'WORKFLOW PROBLEM (the visitor described this):',
     input.problem.trim(),
     '',
     input.departmentHint ? `Department hint: ${input.departmentHint}` : 'Department hint: none given, infer it from the problem.',
+    input.industryHint ? `Industry hint: ${input.industryHint}` : 'Industry hint: none given, infer it from the problem.',
     '',
     'Produce the complete recipe card now: one JSON object, every field filled, valid JSON inside the "workflow" string.',
   ].join('\n')

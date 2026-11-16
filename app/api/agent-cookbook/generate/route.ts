@@ -10,6 +10,7 @@ export const maxDuration = 60
 const BodySchema = z.object({
   problem: z.string().trim().min(10).max(600),
   departmentHint: z.string().trim().max(60).optional(),
+  industryHint: z.string().trim().max(60).optional(),
 })
 
 // Light per-IP limit: this endpoint spends model tokens on every call.
@@ -89,7 +90,11 @@ export async function POST(request: Request) {
       model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
       provider: 'nvidia',
       system: COOKBOOK_SYSTEM_PROMPT,
-      user: buildCookbookUserPrompt({ problem: input.problem, departmentHint: input.departmentHint }),
+      user: buildCookbookUserPrompt({
+        problem: input.problem,
+        departmentHint: input.departmentHint,
+        industryHint: input.industryHint,
+      }),
       schema: GeneratedRecipeSchema,
       runId,
       label: 'agent-cookbook',

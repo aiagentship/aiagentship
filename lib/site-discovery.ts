@@ -20,8 +20,8 @@ import {
   ABOUT,
   AUDIT_SECTION,
   FRAMEWORK,
-} from './offer'
-import { ARTICLES, articleToMarkdown } from './articles/registry'
+} from './offer.ts'
+import { ARTICLES, articleToMarkdown } from './articles/registry.ts'
 
 export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
 
@@ -40,7 +40,7 @@ export const SITE_SECTIONS = {
   contact: { title: 'Contact and next steps', path: '/contact' },
   services: { title: 'Services', path: '/services' },
   about: { title: 'About', path: '/about' },
-  framework: { title: 'Agentic Funnel Framework template', path: '/framework' },
+  framework: { title: 'AI-Native Org Build template', path: '/framework' },
   agents: { title: 'Agent access and tools', path: '/agents' },
 } as const
 export type SectionKey = keyof typeof SITE_SECTIONS
@@ -50,7 +50,7 @@ export const SITE_ACTIONS = {
   demo: { label: 'See the AI Agentship Demo', url: CTAS.secondary.url, section: 'demo', selector: '#demo a' },
   sprint: { label: CTAS.sprint.label, url: CTAS.sprint.url, section: 'pricing', selector: '#pricing a' },
   contact: { label: 'Contact AI Agentship', url: '/contact', section: 'contact', selector: '#contact a' },
-  framework: { label: 'Get the Agentic Funnel Framework', url: '/framework', section: 'pricing', selector: '#pricing a' },
+  framework: { label: 'Get the AI-Native Org Build', url: '/framework', section: 'pricing', selector: '#pricing a' },
 } as const
 
 export const publicPlans = PRICING.plans.map((plan) => ({
@@ -338,8 +338,6 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 ## Offers
 
 ${publicPlans.map((plan) => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
-- [Agent Workforce Kit](https://whop.com/ai-agentship-com/agent-workforce-kit/): $350 one time. The prompts and templates behind an agent team, ready to adapt.
-
 
 ## Key facts
 
@@ -465,6 +463,10 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/audit') return `# Free Agent-Ready Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
   if (normalized === '/framework') return `# AI-Native Org Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
   if (normalized === '/guides') return guidesIndexMarkdown()
+  if (normalized === '/agent-skills') return `# Free Agent Skill Generator\n\nDescribe an agent you want and get a complete, copy-paste-ready SKILL.md for Claude Code, OpenCode, Cursor and similar harnesses. Free, no sign-up.\n\nSource: ${absoluteUrl('/agent-skills')}\n`
+  if (normalized === '/ai-cost-estimator') return `# Free AI Cost Estimator\n\nCompare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.\n\nSource: ${absoluteUrl('/ai-cost-estimator')}\n`
+  if (normalized === '/model-recommender') return `# Free AI Model Recommender\n\nSet your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.\n\nSource: ${absoluteUrl('/model-recommender')}\n`
+  if (normalized === '/agent-cookbook') return `# Free Agent Cookbook\n\nA filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.\n\nSource: ${absoluteUrl('/agent-cookbook')}\n`
   if (normalized.startsWith('/guides/')) return articleMarkdown(normalized.slice('/guides/'.length))
   return undefined
 }

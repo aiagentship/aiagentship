@@ -1,14 +1,14 @@
-import type { Article } from './types'
-import { BATCH_1 } from './batch-1'
-import { BATCH_2 } from './batch-2'
-import { BATCH_3 } from './batch-3'
-import { BATCH_4 } from './batch-4'
-import { BATCH_5 } from './batch-5'
-import { BATCH_6 } from './batch-6'
-import { BATCH_7 } from './batch-7'
+import type { Article } from './types.ts'
+import { BATCH_1 } from './batch-1.ts'
+import { BATCH_2 } from './batch-2.ts'
+import { BATCH_3 } from './batch-3.ts'
+import { BATCH_4 } from './batch-4.ts'
+import { BATCH_5 } from './batch-5.ts'
+import { BATCH_6 } from './batch-6.ts'
+import { BATCH_7 } from './batch-7.ts'
 
-export type { Article, ArticleSection, ArticleFaq, ArticleCategory } from './types'
-export { renderInline, articleToMarkdown } from './types'
+export type { Article, ArticleSection, ArticleFaq, ArticleCategory } from './types.ts'
+export { renderInline, articleToMarkdown } from './types.ts'
 
 export const GUIDE_CATEGORIES = ['Foundations', 'Playbooks', 'Technical'] as const
 

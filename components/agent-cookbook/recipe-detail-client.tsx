@@ -5,7 +5,22 @@ import { RECIPES, type CookbookRecipe } from '@/lib/agent-cookbook/recipes'
 import { BlueprintGate, RecipeCard, RecipeCode, RecipeFlow, RecipeMeta } from './recipe-parts'
 
 export function RecipeDetailClient({ recipe }: { recipe: CookbookRecipe }) {
-  const related = RECIPES.filter((r) => r.department === recipe.department && r.slug !== recipe.slug).slice(0, 3)
+  const related = RECIPES.filter((r) => r.slug !== recipe.slug)
+    .map((r) => {
+      let score = 0
+      if (r.department === recipe.department) score += 2
+      if (r.industry === recipe.industry && recipe.industry !== 'General') score += 1
+      return { r, score }
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => x.r)
+
+  const relatedHeading =
+    recipe.industry !== 'General'
+      ? `More ${recipe.department} recipes for ${recipe.industry}`
+      : `More ${recipe.department} recipes`
 
   return (
     <>
@@ -19,6 +34,7 @@ export function RecipeDetailClient({ recipe }: { recipe: CookbookRecipe }) {
         </Link>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <span className="glass-chip">{recipe.department}</span>
+          {recipe.industry !== 'General' && <span className="glass-chip">{recipe.industry}</span>}
           <span className="glass-chip" style={{ color: 'var(--accent-ink)' }}>
             {recipe.bottleneck}
           </span>
@@ -67,7 +83,7 @@ export function RecipeDetailClient({ recipe }: { recipe: CookbookRecipe }) {
         <section className="!py-6">
           <div className="glass-panel mx-auto max-w-4xl space-y-5 p-5 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="!text-2xl">More {recipe.department} recipes</h2>
+              <h2 className="!text-2xl">{relatedHeading}</h2>
               <Link
                 href="/agent-cookbook"
                 className="text-[13px] underline-offset-4 hover:underline"
