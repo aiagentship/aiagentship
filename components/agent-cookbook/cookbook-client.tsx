@@ -185,7 +185,7 @@ export function CookbookClient() {
                 <RecipeFlow steps={generated.steps} />
               </div>
               <RecipeCode skill={generated.skill} workflow={generated.workflow} />
-              <BlueprintGate slug={generated.slug} title={generated.title} blueprint={generated.blueprint} />
+              <BlueprintGate slug={generated.slug} title={generated.title} blueprint={generated.blueprint} recipeData={generated} />
               <p className="text-[12px] text-text-dim">
                 This card was generated live for your description. Save the skill file or workflow JSON before you leave.
               </p>

@@ -75,7 +75,7 @@ export function RecipeDetailClient({ recipe }: { recipe: CookbookRecipe }) {
             </div>
           </div>
 
-          <BlueprintGate slug={recipe.slug} title={recipe.title} blueprint={recipe.blueprint} />
+          <BlueprintGate slug={recipe.slug} title={recipe.title} blueprint={recipe.blueprint} recipeData={recipe} />
         </div>
       </section>
 

@@ -23,11 +23,41 @@ function rateLimited(ip: string): boolean {
   return false
 }
 
+const StepSchema = z.object({
+  agent: z.string().trim().max(80).default(''),
+  action: z.string().trim().max(400).default(''),
+  handoff: z.string().trim().max(300).default(''),
+})
+
+const BlueprintSchema = z.object({
+  architecture: z.string().trim().max(2000).default(''),
+  guardrails: z.array(z.string().trim().max(500)).max(10).default([]),
+  metrics: z.array(z.string().trim().max(500)).max(10).default([]),
+  failureModes: z.array(z.string().trim().max(500)).max(10).default([]),
+})
+
+const RecipeDataSchema = z
+  .object({
+    title: z.string().trim().max(200).optional(),
+    summary: z.string().trim().max(2000).optional(),
+    trigger: z.string().trim().max(500).optional(),
+    tools: z.array(z.string().trim().max(200)).max(20).optional(),
+    stack: z.array(z.string().trim().max(60)).max(20).optional(),
+    timeToValue: z.string().trim().max(80).optional(),
+    difficulty: z.string().trim().max(40).optional(),
+    steps: z.array(StepSchema).max(10).optional(),
+    skill: z.string().max(25000).optional(),
+    workflow: z.string().max(25000).optional(),
+    blueprint: BlueprintSchema.optional(),
+  })
+  .optional()
+
 const BodySchema = z.object({
   email: z.string().trim().max(320),
   recipe: z.string().trim().max(120).default(''),
   title: z.string().trim().max(200).default(''),
   problem: z.string().trim().max(600).optional(),
+  recipeData: RecipeDataSchema,
 })
 
 function esc(s: string): string {
@@ -138,7 +168,60 @@ export async function POST(request: Request) {
 
   const recipeSlug = parsed.data.recipe
   const title = parsed.data.title
-  const recipe = recipeSlug ? getRecipe(recipeSlug) : undefined
+  const curated = recipeSlug ? getRecipe(recipeSlug) : undefined
+
+  // Build an email-ready recipe from curated data or the client-supplied generated recipe.
+  type EmailRecipe = {
+    title: string
+    slug: string
+    summary: string
+    trigger: string
+    tools: string[]
+    stack: string[]
+    timeToValue: string
+    difficulty: string
+    steps: { agent: string; action: string; handoff: string }[]
+    skill: string
+    workflow: string
+    blueprint: { architecture: string; guardrails: string[]; metrics: string[]; failureModes: string[] }
+  }
+  const rd = parsed.data.recipeData
+  const emailRecipe: EmailRecipe | undefined = curated
+    ? {
+        title: curated.title,
+        slug: curated.slug,
+        summary: curated.summary,
+        trigger: curated.trigger,
+        tools: curated.tools,
+        stack: curated.stack,
+        timeToValue: curated.timeToValue,
+        difficulty: curated.difficulty,
+        steps: curated.steps,
+        skill: curated.skill,
+        workflow: curated.workflow,
+        blueprint: curated.blueprint,
+      }
+    : rd && (rd.title || rd.summary || rd.blueprint)
+      ? {
+          title: rd.title || title || 'Custom agent recipe',
+          slug: recipeSlug || 'custom',
+          summary: rd.summary || '',
+          trigger: rd.trigger || '',
+          tools: rd.tools || [],
+          stack: rd.stack || [],
+          timeToValue: rd.timeToValue || '',
+          difficulty: rd.difficulty || '',
+          steps: rd.steps || [],
+          skill: rd.skill || '',
+          workflow: rd.workflow || '',
+          blueprint: {
+            architecture: rd.blueprint?.architecture || '',
+            guardrails: rd.blueprint?.guardrails || [],
+            metrics: rd.blueprint?.metrics || [],
+            failureModes: rd.blueprint?.failureModes || [],
+          },
+        }
+      : undefined
 
   // Best-effort contact record: upserts the contact in Plunk.
   const track = await trackPlunkEvent({
@@ -174,13 +257,13 @@ export async function POST(request: Request) {
     }
   }
 
-  // Curated recipes: email the blueprint itself, best-effort.
+  // Curated or generated recipes: email the full recipe, best-effort.
   let emailSent = false
-  if (recipe) {
+  if (emailRecipe) {
     const sent = await sendPlunkEmail({
       to: email,
-      subject: `Your blueprint: ${recipe.title}`,
-      body: blueprintEmail(recipe),
+      subject: `Your blueprint: ${emailRecipe.title}`,
+      body: blueprintEmail(emailRecipe),
     })
     emailSent = sent.ok
     if (!sent.ok) console.warn('[plunk] cookbook blueprint email failed:', sent.error)

@@ -141,10 +141,12 @@ export function BlueprintGate({
   slug,
   title,
   blueprint,
+  recipeData,
 }: {
   slug: string
   title: string
   blueprint: RecipeBlueprint
+  recipeData?: CookbookRecipe
 }) {
   const [unlocked, setUnlocked] = useState(false)
   const [email, setEmail] = useState('')
@@ -168,7 +170,7 @@ export function BlueprintGate({
       const response = await fetch('/api/agent-cookbook/unlock', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, recipe: slug, title }),
+        body: JSON.stringify({ email, recipe: slug, title, ...(recipeData ? { recipeData } : {}) }),
       })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(body.error || 'Could not unlock the blueprint.')
