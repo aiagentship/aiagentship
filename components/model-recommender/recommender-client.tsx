@@ -33,6 +33,9 @@ export function ModelRecommenderClient() {
   const [reasoningOnly, setReasoningOnly] = useState(false)
   const [selectedProviders, setSelectedProviders] = useState<string[]>([])
 
+  // The user's actual job / use case, so the AI explanation fits their work.
+  const [job, setJob] = useState('')
+
   const [expState, setExpState] = useState<'idle' | 'running' | 'done' | 'error'>('idle')
   const [explanation, setExplanation] = useState<Explanation | null>(null)
   const [expError, setExpError] = useState('')
@@ -74,6 +77,7 @@ export function ModelRecommenderClient() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           weights,
+          job: job.trim(),
           filters: `min IQ ${minIq}, max blended price $${maxPrice}/1M, open-weights only: ${openOnly}, free tier only: ${freeOnly}, reasoning only: ${reasoningOnly}, providers: ${selectedProviders.length ? selectedProviders.join(', ') : 'all'}`,
           topModels: topModelsText,
         }),
@@ -103,7 +107,8 @@ export function ModelRecommenderClient() {
         <span className="section-eyebrow">Free agent app · powered by Artificial Analysis-style benchmarks</span>
         <h1 className="mx-auto mt-3 max-w-3xl">AI Model Recommender</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          Set your priorities for intelligence, speed, cost and context. Get a ranked list of the best models for your use case across {LLM_MODELS.length} models from every major provider.
+          Describe your job, set your priorities for intelligence, speed, cost and context, and get a ranked list of the
+          best models for your work across {LLM_MODELS.length} models from every major provider. Free, no sign-up.
         </p>
       </header>
 
@@ -113,6 +118,45 @@ export function ModelRecommenderClient() {
             <h2 className="!text-2xl">1. Your priorities</h2>
             <span className="text-[12.5px] text-text-dim">{prioritiesText}</span>
           </div>
+
+          <div className="space-y-2">
+            <label htmlFor="job-desc" className="block text-sm font-semibold">
+              Describe your job <span className="font-normal text-text-dim">(recommended)</span>
+            </label>
+            <textarea
+              id="job-desc"
+              value={job}
+              onChange={(e) => setJob(e.target.value)}
+              rows={3}
+              maxLength={1200}
+              placeholder="Example: I run a 6-person law firm. I want an AI assistant that drafts contract summaries from long PDFs, checks them for errors, and replies to client emails. Work happens in English, accuracy matters more than price, and nothing goes out without my review."
+              className="glass-input w-full resize-y px-4 py-3 text-[14px] leading-relaxed"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11.5px] text-text-dim">
+                The more you say about your work, the better the explanation fits you. This shapes the AI write-up; the ranked list still follows your sliders.
+              </p>
+              <span className="text-[11px] tabular-nums text-text-dim">{job.length}/1200</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                'Draft and review client contracts from long PDFs',
+                'Answer customer support tickets all day, fast and cheap',
+                'Build internal coding agents that touch our codebase',
+                'Summarise meeting recordings into action items',
+              ].map((ex) => (
+                <button
+                  key={ex}
+                  type="button"
+                  onClick={() => setJob((prev) => (prev.trim() ? `${prev.trim()} ${ex}.` : `${ex}.`))}
+                  className="glass-chip cursor-pointer text-left"
+                >
+                  + {ex}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button

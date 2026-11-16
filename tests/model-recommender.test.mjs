@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 
 import { scoreModels, describePriorities, allProviders } from '../lib/model-recommender/scoring.ts'
 import { calcCosts, COST_GOAL_LABELS } from '../lib/ai-cost-estimator/calc.ts'
-import { LLM_MODELS, tierFor, blendedPrice } from '../lib/ai-cost-estimator/models.ts'
+import { LLM_MODELS, tierFor, blendedPrice, latestModels, flagshipModels } from '../lib/ai-cost-estimator/models.ts'
+import { buildModelRecommenderUserPrompt } from '../lib/model-recommender/prompt.ts'
+import { buildTokenCostUserPrompt } from '../lib/ai-cost-estimator/prompt.ts'
 
 const noFilters = {
   minIntelligence: 0,
@@ -231,4 +233,83 @@ test('tierFor derives tiers from blended price', () => {
   assert.equal(tierFor(2, 4), 'balanced')
   assert.equal(tierFor(6, 14), 'premium')
   assert.equal(tierFor(20, 40), 'frontier')
+})
+
+/* Latest-generation surfacing (Newest filter, NEW badges, flagship quick-select) */
+
+test('latest generation includes flagship models from Anthropic, OpenAI and Google', () => {
+  const latest = latestModels()
+  const names = latest.map((m) => m.name)
+  for (const expected of ['Fable 5.2', 'Opus 5.5', 'Sonnet 5.5', 'GPT-6 Astra', 'GPT-6.1 Sol', 'Gemini 4 Carbon']) {
+    assert.ok(names.some((n) => n.includes(expected)), `latest set missing ${expected}`)
+  }
+  assert.ok(latest.length >= 20, `expected a broad latest set, got ${latest.length}`)
+})
+
+test('flagships are latest and intelligence >= 65', () => {
+  for (const m of flagshipModels()) {
+    assert.equal(m.latest, true, `${m.name} should be flagged latest`)
+    assert.ok(m.intelligence >= 65, `${m.name} should be frontier-tier for flagships`)
+  }
+  assert.ok(flagshipModels().length >= 5, 'expected several flagships to compare')
+})
+
+test('latestModels respects a restricted pool', () => {
+  const pool = LLM_MODELS.filter((m) => m.provider.includes('Anthropic'))
+  const latest = latestModels(pool)
+  assert.ok(latest.length > 0)
+  assert.ok(latest.every((m) => pool.includes(m)))
+})
+
+/* Job-aware recommender prompt */
+
+test('recommender prompt includes the user job verbatim when provided', () => {
+  const prompt = buildModelRecommenderUserPrompt({
+    priorities: 'Intelligence 8/10, Cost 3/10',
+    job: 'I run a law firm drafting contracts from long PDFs.',
+    filters: 'min IQ 40',
+    topModels: '#1 Fable 5.2 - score 88/100',
+  })
+  assert.ok(prompt.includes('drafting contracts from long PDFs'), 'job text must reach the model')
+  assert.ok(prompt.includes("THE USER'S JOB"))
+  assert.ok(prompt.includes('Intelligence 8/10'))
+})
+
+test('recommender prompt still works with no job provided', () => {
+  const prompt = buildModelRecommenderUserPrompt({
+    priorities: 'Speed 9/10',
+    job: '   ',
+    filters: 'all',
+    topModels: '#1 Luna - score 70/100',
+  })
+  assert.ok(prompt.includes('not provided'))
+  assert.ok(!prompt.includes('undefined'))
+})
+
+/* Figure discipline in the estimator prompt */
+
+test('estimator prompt forbids invented figures and quotes the computed ones', () => {
+  const prompt = buildTokenCostUserPrompt({
+    goal: 'Best value',
+    tasksPerMonth: 1000,
+    avgInputTokens: 1500,
+    avgOutputTokens: 400,
+    selectedModels: 'GPT-6 Luna: $0.35/month, $0.00035/task',
+    cheapestModel: 'GPT-6 Luna',
+    cheapestMonthly: '$0.35',
+    mostExpensiveModel: 'Fable 5.2',
+    mostExpensiveMonthly: '$28.00',
+    toolingMonthly: '$0.00',
+    aiMonthly: '$0.35',
+    humanMonthly: '$3,000.00',
+    monthlySavings: '$2,999.65',
+    savingsPct: '100.0%',
+    breakEvenMonths: 'immediate',
+    recommendedPick: 'GPT-6 Luna',
+    recommendedReason: 'best intelligence per dollar',
+    qualityFloor: 54,
+  })
+  assert.ok(prompt.includes('Quote them verbatim'), 'figure discipline line must be present')
+  assert.ok(prompt.includes('$0.35/month'), 'per-model computed figures must reach the model')
+  assert.ok(prompt.includes('Never invent'))
 })

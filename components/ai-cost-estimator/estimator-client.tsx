@@ -9,6 +9,7 @@ import {
   TASK_PRESETS,
   TIER_LABELS,
   TIER_COLORS,
+  flagshipModels,
   tierFor,
   type LlmModel,
 } from '@/lib/ai-cost-estimator/models'
@@ -22,10 +23,11 @@ type Recommendation = {
   summary: string
 }
 
-type FilterKey = 'all' | 'budget' | 'balanced' | 'premium' | 'frontier' | 'high-iq' | 'free'
-type SortKey = 'cost' | 'intelligence' | 'speed' | 'value' | 'name'
+type FilterKey = 'all' | 'newest' | 'budget' | 'balanced' | 'premium' | 'frontier' | 'high-iq' | 'free'
+type SortKey = 'newest' | 'cost' | 'intelligence' | 'speed' | 'value' | 'name'
+type CmpSortKey = 'monthly' | 'perTask' | 'iq' | 'speed' | 'name'
 
-const DEFAULT_MODELS = ['openai-gpt-6-luna', 'anthropic-sonnet-5.5', 'openai-gpt-6-1-sol', 'glm-5.3', 'nvidia-nemotron-120b']
+const DEFAULT_MODELS = ['anthropic-fable-5.2', 'openai-gpt-6-luna', 'anthropic-sonnet-5.5', 'openai-gpt-6-1-sol', 'glm-5.3', 'nvidia-nemotron-120b']
 
 function numParam(sp: URLSearchParams, key: string, fallback: number): number {
   const v = sp.get(key)
@@ -54,8 +56,11 @@ function EstimatorInner() {
   const [setupCost, setSetupCost] = useState(numParam(sp, 'setup', 2500))
 
   const [filter, setFilter] = useState<FilterKey>('all')
-  const [sort, setSort] = useState<SortKey>('cost')
+  const [sort, setSort] = useState<SortKey>('newest')
   const [query, setQuery] = useState('')
+
+  // Comparison table sort (results). Cheapest first by default.
+  const [cmpSort, setCmpSort] = useState<{ key: CmpSortKey; dir: 'asc' | 'desc' }>({ key: 'monthly', dir: 'asc' })
 
   // What matters most to the user. Drives the recommended pick and the AI plan.
   const [goal, setGoal] = useState<CostGoal>((sp.get('goal') as CostGoal) || 'balanced')
@@ -160,6 +165,7 @@ function EstimatorInner() {
         if (!m.name.toLowerCase().includes(q) && !m.provider.toLowerCase().includes(q)) return false
       }
       switch (filter) {
+        case 'newest': return Boolean(m.latest)
         case 'budget': return m.tier === 'budget'
         case 'balanced': return m.tier === 'balanced'
         case 'premium': return m.tier === 'premium'
@@ -170,6 +176,7 @@ function EstimatorInner() {
       }
     })
     list = [...list].sort((a, b) => {
+      if (sort === 'newest') return (b.latest ? 1 : 0) - (a.latest ? 1 : 0) || b.intelligence - a.intelligence
       if (sort === 'cost') return (a.inputPer1M + a.outputPer1M) - (b.inputPer1M + b.outputPer1M)
       if (sort === 'intelligence') return b.intelligence - a.intelligence
       if (sort === 'speed') return b.speedTps - a.speedTps
@@ -183,11 +190,40 @@ function EstimatorInner() {
     return list
   }, [allModels, filter, sort, query])
 
-  // Cost ladder: max monthly among selected for scaling bars
+  // Max monthly among selected, for scaling the comparison bars
   const maxMonthly = useMemo(
     () => Math.max(1, ...result.modelCosts.map((m) => m.monthlyUsd)),
     [result.modelCosts],
   )
+
+  // Comparison table rows, sorted by the user's chosen column
+  const sortedComparison = useMemo(() => {
+    const rows = [...result.modelCosts]
+    const dir = cmpSort.dir === 'asc' ? 1 : -1
+    rows.sort((a, b) => {
+      switch (cmpSort.key) {
+        case 'monthly': return (a.monthlyUsd - b.monthlyUsd) * dir
+        case 'perTask': return (a.perTaskUsd - b.perTaskUsd) * dir
+        case 'iq': return (a.model.intelligence - b.model.intelligence) * dir
+        case 'speed': return (a.model.speedTps - b.model.speedTps) * dir
+        case 'name': return a.model.name.localeCompare(b.model.name) * dir
+      }
+    })
+    return rows
+  }, [result.modelCosts, cmpSort])
+
+  function toggleCmpSort(key: CmpSortKey) {
+    setCmpSort((prev) =>
+      prev.key === key
+        ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' }
+        // Cost and per-task default to cheapest first; the rest default high to low.
+        : { key, dir: key === 'monthly' || key === 'perTask' || key === 'name' ? 'asc' : 'desc' },
+    )
+  }
+  function cmpSortIndicator(key: CmpSortKey) {
+    if (cmpSort.key !== key) return <span className="opacity-40">↕</span>
+    return <span>{cmpSort.dir === 'asc' ? '↑' : '↓'}</span>
+  }
 
   async function getRecommendation() {
     if (selectedModelIds.length === 0) {
@@ -355,14 +391,14 @@ function EstimatorInner() {
               className="glass-input flex-1 min-w-[200px] px-4 py-2 text-[14px]"
             />
             <div className="flex flex-wrap gap-1.5">
-              {(['all', 'budget', 'balanced', 'premium', 'frontier', 'high-iq', 'free'] as FilterKey[]).map((f) => (
+              {(['all', 'newest', 'budget', 'balanced', 'premium', 'frontier', 'high-iq', 'free'] as FilterKey[]).map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setFilter(f)}
                   className={`glass-chip cursor-pointer ${filter === f ? 'glass-chip--accent' : ''}`}
                 >
-                  {f === 'high-iq' ? 'IQ ≥ 60' : f === 'free' ? 'Free tier' : f.charAt(0).toUpperCase() + f.slice(1)}
+                  {f === 'newest' ? 'Newest' : f === 'high-iq' ? 'IQ ≥ 60' : f === 'free' ? 'Free tier' : f.charAt(0).toUpperCase() + f.slice(1)}
                 </button>
               ))}
             </div>
@@ -371,6 +407,7 @@ function EstimatorInner() {
               onChange={(e) => setSort(e.target.value as SortKey)}
               className="glass-input px-3 py-2 text-[13px]"
             >
+              <option value="newest">Sort: newest first</option>
               <option value="cost">Sort: cost</option>
               <option value="intelligence">Sort: intelligence</option>
               <option value="speed">Sort: speed</option>
@@ -380,6 +417,14 @@ function EstimatorInner() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedModelIds(flagshipModels(allModels).map((m) => m.id))}
+              className="glass-chip glass-chip--accent cursor-pointer"
+              title="Newest frontier models from Anthropic, OpenAI, Google, Kimi, Qwen, GLM and DeepSeek"
+            >
+              Select newest flagships
+            </button>
             <button type="button" onClick={() => setSelectedModelIds((prev) => Array.from(new Set([...prev, ...filteredModels.map((m) => m.id)])))} className="glass-chip cursor-pointer">
               Select all shown
             </button>
@@ -445,7 +490,14 @@ function EstimatorInner() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-[13.5px] font-semibold truncate">{m.name}</p>
+                      <p className="text-[13.5px] font-semibold truncate">
+                        {m.name}
+                        {m.latest && (
+                          <span className="ml-1.5 inline-block rounded-full bg-[rgba(193,95,60,.14)] px-1.5 py-px align-middle text-[9px] font-bold tracking-wide" style={{ color: 'var(--accent-ink)' }}>
+                            NEW
+                          </span>
+                        )}
+                      </p>
                       <p className="text-[11.5px] text-text-dim truncate">{m.provider}</p>
                     </div>
                     <span className={`text-[11px] font-semibold ${TIER_COLORS[m.tier]}`}>{TIER_LABELS[m.tier]}</span>
@@ -557,41 +609,95 @@ function EstimatorInner() {
             )}
           </div>
 
-          {/* Cost ladder */}
+          {/* Comparison table: every selected model, cheapest to expensive by default */}
           {result.modelCosts.length > 0 && (
             <div className="space-y-2">
-              <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">Monthly cost by model</p>
-              <div className="space-y-1.5">
-                {result.modelCosts
-                  .slice()
-                  .sort((a, b) => a.monthlyUsd - b.monthlyUsd)
-                  .map((mc) => {
-                    const pct = (mc.monthlyUsd / maxMonthly) * 100
-                    const isCheapest = mc.model.id === result.cheapestModelId
-                    const isBestValue = mc.model.id === result.bestValueModelId
-                    return (
-                      <div key={mc.model.id} className="flex items-center gap-3">
-                        <div className="w-40 shrink-0 truncate text-[12.5px]">
-                          {mc.model.name}
-                          {isCheapest && <span className="ml-1 text-[10px] text-emerald-400">★ cheapest</span>}
-                          {isBestValue && !isCheapest && <span className="ml-1 text-[10px] text-amber-400">★ best value</span>}
-                        </div>
-                        <div className="flex-1 h-6 rounded bg-white/5 overflow-hidden">
-                          <div
-                            className={`h-full rounded ${isCheapest ? 'bg-emerald-400/70' : 'bg-sky-400/50'}`}
-                            style={{ width: `${Math.max(2, pct)}%` }}
-                          />
-                        </div>
-                        <div className="w-24 shrink-0 text-right text-[12.5px] tabular-nums">
-                          {formatUsd(mc.monthlyUsd)}
-                        </div>
-                        <div className="w-16 shrink-0 text-right text-[11px] text-text-dim tabular-nums">
-                          IQ {mc.model.intelligence}
-                        </div>
-                      </div>
-                    )
-                  })}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">
+                  Compare every model · {result.modelCosts.length} selected
+                </p>
+                <p className="text-[11.5px] text-text-dim">Tap a column header to re-sort (cheapest first by default)</p>
               </div>
+              <div className="overflow-x-auto rounded-xl border border-hairline">
+                <table className="w-full min-w-[640px] text-[13px]">
+                  <thead>
+                    <tr className="border-b border-hairline bg-white/10 text-[11.5px] uppercase tracking-wide text-text-dim">
+                      <th className="px-3 py-2.5 text-left font-semibold">
+                        <button type="button" className="cursor-pointer hover:text-foreground" onClick={() => toggleCmpSort('name')}>
+                          Model {cmpSortIndicator('name')}
+                        </button>
+                      </th>
+                      <th className="px-3 py-2.5 text-right font-semibold">
+                        <button type="button" className="cursor-pointer hover:text-foreground" onClick={() => toggleCmpSort('monthly')}>
+                          Monthly {cmpSortIndicator('monthly')}
+                        </button>
+                      </th>
+                      <th className="px-3 py-2.5 text-right font-semibold">
+                        <button type="button" className="cursor-pointer hover:text-foreground" onClick={() => toggleCmpSort('perTask')}>
+                          Per task {cmpSortIndicator('perTask')}
+                        </button>
+                      </th>
+                      <th className="px-3 py-2.5 text-right font-semibold">
+                        <button type="button" className="cursor-pointer hover:text-foreground" onClick={() => toggleCmpSort('iq')}>
+                          IQ {cmpSortIndicator('iq')}
+                        </button>
+                      </th>
+                      <th className="px-3 py-2.5 text-right font-semibold">
+                        <button type="button" className="cursor-pointer hover:text-foreground" onClick={() => toggleCmpSort('speed')}>
+                          Speed {cmpSortIndicator('speed')}
+                        </button>
+                      </th>
+                      <th className="px-3 py-2.5 text-right font-semibold">Context</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sortedComparison.map((mc, i) => {
+                      const isCheapest = mc.model.id === result.cheapestModelId
+                      const isBestValue = mc.model.id === result.bestValueModelId
+                      const isRecommended = mc.model.id === result.recommendedModelId
+                      const pct = (mc.monthlyUsd / maxMonthly) * 100
+                      return (
+                        <tr key={mc.model.id} className={`border-b border-hairline/60 last:border-0 ${isRecommended ? 'bg-[rgba(193,95,60,.07)]' : i % 2 === 1 ? 'bg-white/[.03]' : ''}`}>
+                          <td className="px-3 py-2.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-semibold">{mc.model.name}</span>
+                              {mc.model.latest && (
+                                <span className="rounded-full bg-[rgba(193,95,60,.14)] px-1.5 py-px text-[9px] font-bold tracking-wide" style={{ color: 'var(--accent-ink)' }}>
+                                  NEW
+                                </span>
+                              )}
+                              {isRecommended && <span className="text-[10px] font-semibold" style={{ color: 'var(--accent-ink)' }}>★ pick</span>}
+                              {isCheapest && <span className="text-[10px] text-emerald-600">★ cheapest</span>}
+                              {isBestValue && !isCheapest && <span className="text-[10px] text-amber-600">★ best value</span>}
+                            </div>
+                            <p className="text-[11px] text-text-dim">{mc.model.provider}</p>
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <div className="flex items-center justify-end gap-2">
+                              <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-white/10 sm:block">
+                                <div
+                                  className={`h-full rounded-full ${isCheapest ? 'bg-emerald-400/80' : 'bg-[rgba(193,95,60,.55)]'}`}
+                                  style={{ width: `${Math.max(4, pct)}%` }}
+                                />
+                              </div>
+                              <span className="tabular-nums font-medium">{formatUsd(mc.monthlyUsd)}</span>
+                            </div>
+                          </td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-muted-foreground">{formatUsd(mc.perTaskUsd)}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums">{mc.model.intelligence}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-muted-foreground">{mc.model.speedTps}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-muted-foreground">
+                            {mc.model.contextK >= 1000 ? `${(mc.model.contextK / 1000).toFixed(0)}M` : `${mc.model.contextK}K`}
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11.5px] text-text-dim">
+                Monthly cost = your workload run entirely on that one model, at list prices. Per task = monthly ÷ {tasksPerMonth.toLocaleString()} tasks.
+              </p>
             </div>
           )}
 
@@ -623,9 +729,11 @@ function EstimatorInner() {
         <div className="glass-panel mx-auto max-w-5xl p-5 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="!text-2xl">5. AI routing recommendation</h2>
-              <p className="mt-2 text-[14px] text-muted-foreground">
-                Get a model-by-model routing plan, cost levers and risk notes tailored to these numbers.
+              <h2 className="!text-2xl">5. AI recommendation</h2>
+              <p className="mt-2 max-w-xl text-[14px] text-muted-foreground">
+                Not sure how to split the work across models? Get an AI-written plan that says which of your selected
+                models to use for what, what each one should cost at your volume, and where the risks are. Every figure
+                it quotes comes from the math above.
               </p>
             </div>
             <button
@@ -648,7 +756,7 @@ function EstimatorInner() {
             <div className="mt-6 space-y-4">
               <p className="text-[15px] font-semibold">{recommendation.summary}</p>
               <div className="glass-inset p-4">
-                <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">Recommended routing</p>
+                <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">Which model for which job</p>
                 <p className="mt-2 text-[14px] leading-relaxed">{recommendation.recommended_routing}</p>
               </div>
               <div className="glass-inset p-4">

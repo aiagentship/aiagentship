@@ -15,6 +15,7 @@ const BodySchema = z.object({
     context: z.number().min(0).max(10),
   }),
   filters: z.string().max(500),
+  job: z.string().max(1200).optional().default(''),
   topModels: z.string().min(10).max(4000),
 })
 
@@ -59,6 +60,7 @@ export async function POST(request: Request) {
       system: MODEL_RECOMMENDER_SYSTEM_PROMPT,
       user: buildModelRecommenderUserPrompt({
         priorities,
+        job: input.job,
         filters: input.filters,
         topModels: input.topModels,
       }),

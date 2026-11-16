@@ -18,6 +18,8 @@ export type LlmModel = {
   tier: 'budget' | 'balanced' | 'premium' | 'frontier'
   notes?: string
   estimated?: boolean
+  /** Newest generation as of November 2026 (drives the "Newest" filter). */
+  latest?: boolean
 }
 
 export function blendedPrice(m: Pick<LlmModel, 'inputPer1M' | 'outputPer1M'>): number {
@@ -110,6 +112,37 @@ export const LLM_MODELS: LlmModel[] = [
   // ---- NVIDIA NIM ----
   { id: 'nvidia-nemotron-120b', name: 'Nemotron 3.5 Super 120B', provider: 'NVIDIA NIM', inputPer1M: 0.00, outputPer1M: 0.00, contextK: 128, intelligence: 38, speedTps: 60, tier: 'budget', notes: 'free tier' },
 ]
+
+// Newest-generation models (November 2026), kept in one place so "what counts
+// as current" stays easy to update. The estimator's Newest filter, the NEW
+// badges and the flagship quick-select all read from this list.
+const LATEST_IDS = new Set<string>([
+  // Anthropic
+  'anthropic-fable-5.2', 'anthropic-opus-5.5', 'anthropic-sonnet-5.5', 'anthropic-haiku-5.5',
+  // OpenAI
+  'openai-gpt-6-astra', 'openai-gpt-6-1-sol', 'openai-gpt-6-1-terra', 'openai-gpt-6-luna',
+  // Google
+  'google-gemini-4-carbon', 'google-gemini-4-argon', 'google-gemini-4-hydrogen',
+  // Moonshot / Alibaba / Zhipu / DeepSeek
+  'kimi-k3.1-pro', 'qwen3.8-max', 'qwen3.5-flash', 'qwen3.8-flash-next',
+  'glm-5.3', 'glm-5.3-flash', 'glm-5.2',
+  'deepseek-v4-pro', 'deepseek-v4.1-flash',
+  // xAI / Mistral / MiniMax / Meta / Groq / NVIDIA
+  'xai-grok-4.7', 'mistral-large-3', 'minimax-m3.1-flash',
+  'meta-llama-4-maverick', 'meta-llama-4-scout',
+  'groq-qwen3.8-27b', 'nvidia-nemotron-120b',
+])
+for (const m of LLM_MODELS) if (LATEST_IDS.has(m.id)) m.latest = true
+
+/** Newest-generation models in the pool (optionally restricted to a pool). */
+export function latestModels(pool: LlmModel[] = LLM_MODELS): LlmModel[] {
+  return pool.filter((m) => m.latest)
+}
+
+/** Newest frontier-tier models worth comparing side by side. */
+export function flagshipModels(pool: LlmModel[] = LLM_MODELS): LlmModel[] {
+  return pool.filter((m) => m.latest && m.intelligence >= 65)
+}
 
 export type ToolIntegration = {
   id: string
