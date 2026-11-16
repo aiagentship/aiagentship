@@ -42,22 +42,73 @@ function list(items: string[]): string {
   return items.map((item) => `<li>${esc(item)}</li>`).join('')
 }
 
-function blueprintEmail(recipe: { title: string; slug: string; blueprint: { architecture: string; guardrails: string[]; metrics: string[]; failureModes: string[] } }): string {
+function blueprintEmail(recipe: {
+  title: string
+  slug: string
+  summary: string
+  trigger: string
+  tools: string[]
+  stack: string[]
+  timeToValue: string
+  difficulty: string
+  steps: { agent: string; action: string; handoff: string }[]
+  skill: string
+  workflow: string
+  blueprint: { architecture: string; guardrails: string[]; metrics: string[]; failureModes: string[] }
+}): string {
   const url = absoluteUrl(`/agent-cookbook/${recipe.slug}`)
+  const difficultyLabel =
+    recipe.difficulty === 'quick-win' ? 'Quick win' : recipe.difficulty === 'weekend' ? 'Weekend build' : 'Project'
   return `<!doctype html>
 <html>
-<body style="font-family:Georgia,serif;color:#1f1d1a;line-height:1.6">
+<body style="font-family:Georgia,serif;color:#1f1d1a;line-height:1.6;max-width:680px;margin:0 auto;padding:24px">
   <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#625a50">AI Agentship · Agent Cookbook</p>
-  <h1 style="font-size:22px;margin:8px 0 16px">Blueprint: ${esc(recipe.title)}</h1>
-  <p style="font-size:15px">${esc(recipe.blueprint.architecture)}</p>
-  <h2 style="font-size:16px;margin:24px 0 6px">Guardrails</h2>
+  <h1 style="font-size:22px;margin:8px 0 6px">Blueprint: ${esc(recipe.title)}</h1>
+  <p style="font-size:14px;color:#625a50;margin:0 0 16px">${esc(recipe.timeToValue)} · ${difficultyLabel}</p>
+  <p style="font-size:15px">${esc(recipe.summary)}</p>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">Trigger</h2>
+  <p style="font-size:14px">${esc(recipe.trigger)}</p>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">Required tools &amp; APIs</h2>
+  <p style="font-size:14px">${esc(recipe.tools.join(' · '))}</p>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">Tech stack</h2>
+  <p style="font-size:14px">${esc(recipe.stack.join(' · '))}</p>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">How the agents hand off work</h2>
+  <ol style="font-size:14px;padding-left:20px">
+    ${recipe.steps
+      .map(
+        (s, i) =>
+          `<li style="margin-bottom:10px"><strong>${i + 1}. ${esc(s.agent)}</strong> — ${esc(s.action)}<br /><span style="color:#625a50;font-size:13px">Handoff: ${esc(s.handoff)}</span></li>`,
+      )
+      .join('')}
+  </ol>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">Blueprint</h2>
+  <p style="font-size:14px">${esc(recipe.blueprint.architecture)}</p>
+  <h3 style="font-size:14px;margin:16px 0 4px">Guardrails</h3>
   <ul style="font-size:14px">${list(recipe.blueprint.guardrails)}</ul>
-  <h2 style="font-size:16px;margin:24px 0 6px">Metrics worth watching</h2>
+  <h3 style="font-size:14px;margin:16px 0 4px">Metrics worth watching</h3>
   <ul style="font-size:14px">${list(recipe.blueprint.metrics)}</ul>
-  <h2 style="font-size:16px;margin:24px 0 6px">Failure modes</h2>
+  <h3 style="font-size:14px;margin:16px 0 4px">Failure modes</h3>
   <ul style="font-size:14px">${list(recipe.blueprint.failureModes)}</ul>
-  <p style="font-size:14px;margin-top:28px"><a href="${url}" style="color:#a3472a">Open the full recipe</a> (skill file, workflow JSON and step-by-step flow).</p>
-  <p style="font-size:12px;color:#625a50">You are receiving this because you unlocked a blueprint on the Agent Cookbook. Reply any time to be removed.</p>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">SKILL.md (copy-paste ready)</h2>
+  <pre style="font-size:12px;background:#f6f3ee;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;overflow-x:auto">${esc(recipe.skill)}</pre>
+
+  <h2 style="font-size:16px;margin:24px 0 6px">Workflow JSON (portable spec)</h2>
+  <pre style="font-size:12px;background:#f6f3ee;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;overflow-x:auto">${esc(recipe.workflow)}</pre>
+
+  <p style="font-size:14px;margin-top:28px"><a href="${url}" style="color:#a3472a">Open the full recipe on the site</a> (interactive version, with the same content).</p>
+
+  <hr style="border:none;border-top:1px solid #e5e5e5;margin:28px 0" />
+  <p style="font-size:12px;color:#666">
+    AI Agentship &middot; aiagentship.com &middot; Building AI-native organizations for B2B service firms.<br />
+    You are receiving this because you unlocked a blueprint on the Agent Cookbook. Reply any time to be removed.<br />
+    To unsubscribe from future emails, <a href="mailto:hello@aiagentship.com?subject=Unsubscribe" style="color:#666">click here</a>.
+  </p>
 </body>
 </html>`
 }
