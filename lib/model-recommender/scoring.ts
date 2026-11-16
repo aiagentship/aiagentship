@@ -2,8 +2,12 @@
 // Mirrors the spirit of artificialanalysis.ai/models/recommend: the user sets
 // the importance of intelligence, speed, cost and context, and models are
 // ranked by a weighted composite score.
+//
+// Each dimension is normalized WITHIN the candidate set (after filters), on a
+// log scale for speed/price/context, so moving a slider visibly reshuffles the
+// ranking no matter which models are in play.
 
-import { LLM_MODELS, type LlmModel } from '@/lib/ai-cost-estimator/models'
+import { LLM_MODELS, blendedPrice, type LlmModel } from '../ai-cost-estimator/models.ts'
 
 export type Weights = {
   intelligence: number // 0-10
@@ -28,12 +32,14 @@ export type ScoredModel = {
   rank: number
 }
 
-const maxSpeed = Math.max(...LLM_MODELS.map((m) => m.speedTps))
-const maxContext = Math.max(...LLM_MODELS.map((m) => m.contextK))
-const maxBlended = Math.max(...LLM_MODELS.map((m) => (m.inputPer1M + m.outputPer1M) / 2))
-
-function blended(m: LlmModel) {
-  return (m.inputPer1M + m.outputPer1M) / 2
+function logNorm(values: number[], v: number): number {
+  const min = Math.min(...values)
+  const max = Math.max(...values)
+  if (!(max > min)) return 50
+  const lo = Math.log10(min + 1)
+  const hi = Math.log10(max + 1)
+  if (!(hi > lo)) return 50
+  return ((Math.log10(v + 1) - lo) / (hi - lo)) * 100
 }
 
 export function scoreModels(weights: Weights, filters: Filters): ScoredModel[] {
@@ -47,19 +53,25 @@ export function scoreModels(weights: Weights, filters: Filters): ScoredModel[] {
 
   const candidates = LLM_MODELS.filter((m) => {
     if (m.intelligence < filters.minIntelligence) return false
-    if (blended(m) > filters.maxBlendedPrice) return false
-    if (filters.openWeightsOnly && !/open/i.test(m.provider) && !/open/i.test(m.notes ?? '')) return false
+    if (blendedPrice(m) > filters.maxBlendedPrice) return false
+    if (filters.openWeightsOnly && !/\(open\)|open weights/i.test(`${m.provider} ${m.notes ?? ''}`)) return false
     if (filters.freeTierOnly && !(m.inputPer1M === 0 && m.outputPer1M === 0)) return false
-    if (filters.reasoningOnly && !/reasoning/i.test(m.notes ?? '') && !/reasoning/i.test(m.tier)) return false
+    if (filters.reasoningOnly && !/reasoning/i.test(m.notes ?? '')) return false
     if (filters.providers.length && !filters.providers.includes(m.provider)) return false
     return true
   })
 
+  if (candidates.length === 0) return []
+
+  const speeds = candidates.map((m) => m.speedTps)
+  const prices = candidates.map((m) => blendedPrice(m))
+  const contexts = candidates.map((m) => m.contextK)
+
   const scored = candidates.map((m) => {
-    const speedScore = (m.speedTps / maxSpeed) * 100
-    const costScore = (1 - blended(m) / maxBlended) * 100
-    const contextScore = (Math.log10(m.contextK + 1) / Math.log10(maxContext + 1)) * 100
     const intelligenceScore = m.intelligence
+    const speedScore = logNorm(speeds, m.speedTps)
+    const costScore = 100 - logNorm(prices, blendedPrice(m))
+    const contextScore = logNorm(contexts, m.contextK)
     const score =
       wn.intelligence * intelligenceScore +
       wn.speed * speedScore +
@@ -78,11 +90,32 @@ export function scoreModels(weights: Weights, filters: Filters): ScoredModel[] {
     }
   })
 
-  scored.sort((a, b) => b.score - a.score)
+  // Stable, deterministic order: score desc, then intelligence desc, then name.
+  scored.sort(
+    (a, b) =>
+      b.score - a.score ||
+      b.model.intelligence - a.model.intelligence ||
+      a.model.name.localeCompare(b.model.name),
+  )
   scored.forEach((s, i) => (s.rank = i + 1))
   return scored
 }
 
 export function allProviders(): string[] {
   return Array.from(new Set(LLM_MODELS.map((m) => m.provider))).sort()
+}
+
+/** Human-readable line describing which priorities dominate the current weights. */
+export function describePriorities(weights: Weights): string {
+  const entries: [string, number][] = [
+    ['intelligence', weights.intelligence],
+    ['speed', weights.speed],
+    ['cost', weights.cost],
+    ['context', weights.context],
+  ]
+  entries.sort((a, b) => b[1] - a[1])
+  const sum = entries.reduce((s, [, v]) => s + v, 0) || 1
+  return entries
+    .map(([k, v]) => `${k} ${v}/10 (${Math.round((v / sum) * 100)}%)`)
+    .join(', ')
 }

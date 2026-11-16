@@ -18,6 +18,16 @@ const BodySchema = z.object({
   topModels: z.string().min(10).max(4000),
 })
 
+// Keep AI output inside the site's copy rules: no em/en dashes, typographic
+// apostrophes.
+function sanitize(s: string): string {
+  return s
+    .replace(/[\u2014\u2013]/g, ' - ')
+    .replace(/(\w)'(\w)/g, "$1\u2019$2")
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 export async function POST(request: Request) {
   let body: unknown
   try {
@@ -31,6 +41,16 @@ export async function POST(request: Request) {
   }
   const input = parsed.data
   const runId = `recommender-${crypto.randomUUID()}`
+
+  const prioritiesList: [string, number][] = [
+    ['Intelligence', input.weights.intelligence],
+    ['Speed', input.weights.speed],
+    ['Cost', input.weights.cost],
+    ['Context', input.weights.context],
+  ]
+  prioritiesList.sort((a, b) => b[1] - a[1])
+  const priorities = prioritiesList.map(([k, v]) => `${k} ${v}/10`).join(', ')
+
   try {
     const result = await generate({
       tier: 'blueprint',
@@ -38,7 +58,7 @@ export async function POST(request: Request) {
       provider: 'nvidia',
       system: MODEL_RECOMMENDER_SYSTEM_PROMPT,
       user: buildModelRecommenderUserPrompt({
-        weights: `Intelligence ${input.weights.intelligence}/10, Speed ${input.weights.speed}/10, Cost ${input.weights.cost}/10, Context ${input.weights.context}/10`,
+        priorities,
         filters: input.filters,
         topModels: input.topModels,
       }),
@@ -49,7 +69,16 @@ export async function POST(request: Request) {
       maxTokens: 900,
       reasoningEffort: 'low',
     })
-    return NextResponse.json({ explanation: result.data, model: result.model })
+    const data = result.data
+    return NextResponse.json({
+      explanation: {
+        headline: sanitize(data.headline),
+        why: sanitize(data.why),
+        tradeoffs: sanitize(data.tradeoffs),
+        alternatives: data.alternatives.map(sanitize),
+      },
+      model: result.model,
+    })
   } catch (error) {
     console.error('[model-recommender] generation failed:', error instanceof Error ? error.message : String(error))
     return NextResponse.json({ error: 'We could not generate an explanation right now. Please try again.' }, { status: 502 })

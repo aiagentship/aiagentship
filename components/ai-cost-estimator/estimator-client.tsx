@@ -9,9 +9,10 @@ import {
   TASK_PRESETS,
   TIER_LABELS,
   TIER_COLORS,
+  tierFor,
   type LlmModel,
-} from '@/lib/token-cost-estimator/models'
-import { calcCosts, formatUsd } from '@/lib/token-cost-estimator/calc'
+} from '@/lib/ai-cost-estimator/models'
+import { calcCosts, formatUsd, COST_GOAL_LABELS, type CostGoal } from '@/lib/ai-cost-estimator/calc'
 
 type Recommendation = {
   recommended_routing: string
@@ -24,7 +25,7 @@ type Recommendation = {
 type FilterKey = 'all' | 'budget' | 'balanced' | 'premium' | 'frontier' | 'high-iq' | 'free'
 type SortKey = 'cost' | 'intelligence' | 'speed' | 'value' | 'name'
 
-const DEFAULT_MODELS = ['groq-gpt-oss-20b', 'groq-gpt-oss-120b', 'openai-gpt-4o-mini', 'openai-gpt-4o', 'deepseek-v3.2']
+const DEFAULT_MODELS = ['openai-gpt-6-luna', 'anthropic-sonnet-5.5', 'openai-gpt-6-1-sol', 'glm-5.3', 'nvidia-nemotron-120b']
 
 function numParam(sp: URLSearchParams, key: string, fallback: number): number {
   const v = sp.get(key)
@@ -56,6 +57,34 @@ function EstimatorInner() {
   const [sort, setSort] = useState<SortKey>('cost')
   const [query, setQuery] = useState('')
 
+  // What matters most to the user. Drives the recommended pick and the AI plan.
+  const [goal, setGoal] = useState<CostGoal>((sp.get('goal') as CostGoal) || 'balanced')
+
+  // User-added custom models (persisted in localStorage)
+  const [customModels, setCustomModels] = useState<LlmModel[]>([])
+  const [showCustomForm, setShowCustomForm] = useState(false)
+  const [cmName, setCmName] = useState('')
+  const [cmProvider, setCmProvider] = useState('')
+  const [cmInput, setCmInput] = useState(1)
+  const [cmOutput, setCmOutput] = useState(4)
+  const [cmIq, setCmIq] = useState(50)
+  const [cmSpeed, setCmSpeed] = useState(80)
+  const [cmContext, setCmContext] = useState(128)
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('ai-cost-estimator:custom-models')
+      if (raw) setCustomModels(JSON.parse(raw))
+    } catch {}
+  }, [])
+  useEffect(() => {
+    try {
+      localStorage.setItem('ai-cost-estimator:custom-models', JSON.stringify(customModels))
+    } catch {}
+  }, [customModels])
+
+  const allModels = useMemo(() => [...LLM_MODELS, ...customModels], [customModels])
+
   const [recState, setRecState] = useState<'idle' | 'running' | 'done' | 'error'>('idle')
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null)
   const [recError, setRecError] = useState('')
@@ -77,10 +106,11 @@ function EstimatorInner() {
       params.set('hours', String(humanHours))
       params.set('rate', String(hourlyRate))
       params.set('setup', String(setupCost))
-      router.replace(`/token-cost-estimator?${params.toString()}`, { scroll: false })
+      params.set('goal', goal)
+      router.replace(`/ai-cost-estimator?${params.toString()}`, { scroll: false })
     }, 400)
     return () => { if (syncTimer.current) clearTimeout(syncTimer.current) }
-  }, [presetId, tasksPerMonth, avgInputTokens, avgOutputTokens, selectedModelIds, selectedToolIds, humanHours, hourlyRate, setupCost, router])
+  }, [presetId, tasksPerMonth, avgInputTokens, avgOutputTokens, selectedModelIds, selectedToolIds, humanHours, hourlyRate, setupCost, goal, router])
 
   function applyPreset(id: string) {
     setPresetId(id)
@@ -104,6 +134,7 @@ function EstimatorInner() {
   const result = useMemo(
     () =>
       calcCosts({
+        goal,
         tasksPerMonth,
         avgInputTokens,
         avgOutputTokens,
@@ -112,12 +143,18 @@ function EstimatorInner() {
         humanHoursPerMonth: humanHours,
         hourlyRate,
         setupCostUsd: setupCost,
+        models: allModels,
       }),
-    [tasksPerMonth, avgInputTokens, avgOutputTokens, selectedModelIds, selectedToolIds, humanHours, hourlyRate, setupCost],
+    [goal, tasksPerMonth, avgInputTokens, avgOutputTokens, selectedModelIds, selectedToolIds, humanHours, hourlyRate, setupCost, allModels],
   )
 
+  const savingsPositive = result.monthlySavingsUsd > 0
+  const bestValueModel = result.bestValueModelId ? allModels.find((m) => m.id === result.bestValueModelId) : null
+  const recommendedModel = result.recommendedModelId ? allModels.find((m) => m.id === result.recommendedModelId) ?? null : null
+  const recommendedCost = recommendedModel ? result.modelCosts.find((c) => c.model.id === recommendedModel.id) ?? null : null
+
   const filteredModels = useMemo(() => {
-    let list = LLM_MODELS.filter((m) => {
+    let list = allModels.filter((m) => {
       if (query.trim()) {
         const q = query.toLowerCase()
         if (!m.name.toLowerCase().includes(q) && !m.provider.toLowerCase().includes(q)) return false
@@ -144,7 +181,7 @@ function EstimatorInner() {
       return a.name.localeCompare(b.name)
     })
     return list
-  }, [filter, sort, query])
+  }, [allModels, filter, sort, query])
 
   // Cost ladder: max monthly among selected for scaling bars
   const maxMonthly = useMemo(
@@ -164,10 +201,11 @@ function EstimatorInner() {
       .map((mc) => `${mc.model.name} (${mc.model.provider}): ${formatUsd(mc.monthlyUsd)}/mo, ${formatUsd(mc.perTaskUsd)}/task, intelligence ${mc.model.intelligence}/100, ${mc.model.speedTps} tok/s`)
       .join('\n')
     try {
-      const response = await fetch('/api/token-cost-estimator', {
+      const response = await fetch('/api/ai-cost-estimator', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          goal,
           tasksPerMonth,
           avgInputTokens,
           avgOutputTokens,
@@ -177,9 +215,9 @@ function EstimatorInner() {
           hourlyRate,
           setupCostUsd: setupCost,
           computed: {
-            cheapestModel: result.cheapestModelId ? LLM_MODELS.find((m) => m.id === result.cheapestModelId)?.name ?? '' : '',
+            cheapestModel: result.cheapestModelId ? allModels.find((m) => m.id === result.cheapestModelId)?.name ?? '' : '',
             cheapestMonthly: formatUsd(result.aiMonthlyUsd - result.toolingMonthlyUsd),
-            mostExpensiveModel: result.mostExpensiveModelId ? LLM_MODELS.find((m) => m.id === result.mostExpensiveModelId)?.name ?? '' : '',
+            mostExpensiveModel: result.mostExpensiveModelId ? allModels.find((m) => m.id === result.mostExpensiveModelId)?.name ?? '' : '',
             mostExpensiveMonthly: result.modelCosts.length ? formatUsd(Math.max(...result.modelCosts.map((m) => m.monthlyUsd))) : '$0',
             toolingMonthly: formatUsd(result.toolingMonthlyUsd),
             aiMonthly: formatUsd(result.aiMonthlyUsd),
@@ -188,7 +226,10 @@ function EstimatorInner() {
             savingsPct: result.savingsPct.toFixed(1) + '%',
             breakEvenMonths: result.breakEvenMonths === null ? 'never (no savings)' : result.breakEvenMonths === 0 ? 'immediate' : `${result.breakEvenMonths} months`,
             selectedModels: selectedModelsText,
-            bestValueModel: result.bestValueModelId ? LLM_MODELS.find((m) => m.id === result.bestValueModelId)?.name ?? '' : '',
+            bestValueModel: result.bestValueModelId ? allModels.find((m) => m.id === result.bestValueModelId)?.name ?? '' : '',
+            recommendedPick: recommendedModel?.name ?? '',
+            recommendedReason: result.recommendedReason,
+            qualityFloor: result.qualityFloorIq,
           },
         }),
       })
@@ -231,6 +272,8 @@ function EstimatorInner() {
       ['Human hours/month', humanHours],
       ['Hourly rate', hourlyRate],
       ['Setup cost', setupCost],
+      ['Goal', COST_GOAL_LABELS[goal]],
+      ['Recommended model', recommendedModel?.name ?? ''],
       ['AI cost/month (cheapest + tooling)', result.aiMonthlyUsd.toFixed(2)],
       ['Human labor/month', result.humanMonthlyUsd.toFixed(2)],
       ['Monthly savings', result.monthlySavingsUsd.toFixed(2)],
@@ -248,19 +291,16 @@ function EstimatorInner() {
     URL.revokeObjectURL(url)
   }
 
-  const savingsPositive = result.monthlySavingsUsd > 0
-  const bestValueModel = result.bestValueModelId ? LLM_MODELS.find((m) => m.id === result.bestValueModelId) : null
-
   return (
     <>
       <header className="page-hero !px-0 !pt-0 text-center">
         <span className="section-eyebrow">Free agent app · powered by Artificial Analysis benchmarks</span>
         <h1 className="mx-auto mt-3 max-w-3xl">AI Cost Estimator</h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          Compare {LLM_MODELS.length} LLMs across cost, intelligence and speed. See what your monthly workload really costs, the break-even against human hours, and a routing plan. Free, no sign-up.
+          Compare {allModels.length} LLMs across cost, intelligence and speed. See what your monthly workload really costs, the break-even against human hours, and a routing plan. Free, no sign-up.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2 text-[12px] text-text-dim">
-          <span className="glass-chip">Groq · OpenAI · Anthropic · Google · DeepSeek · Meta · Mistral · Qwen · NVIDIA</span>
+          <span className="glass-chip">Anthropic · OpenAI · Google · Kimi · Qwen · GLM · DeepSeek · Groq · Meta · Mistral · NVIDIA</span>
         </div>
       </header>
 
@@ -339,6 +379,60 @@ function EstimatorInner() {
             </select>
           </div>
 
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => setSelectedModelIds((prev) => Array.from(new Set([...prev, ...filteredModels.map((m) => m.id)])))} className="glass-chip cursor-pointer">
+              Select all shown
+            </button>
+            <button type="button" onClick={() => setSelectedModelIds([])} className="glass-chip cursor-pointer">
+              Clear selection
+            </button>
+            <button type="button" onClick={() => setShowCustomForm((v) => !v)} className="glass-chip cursor-pointer">
+              {showCustomForm ? 'Hide custom model' : '+ Add custom model'}
+            </button>
+            <Link href="/model-recommender" className="glass-chip cursor-pointer">
+              Not sure which models? Open the Model Recommender →
+            </Link>
+          </div>
+
+          {showCustomForm && (
+            <div className="glass-inset p-4 space-y-3">
+              <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">Add your own model</p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <input value={cmName} onChange={(e) => setCmName(e.target.value)} placeholder="Model name" className="glass-input px-3 py-2 text-[13px]" />
+                <input value={cmProvider} onChange={(e) => setCmProvider(e.target.value)} placeholder="Provider" className="glass-input px-3 py-2 text-[13px]" />
+                <input type="number" value={cmInput} onChange={(e) => setCmInput(Number(e.target.value))} placeholder="Input $/1M" className="glass-input px-3 py-2 text-[13px]" />
+                <input type="number" value={cmOutput} onChange={(e) => setCmOutput(Number(e.target.value))} placeholder="Output $/1M" className="glass-input px-3 py-2 text-[13px]" />
+                <input type="number" value={cmIq} onChange={(e) => setCmIq(Number(e.target.value))} placeholder="Intelligence 0-100" className="glass-input px-3 py-2 text-[13px]" />
+                <input type="number" value={cmSpeed} onChange={(e) => setCmSpeed(Number(e.target.value))} placeholder="Speed tok/s" className="glass-input px-3 py-2 text-[13px]" />
+                <input type="number" value={cmContext} onChange={(e) => setCmContext(Number(e.target.value))} placeholder="Context K" className="glass-input px-3 py-2 text-[13px]" />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!cmName.trim()) return
+                    const m: LlmModel = {
+                      id: `custom-${cmName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
+                      name: cmName.trim(),
+                      provider: cmProvider.trim() || 'Custom',
+                      inputPer1M: Math.max(0, cmInput),
+                      outputPer1M: Math.max(0, cmOutput),
+                      contextK: Math.max(1, cmContext),
+                      intelligence: Math.min(100, Math.max(0, cmIq)),
+                      speedTps: Math.max(0, cmSpeed),
+                      tier: tierFor(Math.max(0, cmInput), Math.max(0, cmOutput)),
+                      notes: 'custom',
+                    }
+                    setCustomModels((prev) => [...prev, m])
+                    setSelectedModelIds((prev) => [...prev, m.id])
+                    setCmName(''); setCmProvider(''); setShowCustomForm(false)
+                  }}
+                  className="glass-button glass-button--primary"
+                >
+                  Add
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 max-h-[420px] overflow-y-auto pr-1">
             {filteredModels.map((m) => {
               const selected = selectedModelIds.includes(m.id)
@@ -416,6 +510,51 @@ function EstimatorInner() {
             <Stat label="Total tokens / month" value={(result.totalInputTokens + result.totalOutputTokens).toLocaleString()} />
             <Stat label="Human labor / month" value={formatUsd(result.humanMonthlyUsd)} />
             <Stat label="AI cost / month (cheapest)" value={formatUsd(result.aiMonthlyUsd)} accent />
+          </div>
+
+          {/* Goal + recommended pick */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">What matters most?</p>
+              <div className="flex flex-wrap gap-1.5">
+                {(['cheapest', 'value', 'balanced', 'quality'] as CostGoal[]).map((g) => (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => setGoal(g)}
+                    className={`glass-chip cursor-pointer ${goal === g ? 'glass-chip--accent' : ''}`}
+                  >
+                    {COST_GOAL_LABELS[g]}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {recommendedModel && (
+              <div className="glass-inset p-4">
+                <p className="text-[12.5px] font-semibold uppercase tracking-wide text-text-dim">
+                  Recommended for you ({COST_GOAL_LABELS[goal]})
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <p className="text-[16px] font-semibold">{recommendedModel.name}</p>
+                  <span className={`text-[11px] font-semibold ${TIER_COLORS[recommendedModel.tier]}`}>{TIER_LABELS[recommendedModel.tier]}</span>
+                  <span className="text-[11.5px] text-text-dim">{recommendedModel.provider}</span>
+                  {recommendedModel.notes && <span className="text-[11.5px] text-text-dim">· {recommendedModel.notes}</span>}
+                </div>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{result.recommendedReason}</p>
+                {recommendedCost && (
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-text-dim">
+                    <span>IQ <strong className="text-foreground">{recommendedModel.intelligence}</strong></span>
+                    <span>{recommendedModel.speedTps} tok/s</span>
+                    <span>{recommendedModel.contextK >= 1000 ? `${(recommendedModel.contextK / 1000).toFixed(0)}M` : `${recommendedModel.contextK}K`} ctx</span>
+                    <span><strong className="text-foreground">{formatUsd(recommendedCost.monthlyUsd)}</strong>/month</span>
+                    <span>{formatUsd(recommendedCost.perTaskUsd)}/task</span>
+                  </div>
+                )}
+              </div>
+            )}
+            {result.modelCosts.length === 0 && (
+              <p className="text-[13px] text-text-dim">Select at least one model above to see a recommendation for your goal.</p>
+            )}
           </div>
 
           {/* Cost ladder */}

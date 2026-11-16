@@ -1,9 +1,10 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { LLM_MODELS, TIER_LABELS, TIER_COLORS } from '@/lib/ai-cost-estimator/models'
-import { scoreModels, allProviders, type Weights, type Filters, type ScoredModel } from '@/lib/model-recommender/scoring'
+import { scoreModels, allProviders, describePriorities, type Weights, type Filters, type ScoredModel } from '@/lib/model-recommender/scoring'
 
 type Explanation = {
   headline: string
@@ -22,6 +23,7 @@ const PRESETS: { id: string; label: string; weights: Weights; description: strin
 ]
 
 export function ModelRecommenderClient() {
+  const router = useRouter()
   const [weights, setWeights] = useState<Weights>({ intelligence: 5, speed: 5, cost: 5, context: 3 })
   const [presetId, setPresetId] = useState('balanced')
   const [minIq, setMinIq] = useState(0)
@@ -64,7 +66,7 @@ export function ModelRecommenderClient() {
     setExplanation(null)
     const top = ranked.slice(0, 5)
     const topModelsText = top
-      .map((s) => `#${s.rank} ${s.model.name} (${s.model.provider}) — score ${s.score}/100, IQ ${s.model.intelligence}, ${s.model.speedTps} tok/s, $${((s.model.inputPer1M + s.model.outputPer1M) / 2).toFixed(2)}/1M blended, ${s.model.contextK}K ctx${s.model.notes ? ', ' + s.model.notes : ''}`)
+      .map((s) => `#${s.rank} ${s.model.name} (${s.model.provider}) - score ${s.score}/100 (IQ +${s.breakdown.intelligence}, speed +${s.breakdown.speed}, cost +${s.breakdown.cost}, context +${s.breakdown.context}), IQ ${s.model.intelligence}, ${s.model.speedTps} tok/s, $${((s.model.inputPer1M + s.model.outputPer1M) / 2).toFixed(2)}/1M blended, ${s.model.contextK}K ctx${s.model.notes ? ', ' + s.model.notes : ''}`)
       .join('\n')
     try {
       const response = await fetch('/api/model-recommender', {
@@ -87,6 +89,13 @@ export function ModelRecommenderClient() {
   }
 
   const maxScore = ranked.length ? ranked[0].score : 1
+  const prioritiesText = describePriorities(weights)
+
+  function compareInEstimator() {
+    const ids = ranked.slice(0, 6).map((s) => s.model.id)
+    if (ids.length === 0) return
+    router.push(`/ai-cost-estimator?models=${ids.join(',')}&goal=balanced`)
+  }
 
   return (
     <>
@@ -100,7 +109,10 @@ export function ModelRecommenderClient() {
 
       <section className="!py-8">
         <div className="glass-panel glass-strong mx-auto max-w-5xl p-5 sm:p-8 space-y-6">
-          <h2 className="!text-2xl">1. Your priorities</h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="!text-2xl">1. Your priorities</h2>
+            <span className="text-[12.5px] text-text-dim">{prioritiesText}</span>
+          </div>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p) => (
               <button
@@ -187,9 +199,14 @@ export function ModelRecommenderClient() {
         <div className="glass-panel mx-auto max-w-5xl p-5 sm:p-8 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="!text-2xl">3. Recommendations</h2>
-            <button type="button" onClick={explainTop} disabled={expState === 'running' || ranked.length === 0} className="glass-button glass-button--primary">
-              {expState === 'running' ? 'Analyzing…' : 'Explain top pick'}
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={explainTop} disabled={expState === 'running' || ranked.length === 0} className="glass-button glass-button--primary">
+                {expState === 'running' ? 'Analyzing…' : 'Explain top pick'}
+              </button>
+              <button type="button" onClick={compareInEstimator} disabled={ranked.length === 0} className="glass-button">
+                Compare top picks in Cost Estimator →
+              </button>
+            </div>
           </div>
 
           {expState === 'error' && (
