@@ -1,11 +1,20 @@
 import type { MetadataRoute } from 'next'
 import { PUBLIC_PAGES, SITE_UPDATED, absoluteUrl } from '@/lib/site-discovery'
+import { RECIPES } from '@/lib/agent-cookbook/recipes'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PUBLIC_PAGES.map((page) => ({
-    url: absoluteUrl(page.path),
-    lastModified: ('modifiedAt' in page ? (page as { modifiedAt?: string }).modifiedAt : SITE_UPDATED) as string,
-    changeFrequency: 'monthly' as const,
-    priority: page.path === '/' ? 1 : page.path === '/agents' ? 0.4 : page.path.startsWith('/guides/') ? 0.7 : 0.8,
-  }))
+  return [
+    ...PUBLIC_PAGES.map((page) => ({
+      url: absoluteUrl(page.path),
+      lastModified: ('modifiedAt' in page ? (page as { modifiedAt?: string }).modifiedAt : SITE_UPDATED) as string,
+      changeFrequency: 'monthly' as const,
+      priority: page.path === '/' ? 1 : page.path === '/agents' ? 0.4 : page.path.startsWith('/guides/') ? 0.7 : 0.8,
+    })),
+    ...RECIPES.map((recipe) => ({
+      url: absoluteUrl(`/agent-cookbook/${recipe.slug}`),
+      lastModified: SITE_UPDATED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ]
 }

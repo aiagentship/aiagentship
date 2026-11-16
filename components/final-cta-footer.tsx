@@ -17,6 +17,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'FAQ', href: '/faq' },
   ],
   'Agent apps': [
+    { label: 'Agent Cookbook', href: '/agent-cookbook' },
     { label: 'Agent Skill Generator', href: '/agent-skills' },
     { label: 'AI Cost Estimator', href: '/ai-cost-estimator' },
     { label: 'Model Recommender', href: '/model-recommender' },
