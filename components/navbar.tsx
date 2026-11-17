@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { track } from '@vercel/analytics/react'
 import { NAV_LINKS, CTAS } from '@/lib/offer'
 
 export function Navbar() {
@@ -37,7 +38,12 @@ export function Navbar() {
           </Link>
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {NAV_LINKS.map((link) => (
-              <Link key={link.url} href={link.url} className="nav-link">
+              <Link
+                key={link.url}
+                href={link.url}
+                className="nav-link"
+                onClick={() => track('nav_link_click', { label: link.label, url: link.url })}
+              >
                 {link.label}
               </Link>
             ))}
@@ -47,6 +53,7 @@ export function Navbar() {
               href={CTAS.primary.url}
               data-cta="primary"
               className="glass-button glass-button--primary hidden sm:inline-flex"
+              onClick={() => track('cta_click', { location: 'navbar', label: CTAS.primary.label })}
             >
               {CTAS.primary.label}
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -71,7 +78,14 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary mt-2" onClick={() => setMobileOpen(false)}>
+            <Link
+              href={CTAS.primary.url}
+              className="glass-button glass-button--primary mt-2"
+              onClick={() => {
+                track('cta_click', { location: 'navbar_mobile', label: CTAS.primary.label })
+                setMobileOpen(false)
+              }}
+            >
               {CTAS.primary.label}
             </Link>
           </nav>

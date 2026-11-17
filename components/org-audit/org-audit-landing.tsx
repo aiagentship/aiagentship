@@ -5,6 +5,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { track } from '@vercel/analytics/react'
 import { ORG_AUDIT_SECTION } from '@/lib/offer'
 
 type Phase = 'idle' | 'submitting'
@@ -66,6 +67,7 @@ export function OrgAuditLanding({
       })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(body.error || 'We could not start the audit. Please try again.')
+      track('org_audit_started', { location: 'org_audit_landing' })
       router.push(`/ai-native-org-audit/run?run=${encodeURIComponent(body.runId)}`)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')

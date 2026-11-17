@@ -22,6 +22,7 @@ import {
   FRAMEWORK,
 } from './offer.ts'
 import { ARTICLES, articleToMarkdown } from './articles/registry.ts'
+import { ORG_DEMOS, ORG_INDUSTRY_LABELS } from './ai-native-org/index.ts'
 
 export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
 
@@ -350,6 +351,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 ## Public resources
 
 - [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
+- [AI-Native Org demo library](${absoluteUrl('/ai-native-org')}): demo companies for agencies, consulting, accounting and legal firms, each with workflow, agent team, brain, stack, guardrails, and outputs.
 ${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
 - [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
 - [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
@@ -429,7 +431,8 @@ export const PUBLIC_PAGES = [
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days, with optional monthly support after delivery.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days. Enterprise rollouts start at $25,000, and the Agent Workforce Kit is $350 for teams that build their own.' },
+  { path: '/ai-native-org', title: `AI-Native Org Demo Library | ${BRAND.name}`, description: 'See what an AI-native organization looks like in your industry. Browse demo companies for agencies, consulting, accounting and legal firms, each with the full workflow, agent team, brain, stack, and guardrails.' },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },
@@ -450,6 +453,23 @@ export const PUBLIC_PAGES = [
   })),
 ]
 
+// Machine-readable markdown for the AI-Native Org demo library and its detail pages.
+const orgLibraryMarkdown = () => {
+  const sections = (Object.entries(ORG_INDUSTRY_LABELS) as [string, string][]).map(
+    ([key, label]) =>
+      `## ${label}\n\n${ORG_DEMOS.filter((demo) => demo.industry === key)
+        .map((demo) => `- [${demo.name}](${absoluteUrl(`/ai-native-org/${demo.slug}`)}): ${demo.tagline}`)
+        .join('\n')}`,
+  )
+  return `# AI-Native Org Demo Library\n\nSee what an AI-native organization looks like in your industry. Each demo is a full company profile: workflow, agent team, company brain, stack, guardrails, and outputs.\n\n${sections.join('\n\n')}\n\nSource: ${absoluteUrl('/ai-native-org')}\n`
+}
+
+const orgDemoMarkdown = (slug: string) => {
+  const demo = ORG_DEMOS.find((entry) => entry.slug === slug)
+  if (!demo) return undefined
+  return `# ${demo.name}: AI-Native Org Demo\n\n${demo.summary}\n\n## Workflow\n\n${demo.workflow.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n## Agent team\n\n${demo.agents.map((agent) => `- ${agent}`).join('\n')}\n\n## Company brain\n\n${demo.brain.map((item) => `- ${item}`).join('\n')}\n\n## Stack\n\n${demo.stack.map((item) => `- ${item}`).join('\n')}\n\n## Guardrails\n\n${demo.guardrails.map((item) => `- ${item}`).join('\n')}\n\n## Outputs\n\n${demo.outputs.map((item) => `- ${item}`).join('\n')}\n\nSource: ${absoluteUrl(`/ai-native-org/${demo.slug}`)}\n`
+}
+
 export const markdownForPath = (path: string): string | undefined => {
   const normalized = path.replace(/\.md$/, '')
   if (normalized === '/' || normalized === '/index') return homeMarkdown()
@@ -467,6 +487,8 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/ai-cost-estimator') return `# Free AI Cost Estimator\n\nCompare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.\n\nSource: ${absoluteUrl('/ai-cost-estimator')}\n`
   if (normalized === '/model-recommender') return `# Free AI Model Recommender\n\nSet your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.\n\nSource: ${absoluteUrl('/model-recommender')}\n`
   if (normalized === '/agent-cookbook') return `# Free Agent Cookbook\n\nA filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.\n\nSource: ${absoluteUrl('/agent-cookbook')}\n`
+  if (normalized === '/ai-native-org') return orgLibraryMarkdown()
+  if (normalized.startsWith('/ai-native-org/')) return orgDemoMarkdown(normalized.slice('/ai-native-org/'.length))
   if (normalized.startsWith('/guides/')) return articleMarkdown(normalized.slice('/guides/'.length))
   return undefined
 }

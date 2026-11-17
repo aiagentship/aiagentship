@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { BRAND, NAV_LINKS, WORKFORCE_KIT_URL } from '@/lib/offer'
+import { TrackLink } from '@/components/track-link'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
     { label: 'Services', href: '/services' },
     { label: 'Org Audit', href: '/ai-native-org-audit' },
+    { label: 'AI-Native Org Demos', href: '/ai-native-org' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Site Audit', href: '/audit' },
     { label: 'Agent Workforce Kit ($350)', href: WORKFORCE_KIT_URL },
@@ -45,9 +47,14 @@ export function Footer() {
               <span className="text-sm font-semibold">AI Agentship</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
-            <Link href="https://whop.com/ai-agentship-com/ai-native-org-kit/" className="glass-button glass-button--primary">
+            <TrackLink
+              href="https://whop.com/ai-agentship-com/ai-native-org-kit/"
+              event="kit_cta_click"
+              properties={{ location: 'footer' }}
+              className="glass-button glass-button--primary"
+            >
               Get free AI-Native Org Kit
-            </Link>
+            </TrackLink>
           </div>
           {Object.entries(FOOTER_NAV).map(([section, links]) => (
             <nav key={section} aria-label={`Footer ${section}`}>

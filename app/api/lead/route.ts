@@ -3,12 +3,14 @@ import { getAudit, saveAudit } from '@/lib/audit/store'
 import { crawlSite, UnsafeUrlError } from '@/lib/audit/crawler'
 import { runChecks, categoryScore, totalScore, buildFixList } from '@/lib/audit/engine'
 import { buildAuditReportEmail } from '@/lib/audit/report-email'
+import { buildContactAckEmail } from '@/lib/contact-email'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
-import { absoluteUrl } from '@/lib/offer'
+import { absoluteUrl, BOOKING_URL, CTAS } from '@/lib/offer'
 
 // Lead intake: validates input, rate-limits in-memory per IP,
 // records the contact and event in Plunk (useplunk.com),
 // emails the full audit report through Plunk when the request is an audit unlock,
+// sends an instant acknowledgement email when the request is a contact submit,
 // and forwards to LEAD_WEBHOOK_URL when configured (operator-owned endpoint).
 // PLUNK_SECRET_KEY and PLUNK_PUBLIC_KEY are read from server env only, never exposed to the client.
 export const runtime = 'nodejs'
@@ -88,7 +90,24 @@ export async function POST(request: NextRequest) {
   if (!track.ok) console.warn('[plunk] track failed:', track.error)
 
   // Audit unlock: email the full report with fixes and tips through Plunk.
+  // Contact submit: send an instant acknowledgement so the lead hears back immediately.
   let emailSent = false
+  if (source === 'contact') {
+    const html = buildContactAckEmail({
+      firstName,
+      website,
+      ...(goal ? { goal } : {}),
+      bookingUrl: BOOKING_URL,
+      auditUrl: CTAS.auditRun.url,
+    })
+    const sent = await sendPlunkEmail({
+      to: email,
+      subject: 'We received your message',
+      body: html,
+    })
+    emailSent = sent.ok
+    if (!sent.ok) console.warn('[plunk] contact ack email failed:', sent.error)
+  }
   if (source === 'audit') {
     const domain = requestedDomain || hostnameOf(website)
     let report = domain ? await getAudit(domain) : null

@@ -389,6 +389,26 @@ export const OFFERS: Offer[] = [
     external: true,
   },
   {
+    id: 'enterprise',
+    name: 'AI-Native Org Enterprise',
+    price: 'From $25,000',
+    pricingLogic: 'Scoped engagement - multi-phase',
+    bestFor: 'Firms rolling out AI-native operations across every department',
+    purpose:
+      'A company brain and agent workforce across your whole organization, with custom integrations, governance, and a rollout plan for every team. Scoped to your operation, built in phases.',
+    includes: [
+      'Everything in the Full Build',
+      'Company brain and agent teams across every department',
+      'Custom MCP/CRM integrations into your existing stack',
+      'Governance, approval gates, and audit logging for the whole org',
+      'Rollout plan with per-team handoff and training',
+      'Dedicated forward-deployed operator support',
+    ],
+    cta: CTAS.booking.label,
+    ctaUrl: CTAS.booking.url,
+    external: true,
+  },
+  {
     id: 'kit',
     name: 'Agent Workforce Kit',
     price: '$350 one time',
@@ -490,7 +510,7 @@ export const OFFERS: Offer[] = [
 ] as const
 
 export type Offer = {
-  id: 'audit' | 'org-audit' | 'org-build' | 'org-build-full' | 'kit' | 'build' | 'full-build' | 'funnel' | 'managed'
+  id: 'audit' | 'org-audit' | 'org-build' | 'org-build-full' | 'enterprise' | 'kit' | 'build' | 'full-build' | 'funnel' | 'managed'
   name: string
   price: string
   pricingLogic: string
@@ -516,20 +536,23 @@ export const ORG_AUDIT_SECTION = {
 
 export const PRICING = {
   h2: 'Start with a free audit. Build the Org Build in about two weeks.',
-  plans: OFFERS.filter((offer) => offer.id === 'org-build' || offer.id === 'kit').map((offer) => ({
-    id: offer.id,
-    name: offer.name,
-    price: offer.price,
-    purpose: offer.purpose,
-    includes: [...offer.includes],
-    cta: offer.cta,
-    ctaUrl: offer.ctaUrl,
-    bestFor: offer.bestFor,
-    pricingLogic: offer.pricingLogic,
-    external: offer.external ?? false,
-  })),
+  plans: (['enterprise', 'org-build', 'kit'] as const)
+    .map((id) => OFFERS.find((offer) => offer.id === id))
+    .filter((offer): offer is (typeof OFFERS)[number] => Boolean(offer))
+    .map((offer) => ({
+      id: offer.id,
+      name: offer.name,
+      price: offer.price,
+      purpose: offer.purpose,
+      includes: [...offer.includes],
+      cta: offer.cta,
+      ctaUrl: offer.ctaUrl,
+      bestFor: offer.bestFor,
+      pricingLogic: offer.pricingLogic,
+      external: offer.external ?? false,
+    })),
   footnote:
-    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. The AI-Native Org Build is $2,500 one time, delivered in about two weeks. Prefer to build it yourself? Get the Agent Workforce Kit ($350).',
+    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. The AI-Native Org Build is $2,500 one time, delivered in about two weeks. Rolling out across every team? Enterprise engagements start at $25,000. Prefer to build it yourself? Get the Agent Workforce Kit ($350).',
 } as const
 
 export const FAQS = [
@@ -565,6 +588,7 @@ export const FINAL_CTA = {
 export const NAV_LINKS = [
   { label: 'Services', url: '/services' },
   { label: 'Org Audit', url: '/ai-native-org-audit' },
+  { label: 'AI-Native Org', url: '/ai-native-org' },
   { label: 'Guides', url: '/guides' },
   { label: 'Framework', url: '/framework' },
   { label: 'Pricing', url: '/pricing' },

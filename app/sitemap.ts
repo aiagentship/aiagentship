@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { PUBLIC_PAGES, SITE_UPDATED, absoluteUrl } from '@/lib/site-discovery'
 import { RECIPES } from '@/lib/agent-cookbook/recipes'
+import { ORG_DEMOS } from '@/lib/ai-native-org'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -12,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...RECIPES.map((recipe) => ({
       url: absoluteUrl(`/agent-cookbook/${recipe.slug}`),
+      lastModified: SITE_UPDATED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...ORG_DEMOS.map((demo) => ({
+      url: absoluteUrl(`/ai-native-org/${demo.slug}`),
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.6,

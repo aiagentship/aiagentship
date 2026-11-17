@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { track } from '@vercel/analytics/react'
 import { AUDIT_SECTION } from '@/lib/offer'
 
 type Props = {
@@ -31,6 +32,7 @@ export function AuditForm({ variant = 'section', id = 'audit-form' }: Props) {
       return
     }
     setError('')
+    track('audit_started', { variant })
     router.push(`/audit?url=${encodeURIComponent(target)}`)
   }
 

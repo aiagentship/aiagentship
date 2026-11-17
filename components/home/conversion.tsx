@@ -1,7 +1,7 @@
-import Link from 'next/link'
 import { AUDIT_SECTION, PRICING, FAQS, FINAL_CTA, CTAS, GUARDRAILS } from '@/lib/offer'
 import { pricingStructuredData, serializeJsonLd } from '@/lib/site-discovery'
 import { AuditForm } from '@/components/audit-form'
+import { TrackLink } from '@/components/track-link'
 
 export function AuditSection() {
   return (
@@ -31,7 +31,7 @@ export function PricingSection() {
           <span className="section-eyebrow">Pricing</span>
           <h2 id="pricing-h">{PRICING.h2}</h2>
         </div>
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 lg:grid-cols-3">
           {PRICING.plans.map((plan, index) => (
             <div key={plan.id} className={`glass-panel p-8 md:p-10 ${index === 1 ? 'glass-strong' : ''}`}>
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -52,9 +52,14 @@ export function PricingSection() {
                   </li>
                 ))}
               </ul>
-              <Link href={plan.ctaUrl} className={`glass-button mt-8 w-full ${index === 1 ? 'glass-button--primary' : ''}`}>
+              <TrackLink
+                href={plan.ctaUrl}
+                event="pricing_cta_click"
+                properties={{ plan: plan.id, price: plan.price }}
+                className={`glass-button mt-8 w-full ${index === 1 ? 'glass-button--primary' : ''}`}
+              >
                 {plan.cta}
-              </Link>
+              </TrackLink>
             </div>
           ))}
         </div>
@@ -101,12 +106,12 @@ export function FinalCta() {
             {FINAL_CTA.subheadline}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+            <TrackLink href={CTAS.booking.url} event="booking_click" properties={{ location: 'final_cta' }} className="glass-button glass-button--primary">
               {CTAS.booking.label}
-            </Link>
-            <Link href={CTAS.primary.url} className="glass-button">
+            </TrackLink>
+            <TrackLink href={CTAS.primary.url} event="cta_click" properties={{ location: 'final_cta', label: CTAS.primary.label }} className="glass-button">
               {CTAS.primary.label}
-            </Link>
+            </TrackLink>
           </div>
         </div>
       </div>

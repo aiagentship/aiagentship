@@ -6,7 +6,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Pricing | ${BRAND.name}`,
-  'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days, with optional monthly support after delivery.',
+  'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days. Enterprise rollouts start at $25,000, and the Agent Workforce Kit is $350 for teams that build their own.',
   '/pricing',
 )
 
