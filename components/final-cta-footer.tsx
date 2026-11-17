@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND, NAV_LINKS, CTAS, WORKFORCE_KIT_URL } from '@/lib/offer'
+import { BRAND, NAV_LINKS, WORKFORCE_KIT_URL } from '@/lib/offer'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
@@ -45,8 +45,8 @@ export function Footer() {
               <span className="text-sm font-semibold">AI Agentship</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-              {CTAS.primary.label}
+            <Link href="https://whop.com/ai-agentship-com/ai-native-org-kit/" className="glass-button glass-button--primary">
+              Get free AI-Native Org Kit
             </Link>
           </div>
           {Object.entries(FOOTER_NAV).map(([section, links]) => (
