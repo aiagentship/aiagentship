@@ -131,7 +131,7 @@ export function OrgAuditLanding({
                 type="checkbox"
                 checked={consent}
                 onChange={(event) => setConsent(event.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand,#c35f3c)]"
+                className="mt-1 h-4 w-4 shrink-0 accent-[var(--brand,#2A8C82)]"
               />
               <span>
                 I agree to the privacy note: we read your public pages (such as homepage, services, about, pricing,

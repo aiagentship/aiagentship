@@ -44,7 +44,7 @@ export function Solution() {
             <div key={pillar.title} className="glass-panel glass-interactive p-8">
               <div
                 className="mb-5 grid h-11 w-11 place-items-center rounded-2xl"
-                style={{ background: 'rgba(193,95,60,.12)', color: 'var(--accent-ink)' }}
+                style={{ background: 'rgba(232,163,23,.18)', color: 'var(--accent-ink)' }}
                 aria-hidden="true"
               >
                 <PillarIcon name={pillar.icon} />

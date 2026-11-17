@@ -30,12 +30,12 @@ export default async function Image() {
           width: '100%',
           height: '100%',
           padding: '64px',
-          background: 'linear-gradient(135deg, #f4e7d9, #faf7f1)',
-          color: '#29231e',
+          background: 'linear-gradient(135deg, #F6F3EC, #ECE7DA)',
+          color: '#16211F',
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 32, color: '#a34e30' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 32, color: '#0F3D3E' }}>
           {logo ? <img src={logo} width={52} height={52} style={{ borderRadius: 26 }} /> : null}
           <span style={{ fontWeight: 700 }}>AI Agentship</span>
         </div>
@@ -43,11 +43,11 @@ export default async function Image() {
           <div style={{ display: 'flex', fontSize: 68, fontWeight: 700, lineHeight: 1.1, maxWidth: 1020 }}>
             See what your AI-native organization would look like.
           </div>
-          <div style={{ display: 'flex', fontSize: 32, lineHeight: 1.4, color: '#5b5048' }}>
+          <div style={{ display: 'flex', fontSize: 32, lineHeight: 1.4, color: '#55665F' }}>
             AI-native company brains and agent workforces for B2B service firms.
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 26, color: '#a34e30' }}>
+        <div style={{ display: 'flex', fontSize: 26, color: '#0F3D3E' }}>
           Free AI-Native Org Audit · aiagentship.com
         </div>
       </div>

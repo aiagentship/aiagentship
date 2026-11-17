@@ -414,7 +414,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                   className={`rounded-full px-2.5 py-0.5 text-[11.5px] ${
                     entry.exists === 'missing'
                       ? 'border border-border/60 text-text-dim'
-                      : 'border border-[var(--brand,#c35f3c)]/40 text-[var(--brand,#c35f3c)]'
+                      : 'border border-[var(--brand,#2A8C82)]/40 text-[var(--brand,#2A8C82)]'
                   }`}
                 >
                   {STATE_LABEL[entry.exists] ?? entry.exists}
@@ -449,7 +449,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                     department.agents.map((agentId) => (
                       <span
                         key={agentId}
-                        className="rounded-full border border-[var(--brand,#c35f3c)]/40 px-2.5 py-0.5 text-[var(--brand,#c35f3c)]"
+                        className="rounded-full border border-[var(--brand,#2A8C82)]/40 px-2.5 py-0.5 text-[var(--brand,#2A8C82)]"
                       >
                         {agentNameFor(agentId)}
                       </span>
@@ -512,7 +512,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                     {(agent.skills ?? []).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full border border-[var(--brand,#c35f3c)]/40 px-2.5 py-0.5 text-[var(--brand,#c35f3c)]"
+                        className="rounded-full border border-[var(--brand,#2A8C82)]/40 px-2.5 py-0.5 text-[var(--brand,#2A8C82)]"
                       >
                         {skill}
                       </span>

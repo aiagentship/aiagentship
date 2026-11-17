@@ -2,13 +2,13 @@
 
 ## Context and goals
 
-Apply the user's glass design brief to the existing light terracotta-and-stone identity. Preserve the Intelligent Systems content and offers; replace primary CTA destinations with Intelligent Systems Lite. The sample dark cyan/violet palette is a material reference, while the explicit instruction to retain existing colours controls the implementation palette.
+Apply the user's glass design brief to the deep-green-and-cream identity. Preserve the Intelligent Systems content and offers; replace primary CTA destinations with Intelligent Systems Lite. The sample dark cyan/violet palette is a material reference for the 2026 rebrand colours below.
 
 ## Tokens and foundations
 
-- Stone base: #F1EEE8; warm gradient end: #E9E1D6.
-- Terracotta brand accent: #C15F3C; accessible accent text: #A3472A.
-- Ink: #1F1D1A; muted ink: #565149; pale light: #FFFDF8.
+- Cream base: #F6F3EC; warm gradient end: #ECE7DA.
+- Deep green for headings, navigation and footer: #0F3D3E; amber CTA accent: #E8A317; soft teal for links and highlights: #2A8C82.
+- Ink: #16211F; muted sage ink: #55665F / #5F706A; sage hairlines: rgba(138,154,148,.4); pale light: #FFFDF8.
 - Inter for display and body; Geist Mono for dashboard data only.
 - Main content width: 1200px; mobile side padding: 24px.
 - Section spacing: 96px desktop, 64px mobile; 8px rhythm.
@@ -21,7 +21,7 @@ Floating glass navigation presents Intelligent Systems, use cases, packages, pro
 
 Hero uses the existing promise with a source-aware dashboard labelled Sample data. KPI cards, a line chart and a ranked research table illustrate the actual product category without implying real client results.
 
-All cards, pricing tiers, chips, buttons, comparison table, FAQ items, footer and shared input primitives use the glass material. Accent buttons use a terracotta tint with dark text for contrast. Pointer hover lifts cards 4px and adds an edge spotlight; keyboard focus has a visible solid ring. Disabled buttons and inputs remain visibly distinct and cannot activate.
+All cards, pricing tiers, chips, buttons, comparison table, FAQ items, footer and shared input primitives use the glass material. Accent buttons use a solid amber tint with dark ink text for contrast. Pointer hover lifts cards 4px and adds an edge spotlight; keyboard focus has a visible solid teal ring. Disabled buttons and inputs remain visibly distinct and cannot activate.
 
 Comparison data uses a semantic table in its own horizontal scroll container; the page itself must not overflow on mobile. Department content remains visible on touch and keyboard devices, rather than requiring hover to read workflows.
 

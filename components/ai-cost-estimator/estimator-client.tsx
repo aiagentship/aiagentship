@@ -493,7 +493,7 @@ function EstimatorInner() {
                       <p className="text-[13.5px] font-semibold truncate">
                         {m.name}
                         {m.latest && (
-                          <span className="ml-1.5 inline-block rounded-full bg-[rgba(193,95,60,.14)] px-1.5 py-px align-middle text-[9px] font-bold tracking-wide" style={{ color: 'var(--accent-ink)' }}>
+                          <span className="ml-1.5 inline-block rounded-full bg-[rgba(232,163,23,.14)] px-1.5 py-px align-middle text-[9px] font-bold tracking-wide" style={{ color: 'var(--accent-ink)' }}>
                             NEW
                           </span>
                         )}
@@ -657,12 +657,12 @@ function EstimatorInner() {
                       const isRecommended = mc.model.id === result.recommendedModelId
                       const pct = (mc.monthlyUsd / maxMonthly) * 100
                       return (
-                        <tr key={mc.model.id} className={`border-b border-hairline/60 last:border-0 ${isRecommended ? 'bg-[rgba(193,95,60,.07)]' : i % 2 === 1 ? 'bg-white/[.03]' : ''}`}>
+                        <tr key={mc.model.id} className={`border-b border-hairline/60 last:border-0 ${isRecommended ? 'bg-[rgba(232,163,23,.07)]' : i % 2 === 1 ? 'bg-white/[.03]' : ''}`}>
                           <td className="px-3 py-2.5">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="font-semibold">{mc.model.name}</span>
                               {mc.model.latest && (
-                                <span className="rounded-full bg-[rgba(193,95,60,.14)] px-1.5 py-px text-[9px] font-bold tracking-wide" style={{ color: 'var(--accent-ink)' }}>
+                                <span className="rounded-full bg-[rgba(232,163,23,.14)] px-1.5 py-px text-[9px] font-bold tracking-wide" style={{ color: 'var(--accent-ink)' }}>
                                   NEW
                                 </span>
                               )}
@@ -676,7 +676,7 @@ function EstimatorInner() {
                             <div className="flex items-center justify-end gap-2">
                               <div className="hidden h-1.5 w-16 overflow-hidden rounded-full bg-white/10 sm:block">
                                 <div
-                                  className={`h-full rounded-full ${isCheapest ? 'bg-emerald-400/80' : 'bg-[rgba(193,95,60,.55)]'}`}
+                                  className={`h-full rounded-full ${isCheapest ? 'bg-emerald-400/80' : 'bg-[rgba(232,163,23,.55)]'}`}
                                   style={{ width: `${Math.max(4, pct)}%` }}
                                 />
                               </div>

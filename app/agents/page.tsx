@@ -111,7 +111,7 @@ export default function AgentsPage() {
               </p>
             </div>
           </div>
-          <div className="agent-terminal mt-6 rounded-2xl p-4" style={{ background: 'rgba(31,29,26,.92)' }}>
+          <div className="agent-terminal mt-6 rounded-2xl p-4" style={{ background: 'rgba(13,32,30,.93)' }}>
             <div className="agent-line">
               <span className="t-cmd">$</span>
               <span className="t-val">start_audit_request &#123; &quot;url&quot;: &quot;yourcompany.com&quot; &#125;</span>

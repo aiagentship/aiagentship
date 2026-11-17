@@ -116,7 +116,7 @@ export function RecipeCode({ skill, workflow }: { skill: string; workflow: strin
         <CopyButton text={text} label={`Copy ${tab === 'skill' ? 'SKILL.md' : 'JSON'}`} />
       </div>
       <pre
-        className="max-h-[480px] overflow-auto bg-[rgba(31,29,26,.94)] px-4 py-4 text-[12.5px] leading-relaxed text-[#e9e4db]"
+        className="max-h-[480px] overflow-auto bg-[rgba(13,32,30,.94)] px-4 py-4 text-[12.5px] leading-relaxed text-[#E7EFEA]"
         style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' }}
       >
         <code>{text}</code>
@@ -187,7 +187,7 @@ export function BlueprintGate({
 
   if (unlocked) {
     return (
-      <div className="space-y-4 rounded-2xl p-5" style={{ border: '1px solid rgba(193,95,60,.35)', background: 'rgba(193,95,60,.06)' }}>
+      <div className="space-y-4 rounded-2xl p-5" style={{ border: '1px solid rgba(232,163,23,.45)', background: 'rgba(232,163,23,.1)' }}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[12.5px] font-semibold uppercase tracking-wide" style={{ color: 'var(--accent-ink)' }}>
             Blueprint · unlocked
@@ -205,7 +205,7 @@ export function BlueprintGate({
   }
 
   return (
-    <div className="rounded-2xl p-5" style={{ border: '1px dashed rgba(193,95,60,.45)', background: 'rgba(193,95,60,.04)' }}>
+    <div className="rounded-2xl p-5" style={{ border: '1px dashed rgba(232,163,23,.55)', background: 'rgba(232,163,23,.07)' }}>
       <p className="text-[12.5px] font-semibold uppercase tracking-wide" style={{ color: 'var(--accent-ink)' }}>
         Locked: the deeper blueprint
       </p>
@@ -264,7 +264,7 @@ export function RecipeCard({ recipe }: { recipe: CookbookRecipe }) {
   return (
     <Link
       href={`/agent-cookbook/${recipe.slug}`}
-      className="group flex flex-col rounded-2xl border border-hairline bg-white/[.04] p-4 transition hover:bg-white/[.09] hover:shadow-[0_10px_30px_rgba(89,65,48,.10)]"
+      className="group flex flex-col rounded-2xl border border-hairline bg-white/[.04] p-4 transition hover:bg-white/[.09] hover:shadow-[0_10px_30px_rgba(15,61,62,.12)]"
     >
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="glass-chip py-0.5 text-[10.5px]">{recipe.department}</span>

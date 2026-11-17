@@ -84,11 +84,11 @@ function HumanLayerPreview() {
   return (
     <div className="mt-4">
       <div className="glass-inset p-4">
-        <div className="h-2.5 w-2/3 rounded-full" style={{ background: 'rgba(193,95,60,.35)' }} />
-        <div className="mt-2.5 h-2 w-full rounded-full" style={{ background: 'rgba(92,68,49,.12)' }} />
-        <div className="mt-1.5 h-2 w-5/6 rounded-full" style={{ background: 'rgba(92,68,49,.12)' }} />
+        <div className="h-2.5 w-2/3 rounded-full" style={{ background: 'rgba(232,163,23,.45)' }} />
+        <div className="mt-2.5 h-2 w-full rounded-full" style={{ background: 'rgba(138,154,148,.3)' }} />
+        <div className="mt-1.5 h-2 w-5/6 rounded-full" style={{ background: 'rgba(138,154,148,.3)' }} />
         <div className="mt-4 flex gap-2">
-          <span className="glass-chip" style={{ color: '#492419', background: 'rgba(193,95,60,.22)' }}>
+          <span className="glass-chip" style={{ color: '#0F3D3E', background: 'rgba(232,163,23,.25)' }}>
             Get an Agent-Ready Audit
           </span>
           <span className="glass-chip">See the Demo</span>
@@ -104,14 +104,14 @@ function AssistantLayerPreview() {
     <div className="mt-4">
       <div className="agent-terminal rounded-2xl p-4" style={{ background: 'rgba(255,253,248,.55)', border: '1px solid var(--hairline)' }}>
         <div className="agent-line">
-          <span className="t-key" style={{ color: '#7a6a5c' }}>assistant</span>
-          <span className="t-val" style={{ color: '#1f1d1a' }}>
+          <span className="t-key" style={{ color: '#5F706A' }}>assistant</span>
+          <span className="t-val" style={{ color: '#16211F' }}>
             &quot;AI Agentship builds Agentic Funnels, premium sites for humans with structured context for AI.&quot;
           </span>
         </div>
         <div className="agent-line mt-2">
-          <span className="t-dim" style={{ color: '#8a7c6e' }}>source</span>
-          <span style={{ color: '#a3472a' }}>/company.md · /services.md</span>
+          <span className="t-dim" style={{ color: '#64756E' }}>source</span>
+          <span style={{ color: '#2A8C82' }}>/company.md · /services.md</span>
         </div>
       </div>
       <p className="mt-3 text-[12.5px] leading-relaxed text-text-dim">{THREE_AUDIENCES[1].summary}</p>
@@ -122,7 +122,7 @@ function AssistantLayerPreview() {
 function AgentLayerPreview() {
   return (
     <div className="mt-4">
-      <div className="agent-terminal rounded-2xl p-4" style={{ background: 'rgba(24,22,20,.55)', border: '1px solid rgba(193,95,60,.25)' }}>
+      <div className="agent-terminal rounded-2xl p-4" style={{ background: 'rgba(13,32,30,.62)', border: '1px solid rgba(42,140,130,.4)' }}>
         <div className="agent-line">
           <span className="t-cmd">$</span>
           <span className="t-val">get_pricing &#123; &quot;plan&quot;: &quot;build&quot; &#125;</span>
@@ -136,7 +136,7 @@ function AgentLayerPreview() {
           <span className="t-cmd">read-only · human approval required for actions</span>
         </div>
       </div>
-      <p className="mt-3 text-[12.5px] leading-relaxed" style={{ color: 'rgba(232,187,164,.75)' }}>
+      <p className="mt-3 text-[12.5px] leading-relaxed" style={{ color: 'rgba(160,205,195,.85)' }}>
         {THREE_AUDIENCES[2].summary}
       </p>
     </div>

@@ -37,7 +37,7 @@ export function DemoSection() {
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
                 Safe tools compatible agents can call to retrieve approved information.
               </p>
-              <div className="agent-terminal mt-5 rounded-2xl p-4" style={{ background: 'rgba(31,29,26,.92)' }}>
+              <div className="agent-terminal mt-5 rounded-2xl p-4" style={{ background: 'rgba(13,32,30,.93)' }}>
                 {DEMO.mcpTools.map((tool) => (
                   <div key={tool} className="agent-line">
                     <span className="t-cmd">→</span>

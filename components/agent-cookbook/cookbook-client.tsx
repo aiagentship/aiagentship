@@ -166,9 +166,9 @@ export function CookbookClient() {
           </div>
 
           {generated && (
-            <div ref={generatedRef} className="space-y-5 rounded-2xl p-4 sm:p-5" style={{ border: '1px solid rgba(193,95,60,.35)', background: 'rgba(255,253,248,.35)' }}>
+            <div ref={generatedRef} className="space-y-5 rounded-2xl p-4 sm:p-5" style={{ border: '1px solid rgba(232,163,23,.45)', background: 'rgba(255,253,248,.35)' }}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="glass-chip py-0.5 text-[10.5px]" style={{ background: 'rgba(193,95,60,.16)', color: '#492419' }}>
+                <span className="glass-chip py-0.5 text-[10.5px]" style={{ background: 'rgba(232,163,23,.22)', color: '#0F3D3E' }}>
                   Generated for your problem
                 </span>
                 <span className="text-[11.5px] text-text-dim">{generated.department} · {generated.industry} · {generated.bottleneck}</span>

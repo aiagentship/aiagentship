@@ -91,10 +91,10 @@ function blueprintEmail(recipe: {
     recipe.difficulty === 'quick-win' ? 'Quick win' : recipe.difficulty === 'weekend' ? 'Weekend build' : 'Project'
   return `<!doctype html>
 <html>
-<body style="font-family:Georgia,serif;color:#1f1d1a;line-height:1.6;max-width:680px;margin:0 auto;padding:24px">
-  <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#625a50">AI Agentship · Agent Cookbook</p>
+<body style="font-family:Georgia,serif;color:#16211F;line-height:1.6;max-width:680px;margin:0 auto;padding:24px">
+  <p style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5F706A">AI Agentship · Agent Cookbook</p>
   <h1 style="font-size:22px;margin:8px 0 6px">Blueprint: ${esc(recipe.title)}</h1>
-  <p style="font-size:14px;color:#625a50;margin:0 0 16px">${esc(recipe.timeToValue)} · ${difficultyLabel}</p>
+  <p style="font-size:14px;color:#5F706A;margin:0 0 16px">${esc(recipe.timeToValue)} · ${difficultyLabel}</p>
   <p style="font-size:15px">${esc(recipe.summary)}</p>
 
   <h2 style="font-size:16px;margin:24px 0 6px">Trigger</h2>
@@ -111,7 +111,7 @@ function blueprintEmail(recipe: {
     ${recipe.steps
       .map(
         (s, i) =>
-          `<li style="margin-bottom:10px"><strong>${i + 1}. ${esc(s.agent)}</strong> — ${esc(s.action)}<br /><span style="color:#625a50;font-size:13px">Handoff: ${esc(s.handoff)}</span></li>`,
+          `<li style="margin-bottom:10px"><strong>${i + 1}. ${esc(s.agent)}</strong> — ${esc(s.action)}<br /><span style="color:#5F706A;font-size:13px">Handoff: ${esc(s.handoff)}</span></li>`,
       )
       .join('')}
   </ol>
@@ -131,7 +131,7 @@ function blueprintEmail(recipe: {
   <h2 style="font-size:16px;margin:24px 0 6px">Workflow JSON (portable spec)</h2>
   <pre style="font-size:12px;background:#f6f3ee;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;overflow-x:auto">${esc(recipe.workflow)}</pre>
 
-  <p style="font-size:14px;margin-top:28px"><a href="${url}" style="color:#a3472a">Open the full recipe on the site</a> (interactive version, with the same content).</p>
+  <p style="font-size:14px;margin-top:28px"><a href="${url}" style="color:#2A8C82">Open the full recipe on the site</a> (interactive version, with the same content).</p>
 
   <hr style="border:none;border-top:1px solid #e5e5e5;margin:28px 0" />
   <p style="font-size:12px;color:#666">

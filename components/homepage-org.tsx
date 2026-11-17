@@ -462,9 +462,9 @@ function buildMesh(): { dots: MeshDot[]; edges: MeshEdge[] } {
 const MESH = buildMesh()
 
 function nodeFill(kind: BrainNode['kind']) {
-  if (kind === 'tool') return '#c15f3c'
+  if (kind === 'tool') return '#2A8C82'
   if (kind === 'channel') return '#8a7a68'
-  if (kind === 'knowledge') return '#b1ada1'
+  if (kind === 'knowledge') return '#8A9A94'
   return 'url(#brainHub)'
 }
 
@@ -493,8 +493,8 @@ function CompanyBrainVisual() {
           >
             <defs>
               <linearGradient id="brainHub" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#c15f3c" />
-                <stop offset="100%" stopColor="#e0a682" />
+                <stop offset="0%" stopColor="#2A8C82" />
+                <stop offset="100%" stopColor="#8FD3C6" />
               </linearGradient>
               <radialGradient id="brainWash" cx="50%" cy="48%" r="58%">
                 <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
@@ -514,7 +514,7 @@ function CompanyBrainVisual() {
             <rect width={VIEW_W} height={VIEW_H} fill="url(#brainWash)" />
             <circle cx="110" cy="80" r="160" fill="#e8dccf" opacity="0.32" />
             <circle cx="600" cy="470" r="180" fill="#f0d5c4" opacity="0.26" />
-            <circle cx={HUB.x} cy={HUB.y} r="170" fill="#c15f3c" opacity="0.05" />
+            <circle cx={HUB.x} cy={HUB.y} r="170" fill="#2A8C82" opacity="0.06" />
 
             {/* Dense micro-mesh */}
             <g aria-hidden="true">
@@ -525,7 +525,7 @@ function CompanyBrainVisual() {
                   y1={e.y1}
                   x2={e.x2}
                   y2={e.y2}
-                  stroke="rgba(92,68,49,.55)"
+                  stroke="rgba(138,154,148,.55)"
                   strokeWidth="0.7"
                   opacity={e.o}
                 />
@@ -536,15 +536,15 @@ function CompanyBrainVisual() {
                   cx={d.x}
                   cy={d.y}
                   r={d.r}
-                  fill={i % 7 === 0 ? '#c15f3c' : '#6b6357'}
+                  fill={i % 7 === 0 ? '#E8A317' : '#5F706A'}
                   opacity={d.o}
                 />
               ))}
             </g>
 
             {/* Orbital rings */}
-            <circle cx={HUB.x} cy={HUB.y} r="188" fill="none" stroke="rgba(92,68,49,.12)" strokeWidth="1" strokeDasharray="4 10" />
-            <circle cx={HUB.x} cy={HUB.y} r="128" fill="none" stroke="rgba(193,95,60,.14)" strokeWidth="1" />
+            <circle cx={HUB.x} cy={HUB.y} r="188" fill="none" stroke="rgba(138,154,148,.12)" strokeWidth="1" strokeDasharray="4 10" />
+            <circle cx={HUB.x} cy={HUB.y} r="128" fill="none" stroke="rgba(42,140,130,.14)" strokeWidth="1" />
 
             {/* Primary edges */}
             {PRIMARY_EDGES.map((edge, i) => {
@@ -557,7 +557,7 @@ function CompanyBrainVisual() {
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke={edge.accent ? 'rgba(193,95,60,.75)' : 'rgba(92,68,49,.32)'}
+                  stroke={edge.accent ? 'rgba(42,140,130,.75)' : 'rgba(138,154,148,.32)'}
                   strokeWidth={edge.accent ? 2.5 : 1.5}
                   strokeLinecap="round"
                 />
@@ -571,8 +571,8 @@ function CompanyBrainVisual() {
                   cx={node.x}
                   cy={node.y}
                   r={node.r + 7}
-                  fill={node.kind === 'tool' || node.kind === 'channel' ? 'rgba(193,95,60,.1)' : 'rgba(255,253,248,.75)'}
-                  stroke={node.kind === 'tool' || node.kind === 'channel' ? 'rgba(193,95,60,.3)' : 'rgba(255,255,255,.92)'}
+                  fill={node.kind === 'tool' || node.kind === 'channel' ? 'rgba(42,140,130,.1)' : 'rgba(255,253,248,.75)'}
+                  stroke={node.kind === 'tool' || node.kind === 'channel' ? 'rgba(42,140,130,.3)' : 'rgba(255,255,255,.92)'}
                   strokeWidth="1"
                 />
                 <circle
@@ -595,7 +595,7 @@ function CompanyBrainVisual() {
                   textAnchor="middle"
                   fontSize="12"
                   fontWeight="600"
-                  fill="#565149"
+                  fill="#55665F"
                 >
                   {node.label}
                 </text>
@@ -603,7 +603,7 @@ function CompanyBrainVisual() {
             ))}
 
             {/* Hub */}
-            <circle cx={HUB.x} cy={HUB.y} r="56" fill="rgba(193,95,60,.14)" filter="url(#brainSoft)" />
+            <circle cx={HUB.x} cy={HUB.y} r="56" fill="rgba(42,140,130,.14)" filter="url(#brainSoft)" />
             <circle cx={HUB.x} cy={HUB.y} r="42" fill="url(#brainHub)" filter="url(#brainGlow)" />
             <circle cx={HUB.x - 10} cy={HUB.y - 12} r="12" fill="#fff" opacity="0.28" />
             <circle cx={HUB.x} cy={HUB.y} r="14" fill="#fffdf8" opacity="0.92" />
@@ -613,7 +613,7 @@ function CompanyBrainVisual() {
               textAnchor="middle"
               fontSize="13"
               fontWeight="700"
-              fill="#492419"
+              fill="#0F3D3E"
               letterSpacing="0.04em"
             >
               COMPANY BRAIN

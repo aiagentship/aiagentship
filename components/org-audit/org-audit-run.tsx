@@ -371,7 +371,7 @@ function RunFlow() {
                             type="button"
                             onClick={() => setAnswers((prev) => ({ ...prev, [question.key]: option.value }))}
                             className={`glass-inset px-4 py-3 text-left text-[14px] transition ${
-                              selected ? 'ring-2 ring-[var(--brand,#c35f3c)]' : ''
+                              selected ? 'ring-2 ring-[var(--brand,#2A8C82)]' : ''
                             }`}
                           >
                             {option.label}
@@ -400,7 +400,7 @@ function RunFlow() {
                               })
                             }
                             className={`glass-inset px-4 py-3 text-left text-[14px] transition ${
-                              selected ? 'ring-2 ring-[var(--brand,#c35f3c)]' : ''
+                              selected ? 'ring-2 ring-[var(--brand,#2A8C82)]' : ''
                             }`}
                           >
                             {selected ? '✓ ' : ''}

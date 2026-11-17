@@ -348,7 +348,7 @@ export function AuditResults({ report }: { report: AuditReport }) {
                       <div className="px-5 pb-5">
                         <p className="text-[14.5px] leading-relaxed text-muted-foreground">{item.explanation}</p>
                         {/* 5. Business impact */}
-                        <p className="mt-3 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: 'rgba(193,95,60,.07)', color: '#6b4a1a' }}>
+                        <p className="mt-3 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: 'rgba(232,163,23,.12)', color: '#6B4A1A' }}>
                           <strong>Why it matters:</strong> {item.businessImpact}
                         </p>
                         {item.fix && (
