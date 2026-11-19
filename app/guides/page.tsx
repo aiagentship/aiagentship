@@ -7,7 +7,7 @@ import { ARTICLES, GUIDE_CATEGORIES, articlesByCategory } from '@/lib/articles/r
 import { serializeJsonLd, absoluteUrl } from '@/lib/site-discovery'
 
 const HUB_DESCRIPTION =
-  'Answer-first playbooks for AI-native organizations: company brains, agent workforces, org readiness, llms.txt, AI crawlers, schema, MCP, and AEO.'
+  'Answer-first playbooks for AI-native organizations: company brains, agent workforces, org readiness, workflow triage (eliminate, automate, augment, keep human), llms.txt, AI crawlers, schema, MCP, and AEO.'
 
 export const metadata: Metadata = metadataForPage(
   `Guides | ${BRAND.name}`,

@@ -81,7 +81,7 @@ export const BATCH_7: Article[] = [
         a: 'One accountable human per agent, usually the person who owned the workflow before automation. Ownership means approving exceptions, reviewing logs periodically, and deciding when the charter changes.',
       },
     ],
-    related: ['what-is-an-ai-native-organization', 'how-to-build-an-agent-workforce', 'ai-native-org-readiness-checklist'],
+    related: ['what-is-an-ai-native-organization', 'how-to-build-an-agent-workforce', 'ai-native-org-readiness-checklist', 'eliminate-automate-augment-keep-human'],
     cta: 'audit',
   },
   {
@@ -161,7 +161,7 @@ export const BATCH_7: Article[] = [
         a: 'Define a backup owner in the charter before launch. An agent with no reachable approver should stop on sensitive actions rather than proceed unattended.',
       },
     ],
-    related: ['agentic-operating-model', 'how-to-build-an-agent-workforce', 'how-to-choose-your-first-agent-workflow'],
+    related: ['agentic-operating-model', 'how-to-build-an-agent-workforce', 'how-to-choose-your-first-agent-workflow', 'eliminate-automate-augment-keep-human'],
     cta: 'audit',
   },
   {

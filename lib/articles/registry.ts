@@ -6,6 +6,7 @@ import { BATCH_4 } from './batch-4.ts'
 import { BATCH_5 } from './batch-5.ts'
 import { BATCH_6 } from './batch-6.ts'
 import { BATCH_7 } from './batch-7.ts'
+import { BATCH_8 } from './batch-8.ts'
 
 export type { Article, ArticleSection, ArticleFaq, ArticleCategory } from './types.ts'
 export { renderInline, articleToMarkdown } from './types.ts'
@@ -14,7 +15,7 @@ export const GUIDE_CATEGORIES = ['Foundations', 'Playbooks', 'Technical'] as con
 
 // All published guides, newest first. Batches are merged here so pages,
 // the sitemap, the markdown layer, and the RSS feed share one source.
-const ALL: Article[] = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7].sort((a, b) =>
+const ALL: Article[] = [...BATCH_1, ...BATCH_2, ...BATCH_3, ...BATCH_4, ...BATCH_5, ...BATCH_6, ...BATCH_7, ...BATCH_8].sort((a, b) =>
   a.published === b.published ? a.title.localeCompare(b.title) : b.published.localeCompare(a.published),
 )
 
