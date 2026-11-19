@@ -70,16 +70,102 @@ export function HomepageOrg() {
 
       <TrustBar />
 
-      {/* 1b. The wedge: AI-Native Service Operations */}
+      {/* 0a. Thesis: services don't scale */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-3xl">
+          <div className="section-head">
+            <span className="section-eyebrow">The thesis</span>
+            <h2>Services don't scale. Software does. Agents close the gap.</h2>
+          </div>
+          <div className="mt-8 space-y-5 text-[16.5px] leading-relaxed text-muted-foreground">
+            <p>
+              A service firm's revenue is capped by its labor. Every new client means another senior person on the file,
+              another billable hour burned on the work underneath the judgment. The model that built your firm is also the
+              model that's strangling it.
+            </p>
+            <p>
+              Software companies don't have this problem. Once the product exists, the next customer costs almost
+              nothing. That's why a SaaS company trades at 5 to 10x revenue while a services company trades at 1 to 2x.
+              The market has always known this. What's new is that the gap is now closeable.
+            </p>
+            <p>
+              AI agents are the production technology that lets a service firm deliver its service at marginal cost
+              approaching compute, not approaching another hire. The work your clients pay for gets performed by an agent
+              team you own. Your practitioners move up to the judgment layer where their value actually sits. Your delivery
+              economics start to look like a software company's, not a services company's.
+            </p>
+            <p>
+              This isn't a pitch to become a software company. You keep the relationships, the expertise, the clients,
+              the brand. What changes is the cost of the next client: it stops being proportional to headcount.
+            </p>
+          </div>
+          <blockquote className="mt-8 glass-panel p-6 text-[14.5px] leading-relaxed text-muted-foreground">
+            <p>
+              "Perpetual-to-SaaS was the past. SaaS-to-AI is the future. Software stops being a tool humans operate and
+              becomes the worker that performs the service."
+            </p>
+            <footer className="mt-3 text-[12.5px] text-text-dim">
+              AlixPartners, "Farewell, SaaS" (May 2025). The perpetual to SaaS shift drove a 4 to 6x revenue multiple
+              lift; the firm predicts a comparable jump for SaaS to AI.
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      {/* 0b. What changes */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
-            <span className="section-eyebrow">Service at scale</span>
-            <h2>AI-Native Service Operations. Your service, delivered at scale.</h2>
+            <span className="section-eyebrow">What changes</span>
+            <h2>From a service firm to a service-as-software firm.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              We do not stop at a company brain. We build AI-Native Service Operations: the system that takes a client
-              request and delivers the whole service, from intake to feedback, run by an AI agent team with
-              orchestrations and harnesses. Scale delivery without scaling headcount, the way SaaS scaled software.
+              Same clients, same brand, same expertise. What changes is the cost structure of delivery, and with it your
+              pricing, your margins, and how fast you can grow.
+            </p>
+          </div>
+          <div className="mt-10 overflow-x-auto">
+            <table className="w-full text-left text-[14.5px]">
+              <thead>
+                <tr className="border-b border-hairline">
+                  <th className="py-3 pr-4 font-semibold text-foreground">Dimension</th>
+                  <th className="py-3 pr-4 font-semibold text-muted-foreground">Traditional service firm</th>
+                  <th className="py-3 font-semibold text-foreground">After the agent team ships</th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                {[
+                  ['Cost of the next client', 'Proportional to headcount. Every file needs a person.', 'Proportional to compute. The agent team absorbs the volume.'],
+                  ['Pricing model', 'Billable hour or fixed fee tied to time.', 'Per outcome, per workflow, per resolution.'],
+                  ['Margin profile', '20 to 40 percent, capped by labor cost.', '50 to 70 percent on agent-delivered work, like a software product.'],
+                  ['Growth constraint', 'Hiring throughput and bench capacity.', 'Demand generation. Delivery scales with the ask.'],
+                  ["Practitioner's role", 'Performs the work, top to bottom.', 'Reviews, judges, signs off. The agent does the underneath.'],
+                  ['What you sell', 'Time of skilled humans.', 'An outcome, delivered reliably at any volume.'],
+                ].map(([dim, before, after]) => (
+                  <tr key={dim} className="border-b border-hairline">
+                    <td className="py-4 pr-4 font-semibold text-foreground">{dim}</td>
+                    <td className="py-4 pr-4">{before}</td>
+                    <td className="py-4">{after}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-6 text-[13px] text-text-dim">
+            We help service companies build the infrastructure for this: service-as-software infrastructure. That is how
+            AI-native service companies operate.
+          </p>
+        </div>
+      </section>
+
+      {/* 0c. Service at scale: outcome steps */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">Outcome steps</span>
+            <h2>What the agent team runs, end to end.</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              The full service lifecycle, performed by the agent team you own. Humans stay on judgment, approval, and the
+              relationship.
             </p>
           </div>
 
@@ -147,9 +233,11 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What you get</span>
-            <h2>Three deliverables. One clear path to a working agent team.</h2>
+            <h2>Three deliverables. One clear path to a service that scales.</h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Most teams do not need more prompts. They need a company brain their agents can trust, a small team of agents with real jobs, and a sequence that starts with one workflow instead of a forty-page roadmap.
+              Most teams do not need more prompts. They need a service that runs at software margins: a company brain your
+              agents can trust, a small team of agents with real jobs, and a sequence that starts with one workflow instead
+              of a forty page roadmap.
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -369,7 +457,7 @@ export function HomepageOrg() {
       {/* 8. Footer CTA with Whop link */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <h2>Ready to build your company brain?</h2>
+          <h2>Ready to deliver your service at scale?</h2>
           <p className="mt-4 text-muted-foreground">Start with a free AI-Native Org Audit. Or talk to us.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">
