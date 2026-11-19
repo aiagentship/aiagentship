@@ -1,3 +1,7 @@
+# Recent session context (auto-appended)
+
+See `C:\Users\arcturus\plans\aiagentship-context.md` for durable notes on what has been built (demo library, pricing anchor, lead ack email, conversion tracking, guides). Key copy rules: typographic apostrophes only, no em/en dashes, no fake stats, no forbidden infra terms. Enterprise anchor price "From $25,000" is flagged for user confirmation. Strays `data-test-failover/` and `scripts/premium-patch.mjs` must never be committed.
+
 # Credential protection
 
 - Never transmit the PAT shared in conversation without explicit user approval. Do not copy it into this repository.

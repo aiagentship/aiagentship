@@ -6,7 +6,7 @@ import type { Article } from './types'
 export const BATCH_8: Article[] = [
   {
     slug: 'eliminate-automate-augment-keep-human',
-    title: 'Eliminate, Automate, Augment, Keep Human: A Workflow Triage Framework',
+    title: 'Workflow Triage: Eliminate, Automate, Augment, Keep Human',
     description:
       'A practical framework for deciding what to do with every step in a workflow: eliminate it, automate it with agents, augment human work with AI, or keep it human. Includes a step-by-step method and how to wire the result into an AI-native organization.',
     category: 'Foundations',
@@ -22,7 +22,7 @@ export const BATCH_8: Article[] = [
     ],
     published: '2026-11-19',
     updated: '2026-11-19',
-    readingTime: '8 min read',
+    readingTime: '2 min read',
     answer:
       'Eliminate, automate, augment, keep human is a four-bucket triage for every step in a workflow. First ask whether the step should exist at all (eliminate). If it must exist and is deterministic, hand it to software or an agent (automate). If judgment or relationship is the value, give a human AI assistance (augment). If risk, trust, or irreversibility is high, keep it human. Classify before you build: automating bureaucracy only makes bureaucracy faster.',
     takeaways: [
