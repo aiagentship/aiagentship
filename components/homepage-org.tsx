@@ -17,8 +17,8 @@ export function HomepageOrg() {
 
               <h1 className="hero-title mt-5">
                 <span className="hero-title__line">Deliver your service</span>
-                <span className="hero-title__line">at scale.</span>
-                <span className="hero-title__line">With an AI agent team.</span>
+                <span className="hero-title__line">at SaaS scale</span>
+                <span className="hero-title__line">without scaling payroll.</span>
               </h1>
 
               <p className="hero-lede mt-5">{BRAND.subheadline}</p>

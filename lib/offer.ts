@@ -8,15 +8,15 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Deliver your service at scale.',
+  headline: 'Deliver your service at SaaS scale without scaling payroll.',
   headlineVariations: [
-    'Deliver your service at scale.',
-    'Your service, delivered at scale. By an AI agent team.',
-    'Service at scale. Like SaaS, but for your service.',
+    'Deliver your service at SaaS scale without scaling payroll.',
+    'Your service, delivered at SaaS scale. By an AI agent team.',
+    'Service at SaaS scale. Like SaaS, but for your service.',
   ],
   subheadline:
-    'AI-Native Service Operations takes a client request and delivers the whole service, from intake to feedback, run by an AI agent team. Scale delivery without scaling headcount.',
-  corePromise: 'Deliver your service at scale.',
+    'We build the AI agent team that runs your service end-to-end, from intake to feedback, so your delivery scales like a product instead of like a payroll.',
+  corePromise: 'Deliver your service at SaaS scale.',
   heroEyebrow: 'AI-Native Service Operations',
   fddNote:
     'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
@@ -353,7 +353,7 @@ export const OFFERS: Offer[] = [
     id: 'org-build',
     name: 'AI-Native Org Foundation Build',
     price: '$2,500 one time',
-    pricingLogic: 'One-time fee - 14 days',
+    pricingLogic: 'One-time fee · 14 days',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
       'Your company brain plus your first production agent, wired into the tools you already use and owned 100% by your team. Fixed $2,500, delivered in 14 days. We stay on it until your first agent runs, then hand the whole system to your team.',
@@ -373,7 +373,7 @@ export const OFFERS: Offer[] = [
     id: 'org-build-full',
     name: 'AI-Native Org Full Build',
     price: 'From $10,000',
-    pricingLogic: 'Scoped project - multi-week',
+    pricingLogic: 'Scoped project · multi-week',
     bestFor: 'Established firms wanting a full multi-agent workspace',
     purpose:
       'Full Multi-Agent workspace plus custom MCP/CRM integrations, built for you. A complete company brain and agent team across your whole operation, with custom integrations into your tools.',
@@ -392,7 +392,7 @@ export const OFFERS: Offer[] = [
     id: 'enterprise',
     name: 'AI-Native Org Enterprise',
     price: 'From $25,000',
-    pricingLogic: 'Scoped engagement - multi-phase',
+    pricingLogic: 'Scoped engagement · multi-phase',
     bestFor: 'Firms rolling out AI-native operations across every department',
     purpose:
       'A company brain and agent workforce across your whole organization, with custom integrations, governance, and a rollout plan for every team. Scoped to your operation, built in phases.',
@@ -428,7 +428,7 @@ export const OFFERS: Offer[] = [
     id: 'build',
     name: 'Agent-Ready Website Build or Retrofit',
     price: 'From $2,500',
-    pricingLogic: 'Project fee - 1 week',
+    pricingLogic: 'Project fee · 1 week',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
       'A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. Delivered in 1 week.',
