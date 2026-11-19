@@ -8,25 +8,25 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Turn your scattered company knowledge into a working AI agent team.',
+  headline: 'Deliver your service at scale.',
   headlineVariations: [
-    'Turn your scattered company knowledge into a working AI agent team.',
-    'Build the company brain your agents need to work.',
-    'AI-native company brains and agent workforces for service businesses.',
+    'Deliver your service at scale.',
+    'Your service, delivered at scale. By an AI agent team.',
+    'Service at scale. Like SaaS, but for your service.',
   ],
   subheadline:
-    'Enter your website URL. In 2 minutes, an AI agent maps your missing company context, designs your starter AI agent team, and shows you which workflow to automate first.',
-  corePromise: 'Build the company brain your agents need to work.',
+    'AI-Native Service Operations takes a client request and delivers the whole service, from intake to feedback, run by an AI agent team. Scale delivery without scaling headcount.',
+  corePromise: 'Deliver your service at scale.',
   heroEyebrow: 'AI-Native Service Operations',
   fddNote:
     'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
-    'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to run service delivery on an AI agent team.',
+    'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship builds AI-Native Service Operations: the AI agent team, orchestrations, and harnesses that take a client request and deliver the whole service, from intake to feedback. Start with a free AI-Native Org Audit.',
+    'AI Agentship builds AI-Native Service Operations: the AI agent team, orchestrations, and harnesses that deliver your service at scale, from intake to feedback. Start with a free AI-Native Org Audit.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds AI-Native Service Operations for service businesses: the AI agent team, orchestrations, and harnesses that take a client request and deliver the whole service, from intake to feedback, on top of a company brain. We are AI-Native Organization Builders. Start with the free AI-Native Org Audit.',
+    'AI Agentship builds AI-Native Service Operations for service businesses: the AI agent team, orchestrations, and harnesses that deliver the whole service, from intake to feedback, on top of a company brain. Service at scale, like SaaS. Start with the free AI-Native Org Audit.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',

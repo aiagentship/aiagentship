@@ -16,9 +16,9 @@ export function HomepageOrg() {
               </span>
 
               <h1 className="hero-title mt-5">
-                <span className="hero-title__line">Turn your scattered</span>
-                <span className="hero-title__line">company knowledge into</span>
-                <span className="hero-title__line">a working AI agent team.</span>
+                <span className="hero-title__line">Deliver your service</span>
+                <span className="hero-title__line">at scale.</span>
+                <span className="hero-title__line">With an AI agent team.</span>
               </h1>
 
               <p className="hero-lede mt-5">{BRAND.subheadline}</p>
@@ -74,12 +74,12 @@ export function HomepageOrg() {
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
-            <span className="section-eyebrow">The wedge</span>
-            <h2>AI-Native Service Operations. Your service, run by an AI agent team.</h2>
+            <span className="section-eyebrow">Service at scale</span>
+            <h2>AI-Native Service Operations. Your service, delivered at scale.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
               We do not stop at a company brain. We build AI-Native Service Operations: the system that takes a client
               request and delivers the whole service, from intake to feedback, run by an AI agent team with
-              orchestrations and harnesses, with humans on the decisions that matter.
+              orchestrations and harnesses. Scale delivery without scaling headcount, the way SaaS scaled software.
             </p>
           </div>
 
@@ -107,7 +107,7 @@ export function HomepageOrg() {
           <div className="mt-12 glass-panel glass-strong p-8 md:p-10">
             <h3 className="text-xl font-semibold">What we build to make it run</h3>
             <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
-              The wedge is not a chatbot bolted onto your service. It is the operating layer behind it.
+              Service at scale is not a chatbot bolted onto your service. It is the operating layer behind it.
             </p>
             <div className="mt-6 grid gap-6 md:grid-cols-3">
               {[
