@@ -70,6 +70,78 @@ export function HomepageOrg() {
 
       <TrustBar />
 
+      {/* 1b. The wedge: AI-Native Service Operations */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">The wedge</span>
+            <h2>AI-Native Service Operations. Your service, run by an AI agent team.</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              We do not stop at a company brain. We build AI-Native Service Operations: the system that takes a client
+              request and delivers the whole service, from intake to feedback, run by an AI agent team with
+              orchestrations and harnesses, with humans on the decisions that matter.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { n: '01', title: 'Client intake', body: 'Agents capture the request, qualify it, and open the matter. No lead waits for a human to start.' },
+              { n: '02', title: 'Build', body: 'Agents produce the deliverable from the company brain and past work. Grounded, not guessed.' },
+              { n: '03', title: 'Service delivery', body: 'Agents hand off, track, and close the loop. Every step logged and reviewable.' },
+              { n: '04', title: 'Client management', body: 'Agents maintain the relationship record and next steps. Nothing falls through the cracks.' },
+              { n: '05', title: 'Client success', body: 'Agents monitor outcomes and flag risks before the client feels them.' },
+              { n: '06', title: 'Client support', body: 'Agents triage and resolve routine requests. Humans handle the hard cases.' },
+              { n: '07', title: 'Client reporting', body: 'Agents assemble status and performance reports on a schedule. Always current.' },
+              { n: '08', title: 'Client feedback', body: 'Agents capture and route feedback back into the brain. The system learns.' },
+            ].map((step) => (
+              <div key={step.n} className="glass-panel p-6">
+                <span className="process-num mb-3" aria-hidden="true">
+                  {step.n}
+                </span>
+                <h3 className="text-base font-semibold">{step.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 glass-panel glass-strong p-8 md:p-10">
+            <h3 className="text-xl font-semibold">What we build to make it run</h3>
+            <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
+              The wedge is not a chatbot bolted onto your service. It is the operating layer behind it.
+            </p>
+            <div className="mt-6 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  title: 'AI agent team',
+                  body: 'Named agents with written charters, owners, and limits. Each one does a real job: intake, build, delivery, support, reporting.',
+                },
+                {
+                  title: 'Agent orchestrations',
+                  body: 'How work moves between agents and people: hand-offs, shared context, conflict rules, and escalation paths.',
+                },
+                {
+                  title: 'Agent harnesses',
+                  body: 'The runtime that runs it: tool access, approval gates, audit logs, and the company brain every agent reads first.',
+                },
+              ].map((card) => (
+                <div key={card.title} className="glass-panel p-6">
+                  <h4 className="text-base font-semibold">{card.title}</h4>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{card.body}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">
+                Get my AI-Native Org Audit
+              </Link>
+              <Link href="/ai-native-org" className="glass-button">
+                See AI-Native Org demos
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. What you get */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">

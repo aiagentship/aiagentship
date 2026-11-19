@@ -2,7 +2,7 @@
 // Feeds: website pages, llms.txt + markdown layer, MCP/WebMCP tools, Ask AI, audit tool.
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-11-14'
+export const SITE_UPDATED = '2026-11-19'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
@@ -17,16 +17,16 @@ export const BRAND = {
   subheadline:
     'Enter your website URL. In 2 minutes, an AI agent maps your missing company context, designs your starter AI agent team, and shows you which workflow to automate first.',
   corePromise: 'Build the company brain your agents need to work.',
-  heroEyebrow: 'AI-Native Organization Builders',
+  heroEyebrow: 'AI-Native Service Operations',
   fddNote:
     'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
-    'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to run on a company brain and an agent workforce.',
+    'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to run service delivery on an AI agent team.',
   metaDescription:
-    'AI Agentship builds AI-native organizations: company brains and agent workforces for B2B service businesses. Start with a free AI-Native Org Audit and get a plan for the knowledge layer and agents your business needs.',
+    'AI Agentship builds AI-Native Service Operations: the AI agent team, orchestrations, and harnesses that take a client request and deliver the whole service, from intake to feedback. Start with a free AI-Native Org Audit.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds AI-native organizations for service businesses: a structured company brain (services, past work, processes, voice, pricing) plus an agent workforce that works from it. We are AI-Native Organization Builders. Start with the free AI-Native Org Audit.',
+    'AI Agentship builds AI-Native Service Operations for service businesses: the AI agent team, orchestrations, and harnesses that take a client request and deliver the whole service, from intake to feedback, on top of a company brain. We are AI-Native Organization Builders. Start with the free AI-Native Org Audit.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
