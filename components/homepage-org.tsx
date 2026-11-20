@@ -268,31 +268,6 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      {/* 3. How it works */}
-      <section className="py-20 px-6">
-        <div className="mx-auto max-w-7xl">
-          <div className="section-head">
-            <span className="section-eyebrow">How it works</span>
-            <h2>Three steps. No call required.</h2>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              { n: '01', title: 'Enter your domain', body: 'Paste your website URL. That is all we need to start.' },
-              { n: '02', title: 'We read your public pages', body: 'We read what is already public and map the knowledge your agents would need.' },
-              { n: '03', title: 'You receive your blueprint by email', body: 'A plan for your company brain and agent workforce, with a clear start-here recommendation.' },
-            ].map((step) => (
-              <div key={step.n} className="glass-panel p-7">
-                <span className="process-num mb-4" aria-hidden="true">
-                  {step.n}
-                </span>
-                <h3 className="text-lg font-semibold">{step.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4. Why a company brain */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-3xl">
@@ -333,8 +308,8 @@ export function HomepageOrg() {
             <p className="mt-4 text-lg text-muted-foreground">$2,500 one time · Delivered in 14 days</p>
             <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
               We turn scattered company knowledge into a version-controlled brain, wire one production agent into the
-              tools you already use, and hand your team a system they own. No retainer required. No platform lock-in.
-              Just a working agent team on ground truth.
+              tools you already use, and hand your team a system they own. The first step toward service-as-software:
+              one working agent on ground truth, delivered in 14 days. No retainer required. No platform lock-in.
             </p>
           </div>
           <div className="mt-8 glass-panel p-8">
@@ -397,6 +372,31 @@ export function HomepageOrg() {
         </div>
       </section>
 
+      {/* 6a. How it works */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">How it works</span>
+            <h2>Three steps. No call required.</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { n: '01', title: 'Enter your domain', body: 'Paste your website URL. That is all we need to start.' },
+              { n: '02', title: 'We read your public pages', body: 'We read what is already public and map the knowledge your agents would need.' },
+              { n: '03', title: 'You receive your blueprint by email', body: 'A plan for your company brain and agent workforce, with a clear start-here recommendation.' },
+            ].map((step) => (
+              <div key={step.n} className="glass-panel p-7">
+                <span className="process-num mb-4" aria-hidden="true">
+                  {step.n}
+                </span>
+                <h3 className="text-lg font-semibold">{step.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 6b. Stack */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
@@ -404,8 +404,9 @@ export function HomepageOrg() {
             <span className="section-eyebrow">Your stack, not ours</span>
             <h2>Built to sit inside the tools you already run.</h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              The company brain lives where your team works. Agents connect through MCP and APIs. No forced migration,
-              no proprietary runtime holding your knowledge hostage.
+              Service-as-software runs on the stack you already own. The company brain lives where your team works.
+              Agents connect through MCP and APIs. No forced migration, no proprietary runtime holding your knowledge
+              hostage. Your delivery scales on your infrastructure, not ours.
             </p>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
