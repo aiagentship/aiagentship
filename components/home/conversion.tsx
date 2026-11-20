@@ -106,11 +106,11 @@ export function FinalCta() {
             {FINAL_CTA.subheadline}
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <TrackLink href={CTAS.booking.url} event="booking_click" properties={{ location: 'final_cta' }} className="glass-button glass-button--primary">
-              {CTAS.booking.label}
+            <TrackLink href={CTAS.agentReadyAudit.url} event="audit_cta_click" properties={{ location: 'final_cta' }} className="glass-button glass-button--primary">
+              {CTAS.agentReadyAudit.label}
             </TrackLink>
-            <TrackLink href={CTAS.primary.url} event="cta_click" properties={{ location: 'final_cta', label: CTAS.primary.label }} className="glass-button">
-              {CTAS.primary.label}
+            <TrackLink href={CTAS.booking.url} event="booking_click" properties={{ location: 'final_cta' }} className="glass-button">
+              {CTAS.booking.label}
             </TrackLink>
           </div>
         </div>

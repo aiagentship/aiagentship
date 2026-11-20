@@ -23,6 +23,10 @@ export function HomepageOrg() {
 
               <p className="hero-lede mt-5">{BRAND.subheadline}</p>
               <p className="hero-example mt-4">
+                Enter your website URL below. In 2 minutes, an AI agent maps your missing company context, designs your
+                starter AI agent team, and shows you which workflow to automate first.
+              </p>
+              <p className="hero-example mt-3">
                 Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past
                 case studies.
               </p>

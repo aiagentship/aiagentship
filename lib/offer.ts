@@ -75,6 +75,7 @@ export const CTAS = {
   primary: { label: 'Get my AI-Native Org Audit', url: '/ai-native-org-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
+  agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
@@ -652,11 +653,11 @@ export const SERVICES = {
   ],
 } as const
 export const ABOUT = {
-  h2: 'We build AI-native organizations.',
+  h2: 'We help service firms deliver at SaaS scale.',
   body:
-    'AI Agentship exists for service firms that sell expertise and want AI to run on ground truth, not guesses. We design the company brain, ship a production agent into your real tools, and hand your team a system they own. Audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate.',
+    'AI Agentship exists for service firms that sell expertise and want delivery to scale like a product, not like a payroll. We design the company brain, build the AI agent team, orchestrations, and harnesses that run the service end-to-end, and hand your team a system they own. Audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate.',
   metaDescription:
-    'About AI Agentship: we build AI-native organizations for service firms, a company brain plus an agent workforce you own, starting with a free audit.',
+    'About AI Agentship: we build AI-Native Service Operations for service firms, the agent team, orchestrations, and harnesses that deliver your service at scale, starting with a free audit.',
   fddNote: BRAND.fddNote,
   principles: [
     {
@@ -711,7 +712,7 @@ export const FRAMEWORK = {
   h2: 'The build system behind every AI-native organization we ship.',
   body:
     'A one-time kit for founders, operators, and agencies who want to stand up a company brain and agent workforce themselves. It is the same system we use on client builds: structured knowledge, agent-ready pages, MCP tool scaffolds, and human approval gates, packaged so you can run it without us.',
-  price: '$349',
+  price: 'Free to join',
   disclaimer:
     'This is a build system and checklist. It does not guarantee AI traffic, citations, or agent purchases.',
   highlights: [

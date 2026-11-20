@@ -21,9 +21,9 @@ export default function FrameworkPage() {
         <h1 className="mt-4">{FRAMEWORK.h2}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{FRAMEWORK.body}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-            {CTAS.primary.label}
-          </Link>
+          <a href="https://whop.com/ai-agentship-com/ai-native-org-kit/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
+            AI-Native Org Kit
+          </a>
           {FRAMEWORK.price ? <span className="glass-chip">{FRAMEWORK.price}</span> : null}
         </div>
       </header>
