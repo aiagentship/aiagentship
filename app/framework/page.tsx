@@ -91,11 +91,11 @@ export default function FrameworkPage() {
             The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full team handoff for $2,500, delivered in 14 days.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
-              {CTAS.primary.label}
-            </Link>
-            <Link href={CTAS.sprint.url} className="glass-button">
-              {CTAS.sprint.label}
+            <a href="https://whop.com/ai-agentship-com/ai-native-org-build/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
+              AI-Native Org Build
+            </a>
+            <Link href={CTAS.booking.url} className="glass-button">
+              {CTAS.booking.label}
             </Link>
           </div>
         </div>

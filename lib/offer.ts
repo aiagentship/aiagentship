@@ -366,8 +366,8 @@ export const OFFERS: Offer[] = [
       '90-minute team handoff and maintenance SOP',
       '100% owned infrastructure, zero monthly lock-in',
     ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
+    cta: 'AI-Native Org Build',
+    ctaUrl: ORG_BUILD_URL,
     external: true,
   },
   {
@@ -655,7 +655,7 @@ export const SERVICES = {
 export const ABOUT = {
   h2: 'We help service firms deliver at SaaS scale.',
   body:
-    'AI Agentship exists for service firms that sell expertise and want delivery to scale like a product, not like a payroll. We design the company brain, build the AI agent team, orchestrations, and harnesses that run the service end-to-end, and hand your team a system they own. Audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate.',
+    'AI Agentship exists for service firms that sell expertise and want delivery to scale like a product, not like a payroll. We design the company brain, build the AI agent team, orchestrations, and harnesses that run the service end-to-end, and hand your team a system they own. Service at SaaS scale: audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate.',
   metaDescription:
     'About AI Agentship: we build AI-Native Service Operations for service firms, the agent team, orchestrations, and harnesses that deliver your service at scale, starting with a free audit.',
   fddNote: BRAND.fddNote,
@@ -714,7 +714,7 @@ export const FRAMEWORK = {
     'A one-time kit for founders, operators, and agencies who want to stand up a company brain and agent workforce themselves. It is the same system we use on client builds: structured knowledge, agent-ready pages, MCP tool scaffolds, and human approval gates, packaged so you can run it without us.',
   price: 'Free to join',
   disclaimer:
-    'This is a build system and checklist. It does not guarantee AI traffic, citations, or agent purchases.',
+    'This is the build system behind service-as-software. It does not guarantee revenue, margins, or agent performance.',
   highlights: [
     {
       title: 'Company Brain template',
@@ -814,11 +814,11 @@ export const FRAMEWORK = {
     },
   ],
   audience: [
-    'Freelance developers',
-    'Web designers',
-    'Agency operators',
-    'Technical founders',
-    'AI-native service businesses',
+    'Service firm founders',
+    'Operations leaders',
+    'Agency owners',
+    'Consulting partners',
+    'Professional services teams',
   ],
 } as const
 
