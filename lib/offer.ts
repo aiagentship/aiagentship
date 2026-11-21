@@ -1,6 +1,48 @@
 // AI Agentship, single source of truth for site copy and offers.
 // Feeds: website pages, llms.txt + markdown layer, MCP/WebMCP tools, Ask AI, audit tool.
 
+export const SERVICE_PRICING = {
+  h2: 'Service-as-software pricing. Per workflow, not per seat.',
+  body:
+    'Software scaled on per-seat licenses. Service-as-software scales on per-workflow delivery. You pay for the work your agent team performs, not for another hire. Setup once, then per workflow, per month.',
+  setup: [
+    {
+      name: 'Turnkey Cloud Deployment',
+      price: '$1,500 one time',
+      body: 'We host, monitor, and maintain your agent workflows on our managed cloud. Zero server setup or DevOps required.',
+    },
+    {
+      name: 'Private VPC / On-Premise Deployment',
+      price: '$5,000 one time',
+      body: 'Deployed directly inside your company cloud, GitHub, and server environment for strict data isolation.',
+    },
+  ],
+  pillars: [
+    {
+      name: 'Distribution',
+      price: '$750/mo per workflow',
+      body: 'Outbound research, lead enrichment, inbox triage, and GTM agents. The engine that fills the pipeline.',
+    },
+    {
+      name: 'Development',
+      price: '$750/mo per workflow',
+      body: 'Client intake dropzones, Company Brain sync, and proposal and deliverable builders. The engine that does the work.',
+    },
+    {
+      name: 'Delivery',
+      price: '$750/mo per workflow',
+      body: 'Automated client reporting, QA gates, offboarding, and case-study extraction. The engine that ships the outcome.',
+    },
+  ],
+  stack: {
+    name: 'Full 3D Operating Stack',
+    price: '$1,500/mo',
+    body: 'One complete end-to-end workflow across Distribution, Development, and Delivery. Save $750/mo.',
+  },
+  footnote:
+    'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month.',
+} as const
+
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
 export const SITE_UPDATED = '2026-11-19'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
@@ -1043,3 +1085,5 @@ export function answerFromKnowledgeBase(question: string): {
   }
   return { answered: false, score: best?.score ?? 0 }
 }
+
+

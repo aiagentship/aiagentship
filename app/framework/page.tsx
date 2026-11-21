@@ -85,10 +85,33 @@ export default function FrameworkPage() {
       </section>
 
       <section className="!py-12">
+        <h2>The 3D model behind service-as-software</h2>
+        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+          Service-as-software is not one agent. It is three engines, one per phase of the service. Distribution fills the
+          pipeline, Development does the work, Delivery ships the outcome. Each pillar is a workflow your agent team runs.
+          Pricing is per workflow, not per seat.
+        </p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          {[
+            { name: 'Distribution', body: 'Outbound research, lead enrichment, inbox triage, and GTM agents.' },
+            { name: 'Development', body: 'Client intake dropzones, Company Brain sync, and proposal and deliverable builders.' },
+            { name: 'Delivery', body: 'Automated client reporting, QA gates, offboarding, and case-study extraction.' },
+          ].map((pillar) => (
+            <div key={pillar.name} className="glass-panel p-6">
+              <h3 className="text-lg font-semibold">{pillar.name}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{pillar.body}</p>
+              <p className="mt-3 text-[12.5px] font-semibold" style={{ color: 'var(--accent-ink)' }}>$750/mo per workflow</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="!py-12">
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want it built for you instead?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full team handoff for $2,500, delivered in 14 days.
+            The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full
+            team handoff for $2,500, delivered in 14 days.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="https://whop.com/ai-agentship-com/ai-native-org-build/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">

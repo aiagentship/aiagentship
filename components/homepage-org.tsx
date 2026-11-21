@@ -161,7 +161,59 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      {/* 0c. Service at scale: outcome steps */}
+      {/* 0c. The 3D model */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">The 3D model</span>
+            <h2>Distribution. Development. Delivery.</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              Service-as-software is not one agent. It is three engines, one per phase of the service. Each pillar is a
+              workflow your agent team runs. Add pillars as demand grows. Pricing is per workflow, not per seat.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { name: 'Distribution', body: 'Outbound research, lead enrichment, inbox triage, and GTM agents. The engine that fills the pipeline.', price: '$750/mo per workflow' },
+              { name: 'Development', body: 'Client intake dropzones, Company Brain sync, and proposal and deliverable builders. The engine that does the work.', price: '$750/mo per workflow' },
+              { name: 'Delivery', body: 'Automated client reporting, QA gates, offboarding, and case-study extraction. The engine that ships the outcome.', price: '$750/mo per workflow' },
+            ].map((pillar) => (
+              <div key={pillar.name} className="glass-panel glass-interactive p-7">
+                <span className="glass-chip glass-chip--accent">{pillar.name}</span>
+                <div className="mt-4 text-xl font-bold tracking-tight">{pillar.price}</div>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{pillar.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="glass-panel p-7">
+              <h3 className="text-base font-semibold">Turnkey Cloud Deployment</h3>
+              <div className="mt-2 text-xl font-bold tracking-tight">$1,500 one time</div>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
+                We host, monitor, and maintain your agent workflows on our managed cloud. Zero server setup or DevOps required.
+              </p>
+            </div>
+            <div className="glass-panel p-7">
+              <h3 className="text-base font-semibold">Private VPC / On-Premise Deployment</h3>
+              <div className="mt-2 text-xl font-bold tracking-tight">$5,000 one time</div>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
+                Deployed directly inside your company cloud, GitHub, and server environment for strict data isolation.
+              </p>
+            </div>
+          </div>
+          <div className="mt-10 glass-panel glass-strong p-8 text-center">
+            <h3 className="text-xl font-semibold">Full 3D Operating Stack</h3>
+            <p className="mt-2 text-3xl font-bold tracking-tight">$1,500/mo</p>
+            <p className="mt-2 text-[14.5px] text-muted-foreground">One complete end-to-end workflow across Distribution, Development, and Delivery. Save $750/mo.</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href={CTAS.booking.url} className="glass-button glass-button--primary">Book a call</Link>
+              <Link href="/pricing" className="glass-button">See full pricing</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 0d. Service at scale: outcome steps */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
