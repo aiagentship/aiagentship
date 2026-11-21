@@ -24,7 +24,6 @@ export default function FrameworkPage() {
           <a href="https://whop.com/ai-agentship-com/ai-native-org-kit/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
             AI-Native Org Kit
           </a>
-          {FRAMEWORK.price ? <span className="glass-chip">{FRAMEWORK.price}</span> : null}
         </div>
       </header>
 
