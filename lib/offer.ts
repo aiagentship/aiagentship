@@ -44,7 +44,7 @@ export const SERVICE_PRICING = {
 } as const
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-11-19'
+export const SITE_UPDATED = '2026-11-21'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
@@ -65,10 +65,10 @@ export const BRAND = {
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship builds AI-Native Service Operations: the AI agent team, orchestrations, and harnesses that deliver your service at scale, from intake to feedback. Start with a free AI-Native Org Audit.',
+    'AI Agentship builds service-as-software: the AI agent team, orchestrations, and harnesses that deliver your service at SaaS scale, from intake to feedback. Service at scale, like SaaS. Start with a free AI-Native Org Audit.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds AI-Native Service Operations for service businesses: the AI agent team, orchestrations, and harnesses that deliver the whole service, from intake to feedback, on top of a company brain. Service at scale, like SaaS. Start with the free AI-Native Org Audit.',
+    'AI Agentship builds service-as-software for service businesses: the AI agent team, orchestrations, and harnesses (Distribution, Development, Delivery) that deliver the whole service, from intake to feedback, on top of a company brain. Service at SaaS scale. Start with the free AI-Native Org Audit.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
@@ -658,7 +658,7 @@ export const GUARDRAILS = {
 // SERVICES PAGE CONTENT
 export const SERVICES = {
   h2: 'What we build',
-  body: 'AI-native organization building, done for you, plus a self-serve kit for teams who want to run it themselves.',
+  body: 'Service-as-software building, done for you, plus a self-serve kit for teams who want to run it themselves. Distribution, Development, and Delivery infrastructure.',
   items: [
     {
       slug: 'ai-native-org-build',

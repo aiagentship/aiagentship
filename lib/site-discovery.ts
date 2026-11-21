@@ -20,6 +20,7 @@ import {
   ABOUT,
   AUDIT_SECTION,
   FRAMEWORK,
+  SERVICE_PRICING,
 } from './offer.ts'
 import { ARTICLES, articleToMarkdown } from './articles/registry.ts'
 import { ORG_DEMOS, ORG_INDUSTRY_LABELS } from './ai-native-org/index.ts'
@@ -244,6 +245,24 @@ ${publicPlans
 
 ${PRICING.footnote}
 
+## Service-as-software pricing (per workflow, not per seat)
+
+${SERVICE_PRICING.body}
+
+### Setup (one time)
+
+${SERVICE_PRICING.setup.map((tier) => `### ${tier.name}: ${tier.price}\n${tier.body}`).join('\n\n')}
+
+### The 3D model (per workflow, per month)
+
+${SERVICE_PRICING.pillars.map((pillar) => `### ${pillar.name}: ${pillar.price}\n${pillar.body}`).join('\n\n')}
+
+### ${SERVICE_PRICING.stack.name}: ${SERVICE_PRICING.stack.price}
+
+${SERVICE_PRICING.stack.body}
+
+${SERVICE_PRICING.footnote}
+
 Source: ${absoluteUrl('/pricing.md')}
 Updated: ${SITE_UPDATED}
 `
@@ -339,6 +358,8 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 ## Offers
 
 ${publicPlans.map((plan) => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
+
+- Service-as-software pricing: setup from $1,500 one time (Turnkey Cloud) or $5,000 (Private VPC). Distribution, Development, and Delivery at $750/mo per workflow. Full 3D Operating Stack at $1,500/mo. See ${absoluteUrl('/pricing')}.
 
 ## Key facts
 
