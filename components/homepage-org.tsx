@@ -115,7 +115,7 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      {/* 0a. Thesis: services don't scale */}
+      {/* 0a. Thesis */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-3xl">
           <div className="section-head">
@@ -134,14 +134,14 @@ export function HomepageOrg() {
               The market has always known this. What's new is that the gap is now closeable.
             </p>
             <p>
-              AI agents are the production technology that lets a service firm deliver its service at marginal cost
-              approaching compute, not approaching another hire. The work your clients pay for gets performed by an agent
-              team you own. Your practitioners move up to the judgment layer where their value actually sits. Your delivery
-              economics start to look like a software company's, not a services company's.
+              Agentic document processing is the production technology that closes it. AI agents become the worker that
+              performs the service: triaging files, cross-checking financials, routing approvals, all at marginal cost
+              approaching compute. Your practitioners move up to the judgment layer where their value actually sits. Your
+              delivery economics start to look like a software company's, not a services company's.
             </p>
             <p>
-              This isn't a pitch to become a software company. You keep the relationships, the expertise, the clients,
-              the brand. What changes is the cost of the next client: it stops being proportional to headcount.
+              This isn't a pitch to become a software company. You keep the relationships, the expertise, the clients, the
+              brand. What changes is the cost of the next client: it stops being proportional to headcount.
             </p>
           </div>
           <blockquote className="mt-8 glass-panel p-6 text-[14.5px] leading-relaxed text-muted-foreground">
@@ -330,11 +330,11 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What you get</span>
-            <h2>Three deliverables. One clear path to a service that scales.</h2>
+            <h2>Three deliverables. One clear path to an agentic document pipeline.</h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Most teams do not need more prompts. They need a service that runs at software margins: a company brain your
-              agents can trust, a small team of agents with real jobs, and a sequence that starts with one workflow instead
-              of a forty page roadmap.
+              Most teams do not need more prompts. They need a document workflow that runs at software margins: a company
+              brain your agents can trust, a small team of agents with real jobs, and a sequence that starts with one
+              workflow instead of a forty page roadmap.
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -366,13 +366,14 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-3xl">
           <div className="section-head">
             <span className="section-eyebrow">Why a company brain</span>
-            <h2>Raw AI breaks on real work. Your knowledge is the fix.</h2>
+            <h2>Raw AI breaks on real documents. Your knowledge is the fix.</h2>
           </div>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Models keep improving, but agents still guess about your operations. They hallucinate your pricing, invent
             your process, and re-read the same context until the tokens run out. The durable advantage is not a newer
-            model. It is the orchestration layer: a company brain your agents read before every action, governed tool
-            access, and humans who approve anything that leaves the building.
+            model. It is the company brain your agents read before every action, governed tool access, and humans who
+            approve anything that leaves the building. In agentic document processing, that brain holds your document
+            schemas, validation rules, and approval thresholds, so extraction is grounded instead of guessed.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -427,9 +428,9 @@ export function HomepageOrg() {
               <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
                 Book a call
               </Link>
-              <a href={ORG_BUILD_URL} target="_blank" rel="noopener noreferrer" className="glass-button">
-                Buy the Org Build
-              </a>
+              <Link href="/ai-native-org" className="glass-button">
+                AI-Native Org Engine
+              </Link>
             </div>
           </div>
         </div>
@@ -534,11 +535,12 @@ export function HomepageOrg() {
           </div>
           <div className="mt-8 space-y-3">
             {[
-              { q: 'What do I get?', a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need, 5-8 recommended agents with their jobs, and a clear start-here recommendation. Delivered by email.' },
-              { q: 'Is it free?', a: 'Yes. The AI-Native Org Audit is free. We email you the results. No account needed.' },
+              { q: 'What do I get?', a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need, 5 to 8 recommended agents with their jobs, and a clear start-here recommendation. Delivered by email.' },
+              { q: 'Is it free?', a: 'Yes. Both audits are free. We email you the results. No account needed.' },
               { q: 'What do you read from my site?', a: 'We read your public pages (such as homepage, services, about, pricing, case studies, blog, careers and team pages) and run a few public web searches about your company. We store role titles and counts, not personal details about individuals. We never access anything behind a login.' },
               { q: 'Do you guarantee results?', a: 'Delivered in 14 days with full team handoff, or we keep working until your first agent runs.' },
               { q: 'How long does the build take?', a: 'The AI-Native Org Build is delivered in about two weeks, including a training session and an update process.' },
+              { q: 'What is agentic document processing?', a: 'ADP is the use of AI agents to autonomously handle document-centric workflows: triaging files, cross-checking financials, and routing approvals, with visually-grounded bounding-box citations on every field. It is not a single OCR pass. It is tools, orchestration, and checks working together.' },
             ].map((faq) => (
               <details key={faq.q} className="glass-faq-item">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
@@ -559,8 +561,9 @@ export function HomepageOrg() {
             <span className="section-eyebrow">48-hour proof</span>
             <h2 className="mt-3">Don't buy promises. Route your messiest folder through our harness for 48 hours.</h2>
             <p className="mt-4 text-muted-foreground">
-              Send us one sample batch of your hardest documents. We run it through the production ADP harness and
-              return a verified deliverable with bounding-box citations. No commitment, no sales call required.
+              Send us one sample batch of your hardest documents. We run it through the production ADP harness and return
+              a verified deliverable with bounding-box citations. You see the errors it catches, the time it saves, and
+              the approval flow your team would use. No commitment, no sales call required.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/contact" className="glass-button glass-button--primary">
@@ -570,6 +573,10 @@ export function HomepageOrg() {
                 Run the Document Workflow Audit
               </Link>
             </div>
+            <p className="mt-5 text-[12.5px] text-text-dim">
+              Most teams see a 10x turnaround compression on the first batch. Your documents stay yours. Zero data
+              retention on our side.
+            </p>
           </div>
         </div>
       </section>
@@ -616,13 +623,6 @@ export function HomepageOrg() {
             </Link>
           </p>
           <p className="mt-6 text-[12.5px] text-text-dim">
-            Prefer to build it yourself?{' '}
-            <a href={WORKFORCE_KIT_URL} className="underline" target="_blank" rel="noopener noreferrer">
-              Get the Agent Workforce Kit ($350)
-            </a>
-            .
-          </p>
-          <p className="mt-4 text-[12px] text-text-dim">
             Audits and blueprints are guidance, not guaranteed outcomes.
           </p>
         </div>

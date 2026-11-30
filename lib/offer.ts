@@ -109,10 +109,9 @@ export const THREE_AUDIENCES = [
 
 // The one booking link used by every "Book a call" button on the site.
 export const BOOKING_URL = 'https://calendly.com/chat-aiagentship/30min'
-// Agent Workforce Kit (paid, $350) on Whop.
-export const WORKFORCE_KIT_URL = 'https://whop.com/ai-agentship-com/agent-workforce-kit/'
-// AI-Native Org Build (paid, $2,500 one time) on Whop.
-export const ORG_BUILD_URL = 'https://whop.com/ai-agentship-com/ai-native-org-build/'
+  // Agent Workforce Kit (paid, $350).
+export const WORKFORCE_KIT_URL = '/ai-native-org'
+export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
   primary: { label: 'Get my AI-Native Org Audit', url: '/ai-native-org-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
@@ -455,10 +454,10 @@ export const OFFERS: Offer[] = [
     id: 'kit',
     name: 'Agent Workforce Kit',
     price: '$350 one time',
-    pricingLogic: 'One-time purchase on Whop',
+    pricingLogic: 'One-time purchase',
     bestFor: 'Teams that want to build their own agent workforce',
     purpose:
-      'The prompts and templates behind an agent team, ready to adapt. Buy on Whop and run it yourself.',
+      'The prompts and templates behind an agent team, ready to adapt. Run it yourself.',
     includes: [
       'Prompts and templates for an agent team',
       'Ready to adapt to your company',
@@ -683,7 +682,7 @@ export const SERVICES = {
       title: 'Agent Workforce Kit',
       price: '$350 one time',
       summary: 'The prompts and templates behind an agent team, ready to adapt.',
-      body: 'Buy on Whop and run it yourself. Prompts and templates for an agent team, ready to adapt to your company.',
+      body: 'Prompts and templates for an agent team, ready to adapt to your company.',
       includes: [
         'Prompts and templates for a starter agent team',
         'Structure you can adapt to your company brain',

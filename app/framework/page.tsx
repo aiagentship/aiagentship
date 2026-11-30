@@ -21,9 +21,9 @@ export default function FrameworkPage() {
         <h1 className="mt-4">{FRAMEWORK.h2}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{FRAMEWORK.body}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="https://whop.com/ai-agentship-com/ai-native-org-kit/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-            AI-Native Org Kit
-          </a>
+          <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+            Book a call
+          </Link>
         </div>
       </header>
 
@@ -113,9 +113,9 @@ export default function FrameworkPage() {
             team handoff for $2,500, delivered in 14 days.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="https://whop.com/ai-agentship-com/ai-native-org-build/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              AI-Native Org Build
-            </a>
+            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
+              {CTAS.booking.label}
+            </Link>
             <Link href={CTAS.booking.url} className="glass-button">
               {CTAS.booking.label}
             </Link>

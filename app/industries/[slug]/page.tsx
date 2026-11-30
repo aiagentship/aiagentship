@@ -60,6 +60,22 @@ export default async function IndustryPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="!py-8" aria-labelledby="transform-h">
+        <h2 id="transform-h">From manual to agentic: what changes for {v.name.toLowerCase()}</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            { t: 'Before', b: 'Senior people doing junior extraction work. Approvals chased through email. Fatigue errors on the two-hundredth document of the week.' },
+            { t: 'After', b: 'Agents triage, extract, and validate. Humans review exceptions and sign off. Turnaround compressed from days to minutes.' },
+            { t: 'Outcome', b: 'Service delivery that scales like software, not like payroll. Higher margins, faster close, happier clients.' },
+          ].map((item) => (
+            <div key={item.t} className="glass-panel p-6">
+              <h3 className="text-base font-semibold">{item.t}</h3>
+              <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{item.b}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="!py-8" aria-labelledby="workflow-h">
         <h2 id="workflow-h">End-to-end document workflow architecture</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">

@@ -68,14 +68,9 @@ export function Footer() {
               <span className="text-sm font-semibold">AI Agentship</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
-            <TrackLink
-              href="https://whop.com/ai-agentship-com/ai-native-org-kit/"
-              event="kit_cta_click"
-              properties={{ location: 'footer' }}
-              className="glass-button glass-button--primary"
-            >
-              Get free AI-Native Org Kit
-            </TrackLink>
+            <Link href="/ai-native-org" className="glass-button glass-button--primary">
+              AI-Native Org Kit
+            </Link>
           </div>
           {Object.entries(FOOTER_NAV).map(([section, links]) => (
             <nav key={section} aria-label={`Footer ${section}`}>
