@@ -63,6 +63,19 @@ export default function AiNativeOrgPage() {
       <OrgLibrary />
 
       <section className="!pt-6">
+        <div className="glass-panel p-6 md:p-8">
+          <h2 className="!text-xl">Who we serve</h2>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
+            The same firms that need agentic document processing: consulting, agencies, accounting, legal, and the rest of
+            our ICP list. See all ten verticals.
+          </p>
+          <div className="mt-4">
+            <Link href="/industries" className="glass-button">Who We Serve</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="!pt-6">
         <div className="glass-panel glass-strong p-8 text-center md:p-12">
           <h2 className="mx-auto max-w-2xl">Want this shape for your own company?</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">

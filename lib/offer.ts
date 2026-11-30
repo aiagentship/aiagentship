@@ -629,6 +629,7 @@ export const FINAL_CTA = {
 
 // NAVIGATION
 export const NAV_LINKS = [
+  { label: 'ADP', url: '/adp' },
   { label: 'Document Audit', url: '/document-audit' },
   { label: 'AI-Native Org', url: '/ai-native-org' },
   { label: 'Org Audit', url: '/org-audit' },

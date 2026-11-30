@@ -41,7 +41,7 @@ export function Footer() {
     <footer className="glass-panel glass-footer">
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
         <div>
-      <p className="section-eyebrow mb-4">Who we serve</p>
+      <p className="section-eyebrow mb-4" style={{ color: '#0F3D3E' }}>Who we serve</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {[
           { label: 'VC & Venture Capital Deal Teams', href: '/industries/venture-capital' },
@@ -55,7 +55,7 @@ export function Footer() {
           { label: 'Logistics & Freight Forwarders', href: '/industries/logistics-freight' },
           { label: 'Construction & Commercial Real Estate', href: '/industries/construction-real-estate' },
         ].map((item) => (
-          <Link key={item.href} href={item.href} className="text-sm text-muted-foreground hover:text-foreground">
+          <Link key={item.href} href={item.href} className="text-sm font-medium hover:underline" style={{ color: '#0F3D3E' }}>
             {item.label}
           </Link>
         ))}
