@@ -277,24 +277,24 @@ export function HomepageOrg() {
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
-            <span className="section-eyebrow">Outcome steps</span>
+            <span className="section-eyebrow">END-TO-END DOCUMENT LIFECYCLE</span>
             <h2>What the agent team runs, end to end.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              The full service lifecycle, performed by the agent team you own. Humans stay on judgment, approval, and the
-              relationship.
+              From chaotic file arrival to verified system sync, executed by your agent harness while humans stay on
+              judgment and final sign-off.
             </p>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: '01', title: 'Client intake', body: 'Agents capture the request, qualify it, and open the matter. No lead waits for a human to start.' },
-              { n: '02', title: 'Build', body: 'Agents produce the deliverable from the company brain and past work. Grounded, not guessed.' },
-              { n: '03', title: 'Service delivery', body: 'Agents hand off, track, and close the loop. Every step logged and reviewable.' },
-              { n: '04', title: 'Client management', body: 'Agents maintain the relationship record and next steps. Nothing falls through the cracks.' },
-              { n: '05', title: 'Client success', body: 'Agents monitor outcomes and flag risks before the client feels them.' },
-              { n: '06', title: 'Client support', body: 'Agents triage and resolve routine requests. Humans handle the hard cases.' },
-              { n: '07', title: 'Client reporting', body: 'Agents assemble status and performance reports on a schedule. Always current.' },
-              { n: '08', title: 'Client feedback', body: 'Agents capture and route feedback back into the brain. The system learns.' },
+              { n: '01', title: 'Multi-channel document intake', body: 'Captures incoming VDR zip files, RFPs, contracts, and financial statements via Dropzone, API, or Mailhook.' },
+              { n: '02', title: 'Triage and classification', body: 'Splits concatenated PDFs, classifies unseen layouts, and structures messy deal folders automatically.' },
+              { n: '03', title: 'Visually-grounded extraction', body: 'Parses complex tables, handwriting, and clauses into structured schemas with clickable page and bounding-box citations.' },
+              { n: '04', title: 'Cross-document reconciliation', body: 'Cross-checks figures and terms across separate files, catching revenue mismatches, math errors, and conflicting clauses.' },
+              { n: '05', title: 'Rule-based routing and escalation', body: 'Evaluates risks against your firm playbook and routes exceptions to the exact partner or reviewer needed.' },
+              { n: '06', title: 'Human-in-the-loop approval gates', body: 'Sends one-click Slack and email review cards with side-by-side PDF proof before anything ships.' },
+              { n: '07', title: 'Autonomous deliverable drafting', body: 'Produces audit-ready Excel workpapers, IC deal memos, filled RFPs, or SOW drafts grounded in your Company Brain.' },
+              { n: '08', title: 'System sync and audit logging', body: 'Syncs verified records straight into your CRM, ERP, or VDR with a complete, timestamped audit log.' },
             ].map((step) => (
               <div key={step.n} className="glass-panel p-6">
                 <span className="process-num mb-3" aria-hidden="true">
