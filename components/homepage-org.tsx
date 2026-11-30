@@ -228,56 +228,48 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      {/* 0c. The 3D model */}
+      {/* 0c. Extraction -> Routing -> Action */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
-            <span className="section-eyebrow">The 3D model</span>
-            <h2>Distribution. Development. Delivery. The 3D model behind agentic document processing.</h2>
+            <span className="section-eyebrow">How agentic document processing works</span>
+            <h2>Extraction. Routing. Action. Three stages, one harness.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              Service-as-software is not one agent. It is three engines, one per phase of the service. Each pillar is a
-              workflow your agent team runs. Add pillars as demand grows. Pricing is per workflow, not per seat. This is
-              the model that turns a service firm into a service-as-software firm.
+              Agentic document processing is not a single OCR pass. It is a production pipeline with explicit tools,
+              orchestration, and checks: extract the data, route it through deterministic rules and approval gates, then
+              act on it autonomously. Every field carries page and bounding-box citations so nothing is trusted blindly.
             </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              { name: 'Distribution', body: 'Outbound research, lead enrichment, inbox triage, and GTM agents. The engine that fills the pipeline.', price: '$750/mo per workflow' },
-              { name: 'Development', body: 'Client intake dropzones, Company Brain sync, and proposal and deliverable builders. The engine that does the work.', price: '$750/mo per workflow' },
-              { name: 'Delivery', body: 'Automated client reporting, QA gates, offboarding, and case-study extraction. The engine that ships the outcome.', price: '$750/mo per workflow' },
-            ].map((pillar) => (
-              <div key={pillar.name} className="glass-panel glass-interactive p-7">
-                <span className="glass-chip glass-chip--accent">{pillar.name}</span>
-                <div className="mt-4 text-xl font-bold tracking-tight">{pillar.price}</div>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{pillar.body}</p>
-              </div>
-            ))}
+          <div className="mt-10 overflow-x-auto">
+            <table className="w-full text-left text-[14.5px]">
+              <thead>
+                <tr className="border-b border-hairline">
+                  <th className="py-3 pr-4 font-semibold text-foreground">Stage</th>
+                  <th className="py-3 pr-4 font-semibold text-foreground">What the harness does</th>
+                  <th className="py-3 pr-4 font-semibold text-muted-foreground">What it replaces</th>
+                  <th className="py-3 font-semibold text-foreground">Why deal and sales teams care</th>
+                </tr>
+              </thead>
+              <tbody className="text-muted-foreground">
+                {[
+                  ['01. Extraction (visually grounded)', 'Parses messy PDFs, VDRs, RFPs, and spreadsheets into structured schemas, attaching clickable page and bounding-box citations to every figure.', 'Manual copy-pasting and template maintenance.', 'Zero hallucinations; every number is audit-ready in seconds.'],
+                  ['02. Routing (deterministic rules and gates)', 'Cross-checks figures across documents, flags discrepancies or non-standard clauses, and routes exceptions to the right partner via Slack and email approval cards.', 'Chasing approvals in email threads and missed red flags.', 'Senior partners only review flagged exceptions, never raw files.'],
+                  ['03. Action (autonomous execution)', 'Once approved, drafts the IC deal memo, populates the financial model, fills the RFP or SOW, and syncs clean records directly into your CRM, ERP, or VDR.', 'Hours of post-review formatting, drafting, and data entry.', 'Deals move from messy intake to signed term sheet or SOW in minutes.'],
+                ].map(([stage, does, replaces, care]) => (
+                  <tr key={stage} className="border-b border-hairline">
+                    <td className="py-4 pr-4 font-semibold text-foreground">{stage}</td>
+                    <td className="py-4 pr-4">{does}</td>
+                    <td className="py-4 pr-4">{replaces}</td>
+                    <td className="py-4">{care}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="glass-panel p-7">
-              <h3 className="text-base font-semibold">Turnkey Cloud Deployment</h3>
-              <div className="mt-2 text-xl font-bold tracking-tight">$1,500 one time</div>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-                We host, monitor, and maintain your agent workflows on our managed cloud. Zero server setup or DevOps required.
-              </p>
-            </div>
-            <div className="glass-panel p-7">
-              <h3 className="text-base font-semibold">Private VPC / On-Premise Deployment</h3>
-              <div className="mt-2 text-xl font-bold tracking-tight">$5,000 one time</div>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-                Deployed directly inside your company cloud, GitHub, and server environment for strict data isolation.
-              </p>
-            </div>
-          </div>
-          <div className="mt-10 glass-panel glass-strong p-8 text-center">
-            <h3 className="text-xl font-semibold">Full 3D Operating Stack</h3>
-            <p className="mt-2 text-3xl font-bold tracking-tight">$1,500/mo</p>
-            <p className="mt-2 text-[14.5px] text-muted-foreground">One complete end-to-end workflow across Distribution, Development, and Delivery. Save $750/mo.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link href={CTAS.booking.url} className="glass-button glass-button--primary">Book a call</Link>
-              <Link href="/pricing" className="glass-button">See full pricing</Link>
-            </div>
-          </div>
+          <p className="mt-6 text-[13px] text-text-dim">
+            The agent acts on structured extraction output, not raw document bytes. Tools perform bounded document actions,
+            orchestration decides what runs next, and checks enforce completeness before anything ships.
+          </p>
         </div>
       </section>
 
