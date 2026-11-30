@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
+import { pushLeadToAttio } from '@/lib/attio'
 
 export const runtime = 'nodejs'
 
@@ -10,6 +11,7 @@ export async function POST(request: NextRequest) {
   }
   const email = String(body.email ?? '').trim().slice(0, 320)
   const fileName = String(body.fileName ?? '').trim().slice(0, 200)
+  const domain = String(body.domain ?? '').trim().slice(0, 253).replace(/^www\./, '')
   const markdown = String(body.markdown ?? '').trim().slice(0, 20000)
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return NextResponse.json({ error: 'Enter a valid work email.' }, { status: 400 })
@@ -19,9 +21,16 @@ export async function POST(request: NextRequest) {
   const tracked = await trackPlunkEvent({
     email,
     event: 'sample_run_unlocked',
-    data: { fileName, source: 'sample-run' },
+    data: { fileName, domain, source: 'sample-run' },
   })
   if (!tracked.ok) console.warn('[plunk] sample-run track failed:', tracked.error)
+
+  // Push to Attio CRM (best effort).
+  if (domain) {
+    pushLeadToAttio({ domain, email, companyName: domain }).catch((e) =>
+      console.warn('[attio] sample-run push failed:', e instanceof Error ? e.message : e),
+    )
+  }
 
   const from = process.env.PLUNK_FROM_EMAIL
   const name = process.env.PLUNK_FROM_NAME

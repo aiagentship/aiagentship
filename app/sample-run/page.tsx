@@ -30,6 +30,7 @@ const SAMPLE_PDF_URL = 'https://pdfobject.com/pdf/sample.pdf'
 export default function SampleRunPage() {
   const [file, setFile] = useState<File | null>(null)
   const [focus, setFocus] = useState('')
+  const [domain, setDomain] = useState('')
   const [status, setStatus] = useState<'idle' | 'uploading' | 'parsing' | 'classifying' | 'extracting' | 'auditing' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
   const [result, setResult] = useState<Result | null>(null)
@@ -91,7 +92,7 @@ export default function SampleRunPage() {
       await fetch('/api/sample-run/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), fileName: result?.fileName, markdown: result?.markdown }),
+        body: JSON.stringify({ email: email.trim(), fileName: result?.fileName, domain: domain.trim(), markdown: result?.markdown }),
       })
       setLeadStatus('sent'); setUnlocked(true)
       // trigger downloads
@@ -147,6 +148,14 @@ export default function SampleRunPage() {
           <input id="focus" type="text" value={focus} onChange={(e) => setFocus(e.target.value)}
             placeholder="e.g. Flag risky contract clauses or check if line items match the total"
             className="glass-input mt-2 w-full px-4 py-3 text-[15px]" />
+        </div>
+
+        <div className="mt-4">
+          <label htmlFor="domain" className="block text-sm font-semibold">
+            Company website (optional, for lead capture)
+          </label>
+          <input id="domain" type="text" inputMode="url" value={domain} onChange={(e) => setDomain(e.target.value)}
+            placeholder="yourcompany.com" className="glass-input mt-2 w-full px-4 py-3 text-[15px]" />
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">

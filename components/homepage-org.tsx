@@ -591,6 +591,9 @@ export function HomepageOrg() {
               <Link href="/contact" className="glass-button">
                 Request a 48-Hour Full Batch Audit →
               </Link>
+              <Link href={CTAS.booking.url} className="glass-button">
+                Book a call
+              </Link>
             </div>
             <p className="mt-5 text-[12.5px] text-text-dim">
               Upload 1 PDF (contract, bank statement, deck, or RFP). Watch our agents extract data, cite pages, and flag risks in under 15 seconds.
