@@ -40,12 +40,9 @@ export function HomepageOrg() {
               </p>
 
               <p className="mt-5 text-[13.5px]">
-                <Link href="/sample-run" className="hero-text-link">
-                  Run a Live Sample PDF →
+                <Link href="/document-audit" className="hero-text-link">
+                  Run Document Workflow Audit
                 </Link>
-              </p>
-              <p className="mt-1 text-[12.5px] text-text-dim">
-                Upload 1 PDF (contract, bank statement, deck, or RFP). Watch our agents extract data, cite pages, and flag risks in under 15 seconds.
               </p>
 
               <p className="hero-proof mt-6 text-[12.5px] text-text-dim">
@@ -417,22 +414,22 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What we build</span>
-            <h2>AI-Native Org Foundation Build</h2>
+            <h2>Agentic document processing infrastructure, done for you.</h2>
             <p className="mt-4 text-lg text-muted-foreground">$2,500 one time · Delivered in 14 days</p>
             <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
-              We turn scattered company knowledge into a version-controlled brain, wire one production agent into the
-              tools you already use, and hand your team a system they own. The first step toward service-as-software:
-              one working agent on ground truth, delivered in 14 days. No retainer required. No platform lock-in.
+              We build the custom document pipelines that triage files, cross-check financials, and route approvals
+              automatically, wired into the tools you already use, with human approval gates on every sensitive action.
+              One production pipeline on ground truth, delivered in 14 days. No retainer required. No platform lock-in.
             </p>
           </div>
           <div className="mt-8 glass-panel p-8">
             <ul className="pricing-dots grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {[
-                'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
-                '1 Production Operator Agent (live and wired) with skill.md files and MCP/API connectors',
-                'Human-in-the-loop approval gates with Slack/email review checkpoints',
-                '5-Agent expansion roadmap with tool dependencies and build order',
-                '90-minute team handoff and maintenance SOP',
+                'Multi-model vision parsing with bounding-box citations on every field',
+                'Deterministic cross-document validation rules tuned to your playbook',
+                'Slack and email approval gates before anything ships',
+                'Dropzone, VDR sync, API, or Mailhook ingestion into your existing stack',
+                'Company Brain with your document schemas, rules, and approval thresholds',
                 '100% owned infrastructure, zero monthly lock-in',
               ].map((item) => (
                 <li key={item} className="pricing-dots__item text-[15px] leading-relaxed text-muted-foreground">
@@ -441,14 +438,14 @@ export function HomepageOrg() {
               ))}
             </ul>
             <p className="mt-4 text-[13px] text-text-dim">
-              Deploys inside your existing stack (GitHub/Markdown, Claude Code, Notion, or Slack). No proprietary lock-in.
+              Deploys inside your existing stack (Google Drive, VDRs, Slack, CRM, ERP). No proprietary lock-in.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
                 Book a call
               </Link>
-              <Link href="/ai-native-org" className="glass-button">
-                AI-Native Org Engine
+              <Link href="/document-audit" className="glass-button">
+                Run Document Workflow Audit
               </Link>
             </div>
           </div>
@@ -466,19 +463,21 @@ export function HomepageOrg() {
             <div className="glass-panel p-7">
               <h3 className="text-lg font-semibold">AI-Native Org Audit</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                Free. We read your public pages, map the company brain your agents need, design a starter agent team, and email a start-here plan. No account required.
+                Free. We read your public pages, map the company brain your agents need, design a starter agent team, and
+                email a start-here plan. No account required.
               </p>
-              <Link href="/ai-native-org-audit" className="glass-button glass-button--primary mt-5 w-full sm:w-auto">
+              <Link href="/org-audit" className="glass-button glass-button--primary mt-5 w-full sm:w-auto">
                 Get my AI-Native Org Audit
               </Link>
             </div>
             <div className="glass-panel p-7">
-              <h3 className="text-lg font-semibold">Agent-Ready Audit</h3>
+              <h3 className="text-lg font-semibold">Document Workflow Audit</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                Free. Score your site on Discovery, Data Quality, and Actionability in about thirty seconds, with a prioritized fix list you can hand to any developer.
+                Free. Route your documents from humans to harness. We read your public pages, combine them with your
+                internal document bottlenecks, and design the agentic document processing pipeline your team needs.
               </p>
-              <Link href="/audit" className="glass-button mt-5 w-full sm:w-auto">
-                Run Agent-Ready Audit
+              <Link href="/document-audit" className="glass-button mt-5 w-full sm:w-auto">
+                Run Document Workflow Audit
               </Link>
             </div>
           </div>
@@ -517,7 +516,7 @@ export function HomepageOrg() {
             <span className="section-eyebrow">Your stack, not ours</span>
             <h2>Built to sit inside the tools you already run.</h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Service-as-software runs on the stack you already own. The company brain lives where your team works.
+              Managed document processing runs on the stack you already own. The company brain lives where your team works.
               Agents connect through MCP and APIs. No forced migration, no proprietary runtime holding your knowledge
               hostage. Your delivery scales on your infrastructure, not ours.
             </p>
@@ -632,20 +631,15 @@ export function HomepageOrg() {
       <section className="py-20 px-6">
         <div className="mx-auto max-w-3xl text-center">
           <h2>Ready to deliver your service at scale?</h2>
-          <p className="mt-4 text-muted-foreground">Start with a free AI-Native Org Audit. Or talk to us.</p>
+          <p className="mt-4 text-muted-foreground">Start with a free audit. Or talk to us.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">
-              Get my AI-Native Org Audit
+            <Link href="/document-audit" className="glass-button glass-button--primary">
+              Run Document Workflow Audit
             </Link>
             <Link href={CTAS.booking.url} className="glass-button">
               Book a call
             </Link>
           </div>
-          <p className="mt-5 text-[13px]">
-            <Link href="/ai-native-org-audit/sample" className="underline text-text-dim hover:text-foreground">
-              See a sample blueprint
-            </Link>
-          </p>
           <p className="mt-6 text-[12.5px] text-text-dim">
             Audits and blueprints are guidance, not guaranteed outcomes.
           </p>
