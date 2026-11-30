@@ -22,6 +22,7 @@ const BOTTLENECKS = ['Manual extraction & copy-pasting', 'Cross-checking financi
 
 export function DocumentAuditWidget({ compact = false }: { compact?: boolean }) {
   const [url, setUrl] = useState('')
+  const [email, setEmail] = useState('')
   const [teamFocus, setTeamFocus] = useState('')
   const [docs, setDocs] = useState<string[]>([])
   const [bottleneck, setBottleneck] = useState('')
@@ -49,6 +50,13 @@ export function DocumentAuditWidget({ compact = false }: { compact?: boolean }) 
       setBlueprint(data.blueprint as Blueprint)
       setDomain(data.domain || '')
       setStatus('done')
+      if (email.trim()) {
+        fetch('/api/document-audit/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.trim(), url: url.trim(), blueprint: JSON.stringify(data.blueprint) }),
+        }).catch(() => {})
+      }
     } catch (err) {
       setStatus('error')
       setError(err instanceof Error ? err.message : 'Audit failed. Please try again.')
@@ -100,6 +108,13 @@ export function DocumentAuditWidget({ compact = false }: { compact?: boolean }) 
               </button>
             ))}
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="da-email" className="block text-sm font-semibold">Work email (optional)</label>
+          <input id="da-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.com" className={`${inputCls} mt-2`} />
+          <p className="mt-1 text-[12px] text-text-dim">We'll email you the blueprint if you leave your address.</p>
         </div>
 
         {status === 'error' && <p role="alert" className="text-[14px]" style={{ color: 'var(--destructive)' }}>{error}</p>}
@@ -168,12 +183,35 @@ export function DocumentAuditWidget({ compact = false }: { compact?: boolean }) 
           )}
 
           <div className="glass-panel glass-strong p-6 text-center">
+            <h3 className="text-lg font-semibold">Want this blueprint in your inbox?</h3>
+            <p className="mt-2 text-[14px] text-muted-foreground">
+              Enter your work email and we'll send the full blueprint plus a booking link.
+            </p>
+            <form onSubmit={async (e) => {
+              e.preventDefault()
+              const input = (e.currentTarget.elements.namedItem('lead-email') as HTMLInputElement)?.value?.trim()
+              if (!input) return
+              try {
+                await fetch('/api/document-audit/lead', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ email: input, url, blueprint: JSON.stringify(blueprint) }),
+                })
+                setEmail(input)
+              } catch { /* best effort */ }
+            }} className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <input name="lead-email" type="email" required placeholder="you@company.com" className="glass-input px-4 py-2.5 text-[14px] sm:w-64" />
+              <button type="submit" className="glass-button glass-button--primary">Send blueprint</button>
+            </form>
+          </div>
+
+          <div className="glass-panel glass-strong p-6 text-center">
             <h3 className="text-lg font-semibold">Want to see this exact pipeline run on your real files?</h3>
             <p className="mt-2 text-[14.5px] text-muted-foreground">
               Send us 1 sample batch and get a verified deliverable in 48 hours.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
+              <Link href="/document-audit" className="glass-button glass-button--primary">Run Document Workflow Audit</Link>
               <Link href={CTAS.booking.url} className="glass-button">Book a call</Link>
             </div>
             <p className="mt-3 text-[12.5px] text-text-dim">
