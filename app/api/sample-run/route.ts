@@ -19,10 +19,20 @@ async function docsrouterParse(fileUrl: string): Promise<string> {
     const t = await res.text().catch(() => '')
     throw new Error(`DocsRouter failed: ${res.status} ${t.slice(0, 200)}`)
   }
-  const data = await res.json().catch(() => null) as { markdown?: string; content?: string; text?: string; pages?: Array<{ markdown?: string; text?: string }> } | null
-  let text = data?.markdown ?? data?.content ?? data?.text ?? ''
-  if (!text && Array.isArray(data?.pages)) {
-    text = data.pages.map((p) => p?.markdown ?? p?.text ?? '').join('\n\n--- Page break ---\n\n')
+  const data = await res.json().catch(() => null) as { result?: { text?: string; pages?: Array<{ markdown?: string; text?: string }> } } | null
+  let raw = data?.result?.text ?? ''
+  // DocsRouter wraps the extracted text in a fenced JSON object; unwrap it.
+  const fenceMatch = raw.match(/```(?:json)?\s*([\s\S]*?)```/)
+  if (fenceMatch) raw = fenceMatch[1]
+  let text = ''
+  try {
+    const parsed = JSON.parse(raw)
+    text = parsed?.text ?? parsed?.markdown ?? ''
+  } catch {
+    text = raw
+  }
+  if (!text && Array.isArray(data?.result?.pages)) {
+    text = data!.result!.pages!.map((p) => p?.markdown ?? p?.text ?? '').join('\n\n--- Page break ---\n\n')
   }
   return String(text)
 }
