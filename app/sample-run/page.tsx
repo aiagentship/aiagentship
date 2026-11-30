@@ -23,7 +23,7 @@ type Result = {
   confidence: number
 }
 
-const SAMPLE_PDF_URL = 'https://www.africau.edu/images/default/sample.pdf'
+const SAMPLE_PDF_URL = 'https://pdfobject.com/pdf/sample.pdf'
 
 export default function SampleRunPage() {
   const [file, setFile] = useState<File | null>(null)

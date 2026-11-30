@@ -35,3 +35,4 @@ data/
 
 # Local code-analysis cache
 .enola/
+.env*

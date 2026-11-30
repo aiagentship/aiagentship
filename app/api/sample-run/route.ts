@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 export const runtime = 'nodejs'
 export const maxDuration = 60
 
-const DOCSROUTER_BASE = 'https://docsrouter.com'
+const DOCSROUTER_BASE = 'https://api.docsrouter.com/v1/ocr'
 
 async function docsrouterParse(fileUrl: string): Promise<string> {
   const key = process.env.DOCSROUTER_API_KEY
@@ -19,8 +19,11 @@ async function docsrouterParse(fileUrl: string): Promise<string> {
     const t = await res.text().catch(() => '')
     throw new Error(`DocsRouter failed: ${res.status} ${t.slice(0, 200)}`)
   }
-  const data = await res.json().catch(() => null) as { markdown?: string; content?: string; text?: string } | null
-  const text = data?.markdown ?? data?.content ?? data?.text ?? ''
+  const data = await res.json().catch(() => null) as { markdown?: string; content?: string; text?: string; pages?: Array<{ markdown?: string; text?: string }> } | null
+  let text = data?.markdown ?? data?.content ?? data?.text ?? ''
+  if (!text && Array.isArray(data?.pages)) {
+    text = data.pages.map((p) => p?.markdown ?? p?.text ?? '').join('\n\n--- Page break ---\n\n')
+  }
   return String(text)
 }
 
