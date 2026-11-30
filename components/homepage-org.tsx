@@ -40,9 +40,12 @@ export function HomepageOrg() {
               </p>
 
               <p className="mt-5 text-[13.5px]">
-                <a href="#diagnostic-offer" className="hero-text-link">
-                  Submit a 48-Hour Sample Batch
-                </a>
+                <Link href="/sample-run" className="hero-text-link">
+                  Run a Live Sample PDF →
+                </Link>
+              </p>
+              <p className="mt-1 text-[12.5px] text-text-dim">
+                Upload 1 PDF (contract, bank statement, deck, or RFP). Watch our agents extract data, cite pages, and flag risks in under 15 seconds.
               </p>
 
               <p className="hero-proof mt-6 text-[12.5px] text-text-dim">
@@ -590,16 +593,18 @@ export function HomepageOrg() {
               the approval flow your team would use. No commitment, no sales call required.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="glass-button glass-button--primary">
-                Submit a 48-Hour Sample Batch
+              <Link href="/sample-run" className="glass-button glass-button--primary">
+                Run a Live Sample PDF →
               </Link>
-              <Link href="/document-audit" className="glass-button">
-                Run the Document Workflow Audit
+              <Link href="/contact" className="glass-button">
+                Request a 48-Hour Full Batch Audit →
               </Link>
             </div>
             <p className="mt-5 text-[12.5px] text-text-dim">
-              Most teams see a 10x turnaround compression on the first batch. Your documents stay yours. Zero data
-              retention on our side.
+              Upload 1 PDF (contract, bank statement, deck, or RFP). Watch our agents extract data, cite pages, and flag risks in under 15 seconds.
+            </p>
+            <p className="mt-2 text-[12.5px] text-text-dim">
+              Need a full 50+ file data room audited? Request a 48-Hour Full Batch Audit →
             </p>
           </div>
         </div>

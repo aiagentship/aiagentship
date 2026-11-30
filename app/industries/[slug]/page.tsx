@@ -134,9 +134,12 @@ export default async function IndustryPage({ params }: Props) {
             Send us 1 sample batch and get a verified deliverable in 48 hours. Or book a call to scope the full build.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/contact" className="glass-button glass-button--primary">Submit a 48-Hour Sample Batch</Link>
+            <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
             <Link href={CTAS.booking.url} className="glass-button">Book a call</Link>
           </div>
+          <p className="mt-4 text-[12.5px] text-text-dim">
+            Need a full 50+ file data room audited? <Link href="/contact" className="underline hover:text-foreground">Request a 48-Hour Full Batch Audit →</Link>
+          </p>
         </div>
       </section>
     </ContentShell>

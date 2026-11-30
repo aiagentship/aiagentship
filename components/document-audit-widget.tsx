@@ -173,9 +173,12 @@ export function DocumentAuditWidget({ compact = false }: { compact?: boolean }) 
               Send us 1 sample batch and get a verified deliverable in 48 hours.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
-              <Link href="/contact" className="glass-button glass-button--primary">Submit a 48-Hour Sample Batch</Link>
+              <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
               <Link href={CTAS.booking.url} className="glass-button">Book a call</Link>
             </div>
+            <p className="mt-3 text-[12.5px] text-text-dim">
+              Need a full 50+ file data room audited? <Link href="/contact" className="underline hover:text-foreground">Request a 48-Hour Full Batch Audit →</Link>
+            </p>
           </div>
         </div>
       )}
