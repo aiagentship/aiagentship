@@ -629,13 +629,12 @@ export const FINAL_CTA = {
 
 // NAVIGATION
 export const NAV_LINKS = [
-  { label: 'Services', url: '/services' },
-  { label: 'Org Audit', url: '/ai-native-org-audit' },
+  { label: 'Document Audit', url: '/document-audit' },
   { label: 'AI-Native Org', url: '/ai-native-org' },
-  { label: 'Guides', url: '/guides' },
-  { label: 'Framework', url: '/framework' },
+  { label: 'Org Audit', url: '/org-audit' },
   { label: 'Pricing', url: '/pricing' },
   { label: 'About', url: '/about' },
+  { label: 'Who We Serve', url: '/industries' },
 ] as const
 
 // TRUST & GUARDRAILS (claims discipline), 

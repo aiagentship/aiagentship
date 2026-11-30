@@ -40,7 +40,28 @@ export function Footer() {
   return (
     <footer className="glass-panel glass-footer">
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div>
+      <p className="section-eyebrow mb-4">Who we serve</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        {[
+          { label: 'VC & Venture Capital Deal Teams', href: '/industries/venture-capital' },
+          { label: 'Private Equity (PE) Deal Teams', href: '/industries/private-equity' },
+          { label: 'M&A & Corporate Development', href: '/industries/mergers-acquisitions' },
+          { label: 'Accounting, Tax & Audit Firms', href: '/industries/accounting-audit' },
+          { label: 'Consulting & Advisory Firms', href: '/industries/consulting-advisory' },
+          { label: 'B2B Sales & Enterprise Revenue Teams', href: '/industries/b2b-sales' },
+          { label: 'Digital & Creative Agencies', href: '/industries/digital-agencies' },
+          { label: 'Commercial Insurance Brokers', href: '/industries/commercial-insurance' },
+          { label: 'Logistics & Freight Forwarders', href: '/industries/logistics-freight' },
+          { label: 'Construction & Commercial Real Estate', href: '/industries/construction-real-estate' },
+        ].map((item) => (
+          <Link key={item.href} href={item.href} className="text-sm text-muted-foreground hover:text-foreground">
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2">
               <img src="/logo.png" alt="" width={28} height={28} className="rounded-full" />

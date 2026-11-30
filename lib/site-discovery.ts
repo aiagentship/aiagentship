@@ -24,6 +24,7 @@ import {
 } from './offer.ts'
 import { ARTICLES, articleToMarkdown } from './articles/registry.ts'
 import { ORG_DEMOS, ORG_INDUSTRY_LABELS } from './ai-native-org/index.ts'
+import { INDUSTRIES } from './industries/index.ts'
 
 export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
 
@@ -373,6 +374,8 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 
 - [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
 - [AI-Native Org demo library](${absoluteUrl('/ai-native-org')}): demo companies for agencies, consulting, accounting and legal firms, each with workflow, agent team, brain, stack, guardrails, and outputs.
+- [Document Workflow Audit](${absoluteUrl('/document-audit')}): free diagnostic that maps your document bottlenecks and designs the agentic document processing pipeline your team needs.
+- [Who We Serve](${absoluteUrl('/industries')}): dedicated agentic document processing workflows for 10 industries.
 ${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
 - [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
 - [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
@@ -454,6 +457,9 @@ export const PUBLIC_PAGES = [
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
   { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days. Enterprise rollouts start at $25,000, and the Agent Workforce Kit is $350 for teams that build their own.' },
   { path: '/ai-native-org', title: `AI-Native Org Demo Library | ${BRAND.name}`, description: 'See what an AI-native organization looks like in your industry. Browse demo companies for agencies, consulting, accounting and legal firms, each with the full workflow, agent team, brain, stack, and guardrails.' },
+  { path: '/document-audit', title: `Document Workflow Audit | ${BRAND.name}`, description: 'Free. Route your documents from humans to harness. We read your public pages and map your document bottlenecks, then design the agentic document processing pipeline your team needs.' },
+  { path: '/org-audit', title: `AI-Native Org Audit | ${BRAND.name}`, description: 'See what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.' },
+  { path: '/industries', title: `Who We Serve | ${BRAND.name}`, description: 'Dedicated agentic document processing workflows for 10 industries: venture capital, private equity, M&A, accounting, consulting, B2B sales, agencies, insurance, logistics, and construction.' },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },
@@ -508,6 +514,13 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/ai-cost-estimator') return `# Free AI Cost Estimator\n\nCompare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.\n\nSource: ${absoluteUrl('/ai-cost-estimator')}\n`
   if (normalized === '/model-recommender') return `# Free AI Model Recommender\n\nSet your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.\n\nSource: ${absoluteUrl('/model-recommender')}\n`
   if (normalized === '/agent-cookbook') return `# Free Agent Cookbook\n\nA filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.\n\nSource: ${absoluteUrl('/agent-cookbook')}\n`
+  if (normalized === '/document-audit') return `# Document Workflow Audit\n\nFree. Route your documents from humans to harness. We read your public pages, combine them with your internal document bottlenecks, and design the agentic document processing pipeline your team needs.\n\nSource: ${absoluteUrl('/document-audit')}\n`
+  if (normalized === '/org-audit') return `# AI-Native Org Audit\n\nSee what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.\n\nSource: ${absoluteUrl('/org-audit')}\n`
+  if (normalized === '/industries') return `# Who We Serve\n\nDedicated agentic document processing workflows for 10 industries.\n\n${INDUSTRIES.map((v) => `- [${v.name}](/industries/${v.slug}): ${v.heroSub}`).join('\n')}\n\nSource: ${absoluteUrl('/industries')}\n`
+  if (normalized.startsWith('/industries/')) {
+    const v = INDUSTRIES.find((x) => x.slug === normalized.slice('/industries/'.length))
+    if (v) return `# ${v.name}: Agentic Document Processing\n\n${v.heroSub}\n\n## Business model\n\n${v.businessModel}\n\n## Bottleneck\n\n${v.bottleneck}\n\n## Workflow\n\n- Input: ${v.workflow.input}\n- Extraction: ${v.workflow.extraction}\n- Validation: ${v.workflow.validation}\n- Output: ${v.workflow.output}\n\n## What agents catch\n\n${v.discrepancies.map((c) => `- ${c}`).join('\n')}\n\nSource: ${absoluteUrl(`/industries/${v.slug}`)}\n`
+  }
   if (normalized === '/ai-native-org') return orgLibraryMarkdown()
   if (normalized.startsWith('/ai-native-org/')) return orgDemoMarkdown(normalized.slice('/ai-native-org/'.length))
   if (normalized.startsWith('/guides/')) return articleMarkdown(normalized.slice('/guides/'.length))

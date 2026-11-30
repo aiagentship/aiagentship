@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { BRAND, CTAS, WORKFORCE_KIT_URL, ORG_AUDIT_SECTION, ORG_BUILD_URL } from '@/lib/offer'
 import { TrustBar } from '@/components/trust-bar'
+import { DocumentAuditWidget } from '@/components/document-audit-widget'
 
 export function HomepageOrg() {
   return (
@@ -12,67 +13,107 @@ export function HomepageOrg() {
             <div className="hero-copy">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                {BRAND.heroEyebrow}
+                DONE-FOR-YOU AGENTIC DOCUMENT PROCESSING INFRASTRUCTURE
               </span>
 
               <h1 className="hero-title mt-5">
-                <span className="hero-title__line">Deliver your service</span>
-                <span className="hero-title__line">at SaaS scale</span>
-                <span className="hero-title__line">without scaling payroll.</span>
+                <span className="hero-title__line">Route Your Documents</span>
+                <span className="hero-title__line">From Humans to Harness.</span>
+                <span className="hero-title__line">Done-for-You Agentic Document Processing Infrastructure.</span>
               </h1>
 
-              <p className="hero-lede mt-5">{BRAND.subheadline}</p>
-              <p className="hero-example mt-4">
-                Enter your website URL below. In 2 minutes, an AI agent maps your missing company context, designs your
-                starter AI agent team, and shows you which workflow to automate first.
+              <p className="hero-lede mt-5">
+                We build and deploy custom document pipelines that triage files, cross-check financials, and route approvals
+                automatically, replacing manual drafting and chasing with a deterministic, visually-grounded AI pipeline.
               </p>
-              <p className="hero-example mt-3">
-                Example: turn 4 hours of manual RFP/proposal prep into a 10-minute agent workflow trained on your past
-                case studies.
+
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px] font-semibold" style={{ color: 'var(--accent-ink)' }}>
+                <span>Drafted by agents.</span>
+                <span aria-hidden="true">·</span>
+                <span>Validated by rules.</span>
+                <span aria-hidden="true">·</span>
+                <span>Approved by you.</span>
+              </div>
+
+              <p className="mt-4 text-[13.5px] text-text-dim">
+                Built for B2B Sales, Consulting, Professional Services, and Deal Teams.
               </p>
 
               <p className="mt-5 text-[13.5px]">
-                <Link href="/ai-native-org-audit/sample" className="hero-text-link">
-                  See a sample blueprint
-                </Link>
+                <a href="#diagnostic-offer" className="hero-text-link">
+                  Submit a 48-Hour Sample Batch
+                </a>
               </p>
 
-              <div className="glass-panel glass-inset hero-form mt-7">
-                <form action="/ai-native-org-audit" method="get" className="hero-form__row">
-                  <label htmlFor="hero-audit-url" className="sr-only">
-                    {ORG_AUDIT_SECTION.inputLabel}
-                  </label>
-                  <input
-                    id="hero-audit-url"
-                    name="url"
-                    type="text"
-                    inputMode="url"
-                    required
-                    placeholder={ORG_AUDIT_SECTION.placeholder}
-                    className="glass-input hero-form__input"
-                  />
-                  <button
-                    type="submit"
-                    data-cta="primary"
-                    className="glass-button glass-button--primary hero-form__submit"
-                  >
-                    {ORG_AUDIT_SECTION.button}
-                  </button>
-                </form>
-                <p className="hero-form__micro">{ORG_AUDIT_SECTION.heroMicrocopy}</p>
-              </div>
-
-              <p className="hero-proof mt-6">{BRAND.proofLine}</p>
+              <p className="hero-proof mt-6 text-[12.5px] text-text-dim">
+                Visually-Grounded Bounding-Box Citations · Multi-Model Vision Parsing · Zero-Data-Retention · Managed Cloud or Private VPC
+              </p>
             </div>
 
             <div className="hero-visual-wrap">
-              <CompanyBrainVisual />
+              <DocumentAuditWidget compact />
             </div>
           </div>
         </div>
       </section>
 
       <TrustBar />
+
+      {/* Before vs After */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">Manual vs. agentic</span>
+            <h2>Before: human grunt work. After: a production ADP harness.</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="glass-panel p-7">
+              <h3 className="text-lg font-semibold">Human grunt work</h3>
+              <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-muted-foreground">
+                <li>Copy-pasting fields out of PDFs and spreadsheets.</li>
+                <li>Chasing approvals through email threads.</li>
+                <li>Fatigue errors on the 200th document of the week.</li>
+                <li>Senior people doing junior extraction work.</li>
+                <li>Weeks of turnaround for a deliverable that should take hours.</li>
+              </ul>
+            </div>
+            <div className="glass-panel glass-strong p-7">
+              <h3 className="text-lg font-semibold">Our production ADP harness</h3>
+              <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-muted-foreground">
+                <li>Layout-aware vision parsing that keeps tables, handwriting, and coordinates.</li>
+                <li>Deterministic cross-document rules that catch what tired humans miss.</li>
+                <li>Clickable bounding-box citations on every extracted field.</li>
+                <li>Slack and email approval gates before anything ships.</li>
+                <li>Turnaround compressed from days to minutes.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How our production ADP harness works */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">How it works</span>
+            <h2>How Our Production ADP Harness Works.</h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { n: '01', title: 'Multi-format ingestion', body: 'Dropzone, VDR sync, API, or email and mailhook. Every file lands in one place.' },
+              { n: '02', title: 'Vision and layout parsing', body: 'Multi-model vision routing preserves tables, handwriting, and exact page coordinates.' },
+              { n: '03', title: 'Deterministic validation rules', body: 'Cross-checks numbers across separate files and flags anomalies before a human sees them.' },
+              { n: '04', title: 'Human approval gates', body: 'Slack and email review cards with side-by-side PDF bounding-box proof before final sync.' },
+            ].map((step) => (
+              <div key={step.n} className="glass-panel p-6">
+                <span className="process-num mb-3" aria-hidden="true">{step.n}</span>
+                <h3 className="text-base font-semibold">{step.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 0a. Thesis: services don't scale */}
       <section className="py-20 px-6">
@@ -507,6 +548,51 @@ export function HomepageOrg() {
                 <div className="px-5 pb-5 text-[14.5px] leading-relaxed text-muted-foreground">{faq.a}</div>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7b. 48-hour sample batch offer */}
+      <section id="diagnostic-offer" className="py-20 px-6">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="glass-panel glass-strong p-10">
+            <span className="section-eyebrow">48-hour proof</span>
+            <h2 className="mt-3">Don't buy promises. Route your messiest folder through our harness for 48 hours.</h2>
+            <p className="mt-4 text-muted-foreground">
+              Send us one sample batch of your hardest documents. We run it through the production ADP harness and
+              return a verified deliverable with bounding-box citations. No commitment, no sales call required.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/contact" className="glass-button glass-button--primary">
+                Submit a 48-Hour Sample Batch
+              </Link>
+              <Link href="/document-audit" className="glass-button">
+                Run the Document Workflow Audit
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7c. Secondary callout to AI-Native Org Engine */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="glass-panel p-8 md:p-10 flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <h2 className="!text-2xl">Looking to automate your entire service firm beyond documents?</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                Explore our AI-Native Org Engine and the free AI-Native Org Audit for the company brain and agent
+                workforce behind your whole service.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/ai-native-org" className="glass-button glass-button--primary">
+                AI-Native Org Engine
+              </Link>
+              <Link href="/org-audit" className="glass-button">
+                Free AI-Native Org Audit
+              </Link>
+            </div>
           </div>
         </div>
       </section>

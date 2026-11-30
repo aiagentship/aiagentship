@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { PUBLIC_PAGES, SITE_UPDATED, absoluteUrl } from '@/lib/site-discovery'
 import { RECIPES } from '@/lib/agent-cookbook/recipes'
 import { ORG_DEMOS } from '@/lib/ai-native-org'
+import { INDUSTRIES } from '@/lib/industries'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -22,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    })),
+    ...INDUSTRIES.map((v) => ({
+      url: absoluteUrl(`/industries/${v.slug}`),
+      lastModified: SITE_UPDATED,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
   ]
 }
