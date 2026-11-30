@@ -5,6 +5,8 @@
 import { useState, useRef } from 'react'
 import { upload } from '@vercel/blob/client'
 import Link from 'next/link'
+import { Navbar } from '@/components/navbar'
+import { Footer } from '@/components/final-cta-footer'
 
 type Item = { field: string; value: string; category: string; pageNumber: number; verbatimQuote: string }
 type RedFlag = { severity: string; title: string; explanation: string; pageNumber: number }
@@ -89,7 +91,7 @@ export default function SampleRunPage() {
       await fetch('/api/sample-run/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), fileName: result?.fileName }),
+        body: JSON.stringify({ email: email.trim(), fileName: result?.fileName, markdown: result?.markdown }),
       })
       setLeadStatus('sent'); setUnlocked(true)
       // trigger downloads
@@ -113,8 +115,10 @@ export default function SampleRunPage() {
   const severityColor = (s: string) => s === 'High' ? 'var(--destructive)' : s === 'Medium' ? '#b45309' : 'var(--accent-ink)'
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <header className="page-hero !px-0 !pt-0">
+    <>
+      <Navbar />
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-6 pt-36 pb-20">
+        <header className="page-hero !px-0 !pt-0">
         <span className="section-eyebrow">LIVE HARNESS SANDBOX · 1-PDF INSTANT AUDIT</span>
         <h1 className="mt-3">Test Our Agentic Document Harness on 1 Real PDF.</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
@@ -261,6 +265,15 @@ export default function SampleRunPage() {
           </p>
         </section>
       )}
-    </div>
+
+      {result && unlocked && (
+        <section className="mt-8 glass-panel p-6">
+          <h2 className="text-lg font-semibold">Full audit report (markdown)</h2>
+          <pre className="mt-3 whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-muted-foreground">{result.markdown}</pre>
+        </section>
+      )}
+      <Footer />
+    </main>
+    </>
   )
 }

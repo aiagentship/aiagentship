@@ -9,7 +9,6 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'AI-Native Org Demos', href: '/ai-native-org' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Site Audit', href: '/audit' },
-    { label: 'Agent Workforce Kit ($350)', href: WORKFORCE_KIT_URL },
   ],
   Explore: [
     { label: 'Guides', href: '/guides' },
