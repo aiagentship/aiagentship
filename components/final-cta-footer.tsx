@@ -31,7 +31,6 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'pricing.md', href: '/pricing.md' },
     { label: 'faq.md', href: '/faq.md' },
     { label: 'security.md', href: '/security.md' },
-    { label: 'contact.md', href: '/contact.md' },
   ],
 }
 

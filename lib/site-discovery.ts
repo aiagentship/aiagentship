@@ -383,7 +383,6 @@ ${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${artic
 - [Pricing](${absoluteUrl('/pricing.md')}): ${absoluteUrl('/pricing.md')}
 - [FAQ](${absoluteUrl('/faq.md')}): ${absoluteUrl('/faq.md')}
 - [Security](${absoluteUrl('/security.md')}): ${absoluteUrl('/security.md')}
-- [Contact](${absoluteUrl('/contact.md')}): ${absoluteUrl('/contact.md')}
 - [Full public content](${absoluteUrl('/llms-full.txt')}): ${absoluteUrl('/llms-full.txt')}
 - [Agent usage guide](${absoluteUrl('/agents.txt')}): ${absoluteUrl('/agents.txt')}
 - [MCP tool manifest](${absoluteUrl('/.well-known/mcp.json')}): ${absoluteUrl('/.well-known/mcp.json')}
@@ -465,7 +464,6 @@ export const PUBLIC_PAGES = [
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },
-  { path: '/contact', title: `Contact | ${BRAND.name}`, description: 'Start with the free AI-Native Org Audit or book a call to scope the AI-Native Org Foundation Build.' },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship.' },
   {
     path: '/guides',
@@ -507,7 +505,6 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/pricing') return pricingMarkdown()
   if (normalized === '/faq') return faqMarkdown()
   if (normalized === '/security') return securityMarkdown()
-  if (normalized === '/contact') return contactMarkdown()
   if (normalized === '/agents') return agentsGuide()
   if (normalized === '/audit') return `# Free Agent-Ready Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
   if (normalized === '/framework') return `# AI-Native Org Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`

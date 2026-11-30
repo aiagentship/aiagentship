@@ -177,7 +177,7 @@ export function DocumentAuditWidget({ compact = false }: { compact?: boolean }) 
               <Link href={CTAS.booking.url} className="glass-button">Book a call</Link>
             </div>
             <p className="mt-3 text-[12.5px] text-text-dim">
-              Need a full 50+ file data room audited? <Link href="/contact" className="underline hover:text-foreground">Request a 48-Hour Full Batch Audit →</Link>
+              Audits and blueprints are guidance, not guaranteed outcomes.
             </p>
           </div>
         </div>

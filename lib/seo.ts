@@ -8,7 +8,6 @@ const MARKDOWN_ALTERNATES: Record<string, string> = {
   '/faq': '/faq.md',
   '/about': '/company.md',
   '/security': '/security.md',
-  '/contact': '/contact.md',
 }
 
 export function metadataForPage(

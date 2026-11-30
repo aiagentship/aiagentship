@@ -138,7 +138,7 @@ export default async function IndustryPage({ params }: Props) {
             <Link href={CTAS.booking.url} className="glass-button">Book a call</Link>
           </div>
           <p className="mt-4 text-[12.5px] text-text-dim">
-            Need a full 50+ file data room audited? <Link href="/contact" className="underline hover:text-foreground">Request a 48-Hour Full Batch Audit →</Link>
+            Audits and blueprints are guidance, not guaranteed outcomes.
           </p>
         </div>
       </section>
