@@ -162,10 +162,10 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">What changes</span>
-            <h2>From a service firm to a service-as-software firm.</h2>
+            <h2>From traditional document processing to agentic document processing.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              Same clients, same brand, same expertise. What changes is the cost structure of delivery, and with it your
-              pricing, your margins, and how fast you can grow.
+              Same clients, same brand, same expertise. What changes is how documents move through your firm: from manual
+              triage and chasing to an agent team that extracts, validates, and routes with bounding-box proof.
             </p>
           </div>
           <div className="mt-10 overflow-x-auto">
@@ -173,17 +173,18 @@ export function HomepageOrg() {
               <thead>
                 <tr className="border-b border-hairline">
                   <th className="py-3 pr-4 font-semibold text-foreground">Dimension</th>
-                  <th className="py-3 pr-4 font-semibold text-muted-foreground">Traditional service firm</th>
-                  <th className="py-3 font-semibold text-foreground">After the agent team ships</th>
+                  <th className="py-3 pr-4 font-semibold text-muted-foreground">Traditional document processing</th>
+                  <th className="py-3 font-semibold text-foreground">Agentic document processing</th>
                 </tr>
               </thead>
               <tbody className="text-muted-foreground">
                 {[
-                  ['Cost of the next client', 'Proportional to headcount. Every file needs a person.', 'Proportional to compute. The agent team absorbs the volume.'],
+                  ['Cost of the next document', 'Proportional to headcount. Every file needs a person.', 'Proportional to compute. The agent team absorbs the volume.'],
+                  ['Turnaround', 'Days to weeks, gated by human reading speed.', 'Minutes to hours, gated by validation rules.'],
+                  ['Error rate', 'Fatigue errors on the two-hundredth document.', 'Deterministic cross-document checks. Catches what tired humans miss.'],
+                  ['Evidence', 'Trust the analyst. No source proof.', 'Every field linked to page and bounding box.'],
                   ['Pricing model', 'Billable hour or fixed fee tied to time.', 'Per outcome, per workflow, per resolution.'],
-                  ['Margin profile', '20 to 40 percent, capped by labor cost.', '50 to 70 percent on agent-delivered work, like a software product.'],
-                  ['Growth constraint', 'Hiring throughput and bench capacity.', 'Demand generation. Delivery scales with the ask.'],
-                  ["Practitioner's role", 'Performs the work, top to bottom.', 'Reviews, judges, signs off. The agent does the underneath.'],
+                  ['Margin profile', '20 to 40 percent, capped by labor cost.', '50 to 70 percent on agent-delivered work.'],
                   ['What you sell', 'Time of skilled humans.', 'An outcome, delivered reliably at any volume.'],
                 ].map(([dim, before, after]) => (
                   <tr key={dim} className="border-b border-hairline">
@@ -207,10 +208,11 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">The 3D model</span>
-            <h2>Distribution. Development. Delivery.</h2>
+            <h2>Distribution. Development. Delivery. The 3D model behind agentic document processing.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
               Service-as-software is not one agent. It is three engines, one per phase of the service. Each pillar is a
-              workflow your agent team runs. Add pillars as demand grows. Pricing is per workflow, not per seat.
+              workflow your agent team runs. Add pillars as demand grows. Pricing is per workflow, not per seat. This is
+              the model that turns a service firm into a service-as-software firm.
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">

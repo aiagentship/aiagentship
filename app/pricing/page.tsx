@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ContentShell } from '@/components/content-shell'
 import { FaqSection, FinalCta } from '@/components/home/conversion'
-import { ServicePricing } from '@/components/service-pricing'
+import { AdpPricing } from '@/components/adp-pricing'
 import { BRAND, SERVICE_PRICING } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
@@ -19,7 +19,7 @@ export default function PricingPage() {
         <h1 className="mt-3">{SERVICE_PRICING.h2}</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{SERVICE_PRICING.body}</p>
       </header>
-      <ServicePricing />
+      <AdpPricing />
       <div className="!py-12">
         <FaqSection />
       </div>

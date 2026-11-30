@@ -43,6 +43,55 @@ export const SERVICE_PRICING = {
     'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month.',
 } as const
 
+export const ADP_PRICING = {
+  h2: 'Service-as-software pricing. Per workflow, not per seat.',
+  body:
+    'Software scaled on per-seat licenses. Service-as-software scales on per-workflow delivery. You pay for the work your agent team performs, not for another hire. Setup once, then per workflow, per month.',
+  tiers: [
+    {
+      name: 'Starter: Single Pipeline',
+      bestFor: 'Boutique VC/M&A advisors, solo CPAs, or agencies automating one bottleneck (bank-to-ledger or RFP-to-SOW).',
+      upfront: '$2,500 one-time',
+      monthly: '$1,250/mo',
+      pages: 'includes up to 1,500 pages/mo',
+      includes: [
+        'Custom extraction and cross-check rules',
+        'Hosted on your ZDR-compliant VPS',
+        'Slack/email approval gates plus bounding-box proof',
+        'Google Drive / Mailhook / CRM sync',
+      ],
+    },
+    {
+      name: 'Growth: Deal & Ops Suite',
+      bestFor: 'Active PE/VC funds, M&A teams, and multi-partner CPA/consulting firms running 2-3 connected workflows.',
+      upfront: '$4,500 one-time',
+      monthly: '$2,500/mo',
+      pages: 'includes up to 5,000 pages/mo',
+      popular: true,
+      includes: [
+        'Up to 3 custom ADP pipelines (VDR Triage + MSA Red-Flag Audit + IC Memo Draft)',
+        'Custom Company Brain validation playbook',
+        'Priority model routing and weekly rule tuning',
+      ],
+    },
+    {
+      name: 'Enterprise: Private VPC',
+      bestFor: 'Mid-market PE firms, corporate dev teams, and regional accounting firms requiring strict data isolation.',
+      upfront: '$8,500 to $15,000+ one-time',
+      monthly: '$3,000 to $5,000/mo',
+      pages: 'managed SLA and updates',
+      includes: [
+        'Deployed inside your own AWS/Azure/GCP VPC',
+        'Zero external data movement',
+        'Custom ERP/VDR integrations (NetSuite, DealRoom, Intralinks)',
+        'Dedicated engineer support',
+      ],
+    },
+  ],
+  footnote:
+    'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month. ZDR-compliant by default.',
+} as const
+
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
 export const SITE_UPDATED = '2026-11-21'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
