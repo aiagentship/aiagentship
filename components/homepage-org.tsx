@@ -120,29 +120,51 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-3xl">
           <div className="section-head">
             <span className="section-eyebrow">The thesis</span>
-            <h2>Services don't scale. Software does. Agents close the gap.</h2>
+            <h2>Human error is inevitable when smart people do machine work.</h2>
           </div>
           <div className="mt-8 space-y-5 text-[16.5px] leading-relaxed text-muted-foreground">
             <p>
-              A service firm's revenue is capped by its labor. Every new client means another senior person on the file,
-              another billable hour burned on the work underneath the judgment. The model that built your firm is also the
-              model that's strangling it.
+              Human error is inevitable when smart people do machine work, so we route documents from humans to a
+              deterministic AI harness, freeing your senior team to focus exclusively on high-stakes judgment.
             </p>
             <p>
-              Software companies don't have this problem. Once the product exists, the next customer costs almost
-              nothing. That's why a SaaS company trades at 5 to 10x revenue while a services company trades at 1 to 2x.
-              The market has always known this. What's new is that the gap is now closeable.
+              In deal teams, accounting, and professional services, revenue has historically been trapped by human reading
+              speed. Legacy OCR and generic AI chatbots fail on real-world deal rooms because they either break on messy
+              layouts or hallucinate numbers without proof.
             </p>
-            <p>
-              Agentic document processing is the production technology that closes it. AI agents become the worker that
-              performs the service: triaging files, cross-checking financials, routing approvals, all at marginal cost
-              approaching compute. Your practitioners move up to the judgment layer where their value actually sits. Your
-              delivery economics start to look like a software company's, not a services company's.
-            </p>
-            <p>
-              This isn't a pitch to become a software company. You keep the relationships, the expertise, the clients, the
-              brand. What changes is the cost of the next client: it stops being proportional to headcount.
-            </p>
+            <p className="font-semibold text-foreground">The 5 core pillars of our ADP thesis</p>
+            <ol className="mt-2 space-y-4 list-decimal pl-5">
+              <li>
+                <strong className="text-foreground">Some work is meant for machines.</strong> High-paid analysts, CPAs,
+                and dealmakers should not spend 80 percent of their week copy-pasting PDFs into Excel or chasing
+                approvals over email. Machines execute deterministic extraction, cross-document math, and routing with
+                zero fatigue, elevating humans to the judgment layer: negotiating, advising, and signing off.
+              </li>
+              <li>
+                <strong className="text-foreground">Documents don't live in isolation.</strong> Real deal and audit risk
+                hides between documents, not inside a single form. True agentic document processing cross-checks pitch
+                deck claims against bank statements, matches quality of earnings schedules against invoices, and audits
+                MSAs against hidden amendments.
+              </li>
+              <li>
+                <strong className="text-foreground">Trust requires visual grounding, not blind AI faith.</strong> Deal
+                teams and auditors cannot afford hallucinations. Every extracted figure and flagged clause must be
+                visually grounded, linked to its exact page number and bounding-box coordinates on the source document,
+                paired with human-in-the-loop approval gates before anything ships.
+              </li>
+              <li>
+                <strong className="text-foreground">Done-for-you harness infrastructure beats another SaaS login.</strong>{' '}
+                Busy partners don't want another dashboard to configure or prompts to maintain. By building custom,
+                event-driven document pipelines around the tools teams already use (Google Drive, VDRs, Slack, email and
+                mailhooks, CRM and ERP), adoption is instant and zero workflow disruption occurs.
+              </li>
+              <li>
+                <strong className="text-foreground">Turning service firms into service-as-software firms.</strong> When
+                document triage and reconciliation run at the marginal cost of compute rather than linear headcount,
+                service and deal firms break through their payroll ceiling, compressing turnaround from days to minutes
+                and expanding margins from 20 to 40 percent to 50 to 70 percent and beyond.
+              </li>
+            </ol>
           </div>
           <blockquote className="mt-8 glass-panel p-6 text-[14.5px] leading-relaxed text-muted-foreground">
             <p>
