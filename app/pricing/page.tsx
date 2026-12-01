@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ContentShell } from '@/components/content-shell'
 import { FaqSection, FinalCta } from '@/components/home/conversion'
 import { AdpPricing } from '@/components/adp-pricing'
-import { BRAND, SERVICE_PRICING } from '@/lib/offer'
+import { BRAND, ADP_PRICING } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
@@ -16,8 +16,8 @@ export default function PricingPage() {
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
         <span className="section-eyebrow">Pricing</span>
-        <h1 className="mt-3">{SERVICE_PRICING.h2}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{SERVICE_PRICING.body}</p>
+        <h1 className="mt-3">{ADP_PRICING.h2}</h1>
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{ADP_PRICING.body}</p>
       </header>
       <AdpPricing />
       <div className="!py-12">
