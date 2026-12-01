@@ -9,6 +9,8 @@ const nextConfig = {
     return [
       { source: '/token-cost-estimator', destination: '/ai-cost-estimator', permanent: true },
       { source: '/token-cost-estimator/:path*', destination: '/ai-cost-estimator/:path*', permanent: true },
+      { source: '/industries', destination: '/who-we-serve', permanent: true },
+      { source: '/industries/:path*', destination: '/who-we-serve/:path*', permanent: true },
     ]
   },
 }

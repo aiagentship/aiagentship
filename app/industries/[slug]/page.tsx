@@ -40,7 +40,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <header className="page-hero !px-0 !pt-6">
         <span className="glass-chip glass-chip--accent">Agentic Document Processing</span>
-        <h1 className="mt-4">Route Your {v.docType} From Humans to Harness.</h1>
+        <h1 className="mt-4">Route Your {v.name} From Humans to Harness.</h1>
         <p className="mt-3 max-w-3xl text-lg" style={{ color: 'var(--accent-ink)' }}>
           {v.heroSub}
         </p>

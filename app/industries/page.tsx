@@ -27,7 +27,7 @@ export default function IndustriesIndexPage() {
           {INDUSTRIES.map((v) => (
             <Link key={v.slug} href={`/industries/${v.slug}`} className="glass-panel glass-interactive flex flex-col p-7">
               <h2 className="text-lg font-semibold leading-snug">{v.name}</h2>
-              <p className="mt-2 text-[12px] font-medium text-text-dim">{v.docType}</p>
+              <p className="mt-2 text-[12px] font-medium text-text-dim">{v.name}</p>
               <p className="mt-3 flex-1 text-[14px] leading-relaxed text-muted-foreground">{v.heroSub}</p>
               <span className="mt-4 text-[13px] font-semibold" style={{ color: 'var(--accent-ink)' }}>
                 See the workflow →

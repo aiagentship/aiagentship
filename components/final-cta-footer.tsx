@@ -42,16 +42,21 @@ export function Footer() {
       <p className="section-eyebrow mb-4" style={{ color: '#0F3D3E' }}>Who we serve</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {[
-          { label: 'VC & Venture Capital Deal Teams', href: '/industries/venture-capital' },
-          { label: 'Private Equity (PE) Deal Teams', href: '/industries/private-equity' },
-          { label: 'M&A & Corporate Development', href: '/industries/mergers-acquisitions' },
-          { label: 'Accounting, Tax & Audit Firms', href: '/industries/accounting-audit' },
-          { label: 'Consulting & Advisory Firms', href: '/industries/consulting-advisory' },
-          { label: 'B2B Sales & Enterprise Revenue Teams', href: '/industries/b2b-sales' },
-          { label: 'Digital & Creative Agencies', href: '/industries/digital-agencies' },
-          { label: 'Commercial Insurance Brokers', href: '/industries/commercial-insurance' },
-          { label: 'Logistics & Freight Forwarders', href: '/industries/logistics-freight' },
-          { label: 'Construction & Commercial Real Estate', href: '/industries/construction-real-estate' },
+          { label: 'Accounting, Tax & Audit Firms', href: '/who-we-serve/accounting-tax-audit' },
+          { label: 'PE & VC Deal Teams', href: '/who-we-serve/pe-vc-deal-teams' },
+          { label: 'M&A & Corporate Development', href: '/who-we-serve/ma-corporate-dev' },
+          { label: 'Commercial Insurance Brokers', href: '/who-we-serve/commercial-insurance' },
+          { label: 'Logistics & Freight Forwarders', href: '/who-we-serve/logistics-freight' },
+          { label: 'Consulting & Advisory Firms', href: '/who-we-serve/consulting-advisory' },
+          { label: 'B2B Sales & Enterprise Revenue', href: '/who-we-serve/b2b-sales-revops' },
+          { label: 'Digital & Creative Agencies', href: '/who-we-serve/digital-creative-agencies' },
+          { label: 'Construction & Commercial Real Estate', href: '/who-we-serve/construction-real-estate' },
+          { label: 'Biotech & Healthcare', href: '/who-we-serve/biotech-healthcare' },
+          { label: 'Manufacturing', href: '/who-we-serve/manufacturing' },
+          { label: 'Automotive & Supply Chain', href: '/who-we-serve/automotive-supply-chain' },
+          { label: 'Defense Tech & Contractors', href: '/who-we-serve/defense-tech' },
+          { label: 'Agritech & Food Export', href: '/who-we-serve/agritech' },
+          { label: 'Natural Resources & Mining', href: '/who-we-serve/natural-resources-mining' },
         ].map((item) => (
           <Link key={item.href} href={item.href} className="text-sm font-medium hover:underline" style={{ color: '#0F3D3E' }}>
             {item.label}

@@ -376,7 +376,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 - [AI-Native Org demo library](${absoluteUrl('/ai-native-org')}): demo companies for agencies, consulting, accounting and legal firms, each with workflow, agent team, brain, stack, guardrails, and outputs.
 - [Agentic Document Processing (ADP)](${absoluteUrl('/adp')}): our thesis and architecture for ADP, the production infrastructure for document-centric workflows.
 - [Document Workflow Audit](${absoluteUrl('/document-audit')}): free diagnostic that maps your document bottlenecks and designs the agentic document processing pipeline your team needs.
-- [Who We Serve](${absoluteUrl('/industries')}): dedicated agentic document processing workflows for 10 industries.
+- [Who We Serve](${absoluteUrl('/who-we-serve')}): dedicated agentic document processing workflows for 15 industries.
 ${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
 - [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
 - [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
@@ -460,7 +460,7 @@ export const PUBLIC_PAGES = [
   { path: '/adp', title: `Agentic Document Processing (ADP) | ${BRAND.name}`, description: 'Agentic Document Processing (ADP): AI agents that triage files, cross-check financials, and route approvals automatically. Done-for-you infrastructure with visually-grounded bounding-box citations, multi-model vision parsing, and human approval gates.' },
   { path: '/document-audit', title: `Document Workflow Audit | ${BRAND.name}`, description: 'Free. Route your documents from humans to harness. We read your public pages and map your document bottlenecks, then design the agentic document processing pipeline your team needs.' },
   { path: '/org-audit', title: `AI-Native Org Audit | ${BRAND.name}`, description: 'See what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.' },
-  { path: '/industries', title: `Who We Serve | ${BRAND.name}`, description: 'Dedicated agentic document processing workflows for 10 industries: venture capital, private equity, M&A, accounting, consulting, B2B sales, agencies, insurance, logistics, and construction.' },
+  { path: '/who-we-serve', title: `Who We Serve | ${BRAND.name}`, description: 'Dedicated agentic document processing workflows for 15 industries: accounting, PE/VC, M&A, insurance, logistics, consulting, B2B sales, agencies, construction, biotech, manufacturing, automotive, defense, agritech, and natural resources.' },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },
@@ -516,7 +516,7 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/adp') return `# Agentic Document Processing (ADP)\n\nADP is the use of AI agents to autonomously handle document-centric workflows. We build and deploy the production infrastructure: tools, orchestration, and checks that triage files, cross-check financials, and route approvals automatically, with visually-grounded bounding-box citations on every field.\n\nSource: ${absoluteUrl('/adp')}\n`
   if (normalized === '/document-audit') return `# Document Workflow Audit\n\nFree. Route your documents from humans to harness. We read your public pages, combine them with your internal document bottlenecks, and design the agentic document processing pipeline your team needs.\n\nSource: ${absoluteUrl('/document-audit')}\n`
   if (normalized === '/org-audit') return `# AI-Native Org Audit\n\nSee what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.\n\nSource: ${absoluteUrl('/org-audit')}\n`
-  if (normalized === '/industries') return `# Who We Serve\n\nDedicated agentic document processing workflows for 10 industries.\n\n${INDUSTRIES.map((v) => `- [${v.name}](/industries/${v.slug}): ${v.heroSub}`).join('\n')}\n\nSource: ${absoluteUrl('/industries')}\n`
+  if (normalized === '/who-we-serve') return `# Who We Serve\n\nDedicated agentic document processing workflows for 15 industries.\n\n${INDUSTRIES.map((v) => `- [${v.name}](/who-we-serve/${v.slug}): ${v.heroSub}`).join('\n')}\n\nSource: ${absoluteUrl('/who-we-serve')}\n`
   if (normalized.startsWith('/industries/')) {
     const v = INDUSTRIES.find((x) => x.slug === normalized.slice('/industries/'.length))
     if (v) return `# ${v.name}: Agentic Document Processing\n\n${v.heroSub}\n\n## Business model\n\n${v.businessModel}\n\n## Bottleneck\n\n${v.bottleneck}\n\n## Workflow\n\n- Input: ${v.workflow.input}\n- Extraction: ${v.workflow.extraction}\n- Validation: ${v.workflow.validation}\n- Output: ${v.workflow.output}\n\n## What agents catch\n\n${v.discrepancies.map((c) => `- ${c}`).join('\n')}\n\nSource: ${absoluteUrl(`/industries/${v.slug}`)}\n`
