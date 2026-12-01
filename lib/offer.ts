@@ -44,53 +44,67 @@ export const SERVICE_PRICING = {
 } as const
 
 export const ADP_PRICING = {
-  h2: 'Service-as-software pricing. Per workflow, not per seat.',
+  h2: 'Document-to-Decision Infrastructure. 100% Owned by Your Firm.',
   body:
-    'Software scaled on per-seat licenses. Service-as-software scales on per-workflow delivery. You pay for the work your agent team performs, not for another hire. Setup once, then per workflow, per month.',
+    'We turn recurring document bottlenecks into auditable, machine-speed delivery systems inside your existing stack, with zero monthly vendor lock-in.',
   tiers: [
     {
-      name: 'Starter: Single Pipeline',
-      bestFor: 'Boutique VC/M&A advisors, solo CPAs, or agencies automating one bottleneck (bank-to-ledger or RFP-to-SOW).',
+      name: 'Company Brain Deployment',
+      badge: 'FOUNDATION LAYER',
+      bestFor: 'Growing agencies, consulting practices, and service teams (5-25 staff) whose SOPs, schemas, and pricing rules are scattered across docs and need a structured foundation before workflow automation.',
       upfront: '$2,500 one-time',
-      monthly: '$1,250/mo',
-      pages: 'includes up to 1,500 pages/mo',
+      monthly: '+ $500/month maintenance & knowledge updates',
+      popular: false,
       includes: [
-        'Custom extraction and cross-check rules',
-        'Hosted on your ZDR-compliant VPS',
-        'Slack/email approval gates plus bounding-box proof',
-        'Google Drive / Mailhook / CRM sync',
+        'Structured Company Brain in your GitHub, Notion, or Claude Code workspace',
+        'Custom document schemas, field definitions, and approval thresholds',
+        'Codified operational playbooks, rate cards, and compliance guardrails',
+        'Prioritized automation roadmap for your top 5 document bottlenecks',
+        '90-minute team handoff and update SOP',
+        '100% upgrade credit toward a full ADP Harness within 60 days',
       ],
+      cta: 'Book Foundation Scoping Call',
     },
     {
-      name: 'Growth: Deal & Ops Suite',
-      bestFor: 'Active PE/VC funds, M&A teams, and multi-partner CPA/consulting firms running 2-3 connected workflows.',
-      upfront: '$4,500 one-time',
-      monthly: '$2,500/mo',
-      pages: 'includes up to 5,000 pages/mo',
+      name: 'ADP Production Harness',
+      badge: 'MOST POPULAR · 14-DAY DELIVERY',
+      bestFor: 'Accounting, Tax & Audit firms, PE/VC deal teams, Commercial Insurance brokers, Logistics forwarders, B2B RevOps, and Construction/CRE firms drowning in inbox chasing and PDF copy-pasting.',
+      upfront: 'Starting at $10,000 one-time',
+      monthly: 'Optional $1,000/month maintenance, API monitoring & Company Brain updates',
+      foundingCohort: 'Founding Cohort Rate: $5,000 one-time (Limited spots for public case studies)',
       popular: true,
       includes: [
-        'Up to 3 custom ADP pipelines (VDR Triage + MSA Red-Flag Audit + IC Memo Draft)',
-        'Custom Company Brain validation playbook',
-        'Priority model routing and weekly rule tuning',
+        'Full Company Brain Deployment included (schemas, math rules & thresholds)',
+        'Automated intake via Email/Mailhook, Google Drive, VDR, or Dropzone',
+        'Multi-model vision parsing with clickable PDF bounding-box citations on every field',
+        'Deterministic cross-document reconciliation & exception handling',
+        'Interactive Slack & email approval gates with side-by-side PDF proof',
+        'Verified output synced directly to Excel (.xlsx), Google Sheets, CRM, or ERP',
+        '14-Day Delivery Guarantee: Live in 14 days or we keep working free until it runs',
       ],
+      cta: 'Run Free Document Workflow Audit',
     },
     {
-      name: 'Enterprise: Private VPC',
-      bestFor: 'Mid-market PE firms, corporate dev teams, and regional accounting firms requiring strict data isolation.',
-      upfront: '$8,500 to $15,000+ one-time',
-      monthly: '$3,000 to $5,000/mo',
-      pages: 'managed SLA and updates',
+      name: 'Enterprise & Private VPC Harness',
+      badge: 'REGULATED & MULTI-WORKFLOW',
+      bestFor: 'Biotech & Healthcare, Defense Tech & Contractors, Manufacturing, Automotive supply chains, Agritech exporters, Natural Resources & Mining, and multi-fund M&A teams requiring Private VPC security.',
+      upfront: '$20,000 to $50,000',
+      monthly: 'Custom SLA & forward-deployed engineering retainer',
+      popular: false,
       includes: [
-        'Deployed inside your own AWS/Azure/GCP VPC',
-        'Zero external data movement',
-        'Custom ERP/VDR integrations (NetSuite, DealRoom, Intralinks)',
-        'Dedicated engineer support',
+        'Multi-workflow deployment across departments or complex supply chains',
+        'Private VPC / on-prem installation with Zero-Data-Retention compliance',
+        'Custom ERP, VDR, Veeva, or proprietary database integrations',
+        'Role-based approval routing, exception escalation & timestamped audit trails',
+        'Dedicated forward-deployed engineering and per-team training',
       ],
+      cta: 'Book Enterprise Architecture Call',
     },
   ],
   footnote:
-    'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month. ZDR-compliant by default.',
+    'You own 100% of the code, workflows, and Company Brain inside your own accounts with zero lock-in. Maintenance retainers are optional.',
 } as const
+
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
 export const SITE_UPDATED = '2026-11-21'
@@ -648,24 +662,20 @@ export const PRICING = {
 
 export const FAQS = [
   {
-    q: 'What do I get from the AI-Native Org Audit?',
-    a: 'A plan for your company brain and agent workforce: the knowledge AI agents would need about your business, 5-8 recommended agents with their jobs and review steps, and a clear start-here recommendation. Delivered by email.',
+    q: 'How do we know which tier fits our firm?',
+    a: 'Start with our free Document Workflow Audit. If you have one painful, recurring document bottleneck (like bank statement tie-outs, VDR diligence, or carrier quote comparisons), the ADP Production Harness gets it running in 14 days. If you operate in a regulated industry requiring Private VPC isolation across multiple workflows, the Enterprise tier is built for you.',
   },
   {
-    q: 'Is it free?',
-    a: 'Yes. The AI-Native Org Audit is free. We email you the results. No account needed.',
+    q: 'What is the $5,000 Founding Cohort rate?',
+    a: 'You get our standard $10,000 ADP Production Harness build delivered in 14 days, in exchange for feedback and permission to publish an anonymized before/after case study once your pipeline is live.',
   },
   {
-    q: 'What do you read from my site?',
-    a: 'We read your public pages (such as homepage, services, about, pricing, case studies, blog, careers and team pages) and run a few public web searches about your company. We store role titles and counts, not personal details about individuals. We never access anything behind a login.',
+    q: 'Is the $1,000/month maintenance retainer required?',
+    a: 'No. You own 100% of the code, workflows, and Company Brain inside your own accounts with zero lock-in. The $1,000/month retainer is optional for teams that want ongoing monitoring, API updates, and Company Brain maintenance.',
   },
   {
-    q: 'Do you guarantee results?',
-    a: 'Delivered in 14 days with full team handoff, or we keep working until your first agent runs.',
-  },
-  {
-    q: 'How long does the build take?',
-    a: 'The AI-Native Org Build is delivered in about two weeks, including a training session and an update process.',
+    q: 'Where does our sensitive data live?',
+    a: 'Your documents never sit on our servers. Everything runs inside your own Google Workspace, n8n/Private VPC environment, and Zero-Data-Retention model APIs.',
   },
 ] as const
 

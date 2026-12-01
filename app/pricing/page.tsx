@@ -7,7 +7,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Pricing | ${BRAND.name}`,
-  'Service-as-software pricing. Setup from $1,500 one time. Distribution, Development, and Delivery at $750/mo per workflow. Full 3D Operating Stack at $1,500/mo. Audits are free.',
+  'Document-to-Decision Infrastructure. $2,500 Company Brain Deployment, $10,000 ADP Production Harness (founding cohort $5,000), $20,000-$50,000 Enterprise Private VPC. 100% owned, zero lock-in.',
   '/pricing',
 )
 
