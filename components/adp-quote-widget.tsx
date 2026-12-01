@@ -114,7 +114,8 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
 
   return (
     <div className="glass-panel glass-strong p-6 md:p-8">
-      <form onSubmit={onSubmit} className="space-y-5">
+      <span className="section-eyebrow">LIVE ADP HARNESS DEMO · INSTANT SCOPE &amp; INFRASTRUCTURE QUOTE</span>
+      <form onSubmit={onSubmit} className="mt-4 space-y-5">
         <div>
           <label htmlFor="qa-url" className="block text-sm font-semibold">Website URL *</label>
           <input id="qa-url" type="text" inputMode="url" required value={url} onChange={(e) => setUrl(e.target.value)}
