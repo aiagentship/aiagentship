@@ -6,11 +6,11 @@ export interface IndustryVertical {
   harnessName?: string
   category?: IndustryCategory
   heroSub: string
-  businessModel: string
-  bottleneck: string
+  revenueEngine: string
+  keyActivities: string[]
   workflow: { input: string; extraction: string; validation: string; output: string }
   discrepancies: [string, string, string, string?]
-  deploymentPricing?: { tier: string; price: string; body: string }
+  deploymentPricing: { tier: string; price: string; body: string }
   faqs: Array<{ q: string; a: string }>
 }
 

@@ -519,7 +519,7 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/who-we-serve') return `# Who We Serve\n\nDedicated agentic document processing workflows for 15 industries.\n\n${INDUSTRIES.map((v) => `- [${v.name}](/who-we-serve/${v.slug}): ${v.heroSub}`).join('\n')}\n\nSource: ${absoluteUrl('/who-we-serve')}\n`
   if (normalized.startsWith('/industries/')) {
     const v = INDUSTRIES.find((x) => x.slug === normalized.slice('/industries/'.length))
-    if (v) return `# ${v.name}: Agentic Document Processing\n\n${v.heroSub}\n\n## Business model\n\n${v.businessModel}\n\n## Bottleneck\n\n${v.bottleneck}\n\n## Workflow\n\n- Input: ${v.workflow.input}\n- Extraction: ${v.workflow.extraction}\n- Validation: ${v.workflow.validation}\n- Output: ${v.workflow.output}\n\n## What agents catch\n\n${v.discrepancies.map((c) => `- ${c}`).join('\n')}\n\nSource: ${absoluteUrl(`/industries/${v.slug}`)}\n`
+    if (v) return `# ${v.name}: Agentic Document Processing\n\n${v.heroSub}\n\n## Revenue engine\n\n${v.revenueEngine}\n\n## Key document activities\n\n${v.keyActivities.map((c) => `- ${c}`).join('\n')}\n\n## Workflow\n\n- Input: ${v.workflow.input}\n- Extraction: ${v.workflow.extraction}\n- Validation: ${v.workflow.validation}\n- Output: ${v.workflow.output}\n\n## What agents catch\n\n${v.discrepancies.map((c) => `- ${c}`).join('\n')}\n\nSource: ${absoluteUrl(`/industries/${v.slug}`)}\n`
   }
   if (normalized === '/ai-native-org') return orgLibraryMarkdown()
   if (normalized.startsWith('/ai-native-org/')) return orgDemoMarkdown(normalized.slice('/ai-native-org/'.length))

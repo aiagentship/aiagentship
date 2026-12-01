@@ -47,15 +47,20 @@ export default async function IndustryPage({ params }: Props) {
       </header>
 
       <section className="!py-8" aria-labelledby="business-h">
-        <h2 id="business-h">Their business model and document bottleneck</h2>
+        <h2 id="business-h">Business Model &amp; Key Document Activity</h2>
+        <p className="mt-2 text-[14px] text-text-dim">Where revenue gets trapped between file arrival and final sign-off.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="glass-panel p-6">
-            <h3 className="text-base font-semibold">How they make money</h3>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{v.businessModel}</p>
+            <h3 className="text-base font-semibold">The Revenue Engine</h3>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{v.revenueEngine}</p>
           </div>
           <div className="glass-panel p-6">
-            <h3 className="text-base font-semibold">Where manual routing breaks margin</h3>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{v.bottleneck}</p>
+            <h3 className="text-base font-semibold">High-Volume Document Activities</h3>
+            <ul className="mt-3 space-y-2">
+              {v.keyActivities.map((a, i) => (
+                <li key={i} className="text-[14.5px] leading-relaxed text-muted-foreground">• {a}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
