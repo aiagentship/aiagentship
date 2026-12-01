@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { BRAND, CTAS, WORKFORCE_KIT_URL, ORG_AUDIT_SECTION, ORG_BUILD_URL } from '@/lib/offer'
 import { TrustBar } from '@/components/trust-bar'
-import { DocumentAuditWidget } from '@/components/document-audit-widget'
+import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 
 export function HomepageOrg() {
   return (
@@ -51,7 +51,7 @@ export function HomepageOrg() {
             </div>
 
             <div className="hero-visual-wrap">
-              <DocumentAuditWidget compact />
+              <AdpQuoteWidget compact />
             </div>
           </div>
         </div>

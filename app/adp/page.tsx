@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
-import { DocumentAuditWidget } from '@/components/document-audit-widget'
+import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { BRAND, CTAS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
@@ -123,7 +123,7 @@ export default function AdpPage() {
 
       <section className="!py-12">
         <h2>Run the audit on your firm</h2>
-        <DocumentAuditWidget />
+        <AdpQuoteWidget />
       </section>
 
       <section className="!py-12">

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContentShell } from '@/components/content-shell'
-import { DocumentAuditWidget } from '@/components/document-audit-widget'
+import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { INDUSTRIES, getIndustry, harnessNameFor, deploymentPricingFor } from '@/lib/industries'
 import { BRAND, CTAS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
@@ -117,7 +117,7 @@ export default async function WhoWeServePage({ params }: Props) {
 
       <section className="!py-8" aria-labelledby="audit-h">
         <h2 id="audit-h">Run the document workflow audit on your firm</h2>
-        <DocumentAuditWidget />
+        <AdpQuoteWidget />
       </section>
 
       <section className="!py-8" aria-labelledby="faq-h">
