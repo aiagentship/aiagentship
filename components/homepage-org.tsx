@@ -13,40 +13,40 @@ export function HomepageOrg() {
             <div className="hero-copy">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                DONE-FOR-YOU AGENTIC DOCUMENT PROCESSING INFRASTRUCTURE
+                DOCUMENT-TO-DECISION INFRASTRUCTURE · MACHINE-SPEED DOCUMENT WORKFLOWS
               </span>
 
               <h1 className="hero-title mt-5">
-                <span className="hero-title__line">Route Your Documents</span>
-                <span className="hero-title__line">From Humans to Harness.</span>
-                <span className="hero-title__line">Done-for-You Agentic Document Processing Infrastructure.</span>
+                <span className="hero-title__line">Stop Chasing Documents</span>
+                <span className="hero-title__line">in Your Inbox and</span>
+                <span className="hero-title__line">Copy-Pasting Numbers Out of PDFs.</span>
               </h1>
 
               <p className="hero-lede mt-5">
-                We build and deploy custom document pipelines that triage files, cross-check financials, and route approvals
-                automatically, replacing manual drafting and chasing with a deterministic, visually-grounded AI pipeline.
+                We embed a governed AI document harness directly inside your Google Drive, Excel, and Slack in 14 days,
+                turning recurring document bottlenecks into auditable, software-like delivery systems.
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px] font-semibold" style={{ color: 'var(--accent-ink)' }}>
-                <span>Drafted by agents.</span>
-                <span aria-hidden="true">·</span>
-                <span>Validated by rules.</span>
-                <span aria-hidden="true">·</span>
-                <span>Approved by you.</span>
-              </div>
+              <p className="hero-example mt-4" style={{ color: 'var(--accent-ink)' }}>
+                No ChatGPT prompt babysitting. No silent rework. Every number linked to its exact PDF bounding box before
+                a human clicks Approve.
+              </p>
 
               <p className="mt-4 text-[13.5px] text-text-dim">
                 Built for B2B Sales, Consulting, Professional Services, and Deal Teams.
               </p>
 
-              <p className="mt-5 text-[13.5px]">
-                <Link href="/document-audit" className="hero-text-link">
-                  Run Document Workflow Audit
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href="/document-audit" className="glass-button glass-button--primary">
+                  Run Free Document Workflow Audit
                 </Link>
-              </p>
+                <Link href={CTAS.booking.url} className="glass-button">
+                  Book a 15-Min Scoping Call
+                </Link>
+              </div>
 
               <p className="hero-proof mt-6 text-[12.5px] text-text-dim">
-                Visually-Grounded Bounding-Box Citations · Multi-Model Vision Parsing · Zero-Data-Retention · Managed Cloud or Private VPC
+                Clickable Bounding-Box Proof · Excel &amp; Google Sheets Output · 100% Client-Owned Infrastructure · Private VPC Ready
               </p>
             </div>
 
@@ -59,56 +59,121 @@ export function HomepageOrg() {
 
       <TrustBar />
 
-      {/* Before vs After */}
+      {/* Problem: hidden margin killer */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
-            <span className="section-eyebrow">Manual vs. agentic</span>
-            <h2>Before: human grunt work. After: a production ADP harness.</h2>
+            <span className="section-eyebrow">The hidden margin killer</span>
+            <h2>Your Best People Are Trapped Acting Like Copy-Paste Robots.</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              Service and deal firms don't have a talent problem. They have a document plumbing problem. Every week,
+              high-paid partners, analysts, and specialists lose 15 to 25 hours to three bottlenecks:
+            </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="glass-panel p-7">
-              <h3 className="text-lg font-semibold">Human grunt work</h3>
-              <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-muted-foreground">
-                <li>Copy-pasting fields out of PDFs and spreadsheets.</li>
-                <li>Chasing approvals through email threads.</li>
-                <li>Fatigue errors on the 200th document of the week.</li>
-                <li>Senior people doing junior extraction work.</li>
-                <li>Weeks of turnaround for a deliverable that should take hours.</li>
-              </ul>
-            </div>
-            <div className="glass-panel glass-strong p-7">
-              <h3 className="text-lg font-semibold">Our production ADP harness</h3>
-              <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-muted-foreground">
-                <li>Layout-aware vision parsing that keeps tables, handwriting, and coordinates.</li>
-                <li>Deterministic cross-document rules that catch what tired humans miss.</li>
-                <li>Clickable bounding-box citations on every extracted field.</li>
-                <li>Slack and email approval gates before anything ships.</li>
-                <li>Turnaround compressed from days to minutes.</li>
-              </ul>
-            </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: 'Endless inbox chasing',
+                body: 'Hunting down missing bank statements, K-1s, carrier quotes, or vendor certificates across 30-email threads, and pinging partners in Slack just to get one sign-off.',
+              },
+              {
+                title: 'The ChatGPT / Claude copy-paste trap',
+                body: 'Even when teams use AI chatbots, staff still download attachments, paste prompts, manually verify whether the AI hallucinated a figure, and copy-paste rows into Excel or Google Sheets.',
+              },
+              {
+                title: 'Downstream rework and cross-document blind spots',
+                body: 'Real financial and compliance risk hides between files: an invoice that contradicts a bank statement, a deck claim that misses a QoE adjustment, or a hidden contract amendment. Tired humans miss them on file 200.',
+              },
+            ].map((card) => (
+              <div key={card.title} className="glass-panel p-7">
+                <h3 className="text-lg font-semibold">{card.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{card.body}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* How our production ADP harness works */}
+      {/* Architecture: Agent = Model + Harness */}
       <section className="py-20 px-6">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
-            <span className="section-eyebrow">How it works</span>
-            <h2>How Our Production ADP Harness Works.</h2>
+            <span className="section-eyebrow">Why a harness, not a chatbot</span>
+            <h2>Raw AI Models Guess. An Agent Harness Enforces Truth.</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              A raw foundation model (like Claude or GPT) is just a brain in a jar. Without boundaries, it forgets
+              your firm's rules, breaks on complex tables, and hallucinates numbers without proof. In production, an
+              Agent = Model + Harness.
+            </p>
+            <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
+              We wrap your models in a governed Document and Operations Harness, giving every agent a clear job
+              description, access to your Company Brain, deterministic cross-document checks, and mandatory human
+              approval gates.
+            </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: '01', title: 'Multi-format ingestion', body: 'Dropzone, VDR sync, API, or email and mailhook. Every file lands in one place.' },
-              { n: '02', title: 'Vision and layout parsing', body: 'Multi-model vision routing preserves tables, handwriting, and exact page coordinates.' },
-              { n: '03', title: 'Deterministic validation rules', body: 'Cross-checks numbers across separate files and flags anomalies before a human sees them.' },
-              { n: '04', title: 'Human approval gates', body: 'Slack and email review cards with side-by-side PDF bounding-box proof before final sync.' },
+              {
+                n: '01',
+                title: 'Company Brain (institutional rules and schemas)',
+                body: 'Your firm\'s chart of accounts, extraction schemas, contract playbooks, and materiality thresholds, read before every action so agents follow your exact standards.',
+              },
+              {
+                n: '02',
+                title: 'Multi-model vision and layout parsing',
+                body: 'Preserves dense tables, handwriting, and exact page coordinates, attaching clickable bounding-box proof to every extracted field.',
+              },
+              {
+                n: '03',
+                title: 'Cross-document reasoning and exception handling',
+                body: 'Deterministic math and logic rules cross-check figures across separate files, auto-routing clean items and escalating anomalies immediately.',
+              },
+              {
+                n: '04',
+                title: 'Governed human approval gates',
+                body: 'Interactive Slack and email review cards show extracted data side-by-side with PDF proof. Nothing writes to Excel, Google Sheets, CRM, or ERP until you click Approve.',
+              },
             ].map((step) => (
               <div key={step.n} className="glass-panel p-6">
                 <span className="process-num mb-3" aria-hidden="true">{step.n}</span>
                 <h3 className="text-base font-semibold">{step.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Transformation */}
+      <section className="py-20 px-6">
+        <div className="mx-auto max-w-7xl">
+          <div className="section-head">
+            <span className="section-eyebrow">The transformation</span>
+            <h2>Turn Recurring Document Work Into Auditable, Software-Like Delivery.</h2>
+            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+              We don't sell another SaaS seat you have to babysit, and we aren't a BPO outsourcing shop. We install
+              embedded Document-to-Decision Infrastructure inside your existing stack so files move from arrival to
+              verified decision automatically.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                title: 'Release senior expert capacity',
+                body: 'Stop burning partner and associate hours on intake, re-keying, and formatting. Files arrive, get cross-checked, and land in audit-ready Excel or Google Sheets, leaving humans purely on judgment and final sign-off.',
+              },
+              {
+                title: 'Zero-rework auditability (bounding-box proof)',
+                body: 'Every extracted figure, exception flag, and approval step carries clickable page and bounding-box citations back to the source PDF. First-pass accuracy replaces hours of manual double-checking.',
+              },
+              {
+                title: 'Scale throughput without growing payroll',
+                body: 'Handle peak tax season, double your deal flow, or onboard 2x more clients at the marginal cost of compute, lifting firm margins while owning 100% of the underlying system.',
+              },
+            ].map((card) => (
+              <div key={card.title} className="glass-panel p-7">
+                <h3 className="text-lg font-semibold">{card.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{card.body}</p>
               </div>
             ))}
           </div>
@@ -409,43 +474,23 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      {/* 5. What we build */}
+      {/* Bottom conversion */}
       <section className="py-20 px-6">
-        <div className="mx-auto max-w-7xl">
-          <div className="section-head">
-            <span className="section-eyebrow">What we build</span>
-            <h2>Agentic document processing infrastructure, done for you.</h2>
-            <p className="mt-4 text-lg text-muted-foreground">$2,500 one time · Delivered in 14 days</p>
-            <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">
-              We build the custom document pipelines that triage files, cross-check financials, and route approvals
-              automatically, wired into the tools you already use, with human approval gates on every sensitive action.
-              One production pipeline on ground truth, delivered in 14 days. No retainer required. No platform lock-in.
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="glass-panel glass-strong p-10">
+            <span className="section-eyebrow">14-day pilot-to-production deployment</span>
+            <h2 className="mt-3">Start With One Bottleneck. Own the System Forever.</h2>
+            <p className="mt-4 text-muted-foreground">
+              We map one high-volume workflow, install your custom harness inside your existing Google Drive, Slack,
+              Excel, or Private VPC in 14 days, and hand over 100% of the code and Company Brain, with zero platform
+              lock-in.
             </p>
-          </div>
-          <div className="mt-8 glass-panel p-8">
-            <ul className="pricing-dots grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {[
-                'Multi-model vision parsing with bounding-box citations on every field',
-                'Deterministic cross-document validation rules tuned to your playbook',
-                'Slack and email approval gates before anything ships',
-                'Dropzone, VDR sync, API, or Mailhook ingestion into your existing stack',
-                'Company Brain with your document schemas, rules, and approval thresholds',
-                '100% owned infrastructure, zero monthly lock-in',
-              ].map((item) => (
-                <li key={item} className="pricing-dots__item text-[15px] leading-relaxed text-muted-foreground">
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-[13px] text-text-dim">
-              Deploys inside your existing stack (Google Drive, VDRs, Slack, CRM, ERP). No proprietary lock-in.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
-                Book a call
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/document-audit" className="glass-button glass-button--primary">
+                Run Free Document Workflow Audit
               </Link>
-              <Link href="/document-audit" className="glass-button">
-                Run Document Workflow Audit
+              <Link href="/pricing" className="glass-button">
+                Explore Engagement Tiers →
               </Link>
             </div>
           </div>
