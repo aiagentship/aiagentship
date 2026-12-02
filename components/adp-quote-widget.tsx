@@ -9,11 +9,11 @@ import {
   formatQuoteOptionLabel,
   QUOTE_AVG_PAGES_PER_DOC,
   QUOTE_DEPLOYMENT_MODES,
-  QUOTE_MONTHLY_PAGES,
+  QUOTE_MONTHLY_DOCS,
   QUOTE_TEAM_SIZE_REVIEWING,
   type AvgPagesPerDoc,
   type DeploymentMode,
-  type MonthlyPages,
+  type MonthlyDocs,
   type QuoteCalculation,
   type TeamSizeReviewing,
 } from '@/lib/quoteCalculator'
@@ -52,11 +52,13 @@ function LivePreview({ quote }: { quote: QuoteCalculation }) {
   return (
     <div className="glass-panel p-5 transition" role="status" aria-live="polite" key={JSON.stringify(quote)}>
       <p className="text-sm font-semibold">Live Infrastructure &amp; ROI Preview</p>
+      <p className="mt-1 text-[12.5px] text-text-dim">~{quote.estimated_pages.toLocaleString()} total pages/month</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Est. Cloud Hosting</p><p className="mt-1 font-bold">{quote.total_cloud_cost}/mo</p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Est. AI &amp; Vision Compute</p><p className="mt-1 font-bold">{quote.total_ai_cost}/mo</p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Total Ongoing Infra</p><p className="mt-1 font-bold">{quote.est_monthly_compute}/mo <span className="text-[12px] text-text-dim">({quote.cost_per_page}/page)</span></p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Capacity Released</p><p className="mt-1 font-bold">{quote.est_monthly_hours_saved} hrs/mo <span className="text-[12px] text-text-dim">(~{quote.est_monthly_savings_usd.toLocaleString()}/mo labor value)</span></p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Total Pages/mo</p><p className="mt-1 font-bold">~{quote.estimated_pages.toLocaleString()}</p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Cloud Hosting/mo</p><p className="mt-1 font-bold">{quote.total_cloud_cost}/mo</p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">AI Compute/mo</p><p className="mt-1 font-bold">{quote.total_ai_cost}/mo</p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Total Infra/mo</p><p className="mt-1 font-bold">{quote.est_monthly_compute}/mo <span className="text-[12px] text-text-dim">({quote.cost_per_page}/page)</span></p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Hours Saved/mo</p><p className="mt-1 font-bold">{quote.est_monthly_hours_saved} hrs/mo <span className="text-[12px] text-text-dim">(~{quote.est_monthly_savings_usd.toLocaleString()}/mo labor value)</span></p></div>
       </div>
     </div>
   )
@@ -67,7 +69,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [url, setUrl] = useState('')
   const [vertical, setVertical] = useState('')
   const [docTypes, setDocTypes] = useState<string[]>([])
-  const [monthlyPages, setMonthlyPages] = useState<MonthlyPages | ''>(QUOTE_MONTHLY_PAGES[1])
+  const [monthlyDocs, setMonthlyDocs] = useState<MonthlyDocs | ''>(QUOTE_MONTHLY_DOCS[1])
   const [avgPages, setAvgPages] = useState<AvgPagesPerDoc | ''>(QUOTE_AVG_PAGES_PER_DOC[0])
   const [teamSize, setTeamSize] = useState<TeamSizeReviewing | ''>(QUOTE_TEAM_SIZE_REVIEWING[0])
   const [bottleneck, setBottleneck] = useState('')
@@ -86,12 +88,12 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const preview = useMemo<QuoteCalculation>(() => calculateQuote({
     vertical,
     document_types: docTypes,
-    monthly_pages: monthlyPages || QUOTE_MONTHLY_PAGES[1],
+    monthly_docs: monthlyDocs || QUOTE_MONTHLY_DOCS[1],
     avg_pages_per_doc: avgPages || QUOTE_AVG_PAGES_PER_DOC[0],
     team_size_reviewing: teamSize || QUOTE_TEAM_SIZE_REVIEWING[0],
     deployment_mode: deploymentMode,
     current_stack: stack,
-  }), [vertical, docTypes, monthlyPages, avgPages, teamSize, deploymentMode, stack])
+  }), [vertical, docTypes, monthlyDocs, avgPages, teamSize, deploymentMode, stack])
 
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
 
@@ -99,7 +101,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
     e.preventDefault()
     if (!url.trim()) { setError('Enter your company website URL.'); return }
     if (!vertical) { setError('Select your vertical.'); return }
-    if (!monthlyPages) { setError('Select your monthly document volume.'); return }
+    if (!monthlyDocs) { setError('Select your monthly document count.'); return }
     if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError('Enter a valid work email.'); return }
     setStatus('submitting'); setError('')
     try {
@@ -109,7 +111,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
         body: JSON.stringify({
           website_url: url.trim(),
           vertical,
-          monthly_pages: monthlyPages,
+          monthly_docs: monthlyDocs,
           current_stack: stack,
           biggest_bottleneck: bottleneck,
           work_email: email.trim(),
@@ -179,18 +181,18 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           <>
             <div className="grid gap-4">
               <div>
-                <p className="block text-sm font-semibold">Monthly document volume *</p>
+                <p className="block text-sm font-semibold">Monthly Documents *</p>
                 <div className="mt-2 grid gap-2 sm:grid-cols-2">
-                  {QUOTE_MONTHLY_PAGES.map((m) => (
-                    <button type="button" key={m} aria-pressed={monthlyPages === m} onClick={() => setMonthlyPages(m)}
-                      className={`glass-panel p-3 text-left text-[13.5px] font-semibold transition ${monthlyPages === m ? 'glass-strong border-[var(--accent-ink)]' : 'hover:border-white/90'}`}>
+                  {QUOTE_MONTHLY_DOCS.map((m) => (
+                    <button type="button" key={m} aria-pressed={monthlyDocs === m} onClick={() => setMonthlyDocs(m)}
+                      className={`glass-panel p-3 text-left text-[13.5px] font-semibold transition ${monthlyDocs === m ? 'glass-strong border-[var(--accent-ink)]' : 'hover:border-white/90'}`}>
                       {formatQuoteOptionLabel(m)}
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="block text-sm font-semibold">Avg pages per document</p>
+                <p className="block text-sm font-semibold">Average Pages per Document</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {QUOTE_AVG_PAGES_PER_DOC.map((a) => (
                     <button type="button" key={a} aria-pressed={avgPages === a} onClick={() => setAvgPages(a)}
@@ -280,7 +282,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           </>
         )}
 
-        {step > 0 && <LivePreview quote={preview} />}
+        <LivePreview quote={preview} />
 
         {error && <p role="alert" className="text-[14px]" style={{ color: 'var(--destructive)' }}>{error}</p>}
 

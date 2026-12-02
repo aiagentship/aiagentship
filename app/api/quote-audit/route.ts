@@ -6,11 +6,10 @@ import {
   calculateQuote,
   QUOTE_AVG_PAGES_PER_DOC,
   QUOTE_DEPLOYMENT_MODES,
-  QUOTE_MONTHLY_PAGES,
+  QUOTE_MONTHLY_DOCS,
   QUOTE_TEAM_SIZE_REVIEWING,
   type AvgPagesPerDoc,
   type DeploymentMode,
-  type MonthlyPages,
   type TeamSizeReviewing,
 } from '@/lib/quoteCalculator'
 
@@ -24,7 +23,7 @@ export async function POST(request: NextRequest) {
 
   const websiteUrl = String(body.website_url ?? '').trim().slice(0, 300)
   const vertical = String(body.vertical ?? '').trim().slice(0, 120)
-  const monthlyPages = String(body.monthly_pages ?? '').trim().slice(0, 60)
+  const monthlyDocs = String(body.monthly_docs ?? body.monthly_pages ?? '').trim().slice(0, 60)
   const currentStack = Array.isArray(body.current_stack) ? body.current_stack.map((x) => String(x).slice(0, 60)).slice(0, 12) : []
   const bottleneck = String(body.biggest_bottleneck ?? '').trim().slice(0, 120)
   const documentTypes = Array.isArray(body.document_types) ? body.document_types.map((x) => String(x).slice(0, 60)).slice(0, 12) : []
@@ -38,7 +37,7 @@ export async function POST(request: NextRequest) {
 
   if (!websiteUrl) return NextResponse.json({ error: 'Website URL is required.' }, { status: 400 })
   if (!vertical) return NextResponse.json({ error: 'Vertical is required.' }, { status: 400 })
-  if (!monthlyPages) return NextResponse.json({ error: 'Monthly document volume is required.' }, { status: 400 })
+  if (!monthlyDocs) return NextResponse.json({ error: 'Monthly document count is required.' }, { status: 400 })
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(workEmail)) return NextResponse.json({ error: 'Enter a valid work email.' }, { status: 400 })
 
   const domain = (() => {
@@ -48,7 +47,7 @@ export async function POST(request: NextRequest) {
   const quote = calculateQuote({
     vertical,
     document_types: documentTypes,
-    monthly_pages: (monthlyPages || QUOTE_MONTHLY_PAGES[1]) as MonthlyPages,
+    monthly_docs: monthlyDocs || QUOTE_MONTHLY_DOCS[1],
     avg_pages_per_doc: (avgPagesPerDoc || QUOTE_AVG_PAGES_PER_DOC[0]) as AvgPagesPerDoc,
     team_size_reviewing: (teamSizeReviewing || QUOTE_TEAM_SIZE_REVIEWING[0]) as TeamSizeReviewing,
     deployment_mode: (deploymentMode || QUOTE_DEPLOYMENT_MODES[0]) as DeploymentMode,
@@ -58,7 +57,7 @@ export async function POST(request: NextRequest) {
   const payload = {
     website_url: websiteUrl,
     vertical,
-    monthly_pages: monthlyPages,
+    monthly_docs: monthlyDocs,
     current_stack: currentStack,
     biggest_bottleneck: bottleneck,
     document_types: documentTypes,
@@ -94,7 +93,7 @@ export async function POST(request: NextRequest) {
   const tracked = await trackPlunkEvent({
     email: workEmail,
     event: 'quote_audit_submitted',
-    data: { websiteUrl, vertical, monthlyPages, bottleneck, source: 'quote-audit' },
+    data: { websiteUrl, vertical, monthlyDocs, bottleneck, source: 'quote-audit' },
   })
   if (!tracked.ok) console.warn('[plunk] quote-audit track failed:', tracked.error)
 
@@ -120,7 +119,7 @@ export async function POST(request: NextRequest) {
     </p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
       <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;"><strong>Vertical:</strong> ${verticalLabel}</td></tr>
-      <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Monthly volume:</strong> ${monthlyPages}</td></tr>
+      <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Monthly documents:</strong> ${monthlyDocs}</td></tr>
       <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Deployment mode:</strong> ${deploymentMode || 'Not specified'}</td></tr>
       <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Selected stack:</strong> ${currentStack.join(', ') || 'Not specified'}</td></tr>
       ${documentTypes.length ? `<tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Document types:</strong> ${documentTypes.join(', ')}</td></tr>` : ''}
@@ -147,6 +146,6 @@ export async function POST(request: NextRequest) {
     emailSent = sent.ok
   } catch { /* best effort */ }
 
-  console.warn('[quote-audit]', JSON.stringify({ websiteUrl, vertical, monthlyPages, workEmail, domain }))
+  console.warn('[quote-audit]', JSON.stringify({ websiteUrl, vertical, monthlyDocs, workEmail, domain }))
   return NextResponse.json({ ok: true, emailSent, quote })
 }

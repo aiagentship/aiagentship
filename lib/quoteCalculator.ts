@@ -1,16 +1,17 @@
 const EN_DASH = '\u2013'
 
-export const QUOTE_MONTHLY_PAGES = [
-  'Under 500 pages/mo',
-  `500 ${EN_DASH} 2,500 pages/mo`,
-  `2,500 ${EN_DASH} 10,000 pages/mo`,
-  '10,000+ pages/mo',
+export const QUOTE_MONTHLY_DOCS = [
+  'Under 100 docs/mo',
+  `100 ${EN_DASH} 500 docs/mo`,
+  `500 ${EN_DASH} 2,000 docs/mo`,
+  '2,000+ docs/mo',
 ] as const
 
 export const QUOTE_AVG_PAGES_PER_DOC = [
   `1${EN_DASH}5 pages`,
-  `6${EN_DASH}25 pages`,
-  `25${EN_DASH}100+ pages`,
+  `6${EN_DASH}15 pages`,
+  `16${EN_DASH}50 pages`,
+  '50+ pages',
 ] as const
 
 export const QUOTE_TEAM_SIZE_REVIEWING = [
@@ -24,7 +25,7 @@ export const QUOTE_DEPLOYMENT_MODES = [
   'Private VPC (Single-Tenant)',
 ] as const
 
-export type MonthlyPages = (typeof QUOTE_MONTHLY_PAGES)[number]
+export type MonthlyDocs = (typeof QUOTE_MONTHLY_DOCS)[number]
 export type AvgPagesPerDoc = (typeof QUOTE_AVG_PAGES_PER_DOC)[number]
 export type TeamSizeReviewing = (typeof QUOTE_TEAM_SIZE_REVIEWING)[number]
 export type DeploymentMode = (typeof QUOTE_DEPLOYMENT_MODES)[number]
@@ -32,14 +33,16 @@ export type DeploymentMode = (typeof QUOTE_DEPLOYMENT_MODES)[number]
 export interface QuoteInputs {
   vertical: string
   document_types: string[]
-  monthly_pages: MonthlyPages
-  avg_pages_per_doc: AvgPagesPerDoc
-  team_size_reviewing: TeamSizeReviewing
-  deployment_mode: DeploymentMode
+  monthly_docs: string
+  avg_pages_per_doc: string
+  team_size_reviewing: string
+  deployment_mode: string
   current_stack: string[]
 }
 
 export interface QuoteCalculation {
+  monthly_docs_num: number
+  avg_pages_num: number
   estimated_pages: number
   total_cloud_cost: number
   total_ai_cost: number
@@ -49,46 +52,54 @@ export interface QuoteCalculation {
   est_monthly_savings_usd: number
 }
 
-const volumeMap: Record<string, number> = {
-  'Under 500 pages/mo': 400,
-  [`500 ${EN_DASH} 2,500 pages/mo`]: 1500,
-  [`2,500 ${EN_DASH} 10,000 pages/mo`]: 6000,
-  '10,000+ pages/mo': 15000,
-  '500 - 2,500 pages/mo': 1500,
-  '2,500 - 10,000 pages/mo': 6000,
-}
-
-function normalizeMonthlyPages(value: string): string {
-  return value.replace(/ - /g, ` ${EN_DASH} `).replace(/-/g, EN_DASH)
-}
-
 export function calculateQuote(inputs: QuoteInputs): QuoteCalculation {
-  const volumeKey = normalizeMonthlyPages(inputs.monthly_pages || '')
-  const pages = volumeMap[inputs.monthly_pages] || volumeMap[volumeKey] || 1500
-  const isLongDocs = (inputs.avg_pages_per_doc || '').includes('25')
+  const docMap: Record<string, number> = {
+    'Under 100 docs/mo': 75,
+    [`100 ${EN_DASH} 500 docs/mo`]: 300,
+    [`500 ${EN_DASH} 2,000 docs/mo`]: 1200,
+    '2,000+ docs/mo': 3500,
+  }
+  const pagePerDocMap: Record<string, number> = {
+    [`1${EN_DASH}5 pages`]: 3,
+    [`6${EN_DASH}15 pages`]: 10,
+    [`16${EN_DASH}50 pages`]: 30,
+    '50+ pages': 75,
+  }
+  const staffMap: Record<string, { seatLoad: number; handoffMultiplier: number }> = {
+    [`1${EN_DASH}3 staff`]: { seatLoad: 0, handoffMultiplier: 1.0 },
+    [`4${EN_DASH}10 staff`]: { seatLoad: 25, handoffMultiplier: 1.25 },
+    '10+ staff': { seatLoad: 65, handoffMultiplier: 1.5 },
+  }
+
+  const monthlyDocs = docMap[inputs.monthly_docs] || 300
+  const avgPages = pagePerDocMap[inputs.avg_pages_per_doc] || 10
+  const totalPages = monthlyDocs * avgPages
+  const staffInfo = staffMap[inputs.team_size_reviewing] || staffMap[`4${EN_DASH}10 staff`]
   const isPrivateVPC = (inputs.deployment_mode || '').includes('Private VPC')
 
-  // 1. Cloud Hosting & Harness Runtime (Monthly)
-  const cloudOrchestration = isPrivateVPC ? 160 : 25
-  const cloudDbVector = isPrivateVPC ? 95 : 20
-  const cloudStorage = pages > 5000 ? 35 : 15
-  const totalCloudCost = cloudOrchestration + cloudDbVector + cloudStorage
+  const orchestrationServer = (isPrivateVPC ? 160 : 25) + Math.round(totalPages / 2500) * 15 + staffInfo.seatLoad
+  const databaseAndVector = (isPrivateVPC ? 95 : 20) + Math.round(totalPages / 5000) * 15
+  const storageAndPdfRender = 15 + Math.round(monthlyDocs / 500) * 10
+  const totalCloudCost = orchestrationServer + databaseAndVector + storageAndPdfRender
 
-  // 2. AI Model & Vision Parsing Compute (Monthly Pay-As-You-Go)
-  const aiVisionCost = Math.round(pages * (isLongDocs ? 0.025 : 0.015))
-  const aiLlmCost = Math.round(pages * 0.03) // 0.018 extraction + 0.012 cross-checks
-  const totalAiCost = aiVisionCost + aiLlmCost
+  const docTypeCount = Math.max(1, (inputs.document_types || []).length)
+  const complexityMultiplier = docTypeCount >= 3 ? 1.2 : 1.0
+  const visionOcrCost = Math.max(15, Math.round(totalPages * 0.016 * complexityMultiplier))
+  const llmReasoningCost = Math.max(20, Math.round(totalPages * 0.024 * complexityMultiplier))
+  const totalAiCost = visionOcrCost + llmReasoningCost
 
   const totalMonthlyInfra = totalCloudCost + totalAiCost
-  const hoursSaved = Math.round(pages * 0.1)
+  const hoursSaved = Math.round(totalPages * 0.08 * staffInfo.handoffMultiplier)
   const monthlySavingsUsd = hoursSaved * 65
 
   return {
-    estimated_pages: pages,
+    monthly_docs_num: monthlyDocs,
+    avg_pages_num: avgPages,
+    estimated_pages: totalPages,
     total_cloud_cost: totalCloudCost,
     total_ai_cost: totalAiCost,
     est_monthly_compute: totalMonthlyInfra,
-    cost_per_page: (totalMonthlyInfra / pages).toFixed(3),
+    cost_per_page: (totalMonthlyInfra / Math.max(1, totalPages)).toFixed(3),
     est_monthly_hours_saved: hoursSaved,
     est_monthly_savings_usd: monthlySavingsUsd,
   }
