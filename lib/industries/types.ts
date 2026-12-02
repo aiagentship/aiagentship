@@ -1,10 +1,17 @@
 export type IndustryCategory = 'standard' | 'regulated'
 
+/** Three complexity groups, by business complexity. */
+export type ComplexityGroup = 'simple' | 'moderate' | 'complex'
+
+export const COMPLEXITY_GROUPS: ComplexityGroup[] = ['simple', 'moderate', 'complex']
+
 export interface IndustryVertical {
   slug: string
   name: string
   harnessName?: string
   category?: IndustryCategory
+  /** Business-complexity group (one of three). */
+  complexity?: ComplexityGroup
   heroSub: string
   revenueEngine: string
   keyActivities: string[]
@@ -30,9 +37,15 @@ export const HARNESS_NAMES: Record<string, string> = {
   'defense-tech': 'The Defense RFP & Compliance Harness',
   'agritech': 'The Agri-Traceability & Export Harness',
   'natural-resources-mining': 'The Resource & Permit Diligence Harness',
+  'legal-compliance': 'The Contract & Matter Harness',
+  'recruitment-talent-networks': 'The Candidate & Placement Harness',
+  'energy-utilities': 'The Grid, Lease & Permit Harness',
+  'wealth-management-family-offices': 'The Portfolio & Tax-Packet Harness',
+  'mortgage-lenders-title-companies': 'The Loan File & Closing Harness',
+  'clinical-research-organizations': 'The eTMF & Trial Compliance Harness',
 }
 
-export const REGULATED_SLUGS = new Set(['biotech-healthcare', 'manufacturing', 'automotive-supply-chain', 'defense-tech', 'agritech', 'natural-resources-mining'])
+export const REGULATED_SLUGS = new Set(['biotech-healthcare', 'manufacturing', 'automotive-supply-chain', 'defense-tech', 'agritech', 'natural-resources-mining', 'legal-compliance', 'energy-utilities', 'clinical-research-organizations'])
 
 export function harnessNameFor(slug: string): string {
   return HARNESS_NAMES[slug] ?? 'The Document Harness'
@@ -42,7 +55,38 @@ export function categoryFor(slug: string): IndustryCategory {
   return REGULATED_SLUGS.has(slug) ? 'regulated' : 'standard'
 }
 
-export function deploymentPricingFor(slug: string): { tier: string; price: string; body: string } {
+const COMPLEXITY: Record<string, ComplexityGroup> = {
+  // simple
+  'consulting-advisory': 'simple',
+  'digital-creative-agencies': 'simple',
+  'b2b-sales-revops': 'simple',
+  'recruitment-talent-networks': 'simple',
+  'construction-real-estate': 'simple',
+  'mortgage-lenders-title-companies': 'simple',
+  'commercial-insurance': 'simple',
+  // moderate
+  'accounting-tax-audit': 'moderate',
+  'pe-vc-deal-teams': 'moderate',
+  'ma-corporate-dev': 'moderate',
+  'logistics-freight': 'moderate',
+  'legal-compliance': 'moderate',
+  'wealth-management-family-offices': 'moderate',
+  'agritech': 'moderate',
+  // complex (regulated, multi-document, Private VPC, high-stakes)
+  'biotech-healthcare': 'complex',
+  'manufacturing': 'complex',
+  'automotive-supply-chain': 'complex',
+  'defense-tech': 'complex',
+  'natural-resources-mining': 'complex',
+  'energy-utilities': 'complex',
+  'clinical-research-organizations': 'complex',
+}
+
+export function complexityFor(slug: string): ComplexityGroup {
+  return COMPLEXITY[slug] ?? 'moderate'
+}
+
+export function fallbackDeploymentPricingFor(slug: string): { tier: string; price: string; body: string } {
   if (REGULATED_SLUGS.has(slug)) {
     return {
       tier: 'Regulated / Enterprise Private VPC',

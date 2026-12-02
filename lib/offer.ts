@@ -68,7 +68,7 @@ export const ADP_PRICING = {
     {
       name: 'ADP Production Harness',
       badge: 'MOST POPULAR · 14-DAY DELIVERY',
-      bestFor: 'Accounting, Tax & Audit firms, PE/VC deal teams, Commercial Insurance brokers, Logistics forwarders, B2B RevOps, and Construction/CRE firms drowning in inbox chasing and PDF copy-pasting.',
+      bestFor: 'Accounting, Tax & Audit firms, PE/VC deal teams, Commercial Insurance brokers, Logistics forwarders, B2B RevOps, Construction/CRE firms, Legal & Compliance Operations, Recruitment & Talent Networks, Wealth Management & Family Offices, and Mortgage Lenders & Title Companies drowning in inbox chasing and PDF copy-pasting.',
       upfront: 'Starting at $10,000 one-time',
       monthly: 'Optional $1,000/month maintenance, API monitoring & Company Brain updates',
       foundingCohort: 'Founding Cohort Rate: $5,000 one-time (Limited spots for public case studies)',
@@ -87,7 +87,7 @@ export const ADP_PRICING = {
     {
       name: 'Enterprise & Private VPC Harness',
       badge: 'REGULATED & MULTI-WORKFLOW',
-      bestFor: 'Biotech & Healthcare, Defense Tech & Contractors, Manufacturing, Automotive supply chains, Agritech exporters, Natural Resources & Mining, and multi-fund M&A teams requiring Private VPC security.',
+      bestFor: 'Biotech & Healthcare, Defense Tech & Contractors, Manufacturing, Automotive supply chains, Agritech exporters, Natural Resources & Mining, Energy & Utilities, Clinical Research Organizations (CROs) & Pharma, and multi-fund M&A teams requiring Private VPC security.',
       upfront: '$20,000 to $50,000',
       monthly: 'Custom SLA & forward-deployed engineering retainer',
       popular: false,

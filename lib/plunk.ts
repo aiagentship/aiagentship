@@ -68,6 +68,8 @@ export function sendPlunkEmail(input: {
   replyTo?: string
   /** Sender address. Defaults to PLUNK_FROM_EMAIL (+ PLUNK_FROM_NAME) env vars. Required by Plunk. */
   from?: string | { name?: string; email: string }
+  /** Custom headers to pass through to the sent message (e.g. List-Unsubscribe). */
+  headers?: Record<string, string>
 }): Promise<PlunkResult> {
   const envFrom = process.env.PLUNK_FROM_EMAIL
   const envName = process.env.PLUNK_FROM_NAME
@@ -80,5 +82,27 @@ export function sendPlunkEmail(input: {
     body: input.body,
     ...(from ? { from } : {}),
     ...(input.replyTo ? { replyTo: input.replyTo } : {}),
+    ...(input.headers ? { headers: input.headers } : {}),
   })
+}
+
+/**
+ * Unsubscribe a contact in Plunk (POST /v1/contacts/unsubscribe).
+ * Works with either secret or public key. Best effort: never throws.
+ */
+export async function unsubscribePlunkContact(email: string): Promise<PlunkResult> {
+  const key = process.env.PLUNK_SECRET_KEY || process.env.PLUNK_PUBLIC_KEY
+  if (!key) return { ok: false, error: 'plunk_key_missing' }
+  try {
+    const response = await fetch(`${PLUNK_API}/v1/contacts/unsubscribe`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    })
+    if (!response.ok) return { ok: false, error: `http_${response.status}` }
+    return { ok: true }
+  } catch {
+    return { ok: false, error: 'network_error' }
+  }
 }

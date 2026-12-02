@@ -7,7 +7,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Who We Serve | ${BRAND.name}`,
-  'Dedicated agentic document processing workflows for 10 industries: venture capital, private equity, M&A, accounting, consulting, B2B sales, agencies, insurance, logistics, and construction.',
+  `Dedicated agentic document processing workflows for ${INDUSTRIES.length} industries.`,
   '/industries',
 )
 

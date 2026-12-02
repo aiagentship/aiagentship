@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { pushLeadToAttio } from '@/lib/attio'
+import { INDUSTRIES } from '@/lib/industries'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +16,10 @@ export async function POST(request: NextRequest) {
   const monthlyPages = String(body.monthly_pages ?? '').trim().slice(0, 60)
   const currentStack = Array.isArray(body.current_stack) ? body.current_stack.map((x) => String(x).slice(0, 60)).slice(0, 12) : []
   const bottleneck = String(body.biggest_bottleneck ?? '').trim().slice(0, 120)
+  const documentTypes = Array.isArray(body.document_types) ? body.document_types.map((x) => String(x).slice(0, 60)).slice(0, 12) : []
+  const avgPagesPerDoc = String(body.avg_pages_per_doc ?? '').trim().slice(0, 40)
+  const teamSizeReviewing = String(body.team_size_reviewing ?? '').trim().slice(0, 40)
+  const deploymentMode = String(body.deployment_mode ?? '').trim().slice(0, 80)
   const workEmail = String(body.work_email ?? '').trim().slice(0, 320)
   const samplePdfUrl = String(body.sample_pdf_url ?? '').trim().slice(0, 500)
   const samplePdfName = String(body.sample_pdf_name ?? '').trim().slice(0, 200)
@@ -35,6 +40,10 @@ export async function POST(request: NextRequest) {
     monthly_pages: monthlyPages,
     current_stack: currentStack,
     biggest_bottleneck: bottleneck,
+    document_types: documentTypes,
+    avg_pages_per_doc: avgPagesPerDoc || null,
+    team_size_reviewing: teamSizeReviewing || null,
+    deployment_mode: deploymentMode || null,
     work_email: workEmail,
     sample_pdf_url: samplePdfUrl || null,
     sample_pdf_name: samplePdfName || null,
@@ -77,24 +86,40 @@ export async function POST(request: NextRequest) {
   // Send confirmation email.
   const from = process.env.PLUNK_FROM_EMAIL
   const name = process.env.PLUNK_FROM_NAME
+  const safeDomain = (domain || websiteUrl).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const verticalLabel = INDUSTRIES.find((v) => v.slug === vertical)?.name ?? vertical
+  const unsubUrl = `https://www.aiagentship.com/unsubscribe?email=${encodeURIComponent(workEmail)}`
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#18181b;">
-    <h1 style="font-size:22px;margin:0 0 8px 0;">Your custom document pipeline blueprint is in progress.</h1>
+    <h1 style="font-size:22px;margin:0 0 8px 0;">We’re building your custom ADP Architecture &amp; Cost Breakdown (${safeDomain})</h1>
     <p style="font-size:15px;color:#3f3f46;line-height:1.6;margin:0 0 16px 0;">
-      Thanks for running the ADP Workflow Blueprint audit on <strong>${websiteUrl}</strong>. Our harness is now mapping
-      your document bottleneck, calculating your monthly compute running cost, and routing your fixed-price PDF quote
-      through human review before delivery to <strong>${workEmail}</strong>.
+      Thanks for submitting the ADP Workflow Blueprint request. We’ve received your inputs. Our agent harness is now
+      reading your public pages, calculating your itemized Cloud Infrastructure and AI Model Compute costs, and compiling
+      your PDF blueprint. It will arrive within 2 to 3 minutes.
     </p>
-    <p style="font-size:13.5px;color:#525b5b;line-height:1.6;margin:0;">
-      Want to skip the wait? Book a 15-min scoping call at
-      <a href="https://calendly.com/chat-aiagentship/30min">calendly.com/chat-aiagentship/30min</a>.
+    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:16px 0;width:100%;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
+      <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;"><strong>Vertical:</strong> ${verticalLabel}</td></tr>
+      <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Monthly volume:</strong> ${monthlyPages}</td></tr>
+      <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Deployment mode:</strong> ${deploymentMode || 'Not specified'}</td></tr>
+      <tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Selected stack:</strong> ${currentStack.join(', ') || 'Not specified'}</td></tr>
+      ${documentTypes.length ? `<tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Document types:</strong> ${documentTypes.join(', ')}</td></tr>` : ''}
+    </table>
+    <p style="font-size:13.5px;color:#525b5b;line-height:1.6;margin:16px 0;">
+      <a href="https://calendly.com/chat-aiagentship/30min" style="display:inline-block;background:#18181b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;">Book a 15-min scoping call →</a>
+    </p>
+    <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
+    <p style="font-size:12px;color:#71717a;line-height:1.5;margin:0;">
+      <strong>AI Agentship · Document-to-Decision Infrastructure</strong><br/>
+      www.aiagentship.com | chat@aiagentship.com<br/>
+      <a href="${unsubUrl}" style="color:#71717a;">Unsubscribe</a>
     </p>
   </div>`
   try {
     await sendPlunkEmail({
       to: workEmail,
-      subject: `Your ADP workflow blueprint & infrastructure quote: ${websiteUrl}`,
+      subject: `We’re building your custom ADP Architecture & Cost Breakdown (${safeDomain})`,
       body: html,
       ...(from ? { from: name ? { name, email: from } : from } : {}),
+      headers: { 'List-Unsubscribe': `<${unsubUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
     })
   } catch { /* best effort */ }
 

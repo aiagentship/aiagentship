@@ -57,6 +57,12 @@ export function Footer() {
           { label: 'Defense Tech & Contractors', href: '/who-we-serve/defense-tech' },
           { label: 'Agritech & Food Export', href: '/who-we-serve/agritech' },
           { label: 'Natural Resources & Mining', href: '/who-we-serve/natural-resources-mining' },
+          { label: 'Legal & Compliance Operations', href: '/who-we-serve/legal-compliance' },
+          { label: 'Recruitment Agencies & Talent Networks', href: '/who-we-serve/recruitment-talent-networks' },
+          { label: 'Energy & Utilities', href: '/who-we-serve/energy-utilities' },
+          { label: 'Wealth Management & Family Offices', href: '/who-we-serve/wealth-management-family-offices' },
+          { label: 'Mortgage Lenders & Title Companies', href: '/who-we-serve/mortgage-lenders-title-companies' },
+          { label: 'Clinical Research Organizations (CROs) & Pharma', href: '/who-we-serve/clinical-research-organizations' },
         ].map((item) => (
           <Link key={item.href} href={item.href} className="text-sm font-medium hover:underline" style={{ color: '#0F3D3E' }}>
             {item.label}

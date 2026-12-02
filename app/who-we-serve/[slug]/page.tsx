@@ -43,7 +43,7 @@ export default async function WhoWeServePage({ params }: Props) {
         <span className="glass-chip glass-chip--accent">{v.name} · Machine-speed document workflows</span>
         <h1 className="mt-4">Route Your {v.name} From Humans to Harness.</h1>
         <p className="mt-3 max-w-3xl text-lg" style={{ color: 'var(--accent-ink)' }}>
-          {harnessNameFor(v.slug)}. {v.heroSub}
+          {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
         </p>
       </header>
 
@@ -103,9 +103,9 @@ export default async function WhoWeServePage({ params }: Props) {
         <div className="mt-6 glass-panel glass-strong p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <span className="glass-chip glass-chip--accent">{deploymentPricingFor(v.slug).tier}</span>
-              <h3 className="mt-3 text-xl font-semibold">{deploymentPricingFor(v.slug).price}</h3>
-              <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground">{deploymentPricingFor(v.slug).body}</p>
+              <span className="glass-chip glass-chip--accent">{(v.deploymentPricing ?? deploymentPricingFor(v.slug)).tier}</span>
+              <h3 className="mt-3 text-xl font-semibold">{(v.deploymentPricing ?? deploymentPricingFor(v.slug)).price}</h3>
+              <p className="mt-2 max-w-2xl text-[14.5px] leading-relaxed text-muted-foreground">{(v.deploymentPricing ?? deploymentPricingFor(v.slug)).body}</p>
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">

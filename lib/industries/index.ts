@@ -1,5 +1,7 @@
 import type { IndustryVertical } from "./types.ts"
-export { harnessNameFor, deploymentPricingFor, categoryFor, HARNESS_NAMES, REGULATED_SLUGS } from "./types.ts"
+import { fallbackDeploymentPricingFor } from "./types.ts"
+export { harnessNameFor, categoryFor, HARNESS_NAMES, REGULATED_SLUGS, fallbackDeploymentPricingFor, complexityFor, COMPLEXITY_GROUPS } from "./types.ts"
+export type { IndustryCategory, ComplexityGroup } from "./types.ts"
 
 export const INDUSTRIES: IndustryVertical[] = [
   {
@@ -677,8 +679,283 @@ export const INDUSTRIES: IndustryVertical[] = [
       },
     ],
   },
+  {
+    slug: "legal-compliance",
+    name: "Legal & Compliance Operations",
+    harnessName: "The Contract & Matter Harness",
+    category: "regulated",
+    heroSub:
+      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in 14 days, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof. Drafted by agents. Validated by rules. Approved by you.",
+    revenueEngine: "Billable hours and fixed-fee matter engagements where realization rates and malpractice protection depend on fast contract turnaround and zero missed obligations.",
+    keyActivities: [
+      "Chasing clients and counterparties over email for signed agreements, corporate formation docs, KYC/AML records, missing exhibits.",
+      "Cross-checking redlined MSAs, NDAs, vendor agreements against firm playbooks for non-standard liability caps, indemnification, termination clauses.",
+      "Extracting key dates, renewal windows, obligations from legacy contracts into structured Excel/DMS matter trackers.",
+    ],
+    workflow: {
+      input: "Redlined MSAs, NDAs, KYC/AML records, corporate formation docs, leases, matter intake",
+      extraction: "Multi-model vision extraction of clauses, dates, parties, obligations",
+      validation: "Audit MSAs vs hidden amendments, flag deviations from fallback clauses, verify KYC/AML",
+      output: "Verified Contract Variance & Obligation Matrix (.xlsx/Google Sheets/DMS) with clickable bounding-box citations",
+    },
+    discrepancies: [
+      "Hidden amendments vs liability caps.",
+      "Non-standard indemnification/termination vs playbook.",
+      "KYC/AML missing pages or expired.",
+      "Key dates vs across exhibits.",
+    ],
+    deploymentPricing: {
+      tier: 'Standard ADP Production Harness',
+      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
+      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+    },
+    faqs: [
+      {
+        q: "How is our data protected?",
+        a: "Documents are processed under a zero-data-retention (ZDR) policy; raw files are never stored or used for training. Extracted fields are encrypted at rest and in transit, with regulated deployments available in a private environment.",
+      },
+      {
+        q: "Can we deploy in our own VPC?",
+        a: "Yes. Private VPC deployment keeps all processing inside your network boundary, with no data leaving your environment and zero external data movement.",
+      },
+      {
+        q: "Which tools does it integrate with?",
+        a: "It connects to your DMS (iManage, NetDocuments, SharePoint, Google Drive) and Slack, and exports the Verified Contract Variance & Obligation Matrix as .xlsx/Google Sheets with DMS sync and clickable page-level citations.",
+      },
+    ],
+  },
+  {
+    slug: "recruitment-talent-networks",
+    name: "Recruitment Agencies & Talent Networks",
+    harnessName: "The Candidate & Placement Harness",
+    category: "standard",
+    heroSub:
+      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in 14 days, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically. Drafted by agents. Validated by rules. Approved by you.",
+    revenueEngine: "Placement fees and contractor markups where speed-to-submit wins exclusive requisitions and rapid credential verification prevents delayed start dates.",
+    keyActivities: [
+      "Manually re-keying unstructured PDF resumes, portfolios, work histories into ATS/CRM and standardized templates.",
+      "Chasing candidates for right-to-work IDs, background checks, tax forms, certifications.",
+      "Cross-checking credentials and rate cards against client MSAs and requisitions.",
+    ],
+    workflow: {
+      input: "PDF resumes, portfolios, work histories, right-to-work certs, tax forms, MSAs",
+      extraction: "Parse messy CVs",
+      validation: "Validate certs and expiration, flag gaps vs requirements, verify onboarding",
+      output: "Standardized Client Submission Dossier and Verified ATS/Spreadsheet Placement Tracker with Slack approval gates",
+    },
+    discrepancies: [
+      "Expired or missing certs.",
+      "Claims vs verified credentials.",
+      "Rate cards vs MSA.",
+      "Right-to-work or tax incomplete.",
+    ],
+    deploymentPricing: {
+      tier: 'Standard ADP Production Harness',
+      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
+      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+    },
+    faqs: [
+      {
+        q: "How is our data protected?",
+        a: "Documents are processed under a zero-data-retention (ZDR) policy; raw files are never stored or used for training. Extracted fields are encrypted at rest and in transit.",
+      },
+      {
+        q: "Can we deploy in our own VPC?",
+        a: "Yes. Private VPC deployment keeps all processing inside your network boundary, with no data leaving your environment.",
+      },
+      {
+        q: "Which tools does it integrate with?",
+        a: "It connects to your ATS (Greenhouse, Lever, Workable, Bullhorn), Google Drive, and Slack, and exports Standardized Client Submission Dossiers plus a verified placement tracker as .xlsx/Google Sheets with approval gates.",
+      },
+    ],
+  },
+  {
+    slug: "energy-utilities",
+    name: "Energy & Utilities",
+    harnessName: "The Grid, Lease & Permit Harness",
+    category: "regulated",
+    heroSub:
+      "We deploy a Private VPC document harness inside your engineering and legal stack, reconciling Power Purchase Agreements, interconnection studies, land leases, and environmental permits with audit-ready proof. Drafted by agents. Validated by rules. Approved by you.",
+    revenueEngine: "Project development milestones, power generation yields, infrastructure asset operations where permitting delays or contract mismatches cost millions in carrying costs.",
+    keyActivities: [
+      "Extracting acreage, royalty terms, surface rights, renewal dates from scanned land leases and title abstracts.",
+      "Cross-checking interconnection studies, equipment spec sheets, EPC invoices against budgets and regulatory filings.",
+      "Auditing environmental impact reports, safety logs, NERC compliance submissions.",
+    ],
+    workflow: {
+      input: "PPAs, interconnection studies, land leases, title abstracts, EPC contracts, environmental permits, safety logs",
+      extraction: "Acreage, royalties, terms, dates, specs",
+      validation: "Reconcile lease payments vs title, flag out-of-spec readings, cross-check EPC change orders vs caps in Private VPC",
+      output: "Verified Land Lease, Permit & Compliance Audit Workbook (.xlsx/ERP sync) with page-level bounding-box citations",
+    },
+    discrepancies: [
+      "Lease payments vs title.",
+      "Out-of-spec environmental or safety.",
+      "EPC change orders vs caps.",
+      "Permit renewal vs compliance.",
+    ],
+    deploymentPricing: {
+      tier: 'Standard ADP Production Harness',
+      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
+      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+    },
+    faqs: [
+      {
+        q: "How is our data protected?",
+        a: "Documents are processed under a zero-data-retention (ZDR) policy; raw files are never stored or used for training. Extracted fields are encrypted at rest and in transit, with regulated deployments available in a private environment.",
+      },
+      {
+        q: "Can we deploy in our own VPC?",
+        a: "Yes. Private VPC deployment keeps all processing inside your network boundary, with no data leaving your environment and zero external data movement.",
+      },
+      {
+        q: "Which tools does it integrate with?",
+        a: "It connects to engineering and legal stacks, ERP sync, and document repositories in Private VPC, and exports the Verified Land Lease, Permit & Compliance Audit Workbook (.xlsx/ERP sync) with page-level citations.",
+      },
+    ],
+  },
+  {
+    slug: "wealth-management-family-offices",
+    name: "Wealth Management & Family Offices",
+    harnessName: "The Portfolio & Tax-Packet Harness",
+    category: "standard",
+    heroSub:
+      "We install an owned AI portfolio and tax-packet harness inside your Private VPC in 14 days, reconciling K-1s, capital calls, custodian statements, trust deeds, and alternative investment subscriptions with bounding-box proof. Drafted by agents. Validated by rules. Approved by you.",
+    revenueEngine: "Multi-family offices and RIAs manage HNW client assets on AUM fees, processing hundreds of quarterly K-1s, capital call notices, custodian statements, trust deeds, and alternative investment subscriptions.",
+    keyActivities: [
+      "Chasing late K-1s across fund portals.",
+      "Manually keying capital call schedules.",
+      "Cross-checking wire instructions against trust agreements.",
+      "Reconciling custodian statements across custodians.",
+    ],
+    workflow: {
+      input: "Quarterly K-1s, capital calls, custodian statements, trust deeds, alternative subscriptions, wire instructions",
+      extraction: "Figures, dates, capital calls, wire details",
+      validation: "Reconcile capital calls vs trackers, verify wire vs trust, flag late K-1s",
+      output: "Verified Portfolio & Tax-Packet Workbook (.xlsx) with bounding-box proof",
+    },
+    discrepancies: [
+      "Wire vs trust agreements.",
+      "Capital calls vs trackers.",
+      "Late K-1s.",
+      "Custodian reconciliation breaks.",
+    ],
+    deploymentPricing: {
+      tier: 'Standard ADP Production Harness',
+      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
+      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+    },
+    faqs: [
+      {
+        q: "How is our data protected?",
+        a: "Documents are processed under a zero-data-retention (ZDR) policy; raw files are never stored or used for training. Extracted fields are encrypted at rest and in transit.",
+      },
+      {
+        q: "Can we deploy in our own VPC?",
+        a: "Yes. Private VPC deployment keeps all processing inside your network boundary, with no data leaving your environment.",
+      },
+      {
+        q: "Which tools does it integrate with?",
+        a: "It connects to fund portals, custodian platforms, trust document repositories, and your Private VPC, and exports the Verified Portfolio & Tax-Packet Workbook (.xlsx) with bounding-box proof.",
+      },
+    ],
+  },
+  {
+    slug: "mortgage-lenders-title-companies",
+    name: "Mortgage Lenders & Title Companies",
+    harnessName: "The Loan File & Closing Harness",
+    category: "standard",
+    heroSub:
+      "We install an owned AI loan-file and closing harness inside your LOS in 14 days, reconciling borrower income, catching missing title endorsements, and clearing closing disclosures with bounding-box proof. Drafted by agents. Validated by rules. Approved by you.",
+    revenueEngine: "Origination teams and title agencies earn per-loan fees and title premiums by underwriting 300+ page loan packets, W-2s, tax returns, bank statements, appraisals, title commitments, closing disclosures.",
+    keyActivities: [
+      "Reconciling borrower income across tax transcripts and paystubs.",
+      "Catching missing title endorsements before closing.",
+      "Manual LOS/CRM data entry.",
+    ],
+    workflow: {
+      input: "300+ page loan packets, W-2s, tax returns, bank statements, appraisals, title commitments, closing disclosures",
+      extraction: "Income, assets, liabilities, title terms",
+      validation: "Reconcile income, catch missing title endorsements, clear closing disclosures",
+      output: "Verified Loan File & Closing Workbook (.xlsx/LOS sync) with bounding-box proof",
+    },
+    discrepancies: [
+      "Income vs transcripts or paystubs.",
+      "Missing title endorsements.",
+      "Closing disclosure math.",
+      "Appraisal vs loan amount.",
+    ],
+    deploymentPricing: {
+      tier: 'Standard ADP Production Harness',
+      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
+      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+    },
+    faqs: [
+      {
+        q: "How is our data protected?",
+        a: "Documents are processed under a zero-data-retention (ZDR) policy; raw files are never stored or used for training. Extracted fields are encrypted at rest and in transit.",
+      },
+      {
+        q: "Can we deploy in our own VPC?",
+        a: "Yes. Private VPC deployment keeps all processing inside your network boundary, with no data leaving your environment.",
+      },
+      {
+        q: "Which tools does it integrate with?",
+        a: "It connects to your LOS, DMS, CRM, Google Drive, and Slack, and exports the Verified Loan File & Closing Workbook (.xlsx/LOS sync) with bounding-box proof.",
+      },
+    ],
+  },
+  {
+    slug: "clinical-research-organizations",
+    name: "Clinical Research Organizations (CROs) & Pharma",
+    harnessName: "The eTMF & Trial Compliance Harness",
+    category: "regulated",
+    heroSub:
+      "We deploy a Private VPC eTMF harness inside your trial stack in 14 days, auditing site regulatory binders, tracking credential expirations, and preparing audit-ready eTMF submissions with bounding-box proof. Drafted by agents. Validated by rules. Approved by you.",
+    revenueEngine: "CROs and sponsors run multi-site clinical trials under milestone contracts, managing Investigator Site Files, IRB approvals, protocol deviations, informed consent forms, FDA 1572 packets.",
+    keyActivities: [
+      "Auditing incomplete site regulatory binders.",
+      "Tracking expiration dates across investigator credentials.",
+      "Preparing audit-ready eTMF submissions.",
+    ],
+    workflow: {
+      input: "Investigator Site Files, IRB approvals, protocol deviations, informed consent, FDA 1572, investigator credentials",
+      extraction: "Dates, signatures, approvals, deviations",
+      validation: "Audit binders, track credential expirations, prepare audit-ready eTMF",
+      output: "Audit-Ready eTMF & Trial Compliance Workbook (.xlsx) with bounding-box proof",
+    },
+    discrepancies: [
+      "Incomplete site regulatory binders and FDA 1572 gaps.",
+      "Expired investigator credentials.",
+      "Protocol deviations.",
+      "Missing informed consent forms.",
+    ],
+    deploymentPricing: {
+      tier: 'Standard ADP Production Harness',
+      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
+      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+    },
+    faqs: [
+      {
+        q: "How is our data protected?",
+        a: "Documents are processed under a zero-data-retention (ZDR) policy; raw files are never stored or used for training. Extracted fields are encrypted at rest and in transit, with regulated deployments available in a private environment.",
+      },
+      {
+        q: "Can we deploy in our own VPC?",
+        a: "Yes. Private VPC deployment keeps all processing inside your network boundary, with no data leaving your environment and zero external data movement.",
+      },
+      {
+        q: "Which tools does it integrate with?",
+        a: "It connects to eTMF systems, document repositories, and your Private VPC trial stack, and exports the Audit-Ready eTMF & Trial Compliance Workbook (.xlsx) with bounding-box proof.",
+      },
+    ],
+  },
 ]
 
 export function getIndustry(slug: string): IndustryVertical | undefined {
   return INDUSTRIES.find((i) => i.slug === slug)
+}
+
+export function deploymentPricingFor(slug: string): { tier: string; price: string; body: string } {
+  return getIndustry(slug)?.deploymentPricing ?? fallbackDeploymentPricingFor(slug)
 }
