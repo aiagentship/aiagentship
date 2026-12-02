@@ -139,7 +139,7 @@ export default async function WhoWeServePage({ params }: Props) {
         <div className="glass-panel glass-strong p-8 text-center md:p-12">
           <h2 className="mx-auto max-w-2xl">Want this pipeline running on your real files?</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
-            Send us 1 sample batch and get a verified deliverable in 48 hours. Or book a call to scope the full build.
+            Send us 1 sample batch and get a verified deliverable in 14 days. Or book a call to scope the full build.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link href="/document-audit" className="glass-button glass-button--primary">Run Free Document Workflow Audit</Link>
