@@ -372,7 +372,7 @@ function fallbackCore(
       'Your services, scope and pricing as they really are today.',
       'One written process for each workflow you want an agent to take on.',
     ],
-    next_step: 'Book a call and we will walk through building this as an AI-Native Org Build.',
+    next_step: 'Book 15-minute scoping call and we will walk through building this as an AI-Native Org Build.',
     automation_recipes: [
       {
         name: 'Proposal draft from brief',

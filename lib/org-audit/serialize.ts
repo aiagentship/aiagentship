@@ -69,7 +69,7 @@ export async function resultPayload(id: string): Promise<ResultPayload | null> {
     automationRecipes: (blueprint as any).automationRecipes ?? [],
     upgrade: {
       kitUrl: process.env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit/',
-      bookingUrl: process.env.BOOKING_URL?.trim() || 'https://calendly.com/chat-aiagentship/30min',
+      bookingUrl: process.env.BOOKING_URL?.trim() || 'https://cal.com/rajivbhusalapp/scopingcall',
       orgBuildUrl: process.env.ORG_BUILD_URL?.trim() || 'https://whop.com/ai-agentship-com/ai-native-org-build/',
     },
   }

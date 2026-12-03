@@ -27,7 +27,7 @@ export function JotformAgent() {
       <h3 className="text-lg font-semibold">Talk to our AI agent</h3>
       <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
         Ask anything about AI Agentship, agent-ready websites, or your own site. The agent answers from our approved
-        knowledge base and can hand off to a human or book a call for you.
+        knowledge base and can hand off to a human or book 15-minute scoping call for you.
       </p>
       <div className="mt-4 flex justify-center">
         <iframe

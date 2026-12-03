@@ -330,7 +330,7 @@ Not found. Needs input from the company. What additional internal processes or d
 
 Let’s schedule a brief call to review this plan and discuss the next steps for building your agent workforce.
 
-[Book a call](https://calendly.com/chat-aiagentship/30min?org_audit_run=887181d9642c2b7941afc9)
+[Book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall?org_audit_run=887181d9642c2b7941afc9)
 
 ---
 

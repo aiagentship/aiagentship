@@ -411,13 +411,13 @@ export function AuditResults({ report }: { report: AuditReport }) {
             <div className="glass-panel p-8">
               <h2 className="!text-2xl">Talk through your results</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                Bring your score to a free 30-minute call. We review the fix list together, tell you what
+                Bring your score to a free 15-minute scoping call. We review the fix list together, tell you what
                 is worth doing in-house, and scope the rest, with pricing in writing.
               </p>
               <a href={CTAS.booking.url} className="glass-button mt-6 w-full">
                 {CTAS.booking.label}
               </a>
-              <p className="mt-4 text-[12px] text-text-dim">No obligation. 30 minutes.</p>
+              <p className="mt-4 text-[12px] text-text-dim">No obligation. 15-minute scoping call.</p>
             </div>
           </section>
 

@@ -179,7 +179,7 @@ export function blueprintToMarkdown(blueprint: Blueprint, options: { emailConfir
   lines.push(heading(2, 'Next step'))
   lines.push(blueprint.nextStep.text)
   lines.push('')
-  lines.push(`[Book a call](${blueprint.nextStep.bookingUrl})`)
+  lines.push(`[Book 15-minute scoping call](${blueprint.nextStep.bookingUrl})`)
   lines.push('')
   lines.push('---')
   lines.push('')

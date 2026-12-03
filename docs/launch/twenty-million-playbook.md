@@ -44,7 +44,7 @@ control. This honesty is the trust wedge that earns the high-ticket work.
 - Every paid build ships the agent-readiness pack (llms.txt, AI-crawler allowances, schema,
   citable facts, markdown layer). It is the differentiator, not an upsell.
 - WebMCP stays an optional add-on ("early-adopter enhancement"), never the headline.
-- Premium tiers (2-4) CTA = Calendly booking (`https://calendly.com/chat-aiagentship/30min`).
+- Premium tiers (2-4) CTA = 15-minute scoping call booking (`https://cal.com/rajivbhusalapp/scopingcall`).
 - Audit CTA = `/audit`. Framework CTA = self-serve checkout.
 
 ---
@@ -58,11 +58,11 @@ Visitor runs free audit (/audit)
   → gate: name + email + website → POST /api/lead (source=audit)
        → Plunk: upsert contact, fire `audit_report_unlocked` event
        → Plunk /v1/send: full HTML report (score, category table, top 5 fixes,
-         personalized tips, Calendly button)  [requires PLUNK_SECRET_KEY]
+         personalized tips, scoping-call button)  [requires PLUNK_SECRET_KEY]
        → LEAD_WEBHOOK_URL forward (operator-owned CRM, later)
   → unlock: sessionStorage `audit-unlocked:<domain>` OR `?unlocked=1` (email link)
   → full report: all checks + fixes + "Want this fixed" / "Talk through your results" panels
-  → CTA: Calendly booking (primary) + "See what a build includes" (secondary)
+  → CTA: 15-minute scoping call booking (primary) + "See what a build includes" (secondary)
 ```
 
 **Email (useplunk.com):** `/v1/track` works with the public key (`pk_...`); `/v1/send` requires
@@ -98,7 +98,7 @@ code fixes, and personalized tips gated behind name + email. This is the lead-ca
 
 **Flywheel**
 1. Audit tool output is citable evidence → "State of Agent-Readiness" quarterly benchmark report.
-2. Every shareable report (`/audit/<domain>`) carries the Calendly/audit CTA → inbound.
+2. Every shareable report (`/audit/<domain>`) carries the scoping-call/audit CTA → inbound.
 3. Vertical landing pages over time: "…for developer-tool companies", "…for AI startups",
    "…for professional services", claim-dense, sector-specific FAQs.
 4. Guides target category terms: "AI-native website", "agent-ready website", "Agentic Funnel",
@@ -159,7 +159,7 @@ AI consultancies white-labeling the audit), 10% template funnel (Framework buyer
 2. **Days 30-60:** first benchmark mini-report ("How AI-ready are 50 B2B sites?"), open
    Framework sales, 2 partner conversations, first vertical landing page.
 3. **Days 60-90:** first retainer conversion, A/B test headlines per `launch-assets.md`,
-   Calendly-first CTAs live everywhere, Plunk sequences (nurture + re-engagement) running.
+   Scoping-call-first CTAs live everywhere, Plunk sequences (nurture + re-engagement) running.
 
 ## 8. Open blockers
 
@@ -171,5 +171,5 @@ AI consultancies white-labeling the audit), 10% template funnel (Framework buyer
 
 ---
 
-*Updated to reflect the post-rebuild offer ladder, audit gating, Calendly CTAs, and 14-article
+*Updated to reflect the post-rebuild offer ladder, audit gating, scoping-call CTAs, and 14-article
 guides engine. Keep this document in sync with `lib/offer.ts`, it is the pricing source of truth.*

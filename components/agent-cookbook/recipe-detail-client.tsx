@@ -106,7 +106,7 @@ export function RecipeDetailClient({ recipe }: { recipe: CookbookRecipe }) {
           <h2 className="!text-2xl">Want this built for real?</h2>
           <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
             This recipe shows the shape of the work. Turning it into a running system with your data, your tools and
-            review gates is what we build. If this bottleneck is one you live with, book a call and we will scope it.
+            review gates is what we build. If this bottleneck is one you live with, book 15-minute scoping call and we will scope it.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">

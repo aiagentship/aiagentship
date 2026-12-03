@@ -59,7 +59,7 @@ export function ServicePricing() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
-              Book a call
+              Book 15-minute scoping call
             </Link>
             <Link href="/ai-native-org-audit" className="glass-button">
               Get my AI-Native Org Audit

@@ -87,7 +87,7 @@ export const ADP_PRICING = {
         'Verified output synced directly to Excel (.xlsx), Google Sheets, CRM, or ERP',
         '14-Day Delivery Guarantee: Live in 14 days or we keep working free until it runs',
       ],
-      cta: 'Run Free Document Workflow Audit',
+      cta: '60s document workflow audit',
     },
     {
       name: 'Enterprise & Private VPC Harness',
@@ -175,18 +175,18 @@ export const THREE_AUDIENCES = [
   },
 ] as const
 
-// The one booking link used by every "Book a call" button on the site.
-export const BOOKING_URL = 'https://calendly.com/chat-aiagentship/30min'
+// The one booking link used by every 15-minute scoping-call button on the site.
+export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
   // Agent Workforce Kit (paid, $350).
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
-  primary: { label: 'Run Document Workflow Audit', url: '/document-audit' },
+  primary: { label: '60s document workflow audit', url: '/document-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
   agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
-  booking: { label: 'Book a call', url: BOOKING_URL },
+  booking: { label: 'Book 15-minute scoping call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
 
@@ -794,9 +794,9 @@ export const ABOUT = {
 
 // CONTACT
 export const CONTACT = {
-  h2: 'Book a call, or start with the audit.',
+  h2: 'Book 15-minute scoping call, or start with the audit.',
   body:
-    'Book a free 30-minute call to scope the AI-Native Org Build, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
+    'Book 15-minute scoping call to scope the AI-Native Org Build, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -974,7 +974,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a call at https://calendly.com/chat-aiagentship/30min to scope any engagement.',
+      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -1046,7 +1046,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a call at https://calendly.com/chat-aiagentship/30min to scope the AI-Native Org Build, or use the contact page.',
+      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope the AI-Native Org Build, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },
@@ -1075,11 +1075,11 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'book-call',
-    question: 'How do I book a call?',
+    question: 'How do I book 15-minute scoping call?',
     answer:
-      'Book a free 30-minute call at https://calendly.com/chat-aiagentship/30min. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
+      'Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
     source: '/contact.md',
-    keywords: ['book', 'call', 'strategy', 'meeting', 'calendly', 'calendar', 'schedule', 'talk', 'consultation'],
+    keywords: ['book', 'call', 'strategy', 'meeting', 'scoping-call', 'calendar', 'schedule', 'talk', 'consultation'],
   },
   {
     id: 'industries',

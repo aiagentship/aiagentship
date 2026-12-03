@@ -167,7 +167,7 @@ export default async function GuidePage({ params }: Props) {
         <section className="glass-panel glass-strong mt-10 p-8 text-center">
           <h2 className="!text-2xl">Put this guide to work on your site.</h2>
           <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-            Run the free audit for an instant score and prioritized fix list, or book a 30-minute call and we
+            Run the free audit for an instant score and prioritized fix list, or book 15-minute scoping call and we
             scope the work for you.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

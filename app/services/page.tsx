@@ -108,7 +108,7 @@ export default function ServicesPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>See your site first. Then decide.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Run the free audit to see your website the way AI sees it, or skip ahead and book a free 30-minute
+            Run the free audit to see your website the way AI sees it, or skip ahead and book 15-minute scoping call
             call to scope the work.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -127,7 +127,7 @@ export default function ServicesPage() {
           <h2 className="text-center">Talk to our AI agent</h2>
           <p className="mt-3 text-center text-muted-foreground">
             Ask anything about AI Agentship, the free audits, or your own site. The agent answers from our approved
-            knowledge base and can hand off to a human or book a call for you.
+            knowledge base and can hand off to a human or book 15-minute scoping call for you.
           </p>
           <div className="mt-8">
             <JotformAgent />

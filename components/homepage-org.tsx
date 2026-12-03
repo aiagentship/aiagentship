@@ -38,10 +38,10 @@ export function HomepageOrg() {
 
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/document-audit" className="glass-button glass-button--primary">
-                  Run Free Document Workflow Audit
+                  60s document workflow audit
                 </Link>
                 <Link href={CTAS.booking.url} className="glass-button">
-                  Book a 15-Min Scoping Call
+                  Book 15-minute scoping call
                 </Link>
               </div>
 
@@ -487,7 +487,7 @@ export function HomepageOrg() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/document-audit" className="glass-button glass-button--primary">
-                Run Free Document Workflow Audit
+                60s document workflow audit
               </Link>
               <Link href="/pricing" className="glass-button">
                 Explore Engagement Tiers →
@@ -522,7 +522,7 @@ export function HomepageOrg() {
                 internal document bottlenecks, and design the agentic document processing pipeline your team needs.
               </p>
               <Link href="/document-audit" className="glass-button mt-5 w-full sm:w-auto">
-                Run Document Workflow Audit
+                60s document workflow audit
               </Link>
             </div>
           </div>
@@ -636,7 +636,7 @@ export function HomepageOrg() {
                 Request a 48-Hour Full Batch Audit →
               </Link>
               <Link href={CTAS.booking.url} className="glass-button">
-                Book a call
+                Book 15-minute scoping call
               </Link>
             </div>
             <p className="mt-5 text-[12.5px] text-text-dim">
@@ -679,10 +679,10 @@ export function HomepageOrg() {
           <p className="mt-4 text-muted-foreground">Start with a free audit. Or talk to us.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/document-audit" className="glass-button glass-button--primary">
-              Run Document Workflow Audit
+              60s document workflow audit
             </Link>
             <Link href={CTAS.booking.url} className="glass-button">
-              Book a call
+              Book 15-minute scoping call
             </Link>
           </div>
           <p className="mt-6 text-[12.5px] text-text-dim">

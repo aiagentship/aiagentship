@@ -111,7 +111,7 @@ export function buildAuditReportEmail(input: {
                 <a href="${escapeHtml(reportUrl)}" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Open the full report →</a>
               </td>
               <td style="padding-left:10px;">
-                <a href="${escapeHtml(BOOKING_URL)}" style="display:inline-block;padding:12px 20px;font-size:15px;font-weight:600;color:#18181b;text-decoration:none;border:1px solid #d4d4d8;border-radius:10px;">Book a 30-min call</a>
+                <a href="${escapeHtml(BOOKING_URL)}" style="display:inline-block;padding:12px 20px;font-size:15px;font-weight:600;color:#18181b;text-decoration:none;border:1px solid #d4d4d8;border-radius:10px;">Book 15-minute scoping call</a>
               </td>
             </tr></table>
           </td></tr>

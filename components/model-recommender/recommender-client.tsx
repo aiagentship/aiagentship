@@ -318,7 +318,7 @@ export function ModelRecommenderClient() {
           <h2 className="!text-2xl">Want this built for real?</h2>
           <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
             A recommender picks the model. Turning it into a running agent workforce with the right brain, tools and
-            review gates is what we build. If a model fits your use case, book a call and we will scope it.
+            review gates is what we build. If a model fits your use case, book 15-minute scoping call and we will scope it.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/ai-cost-estimator" className="glass-button glass-button--primary">

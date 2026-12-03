@@ -195,7 +195,7 @@ export function AgentSkillClient() {
           <div className="glass-panel p-6 sm:p-8">
             <h2 className="!text-2xl">Want this running as a real agent?</h2>
             <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
-              A skill file is the spec. Turning it into a working agent with the right brain, tools and review gates is what we build. If this skill maps to a real workflow in your firm, book a call and we will scope it.
+              A skill file is the spec. Turning it into a working agent with the right brain, tools and review gates is what we build. If this skill maps to a real workflow in your firm, book 15-minute scoping call and we will scope it.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">

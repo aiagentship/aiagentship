@@ -48,8 +48,8 @@ export async function POST(request: NextRequest) {
       <h2 style="font-size:16px;margin:16px 0 8px 0;">Full audit report</h2>
       <pre style="background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;padding:16px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;">${safeMarkdown || 'No report content available.'}</pre>
       <p style="font-size:13.5px;color:#52525b;line-height:1.6;margin:16px 0 0 0;">
-        Want this pipeline on a real data room? Reply to this email or book a call at
-        <a href="https://calendly.com/chat-aiagentship/30min">calendly.com/chat-aiagentship/30min</a>.
+        Want this pipeline on a real data room? Reply to this email or
+        <a href="https://cal.com/rajivbhusalapp/scopingcall">book 15-minute scoping call</a>.
       </p>
     </div>`
 

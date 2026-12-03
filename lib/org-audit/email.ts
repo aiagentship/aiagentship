@@ -126,7 +126,7 @@ export function buildVisitorEmail(input: VisitorEmailInput): { subject: string; 
 <p><strong>Overall readiness: ${input.overallScore}/100.</strong> That is ${scoreWord(input.overallScore)}.</p>
 <p>Your top workflows to look at first:</p>
 <ul>${workflows}</ul>
-<p>If you would rather have it built for you, <a href="${escapeHtml(input.bookingUrl)}">book a call</a> and we will walk through the AI-Native Org Foundation Build.</p>
+<p>If you would rather have it built for you, <a href="${escapeHtml(input.bookingUrl)}">book 15-minute scoping call</a> and we will walk through the AI-Native Org Foundation Build.</p>
 <p>This audit is guidance based on public information and your answers. It does not guarantee outcomes.</p>
 <p>Want it deleted? Reply to this email and we will remove your run.</p>
 <hr style="border:none;border-top:1px solid #e5e5e5;margin:24px 0" />

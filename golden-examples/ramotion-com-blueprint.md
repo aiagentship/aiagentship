@@ -316,7 +316,7 @@ Not found. Needs input from the company regarding any known gaps in service offe
 
 Let’s schedule a short call to review the draft plan, confirm the needed materials, and decide on the first pilot workflow.
 
-[Book a call](https://calendly.com/chat-aiagentship/30min?org_audit_run=85e0b15f7bb3c5c45c91c4)
+[Book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall?org_audit_run=85e0b15f7bb3c5c45c91c4)
 
 ---
 

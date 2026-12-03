@@ -301,7 +301,7 @@ Not found. Needs input from the company.
 
 Let’s schedule a short call to walk through this blueprint and set the first milestones.
 
-[Book a call](https://calendly.com/chat-aiagentship/30min?org_audit_run=112c0b7dc25030644faa10)
+[Book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall?org_audit_run=112c0b7dc25030644faa10)
 
 ---
 

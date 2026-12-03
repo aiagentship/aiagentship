@@ -521,7 +521,7 @@ test('the team schema enforces size bounds and slug ids', () => {
 /* ------------------------------------------------------------------ */
 
 test('booking link carries the run id', () => {
-  const url = withRunId('https://calendly.com/chat-aiagentship/30min', 'abc123')
+  const url = withRunId('https://cal.com/rajivbhusalapp/scopingcall', 'abc123')
   assert.ok(url.includes('org_audit_run=abc123'))
   // A malformed base URL degrades instead of throwing.
   assert.equal(withRunId('not a url', 'abc123'), 'not a url')

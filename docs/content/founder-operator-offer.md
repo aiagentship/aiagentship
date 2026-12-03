@@ -14,7 +14,7 @@ Keep the existing company brain, approved tools, agent task queues, research, re
 7. Check credentials, build, browser layout, links, keyboard navigation, and motion preferences; publish via GitHub and verify Vercel and the public domain.
 
 ## Commerce finding
-The existing Whop Pro page advertises $155/month and Max $600/month. The new paid offers therefore use enquiry sections and the existing Calendly booking link. Do not link the new prices to those old checkouts. Free pack continues to use the existing Lite resource. New Whop products and their delivery contents require separate commerce configuration before direct checkout can replace enquiry.
+The existing Whop Pro page advertises $155/month and Max $600/month. The new paid offers therefore use enquiry sections and the existing 15-minute scoping call booking link. Do not link the new prices to those old checkouts. Free pack continues to use the existing Lite resource. New Whop products and their delivery contents require separate commerce configuration before direct checkout can replace enquiry.
 
 References reviewed: aioperator.com (team capability and adoption), chiri.ai (company context and implementation), vantelira.com (business-first forward-deployed operation). Use original AI Agentship wording; do not reuse their metrics or customer claims.
 

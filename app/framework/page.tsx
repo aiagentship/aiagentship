@@ -22,7 +22,7 @@ export default function FrameworkPage() {
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{FRAMEWORK.body}</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
-            Book a call
+            Book 15-minute scoping call
           </Link>
         </div>
       </header>

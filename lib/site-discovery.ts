@@ -301,14 +301,14 @@ ${CONTACT_MD_BODY}
 
 - Free AI-Native Org Audit: ${absoluteUrl('/ai-native-org-audit')}
 - Free Agent-Ready Website Audit: ${absoluteUrl('/audit')}
-- Book a call: ${CTAS.booking.url}
+- Book 15-minute scoping call: ${CTAS.booking.url}
 - Contact form: ${absoluteUrl('/contact')}
 
 Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Org Audit to get a plan for your company brain and agent workforce, or the free Agent-Ready Website Audit to see where your site is unclear. Book a call to scope the AI-Native Org Foundation Build.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Org Audit to get a plan for your company brain and agent workforce, or the free Agent-Ready Website Audit to see where your site is unclear. Book 15-minute scoping call to scope the AI-Native Org Foundation Build.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 

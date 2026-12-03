@@ -130,11 +130,11 @@ export default function AdpPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want this pipeline running on your real files?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Send us 1 sample batch and get a verified deliverable in 14 days. Or book a call to scope the full build.
+            Send us 1 sample batch and get a verified deliverable in 14 days. Or book 15-minute scoping call to scope the full build.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
-            <Link href={CTAS.booking.url} className="glass-button">Book a call</Link>
+            <Link href={CTAS.booking.url} className="glass-button">Book 15-minute scoping call</Link>
           </div>
         </div>
       </section>

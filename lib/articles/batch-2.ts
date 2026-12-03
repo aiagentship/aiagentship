@@ -63,7 +63,7 @@ export const BATCH_2: Article[] = [
           '`## Security`',
           '`- [Security](/security), data handling, access, and compliance.`',
           '`## Contact`',
-          '`- [Book a call](https://calendly.com/chat-aiagentship/30min), a 30-minute design tour session.`',
+          '`- [Book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall), a 15-minute scoping call.`',
           'Two rules keep it useful. **One line per link**, written as a neutral description of what the page contains rather than marketing copy. And **canonical URLs only**, point at the page you want described, not a campaign landing page that will be gone next quarter.',
         ],
       },
@@ -196,7 +196,7 @@ export const BATCH_2: Article[] = [
         h2: 'What the audit checks',
         paragraphs: [
           'The [free audit](/audit) checks exactly this: whether AI user-agents are allowed or blocked, whether robots.txt returns correctly to crawler user-agents, and how that interacts with your sitemap and schema. Scoring is Discovery 40% / Data Quality 40% / Actionability 20% across roughly 40 checks, and the output is a prioritized fix list with copy-ready code, robots.txt snippets included.',
-          'If you want the reasoning behind the checks first, start at the [guides hub](/guides); if you would rather talk it through, [book a 30-minute call](https://calendly.com/chat-aiagentship/30min).',
+          'If you want the reasoning behind the checks first, start at the [guides hub](/guides); if you would rather talk it through, [book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],

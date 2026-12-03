@@ -785,7 +785,7 @@ function EstimatorInner() {
           <h2 className="!text-2xl">Want this built for real?</h2>
           <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">
             This estimator shows the math. Turning it into a running agent workforce with the right brain, tools and
-            review gates is what we build. If the numbers work for your firm, book a call and we will scope it.
+            review gates is what we build. If the numbers work for your firm, book 15-minute scoping call and we will scope it.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/ai-native-org-audit" className="glass-button glass-button--primary">

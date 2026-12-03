@@ -231,7 +231,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           <p className="mt-3 inline-block rounded-full border border-border/60 px-3 py-1 text-[12.5px] text-text-dim">
             Preliminary · {scores.note}{' '}
             <a href={payload.nextStep.bookingUrl} className="underline">
-              Book 15 mins to plug in your internal SOPs &amp; pricing.
+              Book 15-minute scoping call to plug in your internal SOPs &amp; pricing.
             </a>
           </p>
         )}
@@ -341,7 +341,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a href={payload.upgrade.bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-            Book a 30-Min Blueprint Walkthrough
+            Book 15-minute scoping call
           </a>
           <a href={payload.upgrade.orgBuildUrl} target="_blank" rel="noopener noreferrer" className="glass-button">
             Buy the Foundation Build ($2,500)
@@ -862,7 +862,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-            Book a 30-Min Blueprint Walkthrough
+            Book 15-minute scoping call
           </a>
           <a
             href={payload.upgrade.orgBuildUrl}
@@ -929,7 +929,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           rel="noopener noreferrer"
           className="glass-button glass-button--primary"
         >
-          Book a call
+          Book 15-minute scoping call
         </a>
       </section>
 

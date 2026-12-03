@@ -119,7 +119,7 @@ export const RESEARCH = {
 
 /** Booking and kit links used in the blueprint and results page. */
 export const LINKS = {
-  bookingUrl: env.BOOKING_URL?.trim() || 'https://calendly.com/chat-aiagentship/30min',
+  bookingUrl: env.BOOKING_URL?.trim() || 'https://cal.com/rajivbhusalapp/scopingcall',
   whopUrl: env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit/',
 } as const
 
