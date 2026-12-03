@@ -97,6 +97,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
 
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
   const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages)
+  const selectedVertical = VERTICALS.find((v) => v.value === vertical)
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -163,28 +164,17 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
         {step === 0 && (
           <>
             <div>
-              <p className="block text-sm font-semibold">Vertical *</p>
-              <p className="mt-1 text-[12.5px] text-text-dim">Choose your vertical. One click selects it and shows its paired harness.</p>
-              <div className="mt-3 space-y-5">
+              <label htmlFor="qa-vertical" className="block text-sm font-semibold">Vertical *</label>
+              <p className="mt-1 text-[12.5px] text-text-dim">Choose your vertical. One selection shows its paired harness.</p>
+              <select id="qa-vertical" required value={vertical} onChange={(e) => setVertical(e.target.value)} className={`${inputCls} mt-2`}>
+                <option value="">Select your vertical…</option>
                 {GROUPED_VERTICALS.map(({ group, items }) => (
-                  <section key={group} aria-label={group}>
-                    <h4 className="text-[12px] font-semibold uppercase tracking-wide text-text-dim">{group}</h4>
-                    <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                      {items.map((v) => {
-                        const selected = vertical === v.value
-                        return (
-                          <button type="button" key={v.value} aria-pressed={selected} onClick={() => setVertical(v.value)}
-                            className={`glass-panel p-4 text-left transition ${selected ? 'glass-strong border-[var(--accent-ink)]' : 'hover:border-white/90'}`}>
-                            <span className="block text-[14px] font-semibold leading-snug">{v.label}</span>
-                            <span className="mt-2 block text-[12px] leading-relaxed text-text-dim">{v.harnessName}</span>
-                            {selected && <span className="mt-2 block text-[11px] font-semibold" style={{ color: 'var(--accent-ink)' }}>Selected</span>}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </section>
+                  <optgroup key={group} label={group}>
+                    {items.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
+                  </optgroup>
                 ))}
-              </div>
+              </select>
+              {selectedVertical && <p className="mt-2 text-[12.5px] leading-relaxed text-text-dim">{selectedVertical.harnessName}</p>}
             </div>
             <div>
               <p className="text-sm font-semibold">Document types</p>
