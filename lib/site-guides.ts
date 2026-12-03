@@ -63,7 +63,7 @@ export const SITE_GUIDES: SiteGuide[] = [
     sources: [{"title": "TSIA: forward-deployed roles and operating outcomes", "url": "https://www.tsia.com/blog/forward-deployed-engineering-ai-era"}, {"title": "Gainsight: defining Time-to-Value", "url": "https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/"}],
     title: 'What is a Forward-Deployed Operator?',
     description: 'Understand the FDO role: define a first valuable result, remove blockers, build AI workflows, verify value, and help the team repeat it.',
-    answer: 'At AI Agentship, the operator works alongside your team to connect approved sources, research methods, agent tasks, and human review around recurring research. This is our approach; responsibilities and ongoing operation are agreed for each engagement.',
+    answer: 'At AI Agentship, the operator works alongside your team to connect approved sources, research methods, agent tasks, and review around recurring research. This is our approach; responsibilities and ongoing operation are agreed for each engagement.',
     sections: [
       { id: 'start-with-work', title: 'Start with the work and its owner', paragraphs: [
         'Choose one recurring business task. A useful first task has an identifiable input, a named owner, and an output someone already needs. A weekly client report, an onboarding brief, or a research update makes the scope easier to inspect than a goal such as automate the company.',
@@ -121,7 +121,7 @@ export const SITE_GUIDES: SiteGuide[] = [
     sources: [{"title": "Microsoft Learn: retrieval, source access, and governance", "url": "https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview"}],
     title: 'What makes a workspace ready for AI agents?',
     description: 'Learn how structured knowledge, task briefs, agent instructions, permissions, output records, and review queues make a workspace usable by agents.',
-    answer: 'An agent-ready workspace gives AI agents a consistent place to find business knowledge, receive tasks, follow instructions, record outputs, and request human review. It makes the work readable and actionable for agents while keeping ownership and decisions visible to people.',
+    answer: 'An agent-ready workspace gives AI agents a consistent place to find business knowledge, receive tasks, follow instructions, record outputs, and request review. It makes the work readable and actionable for agents while keeping ownership and decisions visible to people.',
     sections: [
       { id: 'consistent-structure', title: 'Use a consistent structure', paragraphs: [
         'Create clear places for company knowledge, task records, instructions, outputs, and evaluations. Use stable names and explicit fields. A task brief should explain the goal, input sources, expected output, available tools, approval boundary, and responsible reviewer.',

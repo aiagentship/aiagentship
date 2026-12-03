@@ -34,7 +34,7 @@ export const AGENCY_DEMOS: OrgDemo[] = [
       'Shared document store for project archives',
       'Design file integration for live asset access',
       'Calendar and call tooling for discovery capture',
-      'Task board for human review gates',
+      'Task board for review gates',
       'Email and messaging for client communication',
       'Analytics source for post-launch reporting',
     ],

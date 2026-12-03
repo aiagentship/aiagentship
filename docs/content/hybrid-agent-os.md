@@ -6,7 +6,7 @@ Audience: consultancies, recruitment firms, research and advisory teams. Buyer j
 
 Lite free: starter Notion systems, Notion OS structure, agent-ready templates for building AI-native operations. The current owner instruction removes system-count marketing; the 12-department structure remains. Pro $155/month: full OS, all systems, metric libraries, advanced templates, agent permission/rules guides, updates. Max $4,000 setup + $600/month: one scoped custom workflow, connected client tools/data, company brain, handover/training. Monthly support: hosting/monitoring, fixes, output QA, one review call, two small changes. 3-month minimum support. Consulting $300/1 hour.
 
-Founder: Rajiv Bhusal, AI Systems Integrator and FDE. Bio describes his work and focus without inventing tenure, client results, qualifications, or an example. The technical-work statement is explicitly his thesis. No invented proof, results, guarantees, logos, or statistics. Dashboards show sample data. Sources, action logs, agent permissions, client data isolation, and human review are stated as supplied trust features; review does not guarantee correctness.
+Founder: Rajiv Bhusal, AI Systems Integrator and FDE. Bio describes his work and focus without inventing tenure, client results, qualifications, or an example. The technical-work statement is explicitly his thesis. No invented proof, results, guarantees, logos, or statistics. Dashboards show sample data. Sources, action logs, agent permissions, client data isolation, and review are stated as supplied trust features; review does not guarantee correctness.
 
 ## Research reviewed 2026-10-09
 

@@ -67,7 +67,7 @@ const DEPARTMENT_FOCUS: QuestionOption[] = [
 /** Autonomy levels match the DesignedAgent autonomy type, plus an "you decide". */
 const AUTONOMY_LEVELS: QuestionOption[] = [
   { value: 'suggests', label: 'Suggests only: a human does the work' },
-  { value: 'drafts', label: 'Drafts, then a human reviews before anything moves' },
+  { value: 'drafts', label: 'Drafts, then a review before anything moves' },
   { value: 'acts_with_approval', label: 'Acts on routine work, a human approves the sensitive parts' },
   { value: 'unsure', label: 'Not sure yet, recommend the right mix' },
 ]

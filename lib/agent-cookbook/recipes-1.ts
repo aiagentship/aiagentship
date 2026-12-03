@@ -61,7 +61,7 @@ description: Research a target account and draft a personalized first-touch emai
 - Claude API: synthesis and drafting.
 
 ## Guardrails
-- Never send email. Drafts only, human review required.
+- Never send email. Drafts only, review required.
 - Never state a fact without a source URL in the research note.
 - Never invent personal details, mutual connections, or trigger events.
 - When no real signal exists, return "no credible angle" with what was checked instead of forcing one.

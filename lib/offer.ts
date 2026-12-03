@@ -43,6 +43,11 @@ export const SERVICE_PRICING = {
     'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month.',
 } as const
 
+export const BUILD_PRICE = '$10,000'
+export const BUILD_TIER_LABEL = 'ADP Production Harness'
+export const FOUNDING_COHORT_PRICE = '$5,000'
+export const DELIVERY_DAYS = 14
+
 export const ADP_PRICING = {
   h2: 'Document-to-Decision Infrastructure. 100% Owned by Your Firm.',
   body:
@@ -66,19 +71,19 @@ export const ADP_PRICING = {
       cta: 'Book Foundation Scoping Call',
     },
     {
-      name: 'ADP Production Harness',
+      name: BUILD_TIER_LABEL,
       badge: 'MOST POPULAR · 14-DAY DELIVERY',
       bestFor: 'Accounting, Tax & Audit firms, PE/VC deal teams, Commercial Insurance brokers, Logistics forwarders, B2B RevOps, Construction/CRE firms, Legal & Compliance Operations, Recruitment & Talent Networks, Wealth Management & Family Offices, and Mortgage Lenders & Title Companies drowning in inbox chasing and PDF copy-pasting.',
-      upfront: 'Starting at $10,000 one-time',
+      upfront: `Starting at ${BUILD_PRICE} one-time`,
       monthly: 'Optional $1,000/month maintenance, API monitoring & Company Brain updates',
-      foundingCohort: 'Founding Cohort Rate: $5,000 one-time (Limited spots for public case studies)',
+      foundingCohort: `Founding Cohort Rate: ${FOUNDING_COHORT_PRICE} one-time (Limited spots for public case studies)`,
       popular: true,
       includes: [
         'Full Company Brain Deployment included (schemas, math rules & thresholds)',
         'Automated intake via Email/Mailhook, Google Drive, VDR, or Dropzone',
         'Multi-model vision parsing with clickable PDF bounding-box citations on every field',
         'Deterministic cross-document reconciliation & exception handling',
-        'Interactive Slack & email approval gates with side-by-side PDF proof',
+        'Automated cross-document validation with side-by-side PDF proof',
         'Verified output synced directly to Excel (.xlsx), Google Sheets, CRM, or ERP',
         '14-Day Delivery Guarantee: Live in 14 days or we keep working free until it runs',
       ],
@@ -212,7 +217,7 @@ export const SOLUTION = {
     },
     {
       title: 'Agent workforce',
-      summary: 'Agents doing real jobs with the brain: research, proposals, follow-up, reporting, with human review.',
+      summary: 'Agents doing real jobs with the brain: research, proposals, follow-up, reporting, with automated validation.',
       icon: 'agent',
     },
     {
@@ -270,7 +275,7 @@ export const FUNNEL_DELIVERABLES = [
   'Intake workflow with structured qualification',
   'Booking routed to your calendar',
   'Follow-up sequences with approved copy',
-  'Human review and approval gates on every sensitive action',
+  'review and approval gates on every sensitive action',
 ] as const
 
 export const MANAGED_DELIVERABLES = [
@@ -586,7 +591,7 @@ export const OFFERS: Offer[] = [
       'Intake workflow',
       'Booking automation routed to your calendar',
       'Follow-up sequences',
-      'Human review and approval on every sensitive step',
+      'review and approval on every sensitive step',
     ],
     cta: CTAS.booking.label,
     ctaUrl: CTAS.booking.url,

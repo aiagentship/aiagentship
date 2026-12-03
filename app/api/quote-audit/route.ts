@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { pushLeadToAttio } from '@/lib/attio'
 import { INDUSTRIES } from '@/lib/industries'
+import { BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
 import {
   calculateQuote,
   QUOTE_AVG_PAGES_PER_DOC,
@@ -48,8 +49,8 @@ export async function POST(request: NextRequest) {
     vertical,
     document_types: documentTypes,
     monthly_docs: monthlyDocs || QUOTE_MONTHLY_DOCS[1],
-    avg_pages_per_doc: (avgPagesPerDoc || QUOTE_AVG_PAGES_PER_DOC[0]) as AvgPagesPerDoc,
-    team_size_reviewing: (teamSizeReviewing || QUOTE_TEAM_SIZE_REVIEWING[0]) as TeamSizeReviewing,
+    avg_pages_per_doc: (avgPagesPerDoc || QUOTE_AVG_PAGES_PER_DOC[1]) as AvgPagesPerDoc,
+    team_size_reviewing: (teamSizeReviewing || QUOTE_TEAM_SIZE_REVIEWING[1]) as TeamSizeReviewing,
     deployment_mode: (deploymentMode || QUOTE_DEPLOYMENT_MODES[0]) as DeploymentMode,
     current_stack: currentStack,
   })
@@ -65,6 +66,9 @@ export async function POST(request: NextRequest) {
     team_size_reviewing: teamSizeReviewing || null,
     deployment_mode: deploymentMode || null,
     ...quote,
+    build_price: BUILD_PRICE,
+    build_tier_label: BUILD_TIER_LABEL,
+    delivery_days: DELIVERY_DAYS,
     work_email: workEmail,
     sample_pdf_url: samplePdfUrl || null,
     sample_pdf_name: samplePdfName || null,

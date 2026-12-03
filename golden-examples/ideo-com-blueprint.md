@@ -92,7 +92,7 @@ ideo.com is a small consulting firm that produces proposals, handles client onbo
 - Outputs: Prioritised work queue; Escalations to the owner
 - Tools: Task queue; Team chat; Shared documents
 - Autonomy: suggests
-- Human review gate: Owner approves anything that leaves the company or touches a client.
+- review gate: Owner approves anything that leaves the company or touches a client.
 - Handoffs: none
 - Measure it uses: needs defining
 - Risks and guardrails: Avoid misprioritising tasks that could delay client deliverables.
@@ -109,7 +109,7 @@ ideo.com is a small consulting firm that produces proposals, handles client onbo
 - Outputs: First-draft proposal; Pricing summary for review
 - Tools: Document editor; CRM; Template library
 - Autonomy: drafts
-- Human review gate: A human approves scope, price and every client-facing sentence before sending.
+- review gate: A human approves scope, price and every client-facing sentence before sending.
 - Handoffs: proposal_writer-ideo → owner: First-draft proposal
 - Measure it uses: needs defining
 - Risks and guardrails: Ensure pricing matches approved rates.
@@ -126,7 +126,7 @@ ideo.com is a small consulting firm that produces proposals, handles client onbo
 - Outputs: Onboarding checklist status; Kickoff agenda; Missing-information request
 - Tools: CRM; Task tracker; Calendar; Shared documents
 - Autonomy: acts_with_approval
-- Human review gate: A human confirms the kickoff date and the documents sent to the client.
+- review gate: A human confirms the kickoff date and the documents sent to the client.
 - Handoffs: onboarding_coordinator-ideo → owner: Kickoff agenda
 - Measure it uses: needs defining
 - Risks and guardrails: Prevent missing deliverables that delay project start.
@@ -143,7 +143,7 @@ ideo.com is a small consulting firm that produces proposals, handles client onbo
 - Outputs: Draft report; Figures flagged for human check
 - Tools: Spreadsheet; BI dashboard; Document editor
 - Autonomy: drafts
-- Human review gate: A human checks every number against the source before it reaches a client.
+- review gate: A human checks every number against the source before it reaches a client.
 - Handoffs: reporting_analyst-ideo → owner: Draft report
 - Measure it uses: needs defining
 - Risks and guardrails: Ensure data accuracy and compliance with privacy rules.
@@ -160,7 +160,7 @@ ideo.com is a small consulting firm that produces proposals, handles client onbo
 - Outputs: Categorised queue; Draft replies; Escalations with context
 - Tools: Email; CRM; Team chat
 - Autonomy: acts_with_approval
-- Human review gate: A human sends anything that goes to a client or commits the company.
+- review gate: A human sends anything that goes to a client or commits the company.
 - Handoffs: inbox_triage-ideo → owner: Escalations with context
 - Measure it uses: needs defining
 - Risks and guardrails: Avoid sending inappropriate replies.
@@ -227,7 +227,7 @@ Brain needed first: services, processes_and_sops, icp_and_objections, brand_voic
 ### Days 60: Proposal Enablement
 
 - Deploy proposal_writer to draft proposals
-- Establish human review loop with quality_reviewer
+- Establish review loop with quality_reviewer
 - Improve draft turnaround time
 - Collect feedback for refinement
 
@@ -250,7 +250,7 @@ Brain needed first: past_work_and_cases, client_history
 - Risk: Sensitive client data could be exposed by the agent. Guardrail: Enforce strict data access policies and anonymize information in drafts.
 - Risk: The agent’s tone might drift away from the firm’s brand voice. Guardrail: Use a brand_voice collection to guide tone and style.
 - Risk: The agent might rely on outdated SOPs if the knowledge base is not kept up to date. Guardrail: Assign a team member to review and update the SOPs regularly.
-- Risk: Overreliance on the agent could reduce human engagement with clients. Guardrail: Keep a human review step mandatory for all client-facing outputs.
+- Risk: Overreliance on the agent could reduce human engagement with clients. Guardrail: Keep a review step mandatory for all client-facing outputs.
 
 ## What we need from you
 

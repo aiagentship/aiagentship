@@ -213,7 +213,7 @@ export const BATCH_7: Article[] = [
         paragraphs: ['These four recur because they are frequent, template-driven, and reviewable:'],
         list: [
           '**Proposal and RFP drafting.** Assemble from past case studies and approved answers; a human edits and sends. Largest hours sink for most consulting and agency teams.',
-          '**Client reporting.** Pull metrics, draft the narrative, flag anomalies; a human reviews before it goes out.',
+          '**Client reporting.** Pull metrics, draft the narrative, flag anomalies; a review before it goes out.',
           '**Client onboarding.** Checklist execution, kickoff document assembly, task creation from a fixed sequence.',
           '**Inbox and lead triage.** Classify, route, draft replies, enrich records. High volume, low blast radius when gated.',
         ],
@@ -369,7 +369,7 @@ export const BATCH_7: Article[] = [
           '**Trigger.** What starts this skill and what a good output looks like: a request for a proposal draft, a new lead arriving, a Monday reporting job.',
           '**Brain files read.** Which collections the skill may use: past work and case studies, services and pricing rules, brand voice. Naming them keeps the agent on confirmed facts.',
           '**Tool connectors.** The specific tools the skill may call and what it may do with each: read the CRM, create a draft document, never send.',
-          '**Human review gate.** Where a person approves before anything leaves the system, and who that person is.',
+          '**review gate.** Where a person approves before anything leaves the system, and who that person is.',
         ],
       },
       {
@@ -382,7 +382,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'A minimal first skill',
         paragraphs: [
-          'Start narrow: one trigger, two brain files, one tool with read access, and an explicit gate. For example: on a proposal request, read case studies and services, draft from a template, create a document, and stop for human review. Everything the skill does should be explainable from the four sections above.',
+          'Start narrow: one trigger, two brain files, one tool with read access, and an explicit gate. For example: on a proposal request, read case studies and services, draft from a template, create a document, and stop for review. Everything the skill does should be explainable from the four sections above.',
           'Scope creep is the common failure: skills that gradually gain tools without gaining limits. Version control makes that visible: someone can see in the diff that a skill just gained write access.',
         ],
       },
@@ -404,7 +404,7 @@ export const BATCH_7: Article[] = [
       },
       {
         q: 'How is a skill file different from a prompt?',
-        a: 'A prompt is the instruction text. A skill file is the full specification around it: which brain files it reads, which tools it may call, what triggers it, and where human review is required. The prompt is one section of the file.',
+        a: 'A prompt is the instruction text. A skill file is the full specification around it: which brain files it reads, which tools it may call, what triggers it, and where review is required. The prompt is one section of the file.',
       },
     ],
     related: ['how-to-build-an-agent-workforce', 'company-brain-explained', 'human-in-the-loop-vs-human-on-the-loop'],

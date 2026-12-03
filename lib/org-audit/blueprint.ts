@@ -436,11 +436,11 @@ function fallbackTeam(
     trigger: workflow ? `New work in: ${workflow.name}` : 'New enquiry',
     cadence: 'Per request',
     inputs: ['Company Brain: services', 'Company Brain: past work and cases'],
-    outputs: ['Draft work for human review'],
+    outputs: ['Draft work for review'],
     tools_and_integrations: ['Document editor', 'Shared documents'],
     skills: ['Sourcing and summarising background material', 'Attaching sources to every claim'],
     recommended_tools: [
-      { tool: 'Document editor', use: 'Draft work for human review' },
+      { tool: 'Document editor', use: 'Draft work for review' },
       { tool: 'Shared documents', use: 'Read the Company Brain collections' },
     ],
     autonomy_level: 'drafts',

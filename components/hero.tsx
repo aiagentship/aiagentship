@@ -4,7 +4,7 @@ import { SITE_CTA_URL, SITE_CONSULTATION_URL, SITE_HEADLINE, SITE_SUBHEADLINE } 
 const sampleResearch = [
   { name: 'Market landscape', stage: 'Gathering Evidence' },
   { name: 'Client opportunity brief', stage: 'Drafting' },
-  { name: 'Quarterly outlook', stage: 'Human Review' },
+  { name: 'Quarterly outlook', stage: 'review' },
 ]
 
 export function Hero() {
@@ -50,8 +50,8 @@ export function Hero() {
           </div>
           <div className="glass-inset dashboard-chart p-4">
             <p className="text-sm font-semibold mb-3">Research stages</p>
-            <div className="flex flex-wrap gap-2" aria-label="Research stages: Scoped, Gathering Evidence, Drafting, Human Review, Accepted">
-              {["Scoped", "Gathering Evidence", "Drafting", "Human Review", "Accepted"].map(stage => <span key={stage} className="glass-chip">{stage}</span>)}
+            <div className="flex flex-wrap gap-2" aria-label="Research stages: Scoped, Gathering Evidence, Drafting, review, Accepted">
+              {["Scoped", "Gathering Evidence", "Drafting", "review", "Accepted"].map(stage => <span key={stage} className="glass-chip">{stage}</span>)}
             </div>
           </div>
           <div className="pt-5">

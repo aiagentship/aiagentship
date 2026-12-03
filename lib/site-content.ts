@@ -72,7 +72,7 @@ export const SITE_FAQS = [
   { q: 'What is the difference between this and an AI workspace?', a: 'An AI workspace stores documents and helps draft content. A research intelligence system defines the question, sources, workflow, evidence standards, review process, and recurring operation.' },
   { q: 'What is the difference between this and a GTM agency?', a: 'AIAgentship does not run campaigns or send outreach. We build the research layer behind your GTM work.' },
   { q: 'What data sources can we use?', a: 'Approved internal sources, public web sources, CRM data, documents, research databases, and permitted third-party providers may be used, subject to access and permissions.' },
-  { q: 'How do you prevent inaccurate or unsupported claims?', a: 'Approved sources, evidence links, confidence levels, contradiction tracking, acceptance criteria, and named human review help surface unsupported or conflicting claims. Review does not guarantee correctness.' },
+  { q: 'How do you prevent inaccurate or unsupported claims?', a: 'Approved sources, evidence links, confidence levels, contradiction tracking, acceptance criteria, and named review help surface unsupported or conflicting claims. Review does not guarantee correctness.' },
   { q: 'Who reviews the research?', a: 'Your named expert reviews and approves the output before anyone uses it.' },
   { q: 'How long does implementation take?', a: 'Timing depends on source access, workflow complexity, review requirements, and client availability.' },
   { q: 'What happens after the first workflow is live?', a: 'AIAgentship monitors quality, maintains sources, handles exceptions, tunes agent instructions, and improves the workflow over time.' },

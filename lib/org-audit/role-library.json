@@ -216,7 +216,7 @@
         "Keeping a shared deadline calendar for calls and submissions"
       ],
       "autonomyDefault": "drafts",
-      "reviewGate": "A qualified human reviews every summary before it informs a submission or a claim.",
+      "reviewGate": "A qualified review every summary before it informs a submission or a claim.",
       "effort": "medium",
       "bestForWorkflowTags": ["research", "literature", "grants", "funding", "proposals", "reports"],
       "existingMetric": "Briefs produced per week",

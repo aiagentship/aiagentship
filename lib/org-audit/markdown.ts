@@ -40,7 +40,7 @@ function agentSection(agent: DesignedAgent): string {
     `- Skills: ${(agent.skills ?? []).join('; ')}`,
     `- Suggested tools: ${(agent.recommended_tools ?? []).map((entry) => `${entry.tool} (${entry.use})`).join('; ') || 'none named'}`,
     `- Autonomy: ${agent.autonomy_level}`,
-    `- Human review gate: ${agent.human_review_gate}`,
+    `- review gate: ${agent.human_review_gate}`,
     `- Handoffs: ${agent.handoffs.map((handoff) => `${handoff.from} → ${handoff.to}: ${handoff.passes}`).join('; ') || 'none'}`,
     `- Measure it uses: ${agent.existing_metric}`,
     `- Risks and guardrails: ${agent.risks_and_guardrails.join('; ')}`,

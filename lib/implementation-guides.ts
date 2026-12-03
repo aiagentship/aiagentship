@@ -97,7 +97,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
   {
     slug: 'ai-workflow-automation',
     title: 'AI workflow automation: build a useful agentic workflow',
-    description: 'Choose between rules and AI agents, map a workflow, set tool permissions, test failure paths, and measure Time-to-Value with human review.',
+    description: 'Choose between rules and AI agents, map a workflow, set tool permissions, test failure paths, and measure Time-to-Value with review.',
     publishedAt: '2026-10-18', updatedAt: '2026-10-27',
     answer: 'AI workflow automation uses models for tasks such as interpreting information, extracting fields, or drafting within a business process. An agentic workflow can also choose steps or tools within defined boundaries. Use deterministic automation for predictable rules and calculations, and retain explicit ownership, review, and exception handling around AI decisions.',
     sections: [
@@ -115,7 +115,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
       ] },
       { id: 'test-and-measure', title: 'Test accepted work, not just successful tool calls', paragraphs: [
         'Test a normal case, incomplete input, conflicting evidence, access denial, and a rejected draft. Inspect the final artifact and action record. A successful API response only confirms a technical step; it does not establish that the team received a useful result.',
-        'Measure Time-to-Value (TTV) from agreed kickoff to the first research output accepted by its named reviewer, and record actual use separately. Track total cost and human review effort as well. Retest after changing the model, knowledge, tools, or instructions, and expand only when repeated work meets the standard.'
+        'Measure Time-to-Value (TTV) from agreed kickoff to the first research output accepted by its named reviewer, and record actual use separately. Track total cost and review effort as well. Retest after changing the model, knowledge, tools, or instructions, and expand only when repeated work meets the standard.'
       ] },
     ],
     checklist: ['Choose rules for predictable behavior.', 'Define the workflow record and acceptance owner.', 'Give agents only the tools the task needs.', 'Set retry and exception boundaries.', 'Test incomplete inputs and rejected outputs.', 'Verify business value and repeated use.'],

@@ -76,7 +76,7 @@ export function buildSkillUserPrompt(input: {
     input.knowledge.trim() || '(none specified)',
     '',
     'Autonomy level:',
-    input.autonomy.trim() || 'drafts (produces drafts for human review)',
+    input.autonomy.trim() || 'drafts (produces drafts for review)',
     '',
     'Outputs it should produce:',
     input.outputs.trim() || '(not specified)',

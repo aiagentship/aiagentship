@@ -79,7 +79,7 @@ description: Extract invoice fields, suggest GL codes from your own history, ded
     { "id": "queue", "agent": "Approver", "uses": ["Accounting API"], "needs": ["dedupe"], "action": "Queue draft entry with evidence. Never post without approval." }
   ],
   "guardrails": ["draft entries only, never auto-post", "every code suggestion shows its history match", "unknown vendors go to exceptions"],
-  "failure_modes": ["unreadable scan -> exception queue with the image attached, never a blind guess", "tax mismatch -> hold for human review even if everything else extracted cleanly", "accounting API down -> keep the queue in Postgres and retry; do not lose invoices"]
+  "failure_modes": ["unreadable scan -> exception queue with the image attached, never a blind guess", "tax mismatch -> hold for review even if everything else extracted cleanly", "accounting API down -> keep the queue in Postgres and retry; do not lose invoices"]
 }`,
     blueprint: {
       architecture:
@@ -308,7 +308,7 @@ description: Deduplicate, severity-rate and contextualize raw errors into Linear
     steps: [
       { agent: 'Collector', action: 'Gather the diff, the linked issue, and the repo conventions file.', handoff: 'Hands the review packet to the Reviewer.' },
       { agent: 'Reviewer', action: 'Check the diff against conventions, flag missing tests for changed behavior, and write concrete questions.', handoff: 'Hands findings to the Commenter.' },
-      { agent: 'Risk flagger', action: 'Mark diffs touching auth, payments, migrations or data deletion for a required human review.', handoff: 'Sets the required-reviewer flag on the PR.' },
+      { agent: 'Risk flagger', action: 'Mark diffs touching auth, payments, migrations or data deletion for a required review.', handoff: 'Sets the required-reviewer flag on the PR.' },
       { agent: 'Commenter', action: 'Post one structured review comment with findings, questions and the risk flag.', handoff: 'Author and reviewer work from the posted first pass.' },
     ],
     skill: `---
@@ -331,7 +331,7 @@ description: Run an instant first pass on a pull request: convention checks, mis
 1. Collect the diff, the linked issue and the conventions file.
 2. Check the diff against the conventions. Quote the violated line, not a vague impression.
 3. For every behavior change, ask what test covers it. Missing coverage becomes a question for the author.
-4. Flag sensitive paths for mandatory human review.
+4. Flag sensitive paths for mandatory review.
 5. Post one structured comment: findings, questions, risk flag, and an explicit note that this is a first pass, not an approval.
 
 ## Outputs
@@ -349,7 +349,7 @@ description: Run an instant first pass on a pull request: convention checks, mis
 - Never suggest deleting security checks or tests to make a build pass.
 
 ## Examples
-- "PR #412 touches the billing migration." -> first pass posted, mandatory human reviewer flagged.
+- "PR #412 touches the billing migration." -> first pass posted, mandatory reviewer flagged.
 - "Small UI PR." -> conventions check plus test questions, no ceremony.`,
     workflow: `{
   "name": "First-pass PR review",
@@ -358,7 +358,7 @@ description: Run an instant first pass on a pull request: convention checks, mis
   "steps": [
     { "id": "collect", "agent": "Collector", "uses": ["GitHub API"], "action": "Gather diff, linked issue and the repo conventions file." },
     { "id": "review", "agent": "Reviewer", "uses": ["Claude Code"], "needs": ["collect"], "action": "Convention checks with quoted lines; questions for behavior changes without tests." },
-    { "id": "risk", "agent": "Risk flagger", "uses": ["GitHub API"], "needs": ["review"], "action": "Flag auth, payment, migration and destructive paths for mandatory human review." },
+    { "id": "risk", "agent": "Risk flagger", "uses": ["GitHub API"], "needs": ["review"], "action": "Flag auth, payment, migration and destructive paths for mandatory review." },
     { "id": "post", "agent": "Commenter", "uses": ["GitHub API"], "needs": ["risk"], "action": "Post one structured comment. Comment only, never approve." }
   ],
   "guardrails": ["comment only, never approve or request changes", "findings quote exact lines", "never suggest removing checks or tests to pass CI"],
@@ -375,12 +375,12 @@ description: Run an instant first pass on a pull request: convention checks, mis
       metrics: [
         'Median time from PR open to first comment.',
         'Share of author replies that answer a posted question (signal the questions are useful).',
-        'Human review time on flagged versus unflagged PRs.',
+        'review time on flagged versus unflagged PRs.',
       ],
       failureModes: [
         'Generated or lockfile-heavy diff: skip vendored and generated paths and say so in the comment header.',
         'Webhook redelivery: key on PR head SHA so one revision gets exactly one first pass.',
-        'Conflicting with a human reviewer who posts first: the bot comment is clearly labeled a first pass and defers to human review in its footer.',
+        'Conflicting with a reviewer who posts first: the bot comment is clearly labeled a first pass and defers to review in its footer.',
       ],
     },
   },

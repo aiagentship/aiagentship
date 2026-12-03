@@ -31,7 +31,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'The short answer',
         paragraphs: [
-          'Most teams already use AI. Few are AI-native. The difference is structural. An AI-native organization keeps the facts agents need in one place, assigns agents clear jobs with human review, and measures whether work actually got easier.',
+          'Most teams already use AI. Few are AI-native. The difference is structural. An AI-native organization keeps the facts agents need in one place, assigns agents clear jobs with review, and measures whether work actually got easier.',
           'That structure is what lets a proposal writer pull the right case study, an onboarding agent follow your real checklist, and an assistant answer "what do you sell and for how much" the same way your best salesperson would.',
         ],
       },
@@ -183,7 +183,7 @@ export const BATCH_6: Article[] = [
     updated: '2026-11-14',
     readingTime: '2 min read',
     answer:
-      'Build an agent workforce by choosing one high-ROI workflow, defining the minimum company brain that workflow needs, designing one production agent with a named owner and a human review gate, wiring only the tools it needs, and measuring cycle time and error rate for two weeks before you add the next agent. Expand from proof, not from an org chart of bots.',
+      'Build an agent workforce by choosing one high-ROI workflow, defining the minimum company brain that workflow needs, designing one production agent with a named owner and a review gate, wiring only the tools it needs, and measuring cycle time and error rate for two weeks before you add the next agent. Expand from proof, not from an org chart of bots.',
     takeaways: [
       'One workflow first: proposals, onboarding, lead enrichment, or reporting.',
       'Every agent needs a job description, tools, brain access, and a review gate.',
@@ -262,7 +262,7 @@ export const BATCH_6: Article[] = [
     updated: '2026-11-14',
     readingTime: '2 min read',
     answer:
-      'You are ready for an AI-native operating model when your company facts live in one owned place, at least one workflow is fully documented, agents have a single production job with a human review gate, tools are connected read-only first, pricing and voice are unambiguous, and your public site is legible to both people and machines. Score yourself across the 24 checks below, then run the free audit for an external pass.',
+      'You are ready for an AI-native operating model when your company facts live in one owned place, at least one workflow is fully documented, agents have a single production job with a review gate, tools are connected read-only first, pricing and voice are unambiguous, and your public site is legible to both people and machines. Score yourself across the 24 checks below, then run the free audit for an external pass.',
     takeaways: [
       'Score five areas: knowledge, workflow, agents, governance, and public legibility.',
       'Missing docs and ambiguous pricing block agents more than model choice does.',

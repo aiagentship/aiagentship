@@ -11,7 +11,7 @@ type SkillResult = {
 
 const AUTONOMY_OPTIONS = [
   { value: 'suggests', label: 'Suggests only (proposes, never acts)' },
-  { value: 'drafts', label: 'Drafts for human review (default)' },
+  { value: 'drafts', label: 'Drafts for review (default)' },
   { value: 'acts-with-approval', label: 'Acts, but asks before anything leaves the company' },
   { value: 'acts-autonomously', label: 'Acts autonomously within its scope' },
 ]

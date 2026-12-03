@@ -5,8 +5,8 @@ import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
-  `ADP Workflow Blueprint & Infrastructure Cost Estimator | ${BRAND.name}`,
-  'Get your custom document pipeline blueprint and infrastructure cost quote. Enter your domain, stack, and monthly document volume. Our ADP harness maps your bottleneck and emails a fixed-price build quote after human review.',
+  `Document Audit | ${BRAND.name}`,
+  'Get your document pipeline blueprint and fixed-price quote in 60 seconds. Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.',
   '/document-audit',
 )
 
@@ -14,11 +14,10 @@ export default function DocumentAuditPage() {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
-        <span className="section-eyebrow">ADP Workflow Blueprint & Infrastructure Cost Estimator</span>
-        <h1 className="mt-3">Get Your Custom Document Pipeline Blueprint &amp; Infrastructure Cost Quote (PDF).</h1>
+        <span className="section-eyebrow">Document audit</span>
+        <h1 className="mt-3">Get your document pipeline blueprint and fixed-price quote in 60 seconds.</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-          Enter your domain, stack, and monthly document volume. Our own ADP harness will map your bottleneck, calculate
-          your exact monthly AI compute running cost, and email a fixed-price build quote after human review.
+          Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.
         </p>
       </header>
       <section className="!py-8">

@@ -296,7 +296,7 @@ function normaliseAgent(agent: DesignedAgent): DesignedAgent {
     tools_and_integrations: agent.tools_and_integrations.slice(0, 8),
     skills: (agent.skills ?? []).slice(0, 5),
     recommended_tools: (agent.recommended_tools ?? []).slice(0, 4),
-    human_review_gate: agent.human_review_gate.trim() || 'A human reviews the output before it is used or sent.',
+    human_review_gate: agent.human_review_gate.trim() || 'A review the output before it is used or sent.',
     handoffs: agent.handoffs.slice(0, 12),
     risks_and_guardrails: agent.risks_and_guardrails.slice(0, 6),
     dependencies: agent.dependencies.slice(0, 8),

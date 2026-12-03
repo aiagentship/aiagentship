@@ -3,7 +3,7 @@
 import { useMemo, useState, useRef } from 'react'
 import { upload } from '@vercel/blob/client'
 import Link from 'next/link'
-import { CTAS } from '@/lib/offer'
+import { BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
 import {
   calculateQuote,
   formatQuoteOptionLabel,
@@ -54,11 +54,12 @@ function LivePreview({ quote }: { quote: QuoteCalculation }) {
       <p className="text-sm font-semibold">Live Infrastructure &amp; ROI Preview</p>
       <p className="mt-1 text-[12.5px] text-text-dim">~{quote.estimated_pages.toLocaleString()} total pages/month</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Fixed Build Price</p><p className="mt-1 font-bold">{BUILD_PRICE} <span className="text-[12px] text-text-dim">({DELIVERY_DAYS} days · 100% code handover)</span></p><p className="text-[11px] text-text-dim">{BUILD_TIER_LABEL}</p></div>
         <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Total Pages/mo</p><p className="mt-1 font-bold">~{quote.estimated_pages.toLocaleString()}</p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Cloud Hosting/mo</p><p className="mt-1 font-bold">{quote.total_cloud_cost}/mo</p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">AI Compute/mo</p><p className="mt-1 font-bold">{quote.total_ai_cost}/mo</p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Total Infra/mo</p><p className="mt-1 font-bold">{quote.est_monthly_compute}/mo <span className="text-[12px] text-text-dim">({quote.cost_per_page}/page)</span></p></div>
-        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Hours Saved/mo</p><p className="mt-1 font-bold">{quote.est_monthly_hours_saved} hrs/mo <span className="text-[12px] text-text-dim">(~{quote.est_monthly_savings_usd.toLocaleString()}/mo labor value)</span></p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Cloud Hosting/mo</p><p className="mt-1 font-bold">${quote.total_cloud_cost}/mo</p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">AI Compute/mo</p><p className="mt-1 font-bold">${quote.total_ai_cost}/mo</p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Total Monthly Infra &amp; AI (Total Infra/mo)</p><p className="mt-1 font-bold">${quote.est_monthly_compute}/mo <span className="text-[12px] text-text-dim">(${quote.cost_per_page}/page)</span></p></div>
+        <div><p className="text-[11px] uppercase tracking-wide text-text-dim">Capacity Released</p><p className="mt-1 font-bold">{quote.est_monthly_hours_saved} hrs/mo <span className="text-[12px] text-text-dim">(~${quote.est_monthly_savings_usd.toLocaleString()}/mo labor value)</span></p></div>
       </div>
     </div>
   )
@@ -68,13 +69,14 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0)
   const [url, setUrl] = useState('')
   const [vertical, setVertical] = useState('')
+  const [verticalQuery, setVerticalQuery] = useState('')
   const [docTypes, setDocTypes] = useState<string[]>([])
-  const [monthlyDocs, setMonthlyDocs] = useState<MonthlyDocs | ''>(QUOTE_MONTHLY_DOCS[1])
-  const [avgPages, setAvgPages] = useState<AvgPagesPerDoc | ''>(QUOTE_AVG_PAGES_PER_DOC[0])
-  const [teamSize, setTeamSize] = useState<TeamSizeReviewing | ''>(QUOTE_TEAM_SIZE_REVIEWING[0])
+  const [monthlyDocs, setMonthlyDocs] = useState<MonthlyDocs | ''>('')
+  const [avgPages, setAvgPages] = useState<AvgPagesPerDoc | ''>('')
+  const [teamSize, setTeamSize] = useState<TeamSizeReviewing | ''>('')
   const [bottleneck, setBottleneck] = useState('')
   const [stack, setStack] = useState<string[]>([])
-  const [deploymentMode, setDeploymentMode] = useState<DeploymentMode>(QUOTE_DEPLOYMENT_MODES[0])
+  const [deploymentMode, setDeploymentMode] = useState<DeploymentMode | ''>('')
   const [email, setEmail] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [fileUrl, setFileUrl] = useState('')
@@ -90,18 +92,25 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
     document_types: docTypes,
     monthly_docs: monthlyDocs || QUOTE_MONTHLY_DOCS[1],
     avg_pages_per_doc: avgPages || QUOTE_AVG_PAGES_PER_DOC[0],
-    team_size_reviewing: teamSize || QUOTE_TEAM_SIZE_REVIEWING[0],
-    deployment_mode: deploymentMode,
+    team_size_reviewing: teamSize || QUOTE_TEAM_SIZE_REVIEWING[1],
+    deployment_mode: deploymentMode || QUOTE_DEPLOYMENT_MODES[0],
     current_stack: stack,
   }), [vertical, docTypes, monthlyDocs, avgPages, teamSize, deploymentMode, stack])
 
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
+  const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages)
+  const filteredVerticals = useMemo(() => {
+    const q = verticalQuery.trim().toLowerCase()
+    if (!q) return VERTICALS
+    return VERTICALS.filter((v) => `${v.label} ${v.value}`.toLowerCase().includes(q))
+  }, [verticalQuery])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!url.trim()) { setError('Enter your company website URL.'); return }
     if (!vertical) { setError('Select your vertical.'); return }
     if (!monthlyDocs) { setError('Select your monthly document count.'); return }
+    if (!avgPages) { setError('Select your average pages per document.'); return }
     if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError('Enter a valid work email.'); return }
     setStatus('submitting'); setError('')
     try {
@@ -120,6 +129,9 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           team_size_reviewing: teamSize,
           deployment_mode: deploymentMode,
           ...preview,
+          build_price: BUILD_PRICE,
+          build_tier_label: BUILD_TIER_LABEL,
+          delivery_days: DELIVERY_DAYS,
           sample_pdf_url: fileUrl || undefined,
           sample_pdf_name: file?.name || undefined,
           source_page: typeof window !== 'undefined' ? window.location.pathname : '/',
@@ -134,17 +146,15 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   if (status === 'done') {
     return (
       <div className="glass-panel glass-strong p-6 md:p-8 text-center">
-        <h3 className="text-xl font-semibold">Your Workflow Is Inside Our ADP Harness.</h3>
-        <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-          1. Scraping public context &amp; mapping your Company Brain schemas. 2. Calculating your monthly compute running cost
-          &amp; build scope. 3. Routing your PDF quote through human Slack approval before delivery to {email}.
-        </p>
+        <h3 className="text-xl font-semibold">Your blueprint is being built.</h3>
+        <ol className="mx-auto mt-4 max-w-md space-y-2 text-left text-[14.5px] leading-relaxed text-muted-foreground">
+          <li>1. Reading your public pages.</li>
+          <li>2. Pricing compute and build scope.</li>
+          <li>3. Emailing the PDF to {email}, usually under a minute.</li>
+        </ol>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href={CTAS.booking.url} className="glass-button glass-button--primary">Want to skip the wait? Book a 15-Min Scoping Call →</Link>
+          <Link href="https://calendly.com" className="glass-button glass-button--primary">Want a human walkthrough? Book 15 minutes</Link>
         </div>
-        <p className="mt-4 text-[12.5px] text-text-dim">
-          Check your inbox at {email} for your custom architecture blueprint, monthly compute estimate, and fixed-price PDF quote.
-        </p>
       </div>
     )
   }
@@ -152,17 +162,22 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   return (
     <div className="glass-panel glass-strong p-6 md:p-8">
       <span className="section-eyebrow">LIVE ADP HARNESS DEMO · INSTANT SCOPE &amp; INFRASTRUCTURE QUOTE</span>
-      <h3 className="mt-3 text-lg font-semibold">Get Your Custom Document Pipeline Blueprint &amp; Infrastructure Cost Quote (PDF).</h3>
+      <h3 className="mt-3 text-lg font-semibold">Get your document pipeline blueprint and fixed-price quote in 60 seconds.</h3>
+      <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-text-dim">Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.</p>
       <p className="mt-2 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
 
       <form onSubmit={onSubmit} className="mt-4 space-y-5">
         {step === 0 && (
           <>
             <div>
+              <label htmlFor="qa-vertical-search" className="block text-sm font-semibold">Search vertical</label>
+              <input id="qa-vertical-search" type="search" value={verticalQuery} onChange={(e) => setVerticalQuery(e.target.value)} placeholder="Search verticals…" className={`${inputCls} mt-2`} />
+            </div>
+            <div>
               <label htmlFor="qa-vertical" className="block text-sm font-semibold">Vertical *</label>
               <select id="qa-vertical" required value={vertical} onChange={(e) => setVertical(e.target.value)} className={`${inputCls} mt-2`}>
                 <option value="">Select your vertical…</option>
-                {VERTICALS.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
+                {filteredVerticals.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
               </select>
             </div>
             <div>
@@ -258,7 +273,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
             <div>
               <label htmlFor="qa-email" className="block text-sm font-semibold">Work email *</label>
               <input id="qa-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" className={`${inputCls} mt-2`} />
-              <p className="mt-1 text-[12px] text-text-dim">We’ll email your custom architecture blueprint, monthly compute estimate, and fixed-price PDF quote.</p>
+              <p className="mt-1 text-[12px] text-text-dim">Your blueprint and PDF quote land in this inbox in about 60 seconds. Nothing to click, no call, no follow-up.</p>
             </div>
             <div>
               <p className="text-sm font-semibold">Optional: upload 1 redacted sample PDF</p>
@@ -282,7 +297,14 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           </>
         )}
 
-        <LivePreview quote={preview} />
+        {hasRequiredSelection ? (
+          <LivePreview quote={preview} />
+        ) : (
+          <div className="glass-panel p-5" role="status" aria-live="polite">
+            <p className="text-sm font-semibold">Live Infrastructure &amp; ROI Preview</p>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">Select your vertical and document volume to calculate your fixed build price, monthly compute cost, and hours saved.</p>
+          </div>
+        )}
 
         {error && <p role="alert" className="text-[14px]" style={{ color: 'var(--destructive)' }}>{error}</p>}
 
@@ -294,7 +316,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
             <button type="button" onClick={() => { setError(''); setStep(step + 1) }} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
-              {status === 'submitting' ? 'Running your workflow through our ADP harness…' : 'Generate My Blueprint & PDF Quote'}
+              {status === 'submitting' ? 'Running your workflow through our ADP harness…' : 'Send my blueprint + quote'}
             </button>
           )}
         </div>

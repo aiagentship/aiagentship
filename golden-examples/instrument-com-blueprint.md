@@ -93,7 +93,7 @@ Instrument is a technology‑led brand, product and marketing agency with more t
 - Outputs: Prioritised work queue; Escalations to the owner
 - Tools: Task queue; Team chat; Shared documents
 - Autonomy: suggests
-- Human review gate: Owner approves anything that leaves the company or touches a client.
+- review gate: Owner approves anything that leaves the company or touches a client.
 - Handoffs: Orchestrator → Proposal Writer: Proposal brief; Orchestrator → Onboarding Coordinator: Client engagement details; Orchestrator → Reporting Analyst: Reporting schedule; Orchestrator → Inbox Triage: Inbound message queue; Orchestrator → Quality Reviewer: Draft outputs; Orchestrator → Owner: Escalations and prioritised queue
 - Measure it uses: Open items carried week to week
 - Risks and guardrails: Routing work to the wrong specialist; Holding approvals too long
@@ -110,7 +110,7 @@ Instrument is a technology‑led brand, product and marketing agency with more t
 - Outputs: First-draft proposal; Pricing summary for review
 - Tools: Document editor; CRM; Template library
 - Autonomy: drafts
-- Human review gate: Human approves scope, price and every client-facing sentence before sending.
+- review gate: Human approves scope, price and every client-facing sentence before sending.
 - Handoffs: Proposal Writer → Quality Reviewer: First-draft proposal; Proposal Writer → Owner: Final proposal
 - Measure it uses: Proposals sent per month
 - Risks and guardrails: Quoting an out-of-date price; Over-promising scope
@@ -127,7 +127,7 @@ Instrument is a technology‑led brand, product and marketing agency with more t
 - Outputs: Onboarding checklist status; Kickoff agenda; Missing-information request
 - Tools: CRM; Task tracker; Calendar; Shared documents
 - Autonomy: acts_with_approval
-- Human review gate: Human confirms the kickoff date and the documents sent to the client.
+- review gate: Human confirms the kickoff date and the documents sent to the client.
 - Handoffs: Onboarding Coordinator → Quality Reviewer: Onboarding checklist; Onboarding Coordinator → Owner: Kickoff agenda
 - Measure it uses: Days from signature to kickoff
 - Risks and guardrails: Requesting documents the client already sent; Scheduling without human confirmation
@@ -144,7 +144,7 @@ Instrument is a technology‑led brand, product and marketing agency with more t
 - Outputs: Draft report; Figures flagged for human check
 - Tools: Spreadsheet; BI dashboard; Document editor
 - Autonomy: drafts
-- Human review gate: Human checks every number against the source before it reaches a client.
+- review gate: Human checks every number against the source before it reaches a client.
 - Handoffs: Reporting Analyst → Quality Reviewer: Draft report; Reporting Analyst → Owner: Final report
 - Measure it uses: Reports delivered on time
 - Risks and guardrails: Carrying a stale figure forward; Mixing two clients' data
@@ -161,7 +161,7 @@ Instrument is a technology‑led brand, product and marketing agency with more t
 - Outputs: Categorised queue; Draft replies; Escalations with context
 - Tools: Email; CRM; Team chat
 - Autonomy: acts_with_approval
-- Human review gate: Human sends anything that goes to a client or commits the company.
+- review gate: Human sends anything that goes to a client or commits the company.
 - Handoffs: Inbox Triage → Quality Reviewer: Draft replies; Inbox Triage → Owner: Escalation context
 - Measure it uses: First-response time
 - Risks and guardrails: Replying with an out-of-date answer; Missing an urgent message
@@ -178,7 +178,7 @@ Instrument is a technology‑led brand, product and marketing agency with more t
 - Outputs: Review notes; Pass or return decision
 - Tools: Document editor; Checklist library
 - Autonomy: suggests
-- Human review gate: The human owner makes the final call on anything returned or passed.
+- review gate: The human owner makes the final call on anything returned or passed.
 - Handoffs: Quality Reviewer → Orchestrator: Review notes; Quality Reviewer → Owner: Pass or return decision
 - Measure it uses: Drafts returned for rework
 - Risks and guardrails: Approving work it does not understand; Becoming a rubber stamp
@@ -237,7 +237,7 @@ Weekly
 - Set up proposal_writer agent
 - Populate services collection
 - Create a basic proposal prompt
-- Run test proposals with human review
+- Run test proposals with review
 
 Agents: proposal_writer
 Brain needed first: services
@@ -266,7 +266,7 @@ Brain needed first: services, client_history, brand_voice
 
 - Sensitive client data could be exposed in draft proposals – guardrail: use anonymized templates and enforce data handling policies.
 - Tone of proposals might not match brand voice – guardrail: embed brand voice guidelines and use a quality reviewer before sending.
-- Onboarding steps could be inaccurate – guardrail: require human review before any onboarding material is sent to a client.
+- Onboarding steps could be inaccurate – guardrail: require review before any onboarding material is sent to a client.
 - Inbound triage may miss high priority queries – guardrail: flag urgent enquiries for immediate human attention.
 - Agent may need CRM data that isn’t available – guardrail: use crm_steward to fetch and sanitize data before it reaches the agent.
 - Unapproved content could be published – guardrail: enforce a quality_reviewer gate before any content is released.

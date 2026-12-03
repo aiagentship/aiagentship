@@ -544,7 +544,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                         : 'none named'}
                     </div>
                     <div>
-                      <strong className="text-foreground">Human review gate:</strong> {agent.human_review_gate}
+                      <strong className="text-foreground">review gate:</strong> {agent.human_review_gate}
                     </div>
                     <div>
                       <strong className="text-foreground">Handoffs:</strong>{' '}
@@ -680,7 +680,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
                   <div>
-                    <p className="font-mono uppercase tracking-wide text-text-dim">Human review</p>
+                    <p className="font-mono uppercase tracking-wide text-text-dim">review</p>
                     <p className="mt-1 text-muted-foreground">{recipe.human_review}</p>
                   </div>
                   <div>

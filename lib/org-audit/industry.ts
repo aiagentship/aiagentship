@@ -110,7 +110,7 @@ const PROFILES: { profile: IndustryProfile; patterns: RegExp[] }[] = [
       id: 'legal',
       label: 'Legal or compliance practice',
       hint:
-        'Clients need advice, drafting and compliance they can trust. Privilege, confidentiality and regulated filings shape every workflow. Output is document-heavy and every client-facing draft needs a qualified human review.',
+        'Clients need advice, drafting and compliance they can trust. Privilege, confidentiality and regulated filings shape every workflow. Output is document-heavy and every client-facing draft needs a qualified review.',
       workflowLabels: {
         proposals: 'Engagement quotes and scoping',
         delivery: 'Drafting and casework',
@@ -120,7 +120,7 @@ const PROFILES: { profile: IndustryProfile; patterns: RegExp[] }[] = [
       extraQuestion: {
         key: 'matter_types',
         prompt: 'Which matters should your agents help with first?',
-        help: 'Agents are designed around the matter types you pick. Privileged work always keeps a human review gate.',
+        help: 'Agents are designed around the matter types you pick. Privileged work always keeps a review gate.',
         kind: 'multi',
         options: [
           { value: 'contracts', label: 'Contract drafting and review' },
@@ -210,7 +210,7 @@ const PROFILES: { profile: IndustryProfile; patterns: RegExp[] }[] = [
       id: 'financial',
       label: 'Financial services, fintech or insurance',
       hint:
-        'The firm works in financial services, fintech, insurance, wealth or payments. KYC, suitability, record-keeping and regulated advice shape every workflow. Client documents are sensitive and every client-facing output needs a named human reviewer.',
+        'The firm works in financial services, fintech, insurance, wealth or payments. KYC, suitability, record-keeping and regulated advice shape every workflow. Client documents are sensitive and every client-facing output needs a named reviewer.',
       workflowLabels: {
         proposals: 'Quotes, terms of business and fact finds',
         delivery: 'Policy, claim and account servicing',
@@ -220,7 +220,7 @@ const PROFILES: { profile: IndustryProfile; patterns: RegExp[] }[] = [
       extraQuestion: {
         key: 'client_documents',
         prompt: 'Which document-heavy work should your agents help with first?',
-        help: 'Sensitive documents always keep a human review gate.',
+        help: 'Sensitive documents always keep a review gate.',
         kind: 'multi',
         options: [
           { value: 'kyc', label: 'KYC, onboarding and suitability packs' },

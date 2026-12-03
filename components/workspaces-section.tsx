@@ -22,7 +22,7 @@ const WORKSPACE_FEATURES = [
   }
 ]
 
-const RESEARCH_STAGES = ["Scoped", "Gathering Evidence", "Drafting", "Human Review", "Accepted"]
+const RESEARCH_STAGES = ["Scoped", "Gathering Evidence", "Drafting", "review", "Accepted"]
 
 export function WorkspacesSection() {
   return (
@@ -109,7 +109,7 @@ export function WorkspacesSection() {
                     {[
                       "Scope a recurring market question",
                       "Gather and record evidence from approved sources",
-                      "Prepare a draft for named human review",
+                      "Prepare a draft for named review",
                     ].map((activity, i) => (
                       <div key={i} className="flex items-start gap-2 text-xs">
                         <div className="w-1 h-1 rounded-full bg-foreground/40 mt-1.5 flex-shrink-0" />

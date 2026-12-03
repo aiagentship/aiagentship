@@ -96,7 +96,7 @@ CTA: Get Free AI-Native Workspace
 
 ## Solution
 
-Heading: Shared knowledge. Clear tasks. Connected tools. Human review.
+Heading: Shared knowledge. Clear tasks. Connected tools. review.
 
 Introduction: Build one operating system for people and agents. Your company brain holds the methods and context. Approved tools provide the data and actions. Agents prepare defined work. People review evidence, handle exceptions, and stay responsible for client delivery.
 
@@ -215,7 +215,7 @@ Retain the factual comparison rows. Add delivery economics to the review descrip
 
 Heading: Put your first human + AI workflow on a shared foundation.
 
-Body: Start with the free Notion workspace. Explore the sample workflow, organize the knowledge it needs, and see how agent tasks move through human review. Then choose one recurring task to adapt for your team.
+Body: Start with the free Notion workspace. Explore the sample workflow, organize the knowledge it needs, and see how agent tasks move through review. Then choose one recurring task to adapt for your team.
 
 CTA: Get Free AI-Native Workspace
 
@@ -225,7 +225,7 @@ Consultation body: Bring one repeated task, the result your client expects, and 
 
 Consultation CTA: Discuss Your Workflow
 
-Footer summary: Intelligent systems for human + AI teams. Shared knowledge, connected tools, defined workflows, and human review, built around better client delivery.
+Footer summary: Intelligent systems for human + AI teams. Shared knowledge, connected tools, defined workflows, and review, built around better client delivery.
 
 ## FAQ changes
 

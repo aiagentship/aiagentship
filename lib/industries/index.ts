@@ -741,7 +741,7 @@ export const INDUSTRIES: IndustryVertical[] = [
       input: "PDF resumes, portfolios, work histories, right-to-work certs, tax forms, MSAs",
       extraction: "Parse messy CVs",
       validation: "Validate certs and expiration, flag gaps vs requirements, verify onboarding",
-      output: "Standardized Client Submission Dossier and Verified ATS/Spreadsheet Placement Tracker with Slack approval gates",
+      output: "Standardized Client Submission Dossier and Verified ATS/Spreadsheet Placement Tracker",
     },
     discrepancies: [
       "Expired or missing certs.",

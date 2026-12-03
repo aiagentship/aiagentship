@@ -45,7 +45,7 @@ Keep the main clock running through data and access delays; record blocked time 
 
 Track median TTFV and a slower-percentile measure for comparable deployment cohorts, alongside the percentage of all started engagements reaching verified value within the agreed target. Keep unfinished and cancelled engagements visible; a median based only on successful completions can mislead. Do not pool sample-workspace exploration, live custom implementations, SaaS customer onboarding, and unlike service workflows into one benchmark.
 
-Guardrails: output quality, human review and rework, total delivery cost, security and permission boundaries. Follow-up measures: repeated successful use, adoption by the responsible team, and sustained economic benefit. A fast first result alone does not establish a successful operating system.
+Guardrails: output quality, review and rework, total delivery cost, security and permission boundaries. Follow-up measures: repeated successful use, adoption by the responsible team, and sustained economic benefit. A fast first result alone does not establish a successful operating system.
 
 For an internal agency workflow, value belongs to the team running that workflow. For an AI SaaS deployment, it may be the SaaS customer's first business outcome. Agree whose value is being measured before choosing the event.
 
@@ -55,7 +55,7 @@ Eyebrow: Forward-Deployed Operators for human + AI teams
 
 Headline: Build the workspace for your human + AI team
 
-Subheadline: Build the systems that make humans and AI a working team. A Forward-Deployed Operator connects your knowledge, tools, agent tasks, and human review around one real workflow, with a clear path to your first measurable result.
+Subheadline: Build the systems that make humans and AI a working team. A Forward-Deployed Operator connects your knowledge, tools, agent tasks, and review around one real workflow, with a clear path to your first measurable result.
 
 Primary CTA: Get Free AI-Native Workspace
 
@@ -89,7 +89,7 @@ This is AI Agentship's proposed definition and engagement approach, not a univer
 
 1. Define value: Choose one workflow, its owner, the baseline, and the first result worth reaching.
 2. Remove blockers: Prepare the knowledge, data, access, and decisions the workflow needs.
-3. Build the system: Configure the workspace, instructions, tools, permissions, and human review.
+3. Build the system: Configure the workspace, instructions, tools, permissions, and review.
 4. Verify the result: Test real work against agreed standards and document the evidence of value.
 5. Make it repeatable: Train the owner, record exceptions, and improve the workflow before expanding.
 

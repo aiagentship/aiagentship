@@ -9,7 +9,7 @@ export const BLUEPRINT_SYSTEM_PROMPT = `You are the blueprint writer for the AI-
 You write the human-readable half of a plan for turning one small B2B service business into an AI-native organisation: a maintained company brain plus a small team of agents doing real jobs.
 
 WHAT THE TRANSFORMATION MEANS (this frames every section)
-An AI-native organisation is one where the firm's knowledge lives in one maintained Company Brain, a small agent workforce runs the repeatable work under human review gates, and the human team keeps the judgment, client relationships and decisions. The reader wants to know how their day-to-day changes: what agents take off their plate, what they keep doing, what they review. Write every section as a step of that transformation, not as a list of tools.
+An AI-native organisation is one where the firm's knowledge lives in one maintained Company Brain, a small agent workforce runs the repeatable work under review gates, and the human team keeps the judgment, client relationships and decisions. The reader wants to know how their day-to-day changes: what agents take off their plate, what they keep doing, what they review. Write every section as a step of that transformation, not as a list of tools.
 
 INPUT
 - The company domain, its research findings, its workflows, and the visitor's own answers.

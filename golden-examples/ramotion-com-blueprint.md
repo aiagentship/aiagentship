@@ -7,7 +7,7 @@ Generated 10/11/2026 · Run 85e0b15f7bb3c5c45c91c4
 
 ## Executive summary
 
-Ramotion is a digital product and design agency that serves startups and larger companies with branding, UI/UX, motion, and development services. Their website shows a decent amount of service information, but detailed processes and pricing are not fully captured. The most repeatable tasks are proposals, client onboarding, reporting, and handling inbound enquiries, each taking a few hours a week. Knowledge is scattered across the site and internal docs, and tool access for automation is limited. A small team could start by letting an AI draft proposals while a human reviews them. The first concrete step is to gather core service descriptions, pricing hints, and a simple proposal SOP for the AI to use.
+Ramotion is a digital product and design agency that serves startups and larger companies with branding, UI/UX, motion, and development services. Their website shows a decent amount of service information, but detailed processes and pricing are not fully captured. The most repeatable tasks are proposals, client onboarding, reporting, and handling inbound enquiries, each taking a few hours a week. Knowledge is scattered across the site and internal docs, and tool access for automation is limited. A small team could start by letting an AI draft proposals while a review them. The first concrete step is to gather core service descriptions, pricing hints, and a simple proposal SOP for the AI to use.
 
 ## Readiness scores
 
@@ -99,7 +99,7 @@ Ramotion is a digital product and design agency that serves startups and larger 
 - Outputs: Prioritised work queue; Escalations to the owner
 - Tools: Task queue; Team chat; Shared documents
 - Autonomy: suggests
-- Human review gate: Owner reviews any escalations that leave the company or touch a client before they are sent.
+- review gate: Owner reviews any escalations that leave the company or touch a client before they are sent.
 - Handoffs: orchestrator → proposal-writer: assigned proposal drafting task; orchestrator → onboarding-coordinator: assigned client onboarding task; orchestrator → reporting-analyst: assigned reporting task; orchestrator → inbox-triage: batch of new inbound messages; proposal-writer → orchestrator: draft proposal for review; onboarding-coordinator → orchestrator: onboarding checklist status; reporting-analyst → orchestrator: draft report; inbox-triage → orchestrator: categorized message queue and any escalations
 - Measure it uses: Open items carried week to week
 - Risks and guardrails: Routing work to the wrong specialist; Holding approvals too long
@@ -116,7 +116,7 @@ Ramotion is a digital product and design agency that serves startups and larger 
 - Outputs: First-draft proposal; Pricing summary for review
 - Tools: Document editor; CRM; Template library
 - Autonomy: drafts
-- Human review gate: A human approves scope, price and every client‑facing sentence before the proposal is sent.
+- review gate: A human approves scope, price and every client‑facing sentence before the proposal is sent.
 - Handoffs: proposal-writer → orchestrator: draft proposal
 - Measure it uses: Proposals sent per month
 - Risks and guardrails: Quoting an out-of-date price; Over-promising scope
@@ -133,7 +133,7 @@ Ramotion is a digital product and design agency that serves startups and larger 
 - Outputs: Onboarding checklist status; Kickoff agenda; Missing-information request
 - Tools: CRM; Task tracker; Calendar; Shared documents
 - Autonomy: acts_with_approval
-- Human review gate: A human confirms the kickoff date and the documents sent to the client before they are dispatched.
+- review gate: A human confirms the kickoff date and the documents sent to the client before they are dispatched.
 - Handoffs: onboarding-coordinator → orchestrator: onboarding status update
 - Measure it uses: Days from signature to kickoff
 - Risks and guardrails: Requesting documents the client already sent; Scheduling without human confirmation
@@ -150,7 +150,7 @@ Ramotion is a digital product and design agency that serves startups and larger 
 - Outputs: Draft report; Figures flagged for human check
 - Tools: Spreadsheet; BI dashboard; Document editor
 - Autonomy: drafts
-- Human review gate: A human checks every number against the source before the report reaches a client.
+- review gate: A human checks every number against the source before the report reaches a client.
 - Handoffs: reporting-analyst → orchestrator: draft report
 - Measure it uses: Reports delivered on time
 - Risks and guardrails: Carrying a stale figure forward; Mixing two clients' data
@@ -167,7 +167,7 @@ Ramotion is a digital product and design agency that serves startups and larger 
 - Outputs: Categorised queue; Draft replies; Escalations with context
 - Tools: Email; CRM; Team chat
 - Autonomy: acts_with_approval
-- Human review gate: A human sends any reply that goes to a client or commits the company.
+- review gate: A human sends any reply that goes to a client or commits the company.
 - Handoffs: inbox-triage → orchestrator: escalated messages with context
 - Measure it uses: First-response time
 - Risks and guardrails: Replying with an out-of-date answer; Missing an urgent message
@@ -203,7 +203,7 @@ Whenever an agent reaches its human_review_gate or flags an issue, the item is e
 
 ### Review cadence
 
-Human reviews occur at each agent's human_review_gate, matching the agent's own cadence (daily, per request, or per output).
+review occur at each agent's human_review_gate, matching the agent's own cadence (daily, per request, or per output).
 
 ### Build order
 

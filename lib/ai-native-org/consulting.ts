@@ -328,7 +328,7 @@ export const CONSULTING_DEMOS: OrgDemo[] = [
     ],
     guardrails: [
       'The client’s process owners approve the target workflow before configuration begins',
-      'A wider rollout starts only after a human reviews pilot usage and open objections',
+      'A wider rollout starts only after a review pilot usage and open objections',
       'Change communications to staff are approved by the client’s leadership, not sent by the firm',
     ],
     outputs: [
