@@ -4,6 +4,7 @@ import { useMemo, useState, useRef } from 'react'
 import { upload } from '@vercel/blob/client'
 import Link from 'next/link'
 import { BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
+import { INDUSTRIES, harnessNameFor } from '@/lib/industries'
 import {
   calculateQuote,
   formatQuoteOptionLabel,
@@ -18,29 +19,27 @@ import {
   type TeamSizeReviewing,
 } from '@/lib/quoteCalculator'
 
-const VERTICALS = [
-  { value: 'accounting-tax-audit', label: 'Accounting, Tax & Audit Firms - The Close & Tie-Out Harness' },
-  { value: 'pe-vc-deal-teams', label: 'PE & VC Deal Teams - The Diligence Harness' },
-  { value: 'ma-corporate-dev', label: 'M&A & Corporate Development - The Deal-Room Harness' },
-  { value: 'commercial-insurance', label: 'Commercial Insurance Brokers - The Policy & Quote Harness' },
-  { value: 'logistics-freight', label: 'Logistics & Freight Forwarders - The Customs & Manifest Harness' },
-  { value: 'consulting-advisory', label: 'Consulting & Advisory Firms - The RFP & Discovery Harness' },
-  { value: 'b2b-sales-revops', label: 'B2B Sales & Enterprise Revenue - The RevOps & Contract Harness' },
-  { value: 'digital-creative-agencies', label: 'Digital & Creative Agencies - The Client Intake & Scope Harness' },
-  { value: 'construction-real-estate', label: 'Construction & Commercial Real Estate - The Draw & Underwriting Harness' },
-  { value: 'biotech-healthcare', label: 'Biotech & Healthcare - The Regulatory & Trial Harness' },
-  { value: 'manufacturing', label: 'Manufacturing - The BOM & Quality Harness' },
-  { value: 'automotive-supply-chain', label: 'Automotive & Supply Chain - The PPAP & Supplier Harness' },
-  { value: 'defense-tech', label: 'Defense Tech & Contractors - The Defense RFP & Compliance Harness' },
-  { value: 'agritech', label: 'Agritech & Food Export - The Agri-Traceability & Export Harness' },
-  { value: 'natural-resources-mining', label: 'Natural Resources & Mining - The Resource & Permit Diligence Harness' },
-  { value: 'legal-compliance', label: 'Legal & Compliance Operations - The Contract & Matter Harness' },
-  { value: 'recruitment-talent-networks', label: 'Recruitment Agencies & Talent Networks - The Candidate & Placement Harness' },
-  { value: 'energy-utilities', label: 'Energy & Utilities - The Grid, Lease & Permit Harness' },
-  { value: 'wealth-management-family-offices', label: 'Wealth Management & Family Offices - The Portfolio & Tax-Packet Harness' },
-  { value: 'mortgage-lenders-title-companies', label: 'Mortgage Lenders & Title Companies - The Loan File & Closing Harness' },
-  { value: 'clinical-research-organizations', label: 'Clinical Research Organizations (CROs) & Pharma - The eTMF & Trial Compliance Harness' },
-]
+const VERTICAL_GROUPS = ['Finance & Deal Teams', 'Professional Services & Legal', 'Supply Chain, Construction & Energy', 'Healthcare, Biotech & Defense'] as const
+
+const FINANCE_VERTICALS = new Set(['accounting-tax-audit', 'pe-vc-deal-teams', 'ma-corporate-dev', 'commercial-insurance', 'b2b-sales-revops', 'wealth-management-family-offices', 'mortgage-lenders-title-companies'])
+const PROFESSIONAL_VERTICALS = new Set(['consulting-advisory', 'legal-compliance', 'recruitment-talent-networks', 'digital-creative-agencies'])
+const SUPPLY_CHAIN_VERTICALS = new Set(['logistics-freight', 'construction-real-estate', 'manufacturing', 'automotive-supply-chain', 'agritech', 'natural-resources-mining', 'energy-utilities'])
+
+function verticalGroupFor(slug: string): (typeof VERTICAL_GROUPS)[number] {
+  if (FINANCE_VERTICALS.has(slug)) return 'Finance & Deal Teams'
+  if (PROFESSIONAL_VERTICALS.has(slug)) return 'Professional Services & Legal'
+  if (SUPPLY_CHAIN_VERTICALS.has(slug)) return 'Supply Chain, Construction & Energy'
+  return 'Healthcare, Biotech & Defense'
+}
+
+const VERTICALS = INDUSTRIES.map((v) => ({
+  value: v.slug,
+  label: v.name,
+  harnessName: v.harnessName ?? harnessNameFor(v.slug),
+  group: verticalGroupFor(v.slug),
+}))
+
+const GROUPED_VERTICALS = VERTICAL_GROUPS.map((group) => ({ group, items: VERTICALS.filter((v) => v.group === group) })).filter((g) => g.items.length > 0)
 
 const DOC_TYPES = ['Invoices & Receipts', 'Contracts & MSAs', 'Bank & Financial Statements', 'Tax Packets / K-1s', 'RFPs & SOWs', 'Logistics / Customs Manifests']
 const BOTTLENECKS = ['Inbox chasing & missing documents', 'Copy-pasting PDF numbers into Excel/Sheets', 'Cross-document error & compliance checks', 'Slow partner/legal sign-offs']
@@ -69,7 +68,6 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0)
   const [url, setUrl] = useState('')
   const [vertical, setVertical] = useState('')
-  const [verticalQuery, setVerticalQuery] = useState('')
   const [docTypes, setDocTypes] = useState<string[]>([])
   const [monthlyDocs, setMonthlyDocs] = useState<MonthlyDocs | ''>('')
   const [avgPages, setAvgPages] = useState<AvgPagesPerDoc | ''>('')
@@ -99,11 +97,6 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
 
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
   const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages)
-  const filteredVerticals = useMemo(() => {
-    const q = verticalQuery.trim().toLowerCase()
-    if (!q) return VERTICALS
-    return VERTICALS.filter((v) => `${v.label} ${v.value}`.toLowerCase().includes(q))
-  }, [verticalQuery])
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -170,15 +163,28 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
         {step === 0 && (
           <>
             <div>
-              <label htmlFor="qa-vertical-search" className="block text-sm font-semibold">Search vertical</label>
-              <input id="qa-vertical-search" type="search" value={verticalQuery} onChange={(e) => setVerticalQuery(e.target.value)} placeholder="Search verticals…" className={`${inputCls} mt-2`} />
-            </div>
-            <div>
-              <label htmlFor="qa-vertical" className="block text-sm font-semibold">Vertical *</label>
-              <select id="qa-vertical" required value={vertical} onChange={(e) => setVertical(e.target.value)} className={`${inputCls} mt-2`}>
-                <option value="">Select your vertical…</option>
-                {filteredVerticals.map((v) => <option key={v.value} value={v.value}>{v.label}</option>)}
-              </select>
+              <p className="block text-sm font-semibold">Vertical *</p>
+              <p className="mt-1 text-[12.5px] text-text-dim">Choose your vertical. One click selects it and shows its paired harness.</p>
+              <div className="mt-3 space-y-5">
+                {GROUPED_VERTICALS.map(({ group, items }) => (
+                  <section key={group} aria-label={group}>
+                    <h4 className="text-[12px] font-semibold uppercase tracking-wide text-text-dim">{group}</h4>
+                    <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {items.map((v) => {
+                        const selected = vertical === v.value
+                        return (
+                          <button type="button" key={v.value} aria-pressed={selected} onClick={() => setVertical(v.value)}
+                            className={`glass-panel p-4 text-left transition ${selected ? 'glass-strong border-[var(--accent-ink)]' : 'hover:border-white/90'}`}>
+                            <span className="block text-[14px] font-semibold leading-snug">{v.label}</span>
+                            <span className="mt-2 block text-[12px] leading-relaxed text-text-dim">{v.harnessName}</span>
+                            {selected && <span className="mt-2 block text-[11px] font-semibold" style={{ color: 'var(--accent-ink)' }}>Selected</span>}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </section>
+                ))}
+              </div>
             </div>
             <div>
               <p className="text-sm font-semibold">Document types</p>
