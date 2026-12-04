@@ -17,7 +17,7 @@ export default function WhoWeServeIndexPage() {
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
         <span className="section-eyebrow">Who We Serve</span>
-        <h1 className="mt-3">AI Departments, Not AI Employees, for Every Niche.</h1>
+        <h1 className="mt-3">AI Departments, Not AI Employees, for Your Business.</h1>
         <p className="mt-6 max-w-2xl text-lg text-slate-600">
           We deploy a governed Company Harness inside your existing stack. The Company Brain holds your rules; Skills Packs, MCP connectors, a Sandboxed Agent Computer, and mandatory human approval gates turn repetitive work into reliable execution. Owned infrastructure, zero lock-in.
         </p>

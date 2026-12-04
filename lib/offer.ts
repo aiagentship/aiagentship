@@ -186,7 +186,7 @@ export const CTAS = {
   auditRun: { label: 'Run free audit', url: '/audit' },
   agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
-  booking: { label: 'Book 15-Min Scoping Call', url: BOOKING_URL },
+  booking: { label: 'Book 15-Min Call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
 
@@ -692,17 +692,19 @@ export const FINAL_CTA = {
 
 // NAVIGATION
 export const NAV_LINKS = [
-  { label: 'The Engine', url: '/harness-audit' },
+  { label: 'Company Harness', url: '/company-harness' },
   {
     label: 'Audits',
     url: '/harness-audit',
     children: [
-      { label: 'Company Harness Audit', url: '/harness-audit' },
-      { label: 'Document Workflow Audit', url: '/document-audit' },
+      { label: '60s Company Harness Audit', url: '/harness-audit' },
+      { label: '60s Document Workflow Audit', url: '/document-audit' },
+      { label: 'AI-Ready Site Audit', url: '/site-audit' },
     ],
   },
   { label: 'Who We Serve', url: '/who-we-serve' },
-  { label: 'FAQ', url: '/faq' },
+  { label: 'Pricing', url: '/pricing' },
+  { label: 'Book 15-Min Call', url: BOOKING_URL },
 ] as const
 
 // TRUST & GUARDRAILS (claims discipline), 

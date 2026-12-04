@@ -52,15 +52,32 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
   const progress = useMemo(() => Math.round((step / 3) * 100), [step])
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
 
+  function validationError(currentStep: number): string {
+    if (currentStep === 0) {
+      if (!companyName.trim()) return 'Enter your company name.'
+      if (!websiteUrl.trim()) return 'Enter your company website.'
+      if (!teamSize) return 'Select your team size.'
+      if (!currentAiSetup) return 'Select your current AI setup.'
+      if (!weeklyPromptingHours) return 'Select weekly prompting hours.'
+    }
+    if (currentStep === 3) {
+      if (!fullName.trim()) return 'Enter your full name.'
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(workEmail.trim())) return 'Enter a valid work email.'
+    }
+    return ''
+  }
+
+  function goNext() {
+    const message = validationError(step)
+    if (message) { setError(message); return }
+    setError('')
+    setStep((s) => Math.min(3, s + 1))
+  }
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!companyName.trim()) { setError('Enter your company name.'); return }
-    if (!websiteUrl.trim()) { setError('Enter your company website.'); return }
-    if (!teamSize) { setError('Select your team size.'); return }
-    if (!currentAiSetup) { setError('Select your current AI setup.'); return }
-    if (!weeklyPromptingHours) { setError('Select weekly prompting hours.'); return }
-    if (!fullName.trim()) { setError('Enter your full name.'); return }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(workEmail.trim())) { setError('Enter a valid work email.'); return }
+    const message = validationError(0) || validationError(3)
+    if (message) { setError(message); return }
 
     setStatus('submitting'); setError('')
     try {
@@ -182,7 +199,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
         <div className="flex flex-wrap items-center justify-between gap-3">
           {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="glass-button">Back</button> : <span />}
           {step < 3 ? (
-            <button type="button" onClick={() => { setError(''); setStep(step + 1) }} className="glass-button glass-button--primary">Next</button>
+            <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
               {status === 'submitting' ? 'Generating blueprint…' : 'Generate My Company Harness Blueprint →'}

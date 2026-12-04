@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContentShell } from '@/components/content-shell'
 import { AdpQuoteWidget } from '@/components/adp-quote-widget'
+import { CompanyHarnessDeployment } from '@/components/company-harness-deployment'
 import { INDUSTRIES, getIndustry, harnessNameFor, deploymentPricingFor } from '@/lib/industries'
 import { BRAND, CTAS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
@@ -46,6 +47,8 @@ export default async function WhoWeServePage({ params }: Props) {
           {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
         </p>
       </header>
+
+      <CompanyHarnessDeployment niche={v.name} harnessName={v.harnessName ?? harnessNameFor(v.slug)} />
 
       <section className="!py-8" aria-labelledby="business-h">
         <h2 id="business-h">Business Model &amp; Key Document Activity</h2>

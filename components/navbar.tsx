@@ -41,16 +41,16 @@ export function Navbar() {
               const children = 'children' in link ? link.children : []
               if (children.length > 0) {
                 return (
-                  <details key={link.url + link.label} className="relative">
-                    <summary className="nav-link list-none">{link.label}</summary>
-                    <div className="absolute left-0 top-full mt-2 min-w-56 rounded-xl border border-[#E5E7EB] bg-white p-2 shadow-sm">
+                  <div key={link.url + link.label} className="group relative">
+                    <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded="false">{link.label} ▾</button>
+                    <div className="invisible absolute left-0 top-full z-50 min-w-60 rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       {children.map((child) => (
-                        <Link key={child.url} href={child.url} className="block rounded-lg px-3 py-2 text-[13px] hover:bg-[#F3F4F6]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
+                        <Link key={child.url} href={child.url} className="block rounded-lg px-3 py-2 text-[13px] text-[#111111] hover:bg-[#F8FAFC]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
                           {child.label}
                         </Link>
                       ))}
                     </div>
-                  </details>
+                  </div>
                 )
               }
               return (

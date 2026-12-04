@@ -14,16 +14,16 @@ export function HomepageOrg() {
             <div className="hero-copy">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                COMPANY HARNESS INFRASTRUCTURE DEPLOYMENT · RUN YOUR OPERATIONS WITH AI AGENTS
+                COMPANY HARNESS DEPLOYMENT · TURNING AI HABITS INTO OWNED SYSTEMS
               </span>
 
-              <h1 className="hero-title mt-5">
-                <span className="hero-title__line">You Replaced Clicking Software With Typing Prompts.</span>
-                <span className="hero-title__line">We Deploy the Company Harness That Runs Without You.</span>
+              <h1 className="hero-title mt-5 max-w-4xl">
+                <span className="hero-title__line">Your Team Already Uses AI.</span>
+                <span className="hero-title__line">We Deploy the Company Harness That Compounds.</span>
               </h1>
 
               <p className="hero-lede mt-5">
-                Moving from Notion and Salesforce to Claude Code, Codex, or Grok didn&rsquo;t automate your company; it simply traded clicking software for manual prompting. Generating more text feels productive, yet nothing moves forward unless someone sits at the keyboard. In 7 days, we deploy a governed Company Harness directly inside your stack; unifying your Company Brain, Skills Packs, MCP Tool Mesh, and dedicated Agent Computer so long-running agents run your sales, onboarding, support, and operations 24/7 while your team only steps in to click Approve.
+                Individual prompts in Claude, Codex, or Grok make people faster, but personal habits vanish when they close their laptop. In 7 days, we deploy a governed Company Harness inside your stack, unifying your Company Brain, Skills Packs, MCP tools, and Agent Computer so long-running agents run your operations 24/7 while your team only clicks Approve.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">

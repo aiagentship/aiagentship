@@ -96,16 +96,34 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   }), [vertical, docTypes, monthlyDocs, avgPages, teamSize, deploymentMode, stack])
 
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
-  const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages)
+  const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages && teamSize)
   const selectedVertical = VERTICALS.find((v) => v.value === vertical)
+
+  function validationError(currentStep: number): string {
+    if (currentStep === 0 && !vertical) return 'Select your vertical.'
+    if (currentStep === 1) {
+      if (!monthlyDocs) return 'Select your monthly document count.'
+      if (!avgPages) return 'Select your average pages per document.'
+      if (!teamSize) return 'Select your team size.'
+    }
+    if (currentStep === 3) {
+      if (!url.trim()) return 'Enter your company website URL.'
+      if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
+    }
+    return ''
+  }
+
+  function goNext() {
+    const message = validationError(step)
+    if (message) { setError(message); return }
+    setError('')
+    setStep((s) => Math.min(3, s + 1))
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!url.trim()) { setError('Enter your company website URL.'); return }
-    if (!vertical) { setError('Select your vertical.'); return }
-    if (!monthlyDocs) { setError('Select your monthly document count.'); return }
-    if (!avgPages) { setError('Select your average pages per document.'); return }
-    if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { setError('Enter a valid work email.'); return }
+    const message = validationError(0) || validationError(1) || validationError(3)
+    if (message) { setError(message); return }
     setStatus('submitting'); setError('')
     try {
       const res = await fetch('/api/quote-audit', {
@@ -203,7 +221,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
                 </div>
               </div>
               <div>
-                <p className="block text-sm font-semibold">Average Pages per Document</p>
+                <p className="block text-sm font-semibold">Average Pages per Document *</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {QUOTE_AVG_PAGES_PER_DOC.map((a) => (
                     <button type="button" key={a} aria-pressed={avgPages === a} onClick={() => setAvgPages(a)}
@@ -214,7 +232,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
                 </div>
               </div>
               <div>
-                <p className="block text-sm font-semibold">Team size reviewing documents</p>
+                <p className="block text-sm font-semibold">Team size reviewing documents *</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {QUOTE_TEAM_SIZE_REVIEWING.map((t) => (
                     <button type="button" key={t} aria-pressed={teamSize === t} onClick={() => setTeamSize(t)}
@@ -267,7 +285,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
               <input id="qa-url" type="text" inputMode="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://yourcompany.com" className={`${inputCls} mt-2`} />
             </div>
             <div>
-              <label htmlFor="qa-email" className="block text-sm font-semibold">Work email *</label>
+              <label htmlFor="qa-email" className="block text-sm font-semibold">Work Email *</label>
               <input id="qa-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" className={`${inputCls} mt-2`} />
               <p className="mt-1 text-[12px] text-text-dim">Your blueprint and PDF quote land in this inbox in about 60 seconds. Nothing to click, no call, no follow-up.</p>
             </div>
@@ -309,7 +327,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
             <button type="button" onClick={() => setStep(step - 1)} className="glass-button">Back</button>
           ) : <span />}
           {step < 3 ? (
-            <button type="button" onClick={() => { setError(''); setStep(step + 1) }} className="glass-button glass-button--primary">Next</button>
+            <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
               {status === 'submitting' ? 'Running your workflow through our ADP harness…' : 'Send my blueprint + quote'}

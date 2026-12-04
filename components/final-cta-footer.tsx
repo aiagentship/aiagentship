@@ -39,7 +39,7 @@ export function Footer() {
     <footer className="glass-panel glass-footer">
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
         <div>
-      <p className="section-eyebrow mb-4" style={{ color: '#0F3D3E' }}>Who we serve</p>
+      <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who we serve</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {[
           { label: 'Accounting, Tax & Audit Firms', href: '/who-we-serve/accounting-tax-audit' },
