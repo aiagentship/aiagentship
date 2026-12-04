@@ -104,33 +104,36 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
     <div className={`glass-panel glass-strong p-6 md:p-8 ${compact ? '' : ''}`}>
       <span className="section-eyebrow">60-Second Company Harness Audit</span>
       <h3 className="mt-3 text-lg font-semibold">Generate My Company Harness Blueprint</h3>
-      <p className="mt-2 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]} · {progress}% complete</p>
+      <p className="mt-2 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E7EB]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
+        <div className="h-full rounded-full bg-[#111111] transition-all" style={{ width: `${progress}%` }} />
+      </div>
 
       <form onSubmit={onSubmit} className="mt-4 space-y-5">
         {step === 0 && (
           <>
             <div>
-              <label htmlFor="cha-company" className="block text-sm font-semibold">Company Name</label>
+              <label htmlFor="cha-company" className="block text-sm font-semibold">Company Name <Required /></label>
               <input id="cha-company" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={`${inputCls} mt-2`} />
             </div>
             <div>
-              <label htmlFor="cha-website" className="block text-sm font-semibold">Company Website URL</label>
+              <label htmlFor="cha-website" className="block text-sm font-semibold">Company Website URL <Required /></label>
               <input id="cha-website" type="text" inputMode="url" required value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://yourcompany.com" className={`${inputCls} mt-2`} />
             </div>
             <div>
-              <p className="text-sm font-semibold">Team size</p>
+              <p className="text-sm font-semibold">Team Size <Required /></p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {TEAM_SIZES.map((t) => <Chip key={t} active={teamSize === t} onClick={() => setTeamSize(t)}>{t}</Chip>)}
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold">Current AI setup</p>
+              <p className="text-sm font-semibold">Current AI Setup <Required /></p>
               <div className="mt-2 grid gap-2">
                 {AI_SETUPS.map((a) => <Chip key={a} active={currentAiSetup === a} onClick={() => setCurrentAiSetup(a)}>{a}</Chip>)}
               </div>
             </div>
             <div>
-              <p className="text-sm font-semibold">Weekly prompting hours</p>
+              <p className="text-sm font-semibold">Weekly Prompting Hours <Required /></p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {WEEKLY_HOURS.map((h) => <Chip key={h} active={weeklyPromptingHours === h} onClick={() => setWeeklyPromptingHours(h)}>{h}</Chip>)}
               </div>
@@ -164,11 +167,11 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
               <p className="mt-1">{teamSize === '21–50 people' || teamSize === '50+ people' ? '$10,000 Multi-Department Harness' : '$5,000 Core Single-Team Harness'} for {teamSize || 'your team'}.</p>
             </div>
             <div>
-              <label htmlFor="cha-name" className="block text-sm font-semibold">Full name</label>
+              <label htmlFor="cha-name" className="block text-sm font-semibold">Full Name <Required /></label>
               <input id="cha-name" required value={fullName} onChange={(e) => setFullName(e.target.value)} className={`${inputCls} mt-2`} />
             </div>
             <div>
-              <label htmlFor="cha-email" className="block text-sm font-semibold">Work email</label>
+              <label htmlFor="cha-email" className="block text-sm font-semibold">Work Email <Required /></label>
               <input id="cha-email" type="email" required value={workEmail} onChange={(e) => setWorkEmail(e.target.value)} className={`${inputCls} mt-2`} />
             </div>
           </>
@@ -189,6 +192,10 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
       </form>
     </div>
   )
+}
+
+function Required() {
+  return <span className="text-destructive" aria-hidden="true">*</span>
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {

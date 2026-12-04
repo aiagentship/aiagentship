@@ -132,7 +132,7 @@ export function CompanyHarnessSections() {
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="outcomes-h">
+      <section className="py-20 px-6 slack-watermark" aria-labelledby="outcomes-h">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">Long-Running Agents</span>

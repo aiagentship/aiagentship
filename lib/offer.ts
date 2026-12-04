@@ -181,12 +181,12 @@ export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
-  primary: { label: '60s document workflow audit', url: '/document-audit' },
+  primary: { label: 'Take the 60s Company Harness Audit', url: '/harness-audit' },
   secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
   auditRun: { label: 'Run free audit', url: '/audit' },
   agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audit' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
-  booking: { label: 'Book 15-minute scoping call', url: BOOKING_URL },
+  booking: { label: 'Book 15-Min Scoping Call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
 
@@ -692,13 +692,17 @@ export const FINAL_CTA = {
 
 // NAVIGATION
 export const NAV_LINKS = [
-  { label: 'ADP', url: '/adp' },
-  { label: 'Document Audit', url: '/document-audit' },
-  { label: 'AI-Native Org', url: '/ai-native-org' },
-  { label: 'Org Audit', url: '/org-audit' },
-  { label: 'Pricing', url: '/pricing' },
-  { label: 'About', url: '/about' },
-  { label: 'Who We Serve', url: '/industries' },
+  { label: 'The Engine', url: '/harness-audit' },
+  {
+    label: 'Audits',
+    url: '/harness-audit',
+    children: [
+      { label: 'Company Harness Audit', url: '/harness-audit' },
+      { label: 'Document Workflow Audit', url: '/document-audit' },
+    ],
+  },
+  { label: 'Who We Serve', url: '/who-we-serve' },
+  { label: 'FAQ', url: '/faq' },
 ] as const
 
 // TRUST & GUARDRAILS (claims discipline), 

@@ -10,7 +10,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Close & Tie-Out Harness",
     category: "standard",
     heroSub:
-      "Turn a client’s shoebox of receipts and statements into audit-ready workpapers in a fraction of the time. Catch missing receipts, unmatched entries, and tie-out gaps before review instead of after. Drafted by agents. Validated by rules. Approved by you.",
+      "Turn a client’s shoebox of receipts and statements into audit-ready workpapers in a fraction of the time. Catch missing receipts, unmatched entries, and tie-out gaps before review instead of after.",
     revenueEngine: "Fixed-fee monthly closes, tax returns, and audit engagements where firm profitability depends on senior-to-junior leverage and hitting strict filing deadlines without write-offs.",
     keyActivities: [
       "Chasing and collecting monthly bank statements, credit card PDFs, K-1s, W-2s, and payroll registers across hundreds of client entities.",
@@ -55,7 +55,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Diligence Harness",
     category: "standard",
     heroSub:
-      "Compress weeks of financial diligence into a defensible red-flag matrix and investment memo. Surface revenue, ownership, and cash discrepancies across the data room before the term sheet is signed. Drafted by agents. Validated by rules. Approved by you.",
+      "Compress weeks of financial diligence into a defensible red-flag matrix and investment memo. Surface revenue, ownership, and cash discrepancies across the data room before the term sheet is signed.",
     revenueEngine: "Carry and management fees driven by deal velocity, screening more opportunities, winning competitive allocations, and catching financial red flags before signing term sheets.",
     keyActivities: [
       "Ingesting, renaming, and indexing unstructured Virtual Data Room (VDR) zip folders across dozens of active targets.",
@@ -100,7 +100,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Deal-Room Harness",
     category: "standard",
     heroSub:
-      "Abstract thousands of contract clauses before the LOI expires. Flag change-of-control, assignment, and IP gaps across the data room in days instead of weeks. Drafted by agents. Validated by rules. Approved by you.",
+      "Abstract thousands of contract clauses before the LOI expires. Flag change-of-control, assignment, and IP gaps across the data room in days instead of weeks.",
     revenueEngine: "Accretive acquisitions and clean post-merger integrations where deal certainty and speed to close prevent valuation erosion and broken transactions.",
     keyActivities: [
       "Auditing seller disclosure schedules against customer/vendor MSAs and hidden contract amendments.",
@@ -145,7 +145,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Policy & Quote Harness",
     category: "standard",
     heroSub:
-      "Compare carrier quotes side by side before renewal day. Catch coverage gaps, deductible mismatches, and excluded perils before the client signs. Drafted by agents. Validated by rules. Approved by you.",
+      "Compare carrier quotes side by side before renewal day. Catch coverage gaps, deductible mismatches, and excluded perils before the client signs.",
     revenueEngine: "Placement commissions and annual policy renewals where retention and Errors & Omissions (E&O) protection depend on accurate coverage comparisons and rapid quote turnarounds.",
     keyActivities: [
       "Parsing multi-carrier quote PDFs arriving in inconsistent formats and comparing limits, deductibles, and exclusions side by side.",
@@ -190,7 +190,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Customs & Manifest Harness",
     category: "standard",
     heroSub:
-      "Validate every document before the container reaches port. Catch weight, value, and HS code mismatches that cause holds and fines. Drafted by agents. Validated by rules. Approved by you.",
+      "Validate every document before the container reaches port. Catch weight, value, and HS code mismatches that cause holds and fines.",
     revenueEngine: "Per-shipment brokerage margins and volume contracts where profitability relies on rapid customs clearance and avoiding demurrage, detention, or misdeclaration penalties.",
     keyActivities: [
       "Extracting line-item SKUs, weights, piece counts, and HS codes from emailed Commercial Invoices and Packing Lists.",
@@ -235,7 +235,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The RFP & Discovery Harness",
     category: "standard",
     heroSub:
-      "Turn a lengthy RFP and discovery dump into a first-draft SOW before the deadline. Catch missed requirements, stale rates, and scope conflicts early. Drafted by agents. Validated by rules. Approved by you.",
+      "Turn a lengthy RFP and discovery dump into a first-draft SOW before the deadline. Catch missed requirements, stale rates, and scope conflicts early.",
     revenueEngine: "High-margin advisory retainers and fixed-scope engagements where utilization rates suffer when senior partners spend unbillable hours on RFP responses and discovery prep.",
     keyActivities: [
       "Shredding 80+ page client RFPs into structured compliance matrices and mandatory response checklists.",
@@ -280,7 +280,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The RevOps & Contract Harness",
     category: "standard",
     heroSub:
-      "Answer enterprise RFPs and security questionnaires in days, not weeks. Catch contradictory answers, non-standard terms, and revenue recognition errors before signature. Drafted by agents. Validated by rules. Approved by you.",
+      "Answer enterprise RFPs and security questionnaires in days, not weeks. Catch contradictory answers, non-standard terms, and revenue recognition errors before signature.",
     revenueEngine: "Net-new ARR velocity where quarterly quota attainment depends on shortening enterprise procurement, InfoSec review, and legal redline cycles.",
     keyActivities: [
       "Completing repetitive 100-300 question enterprise InfoSec and vendor onboarding spreadsheets using approved security documentation.",
@@ -325,7 +325,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Client Intake & Scope Harness",
     category: "standard",
     heroSub:
-      "Catch scope creep before it eats your margin and ship client reports on time. Match deliverables to SOWs and flag unapproved changes early. Drafted by agents. Validated by rules. Approved by you.",
+      "Catch scope creep before it eats your margin and ship client reports on time. Match deliverables to SOWs and flag unapproved changes early.",
     revenueEngine: "Monthly retainers and campaign sprints where margins depend on fast client onboarding and preventing unbilled scope creep.",
     keyActivities: [
       "Collecting and verifying client onboarding questionnaires, brand guidelines, ad account exports, and creative briefs.",
@@ -370,7 +370,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Draw & Underwriting Harness",
     category: "standard",
     heroSub:
-      "Level bids, flag unapproved change orders, and abstract leases in days. Catch scope gaps and missed escalations before hitting the bottom line. Drafted by agents. Validated by rules. Approved by you.",
+      "Level bids, flag unapproved change orders, and abstract leases in days. Catch scope gaps and missed escalations before hitting the bottom line.",
     revenueEngine: "Development fees, loan originations, and asset yields where cash flow depends on error-free draw releases and rapid property underwriting.",
     keyActivities: [
       "Reconciling subcontractor AIA pay applications (G702/G703) against approved change orders and conditional/unconditional lien waivers.",
@@ -415,7 +415,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Regulatory & Trial Harness",
     category: "regulated",
     heroSub:
-      "Turn protocol deviations and regulatory submissions into review-ready packages in days. Catch consent, dosing, and filing gaps before reaching the regulator. Drafted by agents. Validated by rules. Approved by you.",
+      "Turn protocol deviations and regulatory submissions into review-ready packages in days. Catch consent, dosing, and filing gaps before reaching the regulator.",
     revenueEngine: "R&D milestones, clinical trial progression, and regulatory approvals where documentation accuracy directly governs FDA/GMP compliance and commercialization timelines.",
     keyActivities: [
       "Auditing batch manufacturing records and supplier Certificates of Analysis (CoAs) against release specifications.",
@@ -460,7 +460,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The BOM & Quality Harness",
     category: "regulated",
     heroSub:
-      "Reconcile bills of materials against quality records and supplier certs before production. Catch revision mismatches, missing certifications, and nonconformance gaps early. Drafted by agents. Validated by rules. Approved by you.",
+      "Reconcile bills of materials against quality records and supplier certs before production. Catch revision mismatches, missing certifications, and nonconformance gaps early.",
     revenueEngine: "Production throughput and gross margin protection, preventing costly line stoppages, scrap, and supplier pricing discrepancies.",
     keyActivities: [
       "Reconciling Engineering Change Orders (ECOs) and multi-level Bills of Materials (BOMs) against supplier quotes and purchase orders.",
@@ -505,7 +505,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The PPAP & Supplier Harness",
     category: "regulated",
     heroSub:
-      "Validate PPAP packages and supplier documents before launch. Catch missing certifications, capability gaps, and part mismatches across the supply base. Drafted by agents. Validated by rules. Approved by you.",
+      "Validate PPAP packages and supplier documents before launch. Catch missing certifications, capability gaps, and part mismatches across the supply base.",
     revenueEngine: "High-volume Tier-1/Tier-2 supply contracts where program launches and OEM scorecards depend on zero-defect PPAP submissions and tariff compliance.",
     keyActivities: [
       "Auditing 18-element Production Part Approval Process (PPAP) packets for completeness across engineering drawings, control plans, and dimensional reports.",
@@ -550,7 +550,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Defense RFP & Compliance Harness",
     category: "regulated",
     heroSub:
-      "Respond to defense RFPs and compliance requirements with confidence. Catch missing certifications, non-compliant clauses, and traceability gaps before submission. Drafted by agents. Validated by rules. Approved by you.",
+      "Respond to defense RFPs and compliance requirements with confidence. Catch missing certifications, non-compliant clauses, and traceability gaps before submission.",
     revenueEngine: "Government contract awards (SBIR, AFWERX, DoD solicitations) and program execution where strict compliance with CUI/ITAR and solicitation rules determines win rates.",
     keyActivities: [
       "Shredding 300-page government RFPs and BAAs (Sections L & M) into exhaustive \"shall\" compliance matrices.",
@@ -595,7 +595,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Agri-Traceability & Export Harness",
     category: "regulated",
     heroSub:
-      "Validate traceability and export documents before shipment. Catch certificate, origin, and quantity mismatches that delay clearance and risk rejection. Drafted by agents. Validated by rules. Approved by you.",
+      "Validate traceability and export documents before shipment. Catch certificate, origin, and quantity mismatches that delay clearance and risk rejection.",
     revenueEngine: "Perishable export velocity and premium certified-crop margins where border rejections or expired supplier certifications cause immediate inventory loss.",
     keyActivities: [
       "Collecting and digitizing handwritten grower field logs, harvest tickets, and cooperative intake sheets.",
@@ -640,7 +640,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Resource & Permit Diligence Harness",
     category: "regulated",
     heroSub:
-      "Diligence resource estimates and permit packages before the deal closes. Catch data gaps, expired permits, and conflicting claims early in the process. Drafted by agents. Validated by rules. Approved by you.",
+      "Diligence resource estimates and permit packages before the deal closes. Catch data gaps, expired permits, and conflicting claims early in the process.",
     revenueEngine: "Resource valuation, joint-venture development, and uninterrupted operating permits where technical accuracy and environmental compliance govern asset value.",
     keyActivities: [
       "Extracting drill-hole coordinates, lithology logs, and multi-element assay tables from multi-hundred-page NI 43-101 / JORC reports.",
@@ -685,7 +685,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Contract & Matter Harness",
     category: "regulated",
     heroSub:
-      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in 14 days, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof. Drafted by agents. Validated by rules. Approved by you.",
+      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in 14 days, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof.",
     revenueEngine: "Billable hours and fixed-fee matter engagements where realization rates and malpractice protection depend on fast contract turnaround and zero missed obligations.",
     keyActivities: [
       "Chasing clients and counterparties over email for signed agreements, corporate formation docs, KYC/AML records, missing exhibits.",
@@ -730,7 +730,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Candidate & Placement Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in 14 days, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically. Drafted by agents. Validated by rules. Approved by you.",
+      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in 14 days, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically.",
     revenueEngine: "Placement fees and contractor markups where speed-to-submit wins exclusive requisitions and rapid credential verification prevents delayed start dates.",
     keyActivities: [
       "Manually re-keying unstructured PDF resumes, portfolios, work histories into ATS/CRM and standardized templates.",
@@ -775,7 +775,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Grid, Lease & Permit Harness",
     category: "regulated",
     heroSub:
-      "We deploy a Private VPC document harness inside your engineering and legal stack, reconciling Power Purchase Agreements, interconnection studies, land leases, and environmental permits with audit-ready proof. Drafted by agents. Validated by rules. Approved by you.",
+      "We deploy a Private VPC document harness inside your engineering and legal stack, reconciling Power Purchase Agreements, interconnection studies, land leases, and environmental permits with audit-ready proof.",
     revenueEngine: "Project development milestones, power generation yields, infrastructure asset operations where permitting delays or contract mismatches cost millions in carrying costs.",
     keyActivities: [
       "Extracting acreage, royalty terms, surface rights, renewal dates from scanned land leases and title abstracts.",
@@ -820,7 +820,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Portfolio & Tax-Packet Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI portfolio and tax-packet harness inside your Private VPC in 14 days, reconciling K-1s, capital calls, custodian statements, trust deeds, and alternative investment subscriptions with bounding-box proof. Drafted by agents. Validated by rules. Approved by you.",
+      "We install an owned AI portfolio and tax-packet harness inside your Private VPC in 14 days, reconciling K-1s, capital calls, custodian statements, trust deeds, and alternative investment subscriptions with bounding-box proof.",
     revenueEngine: "Multi-family offices and RIAs manage HNW client assets on AUM fees, processing hundreds of quarterly K-1s, capital call notices, custodian statements, trust deeds, and alternative investment subscriptions.",
     keyActivities: [
       "Chasing late K-1s across fund portals.",
@@ -866,7 +866,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Loan File & Closing Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI loan-file and closing harness inside your LOS in 14 days, reconciling borrower income, catching missing title endorsements, and clearing closing disclosures with bounding-box proof. Drafted by agents. Validated by rules. Approved by you.",
+      "We install an owned AI loan-file and closing harness inside your LOS in 14 days, reconciling borrower income, catching missing title endorsements, and clearing closing disclosures with bounding-box proof.",
     revenueEngine: "Origination teams and title agencies earn per-loan fees and title premiums by underwriting 300+ page loan packets, W-2s, tax returns, bank statements, appraisals, title commitments, closing disclosures.",
     keyActivities: [
       "Reconciling borrower income across tax transcripts and paystubs.",
@@ -911,7 +911,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The eTMF & Trial Compliance Harness",
     category: "regulated",
     heroSub:
-      "We deploy a Private VPC eTMF harness inside your trial stack in 14 days, auditing site regulatory binders, tracking credential expirations, and preparing audit-ready eTMF submissions with bounding-box proof. Drafted by agents. Validated by rules. Approved by you.",
+      "We deploy a Private VPC eTMF harness inside your trial stack in 14 days, auditing site regulatory binders, tracking credential expirations, and preparing audit-ready eTMF submissions with bounding-box proof.",
     revenueEngine: "CROs and sponsors run multi-site clinical trials under milestone contracts, managing Investigator Site Files, IRB approvals, protocol deviations, informed consent forms, FDA 1572 packets.",
     keyActivities: [
       "Auditing incomplete site regulatory binders.",

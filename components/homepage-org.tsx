@@ -522,7 +522,7 @@ export function HomepageOrg() {
       </section>
 
       {/* 6a. How it works */}
-      <section className="py-20 px-6">
+      <section className="py-20 px-6 slack-watermark">
         <div className="mx-auto max-w-7xl">
           <div className="section-head">
             <span className="section-eyebrow">How it works</span>
