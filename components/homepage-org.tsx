@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { BRAND, CTAS, WORKFORCE_KIT_URL, ORG_AUDIT_SECTION, ORG_BUILD_URL } from '@/lib/offer'
 import { TrustBar } from '@/components/trust-bar'
-import { AdpQuoteWidget } from '@/components/adp-quote-widget'
+import { CompanyHarnessAuditQuiz } from '@/components/company-harness-audit-quiz'
+import { CompanyHarnessSections } from '@/components/company-harness-sections'
 
 export function HomepageOrg() {
   return (
@@ -13,51 +14,42 @@ export function HomepageOrg() {
             <div className="hero-copy">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                DOCUMENT-TO-DECISION INFRASTRUCTURE · MACHINE-SPEED DOCUMENT WORKFLOWS
+                COMPANY HARNESS INFRASTRUCTURE DEPLOYMENT · RUN YOUR OPERATIONS WITH AI AGENTS
               </span>
 
               <h1 className="hero-title mt-5">
-                <span className="hero-title__line">Stop Chasing Documents</span>
-                <span className="hero-title__line">in Your Inbox and</span>
-                <span className="hero-title__line">Copy-Pasting Numbers Out of PDFs.</span>
+                <span className="hero-title__line">You Replaced Clicking Software With Typing Prompts.</span>
+                <span className="hero-title__line">We Deploy the Company Harness That Runs Without You.</span>
               </h1>
 
               <p className="hero-lede mt-5">
-                We embed a governed AI document harness directly inside your Google Drive, Excel, and Slack in 14 days,
-                turning recurring document bottlenecks into auditable, software-like delivery systems.
-              </p>
-
-              <p className="hero-example mt-4" style={{ color: 'var(--accent-ink)' }}>
-                No ChatGPT prompt babysitting. No silent rework. Every number linked to its exact PDF bounding box before
-                a human clicks Approve.
-              </p>
-
-              <p className="mt-4 text-[13.5px] text-text-dim">
-                Built for B2B Sales, Consulting, Professional Services, and Deal Teams.
+                Moving from Notion and Salesforce to Claude Code, Codex, or Grok didn&rsquo;t automate your company; it simply traded clicking software for manual prompting. Generating more text feels productive, yet nothing moves forward unless someone sits at the keyboard. In 7 days, we deploy a governed Company Harness directly inside your stack; unifying your Company Brain, Skills Packs, MCP Tool Mesh, and dedicated Agent Computer so long-running agents run your sales, onboarding, support, and operations 24/7 while your team only steps in to click Approve.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/document-audit" className="glass-button glass-button--primary">
-                  60s document workflow audit
-                </Link>
+                <a href="#harness-audit" className="glass-button glass-button--primary">
+                  Take the 60s Company Harness Audit →
+                </a>
                 <Link href={CTAS.booking.url} className="glass-button">
-                  Book 15-minute scoping call
+                  Book 15-Min Scoping Call
                 </Link>
               </div>
 
               <p className="hero-proof mt-6 text-[12.5px] text-text-dim">
-                Clickable Bounding-Box Proof · Excel &amp; Google Sheets Output · 100% Client-Owned Infrastructure · Private VPC Ready
+                Deployed in 7 Days · Reclaim 20+ Hrs/Wk per Team · Mandatory Human Approval Gates · 100% Client-Owned Stack
               </p>
             </div>
 
-            <div className="hero-visual-wrap">
-              <AdpQuoteWidget compact />
+            <div id="harness-audit" className="hero-visual-wrap scroll-mt-24">
+              <CompanyHarnessAuditQuiz compact />
             </div>
           </div>
         </div>
       </section>
 
       <TrustBar />
+
+      <CompanyHarnessSections />
 
       {/* Problem: hidden margin killer */}
       <section className="py-20 px-6">
@@ -101,7 +93,7 @@ export function HomepageOrg() {
             <span className="section-eyebrow">Why a harness, not a chatbot</span>
             <h2>Raw AI Models Guess. An Agent Harness Enforces Truth.</h2>
             <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              A raw foundation model (like Claude or GPT) is just a brain in a jar. Without boundaries, it forgets
+              A raw foundation model (like Claude or GPT) is pure intelligence, but intelligence without structure, memory, and safe tools cannot run a company. Without boundaries, it forgets
               your firm's rules, breaks on complex tables, and hallucinates numbers without proof. In production, an
               Agent = Model + Harness.
             </p>

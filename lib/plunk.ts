@@ -1,6 +1,7 @@
 // Server-side Plunk (useplunk.com) client.
 // Keys live only in server environment variables, never in client code, URLs, or logs.
 //   PLUNK_SECRET_KEY (sk_*), required for sending email (/v1/send).
+//   PLUNK_API_KEY is accepted as a server-only alias.
 //   PLUNK_PUBLIC_KEY  (pk_*), event tracking (/v1/track); the secret key is preferred when present.
 
 const PLUNK_API = 'https://next-api.useplunk.com'
@@ -10,10 +11,10 @@ const TIMEOUT_MS = 10_000
 type PlunkResult = { ok: boolean; error?: string; emailId?: string; status?: string }
 
 function serverKey(mode: 'send' | 'track'): string | undefined {
-  if (mode === 'send') return process.env.PLUNK_SECRET_KEY
+  if (mode === 'send') return process.env.PLUNK_SECRET_KEY || process.env.PLUNK_API_KEY
   // /v1/track accepts either key, but some projects issue send-only secret keys;
   // prefer the public key when available so tracking never depends on send scopes.
-  return process.env.PLUNK_PUBLIC_KEY || process.env.PLUNK_SECRET_KEY
+  return process.env.PLUNK_PUBLIC_KEY || process.env.PLUNK_SECRET_KEY || process.env.PLUNK_API_KEY
 }
 
 async function plunkPost(
@@ -91,7 +92,7 @@ export function sendPlunkEmail(input: {
  * Works with either secret or public key. Best effort: never throws.
  */
 export async function unsubscribePlunkContact(email: string): Promise<PlunkResult> {
-  const key = process.env.PLUNK_SECRET_KEY || process.env.PLUNK_PUBLIC_KEY
+  const key = process.env.PLUNK_SECRET_KEY || process.env.PLUNK_PUBLIC_KEY || process.env.PLUNK_API_KEY
   if (!key) return { ok: false, error: 'plunk_key_missing' }
   try {
     const response = await fetch(`${PLUNK_API}/v1/contacts/unsubscribe`, {
