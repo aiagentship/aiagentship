@@ -118,25 +118,25 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Deliver your service at SaaS scale without scaling payroll.',
+  headline: 'Your Team Already Uses AI. We Deploy the Company Harness That Compounds.',
   headlineVariations: [
-    'Deliver your service at SaaS scale without scaling payroll.',
-    'Your service, delivered at SaaS scale. By an AI agent team.',
-    'Service at SaaS scale. Like SaaS, but for your service.',
+    'Your Team Already Uses AI. We Deploy the Company Harness That Compounds.',
+    'Start with one high-value workflow. Scale to a company-wide knowledge workforce.',
+    'COMPANY HARNESS DEPLOYMENT · TURNING AI HABITS INTO OWNED SYSTEMS',
   ],
   subheadline:
-    'We build the AI agent team that runs your service end-to-end, from intake to feedback, so your delivery scales like a product instead of like a payroll.',
-  corePromise: 'Deliver your service at SaaS scale.',
-  heroEyebrow: 'AI-Native Service Operations',
+    'Individual prompts in Claude, Codex, or Grok make people faster, but personal habits vanish when they close their laptop. In 7 days, we deploy a governed Company Harness inside your stack, unifying your Company Brain, Skills Packs, MCP tools, and Agent Computer so long-running agents run your operations 24/7 while your team only clicks Approve.',
+  corePromise: 'We deploy the Company Harness that compounds.',
+  heroEyebrow: 'COMPANY HARNESS DEPLOYMENT · TURNING AI HABITS INTO OWNED SYSTEMS',
   fddNote:
     'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship builds service-as-software: the AI agent team, orchestrations, and harnesses that deliver your service at SaaS scale, from intake to feedback. Service at scale, like SaaS. Start with a free AI-Native Org Audit.',
+    'AI Agentship deploys Company Harness infrastructure in 7 days: owned Company Brain, Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, one-click approval gates, and department-wide AI Strategy Analysts. Take the 60s Company Harness Audit.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds service-as-software for service businesses: the AI agent team, orchestrations, and harnesses (Distribution, Development, Delivery) that deliver the whole service, from intake to feedback, on top of a company brain. Service at SaaS scale. Start with the free AI-Native Org Audit.',
+    'AI Agentship deploys Company Harness infrastructure for service businesses: an owned Company Brain, Role-Specific Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, one-click approval gates, and department-wide AI Strategy Analysts. AI Departments, not AI Employees.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
