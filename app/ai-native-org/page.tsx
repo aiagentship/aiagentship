@@ -14,7 +14,7 @@ export const metadata: Metadata = metadataForPage(
 
 const EXPLAINER = [
   {
-    title: 'A whole company, not a chatbot',
+    title: 'A whole company, not a conversational agent',
     body: 'Each demo is a full firm: how work moves, which agents handle which step, what the company brain knows, and where humans stay in control.',
   },
   {

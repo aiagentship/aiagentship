@@ -21,7 +21,7 @@ export const BATCH_6: Article[] = [
     answer:
       'An AI-native organization is a company whose operating knowledge lives in one maintained company brain and whose workflows run through a governed agent workforce. Humans set strategy, approve sensitive actions, and own outcomes. Agents handle research, drafting, routing, and reporting from that shared brain, so answers stay consistent and work does not depend on whoever happens to be free.',
     takeaways: [
-      'AI-native is an operating model, not a chatbot on your website.',
+      'AI-native is an operating model, not a conversational agent on your website.',
       'The company brain holds services, past work, processes, voice, and pricing so agents stop guessing.',
       'An agent workforce does real jobs with review gates, not toy demos.',
       'Start with one workflow, prove it, then expand.',

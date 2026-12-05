@@ -345,7 +345,7 @@ export const BATCH_4: Article[] = [
         h2: 'What you must publish to be transactable',
         paragraphs: [
           'An agent cannot buy what it cannot verify, and it cannot verify what it cannot fetch. Five classes of information do most of the work, and all five are crawlable HTML rather than assets behind JavaScript or downloads.',
-          'Notice what is not on this list: a chatbot, a redesigned homepage, or an AI token. Transactability is mostly publishing discipline, the facts exist, they are current, and they live at stable URLs in a format a machine can parse without executing your site.',
+          'Notice what is not on this list: a conversational agent, a redesigned homepage, or an AI token. Transactability is mostly publishing discipline, the facts exist, they are current, and they live at stable URLs in a format a machine can parse without executing your site.',
         ],
         list: [
           '**Clear pricing.** A number, a range, or a "from $X" on a crawlable page, the single most common differentiator in any vendor comparison, human or machine.',

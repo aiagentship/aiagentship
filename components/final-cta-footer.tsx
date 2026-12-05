@@ -39,8 +39,8 @@ export function Footer() {
     <footer className="glass-panel glass-footer">
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
         <div>
-      <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who we serve</p>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {[
           { label: 'Accounting, Tax & Audit Firms', href: '/who-we-serve/accounting-tax-audit' },
           { label: 'PE & VC Deal Teams', href: '/who-we-serve/pe-vc-deal-teams' },
@@ -64,7 +64,7 @@ export function Footer() {
           { label: 'Mortgage Lenders & Title Companies', href: '/who-we-serve/mortgage-lenders-title-companies' },
           { label: 'Clinical Research Organizations (CROs) & Pharma', href: '/who-we-serve/clinical-research-organizations' },
         ].map((item) => (
-          <Link key={item.href} href={item.href} className="text-sm font-medium hover:underline" style={{ color: '#0F3D3E' }}>
+          <Link key={item.href} href={item.href} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-slate-900 hover:bg-slate-50 hover:no-underline" style={{ color: '#111111', fontFamily: 'var(--font-sans)' }}>
             {item.label}
           </Link>
         ))}

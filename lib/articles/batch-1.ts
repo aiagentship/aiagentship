@@ -26,7 +26,7 @@ export const BATCH_1: Article[] = [
         h2: 'The short answer',
         paragraphs: [
           'A traditional marketing funnel assumes a human reads every page. An agentic funnel assumes three readers at once: the person who signs the contract, the AI assistant they ask ("what does this company do?"), and the software agents increasingly used to research vendors, compare pricing, and initiate purchases. Each reader needs a different artifact, persuasive design for humans, structured facts for assistants, scoped tools for agents, and the funnel is only as strong as the weakest one.',
-          'The term is not about replacing your website with a chatbot. It is about rebuilding your web presence so that clarity is the default: consistent positioning, published pricing, discoverable docs, schema that describes your services, and markdown resources like [llms.txt](/guides/llms-txt-guide) that let a model quote you instead of guessing about you.',
+          'The term is not about replacing your website with a conversational agent. It is about rebuilding your web presence so that clarity is the default: consistent positioning, published pricing, discoverable docs, schema that describes your services, and markdown resources like [llms.txt](/guides/llms-txt-guide) that let a model quote you instead of guessing about you.',
         ],
       },
       {
@@ -50,7 +50,7 @@ export const BATCH_1: Article[] = [
       {
         h2: 'What an agentic funnel is not',
         paragraphs: [
-          'It is not a guarantee of AI citations, rankings, traffic, or leads, no honest vendor can promise those, and [we never claim them](/faq). It is not a chatbot bolted onto a homepage, and it does not require giving agents the keys to your business. Payments, emails, and record changes always require explicit human approval, authentication, and scoped permissions.',
+          'It is not a guarantee of AI citations, rankings, traffic, or leads, no honest vendor can promise those, and [we never claim them](/faq). It is not a conversational agent bolted onto a homepage, and it does not require giving agents the keys to your business. Payments, emails, and record changes always require explicit human approval, authentication, and scoped permissions.',
           'It is also not a rebuild-for-rebuild\'s-sake. Most companies start by auditing what they have: the [free Agent-Ready Website Audit](/audit) scores your site on Discovery, Data Quality, and Actionability, then hands you a prioritized fix list. Many fixes are a day of work, robots.txt allowances, missing schema, buried pricing, not a new site.',
         ],
       },
@@ -63,8 +63,8 @@ export const BATCH_1: Article[] = [
     ],
     faqs: [
       {
-        q: 'Is an agentic funnel the same as an AI chatbot on my website?',
-        a: 'No. A chatbot is one interface; an agentic funnel is the whole system, conversion-focused design for humans, machine-readable context for AI assistants, and optional scoped tools for agents, plus agent-assisted qualification and follow-up behind human approval gates.',
+        q: 'Is an agentic funnel the same as an AI conversational agent on my website?',
+        a: 'No. A conversational agent is one interface; an agentic funnel is the whole system, conversion-focused design for humans, machine-readable context for AI assistants, and optional scoped tools for agents, plus agent-assisted qualification and follow-up behind human approval gates.',
       },
       {
         q: 'Do agents actually buy from websites?',

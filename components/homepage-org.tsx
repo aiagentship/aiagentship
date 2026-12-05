@@ -119,7 +119,7 @@ export function HomepageOrg() {
           <h2 id="solution-h" className="mt-3">The Solution (Meet Your AI Strategy Analysts)</h2>
           <h3 className="mt-3 text-lg font-semibold">Every Department Gets an AI Strategy Analyst.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            We don’t give you a chatbot. We deploy role-specific AI knowledge workers that execute complex, multi-step research and analysis directly inside your existing Slack and Drive stack.
+            We don’t give you a conversational agent. We deploy role-specific AI knowledge workers that execute complex, multi-step research and analysis directly inside your existing Slack and Drive stack.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">

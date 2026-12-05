@@ -200,7 +200,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'What an agentic funnel is not',
         paragraphs: [
-          'It is not a guarantee of AI citations, rankings, traffic, or leads, no honest vendor can promise those, and [we never claim them](/faq). It is not a chatbot bolted onto a homepage, and it does not require handing agents the keys to your business. Payments, emails, and record changes always require explicit human approval, authentication, and scoped permissions.',
+          'It is not a guarantee of AI citations, rankings, traffic, or leads, no honest vendor can promise those, and [we never claim them](/faq). It is not a conversational agent bolted onto a homepage, and it does not require handing agents the keys to your business. Payments, emails, and record changes always require explicit human approval, authentication, and scoped permissions.',
           'It is also not a reason to throw away a funnel that works. If your traditional funnel converts, keep it and add the context layer on top; the agents then have something worth working from.',
         ],
       },
