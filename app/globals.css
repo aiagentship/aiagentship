@@ -385,3 +385,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible {
 @media (prefers-reduced-motion:reduce) {
   .glass-panel,.glass-button,.glass-interactive,.glass-cursor { transition:none !important; }
 }
+
+/* Keep mobile navigation simple: hide the text CTA and reserve space for the hamburger. */
+@media (max-width:1023px) {
+  .glass-nav .nav-cta { display:none !important; }
+  .glass-nav [aria-controls='mobile-navigation'] { display:inline-flex !important; visibility:visible !important; opacity:1 !important; flex-shrink:0 !important; }
+}
+@media (min-width:1024px) {
+  .glass-nav .nav-cta { display:inline-flex !important; }
+  .glass-nav [aria-controls='mobile-navigation'] { display:none !important; }
+}
