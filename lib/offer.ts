@@ -176,7 +176,7 @@ export const THREE_AUDIENCES = [
 ] as const
 
 // The one booking link used by every 15-minute scoping-call button on the site.
-export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
+export const BOOKING_URL = 'https://cal.com'
   // Agent Workforce Kit (paid, $350).
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
@@ -699,7 +699,7 @@ export const NAV_LINKS = [
     children: [
       { label: '60s Company Harness Audit', url: '/harness-audit' },
       { label: '60s Document Workflow Audit', url: '/document-audit' },
-      { label: 'AI-Ready Site Audit', url: '/site-audit' },
+      { label: 'AI-Ready Site Audit', url: '/audit' },
     ],
   },
   { label: 'Who We Serve', url: '/who-we-serve' },

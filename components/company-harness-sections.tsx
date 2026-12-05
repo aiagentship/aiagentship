@@ -2,145 +2,114 @@ import Link from 'next/link'
 
 const reality = [
   {
-    title: 'Manual Prompting Replaced Software Clicking',
-    body: 'Your team stopped clicking through SaaS menus only to spend hours every day feeding context into chat windows. Close the laptop, and work stops.',
+    title: 'Manual Prompting Is Not Automation',
+    body: 'Claude, ChatGPT, and Codex seats make people faster, but personal habits, context, checks, and approvals disappear when someone closes the laptop. Work is not compounding across the company.',
   },
   {
     title: 'More Text Is Not More Output',
-    body: 'AI writes summaries, emails, and code faster than ever, yet human staff still manually copy-paste outputs into your CRM, Google Drive, Linear, and billing systems.',
+    body: 'AI drafts summaries, emails, proposals, and code, yet humans still copy outputs into CRM, Drive, finance, project tools, and client-facing documents. The bottleneck moves from generation to verification and execution.',
   },
   {
-    title: 'Chat Windows vs. Long-Running Infrastructure',
-    body: 'Real scale happens when agents run asynchronously on dedicated infrastructure, read your company rules automatically, and execute multi-step workflows while you sleep.',
+    title: 'Synchronous Chat Is Not Infrastructure',
+    body: 'Real scale requires long-running agents, permanent memory, safe tools, scheduled jobs, and approval gates. Not another chat window; a company operating system.',
   },
 ]
 
 const pillars = [
   {
     title: 'Context Must Be Permanent, Not Pasted',
-    body: 'Your pricing rules, SOPs, past proposals, and client history belong in a structured Company Brain that every agent reads automatically before acting.',
+    body: 'SOPs, frameworks, pricing, ICP, transcripts, past decisions, evidence, and numeric rules live in a Company Brain every agent reads before acting.',
   },
   {
     title: 'Playbooks Beat Improvisation',
-    body: 'Instead of relying on whoever writes the best prompt, Role-Specific Skills Packs give every agent repeatable, step-by-step operating instructions.',
+    body: 'Role-specific SKILL.md packs define job descriptions, inputs, outputs, examples, rubrics, guardrails, approval thresholds, and handoffs.',
   },
   {
     title: 'Safe Tools Require a Dedicated Runtime',
-    body: 'Long-running agents need a Sandboxed Agent Computer and a Governed MCP Tool Mesh so they can work across Slack, Drive, Linear, and CRM 24/7 without touching employee laptops or making unauthorized changes.',
+    body: 'A Sandboxed Agent Computer and Governed MCP Tool Mesh run long-running work across Slack, Drive, Linear, CRM, finance, and transcripts with permissions and audit logs.',
   },
   {
     title: 'Autonomy Works Because Humans Stay in Control',
-    body: 'Every high-stakes action, sending a proposal, updating a deal, or issuing an invoice, pauses at a One-Click Human Approval Gate in Slack or Telegram. Agents do 95% of the heavy lifting; your team makes the final call.',
+    body: 'High-stakes actions pause for one-click approval. Agents prepare verified work; your team evaluates quality, numeric accuracy, risk, cost, and final judgment.',
   },
 ]
 
 const layers = [
-  {
-    n: '01',
-    title: 'Company Brain',
-    body: 'Institutional memory and rules. Your SOPs, pricing logic, ICP playbooks, and call transcripts organized in Git/Markdown plus Docmost and Engram so agents never forget how your company operates.',
-  },
-  {
-    n: '02',
-    title: 'Role-Specific Skills Packs',
-    body: 'SKILL.md operating playbooks for Sales, Onboarding, Support, and Operations that Claude, Codex, and Grok load automatically.',
-  },
-  {
-    n: '03',
-    title: 'Governed MCP Tool Mesh',
-    body: 'Model Context Protocol connectors wired securely into Google Workspace, Slack, Linear, Calendar, and CRM with strict permission boundaries.',
-  },
-  {
-    n: '04',
-    title: 'Dedicated Sandboxed Agent Computer',
-    body: 'A private, client-owned cloud runtime or VPS where long-running agents execute background workflows, browser actions, and scheduled jobs 24/7.',
-  },
-  {
-    n: '05',
-    title: 'Human-in-the-Loop Approval Gates',
-    body: 'Instant Slack and Telegram review cards on every external action, with seamless modular expansion into ADP Document Harnesses.',
-  },
+  ['01', 'Company Brain', 'Your IP, frameworks, call wisdom, SOPs, evidence, pricing, and past decisions.'],
+  ['02', 'Strategy Skills Packs', 'SKILL.md playbooks for executive, sales, diligence, market intelligence, and operations analysts.'],
+  ['03', 'Governed MCP Tool Mesh', 'Permissioned connectors into Google Workspace, Notion, Slack, transcripts, CRM, finance, and project tools.'],
+  ['04', 'Sandboxed Agent Computer', 'Private runtime for scheduled, long-running, browser, file, and cross-tool work.'],
+  ['05', 'One-Click Approval Gates', 'Cited drafts, changes, confidence, risk, cost, and reviewer controls before external action.'],
 ]
 
 const outcomes = [
   {
-    title: 'Sales & Proposal Engine',
-    body: 'Turns a 15-minute call transcript into a priced Statement of Work and e-signature link in 3 minutes, down from 2 days.',
+    title: 'Sales & Proposal Strategy Analyst',
+    body: 'Produces cited account trackers, pipeline diagnostics, objection maps, proposal strategy, and priced SOW drafts. Evaluate pipeline quality, win rate, cycle time, rework, approval latency, and cost per completed task.',
   },
   {
-    title: 'Zero-Touch Client Onboarding',
-    body: 'Creates shared Drive workspaces, Linear sprint boards, and welcome briefs in 30 seconds after contract signature.',
+    title: 'Deal & Financial Diligence Analyst',
+    body: 'Reconciles models, contracts, statements, filings, and evidence; flags exceptions and tie-outs. Score precision, recall, citation accuracy, exception quality, numeric correctness, and verified output time.',
   },
   {
-    title: 'Inbox & Support Triage',
-    body: 'Drafts policy-accurate customer replies grounded in your Company Brain in under 1 minute for one-click sign-off.',
+    title: 'Market & Competitive Intelligence Analyst',
+    body: 'Builds daily cited research trackers on competitors, markets, pricing, products, and accounts. Measure freshness, source quality, signal relevance, analyst review time, and downstream action.',
   },
   {
-    title: 'Daily Executive & Pipeline Briefings',
-    body: 'Delivers a morning command summary across Slack, CRM, and project boards automatically at 8:00 AM.',
+    title: 'Client Delivery & Operations Analyst',
+    body: 'Turns transcripts into scope, workstreams, briefs, owners, dates, and follow-ups. Measure completion rate, handoff latency, rework, escalation, customer outcomes, and cost.',
   },
 ]
 
 export function CompanyHarnessSections() {
   return (
     <>
-      <section className="py-20 px-6" aria-labelledby="reality-check-h">
-        <div className="mx-auto max-w-7xl">
-          <div className="section-head">
-            <span className="section-eyebrow">The 2027 Reality Check</span>
-            <h2 id="reality-check-h">Why Typing Prompts Isn&rsquo;t Automation</h2>
-            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              Companies that bought Claude, ChatGPT, or Codex seats can still feel stuck: manual prompting replaced clicking, synchronous chat is not constant supervision, and autonomous execution requires infrastructure.
-            </p>
-          </div>
+      <section className="py-24 px-6" aria-labelledby="reality-check-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+          <span className="section-eyebrow">The 2027 Reality Check</span>
+          <h2 id="reality-check-h" className="mt-3">Why Typing Prompts Isn&rsquo;t Automation</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {reality.map((c) => <Card key={c.title} title={c.title} body={c.body} />)}
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="harness-thesis-h">
-        <div className="mx-auto max-w-7xl">
-          <div className="section-head">
-            <span className="section-eyebrow">Company Harness Thesis</span>
-            <h2 id="harness-thesis-h">Why Models Need a Harness to Run a Business</h2>
-            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              An AI model is pure intelligence, but intelligence without structure, memory, and safe tools cannot run a company. In 2027, winning companies don&rsquo;t just buy AI seats; they deploy a Company Harness.
-            </p>
-          </div>
+      <section className="py-24 px-6" aria-labelledby="harness-thesis-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+          <span className="section-eyebrow">Company Harness Thesis</span>
+          <h2 id="harness-thesis-h" className="mt-3">Why Models Need a Harness to Run a Business</h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+            A model is intelligence, not an operating system. Company Harness supplies memory, skills, safe tools, execution, evaluation, and approval so AI work compounds instead of resetting every conversation.
+          </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {pillars.map((c) => <Card key={c.title} title={c.title} body={c.body} />)}
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="five-layer-h">
+      <section className="py-24 px-6" aria-labelledby="five-layer-h">
         <div className="mx-auto max-w-7xl">
-          <div className="section-head">
-            <span className="section-eyebrow">Deployed in 7 Days</span>
-            <h2 id="five-layer-h">Inside the 5-Layer Company Harness</h2>
-          </div>
+          <span className="section-eyebrow">Deployed in 7 Days</span>
+          <h2 id="five-layer-h" className="mt-3">Inside the 5-Layer Company Harness</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-            {layers.map((c) => (
-              <div key={c.title} className="glass-panel p-6">
-                <p className="text-[12px] font-semibold" style={{ color: 'var(--accent-ink)' }}>{c.n}</p>
-                <h3 className="mt-2 text-base font-semibold">{c.title}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{c.body}</p>
+            {layers.map(([n, title, body]) => (
+              <div key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="font-mono text-[12px] text-slate-500">{n}</p>
+                <h3 className="mt-3 text-base font-semibold">{title}</h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 px-6 slack-watermark" aria-labelledby="outcomes-h">
-        <div className="mx-auto max-w-7xl">
-          <div className="section-head">
-            <span className="section-eyebrow">Long-Running Agents</span>
-            <h2 id="outcomes-h">Real Business Outcomes</h2>
-            <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-              Reclaim 20+ hours per week per team, run operations 24/7 without manual supervision, keep mandatory human approval control, and scale revenue without scaling headcount.
-            </p>
-          </div>
+      <section className="py-24 px-6 slack-watermark" aria-labelledby="outcomes-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
+          <span className="section-eyebrow">AI Strategy Analyst Agents</span>
+          <h2 id="outcomes-h" className="mt-3">Real Business Outcomes, Measured</h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
+            Departments get analyst agents with clear jobs, not vague AI employees. Evaluate role quality, numeric accuracy, citation correctness, completeness, calibration, time saved, rework, approval latency, escalation rate, and cost per completed task.
+          </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {outcomes.map((c) => <Card key={c.title} title={c.title} body={c.body} />)}
           </div>
@@ -148,15 +117,15 @@ export function CompanyHarnessSections() {
       </section>
 
       <section className="py-16 px-6" aria-labelledby="adp-phase-h">
-        <div className="mx-auto max-w-5xl glass-panel glass-strong p-8 md:p-12">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white p-8 shadow-lg md:p-12">
           <span className="section-eyebrow">Phase 2 Expansion</span>
           <h2 id="adp-phase-h" className="mt-3">Need High-Volume PDF, Invoice &amp; Financial Reconciliation?</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Once your Company Harness is live, add our 14-Day Agentic Document Processing (ADP) Harness to extract, cross-check, and reconcile complex PDFs with clickable bounding-box proof.
+            Add the Agentic Document Processing (ADP) Document Harness inside Company Harness for clickable bounding-box proof, document tie-outs, and high-volume reconciliation.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/adp" className="glass-button glass-button--primary">Explore ADP Document Harnesses →</Link>
-            <Link href="/document-audit" className="glass-button">Run 60s Document Audit →</Link>
+            <Link href="/document-audit" className="glass-button">Run 60s Document Workflow Audit →</Link>
           </div>
         </div>
       </section>
@@ -166,7 +135,7 @@ export function CompanyHarnessSections() {
 
 function Card({ title, body }: { title: string; body: string }) {
   return (
-    <div className="glass-panel p-7">
+    <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-slate-900">
       <h3 className="text-lg font-semibold">{title}</h3>
       <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{body}</p>
     </div>

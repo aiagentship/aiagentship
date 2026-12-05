@@ -8,7 +8,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Who We Serve | ${BRAND.name}`,
-  `Company Harness Infrastructure Deployment for ${INDUSTRIES.length} niches. Precise pain, owned infrastructure, mandatory human approval gates, and zero lock-in.`,
+  `Company Harness Infrastructure Deployment for ${INDUSTRIES.length} verticals. AI Strategy Analysts with precise pain mapping, owned infrastructure, role-specific evaluation, one-click approval gates, and no lock-in.`,
   '/who-we-serve',
 )
 
@@ -19,7 +19,10 @@ export default function WhoWeServeIndexPage() {
         <span className="section-eyebrow">Who We Serve</span>
         <h1 className="mt-3">AI Departments, Not AI Employees, for Your Business.</h1>
         <p className="mt-6 max-w-2xl text-lg text-slate-600">
-          We deploy a governed Company Harness inside your existing stack. The Company Brain holds your rules; Skills Packs, MCP connectors, a Sandboxed Agent Computer, and mandatory human approval gates turn repetitive work into reliable execution. Owned infrastructure, zero lock-in.
+          We deploy a governed Company Harness inside your existing stack. The Company Brain holds your rules; Skills Packs, MCP connectors, a Sandboxed Agent Computer, and one-click approval gates turn repetitive work into reliable execution. Owned infrastructure, no lock-in.
+        </p>
+        <p className="mt-4 max-w-2xl text-[15px] text-muted-foreground">
+          Every department can run an AI Strategy Analyst: a role-specific agent with a clear job, cited evidence standards, numeric checks, approval thresholds, handoffs, and a cost-per-completed-task metric. We research your pain, define the job, and measure outcomes instead of promising vague automation.
         </p>
       </header>
       <section className="!py-16">

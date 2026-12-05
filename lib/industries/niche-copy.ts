@@ -11,7 +11,7 @@ export const NICHE_COPY: Record<string, NicheCopy> = {
     title: 'Accounting, Tax & Audit Firms',
     harnessName: 'The Close & Tie-Out Harness',
     problem: 'Senior accountants waste hundreds of hours manually chasing receipts, matching entries, and hunting for tie-out gaps across messy client drives.',
-    solution: 'We deploy a Company Harness inside your Google Drive, Excel, and approval workflow, with a Company Brain encoding GAAP rules, firm tie-out logic, and client records, plus Role-Specific Skills Packs, a Governed MCP Tool Mesh, a Sandboxed Agent Computer, and Human-in-the-Loop Approval Gates. Autonomous agents extract, cross-check, and flag anomalies; every action pauses at a One-Click Human Approval Gate in Slack before touching final workpapers.',
+    solution: 'We deploy a Company Harness inside your Google Drive, Excel, and approval workflow, with a Company Brain encoding GAAP rules, firm tie-out logic, and client records, plus Role-Specific Skills Packs, a Governed MCP Tool Mesh, a Sandboxed Agent Computer, and Human-in-the-Loop Approval Gates. Autonomous agents extract, cross-check, and flag anomalies; every action pauses at a One-Click Human-in-the-Loop Approval Gate in Slack before touching final workpapers.',
     outcome: 'Compress month-end close from weeks to days with clickable bounding-box proof and no manual copy-pasting.',
   },
   'pe-vc-deal-teams': {
@@ -156,12 +156,19 @@ export const NICHE_COPY: Record<string, NicheCopy> = {
   },
 }
 
+const AI_STRATEGY_ANALYST_LAYER =
+  'Department-wide AI Strategy Analyst agents sit on top of the harness with explicit jobs, cited evidence standards, numeric checks, approval thresholds, handoffs, and evaluation. We score completion, accuracy, citation quality, rework, reviewer time, escalation rate, customer outcomes, and cost per completed task, not just text volume.'
+
 export function nicheCopyFor(slug: string, fallbackTitle: string, fallbackHarness: string): NicheCopy {
-  return NICHE_COPY[slug] ?? {
+  const base = NICHE_COPY[slug] ?? {
     title: fallbackTitle,
     harnessName: fallbackHarness,
     problem: 'Repetitive document work consumes expert capacity and creates hidden rework.',
     solution: 'We deploy a Company Harness inside your existing stack, with a Company Brain holding your rules and records, Role-Specific Skills Packs, a Governed MCP Tool Mesh, a Sandboxed Agent Computer, and Human-in-the-Loop Approval Gates. Agents execute; your team approves.',
     outcome: 'Reclaim capacity while keeping control and proof.',
+  }
+  return {
+    ...base,
+    solution: `${base.solution} ${AI_STRATEGY_ANALYST_LAYER}`,
   }
 }

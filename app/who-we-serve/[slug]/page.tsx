@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return metadataForPage(
     `${v.name}: ${harnessNameFor(v.slug)
 } | ${BRAND.name}`,
-    `${v.heroSub} See the end-to-end document workflow, the cross-document checks our harness automates, and the deployment options.`,
+    `${v.heroSub} See the AI Strategy Analyst role, end-to-end workflow, cross-document checks, evaluation rubric, numeric outputs, and deployment options.`,
     `/who-we-serve/${v.slug}`,
   )
 }
@@ -41,14 +41,38 @@ export default async function WhoWeServePage({ params }: Props) {
       </nav>
 
       <header className="page-hero !px-0 !pt-6">
-        <span className="glass-chip glass-chip--accent">{v.name} · Machine-speed document workflows</span>
-        <h1 className="mt-4">Route Your {v.name} From Humans to Harness.</h1>
+        <span className="glass-chip glass-chip--accent">{v.name} · AI Strategy Analyst · Machine-speed document workflows</span>
+        <h1 className="mt-4">Run {v.name} With an AI Strategy Analyst Inside Your Company Harness.</h1>
         <p className="mt-3 max-w-3xl text-lg" style={{ color: 'var(--accent-ink)' }}>
           {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
         </p>
       </header>
 
       <CompanyHarnessDeployment niche={v.name} harnessName={v.harnessName ?? harnessNameFor(v.slug)} />
+
+      <section className="!py-8" aria-labelledby="analyst-h">
+        <div className="glass-panel glass-strong p-8">
+          <span className="section-eyebrow">AI Strategy Analyst</span>
+          <h2 id="analyst-h" className="mt-3">A role-specific analyst agent, evaluated on the job.</h2>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">
+            The {v.harnessName ?? harnessNameFor(v.slug)} researches your pain, retrieves cited evidence from the Company Brain, applies your firm&rsquo;s frameworks, reconciles the numbers, and produces a draft for one-click approval. It is not a vague AI employee; it has explicit inputs, outputs, quality bars, permissions, escalation rules, and a cost target.
+          </p>
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">The job</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Own one high-value workflow end to end, prepare verified work, and hand off with owners, dates, and citations.</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">The evidence</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Cite sources, show assumptions, reconcile totals, flag exceptions, and state calibration. Numbers in deliverables are checked, not invented.</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">The evaluation</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Score completion, numeric accuracy, citation quality, rework, reviewer time, approval latency, escalation rate, customer outcomes, and cost per completed task.</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="!py-8" aria-labelledby="business-h">
         <h2 id="business-h">Business Model &amp; Key Document Activity</h2>
@@ -77,7 +101,7 @@ export default async function WhoWeServePage({ params }: Props) {
             { label: '01. Ingestion', text: v.workflow.input },
             { label: '02. Vision parsing and deterministic rules', text: v.workflow.extraction },
             { label: '03. Cross-document validation', text: v.workflow.validation },
-            { label: '04. Human approval gate and final deliverable', text: v.workflow.output },
+            { label: '04. One-click approval gate and final deliverable', text: v.workflow.output },
           ].map((s) => (
             <li key={s.label} className="glass-panel p-5">
               <p className="text-[12px] font-semibold" style={{ color: 'var(--accent-ink)' }}>{s.label}</p>

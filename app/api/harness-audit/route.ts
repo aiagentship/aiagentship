@@ -12,11 +12,14 @@ const DELIVERY_DAYS = 7
 
 const MCP_MAP: Record<string, string[]> = {
   'Google Workspace / Drive': ['Google Workspace', 'Google Drive'],
+  'Notion / Confluence': ['Notion', 'Confluence'],
   'Notion / Docs': ['Notion'],
   'Slack / Microsoft Teams': ['Slack', 'Microsoft Teams'],
   'Fireflies / Call Transcripts': ['Fireflies', 'Call transcripts'],
+  'Linear / Jira': ['Linear', 'Jira'],
   'Linear / Jira / ClickUp': ['Linear', 'Jira', 'ClickUp'],
   'HubSpot / Salesforce': ['HubSpot', 'Salesforce'],
+  'Internal Financial / Deal Models': ['Internal financial models', 'Deal models'],
   'GitHub / Codebase': ['GitHub'],
   'Stripe / QuickBooks': ['Stripe', 'QuickBooks'],
 }
@@ -45,7 +48,7 @@ function weeklyHoursValue(label: string): number {
 }
 
 function isMultiDepartment(teamSize: string): boolean {
-  return teamSize === '21–50 people' || teamSize === '50+ people'
+  return teamSize === '21–50' || teamSize === '50+' || teamSize === '21-50' || teamSize === '21–50 people' || teamSize === '21-50 people' || teamSize === '50+ people'
 }
 
 export async function POST(request: NextRequest) {
@@ -104,6 +107,7 @@ export async function POST(request: NextRequest) {
     weeks_per_year: WEEKS_PER_YEAR,
     recommended_mcp_connectors: recommendedMcpConnectors,
     custom_skills_packs: customSkillsPacks,
+    strategy_analyst_agents: priorityWorkflows,
     sandboxed_agent_computer: agentComputer,
     fixed_7_day_deployment_quote: fixedDeploymentQuote,
     delivery_days: DELIVERY_DAYS,
@@ -142,7 +146,7 @@ export async function POST(request: NextRequest) {
   if (!tracked.ok) console.warn('[harness-audit] plunk track failed:', tracked.error)
 
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;color:#18181b;">
-    <h1 style="font-size:22px;">Your Custom Company Harness Blueprint</h1>
+    <h1 style="font-size:22px;">Your Custom Company Harness &amp; AI Strategy Analyst Blueprint</h1>
     <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Thanks ${escapeHtml(fullName)}. We are deploying a governed Company Harness inside your stack in ${DELIVERY_DAYS} days, with mandatory human approval gates.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:16px 0;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
       <tr><td style="padding:12px 16px;"><strong>Company:</strong> ${escapeHtml(companyName)}</td></tr>
@@ -163,7 +167,7 @@ export async function POST(request: NextRequest) {
   try {
     const sent = await sendPlunkEmail({
       to: workEmail,
-      subject: `Your Custom Company Harness Blueprint — ${companyName}`,
+      subject: `Your Custom Company Harness & AI Strategy Analyst Blueprint: ${companyName}`,
       body: html,
       ...(process.env.PLUNK_FROM_EMAIL ? { from: process.env.PLUNK_FROM_NAME ? { name: process.env.PLUNK_FROM_NAME, email: process.env.PLUNK_FROM_EMAIL } : process.env.PLUNK_FROM_EMAIL } : {}),
     })

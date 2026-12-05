@@ -2,35 +2,45 @@
 
 import { useMemo, useState } from 'react'
 
-const TEAM_SIZES = ['1–5 people', '6–20 people', '21–50 people', '50+ people'] as const
+const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
 const AI_SETUPS = [
   'Team manually typing prompts into ChatGPT / Claude web',
   'Operators / devs using Claude Code, Codex, or Cursor manually',
   'Basic Zapier / Make workflows that break frequently',
-  'Starting fresh — want production agent infrastructure from day one',
+  'Starting fresh: want production agent infrastructure from day one',
 ] as const
-const WEEKLY_HOURS = ['5–10 hrs/wk', '10–25 hrs/wk', '25–50+ hrs/wk'] as const
+const WEEKLY_HOURS = ['5-10 hrs/wk', '10-25 hrs/wk', '25-50+ hrs/wk'] as const
 
 const TOOLS = [
   'Google Workspace / Drive',
-  'Notion / Docs',
+  'Notion / Confluence',
   'Slack / Microsoft Teams',
   'Fireflies / Call Transcripts',
-  'Linear / Jira / ClickUp',
   'HubSpot / Salesforce',
-  'GitHub / Codebase',
-  'Stripe / QuickBooks',
+  'Linear / Jira',
+  'Internal Financial / Deal Models',
 ] as const
 
 const WORKFLOWS = [
-  'Sales & Post-Call SOW / Proposal Generation',
-  'Zero-Touch Client Onboarding & Project Kickoff',
-  'Customer Support & Inbox Triage',
-  'Daily Executive & Pipeline Briefings',
-  'High-Volume PDF & Financial Reconciliation (ADP Module)',
+  'Executive & Corporate Strategy Analyst (Two-page decision drafts in Slack)',
+  'Sales & Proposal Strategy Analyst (Cited account trackers & priced SOWs)',
+  'Deal, Finance & Diligence Analyst (Verified diligence packs & tie-outs)',
+  'Market & Competitive Intelligence Analyst (Daily cited research trackers)',
+  'Client Delivery & Operations Analyst (Transcript-to-project scope & briefs)',
 ] as const
 
-const STEPS = ['Company & current AI usage', 'Knowledge & tool stack', 'Priority workflows', 'Blueprint delivery']
+const STEPS = ['Organization & current AI usage', 'Company Brain sources', 'AI Strategy Analyst workflows', 'Contact & instant blueprint']
+
+type Blueprint = {
+  agent_readiness_score?: number
+  annual_hours_reclaimed?: number
+  estimated_dollar_value_reclaimed?: number
+  recommended_mcp_connectors?: string[]
+  custom_skills_packs?: string[]
+  sandboxed_agent_computer?: { spec?: string; monthlyComputeEstimate?: string }
+  fixed_7_day_deployment_quote?: { price?: string; label?: string }
+  strategy_analyst_agents?: string[]
+}
 
 export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0)
@@ -45,6 +55,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
   const [workEmail, setWorkEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
+  const [blueprint, setBlueprint] = useState<Blueprint | null>(null)
 
   const toggle = (list: string[], setList: (v: string[]) => void, val: string) =>
     setList(list.includes(val) ? list.filter((x) => x !== val) : [...list, val])
@@ -55,7 +66,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
   function validationError(currentStep: number): string {
     if (currentStep === 0) {
       if (!companyName.trim()) return 'Enter your company name.'
-      if (!websiteUrl.trim()) return 'Enter your company website.'
+      if (!websiteUrl.trim()) return 'Enter your company website URL.'
       if (!teamSize) return 'Select your team size.'
       if (!currentAiSetup) return 'Select your current AI setup.'
       if (!weeklyPromptingHours) return 'Select weekly prompting hours.'
@@ -99,6 +110,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Submission failed. Please try again.')
+      setBlueprint(data.blueprint ?? {})
       setStatus('done')
     } catch (err) {
       setStatus('error')
@@ -108,25 +120,40 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
 
   if (status === 'done') {
     return (
-      <div className="glass-panel glass-strong p-6 md:p-8 text-center">
-        <h3 className="text-xl font-semibold">Your Company Harness Blueprint is on the way.</h3>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
+        <span className="section-eyebrow">Company Harness &amp; AI Strategy Analyst Blueprint</span>
+        <h3 className="mt-3 text-xl font-semibold">Your custom Company Harness &amp; AI Strategy Analyst Blueprint is ready.</h3>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-          We sent your blueprint, Agent Readiness Score, reclaimed-hours estimate, recommended MCP connectors, Skills Packs, Sandboxed Agent Computer spec, and fixed 7-day deployment quote to {workEmail}.
+          On-screen summary below. Executive email sent to {workEmail} via your harness email layer. Numbers are planning estimates from your answers, not guarantees.
         </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <Metric label="Agent Readiness Score" value={`${blueprint?.agent_readiness_score ?? '-'} / 100`} />
+          <Metric label="Annual hours reclaimed" value={`${(blueprint?.annual_hours_reclaimed ?? 0).toLocaleString()} hrs/yr`} />
+          <Metric label="Estimated dollar value reclaimed" value={`$${(blueprint?.estimated_dollar_value_reclaimed ?? 0).toLocaleString()}`} />
+          <Metric label="7-day investment" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$5,000'} />
+          <Metric label="Agent Computer" value={blueprint?.sandboxed_agent_computer?.spec ?? '2 vCPU / 4GB RAM'} />
+          <Metric label="Role evaluation" value="Job criteria, evidence standards, approval thresholds, handoffs, and cost per completed task" />
+        </div>
+        <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13px] text-muted-foreground">
+          <p><strong>Strategy analyst roles:</strong> {(blueprint?.strategy_analyst_agents ?? WORKFLOWS).slice(0, 5).join('; ')}</p>
+          <p className="mt-2"><strong>MCP connectors:</strong> {(blueprint?.recommended_mcp_connectors ?? []).join(', ') || 'Scoped from your stack'}</p>
+          <p className="mt-2"><strong>Skills Packs:</strong> {(blueprint?.custom_skills_packs ?? []).join(', ') || 'Scoped from your workflows'}</p>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className={`glass-panel glass-strong p-6 md:p-8 ${compact ? '' : ''}`}>
-      <span className="section-eyebrow">60-Second Company Harness Audit</span>
-      <h3 className="mt-3 text-lg font-semibold">Generate My Company Harness Blueprint</h3>
-      <p className="mt-2 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E5E7EB]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
-        <div className="h-full rounded-full bg-[#111111] transition-all" style={{ width: `${progress}%` }} />
+    <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8 ${compact ? '' : ''}`}>
+      <span className="section-eyebrow">60-SECOND COMPANY HARNESS AUDIT</span>
+      <h3 className="mt-3 text-lg font-semibold leading-snug">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h3>
+      <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department AI Strategy Analyst, required Company Brain sources, MCP connectors, and 7-day deployment investment in under a minute.</p>
+      <p className="mt-3 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
+      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
+        <div className="h-full rounded-full bg-slate-900 transition-all" style={{ width: `${progress}%` }} />
       </div>
 
-      <form onSubmit={onSubmit} className="mt-4 space-y-5">
+      <form onSubmit={onSubmit} className="mt-5 space-y-5">
         {step === 0 && (
           <>
             <div>
@@ -160,8 +187,8 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
 
         {step === 1 && (
           <div>
-            <p className="text-sm font-semibold">Where your knowledge and work live</p>
-            <p className="mt-1 text-[12.5px] text-text-dim">MCP stack mapping</p>
+            <p className="text-sm font-semibold">Where Your Firm&rsquo;s Frameworks, Transcripts &amp; Intelligence Live</p>
+            <p className="mt-1 text-[12.5px] text-text-dim">Company Brain sources. Select all that apply.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {TOOLS.map((t) => <Chip key={t} active={toolStack.includes(t)} onClick={() => toggle(toolStack, setToolStack, t)}>{t}</Chip>)}
             </div>
@@ -170,7 +197,8 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
 
         {step === 2 && (
           <div>
-            <p className="text-sm font-semibold">Which workflows should run without you first?</p>
+            <p className="text-sm font-semibold">Which AI Strategy Analyst Workflow Should Run First?</p>
+            <p className="mt-1 text-[12.5px] text-text-dim">Select primary and expansion agents. Choose any that apply.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {WORKFLOWS.map((w) => <Chip key={w} active={priorityWorkflows.includes(w)} onClick={() => toggle(priorityWorkflows, setPriorityWorkflows, w)}>{w}</Chip>)}
             </div>
@@ -179,9 +207,9 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
 
         {step === 3 && (
           <>
-            <div className="rounded-xl border border-hairline p-4 text-[13.5px] text-muted-foreground">
-              <p className="font-semibold">Your fixed 7-day deployment quote</p>
-              <p className="mt-1">{teamSize === '21–50 people' || teamSize === '50+ people' ? '$10,000 Multi-Department Harness' : '$5,000 Core Single-Team Harness'} for {teamSize || 'your team'}.</p>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13.5px] text-muted-foreground">
+              <p className="font-semibold">Your fixed 7-day deployment investment</p>
+              <p className="mt-1">{(teamSize === '21–50' || teamSize === '50+') ? '$10,000 Multi-Department Harness' : '$5,000 Core Single-Team Harness'} for {teamSize || 'your team'}.</p>
             </div>
             <div>
               <label htmlFor="cha-name" className="block text-sm font-semibold">Full Name <Required /></label>
@@ -202,7 +230,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
             <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
-              {status === 'submitting' ? 'Generating blueprint…' : 'Generate My Company Harness Blueprint →'}
+              {status === 'submitting' ? 'Generating blueprint...' : 'Generate My Company Harness Blueprint →'}
             </button>
           )}
         </div>
@@ -212,13 +240,22 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
 }
 
 function Required() {
-  return <span className="text-destructive" aria-hidden="true">*</span>
+  return <span className="text-red-600" aria-hidden="true">*</span>
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <p className="text-[11px] uppercase tracking-wide text-slate-500">{label}</p>
+      <p className="mt-1 font-semibold">{value}</p>
+    </div>
+  )
 }
 
 function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" aria-pressed={active} onClick={onClick}
-      className={`glass-chip cursor-pointer px-3 py-1.5 text-left text-[12.5px] font-semibold transition ${active ? 'glass-chip--accent' : 'hover:border-white/90'}`}>
+      className={`glass-chip cursor-pointer px-3 py-1.5 text-left text-[12.5px] font-semibold transition ${active ? 'glass-chip--accent' : 'hover:border-slate-900'}`}>
       {children}
     </button>
   )
