@@ -55,7 +55,7 @@ export default async function WhoWeServePage({ params }: Props) {
           <span className="section-eyebrow">AI Strategy Analyst</span>
           <h2 id="analyst-h" className="mt-3">A role-specific analyst agent, evaluated on the job.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">
-            The {v.harnessName ?? harnessNameFor(v.slug)} researches your pain, retrieves cited evidence from the Company Brain, applies your firm&rsquo;s frameworks, reconciles the numbers, and produces a draft for one-click approval. It is not a vague AI employee; it has explicit inputs, outputs, quality bars, permissions, escalation rules, and a cost target.
+            The harness researches your pain, retrieves cited evidence from the Company Brain, applies your firm&rsquo;s frameworks, reconciles the numbers, and produces a draft for one-click approval. It is not a vague AI employee; it has explicit inputs, outputs, quality bars, permissions, escalation rules, and a cost target.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5">

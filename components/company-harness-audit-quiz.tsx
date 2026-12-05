@@ -124,7 +124,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
         <span className="section-eyebrow">Company Harness &amp; AI Strategy Analyst Blueprint</span>
         <h3 className="mt-3 text-xl font-semibold">Your custom Company Harness &amp; AI Strategy Analyst Blueprint is ready.</h3>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-          On-screen summary below. Executive email sent to {workEmail} via your harness email layer. Numbers are planning estimates from your answers, not guarantees.
+          On-screen summary below. Executive email sent to {workEmail} via Plunk. Numbers are planning estimates from your answers, not guarantees.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <Metric label="Agent Readiness Score" value={`${blueprint?.agent_readiness_score ?? '-'} / 100`} />

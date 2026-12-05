@@ -323,3 +323,7 @@ main .text-foreground\/40,main .text-foreground\/50,main .text-foreground\/60,ma
   opacity: 0.75;
 }
 .pricing-dots__item:first-child::before { top: 0.55em; }
+
+/* Navbar primary CTA stays compact, especially on mobile. */
+.nav-cta { white-space:nowrap; }
+@media (max-width:639px) { .glass-nav .nav-cta { min-height:36px !important; padding:6px 10px !important; font-size:11px !important; gap:4px; border-radius:8px; } .glass-nav .nav-cta__label { line-height:1.15; } }

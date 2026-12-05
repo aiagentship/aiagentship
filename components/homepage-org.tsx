@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { CTAS } from '@/lib/offer'
 import { CompanyHarnessAuditQuiz } from '@/components/company-harness-audit-quiz'
+import { CompanyHarnessFaq } from '@/components/company-harness-faq'
+import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 
 const analysts = [
   {
@@ -83,18 +85,57 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="contrast-h">
+      <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">The Contrast (MBA Fluff vs. Cited Strategy Output)</span>
-          <h2 id="contrast-h" className="mt-3">Generic AI Chatbots vs. Departmental AI Strategy Analysts Inside Your Company Harness</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <span className="section-eyebrow">THE 2027 REALITY CHECK</span>
+          <h2 id="problem-h" className="mt-3">The Problem (Why Generic AI Fails)</h2>
+          <h3 className="mt-3 text-lg font-semibold">Raw AI Guesses. Your Business Needs Truth.</h3>
+          <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
+            Buying a few ChatGPT seats didn’t automate your firm; it just replaced clicking software with typing prompts. When your team asks a generic AI for strategy, they get three things:
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Generic AI Chatbots</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Unverified prose, zero firm context, requires constant prompting. Outputs cannot be tied to your IP, transcripts, numbers, or approval trail.</p>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><Search size={18} aria-hidden="true" /></span>
+              <h3 className="mt-4 text-lg font-semibold">The Context Gap</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Generic AI doesn’t know your firm’s proprietary frameworks, your past winning deals, or your pricing boundaries. It writes plausible-sounding fluff that falls apart on scrutiny.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Departmental AI Strategy Analysts Inside Your Company Harness</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">Trained on your IP, delivering cited research trackers, diligence packs, and two-page decision drafts in Slack with evidence, numeric checks, evaluation, and one-click approval.</p>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><AlertTriangle size={18} aria-hidden="true" /></span>
+              <h3 className="mt-4 text-lg font-semibold">The Hallucination Trap</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Raw models invent citations, break on complex tables, and confidently state wrong numbers. Without deterministic checks, trusting AI is a massive liability.</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><ClipboardList size={18} aria-hidden="true" /></span>
+              <h3 className="mt-4 text-lg font-semibold">The Manual Bottleneck</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Your highest-paid experts are still downloading PDFs, copy-pasting prompts, and manually formatting output into slide decks. The AI isn’t doing the work; it’s just giving them homework.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-6" aria-labelledby="solution-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">Section 2 · DEPLOYED IN 7 DAYS</span>
+          <h2 id="solution-h" className="mt-3">The Solution (Meet Your AI Strategy Analysts)</h2>
+          <h3 className="mt-3 text-lg font-semibold">Every Department Gets an AI Strategy Analyst.</h3>
+          <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
+            We don’t give you a chatbot. We deploy role-specific AI knowledge workers that execute complex, multi-step research and analysis directly inside your existing Slack and Drive stack.
+          </p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-semibold">Card 1: The Deal &amp; Sales Analyst</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads 50-page RFPs, cross-references them against your historical win/loss data, and drafts a fully cited Go/No-Go decision memo and pricing strategy.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Delivered in Slack in 3 minutes. Your partners just click Approve or Request Revision.</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-semibold">Card 2: The Market Intelligence Analyst</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Scrapes competitor websites, reads dense industry reports, and tracks regulatory changes. It synthesizes findings into a weekly State of the Market briefing.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> A structured Notion database of market signals, automatically updated and summarized for your executive team every Monday morning.</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-semibold">Card 3: The Operations &amp; Delivery Analyst</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads messy client onboarding transcripts and project update threads. It identifies scope creep risks, flags stalled deliverables, and drafts the weekly client status report.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Zero manual data entry. Your human PMs spend their time managing relationships, not updating Jira tickets.</p>
             </article>
           </div>
         </div>
@@ -146,6 +187,8 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <CompanyHarnessFaq />
     </main>
   )
 }

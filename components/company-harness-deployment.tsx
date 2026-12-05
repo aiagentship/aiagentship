@@ -10,7 +10,7 @@ export function CompanyHarnessDeployment({ niche, harnessName }: { niche: string
           Start with one high-value workflow. Scale to a company-wide knowledge workforce. We install a company operating system inside your existing stack: Company Brain, Role-Specific Skills Pack, Governed MCP Tool Mesh, Sandboxed Agent Computer, and Slack approval gates. A role-specific AI Strategy Analyst handles repeatable daily work 24/7 with cited evidence, numeric checks, evaluation, and cost tracking while your team keeps control.
         </p>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          The {harnessName} uses this harness for {niche.toLowerCase()} work in {niche}. Its specialized document-reconciliation module can be added as the ADP Document Harness inside Company Harness for high-volume documents, evidence, and reconciliation. AI Departments, not AI Employees.
+          The harness researches {niche.toLowerCase()} pain, evidence, and workflows inside {niche}, then prepares cited AI Strategy Analyst output for approval. Its specialized document-reconciliation module can be added as the ADP Document Harness inside Company Harness for high-volume documents, evidence, and reconciliation. AI Departments, not AI Employees.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/harness-audit" className="glass-button glass-button--primary">Take the 60s Company Harness Audit</Link>

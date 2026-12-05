@@ -61,9 +61,9 @@ export function Navbar() {
             })}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href={CTAS.primary.url} data-cta="primary" className="glass-button glass-button--primary" onClick={() => track('cta_click', { location: 'navbar', label: CTAS.primary.label })}>
-              {CTAS.primary.label}
-              <ArrowUpRight size={15} aria-hidden="true" />
+            <Link href={CTAS.primary.url} data-cta="primary" className="glass-button glass-button--primary nav-cta" onClick={() => track('cta_click', { location: 'navbar', label: CTAS.primary.label })}>
+              <span className="nav-cta__label">{CTAS.primary.label}</span>
+              <ArrowUpRight size={15} aria-hidden="true" className="nav-cta__arrow hidden sm:inline" />
             </Link>
             <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen((open) => !open)} aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="mobile-navigation">
               {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
