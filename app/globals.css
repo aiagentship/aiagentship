@@ -327,3 +327,61 @@ main .text-foreground\/40,main .text-foreground\/50,main .text-foreground\/60,ma
 /* Navbar primary CTA stays compact, especially on mobile. */
 .nav-cta { white-space:nowrap; }
 @media (max-width:639px) { .glass-nav .nav-cta { min-height:36px !important; padding:6px 10px !important; font-size:11px !important; gap:4px; border-radius:8px; } .glass-nav .nav-cta__label { line-height:1.15; } }
+
+/* Responsive operating-system polish. Unlayered so it cannot be cancelled by legacy layered display rules. */
+html { overflow-x:hidden; scroll-padding-top:calc(88px + env(safe-area-inset-top)); }
+body { overflow-x:hidden; }
+a,button { touch-action:manipulation; }
+button,a { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible { outline:2px solid #111111; outline-offset:3px; }
+.glass-panel { min-width:0; overflow-wrap:break-word; }
+.glass-panel,.glass-button,.hero-copy,main section { overflow-wrap:break-word; }
+.pricing-dots__item,.glass-table td,.glass-table th { font-variant-numeric:tabular-nums; }
+.glass-mobile-menu { max-height:calc(100dvh - 88px); overflow-y:auto; overscroll-behavior:contain; padding-bottom:calc(20px + env(safe-area-inset-bottom)); }
+.glass-footer { padding-bottom:calc(24px + env(safe-area-inset-bottom)); }
+.glass-nav { padding-left:max(16px,env(safe-area-inset-left)); padding-right:max(16px,env(safe-area-inset-right)); }
+
+@media (max-width:1023px) {
+  .glass-nav [aria-controls='mobile-navigation'] {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    flex-shrink:0 !important;
+    width:44px !important;
+    min-width:44px !important;
+    height:44px !important;
+    min-height:44px !important;
+    padding:8px !important;
+    margin-left:4px !important;
+    border:1px solid #E2E8F0 !important;
+    border-radius:10px !important;
+    background:#FFFFFF !important;
+    color:#111111 !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    z-index:60 !important;
+  }
+  .glass-nav [aria-controls='mobile-navigation'] svg { width:20px !important; height:20px !important; color:#111111 !important; }
+}
+
+@media (max-width:767px) {
+  .page-hero { padding-top:112px; padding-bottom:36px; }
+  .hero-section { padding-left:16px; padding-right:16px; }
+  .hero-title { font-size:clamp(1.85rem,8vw,2.35rem); line-height:1.12; }
+  .hero-lede { font-size:15px; line-height:1.6; }
+  main > section:not(.hero-section):not(.trust-strip) { padding-top:56px; padding-bottom:56px; }
+  .glass-panel { border-radius:16px; }
+  .glass-footer { margin:16px; }
+}
+
+@media (max-width:639px) {
+  .glass-nav { margin-top:8px; width:calc(100% - 24px); }
+  .glass-nav > .flex { padding-left:12px; padding-right:12px; }
+  .glass-nav .nav-cta { min-height:36px !important; padding:6px 9px !important; font-size:11px !important; line-height:1.15; }
+  .glass-button { min-width:0; max-width:100%; overflow-wrap:break-word; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .glass-panel,.glass-button,.glass-interactive,.glass-cursor { transition:none !important; }
+}

@@ -43,7 +43,7 @@ export function Navbar() {
                 return (
                   <div key={link.url + link.label} className="group relative">
                     <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded="false">{link.label} ▾</button>
-                    <div className="invisible absolute left-0 top-full z-50 min-w-60 rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="invisible absolute left-0 top-full z-50 min-w-60 rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-[visibility,opacity] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       {children.map((child) => (
                         <Link key={child.url} href={child.url} className="block rounded-lg px-3 py-2 text-[13px] text-[#111111] hover:bg-[#F8FAFC]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
                           {child.label}
@@ -65,7 +65,7 @@ export function Navbar() {
               <span className="nav-cta__label">{CTAS.primary.label}</span>
               <ArrowUpRight size={15} aria-hidden="true" className="nav-cta__arrow hidden sm:inline" />
             </Link>
-            <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen((open) => !open)} aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="mobile-navigation">
+            <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
               {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>

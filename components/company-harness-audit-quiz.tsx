@@ -150,7 +150,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
       <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department AI Strategy Analyst, required Company Brain sources, MCP connectors, and 7-day deployment investment in under a minute.</p>
       <p className="mt-3 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
       <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
-        <div className="h-full rounded-full bg-slate-900 transition-all" style={{ width: `${progress}%` }} />
+        <div className="h-full rounded-full bg-slate-900 transition-transform" style={{ width: `${progress}%` }} />
       </div>
 
       <form onSubmit={onSubmit} className="mt-5 space-y-5">
@@ -158,11 +158,11 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
           <>
             <div>
               <label htmlFor="cha-company" className="block text-sm font-semibold">Company Name <Required /></label>
-              <input id="cha-company" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={`${inputCls} mt-2`} />
+              <input id="cha-company" name="company_name" autoComplete="organization" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={`${inputCls} mt-2`} />
             </div>
             <div>
               <label htmlFor="cha-website" className="block text-sm font-semibold">Company Website URL <Required /></label>
-              <input id="cha-website" type="text" inputMode="url" required value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://yourcompany.com" className={`${inputCls} mt-2`} />
+              <input id="cha-website" name="website_url" type="url" inputMode="url" autoComplete="url" required value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://yourcompany.com" className={`${inputCls} mt-2`} />
             </div>
             <div>
               <p className="text-sm font-semibold">Team Size <Required /></p>
@@ -213,11 +213,11 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
             </div>
             <div>
               <label htmlFor="cha-name" className="block text-sm font-semibold">Full Name <Required /></label>
-              <input id="cha-name" required value={fullName} onChange={(e) => setFullName(e.target.value)} className={`${inputCls} mt-2`} />
+              <input id="cha-name" name="full_name" autoComplete="name" required value={fullName} onChange={(e) => setFullName(e.target.value)} className={`${inputCls} mt-2`} />
             </div>
             <div>
               <label htmlFor="cha-email" className="block text-sm font-semibold">Work Email <Required /></label>
-              <input id="cha-email" type="email" required value={workEmail} onChange={(e) => setWorkEmail(e.target.value)} className={`${inputCls} mt-2`} />
+              <input id="cha-email" name="work_email" type="email" autoComplete="email" spellCheck={false} required value={workEmail} onChange={(e) => setWorkEmail(e.target.value)} className={`${inputCls} mt-2`} />
             </div>
           </>
         )}
