@@ -36,7 +36,7 @@ const pillars = [
 
 const layers = [
   ['01', 'Company Brain', 'Your IP, frameworks, call wisdom, SOPs, evidence, pricing, and past decisions.'],
-  ['02', 'Strategy Skills Packs', 'SKILL.md playbooks for executive, sales, diligence, market intelligence, and operations analysts.'],
+  ['02', 'Role-Specific Skills Packs', 'SKILL.md playbooks for executive, sales, diligence, market intelligence, and operations analysts.'],
   ['03', 'Governed MCP Tool Mesh', 'Permissioned connectors into Google Workspace, Notion, Slack, transcripts, CRM, finance, and project tools.'],
   ['04', 'Sandboxed Agent Computer', 'Private runtime for scheduled, long-running, browser, file, and cross-tool work.'],
   ['05', 'One-Click Approval Gates', 'Cited drafts, changes, confidence, risk, cost, and reviewer controls before external action.'],

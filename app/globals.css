@@ -173,6 +173,7 @@ main .text-foreground\/40,main .text-foreground\/50,main .text-foreground\/60,ma
 .glass-panel.glass-strong { background-image:radial-gradient(ellipse at var(--sheen,50%) 0%,rgba(255,255,255,.68),transparent 62%),linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,253,248,.48)); }
 .glass-button { background-image:radial-gradient(ellipse at var(--sheen,50%) 0%,rgba(255,255,255,.65),transparent 72%); box-shadow:0 8px 24px rgba(15,61,62,.09),inset 0 2px 2px rgba(255,255,255,.9),inset 0 -2px 3px rgba(138,154,148,.07); }
 .glass-button--primary { background-color:#111111; color:#FFFFFF; background-image:radial-gradient(ellipse at var(--sheen,50%) 0%,rgba(255,255,255,.12),transparent 72%); }
+.glass-button--primary:hover { background-color:#111111; color:#FFFFFF; border-color:#000000; }
 .glass-interactive,.glass-button { transition:transform 480ms cubic-bezier(.2,.8,.2,1),box-shadow 350ms ease,border-color 350ms ease,background-color 350ms ease; }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .glass-interactive:hover { transform:perspective(1200px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
