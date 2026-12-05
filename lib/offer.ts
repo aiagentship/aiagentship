@@ -43,6 +43,31 @@ export const SERVICE_PRICING = {
     'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month.',
 } as const
 
+export const COMPANY_HARNESS_PRICING = {
+  h2: '3-tier Company Harness ladder',
+  body: 'Start with one high-value workflow. Scale to a company-wide knowledge workforce. Owned infrastructure, no lock-in.',
+  tiers: [
+    {
+      name: 'Single-Workflow / Core Department Harness',
+      price: '$5,000',
+      meta: 'Week 1 · 7-day deployment',
+      body: 'Deploy your first high-value AI Strategy Analyst with Company Brain, Skills Pack, governed MCP tools, evaluation rubric, cited outputs, and approval gates.',
+    },
+    {
+      name: 'Multi-Department Company Harness',
+      price: '$10,000',
+      meta: 'Month 1 · reusable company-wide knowledge workforce',
+      body: 'Expand across every department with role-specific analysts, shared Company Brain, metrics, handoffs, and cost-per-completed-task evaluation.',
+    },
+    {
+      name: 'Private VPC / Enterprise ADP Fleet',
+      price: '$25,000',
+      meta: 'Enterprise · Private VPC · Phase 2 ADP',
+      body: 'Private VPC / on-prem deployment, multi-workflow governance, high-volume PDF and financial tie-out automation, ADP Document Harnesses, and enterprise support.',
+    },
+  ],
+} as const
+
 export const BUILD_PRICE = '$10,000'
 export const BUILD_TIER_LABEL = 'ADP Production Harness'
 export const FOUNDING_COHORT_PRICE = '$5,000'
@@ -118,22 +143,22 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Your Team Already Uses AI. We Deploy the Company Harness That Compounds.',
+  headline: 'Generic AI writes MBA fluff. Deploy a team of AI Strategy Analysts across every department, without adding $200k+ in monthly payroll.',
   headlineVariations: [
-    'Your Team Already Uses AI. We Deploy the Company Harness That Compounds.',
+    'Generic AI writes MBA fluff. Deploy a team of AI Strategy Analysts across every department, without adding $200k+ in monthly payroll.',
     'Start with one high-value workflow. Scale to a company-wide knowledge workforce.',
-    'COMPANY HARNESS DEPLOYMENT · TURNING AI HABITS INTO OWNED SYSTEMS',
+    'COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS',
   ],
   subheadline:
-    'Individual prompts in Claude, Codex, or Grok make people faster, but personal habits vanish when they close their laptop. In 7 days, we deploy a governed Company Harness inside your stack, unifying your Company Brain, Skills Packs, MCP tools, and Agent Computer so long-running agents run your operations 24/7 while your team only clicks Approve.',
-  corePromise: 'We deploy the Company Harness that compounds.',
-  heroEyebrow: 'COMPANY HARNESS DEPLOYMENT · TURNING AI HABITS INTO OWNED SYSTEMS',
+    'We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm’s frameworks, call transcripts, and market intelligence, delivering cited research trackers, diligence packs, and two-page decision drafts directly in Slack.',
+  corePromise: 'We deploy the Company Harness that gives every department an AI Strategy Analyst.',
+  heroEyebrow: 'COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS',
   fddNote:
     'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship deploys Company Harness infrastructure in 7 days: owned Company Brain, Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, one-click approval gates, and department-wide AI Strategy Analysts. Take the 60s Company Harness Audit.',
+    'AI Agentship deploys Company Harness infrastructure in 7 days: owned Company Brain, Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, Slack approval gates, and department-wide AI Strategy Analysts. Take the 60s Company Harness Audit.',
   category: 'AI consulting',
   positioningNote:
     'AI Agentship deploys Company Harness infrastructure for service businesses: an owned Company Brain, Role-Specific Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, one-click approval gates, and department-wide AI Strategy Analysts. AI Departments, not AI Employees.',

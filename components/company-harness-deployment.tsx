@@ -5,12 +5,12 @@ export function CompanyHarnessDeployment({ niche, harnessName }: { niche: string
     <section className="!py-8" aria-labelledby="company-harness-deployment-h">
       <div className="glass-panel glass-strong p-8">
         <span className="section-eyebrow">Company Harness Deployment</span>
-        <h2 id="company-harness-deployment-h" className="mt-3">Run {niche} Operations With Owned AI Agents.</h2>
+        <h2 id="company-harness-deployment-h" className="mt-3">Start with one high-value AI Strategy Analyst workflow inside your Company Harness.</h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          We install a company operating system inside your existing stack: Company Brain, Role-Specific Skills Pack, Governed MCP Tool Mesh, Sandboxed Agent Computer, and one-click human-in-the-loop approval gates. A role-specific AI Strategy Analyst handles repeatable daily work 24/7 with cited evidence, numeric checks, evaluation, and cost tracking while your team keeps control.
+          Start with one high-value workflow. Scale to a company-wide knowledge workforce. We install a company operating system inside your existing stack: Company Brain, Role-Specific Skills Pack, Governed MCP Tool Mesh, Sandboxed Agent Computer, and Slack approval gates. A role-specific AI Strategy Analyst handles repeatable daily work 24/7 with cited evidence, numeric checks, evaluation, and cost tracking while your team keeps control.
         </p>
         <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
-          The {harnessName} uses this harness for {niche.toLowerCase()} work. Its specialized document-reconciliation module can be added as the ADP Document Harness inside Company Harness for high-volume documents, evidence, and reconciliation.
+          The {harnessName} uses this harness for {niche.toLowerCase()} work in {niche}. Its specialized document-reconciliation module can be added as the ADP Document Harness inside Company Harness for high-volume documents, evidence, and reconciliation. AI Departments, not AI Employees.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/harness-audit" className="glass-button glass-button--primary">Take the 60s Company Harness Audit</Link>
