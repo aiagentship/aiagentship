@@ -14,6 +14,7 @@ const analysts = [
     title: 'Sales & Revenue Strategy Analyst',
     body: 'Turns 15-minute discovery calls, CRM data, and past proposals into cited account research trackers and priced SOWs. Track pipeline quality, win rate, cycle time, rework, approval latency, and cost per completed task.',
     tag: 'skills / sales-strategy.md',
+    href: '/agentic-crm',
   },
   {
     title: 'Deal, Finance & Diligence Analyst (ADP Module)',
@@ -152,6 +153,7 @@ export function HomepageOrg() {
                 <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-600">{a.tag}</span>
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
+                {'href' in a && a.href ? <Link href={a.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Deploy Agentic CRM →</Link> : null}
                 <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack approval card: Approve · Edit · Reject</div>
               </article>
             ))}
@@ -170,20 +172,6 @@ export function HomepageOrg() {
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 px-6" aria-labelledby="phase2-h">
-        <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white p-8 shadow-lg md:p-10">
-          <span className="section-eyebrow">Phase 2 Expansion Banner</span>
-          <h2 id="phase2-h" className="mt-3">Workflow 1 → Company-Wide Workforce → Phase 2 ADP</h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">Keep /document-audit and /adp intact for teams needing high-volume PDF and financial tie-out automation. Add the ADP Document Harness inside Company Harness, then review pricing.</p>
-          <p className="mt-4 text-[14px] text-muted-foreground">Phase 2 links: /adp and /document-audit.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/adp" className="glass-button glass-button--primary">Explore ADP</Link>
-            <Link href="/document-audit" className="glass-button">Run 60s Document Workflow Audit</Link>
-            <Link href="/pricing" className="glass-button">Pricing</Link>
           </div>
         </div>
       </section>

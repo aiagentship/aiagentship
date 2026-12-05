@@ -39,6 +39,17 @@ export function CompanyHarnessPricing() {
             </article>
           ))}
         </div>
+        <article className="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{COMPANY_HARNESS_PRICING.finOpsCare.meta}</span>
+          <h3 className="mt-4 text-lg font-semibold">{COMPANY_HARNESS_PRICING.finOpsCare.name}</h3>
+          <p className="mt-3 text-2xl font-bold tracking-tight">{COMPANY_HARNESS_PRICING.finOpsCare.price}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{COMPANY_HARNESS_PRICING.finOpsCare.body}</p>
+          <p className="mt-3 text-[13px] leading-relaxed text-slate-500">{COMPANY_HARNESS_PRICING.finOpsCare.monthly}</p>
+          <ul className="mt-5 space-y-2 text-[14px] leading-relaxed text-muted-foreground">
+            {COMPANY_HARNESS_PRICING.finOpsCare.includes.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          <Link href={CTAS.booking.url || 'https://cal.com'} className="glass-button mt-5">{COMPANY_HARNESS_PRICING.finOpsCare.cta}</Link>
+        </article>
         <p className="mt-6 text-[13px] leading-relaxed text-slate-500">{COMPANY_HARNESS_PRICING.footnote}</p>
       </div>
     </section>

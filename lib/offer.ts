@@ -111,7 +111,23 @@ export const COMPANY_HARNESS_PRICING = {
       cta: 'Book Enterprise Architecture Call',
     },
   ],
-  footnote: 'You own 100% of the code, workflows, SKILL.md packs, and Company Brain inside your own accounts. No lock-in. Maintenance retainers are optional. No separate ADP pricing on /pricing.',
+  finOpsCare: {
+    name: 'FinOps Care',
+    price: '$500/month',
+    meta: 'Optional retainer',
+    body: 'Keep token costs tight, connectors healthy, and skills improving. Monitoring, prompt and SKILL.md tuning, and monthly custom CRM automations are optional.',
+    monthly: 'Optional. You can run it yourself if you have an internal engineer.',
+    popular: false,
+    includes: [
+      'LLM token & compute FinOps optimization (zero runaway API bills)',
+      '24/7 monitoring of CRM webhooks, MCP servers & transcript pipelines',
+      'Monthly prompt/SKILL.md tuning as your pricing and offers evolve',
+      '1 new custom CRM automation or enrichment workflow added every month',
+      'Full ownership of code, workflows, API keys, and infrastructure remains yours',
+    ],
+    cta: 'Add FinOps Care ($500/mo)',
+  },
+  footnote: 'You own 100% of the code, workflows, SKILL.md packs, and Company Brain inside your own accounts. No lock-in. FinOps Care and maintenance retainers are optional. No separate ADP pricing on /pricing.',
 } as const
 
 export const BUILD_PRICE = '$10,000'
@@ -771,6 +787,7 @@ export const NAV_LINKS = [
       { label: '60s Company Harness Audit', url: '/harness-audit' },
       { label: '60s Document Workflow Audit', url: '/document-audit' },
       { label: 'AI-Ready Site Audit', url: '/audit' },
+      { label: 'Agentic CRM', url: '/agentic-crm' },
     ],
   },
   { label: 'Who We Serve', url: '/who-we-serve' },
