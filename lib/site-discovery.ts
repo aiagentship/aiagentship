@@ -30,30 +30,41 @@ export { SITE_ORIGIN, SITE_UPDATED, absoluteUrl }
 
 export const SITE_SECTIONS = {
   home: { title: 'Home', path: '/' },
-  problem: { title: 'The problem', path: '/#problem' },
-  solution: { title: 'Build a company brain', path: '/#solution' },
-  beforeAfter: { title: 'Before and after', path: '/#before-after' },
-  included: { title: "What's included", path: '/#included' },
-  who: { title: 'Who this is for', path: '/#who' },
-  how: { title: 'How it works', path: '/#how-it-works' },
-  demo: { title: 'Live proof: the demo', path: '/#demo' },
-  audit: { title: 'Free Agent-Ready Website Audit', path: '/audit' },
-  pricing: { title: 'Pricing', path: '/#pricing' },
-  faq: { title: 'Questions and answers', path: '/#faq' },
-  contact: { title: 'Contact and next steps', path: '/contact' },
+  pillars: { title: 'What we ship', path: '/#pillars-h' },
+  problem: { title: 'The problem', path: '/#problem-h' },
+  solution: { title: 'The solution', path: '/#solution-h' },
+  departments: { title: 'Departmental analysts', path: '/#departments-h' },
+  harness: { title: '8-layer Company Harness', path: '/#harness-layers-h' },
+  faq: { title: 'Questions and answers', path: '/#faq-h' },
+  companyBrain: { title: 'Company Brain', path: '/what-we-ship/company-brain' },
+  companyHarness: { title: 'Company Harness & Agent Factory', path: '/what-we-ship/company-harness' },
+  documentProcessing: { title: 'Agentic Document Processing', path: '/what-we-ship/document-processing' },
+  agentFactory: { title: 'Agent Factory use cases', path: '/agent-factory' },
+  aiDepartments: { title: 'AI Departments', path: '/ai-departments' },
+  workflows: { title: 'Production workflows', path: '/workflows' },
+  whoWeServe: { title: 'Who we serve', path: '/who-we-serve' },
+  pricing: { title: 'Pricing', path: '/pricing' },
+  companyBrainAudit: { title: '60s Company Brain Audit', path: '/audits/company-brain' },
+  companyHarnessAudit: { title: '60s Company Harness Audit', path: '/audits/company-harness' },
+  documentWorkflowAudit: { title: '60s Document Workflow Audit', path: '/audits/document-workflow' },
+  aiReadySiteAudit: { title: 'AI-Ready Site Audit', path: '/audits/ai-ready-site' },
+  agents: { title: 'Agent access and tools', path: '/agents' },
   services: { title: 'Services', path: '/services' },
   about: { title: 'About', path: '/about' },
-  framework: { title: 'AI-Native Org Build template', path: '/framework' },
-  agents: { title: 'Agent access and tools', path: '/agents' },
+  howItWorks: { title: 'How it works', path: '/how-it-works' },
 } as const
 export type SectionKey = keyof typeof SITE_SECTIONS
 
 export const SITE_ACTIONS = {
-  audit: { label: CTAS.primary.label, url: CTAS.primary.url, section: 'audit', selector: '#audit a' },
-  demo: { label: 'See the AI Agentship Demo', url: CTAS.secondary.url, section: 'demo', selector: '#demo a' },
-  sprint: { label: CTAS.sprint.label, url: CTAS.sprint.url, section: 'pricing', selector: '#pricing a' },
-  contact: { label: 'Contact AI Agentship', url: '/contact', section: 'contact', selector: '#contact a' },
-  framework: { label: 'Get the AI-Native Org Build', url: '/framework', section: 'pricing', selector: '#pricing a' },
+  companyBrainAudit: { label: CTAS.primary.label, url: CTAS.primary.url, section: 'companyBrainAudit', selector: '#main-content a' },
+  companyHarnessAudit: { label: 'Scope Your Company Harness (60s)', url: '/audits/company-harness', section: 'companyHarnessAudit', selector: '#main-content a' },
+  documentWorkflowAudit: { label: 'Audit Your Document Workflow (60s)', url: '/audits/document-workflow', section: 'documentWorkflowAudit', selector: '#main-content a' },
+  aiReadySiteAudit: { label: 'AI-Ready Site Audit', url: '/audits/ai-ready-site', section: 'aiReadySiteAudit', selector: '#main-content a' },
+  pricing: { label: 'Pricing', url: '/pricing', section: 'pricing', selector: '#main-content a' },
+  agentFactory: { label: 'Agent Factory', url: '/agent-factory', section: 'agentFactory', selector: '#main-content a' },
+  aiDepartments: { label: 'AI Departments', url: '/ai-departments', section: 'aiDepartments', selector: '#main-content a' },
+  workflows: { label: 'Production Workflows', url: '/workflows', section: 'workflows', selector: '#main-content a' },
+  scopingCall: { label: 'Book a Scoping Call', url: 'https://cal.com', section: 'agents', selector: '#main-content a' },
 } as const
 
 export const publicPlans = PRICING.plans.map((plan) => ({
@@ -81,8 +92,19 @@ export const structuredData = {
       logo: { '@type': 'ImageObject', url: absoluteUrl('/logo.png') },
       description: BRAND.metaDescription,
       slogan: BRAND.headline,
-      knowsAbout: [...CATEGORY_LANGUAGE],
-      sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship'],
+      knowsAbout: [
+        'Company Brain',
+        'Company Harness',
+        'Agent Factory',
+        'Agentic Document Processing',
+        'AI Strategy Analysts',
+        'AI Departments',
+        'Governed MCP Tool Mesh',
+        'Human-in-the-loop approval',
+        'SKILL.md',
+        ...CATEGORY_LANGUAGE,
+      ],
+      sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship', 'https://x.com/aiagentship', 'https://youtube.com/@aiagentship'],
       founder: {
         '@type': 'Person',
         name: 'AI Agentship',
@@ -98,6 +120,11 @@ export const structuredData = {
       description: BRAND.metaDescription,
       publisher: { '@id': absoluteUrl('/#organization') },
       inLanguage: 'en',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: absoluteUrl('/search?q={search_term_string}') },
+        'query-input': 'required name=search_term_string',
+      },
     },
     {
       '@type': 'WebPage',
@@ -112,9 +139,15 @@ export const structuredData = {
     {
       '@type': 'Service',
       '@id': absoluteUrl('/#service'),
-      name: 'AI-Native Org Foundation Build',
+      name: 'Company Brain, Company Harness & Agent Factory, and Agentic Document Processing',
       url: absoluteUrl('/services'),
-      serviceType: ['AI-native organization setup', 'Company brain build', 'Agent workforce design'],
+      serviceType: [
+        'Company Brain deployment',
+        'Company Harness and Agent Factory deployment',
+        'Agentic Document Processing',
+        'AI Strategy Analyst deployment',
+        'AI Departments operating model',
+      ],
       description: BRAND.positioningNote,
       provider: { '@id': absoluteUrl('/#organization') },
       areaServed: 'Worldwide',
@@ -123,6 +156,7 @@ export const structuredData = {
         price: '2500',
         priceCurrency: 'USD',
         url: absoluteUrl('/pricing'),
+        description: 'Company Brain deployment starts at $2,500 with optional $500/mo FinOps Care. Company Harness and Agentic Document Processing are scoped separately.',
       },
     },
     {
@@ -457,9 +491,26 @@ ${GUARDRAILS.webmcpNote}
 
 ${DEMO.webmcpTools.map((tool) => `- ${tool}`).join('\n')}
 
+## Audits (agent-navigable, human-confirmed)
+
+- 60s Company Brain Audit (default): ${absoluteUrl('/audits/company-brain')}
+- 60s Company Harness & Agent Factory Audit: ${absoluteUrl('/audits/company-harness')}
+- 60s Document Workflow Audit: ${absoluteUrl('/audits/document-workflow')}
+- AI-Ready Site Audit: ${absoluteUrl('/audits/ai-ready-site')}
+
+## Content agents can read
+
+- Workflows library: ${absoluteUrl('/workflows')}
+- Agent Factory: ${absoluteUrl('/agent-factory')} (100 use cases, 25 departments)
+- AI Departments: ${absoluteUrl('/ai-departments')}
+- Who We Serve: ${absoluteUrl('/who-we-serve')} (${INDUSTRIES.length} industries)
+- Pricing: ${absoluteUrl('/pricing')}
+- MCP manifest: ${absoluteUrl('/.well-known/mcp.json')}
+- Agent skills index: ${absoluteUrl('/.well-known/agent-skills/index.json')}
+
 ## Boundaries
 
-Tools inspect public data or update page navigation. They do not complete purchases, subscribe, send messages, submit forms, or book appointments. Sensitive actions require explicit human approval, authentication, and scoped permissions. No credential or personal information is required to use the read-only tools.
+Tools inspect approved public content or update page navigation. Audit tools may open the audit page, but they never submit a form, send a message, book a call, or take payment. The human confirms every action on the destination page. Sensitive actions require explicit human approval, authentication, and scoped permissions. No credential or personal information is required to use the read-only tools.
 
 ## Published markdown
 
@@ -494,12 +545,24 @@ export const PUBLIC_PAGES = [
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Both audits are free. The AI-Native Org Foundation Build is $2,500 one time, delivered in 14 days. Enterprise rollouts start at $25,000, and the Agent Workforce Kit is $350 for teams that build their own.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Company Brain $2,500 one-time plus optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately through their 60s audits. Custom deployment into your infrastructure.' },
+  { path: '/company-harness', title: `Company Harness & AI Strategy Analysts | ${BRAND.name}`, description: 'The Company Harness that gives every department an AI Strategy Analyst: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
+  { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
+  { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental AI Strategy Analysts.' },
+  { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
+  { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
+  { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first AI Strategy Analyst role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
+  { path: '/audits/document-workflow', title: `60s Document Workflow Audit | ${BRAND.name}`, description: 'Map document volumes, types, and the Agentic Document Processing pipeline with a shared quote formula.' },
+  { path: '/audits/ai-ready-site', title: `AI-Ready Site Audit | ${BRAND.name}`, description: 'Score how clearly your website serves buyers, AI assistants, and agents across discovery, data quality, and actionability.' },
+  { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
+  { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental AI Strategy Analyst use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
+  { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
+  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: '5-7 day delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
   { path: '/ai-native-org', title: `AI-Native Org Demo Library | ${BRAND.name}`, description: 'See what an AI-native organization looks like in your industry. Browse demo companies for agencies, consulting, accounting and legal firms, each with the full workflow, agent team, brain, stack, and guardrails.' },
   { path: '/adp', title: `Agentic Document Processing (ADP) | ${BRAND.name}`, description: 'Agentic Document Processing (ADP): AI agents that triage files, cross-check financials, and route approvals automatically. Done-for-you infrastructure with visually-grounded bounding-box citations, multi-model vision parsing, and human approval gates.' },
   { path: '/document-audit', title: `Document Audit | ${BRAND.name}`, description: 'Get your document pipeline blueprint and fixed-price quote in 60 seconds. Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.' },
   { path: '/org-audit', title: `AI-Native Org Audit | ${BRAND.name}`, description: 'See what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.' },
-  { path: '/who-we-serve', title: `Who We Serve | ${BRAND.name}`, description: `Dedicated agentic document processing workflows for ${INDUSTRIES.length} industries.` },
+  { path: '/who-we-serve', title: `Who We Serve | ${BRAND.name}`, description: `Company Harness deployments for ${INDUSTRIES.length} industries. Each starts with one high-value AI Strategy Analyst workflow and scales to a company-wide knowledge workforce.` },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },

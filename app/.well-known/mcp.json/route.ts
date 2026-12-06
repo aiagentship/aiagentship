@@ -5,7 +5,7 @@ import { discoveryJson } from '@/lib/discovery-response'
 export function GET() {
   return discoveryJson({
     name: 'AI Agentship',
-    version: '3.0.0',
+    version: '4.0.0',
     description: BRAND.metaDescription,
     homepage: absoluteUrl(),
     documentation: absoluteUrl('/agents'),
@@ -20,7 +20,17 @@ export function GET() {
     },
     tools: TOOL_DESCRIPTORS,
     webmcpTools: WEBMCP_TOOL_DESCRIPTORS,
+    resources: [
+      { name: 'Company definitions', url: absoluteUrl('/company.md'), type: 'text/markdown' },
+      { name: 'Agent access guide', url: absoluteUrl('/agents.txt'), type: 'text/plain' },
+      { name: 'Full public content', url: absoluteUrl('/llms-full.txt'), type: 'text/plain' },
+      { name: 'AI content index', url: absoluteUrl('/ai-index.json'), type: 'application/json' },
+      { name: 'JSON-LD graph', url: absoluteUrl('/schema.json'), type: 'application/json' },
+      { name: 'Workflows', url: absoluteUrl('/workflows'), type: 'text/html' },
+      { name: 'Agent Factory', url: absoluteUrl('/agent-factory'), type: 'text/html' },
+      { name: 'AI Departments', url: absoluteUrl('/ai-departments'), type: 'text/html' },
+    ],
     boundaries:
-      'Tools inspect public data only. They do not complete purchases, send messages, submit forms, or book appointments. Sensitive actions require explicit human approval.',
+      'Read tools inspect approved public content only. Audit tools may navigate the browser to the audit page but never submit a form, send a message, book a call, or take payment. Every action requires explicit human confirmation on the destination page.',
   })
 }

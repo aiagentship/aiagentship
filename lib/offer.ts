@@ -175,7 +175,7 @@ export const ADP_PRICING = {
 
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-11-21'
+export const SITE_UPDATED = '2026-12-06'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
@@ -466,7 +466,15 @@ export const DEMO = {
     'get_service_details',
     'get_pricing',
     'get_faq_answer',
+    'get_infrastructure_definitions',
+    'search_workflows',
+    'list_agent_factory_use_cases',
+    'list_ai_departments',
+    'request_scoping_call',
     'start_audit_request',
+    'start_company_brain_audit',
+    'start_company_harness_audit',
+    'start_document_workflow_audit',
   ],
 } as const
 
@@ -874,9 +882,9 @@ export const ABOUT = {
 
 // CONTACT
 export const CONTACT = {
-  h2: 'Book 15-minute scoping call, or start with the audit.',
+  h2: 'Start with the 60-second audit, or open a scoping call.',
   body:
-    'Book 15-minute scoping call to scope the AI-Native Org Build, or tell us about your website and what you are trying to improve, and we will reply with next steps.',
+    'Map your Company Brain with the 60s audit, or open a scoping call at https://cal.com to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },

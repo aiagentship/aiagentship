@@ -18,10 +18,10 @@ const STEPS = ['Knowledge Footprint', 'Context Bottlenecks', 'Governance & Inter
 
 function toggle(list: string[], value: string) { return list.includes(value) ? list.filter((x) => x !== value) : [...list, value] }
 
-export function CompanyBrainAuditQuiz() {
+export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteUrl = '' }: { initialCompanyName?: string; initialWebsiteUrl?: string }) {
   const [step, setStep] = useState(0)
-  const [companyName, setCompanyName] = useState('')
-  const [url, setUrl] = useState('')
+  const [companyName, setCompanyName] = useState(initialCompanyName)
+  const [url, setUrl] = useState(initialWebsiteUrl)
   const [teamSize, setTeamSize] = useState('')
   const [sources, setSources] = useState<string[]>([])
   const [bottlenecks, setBottlenecks] = useState<string[]>([])

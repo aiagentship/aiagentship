@@ -5,12 +5,13 @@ export const runtime = 'nodejs'
 export const maxDuration = 30
 
 // Minimal MCP streamable-HTTP endpoint (JSON-RPC 2.0 over POST).
-// Read-only tools: get_company_overview, get_services, get_pricing,
-// get_faq_answer, get_contact_options, check_audit_availability.
+// Read-only tools: company overview, services, pricing, FAQ, contact,
+// audit availability, three-pillar definitions, workflows, Agent Factory
+// use cases, and AI Departments.
 
 const SERVER_INFO = {
   name: 'ai-agentship',
-  version: '3.0.0',
+  version: '4.0.0',
   description: 'Read-only tools exposing AI Agentship approved public information.',
 }
 

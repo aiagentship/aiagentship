@@ -11,7 +11,11 @@ import {
   GUARDRAILS,
   answerFromKnowledgeBase,
 } from './offer'
-import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl, publicPlans } from './site-discovery'
+import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl } from './site-discovery'
+import { INFRASTRUCTURE_PILLARS, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure'
+import { WORKFLOWS } from '@/content/workflows'
+import { AGENT_USE_CASES } from '@/content/agent-factory'
+import { AI_DEPARTMENTS } from '@/content/departments'
 
 type Input = Record<string, unknown>
 export type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean }
@@ -58,6 +62,24 @@ const planSchema = {
   additionalProperties: false,
 }
 
+const factorySchema = {
+  type: 'object',
+  properties: {
+    department: { type: 'string', maxLength: 80, description: 'Optional department name, for example Sales, Legal, or Quality Assurance.' },
+    industry: { type: 'string', maxLength: 80, description: 'Optional industry tag, for example PE / VC, Accounting & Audit, or Technology.' },
+    query: { type: 'string', maxLength: 160, description: 'Optional words to match against the use case title, job, output, or sources.' },
+  },
+  additionalProperties: false,
+}
+const auditActionSchema = {
+  type: 'object',
+  properties: {
+    company_name: { type: 'string', maxLength: 160, description: 'Optional company name to carry into the audit.' },
+    website_url: { type: 'string', maxLength: 300, description: 'Optional website URL to carry into the audit.' },
+  },
+  additionalProperties: false,
+}
+
 const descriptor = (
   name: string,
   description: string,
@@ -79,7 +101,11 @@ export const TOOL_DESCRIPTORS = [
   descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Org Build.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
-  descriptor('check_audit_availability', 'Confirm the free Agent-Ready Website Audit is available and return its URL. Does not start an audit.'),
+  descriptor('check_audit_availability', 'List the free 60-second audits and their URLs. Does not start an audit.'),
+  descriptor('get_infrastructure_definitions', 'Read the three-pillar definitions: Company Brain, Company Harness & Agent Factory, and Agentic Document Processing.'),
+  descriptor('search_workflows', 'Search production workflow blueprints by words, pillar, or industry.', optionalQuery),
+  descriptor('list_agent_factory_use_cases', 'List department-level Agent Factory use cases with job, sources, output, approval, and metric.', factorySchema),
+  descriptor('list_ai_departments', 'List AI Departments and what each owns inside the Company Harness.', optionalQuery),
 ]
 
 // WebMCP layer, agentic web standard tools (Chrome 149+ origin trial where applicable).
@@ -102,6 +128,14 @@ export const WEBMCP_TOOL_DESCRIPTORS = [
     'webmcp',
     false,
   ),
+  descriptor('get_infrastructure_definitions', 'Read the three-pillar definitions: Company Brain, Company Harness & Agent Factory, and Agentic Document Processing.', empty, 'webmcp'),
+  descriptor('search_workflows', 'Search production workflow blueprints by words, pillar, or industry.', optionalQuery, 'webmcp'),
+  descriptor('list_agent_factory_use_cases', 'List department-level Agent Factory use cases with job, sources, output, approval, and metric.', factorySchema, 'webmcp'),
+  descriptor('list_ai_departments', 'List AI Departments and what each owns inside the Company Harness.', optionalQuery, 'webmcp'),
+  descriptor('request_scoping_call', 'Return the scoping-call link. Does not book a call.', empty, 'webmcp', false),
+  descriptor('start_company_brain_audit', 'Open the 60s Company Brain Audit. The human must confirm on the page before anything is submitted.', auditActionSchema, 'webmcp', false),
+  descriptor('start_company_harness_audit', 'Open the 60s Company Harness & Agent Factory Audit. The human must confirm on the page.', auditActionSchema, 'webmcp', false),
+  descriptor('start_document_workflow_audit', 'Open the 60s Document Workflow Audit. The human must confirm on the page.', auditActionSchema, 'webmcp', false),
 ]
 
 export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIPTORS]
@@ -112,6 +146,8 @@ const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).
 const planInput = z.object({ plan: z.enum(['audit', 'org-audit', 'brain', 'build', 'full-build', 'funnel', 'managed']).optional() }).strict()
 const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
+const factoryInput = z.object({ department: z.string().trim().max(80).optional(), industry: z.string().trim().max(80).optional(), query: z.string().trim().max(160).optional() }).strict()
+const auditActionInput = z.object({ company_name: z.string().trim().max(160).optional(), website_url: z.string().trim().max(300).optional() }).strict()
 
 const validators: Record<string, z.ZodTypeAny> = {
   get_company_overview: noInput,
@@ -122,6 +158,14 @@ const validators: Record<string, z.ZodTypeAny> = {
   check_audit_availability: noInput,
   get_service_details: serviceInput,
   start_audit_request: auditInput,
+  get_infrastructure_definitions: noInput,
+  search_workflows: queryInput,
+  list_agent_factory_use_cases: factoryInput,
+  list_ai_departments: queryInput,
+  request_scoping_call: noInput,
+  start_company_brain_audit: auditActionInput,
+  start_company_harness_audit: auditActionInput,
+  start_document_workflow_audit: auditActionInput,
 }
 
 const matches = (text: string, query = '') =>
@@ -153,19 +197,13 @@ export function serviceDetails(slug: string) {
 }
 
 export function pricingDetails(plan?: string) {
-  const plans = publicPlans.map((p) => ({
-    id: p.id,
-    name: p.title,
-    price: p.price,
-    description: p.description,
-    includes: p.features,
-    url: p.url,
-  }))
+  const matched = plan ? CURRENT_OFFERS.filter((offer) => offer.name.toLowerCase().includes(plan.toLowerCase())) : CURRENT_OFFERS
   return {
-    plans: plan ? plans.filter((p) => p.id === plan) : plans,
-    note: PRICING.footnote,
-    disclaimer: 'Published prices describe website offers. Confirm scope before purchasing.',
-    source: absoluteUrl('/pricing.md'),
+    offers: matched.length > 0 ? matched : CURRENT_OFFERS,
+    ownership: OWNERSHIP_NOTE,
+    note: 'Company Brain is $2,500 one-time with optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately.',
+    disclaimer: 'Published prices describe current offers. Confirm scope before purchasing.',
+    source: absoluteUrl('/pricing'),
   }
 }
 
@@ -195,8 +233,11 @@ export function contactOptions() {
   return {
     options: [
       { label: CTAS.primary.label, url: absoluteUrl(CTAS.primary.url), type: 'audit' },
-      { label: 'Contact form', url: absoluteUrl('/contact'), type: 'contact' },
-      { label: CTAS.secondary.label, url: absoluteUrl(CTAS.secondary.url), type: 'demo' },
+      { label: '60s Company Harness Audit', url: absoluteUrl('/audits/company-harness'), type: 'audit' },
+      { label: '60s Document Workflow Audit', url: absoluteUrl('/audits/document-workflow'), type: 'audit' },
+      { label: 'Scoping call', url: 'https://cal.com', type: 'booking' },
+      { label: 'Email AI Agentship', url: 'mailto:chat@aiagentship.com', type: 'email' },
+      { label: 'Agent access guide', url: absoluteUrl('/agents'), type: 'agent' },
     ],
     note: 'No message is sent and no call is booked by this tool. The human completes the action on the destination page.',
     source: absoluteUrl('/contact.md'),
@@ -206,12 +247,15 @@ export function contactOptions() {
 export function auditAvailability() {
   return {
     available: true,
-    label: CTAS.primary.label,
-    url: absoluteUrl('/audit'),
+    audits: [
+      { id: 'company-brain', label: '60s Company Brain Audit', url: absoluteUrl('/audits/company-brain'), note: 'Default entry diagnostic. Maps knowledge sources, bottlenecks, permissions, and interface.' },
+      { id: 'company-harness', label: '60s Company Harness & Agent Factory Audit', url: absoluteUrl('/audits/company-harness'), note: 'Maps the first analyst role, MCP connectors, Skills Packs, and deployment investment.' },
+      { id: 'document-workflow', label: '60s Document Workflow Audit', url: absoluteUrl('/audits/document-workflow'), note: 'Maps document volumes, types, and ADP pipeline scope.' },
+      { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audits/ai-ready-site'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
+    ],
     price: 'Free',
-    microcopy: 'No signup. No credit card. Results in about 30 seconds.',
-    note: 'This tool does not start an audit. The human enters their own website URL on the audit page.',
-    source: absoluteUrl('/audit'),
+    note: 'These tools never submit an audit on the human behalf. They open the audit page; the human confirms before anything is submitted.',
+    source: absoluteUrl('/audits/company-brain'),
   }
 }
 
@@ -228,17 +272,106 @@ export function searchPublicContent(term: string) {
     excerpt: item.summary,
     url: absoluteUrl('/services#' + item.slug),
   }))
-  const plans = publicPlans
-    .filter((plan) => matches(plan.title + ' ' + plan.description + ' ' + plan.features.join(' '), term))
-    .map((plan) => ({ type: 'plan', title: plan.title, excerpt: `${plan.price}. ${plan.description}`, url: plan.url }))
+  const offers = CURRENT_OFFERS
+    .filter((offer) => matches(offer.name + ' ' + offer.body + ' ' + offer.includes.join(' '), term))
+    .map((offer) => ({ type: 'offer', title: offer.name, excerpt: `${offer.price}. ${offer.body}`, url: absoluteUrl('/pricing') }))
+  const workflows = WORKFLOWS
+    .filter((workflow) => matches(workflow.title + ' ' + workflow.answer + ' ' + workflow.pillar + ' ' + workflow.industries.join(' '), term))
+    .map((workflow) => ({ type: 'workflow', title: workflow.title, excerpt: workflow.answer, url: absoluteUrl(`/workflows/${workflow.slug}`) }))
+  const factory = AGENT_USE_CASES
+    .filter((useCase) => matches(useCase.title + ' ' + useCase.department + ' ' + useCase.summary, term))
+    .slice(0, 6)
+    .map((useCase) => ({ type: 'agent-factory-use-case', title: useCase.title, excerpt: `${useCase.department}. ${useCase.summary}`, url: absoluteUrl(`/agent-factory#${useCase.slug}`) }))
   const kb = KNOWLEDGE_BASE.filter((entry) => matches(entry.question + ' ' + entry.answer, term)).map((entry) => ({
     type: 'knowledge',
     title: entry.question,
     excerpt: entry.answer,
     url: absoluteUrl(entry.source),
   }))
-  const items = [...kb, ...faqs, ...services, ...plans].slice(0, 12)
+  const items = [...kb, ...faqs, ...services, ...offers, ...workflows, ...factory].slice(0, 12)
   return { query: term, results: items, count: items.length }
+}
+
+export function infrastructureDefinitions() {
+  return {
+    pillars: INFRASTRUCTURE_PILLARS.map((pillar) => ({ ...pillar, page: absoluteUrl(pillar.page), audit: absoluteUrl(pillar.audit) })),
+    separation:
+      'The three pillars are architecturally distinct: Company Brain is shared knowledge, Company Harness is execution and role minting, and Agentic Document Processing is visual document extraction and tie-outs.',
+    source: absoluteUrl('/what-we-ship/company-brain'),
+  }
+}
+
+export function searchWorkflows(query = '') {
+  const matched = WORKFLOWS.filter((workflow) => matches(`${workflow.title} ${workflow.answer} ${workflow.pillar} ${workflow.industries.join(' ')} ${workflow.badges.join(' ')}`, query))
+  const list = query ? matched : WORKFLOWS
+  return {
+    query,
+    total: WORKFLOWS.length,
+    count: list.length,
+    workflows: list.map((workflow) => ({
+      slug: workflow.slug,
+      title: workflow.title,
+      pillar: workflow.pillar,
+      industries: workflow.industries,
+      answer: workflow.answer,
+      url: absoluteUrl(`/workflows/${workflow.slug}`),
+    })),
+    source: absoluteUrl('/workflows'),
+  }
+}
+
+export function agentFactoryUseCases(input: { department?: string; industry?: string; query?: string } = {}) {
+  const { department, industry, query } = input
+  const matched = AGENT_USE_CASES.filter((useCase) =>
+    (!department || department === 'All' || useCase.department === department) &&
+    (!industry || industry === 'All' || useCase.industries.includes(industry)) &&
+    (!query || matches(`${useCase.title} ${useCase.department} ${useCase.summary} ${useCase.job} ${useCase.output} ${useCase.brainSources.join(' ')}`, query)),
+  )
+  return {
+    total: AGENT_USE_CASES.length,
+    count: matched.length,
+    department: department ?? 'All',
+    industry: industry ?? 'All',
+    useCases: matched.slice(0, 25).map((useCase) => ({
+      slug: useCase.slug,
+      title: useCase.title,
+      department: useCase.department,
+      industries: useCase.industries,
+      summary: useCase.summary,
+      job: useCase.job,
+      brainSources: useCase.brainSources,
+      skill: useCase.skill,
+      output: useCase.output,
+      approval: useCase.approval,
+      metric: useCase.metric,
+      url: absoluteUrl(`/agent-factory#${useCase.slug}`),
+    })),
+    truncated: matched.length > 25,
+    source: absoluteUrl('/agent-factory'),
+  }
+}
+
+export function aiDepartments(query = '') {
+  const matched = AI_DEPARTMENTS.filter((department) => matches(`${department.name} ${department.mission} ${department.harnessRole} ${department.factoryRoles.join(' ')} ${department.metrics.join(' ')}`, query))
+  return {
+    total: AI_DEPARTMENTS.length,
+    count: matched.length,
+    departments: matched.map((department) => ({
+      ...department,
+      url: absoluteUrl(`/ai-departments#${department.slug}`),
+      useCases: absoluteUrl(`/agent-factory?department=${encodeURIComponent(department.name)}`),
+    })),
+    source: absoluteUrl('/ai-departments'),
+  }
+}
+
+export function scopingCall() {
+  return {
+    status: 'approval_required',
+    requestedAction: 'Open a 15-minute scoping call',
+    url: 'https://cal.com',
+    note: 'No call is booked by this tool. The human chooses a time on the booking page.',
+  }
 }
 
 type ToolExecutor = (input: Input) => Promise<ToolResult> | ToolResult
@@ -271,6 +404,16 @@ export function toolExecutors(): Record<string, ToolExecutor> {
         note: 'The human must confirm on the audit page before anything is crawled or stored. No data has been submitted.',
       })
     },
+    get_infrastructure_definitions: () => result(infrastructureDefinitions()),
+    search_workflows: ({ query }) => result(searchWorkflows(String(query ?? ''))),
+    list_agent_factory_use_cases: ({ department, industry, query }) =>
+      result(agentFactoryUseCases({
+        department: department ? String(department) : undefined,
+        industry: industry ? String(industry) : undefined,
+        query: query ? String(query) : undefined,
+      })),
+    list_ai_departments: ({ query }) => result(aiDepartments(String(query ?? ''))),
+    request_scoping_call: () => result(scopingCall()),
     'search-site': ({ query }) => result(searchPublicContent(String(query ?? ''))),
     'find-site-section': ({ section }) => {
       const key = String(section ?? '')
@@ -323,6 +466,13 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     throw new Error('The requested page section is not available yet.')
   }
 
+  const auditRoutes: Record<string, { path: string; label: string }> = {
+    start_audit_request: { path: '/audits/ai-ready-site', label: 'Start the AI-Ready Site Audit' },
+    start_company_brain_audit: { path: '/audits/company-brain', label: 'Start the 60s Company Brain Audit' },
+    start_company_harness_audit: { path: '/audits/company-harness', label: 'Start the 60s Company Harness & Agent Factory Audit' },
+    start_document_workflow_audit: { path: '/audits/document-workflow', label: 'Start the 60s Document Workflow Audit' },
+  }
+
   const executors = toolExecutors()
   return ALL_TOOL_DESCRIPTORS.map((tool) => ({
     ...tool,
@@ -330,16 +480,22 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
       const validator = validators[tool.name]
       const parsed = validator ? validator.parse(input ?? {}) : (input as Input) ?? {}
       if (tool.name === 'find-site-section') return navigateSection(String((parsed as Input).section ?? ''))
-      if (tool.name === 'start_audit_request') {
+      const audit = auditRoutes[tool.name]
+      if (audit) {
         // Reveal the audit flow and require the human to press the button.
-        const url = String((parsed as Input).url ?? '')
-        navigate('/audit?url=' + encodeURIComponent(url))
+        const params = new URLSearchParams()
+        const website = String((parsed as Input).url ?? (parsed as Input).website_url ?? '')
+        if (website) params.set('url', website)
+        const company = String((parsed as Input).company_name ?? '')
+        if (company) params.set('company', company)
+        const destination = params.toString() ? `${audit.path}?${params.toString()}` : audit.path
+        navigate(destination)
         return result({
           status: 'approval_required',
-          requestedAction: 'Start a free Agent-Ready Website Audit',
-          dataAccessed: ['The website URL provided in this tool call.'],
-          url: absoluteUrl('/audit?url=' + encodeURIComponent(url)),
-          note: 'The audit page is open. The human must confirm before anything is crawled or stored.',
+          requestedAction: audit.label,
+          dataAccessed: ['Only the values provided in this tool call.'],
+          url: absoluteUrl(destination),
+          note: 'The audit page is open. The human must confirm before anything is submitted.',
         })
       }
       const executor = executors[tool.name]

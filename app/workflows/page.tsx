@@ -8,7 +8,7 @@ import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, 'Expansive AEO/SEO workflow library. 10 production workflows, 8 long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.', '/workflows')
+export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, `Expansive AEO/SEO workflow library. ${WORKFLOWS.length} production workflows, ${GUIDES.length} long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.`, '/workflows')
 
 const jsonLd = {
   '@context': 'https://schema.org',

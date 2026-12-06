@@ -42,10 +42,10 @@ type Blueprint = {
   strategy_analyst_agents?: string[]
 }
 
-export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean }) {
+export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = '', initialWebsiteUrl = '' }: { compact?: boolean; initialCompanyName?: string; initialWebsiteUrl?: string }) {
   const [step, setStep] = useState(0)
-  const [companyName, setCompanyName] = useState('')
-  const [websiteUrl, setWebsiteUrl] = useState('')
+  const [companyName, setCompanyName] = useState(initialCompanyName)
+  const [websiteUrl, setWebsiteUrl] = useState(initialWebsiteUrl)
   const [teamSize, setTeamSize] = useState('')
   const [currentAiSetup, setCurrentAiSetup] = useState('')
   const [weeklyPromptingHours, setWeeklyPromptingHours] = useState('')

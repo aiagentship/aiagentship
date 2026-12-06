@@ -1,0 +1,52 @@
+import { COMPANY_HARNESS_PRICING } from './offer'
+
+export type InfrastructurePillar = {
+  id: string
+  name: string
+  role: string
+  definition: string
+  page: string
+  audit: string
+}
+
+export const INFRASTRUCTURE_PILLARS: InfrastructurePillar[] = [
+  {
+    id: 'company-brain',
+    name: 'Company Brain',
+    role: 'Shared knowledge layer',
+    definition:
+      'The single source of shared institutional knowledge used by all agents across the company: SOPs, call transcripts, pricing rules, past deals, and firm frameworks in a governed, permissioned, version-controlled memory layer with zero forced migration off Drive, Notion, or Slack.',
+    page: '/what-we-ship/company-brain',
+    audit: '/audits/company-brain',
+  },
+  {
+    id: 'company-harness',
+    name: 'Company Harness',
+    role: 'Execution and generation runtime',
+    definition:
+      'Long-running compute, sandboxed agent computers, Model Router, MCP connectors, Slack and Telegram approval gates, and the Agent Factory, the meta-system that mints, tests, versions, and deploys department-specific AI Strategy Analysts from shared Company Brain context and SKILL.md blueprints.',
+    page: '/what-we-ship/company-harness',
+    audit: '/audits/company-harness',
+  },
+  {
+    id: 'agentic-document-processing',
+    name: 'Agentic Document Processing',
+    role: 'Human-grade document layer',
+    definition:
+      'The specialized perception and extraction layer where agents read, parse, cross-reference, and verify messy real-world documents such as PDFs, scans, invoices, data rooms, and contracts like humans do, with clickable PDF bounding-box citations and deterministic tie-outs.',
+    page: '/what-we-ship/document-processing',
+    audit: '/audits/document-workflow',
+  },
+]
+
+export const CURRENT_OFFERS = COMPANY_HARNESS_PRICING.tiers.map((tier) => ({
+  name: tier.name,
+  price: tier.price,
+  meta: tier.meta,
+  body: tier.body,
+  bestFor: tier.bestFor,
+  includes: [...tier.includes],
+  cta: tier.cta,
+}))
+
+export const OWNERSHIP_NOTE = COMPANY_HARNESS_PRICING.financialFootnote

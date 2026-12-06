@@ -67,7 +67,7 @@ test('MCP manifest and endpoint expose the read-only tool layer', async ({ page 
   const list = await (await page.request.post('/api/mcp', {
     data: { jsonrpc: '2.0', id: 2, method: 'tools/list' },
   })).json()
-  expect(list.result.tools.length).toBe(6)
+  expect(list.result.tools.length).toBe(10)
   const call = await (await page.request.post('/api/mcp', {
     data: { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_pricing', arguments: {} } },
   })).json()

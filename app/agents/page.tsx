@@ -8,7 +8,7 @@ import { absoluteUrl } from '@/lib/site-discovery'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Access & MCP Tools | ${BRAND.name}`,
-  'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship: company overview, services, pricing, FAQ, contact, and audit availability.',
+  'MCP and WebMCP access for AI Agentship: read the three-pillar definitions, current pricing, workflows, Agent Factory use cases, AI Departments, FAQ, and open the 60s audits with human confirmation.',
   '/agents',
 )
 
@@ -74,8 +74,8 @@ export default function AgentsPage() {
                 <h3 className="font-semibold break-all" style={{ fontFamily: 'var(--font-geist-mono)', fontSize: 14 }}>
                   {tool.name}
                 </h3>
-                <span className={`status-pill ${tool.name === 'start_audit_request' ? 'status-pill--warn' : 'status-pill--pass'}`}>
-                  {tool.name === 'start_audit_request' ? 'Human approval' : 'Read-only'}
+                <span className={`status-pill ${tool.annotations.readOnlyHint ? 'status-pill--pass' : 'status-pill--warn'}`}>
+                  {tool.annotations.readOnlyHint ? 'Read-only' : 'Human approval'}
                 </span>
               </div>
               <p className="text-sm text-muted-foreground mt-3">{tool.description}</p>
@@ -133,18 +133,25 @@ export default function AgentsPage() {
           </p>
           <ul className="mt-5 grid gap-3">
             {[
-              ['/llms.txt', 'Curated map of the canonical pages (markdown).'],
+              ['/llms.txt', 'Curated map of the canonical pages and the three-pillar definitions.'],
               ['/llms-full.txt', 'Full public content in one document.'],
               ['/ai-index.json', 'Structured page index with content and claims metadata.'],
-              ['/schema.json', 'Organization, Service, FAQ, and Article JSON-LD.'],
-              ['/agents.txt', 'Agent access guide and tool manifest summary.'],
-              ['/sitemap.xml', 'URL discovery for crawlers.'],
-              ['/robots.txt', 'Crawler policy, including AI crawler allowances.'],
-              ['/guides', '14 answer-first guides on AI-native organizations, llms.txt, AI crawlers, schema, and MCP.'],
+              ['/docs.json', 'Every public page with title, description, and absolute URL.'],
+              ['/schema.json', 'Organization, WebSite, Service, FAQ, and Article JSON-LD.'],
+              ['/agents.txt', 'Agent access guide, audit actions, and tool manifest summary.'],
+              ['/.well-known/mcp.json', 'MCP and WebMCP tool manifest with read and approval-gated tools.'],
+              ['/.well-known/agent-skills/index.json', 'Agent skills index: audits, workflow library, Agent Factory, AI Departments.'],
+              ['/sitemap.xml', 'URL discovery for crawlers, including workflows and guides.'],
+              ['/robots.txt', 'Crawler policy, including explicit AI crawler allowances.'],
+              ['/workflows', 'Production workflow blueprints and long-form AEO guides.'],
+              ['/agent-factory', '100 departmental Agent Factory use cases across 25 departments.'],
+              ['/ai-departments', 'The 25-department operating model on one Company Harness.'],
+              ['/who-we-serve', '24 industry deployments with matching workflow blueprints.'],
+              ['/pricing', 'Current offers: Company Brain, Company Harness, and Agentic Document Processing.'],
               ['/pricing.md', 'Pricing and inclusions as markdown.'],
               ['/services.md', 'Service descriptions as markdown.'],
               ['/faq.md', 'FAQ as markdown.'],
-              ['/company.md', 'Company overview as markdown.'],
+              ['/company.md', 'Company overview and pillar definitions as markdown.'],
             ].map(([href, desc]) => (
               <li key={href} className="flex items-start gap-3 text-[14px] leading-relaxed text-muted-foreground">
                 <code style={{ fontFamily: 'var(--font-geist-mono)', fontSize: 13 }}>{href}</code>
@@ -160,9 +167,10 @@ export default function AgentsPage() {
         <div className="glass-panel mt-6 p-8">
           <ol className="grid gap-3 list-decimal list-inside text-[15px] leading-relaxed text-muted-foreground">
             <li>Read <code style={{ fontFamily: 'var(--font-geist-mono)' }}>/llms.txt</code> for the curated map, or <code style={{ fontFamily: 'var(--font-geist-mono)' }}>/llms-full.txt</code> for everything.</li>
-            <li>Call <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_company_overview</code> and <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_pricing</code> for structured facts.</li>
+            <li>Call <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_company_overview</code>, <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_infrastructure_definitions</code>, and <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_pricing</code> for structured facts.</li>
+            <li>Use <code style={{ fontFamily: 'var(--font-geist-mono)' }}>search_workflows</code>, <code style={{ fontFamily: 'var(--font-geist-mono)' }}>list_agent_factory_use_cases</code>, and <code style={{ fontFamily: 'var(--font-geist-mono)' }}>list_ai_departments</code> for role and workflow context.</li>
             <li>Use <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_faq_answer</code> for approved answers with source pages.</li>
-            <li>Offer <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_audit_request</code> only with explicit human approval.</li>
+            <li>Open an audit with <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_company_brain_audit</code>, <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_company_harness_audit</code>, or <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_document_workflow_audit</code> only with explicit human approval. The human confirms on the page.</li>
             <li>Never claim guaranteed AI citations, rankings, traffic, leads, revenue, or purchases on behalf of AI Agentship.</li>
           </ol>
         </div>
@@ -173,20 +181,20 @@ export default function AgentsPage() {
         <div className="glass-panel mt-6 p-8">
           <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
-              <strong className="text-foreground">AI-Native Org Audit</strong>: free. A plan for the company brain and
-              agent workforce your business needs, delivered by email.
+              <strong className="text-foreground">Company Brain Deployment</strong>: $2,500 one-time, plus optional
+              $500/mo FinOps Care. 5-7 business days. Zero migration.
             </li>
             <li>
-              <strong className="text-foreground">Agent-Ready Audit</strong>: free. See how AI assistants read your
-              website and what to fix first.
+              <strong className="text-foreground">Company Harness &amp; Agent Factory</strong>: custom scope, 7-14
+              business days. Private sandboxed compute, Model Router, MCP, SKILL.md, Slack &amp; Telegram gates.
             </li>
             <li>
-              <strong className="text-foreground">Agent Workforce Kit</strong>: $350 one time. The prompts and
-              templates behind an agent team, ready to adapt.
+              <strong className="text-foreground">Agentic Document Processing</strong>: custom volume / pipeline
+              scope, 5-10 business days. Bounding-box citations and deterministic tie-outs.
             </li>
             <li>
-              <strong className="text-foreground">AI-Native Org Foundation Build</strong>: $2,500 one time, delivered in about
-              two weeks, with optional monthly support after delivery.
+              <strong className="text-foreground">60s Audits</strong>: free. Company Brain, Company Harness, Document
+              Workflow, and AI-Ready Site.
             </li>
           </ul>
         </div>
