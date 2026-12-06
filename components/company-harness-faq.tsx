@@ -9,7 +9,11 @@ const faqs = [
   },
   {
     q: 'What happens if the AI makes a mistake?',
-    a: 'Every high-stakes action pauses at a Human-in-the-Loop Approval Gate in Slack. Because we use bounding-box citations, your team can verify the AI’s reasoning in seconds before clicking Approve.',
+    a: 'Every high-stakes action pauses at a Human-in-the-Loop Approval Gate in Slack or Telegram. Because we use bounding-box citations, your team can verify the AI’s reasoning in seconds before clicking Approve.',
+  },
+  {
+    q: 'How do the agents get better over time?',
+    a: 'Every human approval, edit, rejection, exception flag, and edge-case override is captured into SKILL.md and the golden evaluation set. The next run is calibrated against those examples, so accuracy compounds instead of resetting.',
   },
 ]
 

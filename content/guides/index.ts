@@ -19,7 +19,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'what-is-a-company-harness-and-agent-factory',
     title: 'What Is a Company Harness? Inside the Agent Factory Architecture for Enterprise Knowledge Work',
-    answer: 'A Company Harness is the governed execution runtime around a Company Brain: sandboxed compute, MCP tools, SKILL.md, evaluation, ADP, Slack & Telegram approval, and an Agent Factory that mints departmental AI Strategy Analysts.',
+    answer: 'A Company Harness is the governed execution runtime around a Company Brain: sandboxed compute, MCP tools, SKILL.md, evaluation, ADP, Slack & Telegram approval, and an Agent Factory that mints departmental Domain-Trained Expert Agents.',
     body: ['An Agent Factory is a meta-system that mints, tests, versions, evaluates, and deploys role-specific agents from shared context and SKILL.md blueprints.', 'Enterprise knowledge work needs memory, runtime, tools, document perception, approvals, audit logs, and evaluation, not just a prompt.'],
     table: [{ left: 'Company Brain', right: 'Shared knowledge layer' }, { left: 'Company Harness', right: 'Execution runtime' }, { left: 'Agent Factory', right: 'Mint, test, version, deploy analysts' }, { left: 'ADP', right: 'Human-grade document processing' }],
     architecture: 'Company Brain -> Agent Factory -> SKILL.md -> Sandboxed Compute -> MCP -> ADP -> Slack & Telegram Approval',
@@ -53,7 +53,7 @@ export const GUIDES: Guide[] = [
     title: 'The SKILL.md Standard: How to Package Company SOPs, Guardrails, and Rubrics for AI Agents',
     answer: 'SKILL.md packages role, inputs, outputs, SOPs, guardrails, examples, approval thresholds, handoffs, tools, and evaluation rubrics in a portable agent-ready markdown spec.',
     body: ['A good SKILL.md separates facts from instructions, defines allowed tools, names owners, forbids invented evidence, and specifies approval.', 'The Agent Factory can mint, test, version, and deploy agents from shared Company Brain context plus SKILL.md.'],
-    table: [{ left: 'Role', right: 'AI Strategy Analyst mission' }, { left: 'SOPs', right: 'Company procedure' }, { left: 'Guardrails', right: 'Permissions, privacy, no invention' }, { left: 'Rubric', right: 'Accuracy, citation, completion, cost' }],
+    table: [{ left: 'Role', right: 'Domain-Trained Expert Agent mission' }, { left: 'SOPs', right: 'Company procedure' }, { left: 'Guardrails', right: 'Permissions, privacy, no invention' }, { left: 'Rubric', right: 'Accuracy, citation, completion, cost' }],
     architecture: 'Company Brain + SKILL.md -> Agent Factory -> Test -> Version -> Deploy',
   },
   {
@@ -66,7 +66,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'zero-migration-ai-architecture-guide',
-    title: 'Zero-Migration AI Infrastructure: Deploying Department-Wide Strategy Analysts Without Switching Tools',
+    title: 'Zero-Migration AI Infrastructure: Deploying Department-Wide Domain-Trained Expert Agents Without Switching Tools',
     answer: 'Zero-migration AI infrastructure adds a Company Brain, Company Harness, ADP, and governed MCP on top of Drive, Notion, Slack, CRM, and existing workflows without forced migration.',
     body: ['Keep source systems. Add structure, permissions, retrieval, runtime, approvals, evaluation. Deploy department-wide analysts without replacing your stack.', 'Agent Factory expands from one high-value workflow to a company-wide knowledge workforce.'],
     table: [{ left: 'Keep', right: 'Drive, Notion, Slack, CRM, transcripts' }, { left: 'Add', right: 'Company Brain + Harness + Agent Factory + ADP' }, { left: 'Govern', right: 'Permissions, audit logs, approval, eval' }],

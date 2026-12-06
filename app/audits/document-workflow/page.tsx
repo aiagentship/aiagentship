@@ -4,7 +4,7 @@ import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`60s Document Workflow Audit | ${BRAND.name}`, '60-Second Document Workflow Audit. Agentic Document Processing, human-grade visual parsing, bounding-box citations, deterministic tie-outs, POST /api/quote-audit.', '/audits/document-workflow')
+export const metadata: Metadata = metadataForPage(`60s Document Workflow Audit | ${BRAND.name}`, '60-Second Document Workflow Audit. Agentic Document Processing, human-grade visual parsing, bounding-box citations, deterministic tie-outs, and a scoped document pipeline quote.', '/audits/document-workflow')
 
 export default function DocumentWorkflowAuditPage() {
   return (

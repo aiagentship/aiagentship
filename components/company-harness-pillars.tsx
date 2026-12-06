@@ -26,7 +26,7 @@ const pillars = [
     id: 'factory',
     n: 'Pillar 02',
     title: 'Company Harness & Agent Factory (Execution & Minting Layer)',
-    body: 'Long-running agent computers paired with an internal Agent Factory that spins up, evaluates, and governs new departmental AI Strategy Analysts.',
+    body: 'Long-running agent computers paired with an internal Agent Factory that spins up, evaluates, governs, and continuously retrains departmental Domain-Trained Expert Agents from HITL feedback loops.',
     href: '/what-we-ship/company-harness',
     cta: 'Explore Company Harness →',
     preview: `SKILL.md + Company Brain

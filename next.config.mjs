@@ -14,6 +14,7 @@ const nextConfig = {
       { source: '/audits/agentic-crm', destination: '/audits/company-brain', permanent: true },
       { source: '/agentic-crm', destination: '/audits/company-brain', permanent: true },
       { source: '/audits/agentic-crm/:path*', destination: '/audits/company-brain', permanent: true },
+      { source: '/what-we-ship/agent-factory', destination: '/agent-factory', permanent: true },
     ]
   },
 }

@@ -1,22 +1,68 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
+import { CalibrationLoop } from '@/components/calibration-loop'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`How It Works | ${BRAND.name}`, '5-7 day Company Brain and Company Harness delivery. Forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval.', '/how-it-works')
+export const metadata: Metadata = metadataForPage(
+  `How It Works | ${BRAND.name}`,
+  'Forward Deployed Operators embed in your stack, codify domain expertise, and train Domain-Trained Expert Agents in 5-7 days. Task-and-workflow training loops with Slack & Telegram HITL calibration. Zero rip-and-replace.',
+  '/how-it-works',
+)
 
-const steps = [
-  ['Day 1-2', 'Audit & Connectors', 'Map sources, scope access, connect Drive, Notion, Slack & Telegram, transcripts, PDFs, spreadsheets.'],
-  ['Day 3-4', 'Structure & Permissions', 'Build permissioned Company Brain markdown/graph, SKILL.md playbooks, schemas, rules, owners, confidentiality.'],
-  ['Day 5-7', 'Live Rollout', 'Wire governed MCP, Agent Factory, sandboxed compute, verification, Slack & Telegram approval, evaluate, handoff.'],
+const phases = [
+  ['Day 1-2', 'Embed & Extract', 'Operators shadow the work, map sources, connect Drive, Notion, Slack & Telegram, transcripts, PDFs, and spreadsheets, and capture the unwritten rules that never made it into docs.'],
+  ['Day 3-4', 'Codify & Mint', 'We structure the Company Brain, write SKILL.md playbooks, set permissions, and mint the first task-specific Expert Agent with deterministic verification and MCP tools.'],
+  ['Day 5-7', 'Calibrate & Hand Over', 'Run the HITL loop on real examples, capture edits into the eval set, wire Slack or Telegram approval gates, evaluate accuracy and cost per completed task, and hand over owned infrastructure.'],
+]
+
+const contrasts = [
+  ['Traditional agency', 'Strategy deck and a project plan. You still have to implement it.'],
+  ['Generic SaaS', 'Another seat, another dashboard, and your context stays fragmented.'],
+  ['Forward Deployed Operators at AI Agentship', 'Embedded specialists who build the Company Brain, mint the Expert Agents, wire the HITL loop, and leave you owning the infrastructure.'],
 ]
 
 export default function HowItWorksPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0"><span className="section-eyebrow">How It Works</span><h1 className="mt-3">5-7 days. Forward-deployed inside your stack.</h1><p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward-Deployed Engineering. We build inside your existing tools with zero rip-and-replace. No data migration. No need to replace Drive, Notion, Slack, Telegram, CRM, ERP, or existing workflows.</p></header>
-      <section className="py-16 px-6"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><div className="grid gap-4 md:grid-cols-3">{steps.map(([n, title, body]) => <article key={n} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p className="font-mono text-[12px] text-slate-500">{n}</p><h2 className="mt-2 text-lg font-semibold">{title}</h2><p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p></article>)}</div></div></section>
-      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Approve high-stakes actions in Slack or Telegram.</h2><p className="mt-3 text-muted-foreground">Cited drafts, verified tie-outs, confidence, cost, risk. Approve, edit, or reject before external action.</p></div></section>
+      <header className="page-hero !px-0 !pt-0" aria-labelledby="how-h">
+        <span className="section-eyebrow">FORWARD DEPLOYED OPERATORS · 5-7 DAY DELIVERY</span>
+        <h1 id="how-h" className="mt-3">We embed, codify your domain, and train the agents inside your stack.</h1>
+        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward Deployed Operators are specialists who work inside your workflows, not from a distance. We extract tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your Company Brain (60s) →</Link>
+          <Link href="/agent-factory" className="glass-button">Browse Expert Agent Use Cases →</Link>
+        </div>
+      </header>
+
+      <section className="py-16 px-6" aria-labelledby="phases-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">The 5-7 Day Deployment</span>
+          <h2 id="phases-h" className="mt-3">Embed, codify, calibrate, hand over.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">{phases.map(([n, title, body]) => <article key={n} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p className="font-mono text-[12px] text-slate-500">{n}</p><h3 className="mt-2 text-lg font-semibold">{title}</h3><p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p></article>)}</div>
+        </div>
+      </section>
+
+      <section className="py-16 px-6" aria-labelledby="loop-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">Task-and-Workflow Training Loops</span>
+          <h2 id="loop-h" className="mt-3">We train agents on your existing domain knowledge, or build the knowledge architecture from scratch.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every task is different. So the training corpus, rubrics, edge cases, and verification rules are tailored to the exact task and workflow, not a generic prompt template.</p>
+          <CalibrationLoop />
+        </div>
+      </section>
+
+      <section className="py-16 px-6" aria-labelledby="contrast-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">Why This Model</span>
+          <h2 id="contrast-h" className="mt-3">Not an agency. Not another SaaS seat.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">{contrasts.map(([left, right]) => <article key={left} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="text-[13px] font-semibold uppercase tracking-wide text-slate-500">{left}</h3><p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{right}</p></article>)}</div>
+          <p className="mt-6 text-[14px] leading-relaxed text-muted-foreground">You own 100% of the code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API and compute billing. Zero token markup.</p>
+        </div>
+      </section>
+
+      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Approve high-stakes actions in Slack or Telegram.</h2><p className="mt-3 text-muted-foreground">Cited drafts, verified tie-outs, confidence, cost, and risk. Approve, edit, or reject before any external action, and every edit improves the next run.</p></div></section>
     </ContentShell>
   )
 }

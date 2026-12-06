@@ -5,6 +5,7 @@ import { ContentShell } from '@/components/content-shell'
 import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { CompanyHarnessDeployment } from '@/components/company-harness-deployment'
 import { INDUSTRIES, getIndustry, harnessNameFor, deploymentPricingFor } from '@/lib/industries'
+import { domainTrainingFor } from '@/lib/industries/domain-training'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return metadataForPage(
     `${v.name}: ${harnessNameFor(v.slug)
 } | ${BRAND.name}`,
-    `${v.heroSub} See the AI Strategy Analyst role, end-to-end workflow, cross-document checks, evaluation rubric, numeric outputs, and deployment options.`,
+    `${v.heroSub} See the Domain-Trained Expert Agent role, end-to-end workflow, cross-document checks, evaluation rubric, numeric outputs, and deployment options.`,
     `/who-we-serve/${v.slug}`,
   )
 }
@@ -29,6 +30,7 @@ export default async function WhoWeServePage({ params }: Props) {
   const { slug } = await params
   const v = getIndustry(slug)
   if (!v) notFound()
+  const training = domainTrainingFor(v.slug)
 
   return (
     <ContentShell>
@@ -41,8 +43,8 @@ export default async function WhoWeServePage({ params }: Props) {
       </nav>
 
       <header className="page-hero !px-0 !pt-6">
-        <span className="glass-chip glass-chip--accent">{v.name} · AI Strategy Analyst · Machine-speed document workflows</span>
-        <h1 className="mt-4">Run {v.name} With an AI Strategy Analyst Inside Your Company Harness.</h1>
+        <span className="glass-chip glass-chip--accent">{v.name} · Domain-Trained Expert Agent · Machine-speed document workflows</span>
+        <h1 className="mt-4">Run {v.name} With a Domain-Trained Expert Agent Inside Your Company Harness.</h1>
         <p className="mt-3 max-w-3xl text-lg" style={{ color: 'var(--accent-ink)' }}>
           {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
         </p>
@@ -52,10 +54,10 @@ export default async function WhoWeServePage({ params }: Props) {
 
       <section className="!py-8" aria-labelledby="analyst-h">
         <div className="glass-panel glass-strong p-8">
-          <span className="section-eyebrow">AI Strategy Analyst</span>
-          <h2 id="analyst-h" className="mt-3">A role-specific analyst agent, evaluated on the job.</h2>
+          <span className="section-eyebrow">Domain-Trained Expert Agent</span>
+          <h2 id="analyst-h" className="mt-3">A Domain-Trained Expert Agent, evaluated on the job.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">
-            The harness researches your pain, retrieves cited evidence from the Company Brain, applies your firm&rsquo;s frameworks, reconciles the numbers, and produces a draft for one-click approval. It is not a vague AI employee; it has explicit inputs, outputs, quality bars, permissions, escalation rules, and a cost target.
+            Forward Deployed Operators train the agent on your domain. It retrieves cited evidence from the Company Brain, applies your firm&rsquo;s frameworks, reconciles the numbers, and produces a draft for one-click approval. It is not a vague AI employee; it has explicit inputs, outputs, quality bars, permissions, escalation rules, a cost target, and a HITL feedback loop that sharpens it with every edit.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -74,6 +76,36 @@ export default async function WhoWeServePage({ params }: Props) {
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/agent-factory" className="glass-button">Agent Factory use cases →</Link>
             <Link href="/ai-departments" className="glass-button">All AI Departments →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="!py-8" aria-labelledby="domain-training-h">
+        <div className="glass-panel glass-strong p-8">
+          <span className="section-eyebrow">Domain Training &amp; HITL Calibration</span>
+          <h2 id="domain-training-h" className="mt-3">How we train your {v.name} Expert Agent</h2>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Forward Deployed Operators extract the unwritten rules, codify them into SKILL.md, and calibrate the agent with your team on real work.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <article className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">Unwritten Tribal Knowledge &amp; Failure Mode</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.tribal ?? `Generic models miss the firm-specific rules and edge cases behind ${v.name} work.`}</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">Pre-Built Domain Training Corpus</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.corpus ?? `Firm SOPs, prior work, schemas, approval rules, and existing documents in ${v.name}.`}</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">Flagship Task &amp; Workflow</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.flagship ?? `${v.workflow.input} to ${v.workflow.output}.`}</p>
+            </article>
+            <article className="rounded-xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold">HITL Checkpoint &amp; Feedback Loop</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.hitl ?? 'A qualified human approves at the Slack or Telegram gate; edits feed back into SKILL.md and the evaluation set.'}</p>
+            </article>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your {v.name} Company Brain (60s) →</Link>
+            <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>
           </div>
         </div>
       </section>

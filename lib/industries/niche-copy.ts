@@ -5,7 +5,7 @@ export interface NicheCopy {
   solution: string
   outcome: string
   primaryPainPoint?: string
-  recommendedStartingPillar?: 'Company Brain' | 'Agentic Document Processing' | 'Full Harness'
+  recommendedStartingPillar?: 'Company Brain' | 'Agentic Document Processing' | 'Agent Factory Harness'
   workflowLink?: string
 }
 
@@ -159,8 +159,35 @@ export const NICHE_COPY: Record<string, NicheCopy> = {
   },
 }
 
-const AI_STRATEGY_ANALYST_LAYER =
-  'Start with one high-value workflow. Scale to a company-wide knowledge workforce. Department-wide AI Strategy Analyst agents sit on top of the Company Harness with explicit jobs, cited evidence standards, numeric checks, approval thresholds, handoffs, and evaluation. We score completion, accuracy, citation quality, rework, reviewer time, escalation rate, customer outcomes, and cost per completed task, not just text volume. ADP Document Harnesses remain the document-reconciliation module for high-volume evidence and tie-outs.'
+const STARTING_PILLAR: Record<string, 'Company Brain' | 'Agentic Document Processing' | 'Agent Factory Harness'> = {
+  'accounting-tax-audit': 'Agentic Document Processing',
+  'pe-vc-deal-teams': 'Agentic Document Processing',
+  'ma-corporate-dev': 'Agentic Document Processing',
+  'commercial-insurance': 'Agentic Document Processing',
+  'legal-compliance': 'Agentic Document Processing',
+  'mortgage-lenders-title-companies': 'Agentic Document Processing',
+  'clinical-research-organizations': 'Agentic Document Processing',
+  'export-import-customs-trade-compliance': 'Agentic Document Processing',
+  'b2b-sales-revops': 'Agent Factory Harness',
+  'consulting-advisory': 'Agent Factory Harness',
+  'digital-creative-agencies': 'Agent Factory Harness',
+  'recruitment-talent-networks': 'Agent Factory Harness',
+  'defense-tech': 'Agent Factory Harness',
+  'government-contractors-grant-funded-research': 'Agent Factory Harness',
+  manufacturing: 'Agent Factory Harness',
+  'energy-utilities': 'Agent Factory Harness',
+  'logistics-freight': 'Company Brain',
+  'construction-real-estate': 'Company Brain',
+  'biotech-healthcare': 'Company Brain',
+  'automotive-supply-chain': 'Company Brain',
+  agritech: 'Company Brain',
+  'natural-resources-mining': 'Company Brain',
+  'wealth-management-family-offices': 'Company Brain',
+  'architecture-engineering-infrastructure': 'Company Brain',
+}
+
+const DOMAIN_EXPERT_AGENT_LAYER =
+  'Start with one high-value workflow. Scale to a company-wide knowledge workforce. Forward Deployed Operators train Domain-Trained Expert Agents that sit on top of the Company Harness with explicit jobs, cited evidence standards, numeric checks, approval thresholds, handoffs, and evaluation. Every Slack or Telegram approval, edit, or rejection feeds back into SKILL.md and the evaluation set. We score completion, accuracy, citation quality, edge-case accuracy, rework, reviewer time, escalation rate, customer outcomes, and cost per completed task, not just text volume. ADP Document Harnesses remain the document-reconciliation module for high-volume evidence and tie-outs.'
 
 export function nicheCopyFor(slug: string, fallbackTitle: string, fallbackHarness: string): NicheCopy {
   const base = NICHE_COPY[slug] ?? {
@@ -174,8 +201,8 @@ export function nicheCopyFor(slug: string, fallbackTitle: string, fallbackHarnes
   return {
     ...base,
     primaryPainPoint: base.primaryPainPoint ?? base.problem,
-    recommendedStartingPillar: base.recommendedStartingPillar ?? (documentHeavy ? 'Agentic Document Processing' : 'Company Brain'),
+    recommendedStartingPillar: base.recommendedStartingPillar ?? STARTING_PILLAR[slug] ?? (documentHeavy ? 'Agentic Document Processing' : 'Company Brain'),
     workflowLink: base.workflowLink ?? '/workflows',
-    solution: `${base.solution} ${AI_STRATEGY_ANALYST_LAYER}`,
+    solution: `${base.solution} ${DOMAIN_EXPERT_AGENT_LAYER}`,
   }
 }

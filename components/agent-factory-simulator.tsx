@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const roles = ['Executive Strategy Analyst', 'Sales & Revenue Strategy Analyst', 'Deal & Diligence Analyst', 'Market Intelligence Analyst', 'Operations & Delivery Analyst'] as const
+const roles = ['Executive Intelligence Expert', 'Deal, RFP & Revenue Expert Agent', 'Financial Tie-Out & Diligence Expert', 'Market Intelligence Expert Agent', 'Operations & Scope Governance Expert'] as const
 const pillars = ['Company Brain', 'SKILL.md', 'Model Router', 'MCP', 'Sandboxed Compute', 'Slack & Telegram Approval'] as const
 
 export function AgentFactorySimulator() {

@@ -22,14 +22,14 @@ const TOOLS = [
 ] as const
 
 const WORKFLOWS = [
-  'Executive & Corporate Strategy Analyst (Two-page decision drafts in Slack)',
-  'Sales & Proposal Strategy Analyst (Cited account trackers & priced SOWs)',
-  'Deal, Finance & Diligence Analyst (Verified diligence packs & tie-outs)',
-  'Market & Competitive Intelligence Analyst (Daily cited research trackers)',
-  'Client Delivery & Operations Analyst (Transcript-to-project scope & briefs)',
+  'Executive & Corporate Intelligence Expert (Two-page decision drafts in Slack)',
+  'Deal, RFP & Revenue Expert Agent (Cited account trackers & priced SOWs)',
+  'Financial Tie-Out & Diligence Expert (Verified diligence packs & tie-outs)',
+  'Market & Competitive Intelligence Expert Agent (Daily cited research trackers)',
+  'Operations & Scope Governance Expert (Transcript-to-project scope & briefs)',
 ] as const
 
-const STEPS = ['Organization & current AI usage', 'Company Brain sources', 'AI Strategy Analyst workflows', 'Contact & instant blueprint']
+const STEPS = ['Organization & current AI usage', 'Company Brain sources', 'Domain-Trained Expert Agent workflows', 'Contact & instant blueprint']
 
 type Blueprint = {
   agent_readiness_score?: number
@@ -39,7 +39,7 @@ type Blueprint = {
   custom_skills_packs?: string[]
   sandboxed_agent_computer?: { spec?: string; monthlyComputeEstimate?: string }
   fixed_7_day_deployment_quote?: { price?: string; label?: string }
-  strategy_analyst_agents?: string[]
+  domain_expert_agents?: string[]
 }
 
 export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = '', initialWebsiteUrl = '' }: { compact?: boolean; initialCompanyName?: string; initialWebsiteUrl?: string }) {
@@ -121,8 +121,8 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
   if (status === 'done') {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
-        <span className="section-eyebrow">Company Harness &amp; AI Strategy Analyst Blueprint</span>
-        <h3 className="mt-3 text-xl font-semibold">Your custom Company Harness &amp; AI Strategy Analyst Blueprint is ready.</h3>
+        <span className="section-eyebrow">Company Harness &amp; Domain-Trained Expert Agent Blueprint</span>
+        <h3 className="mt-3 text-xl font-semibold">Your custom Company Harness &amp; Domain-Trained Expert Agent Blueprint is ready.</h3>
         <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
           On-screen summary below. Executive email sent to {workEmail} via Plunk. Numbers are planning estimates from your answers, not guarantees.
         </p>
@@ -130,12 +130,12 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           <Metric label="Agent Readiness Score" value={`${blueprint?.agent_readiness_score ?? '-'} / 100`} />
           <Metric label="Annual hours reclaimed" value={`${(blueprint?.annual_hours_reclaimed ?? 0).toLocaleString()} hrs/yr`} />
           <Metric label="Estimated dollar value reclaimed" value={`$${(blueprint?.estimated_dollar_value_reclaimed ?? 0).toLocaleString()}`} />
-          <Metric label="7-day investment" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$5,000'} />
+          <Metric label="5-7 day investment" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$5,000'} />
           <Metric label="Agent Computer" value={blueprint?.sandboxed_agent_computer?.spec ?? '2 vCPU / 4GB RAM'} />
           <Metric label="Role evaluation" value="Job criteria, evidence standards, approval thresholds, handoffs, and cost per completed task" />
         </div>
         <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13px] text-muted-foreground">
-          <p><strong>Strategy analyst roles:</strong> {(blueprint?.strategy_analyst_agents ?? WORKFLOWS).slice(0, 5).join('; ')}</p>
+          <p><strong>Domain-Trained Expert Agent roles:</strong> {(blueprint?.domain_expert_agents ?? WORKFLOWS).slice(0, 5).join('; ')}</p>
           <p className="mt-2"><strong>MCP connectors:</strong> {(blueprint?.recommended_mcp_connectors ?? []).join(', ') || 'Scoped from your stack'}</p>
           <p className="mt-2"><strong>Skills Packs:</strong> {(blueprint?.custom_skills_packs ?? []).join(', ') || 'Scoped from your workflows'}</p>
         </div>
@@ -147,7 +147,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
     <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8 ${compact ? '' : ''}`}>
       <span className="section-eyebrow">60-SECOND COMPANY BRAIN &amp; HARNESS AUDIT</span>
       <h3 className="mt-3 text-lg font-semibold leading-snug">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h3>
-      <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department AI Strategy Analyst, required Company Brain sources, MCP connectors, and 7-day deployment investment in under a minute.</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department Domain-Trained Expert Agent, required Company Brain sources, MCP connectors, and 5-7 day deployment investment in under a minute.</p>
       <p className="mt-3 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
       <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
         <div className="h-full rounded-full bg-slate-900 transition-transform" style={{ width: `${progress}%` }} />
@@ -197,7 +197,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
 
         {step === 2 && (
           <div>
-            <p className="text-sm font-semibold">Which AI Strategy Analyst Workflow Should Run First?</p>
+            <p className="text-sm font-semibold">Which Domain-Trained Expert Agent Workflow Should Run First?</p>
             <p className="mt-1 text-[12.5px] text-text-dim">Select primary and expansion agents. Choose any that apply.</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {WORKFLOWS.map((w) => <Chip key={w} active={priorityWorkflows.includes(w)} onClick={() => toggle(priorityWorkflows, setPriorityWorkflows, w)}>{w}</Chip>)}
@@ -208,7 +208,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
         {step === 3 && (
           <>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13.5px] text-muted-foreground">
-              <p className="font-semibold">Your fixed 7-day deployment investment</p>
+              <p className="font-semibold">Your fixed 5-7 day deployment investment</p>
               <p className="mt-1">{(teamSize === '21–50' || teamSize === '50+') ? '$10,000 Multi-Department Harness' : '$5,000 Core Single-Team Harness'} for {teamSize || 'your team'}.</p>
             </div>
             <div>

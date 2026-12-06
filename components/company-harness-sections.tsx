@@ -38,7 +38,7 @@ const layers = [
   ['01', 'Company Brain', 'Permissioned, version-controlled memory for frameworks, SOPs, transcripts, evidence, pricing, and past decisions.'],
   ['02', 'Model Router', 'Task-level routing across frontier and private open-weight models with strict token budgets.'],
   ['03', 'Sandboxed Agent Computer', 'Isolated client-owned runtime for long-running research, code execution, and browser work.'],
-  ['04', 'Agent Factory', 'Mints, benchmarks, versions, and deploys departmental Strategy Analysts against deterministic rubrics.'],
+  ['04', 'Agent Factory', 'Mints, benchmarks, versions, and deploys departmental Domain-Trained Expert Agents against deterministic rubrics.'],
   ['05', 'Departmental Skills Packs', 'SKILL.md instructions, pricing boundaries, escalation rules, and domain rubrics.'],
   ['06', 'Governed MCP Tool Mesh', 'Read/write connectors into Slack & Telegram, Drive, CRM, ERP, and internal databases with audit logs.'],
   ['07', 'Deterministic Verification & FinOps', 'Math checks, citation validators, rate limits, and per-task cost tracking.'],
@@ -47,11 +47,11 @@ const layers = [
 
 const outcomes = [
   {
-    title: 'Sales & Proposal Strategy Analyst',
+    title: 'Deal, RFP & Revenue Expert Agent',
     body: 'Produces cited account trackers, pipeline diagnostics, objection maps, proposal strategy, and priced SOW drafts. Evaluate pipeline quality, win rate, cycle time, rework, approval latency, and cost per completed task.',
   },
   {
-    title: 'Deal & Financial Diligence Analyst',
+    title: 'Financial Tie-Out & Diligence Expert (ADP)',
     body: 'Reconciles models, contracts, statements, filings, and evidence; flags exceptions and tie-outs. Score precision, recall, citation accuracy, exception quality, numeric correctness, and verified output time.',
   },
   {
@@ -59,7 +59,7 @@ const outcomes = [
     body: 'Builds daily cited research trackers on competitors, markets, pricing, products, and accounts. Measure freshness, source quality, signal relevance, analyst review time, and downstream action.',
   },
   {
-    title: 'Client Delivery & Operations Analyst',
+    title: 'Operations & Scope Governance Expert',
     body: 'Turns transcripts into scope, workstreams, briefs, owners, dates, and follow-ups. Measure completion rate, handoff latency, rework, escalation, customer outcomes, and cost.',
   },
 ]
@@ -108,7 +108,7 @@ export function CompanyHarnessSections() {
 
       <section className="py-24 px-6 slack-watermark" aria-labelledby="outcomes-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
-          <span className="section-eyebrow">AI Strategy Analyst Agents</span>
+          <span className="section-eyebrow">Domain-Trained Expert Agents</span>
           <h2 id="outcomes-h" className="mt-3">Real Business Outcomes, Measured</h2>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
             Departments get analyst agents with clear jobs, not vague AI employees. Evaluate role quality, numeric accuracy, citation correctness, completeness, calibration, time saved, rework, approval latency, escalation rate, and cost per completed task.

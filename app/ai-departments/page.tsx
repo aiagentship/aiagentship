@@ -22,7 +22,7 @@ const jsonLd = {
 
 const harnessFlow = [
   ['01. Company Brain', 'The department’s SOPs, pricing, transcripts, past work, and evidence are structured, permissioned, and versioned.'],
-  ['02. Agent Factory', 'Departmental analysts are minted from SKILL.md blueprints, benchmarked against deterministic rubrics, versioned, and deployed.'],
+  ['02. Agent Factory', 'Domain-Trained Expert Agents are minted from SKILL.md blueprints, benchmarked against deterministic rubrics, versioned, and deployed. HITL edits retrain them.'],
   ['03. Company Harness', 'Model Router, sandboxed compute, governed MCP tools, verification, FinOps, and Slack or Telegram approval gates run the work.'],
   ['04. Department output', 'Cited drafts, verified numbers, owners, next actions, and a cost per completed task that leadership can actually evaluate.'],
 ]
@@ -33,7 +33,7 @@ export default function AiDepartmentsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <header className="page-hero !px-0 !pt-0" aria-labelledby="ai-departments-h">
         <span className="section-eyebrow">AI DEPARTMENTS · NOT AI EMPLOYEES</span>
-        <h1 id="ai-departments-h" className="mt-3 max-w-4xl">Every Department Gets an AI Strategy Analyst.</h1>
+        <h1 id="ai-departments-h" className="mt-3 max-w-4xl">Every Department Gets a Domain-Trained Expert Agent.</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">A department is not a chatbot. It is a role with a job, a shared knowledge base, governed tools, an evaluation rubric, an approval threshold, and a cost target. The Company Harness supplies the runtime; the Agent Factory mints the analysts; the Company Brain keeps everyone consistent.</p>
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Scope">{[`${AI_DEPARTMENTS.length} departments`, 'Company Brain', 'Agent Factory', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}</div>
         <div className="mt-7 flex flex-wrap gap-3">
@@ -63,7 +63,7 @@ export default function AiDepartmentsPage() {
                 <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-[12.5px] leading-relaxed text-slate-700"><span className="font-semibold">In the Company Harness:</span> {d.harnessRole}</p>
                 <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Company Brain sources</p>
                 <p className="mt-1 text-[12.5px] text-muted-foreground">{d.brainSources.join(', ')}</p>
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Minted analysts</p>
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Domain-Trained Expert Agents</p>
                 <p className="mt-1 text-[12.5px] text-muted-foreground">{d.factoryRoles.join(' · ')}</p>
                 <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Evaluated on</p>
                 <p className="mt-1 text-[12.5px] text-muted-foreground">{d.metrics.join(', ')}</p>

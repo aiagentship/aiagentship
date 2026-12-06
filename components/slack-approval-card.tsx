@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const initialDraft = `STRATEGY ANALYST MEMO · SAMPLE
+const initialDraft = `DOMAIN-TRAINED EXPERT AGENT MEMO · SAMPLE
 
 Decision: Move proposal to approval after pricing check.
 Recommendation: Go forward with scoped harness deployment.
@@ -19,7 +19,7 @@ export function SlackApprovalCard() {
     <div className="mt-6 grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
       <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6" aria-label="Interactive Slack & Telegram approval card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-          <div><p className="text-sm font-semibold">Slack · #strategy-approvals</p><p className="text-[12px] text-slate-500">Sample Strategy Analyst memo + CRM update</p></div>
+          <div><p className="text-sm font-semibold">Slack · #expert-approvals</p><p className="text-[12px] text-slate-500">Sample Domain-Trained Expert Agent memo + CRM update</p></div>
           <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Example</span>
         </div>
         {editing ? (

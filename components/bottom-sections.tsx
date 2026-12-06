@@ -50,7 +50,7 @@ const SOCIAL_LINKS = [
     label: "X / Twitter",
     handle: "@aiagentship",
     href: "https://x.com/aiagentship",
-    description: "Company Harness infrastructure, AI Strategy Analysts, and owned Company Brains. Building in public.",
+    description: "Company Harness infrastructure, Domain-Trained Expert Agents, and owned Company Brains. Building in public.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M12.6 2h2.4L9.6 7.8 15.6 14h-3.7L8.2 9.8 4 14H1.6l5.8-6.2L1.6 2h3.8l3.4 4.5L12.6 2Zm-.9 10.8h1.3L4.4 3.3H3L11.7 12.8Z" />
@@ -61,7 +61,7 @@ const SOCIAL_LINKS = [
     label: "LinkedIn",
     handle: "AI Agentship",
     href: "https://linkedin.com/company/aiagentship",
-    description: "Company Harness deployment, department-wide AI Strategy Analysts, and company-wide knowledge workforces.",
+    description: "Company Harness deployment, department-wide Domain-Trained Expert Agents, and company-wide knowledge workforces.",
     icon: (
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M3.3 5.4H1V14h2.3V5.4ZM2.1 4.3a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6ZM15 14h-2.3V9.8c0-.9 0-2-1.3-2-1.3 0-1.5 1-1.5 2V14H7.7V5.4H10v1.2h0a2.6 2.6 0 0 1 2.4-1.3c2.5 0 3 1.7 3 3.8V14Z" />
@@ -159,7 +159,7 @@ export function SocialSection() {
             Follow the build in public.
           </h2>
           <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-            Company Harness infrastructure, department-wide AI Strategy Analysts, owned Company Brains, and governed MCP tools. Notes on what we ship, what we learn, and how expert firms turn proprietary knowledge into measurable AI Departments inside a company-wide knowledge workforce.
+            Company Harness infrastructure, department-wide Domain-Trained Expert Agents, owned Company Brains, and governed MCP tools. Notes on what we ship, what we learn, and how expert firms turn proprietary knowledge into measurable AI Departments inside a company-wide knowledge workforce.
           </p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

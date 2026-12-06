@@ -72,12 +72,12 @@ export const COMPANY_HARNESS_PRICING = {
       price: 'Custom Scope',
       meta: 'Scoped via 60s Harness Audit · 7-14 Business Days',
       body: 'Departmental AI workforce on a governed 8-layer runtime. Company Harness is separate from Company Brain and ADP.',
-      bestFor: 'Teams minting 1 to 4+ departmental AI Strategy Analysts with private sandboxed compute, MCP, deterministic verification, FinOps, and Slack & Telegram approvals.',
+      bestFor: 'Teams minting 1 to 4+ departmental Domain-Trained Expert Agents with private sandboxed compute, MCP, deterministic verification, FinOps, and Slack & Telegram approvals.',
       monthly: 'Custom maintenance, governance, FinOps, and forward-deployed engineering scope. Direct pass-through API/compute billing.',
       popular: false,
       includes: [
         'Everything in Company Brain, plus private Sandboxed Agent Computer deployment on client-owned VPC/cloud',
-        'The Agent Factory + custom SKILL.md playbooks for 1 to 4+ departmental AI Strategy Analysts',
+        'The Agent Factory + custom SKILL.md playbooks for 1 to 4+ departmental Domain-Trained Expert Agents',
         'Model Router: multi-model routing, frontier + private open weights',
         'Governed MCP tool mesh',
         'Interactive Slack & Telegram Human-in-the-Loop approval gates with per-task FinOps telemetry',
@@ -181,29 +181,35 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Generic AI writes MBA fluff. Deploy a team of AI Strategy Analysts across every department, without adding $200k+ in monthly payroll.',
+  headline: 'Generic AI writes MBA fluff. Give every agent a shared Company Brain, and deploy Domain-Trained Expert Agents across every department.',
   headlineVariations: [
-    'Generic AI writes MBA fluff. Deploy a team of AI Strategy Analysts across every department, without adding $200k+ in monthly payroll.',
-    'Start with one high-value workflow. Scale to a company-wide knowledge workforce.',
-    'COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS',
+    'Generic AI writes MBA fluff. Give every agent a shared Company Brain, and deploy Domain-Trained Expert Agents across every department.',
+    'Forward Deployed Operators. Domain-Trained Expert Agents. One Company Harness.',
+    'FORWARD DEPLOYED OPERATORS · COMPANY BRAIN · AGENT FACTORY',
   ],
   subheadline:
-    'We deploy your governed Company Brain and sandboxed Company Harness on top of Drive, Notion, and Slack, delivering cited, audit-ready decision drafts directly to Slack or Telegram in 5-7 days.',
-  corePromise: 'We deploy the Company Harness that gives every department an AI Strategy Analyst.',
-  heroEyebrow: 'COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS',
+    'Our Forward Deployed Operators embed into your stack to train task-specific Expert Agents on your domain rules, edge cases, and Company Brain, delivering verified, human-approved outputs in Slack and Telegram within 5-7 days.',
+  corePromise: 'Forward Deployed Operators building Domain-Trained Expert Agents inside your Company Harness.',
+  heroEyebrow: 'FORWARD DEPLOYED OPERATORS · COMPANY BRAIN · AGENT FACTORY',
   fddNote:
-    'Forward-Deployed Operators are independent practitioners who embed with client teams to set up systems inside the client environment.',
+    'Forward Deployed Operators are specialists who embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into SKILL.md playbooks, and train task-specific agents rather than shipping generic prompt wrappers.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship deploys Company Harness infrastructure in 7 days: owned Company Brain, Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, Slack & Telegram approval gates, and department-wide AI Strategy Analysts. Take the 60s Company Harness Audit.',
+    'AI Agentship Forward Deployed Operators build Domain-Trained Expert Agents: Company Brain $2,500 + $500/mo FinOps Care, 8-Layer Company Harness + Agent Factory, and Agentic Document Processing with Slack & Telegram HITL calibration. Take the 60s Company Brain Audit.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship deploys Company Harness infrastructure for service businesses: an owned Company Brain, Role-Specific Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, one-click approval gates, and department-wide AI Strategy Analysts. AI Departments, not AI Employees.',
+    'AI Agentship is a Forward Deployed Operator firm. We embed with client teams, extract unwritten tribal knowledge, and build Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Agentic Document Processing handles messy real-world documents. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
   'company brain',
+  'company harness',
+  'agent factory',
+  'domain-trained expert agents',
+  'forward deployed operators',
+  'agentic document processing',
+  'AI departments',
   'agent workforce',
   'AI-native audit',
   'B2B consulting',
@@ -771,7 +777,7 @@ export const NAV_LINKS = [
       { label: 'Company Harness', tag: 'PILLAR 02 · CORE RUNTIME', description: 'Sandboxed compute, Model Router, MCP tool mesh, and the Agent Factory that mints departmental AI analysts.', url: '/what-we-ship/company-harness' },
       { label: 'Agentic Document Processing', tag: 'PILLAR 03 · DOCUMENT ENGINE', description: 'The visual parsing layer where agents handle messy PDFs and data rooms like humans, so everything works.', url: '/what-we-ship/document-processing' },
       { label: 'Agent Factory', tag: 'MINT · EVAL · DEPLOY', description: '100 departmental use cases across 25 departments, each with its job, sources, tools, approval gate, and metric.', url: '/agent-factory' },
-      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Every department equipped with an AI Strategy Analyst inside one Company Harness.', url: '/ai-departments' },
+      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Every department equipped with a Domain-Trained Expert Agent inside one Company Harness.', url: '/ai-departments' },
     ],
   },
   {
@@ -846,11 +852,11 @@ export const SERVICES = {
   ],
 } as const
 export const ABOUT = {
-  h2: 'We build the infrastructure for AI-Native service companies.',
+  h2: 'Forward Deployed Operators building Domain-Trained Expert Agents.',
   body:
-    'AI Agentship deploys Company Brain, Company Harness with the Agent Factory, and Agentic Document Processing as custom systems inside your infrastructure. The goal is not another subscription; it is the foundation for a service-as-software model or an AI-Native service company: delivery that scales like a product, not like a payroll. We design the shared knowledge layer, mint the departmental analysts, govern the tools, and hand your team a system they own. Start with one high-value workflow, prove quality and cost per completed task, then expand. Every site we touch still has to convert humans; every agent we ship still has an approval gate.',
+    'AI Agentship embeds Forward Deployed Operators inside client workflows to extract unwritten tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. We deploy Company Brain, an 8-Layer Company Harness with the Agent Factory, and Agentic Document Processing as custom systems inside your infrastructure. The goal is not another subscription; it is the foundation for a service-as-software model or an AI-Native service company: delivery that scales like a product, not like a payroll. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. You own the code, the playbooks, the Markdown Company Brain, and the infrastructure. Every site we touch still has to convert humans; every agent we ship still has an approval gate.',
   metaDescription:
-    'About AI Agentship: custom Company Brain, Company Harness and Agent Factory, and Agentic Document Processing deployments inside your infrastructure. The foundation for a service-as-software or AI-Native service company.',
+    'About AI Agentship: Forward Deployed Operators building Domain-Trained Expert Agents with Company Brain, an 8-Layer Company Harness and Agent Factory, Agentic Document Processing, and Slack/Telegram HITL calibration.',
   fddNote: BRAND.fddNote,
   principles: [
     {

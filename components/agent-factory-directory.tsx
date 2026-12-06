@@ -42,6 +42,7 @@ export function AgentFactoryDirectory({ initialDepartment = 'All' }: { initialDe
                 <div><dt className="font-semibold text-slate-700">Tools</dt><dd>{useCase.tools.join(', ')}</dd></div>
                 <div><dt className="font-semibold text-slate-700">Output</dt><dd>{useCase.output}</dd></div>
                 <div><dt className="font-semibold text-slate-700">Approval</dt><dd>{useCase.approval}</dd></div>
+                <div><dt className="font-semibold text-slate-700">Training &amp; Feedback Loop</dt><dd>HITL edits at the approval gate update {useCase.skill}.md and the golden eval set.</dd></div>
                 <div><dt className="font-semibold text-slate-700">Measured by</dt><dd>{useCase.metric}</dd></div>
               </dl>
             </details>

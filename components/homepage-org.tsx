@@ -2,30 +2,31 @@ import Link from 'next/link'
 import { CompanyHarnessAuditQuiz } from '@/components/company-harness-audit-quiz'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
+import { CalibrationLoop } from '@/components/calibration-loop'
 import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 
 const analysts = [
   {
-    title: 'Executive & Corporate Strategy Analyst',
+    title: 'Executive & Corporate Intelligence Expert',
     body: 'Synthesizes cross-department KPIs, board metrics, and market intelligence into two-page decision drafts in Slack. Evaluate clarity, correctness, completeness, calibration, citation quality, reviewer time saved, and cost per completed task.',
-    tag: 'company-brain / strategy-analyst.md',
+    tag: 'company-brain / exec-expert.md',
     uses: 'Company Brain + Agent Factory',
   },
   {
-    title: 'Sales & Revenue Strategy Analyst',
+    title: 'Deal, RFP & Revenue Expert Agent',
     body: 'Turns 15-minute discovery calls, CRM data, and past proposals into cited account research trackers and priced SOWs. Track pipeline quality, win rate, cycle time, rework, approval latency, and cost per completed task.',
     tag: 'skills / sales-strategy.md',
     href: '/what-we-ship/company-brain',
     uses: 'Company Brain + Agent Factory',
   },
   {
-    title: 'Deal, Finance & Diligence Analyst (ADP Module)',
+    title: 'Financial Tie-Out & Diligence Expert (ADP)',
     body: 'Audits financial statements, invoices, and data rooms into verified diligence packs with clickable PDF bounding-box citations. Score numeric accuracy, tie-out quality, exception detection, citation accuracy, rework, and verified output time.',
     tag: 'skills / diligence-pack.md',
     uses: 'Company Brain + ADP',
   },
   {
-    title: 'Client Delivery & Operations Analyst',
+    title: 'Operations & Scope Governance Expert',
     body: 'Maps call transcripts and SOPs into project scopes, risk trackers, and client readiness briefs automatically. Measure completion rate, handoff latency, rework, escalation rate, customer outcomes, and cost per completed task.',
     tag: 'skills / operations-brief.md',
     uses: 'Company Brain + Agent Factory',
@@ -36,11 +37,11 @@ const harnessLayers = [
   ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, and transcripts.', 'Zero context repetition; every agent operates from verified firm truth.'],
   ['02. Model Router (Frontier & Private Open Models)', 'Task-level routing across Claude, GPT, Gemini, and self-hosted open-weight models with strict token budgets.', 'Maximum reasoning accuracy on complex strategy while cutting inference spend.'],
   ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'Agents finish heavy analytical work without touching your local machines.'],
-  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Meta-system that mints, benchmarks, and versions new departmental Strategy Analysts against deterministic rubrics.', 'Spin up new department analysts in hours instead of hiring high-cost headcount.'],
+  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Mints, benchmarks, and continuously retrains Domain-Trained Expert Agents from HITL feedback loops and deterministic rubrics.', 'Spin up new department experts in hours instead of hiring high-cost headcount.'],
   ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'Predictable, repeatable outputs that follow your exact house style every time.'],
   ['06. Governed MCP Tool Mesh (Zero-Migration Connectors)', 'Read/write Model Context Protocol bridges into Slack & Telegram, Drive, CRM, ERP, and internal databases with full audit logs.', 'Agents work inside your existing stack with zero rip-and-replace migration.'],
   ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'Eliminates silent hallucinations and prevents runaway API bills.'],
-  ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards delivered in Slack or Telegram with clickable source citations and confidence scores.', 'Humans stay 100% in command of every external email, SOW, or financial sign-off.'],
+  ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards with clickable citations. Every human edit or rejection feeds directly back into the agent training loop.', 'Humans stay in command of every external email, SOW, or financial sign-off, and corrections make the next run sharper.'],
 ]
 
 export function HomepageOrg() {
@@ -52,15 +53,15 @@ export function HomepageOrg() {
             <div className="hero-copy rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                COMPANY BRAIN · AGENT FACTORY HARNESS · AGENTIC DOCUMENT PROCESSING
+                FORWARD DEPLOYED OPERATORS · COMPANY BRAIN · AGENT FACTORY
               </span>
 
               <h1 id="hero-h" className="hero-title mt-5 max-w-4xl text-3xl font-bold tracking-tight md:text-5xl">
-                Generic AI writes MBA fluff. Give every agent a shared Company Brain, and deploy an Agent Factory across every department.
+                Generic AI writes MBA fluff. Give every agent a shared Company Brain, and deploy Domain-Trained Expert Agents across every department.
               </h1>
 
               <p className="hero-lede mt-5 max-w-3xl text-base text-slate-600 md:text-lg">
-                We deploy your governed Company Brain and sandboxed Company Harness on top of Drive, Notion, and Slack, delivering cited, audit-ready decision drafts directly to Slack or Telegram in 5-7 days.
+                Our Forward Deployed Operators embed into your stack to train task-specific Expert Agents on your domain rules, edge cases, and Company Brain, delivering verified, human-approved outputs in Slack and Telegram within 5-7 days.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
@@ -96,6 +97,15 @@ export function HomepageOrg() {
 
       <CompanyHarnessPillars />
 
+      <section className="py-20 px-6" aria-labelledby="calibration-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">Task-and-Workflow Training Loops · HITL Calibration</span>
+          <h2 id="calibration-h" className="mt-3">How We Build Domain-Trained Experts (The Calibration Loop)</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">We either train agents on your existing domain knowledge or build domain-specific knowledge architectures from scratch, tailored to the exact task and workflow. Then the loop keeps improving them.</p>
+          <CalibrationLoop />
+        </div>
+      </section>
+
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">THE 2027 REALITY CHECK</span>
@@ -126,25 +136,25 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Section 2 · DEPLOYED IN 7 DAYS</span>
-          <h2 id="solution-h" className="mt-3">The Solution (Meet Your AI Strategy Analysts)</h2>
-          <h3 className="mt-3 text-lg font-semibold">Every Department Gets an AI Strategy Analyst.</h3>
+          <span className="section-eyebrow">Section 2 · DEPLOYED IN 5-7 DAYS</span>
+          <h2 id="solution-h" className="mt-3">The Solution (Meet Your Domain-Trained Expert Agents)</h2>
+          <h3 className="mt-3 text-lg font-semibold">Every Department Gets a Domain-Trained Expert Agent.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
             We don’t give you a conversational agent. We deploy role-specific AI knowledge workers that execute complex, multi-step research and analysis directly inside your existing Slack and Drive stack.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 1: The Deal &amp; Sales Analyst</h3>
+              <h3 className="text-lg font-semibold">Card 1: The Deal &amp; Sales Expert Agent</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads 50-page RFPs, cross-references them against your historical win/loss data, and drafts a fully cited Go/No-Go decision memo and pricing strategy.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Delivered in Slack in 3 minutes. Your partners just click Approve or Request Revision.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Delivered in Slack as a cited draft. Your partners click Approve or Request Revision.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 2: The Market Intelligence Analyst</h3>
+              <h3 className="text-lg font-semibold">Card 2: The Market Intelligence Expert Agent</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Scrapes competitor websites, reads dense industry reports, and tracks regulatory changes. It synthesizes findings into a weekly State of the Market briefing.</p>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> A structured Notion database of market signals, automatically updated and summarized for your executive team every Monday morning.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 3: The Operations &amp; Delivery Analyst</h3>
+              <h3 className="text-lg font-semibold">Card 3: The Operations &amp; Scope Governance Expert</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads messy client onboarding transcripts and project update threads. It identifies scope creep risks, flags stalled deliverables, and drafts the weekly client status report.</p>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Zero manual data entry. Your human PMs spend their time managing relationships, not updating Jira tickets.</p>
             </article>
@@ -155,13 +165,14 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="departments-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">One Company Harness. Every Department Equipped</span>
-          <h2 id="departments-h" className="mt-3">4 Departmental Analyst Cards</h2>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">AI Departments, not AI Employees. Every department starts with one high-value AI Strategy Analyst workflow inside the Company Harness, then scales to a company-wide knowledge workforce.</p>
+          <h2 id="departments-h" className="mt-3">4 Departmental Expert Agent Cards</h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">AI Departments, not AI Employees. Every department starts with one high-value Domain-Trained Expert Agent workflow inside the Company Harness, then scales to a company-wide knowledge workforce.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {analysts.map((a) => (
               <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900">
                 <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-600">{a.tag}</span>
                 <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Uses: {a.uses}</span>
+                <span className="mt-2 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Eval: HITL Feedback Loop &amp; Edge-Case Accuracy</span>
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
                 {'href' in a && a.href ? <Link href={a.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Deploy Company Brain →</Link> : null}

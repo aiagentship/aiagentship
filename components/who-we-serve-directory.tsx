@@ -5,8 +5,8 @@ import { useMemo, useState } from 'react'
 import { INDUSTRIES, harnessNameFor } from '@/lib/industries'
 import { nicheCopyFor } from '@/lib/industries/niche-copy'
 
-type Pillar = 'All' | 'Company Brain' | 'Agentic Document Processing' | 'Full Harness'
-const PILLARS: Pillar[] = ['All', 'Company Brain', 'Agentic Document Processing', 'Full Harness']
+type Pillar = 'All 24 Niches' | 'Company Brain' | 'Agent Factory Harness' | 'Agentic Document Processing'
+const PILLARS: Pillar[] = ['All 24 Niches', 'Company Brain', 'Agent Factory Harness', 'Agentic Document Processing']
 
 const WORKFLOW_FOR_INDUSTRY: Record<string, string> = {
   'accounting-tax-audit': 'financial-statement-tie-out-exception-detector',
@@ -37,12 +37,12 @@ const WORKFLOW_FOR_INDUSTRY: Record<string, string> = {
 
 export function WhoWeServeDirectory() {
   const [query, setQuery] = useState('')
-  const [pillar, setPillar] = useState<Pillar>('All')
+  const [pillar, setPillar] = useState<Pillar>('All 24 Niches')
   const items = useMemo(() => INDUSTRIES.map((v) => ({ v, copy: nicheCopyFor(v.slug, v.name, v.harnessName ?? harnessNameFor(v.slug)) })), [])
   const filtered = useMemo(() => items.filter(({ v, copy }) => {
     const p = copy.recommendedStartingPillar ?? 'Company Brain'
     const haystack = `${v.name} ${copy.title} ${copy.problem} ${copy.harnessName}`.toLowerCase()
-    return (pillar === 'All' || p === pillar) && (!query.trim() || haystack.includes(query.trim().toLowerCase()))
+    return (pillar === 'All 24 Niches' || p === pillar) && (!query.trim() || haystack.includes(query.trim().toLowerCase()))
   }), [items, pillar, query])
 
   return (
@@ -69,7 +69,7 @@ export function WhoWeServeDirectory() {
           </article>
         ))}
       </div>
-      {filtered.length === 0 && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 text-center text-muted-foreground"><p>No industries match.</p><button type="button" className="glass-button mt-3" onClick={() => { setQuery(''); setPillar('All') }}>Reset filters</button></div>}
+      {filtered.length === 0 && <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-6 text-center text-muted-foreground"><p>No industries match.</p><button type="button" className="glass-button mt-3" onClick={() => { setQuery(''); setPillar('All 24 Niches') }}>Reset filters</button></div>}
     </div>
   )
 }

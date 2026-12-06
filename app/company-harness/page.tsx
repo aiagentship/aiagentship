@@ -6,28 +6,28 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Company Harness | ${BRAND.name}`,
-  'Company Harness infrastructure deploys department-wide AI Strategy Analysts on an owned Company Brain, Role-Specific Skills Packs, Governed MCP Tool Mesh, Sandboxed Agent Computer, and One-Click Approval Gates.',
+  'Forward Deployed Operators build Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory, with Model Router, sandboxed compute, governed MCP, ADP, and Slack & Telegram HITL calibration.',
   '/company-harness',
 )
 
 const analysts = [
   {
-    title: 'Executive Strategy',
+    title: 'Executive & Corporate Intelligence Expert',
     body: 'Turns call transcripts, board decks, market intelligence, and firm frameworks into two-page decision drafts with assumptions, risks, owners, dates, and source citations. Evaluate output against clarity, correctness, completeness, calibration, and reviewer time saved.',
     tag: 'company-brain/frameworks.md',
   },
   {
-    title: 'Sales & Revenue Strategy',
+    title: 'Deal, RFP & Revenue Expert Agent',
     body: 'Builds cited account trackers, pipeline diagnostics, objection maps, proposal strategy, and priced SOW drafts. Track qualified pipeline, cycle time, win rate, rework, and approval latency, not just text volume.',
     tag: 'skills/sales-strategy.md',
   },
   {
-    title: 'Deal & Financial Diligence',
+    title: 'Financial Tie-Out & Diligence Expert (ADP)',
     body: 'Reconciles models, contracts, statements, filings, and data-room evidence; flags exceptions and tie-outs. Score precision, recall, citation accuracy, exception quality, and time to verified output.',
     tag: 'skills/diligence-pack.md',
   },
   {
-    title: 'Operations & Client Delivery',
+    title: 'Operations & Scope Governance Expert',
     body: 'Turns transcripts and meeting notes into project scope, workstream plans, briefs, owners, dates, and follow-up queues. Measure completion rate, handoff latency, rework, escalation rate, and cost per completed task.',
     tag: 'skills/operations-brief.md',
   },
@@ -37,21 +37,21 @@ const layers = [
   ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, Slack & Telegram, and transcripts.', 'company-brain/frameworks.md'],
   ['02. Model Router (Frontier & Private Open Models)', 'Task-level routing across Claude, GPT, Gemini, and self-hosted open-weight models with strict token budgets.', 'model-router.md'],
   ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'agent-computer.md'],
-  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Meta-system that mints, benchmarks, and versions new departmental Strategy Analysts against deterministic rubrics.', 'agent-factory.md'],
+  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Mints, benchmarks, and continuously retrains Domain-Trained Expert Agents from HITL feedback loops and deterministic rubrics.', 'agent-factory.md'],
   ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'skills/diligence-pack.md'],
   ['06. Governed MCP Tool Mesh (Zero-Migration Connectors)', 'Read/write Model Context Protocol bridges into Slack & Telegram, Drive, CRM, ERP, and internal databases with full audit logs.', 'mcp-tools.yml'],
   ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'verification-finops.md'],
-  ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards with clickable source citations and confidence scores.', 'approvals.md'],
+  ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards with clickable citations. Every edit or rejection feeds the agent training loop.', 'approvals.md'],
 ]
 
 export default function CompanyHarnessPage() {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
-        <span className="section-eyebrow">PILLAR 02 · AGENT FACTORY HARNESS · DEPARTMENT-WIDE AI STRATEGY ANALYSTS</span>
+        <span className="section-eyebrow">PILLAR 02 · AGENT FACTORY HARNESS · FORWARD DEPLOYED OPERATORS</span>
         <h1 className="mt-3 max-w-4xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h1>
         <p className="mt-6 max-w-3xl text-lg text-slate-600">
-          We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm&rsquo;s frameworks, call transcripts, and market intelligence, without adding payroll.
+          We build the Company Harness that gives every department a Domain-Trained Expert Agent trained on your firm&rsquo;s frameworks, call transcripts, and market intelligence, without adding payroll.
         </p>
         <p className="mt-4 max-w-3xl text-[15px] text-muted-foreground">
           One shared Company Brain, a Model Router across frontier and private open models, sandboxed compute, an Agent Factory that mints and evaluates departmental analysts, governed MCP tools, deterministic verification, and Slack or Telegram approval gates. Agentic Document Processing stays a separate pillar.
@@ -64,8 +64,8 @@ export default function CompanyHarnessPage() {
 
       <section className="!py-16" aria-labelledby="analysts-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">AI Strategy Analyst Agents</span>
-          <h2 id="analysts-h" className="mt-3">How One Company Harness Powers Every Department&rsquo;s Strategy Analyst</h2>
+          <span className="section-eyebrow">Domain-Trained Expert Agents</span>
+          <h2 id="analysts-h" className="mt-3">How One Company Harness Powers Every Department&rsquo;s Domain-Trained Expert Agent</h2>
           <p className="mt-4 max-w-3xl text-muted-foreground">
             AI Departments, not AI Employees. One shared harness can run multiple role-specific analysts with different job descriptions, evidence standards, tool permissions, numeric checks, approval thresholds, and cost targets. Owned infrastructure, no lock-in.
           </p>
@@ -109,7 +109,7 @@ export default function CompanyHarnessPage() {
           <span className="section-eyebrow">Expansion Path</span>
           <h2 id="expansion-h" className="mt-3">Workflow 1 → Company-Wide Workforce → Phase 2 ADP</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <Step n="Week 1" title="Deploy your first high-value AI Strategy Analyst" body="$5,000. One workflow, cited outputs, approvals, evaluation rubric, and working harness. Measure cost per completed task and quality before expanding." />
+            <Step n="Week 1" title="Deploy your first high-value Domain-Trained Expert Agent" body="$5,000. One workflow, cited outputs, approvals, evaluation rubric, and working harness. Measure cost per completed task and quality before expanding." />
             <Step n="Month 1" title="Expand across every department" body="$10,000. Reuse Company Brain and governed tools; add role-specific skills, agents, evaluations, and metrics. Compare output quality, latency, rework, and cost per completed task." />
             <Step n="Phase 2" title="Add high-volume PDF & financial tie-out harnesses" body="ADP Document Harness. Add /adp and /document-audit for bounding-box proof, PDF reconciliation, and financial evidence." />
           </div>

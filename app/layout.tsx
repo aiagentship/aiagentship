@@ -29,7 +29,19 @@ export const metadata: Metadata = {
   creator: 'AI Agentship', publisher: 'AI Agentship',
   icons: { icon: '/logo.png', apple: '/logo.png' },
   category: 'AI consulting',
-  keywords: ['AI-native organization', 'company brain', 'agent workforce', 'AI-native audit', 'B2B consulting', 'professional services'],
+  keywords: [
+    'Company Brain',
+    'Company Harness',
+    'Agent Factory',
+    'Domain-Trained Expert Agents',
+    'Forward Deployed Operators',
+    'Agentic Document Processing',
+    'AI Departments',
+    'Human-in-the-loop calibration',
+    'Skill MD',
+    'AI-native organization',
+    'AI consulting',
+  ],
 }
 
 export const viewport = {

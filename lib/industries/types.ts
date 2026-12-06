@@ -98,8 +98,8 @@ export function fallbackDeploymentPricingFor(slug: string): { tier: string; pric
     }
   }
   return {
-    tier: 'Standard ADP Infrastructure',
-    price: 'Starting at $10,000 one-time',
-    body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+    tier: 'Company Brain + Agentic Document Processing',
+    price: 'From $2,500 + $500/mo',
+    body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
   }
 }

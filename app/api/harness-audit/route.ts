@@ -25,11 +25,11 @@ const MCP_MAP: Record<string, string[]> = {
 }
 
 const SKILLS_MAP: Record<string, string> = {
-  'Sales & Post-Call SOW / Proposal Generation': 'Sales & Post-Call SOW / Proposal Skills Pack',
-  'Zero-Touch Client Onboarding & Project Kickoff': 'Zero-Touch Client Onboarding Skills Pack',
-  'Customer Support & Inbox Triage': 'Customer Support & Inbox Triage Skills Pack',
-  'Daily Executive & Pipeline Briefings': 'Daily Executive & Pipeline Briefings Skills Pack',
-  'High-Volume PDF & Financial Reconciliation (ADP Module)': 'ADP Document Harness Skills Pack',
+  'Executive & Corporate Intelligence Expert (Two-page decision drafts in Slack)': 'Executive Intelligence Skills Pack',
+  'Deal, RFP & Revenue Expert Agent (Cited account trackers & priced SOWs)': 'Deal, RFP & Revenue Skills Pack',
+  'Financial Tie-Out & Diligence Expert (Verified diligence packs & tie-outs)': 'Financial Tie-Out & Diligence Skills Pack',
+  'Market & Competitive Intelligence Expert Agent (Daily cited research trackers)': 'Market Intelligence Skills Pack',
+  'Operations & Scope Governance Expert (Transcript-to-project scope & briefs)': 'Operations & Scope Governance Skills Pack',
 }
 
 function escapeHtml(s: string): string {
@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
     weeks_per_year: WEEKS_PER_YEAR,
     recommended_mcp_connectors: recommendedMcpConnectors,
     custom_skills_packs: customSkillsPacks,
-    strategy_analyst_agents: priorityWorkflows,
+    domain_expert_agents: priorityWorkflows,
     sandboxed_agent_computer: agentComputer,
     fixed_7_day_deployment_quote: fixedDeploymentQuote,
     delivery_days: DELIVERY_DAYS,
@@ -146,7 +146,7 @@ export async function POST(request: NextRequest) {
   if (!tracked.ok) console.warn('[harness-audit] plunk track failed:', tracked.error)
 
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;color:#18181b;">
-    <h1 style="font-size:22px;">Your Custom Company Harness &amp; AI Strategy Analyst Blueprint</h1>
+    <h1 style="font-size:22px;">Your Custom Company Harness &amp; Domain-Trained Expert Agent Blueprint</h1>
     <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Thanks ${escapeHtml(fullName)}. We are deploying a governed Company Harness inside your stack in ${DELIVERY_DAYS} days, with mandatory human approval gates.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:16px 0;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
       <tr><td style="padding:12px 16px;"><strong>Company:</strong> ${escapeHtml(companyName)}</td></tr>
@@ -154,7 +154,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Annual hours reclaimed:</strong> ${annualHoursReclaimed.toLocaleString()} hrs/yr</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Estimated dollar value reclaimed:</strong> $${estimatedDollarValueReclaimed.toLocaleString()}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Sandboxed Agent Computer:</strong> ${agentComputer.spec}, ${agentComputer.monthlyComputeEstimate}</td></tr>
-      <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Fixed 7-day quote:</strong> ${fixedDeploymentQuote.price} ${escapeHtml(fixedDeploymentQuote.label)}</td></tr>
+      <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Fixed 5-7 day quote:</strong> ${fixedDeploymentQuote.price} ${escapeHtml(fixedDeploymentQuote.label)}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Recommended MCP connectors:</strong> ${recommendedMcpConnectors.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Skills Packs:</strong> ${customSkillsPacks.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
     </table>
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
   try {
     const sent = await sendPlunkEmail({
       to: workEmail,
-      subject: `Your Custom Company Harness & AI Strategy Analyst Blueprint: ${companyName}`,
+      subject: `Your Custom Company Harness & Domain-Trained Expert Agent Blueprint: ${companyName}`,
       body: html,
       ...(process.env.PLUNK_FROM_EMAIL ? { from: process.env.PLUNK_FROM_NAME ? { name: process.env.PLUNK_FROM_NAME, email: process.env.PLUNK_FROM_EMAIL } : process.env.PLUNK_FROM_EMAIL } : {}),
     })

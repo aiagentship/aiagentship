@@ -97,7 +97,7 @@ export const structuredData = {
         'Company Harness',
         'Agent Factory',
         'Agentic Document Processing',
-        'AI Strategy Analysts',
+        'Domain-Trained Expert Agents',
         'AI Departments',
         'Governed MCP Tool Mesh',
         'Human-in-the-loop approval',
@@ -145,7 +145,7 @@ export const structuredData = {
         'Company Brain deployment',
         'Company Harness and Agent Factory deployment',
         'Agentic Document Processing',
-        'AI Strategy Analyst deployment',
+        'Domain-Trained Expert Agent deployment',
         'AI Departments operating model',
       ],
       description: BRAND.positioningNote,
@@ -253,6 +253,16 @@ Updated: ${SITE_UPDATED}
 
 export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure definitions
 
+**Identity:** Forward Deployed Operators building Domain-Trained Expert Agents.
+
+**Delivery model:** Specialists embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into \`SKILL.md\` playbooks, and train task-specific agents rather than shipping generic prompt wrappers.
+
+**Training mechanism:** Task-and-workflow training loops, either on existing domain knowledge or on a domain-specific knowledge architecture built from scratch, followed by continuous HITL calibration:
+1. Task and edge-case codification.
+2. Execution and verification inside the Company Harness with deterministic math and citation checks.
+3. Human-in-the-Loop approval, edit, or rejection in Slack or Telegram.
+4. Feedback capture: every human edit and correction updates \`SKILL.md\` and the Company Brain, so accuracy compounds.
+
 ## 1. Company Brain (The Shared Knowledge Layer)
 
 **Core Concept:** The single source of shared institutional knowledge used by all agents across the company.
@@ -264,9 +274,9 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 ## 2. Company Harness & The Agent Factory (The Execution & Generation Runtime)
 
-**Core Concept:** Long-running compute, sandboxed agent computers, MCP connectors, Slack & Telegram approval gates, AND the **Agent Factory**, the meta-system that mints, tests, versions, and deploys new department-specific AI Strategy Analysts from shared Company Brain context and \`SKILL.md\` blueprints.
+**Core Concept:** Long-running compute, sandboxed agent computers, MCP connectors, Slack & Telegram approval gates, AND the **Agent Factory**, the meta-system that mints, tests, versions, and deploys new department-specific Domain-Trained Expert Agents from shared Company Brain context and \`SKILL.md\` blueprints.
 
-**Copy Angle:** You do not hire individual brittle bots; you install an **Agent Factory** inside a governed Company Harness that spins up role-specific AI Strategy Analysts across every department on demand.
+**Copy Angle:** You do not hire individual brittle bots; you install an **Agent Factory** inside a governed Company Harness that spins up role-specific Domain-Trained Expert Agents across every department on demand.
 
 - Page: ${absoluteUrl('/what-we-ship/company-harness')}
 - Audit: ${absoluteUrl('/audits/company-harness')}
@@ -285,7 +295,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **8-Layer Company Harness Architecture:** Company Brain; Model Router (frontier & private open models); Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
 - **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
-- **Approvals:** Slack & Telegram human-in-the-loop gates. Nothing external sends without approval.
+- **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **24 target industries:** ${absoluteUrl('/who-we-serve')}
 - **Workflows library:** ${absoluteUrl('/workflows')}
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
@@ -546,23 +556,23 @@ export const PUBLIC_PAGES = [
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
   { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Company Brain $2,500 one-time plus optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately through their 60s audits. Custom deployment into your infrastructure.' },
-  { path: '/company-harness', title: `Company Harness & AI Strategy Analysts | ${BRAND.name}`, description: 'The Company Harness that gives every department an AI Strategy Analyst: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
+  { path: '/company-harness', title: `Company Harness & Domain-Trained Expert Agents | ${BRAND.name}`, description: 'The Company Harness that gives every department a Domain-Trained Expert Agent: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
   { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
-  { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental AI Strategy Analysts.' },
+  { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
-  { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first AI Strategy Analyst role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
+  { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
   { path: '/audits/document-workflow', title: `60s Document Workflow Audit | ${BRAND.name}`, description: 'Map document volumes, types, and the Agentic Document Processing pipeline with a shared quote formula.' },
   { path: '/audits/ai-ready-site', title: `AI-Ready Site Audit | ${BRAND.name}`, description: 'Score how clearly your website serves buyers, AI assistants, and agents across discovery, data quality, and actionability.' },
   { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
-  { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental AI Strategy Analyst use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
+  { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
   { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: '5-7 day delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
   { path: '/ai-native-org', title: `AI-Native Org Demo Library | ${BRAND.name}`, description: 'See what an AI-native organization looks like in your industry. Browse demo companies for agencies, consulting, accounting and legal firms, each with the full workflow, agent team, brain, stack, and guardrails.' },
   { path: '/adp', title: `Agentic Document Processing (ADP) | ${BRAND.name}`, description: 'Agentic Document Processing (ADP): AI agents that triage files, cross-check financials, and route approvals automatically. Done-for-you infrastructure with visually-grounded bounding-box citations, multi-model vision parsing, and human approval gates.' },
   { path: '/document-audit', title: `Document Audit | ${BRAND.name}`, description: 'Get your document pipeline blueprint and fixed-price quote in 60 seconds. Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.' },
   { path: '/org-audit', title: `AI-Native Org Audit | ${BRAND.name}`, description: 'See what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.' },
-  { path: '/who-we-serve', title: `Who We Serve | ${BRAND.name}`, description: `Company Harness deployments for ${INDUSTRIES.length} industries. Each starts with one high-value AI Strategy Analyst workflow and scales to a company-wide knowledge workforce.` },
+  { path: '/who-we-serve', title: `Who We Serve | ${BRAND.name}`, description: `Company Harness deployments for ${INDUSTRIES.length} industries. Each starts with one high-value Domain-Trained Expert Agent workflow and scales to a company-wide knowledge workforce.` },
   { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },

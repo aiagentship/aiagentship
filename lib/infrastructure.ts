@@ -24,7 +24,7 @@ export const INFRASTRUCTURE_PILLARS: InfrastructurePillar[] = [
     name: 'Company Harness',
     role: 'Execution and generation runtime',
     definition:
-      'Long-running compute, sandboxed agent computers, Model Router, MCP connectors, Slack and Telegram approval gates, and the Agent Factory, the meta-system that mints, tests, versions, and deploys department-specific AI Strategy Analysts from shared Company Brain context and SKILL.md blueprints.',
+      'Long-running compute, sandboxed agent computers, Model Router, MCP connectors, Slack and Telegram approval gates, and the Agent Factory, the meta-system that mints, tests, versions, and deploys department-specific Domain-Trained Expert Agents from shared Company Brain context and SKILL.md blueprints. HITL edits and edge-case overrides retrain the agents and update the golden evaluation set.',
     page: '/what-we-ship/company-harness',
     audit: '/audits/company-harness',
   },
