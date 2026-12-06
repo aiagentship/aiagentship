@@ -246,6 +246,15 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - Page: ${absoluteUrl('/what-we-ship/document-processing')}
 - Audit: ${absoluteUrl('/audits/document-workflow')}
 
+## Infrastructure facts
+
+- **8-Layer Company Harness Architecture:** Company Brain; Model Router (frontier & private open models); Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
+- **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days. Zero migration.
+- **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
+- **Approvals:** Slack & Telegram human-in-the-loop gates. Nothing external sends without approval.
+- **24 target industries:** ${absoluteUrl('/who-we-serve')}
+- **Workflows library:** ${absoluteUrl('/workflows')}
+
 ## Production workflows
 
 - Workflows hub: ${absoluteUrl('/workflows')}
@@ -277,43 +286,13 @@ export const pricingMarkdown = () => `# Pricing
 
 ${agentDefinitionsMarkdown()}
 
-## 3-tier Company Harness value ladder
+## Core infrastructure offers
 
-- **Tier 1: Company Brain OS / Self-Serve Kit (Entry)**
-- **Tier 2: Done-For-You Company Brain Deployment ($2,500 one-time setup + $500/mo managed ingestion & sync, 5-7 Day Turnaround)**
-- **Tier 3: Full Company Harness & Agent Factory + ADP ($5,000-$50,000 custom department-wide rollout)**
-- **Primary action:** Start 60s Audit to Unlock Scope → ${absoluteUrl('/audits/company-brain')}
-
-## Legacy agent workforce pricing
-
-${PRICING.h2}
-
-${publicPlans
-  .map(
-    (plan) =>
-      `## ${plan.title}: ${formatPriceAndCadence(plan)}\n${plan.description}\n\n${plan.features.map((feature) => '- ' + feature).join('\n')}\n\nLink: ${plan.url}`,
-  )
-  .join('\n\n')}
-
-${PRICING.footnote}
-
-## Service-as-software pricing (per workflow, not per seat)
-
-${SERVICE_PRICING.body}
-
-### Setup (one time)
-
-${SERVICE_PRICING.setup.map((tier) => `### ${tier.name}: ${tier.price}\n${tier.body}`).join('\n\n')}
-
-### The 3D model (per workflow, per month)
-
-${SERVICE_PRICING.pillars.map((pillar) => `### ${pillar.name}: ${pillar.price}\n${pillar.body}`).join('\n\n')}
-
-### ${SERVICE_PRICING.stack.name}: ${SERVICE_PRICING.stack.price}
-
-${SERVICE_PRICING.stack.body}
-
-${SERVICE_PRICING.footnote}
+- **Company Brain Deployment:** $2,500 one-time deployment + $500/mo FinOps, Sync & Governance Retainer. 5-7 business days. Includes ingestion and structuring, permissioned access, continuous sync, and live MCP integration.
+- **Company Harness & Agent Factory:** Custom Scope, scoped via the 60s Harness Audit. 7-14 business days.
+- **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
+- **Ownership:** Clients own 100% of code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API/compute billing. Zero token markup.
+- **Primary action:** Map Your Company Brain (60s Audit) -> ${absoluteUrl('/audits/company-brain')}
 
 Source: ${absoluteUrl('/pricing.md')}
 Updated: ${SITE_UPDATED}
@@ -413,9 +392,12 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 
 ## Offers
 
-${publicPlans.map((plan) => `- [${plan.title}](${plan.url}): ${formatPriceAndCadence(plan)}. ${plan.description}`).join('\n')}
+- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): $2,500 one-time + $500/mo FinOps, Sync & Governance Retainer. 5-7 business days.
+- [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): Custom Scope, scoped via the 60s Harness Audit. 7-14 business days.
+- [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
+- [Pricing](${absoluteUrl('/pricing')})
 
-- Service-as-software pricing: setup from $1,500 one time (Turnkey Cloud) or $5,000 (Private VPC). Distribution, Development, and Delivery at $750/mo per workflow. Full 3D Operating Stack at $1,500/mo. See ${absoluteUrl('/pricing')}.
+- Company Brain: $2,500 one-time + $500/mo FinOps, Sync & Governance Retainer. Company Harness & Agent Factory and Agentic Document Processing are scoped separately. See ${absoluteUrl('/pricing')}.
 
 ## Key facts
 

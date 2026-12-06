@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Recommended MCP connectors:</strong> ${recommendedMcpConnectors.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Skills Packs:</strong> ${customSkillsPacks.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
     </table>
-    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://cal.com/rajivbhusalapp/scopingcall">Book 15-Min Scoping Call</a> · <a href="https://www.aiagentship.com/adp">Explore ADP Document Harnesses</a> · <a href="https://www.aiagentship.com/document-audit">Run 60s Document Audit</a></p>
+    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://cal.com">Book 15-Min Scoping Call</a> · <a href="https://www.aiagentship.com/adp">Explore ADP Document Harnesses</a> · <a href="https://www.aiagentship.com/document-audit">Run 60s Document Audit</a></p>
     <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
     <p style="font-size:12px;color:#71717a;"><strong>AI Agentship · Company Harness Infrastructure Deployment</strong><br/>www.aiagentship.com | chat@aiagentship.com</p>
   </div>`

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { AdpQuoteWidget } from '@/components/adp-quote-widget'
-import { BRAND, CTAS } from '@/lib/offer'
+import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
@@ -130,11 +130,11 @@ export default function AdpPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want this pipeline running on your real files?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Send us 1 sample batch and get a verified deliverable in 14 days. Or book 15-minute scoping call to scope the full build.
+            Send us 1 sample batch and get a verified deliverable. Or scope the full pipeline with the 60s Document Workflow Audit.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
-            <Link href={CTAS.booking.url} className="glass-button">Book 15-minute scoping call</Link>
+            <Link href="/audits/document-workflow" className="glass-button">Audit Your Document Workflow (60s)</Link>
           </div>
         </div>
       </section>

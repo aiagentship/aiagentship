@@ -8,6 +8,33 @@ import { nicheCopyFor } from '@/lib/industries/niche-copy'
 type Pillar = 'All' | 'Company Brain' | 'Agentic Document Processing' | 'Full Harness'
 const PILLARS: Pillar[] = ['All', 'Company Brain', 'Agentic Document Processing', 'Full Harness']
 
+const WORKFLOW_FOR_INDUSTRY: Record<string, string> = {
+  'accounting-tax-audit': 'financial-statement-tie-out-exception-detector',
+  'pe-vc-deal-teams': 'pe-vc-data-room-diligence-pack-builder',
+  'consulting-advisory': 'discovery-call-to-priced-sow-generator',
+  'legal-compliance': 'legal-msa-redline-playbook-reviewer',
+  'b2b-sales-revops': 'discovery-call-to-priced-sow-generator',
+  'commercial-insurance': 'commercial-insurance-policy-gap-analyzer',
+  'ma-corporate-dev': 'pe-vc-data-room-diligence-pack-builder',
+  'digital-creative-agencies': 'client-onboarding-scope-creep-watchdog',
+  'construction-real-estate': 'financial-statement-tie-out-exception-detector',
+  'biotech-healthcare': 'executive-weekly-kpi-decision-brief',
+  'clinical-research-organizations': 'executive-weekly-kpi-decision-brief',
+  'recruitment-talent-networks': 'discovery-call-to-priced-sow-generator',
+  'wealth-management-family-offices': 'financial-statement-tie-out-exception-detector',
+  'mortgage-lenders-title-companies': 'financial-statement-tie-out-exception-detector',
+  'defense-tech': 'rfp-go-no-go-diligence-engine',
+  'government-contractors-grant-funded-research': 'rfp-go-no-go-diligence-engine',
+  'export-import-customs-trade-compliance': 'commercial-insurance-policy-gap-analyzer',
+  'architecture-engineering-infrastructure': 'rfp-go-no-go-diligence-engine',
+  'logistics-freight': 'financial-statement-tie-out-exception-detector',
+  'energy-utilities': 'competitive-regulatory-intelligence-monitor',
+  'natural-resources-mining': 'competitive-regulatory-intelligence-monitor',
+  'manufacturing': 'financial-statement-tie-out-exception-detector',
+  'automotive-supply-chain': 'financial-statement-tie-out-exception-detector',
+  'agritech': 'financial-statement-tie-out-exception-detector',
+}
+
 export function WhoWeServeDirectory() {
   const [query, setQuery] = useState('')
   const [pillar, setPillar] = useState<Pillar>('All')
@@ -37,7 +64,7 @@ export function WhoWeServeDirectory() {
             <p className="mt-1 text-[13px] font-semibold text-slate-800">{copy.recommendedStartingPillar ?? 'Company Brain'}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/who-we-serve/${v.slug}`} className="glass-button text-[12px]">Industry page</Link>
-              <Link href={copy.workflowLink ?? '/workflows'} className="glass-button text-[12px]">Matching workflow blueprint</Link>
+              <Link href={WORKFLOW_FOR_INDUSTRY[v.slug] ? `/workflows/${WORKFLOW_FOR_INDUSTRY[v.slug]}` : '/workflows'} className="glass-button text-[12px]">Matching workflow blueprint</Link>
             </div>
           </article>
         ))}

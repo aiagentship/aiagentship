@@ -30,9 +30,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Invoice totals must equal the sum of line items.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -75,9 +75,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "SAFE and side-letter terms must be reflected in ownership and dilution calculations.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -120,9 +120,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Disclosure schedules must reconcile to the underlying contracts.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -165,9 +165,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Flag exclusions that remove previously covered risks.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -210,9 +210,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Invoice totals must reconcile to packing list quantities.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -255,9 +255,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Scope assumptions must be reconciled against the client brief.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -300,9 +300,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Revenue recognition triggers must align with contract language.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -345,9 +345,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Client report metrics must reconcile to platform exports.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -390,9 +390,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Pay applications must reconcile to approved change orders.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Infrastructure',
-      price: 'Starting at $10,000 one-time',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 Founding Client Build (limited spots for public case studies).',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -436,8 +436,8 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Regulated / Enterprise Private VPC',
-      price: '$15,000 to $50,000 (custom deployment)',
-      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. For regulated, technical, and industrial enterprise.',
+      price: 'Custom Scope',
+      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. Scope through the 60s Company Harness or Document Workflow Audit. For regulated, technical, and industrial enterprise.',
     },
     faqs: [
       {
@@ -481,8 +481,8 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Regulated / Enterprise Private VPC',
-      price: '$15,000 to $50,000 (custom deployment)',
-      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. For regulated, technical, and industrial enterprise.',
+      price: 'Custom Scope',
+      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. Scope through the 60s Company Harness or Document Workflow Audit. For regulated, technical, and industrial enterprise.',
     },
     faqs: [
       {
@@ -526,8 +526,8 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Regulated / Enterprise Private VPC',
-      price: '$15,000 to $50,000 (custom deployment)',
-      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. For regulated, technical, and industrial enterprise.',
+      price: 'Custom Scope',
+      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. Scope through the 60s Company Harness or Document Workflow Audit. For regulated, technical, and industrial enterprise.',
     },
     faqs: [
       {
@@ -571,8 +571,8 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Regulated / Enterprise Private VPC',
-      price: '$15,000 to $50,000 (custom deployment)',
-      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. For regulated, technical, and industrial enterprise.',
+      price: 'Custom Scope',
+      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. Scope through the 60s Company Harness or Document Workflow Audit. For regulated, technical, and industrial enterprise.',
     },
     faqs: [
       {
@@ -616,8 +616,8 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Regulated / Enterprise Private VPC',
-      price: '$15,000 to $50,000 (custom deployment)',
-      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. For regulated, technical, and industrial enterprise.',
+      price: 'Custom Scope',
+      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. Scope through the 60s Company Harness or Document Workflow Audit. For regulated, technical, and industrial enterprise.',
     },
     faqs: [
       {
@@ -661,8 +661,8 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Regulated / Enterprise Private VPC',
-      price: '$15,000 to $50,000 (custom deployment)',
-      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. For regulated, technical, and industrial enterprise.',
+      price: 'Custom Scope',
+      body: 'Deployed inside your own AWS/Azure/GCP VPC with zero external data movement, custom ERP/VDR integrations, and dedicated engineer support. Scope through the 60s Company Harness or Document Workflow Audit. For regulated, technical, and industrial enterprise.',
     },
     faqs: [
       {
@@ -705,9 +705,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Key dates vs across exhibits.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Production Harness',
-      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -750,9 +750,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Right-to-work or tax incomplete.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Production Harness',
-      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -795,9 +795,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Permit renewal vs compliance.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Production Harness',
-      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -841,9 +841,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Custodian reconciliation breaks.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Production Harness',
-      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -886,9 +886,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Appraisal vs loan amount.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Production Harness',
-      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -931,9 +931,9 @@ export const INDUSTRIES: IndustryVertical[] = [
       "Missing informed consent forms.",
     ],
     deploymentPricing: {
-      tier: 'Standard ADP Production Harness',
-      price: 'Starting at $10,000 one-time + Founding Cohort $5,000 one-time + optional $1,000/mo',
-      body: 'Delivered in 14 days with 100% owned infrastructure, optional $1,000/mo maintenance and Company Brain updates. Founding Cohort: $5,000 one-time Founding Client Build (limited spots for public case studies). Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      tier: 'Company Brain + Agentic Document Processing',
+      price: 'From $2,500 + $500/mo',
+      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {

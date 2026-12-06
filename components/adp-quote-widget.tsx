@@ -165,7 +165,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           <li>3. Emailing the PDF to {email}, usually under a minute.</li>
         </ol>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="https://cal.com/rajivbhusalapp/scopingcall" className="glass-button glass-button--primary">Want a human walkthrough? Book 15-minute scoping call</Link>
+          <Link href="https://cal.com" className="glass-button glass-button--primary">Want a human walkthrough? Book 15-minute scoping call</Link>
         </div>
       </div>
     )

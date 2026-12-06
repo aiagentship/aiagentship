@@ -50,17 +50,17 @@ export const COMPANY_HARNESS_PRICING = {
     {
       name: 'Company Brain Deployment',
       badge: 'MOST POPULAR · ZERO MIGRATION',
-      price: '$2,500 one-time deployment + $500/mo FinOps, Sync & Governance Retainer',
+      price: '$2,500 one-time deployment + optional $500/mo FinOps Care',
       meta: '5-7 Business Days',
       body: 'Fixed-scope Company Brain infrastructure. Full ingestion and structuring into a client-owned Company Brain.',
       bestFor: 'Firms needing verified institutional truth across SOPs, call transcripts, pricing rules, deal archives, and existing Drive, Notion, Slack, and Telegram sources.',
-      monthly: 'Monthly FinOps & Sync Retainer ($500/mo): continuous pipeline monitoring, token/compute FinOps optimization, schema updates, and quarterly knowledge pruning.',
+      monthly: 'FinOps Care ($500/mo, optional): continuous pipeline monitoring, token/compute FinOps optimization, schema updates, and quarterly knowledge pruning. Skip it if you have an internal engineer.',
       popular: true,
       includes: [
         'Full ingestion & structuring of SOPs, call transcripts, pricing rules, and deal archives into a client-owned Company Brain',
         'Permissioned folder/department access controls + automated continuous sync from Google Drive, Notion, Slack, and Telegram',
         'Live MCP integration so Claude, ChatGPT, and internal operators query verified company truth immediately',
-        'FinOps, Sync & Governance Retainer: continuous pipeline monitoring, token/compute FinOps optimization, schema updates, quarterly knowledge pruning',
+        'Optional FinOps Care: continuous pipeline monitoring, token/compute FinOps optimization, schema updates, quarterly knowledge pruning',
         '5-7 business day turnaround',
         'Zero migration off existing tools',
       ],
@@ -188,7 +188,7 @@ export const BRAND = {
     'COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS',
   ],
   subheadline:
-    'We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm’s frameworks, call transcripts, and market intelligence, delivering cited research trackers, diligence packs, and two-page decision drafts directly in Slack.',
+    'We deploy your governed Company Brain and sandboxed Company Harness on top of Drive, Notion, and Slack, delivering cited, audit-ready decision drafts directly to Slack or Telegram in 5-7 days.',
   corePromise: 'We deploy the Company Harness that gives every department an AI Strategy Analyst.',
   heroEyebrow: 'COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS',
   fddNote:
@@ -730,16 +730,16 @@ export const PRICING = {
 
 export const FAQS = [
   {
-    q: 'How do we know which tier fits our firm?',
-    a: 'Start with our free Document Workflow Audit. If you have one painful, recurring document bottleneck (like bank statement tie-outs, VDR diligence, or carrier quote comparisons), the ADP Production Harness gets it running in 14 days. If you operate in a regulated industry requiring Private VPC isolation across multiple workflows, the Enterprise tier is built for you.',
+    q: 'How do we know which offer fits our firm?',
+    a: 'Start with the 60s Company Brain Audit. Company Brain deployment is $2,500 one-time plus a $500/mo FinOps, Sync & Governance Retainer, delivered in 5-7 business days. Company Harness & Agent Factory and Agentic Document Processing are scoped separately through their own 60s audits.',
   },
   {
-    q: 'What is the $5,000 Founding Cohort rate?',
-    a: 'You get our standard $10,000 ADP Production Harness build delivered in 14 days, in exchange for feedback and permission to publish an anonymized before/after case study once your pipeline is live.',
+    q: 'What does the Company Brain deployment include?',
+    a: 'Full ingestion and structuring of SOPs, call transcripts, pricing rules, and deal archives into a client-owned Company Brain, permissioned access controls, continuous sync from Drive, Notion, Slack & Telegram, and live MCP integration. The $500/mo retainer covers monitoring, FinOps optimization, schema updates, and quarterly knowledge pruning.',
   },
   {
-    q: 'Is the $1,000/month maintenance retainer required?',
-    a: 'No. You own 100% of the code, workflows, and Company Brain inside your own accounts with zero lock-in. The $1,000/month retainer is optional for teams that want ongoing monitoring, API updates, and Company Brain maintenance.',
+    q: 'Is the $500/month FinOps retainer required?',
+    a: 'The retainer is optional for teams with an internal engineer who can maintain sync, prompts, integration credentials, and model routing. You own 100% of the code, workflows, SKILL.md files, Markdown Company Brain, and infrastructure with zero lock-in either way.',
   },
   {
     q: 'Where does our sensitive data live?',
@@ -1052,7 +1052,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
+      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -1124,7 +1124,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope the AI-Native Org Build, or use the contact page.',
+      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a 15-minute scoping call at https://cal.com to scope the AI-Native Org Build, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },
@@ -1155,7 +1155,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'book-call',
     question: 'How do I book 15-minute scoping call?',
     answer:
-      'Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
+      'Book a 15-minute scoping call at https://cal.com. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
     source: '/contact.md',
     keywords: ['book', 'call', 'strategy', 'meeting', 'scoping-call', 'calendar', 'schedule', 'talk', 'consultation'],
   },

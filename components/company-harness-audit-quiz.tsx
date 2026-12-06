@@ -145,7 +145,7 @@ export function CompanyHarnessAuditQuiz({ compact = false }: { compact?: boolean
 
   return (
     <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8 ${compact ? '' : ''}`}>
-      <span className="section-eyebrow">60-SECOND COMPANY HARNESS AUDIT</span>
+      <span className="section-eyebrow">60-SECOND COMPANY BRAIN &amp; HARNESS AUDIT</span>
       <h3 className="mt-3 text-lg font-semibold leading-snug">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h3>
       <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department AI Strategy Analyst, required Company Brain sources, MCP connectors, and 7-day deployment investment in under a minute.</p>
       <p className="mt-3 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>

@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/audits/ai-ready-site',
     '/workflows',
     '/workflows/guides',
+    '/how-it-works',
   ]
   return [
     ...extraPages.map((path) => ({ url: absoluteUrl(path), lastModified: SITE_UPDATED, changeFrequency: 'monthly' as const, priority: 0.8 })),

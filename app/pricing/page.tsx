@@ -6,7 +6,7 @@ import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Company Brain $2,500 one-time + $500/mo FinOps, Sync & Governance Retainer. Company Harness & Agent Factory Custom Scope. Agentic Document Processing / ADP Custom Volume / Pipeline Scope. 8-layer Harness. Slack & Telegram.', '/pricing')
+export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Company Brain $2,500 one-time + optional $500/mo FinOps Care. Company Harness & Agent Factory Custom Scope. Agentic Document Processing / ADP Custom Volume / Pipeline Scope. 8-layer Harness. Slack & Telegram.', '/pricing')
 
 export default function PricingPage() {
   return (

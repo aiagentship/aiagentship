@@ -175,7 +175,7 @@ export function nicheCopyFor(slug: string, fallbackTitle: string, fallbackHarnes
     ...base,
     primaryPainPoint: base.primaryPainPoint ?? base.problem,
     recommendedStartingPillar: base.recommendedStartingPillar ?? (documentHeavy ? 'Agentic Document Processing' : 'Company Brain'),
-    workflowLink: base.workflowLink ?? `/workflows?industry=${encodeURIComponent(slug)}`,
+    workflowLink: base.workflowLink ?? '/workflows',
     solution: `${base.solution} ${AI_STRATEGY_ANALYST_LAYER}`,
   }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
-import { BOOKING_URL, BRAND } from '@/lib/offer'
+import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
@@ -48,17 +48,17 @@ export default function CompanyHarnessPage() {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0">
-        <span className="section-eyebrow">COMPANY HARNESS INFRASTRUCTURE · DEPARTMENT-WIDE AI STRATEGY ANALYSTS</span>
+        <span className="section-eyebrow">PILLAR 02 · AGENT FACTORY HARNESS · DEPARTMENT-WIDE AI STRATEGY ANALYSTS</span>
         <h1 className="mt-3 max-w-4xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h1>
         <p className="mt-6 max-w-3xl text-lg text-slate-600">
-          We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm&rsquo;s frameworks, call transcripts, and market intelligence, without adding $200k+ in monthly payroll.
+          We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm&rsquo;s frameworks, call transcripts, and market intelligence, without adding payroll.
         </p>
         <p className="mt-4 max-w-3xl text-[15px] text-muted-foreground">
-          Start with one high-value workflow. Scale to a company-wide knowledge workforce. We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm&rsquo;s frameworks, call transcripts, and market intelligence, without adding $200k+ in monthly payroll.
+          One shared Company Brain, a Model Router across frontier and private open models, sandboxed compute, an Agent Factory that mints and evaluates departmental analysts, governed MCP tools, deterministic verification, and Slack or Telegram approval gates. Agentic Document Processing stays a separate pillar.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/harness-audit" className="glass-button glass-button--primary">Take the 60s Company Harness Audit →</Link>
-          <Link href={BOOKING_URL || 'https://cal.com'} className="glass-button">Book 15-Min Scoping Call</Link>
+          <Link href="/audits/company-harness" className="glass-button glass-button--primary">Take the 60s Company Harness Audit →</Link>
+          <Link href="/what-we-ship/company-harness" className="glass-button">Explore the Agent Factory →</Link>
         </div>
       </header>
 

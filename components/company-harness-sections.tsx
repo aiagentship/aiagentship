@@ -35,11 +35,14 @@ const pillars = [
 ]
 
 const layers = [
-  ['01', 'Company Brain', 'Your IP, frameworks, call wisdom, SOPs, evidence, pricing, and past decisions.'],
-  ['02', 'Role-Specific Skills Packs', 'SKILL.md playbooks for executive, sales, diligence, market intelligence, and operations analysts.'],
-  ['03', 'Governed MCP Tool Mesh', 'Permissioned connectors into Google Workspace, Notion, Slack, transcripts, CRM, finance, and project tools.'],
-  ['04', 'Sandboxed Agent Computer', 'Private runtime for scheduled, long-running, browser, file, and cross-tool work.'],
-  ['05', 'One-Click Approval Gates', 'Cited drafts, changes, confidence, risk, cost, and reviewer controls before external action.'],
+  ['01', 'Company Brain', 'Permissioned, version-controlled memory for frameworks, SOPs, transcripts, evidence, pricing, and past decisions.'],
+  ['02', 'Model Router', 'Task-level routing across frontier and private open-weight models with strict token budgets.'],
+  ['03', 'Sandboxed Agent Computer', 'Isolated client-owned runtime for long-running research, code execution, and browser work.'],
+  ['04', 'Agent Factory', 'Mints, benchmarks, versions, and deploys departmental Strategy Analysts against deterministic rubrics.'],
+  ['05', 'Departmental Skills Packs', 'SKILL.md instructions, pricing boundaries, escalation rules, and domain rubrics.'],
+  ['06', 'Governed MCP Tool Mesh', 'Read/write connectors into Slack & Telegram, Drive, CRM, ERP, and internal databases with audit logs.'],
+  ['07', 'Deterministic Verification & FinOps', 'Math checks, citation validators, rate limits, and per-task cost tracking.'],
+  ['08', 'Slack & Telegram Approval Gates', 'One-click Approve, Edit, or Reject with cited drafts, confidence, cost, and risk.'],
 ]
 
 const outcomes = [

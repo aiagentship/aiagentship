@@ -1,19 +1,23 @@
 import Link from 'next/link'
 import { BRAND, NAV_LINKS, WORKFORCE_KIT_URL } from '@/lib/offer'
+import { INDUSTRIES } from '@/lib/industries'
 import { TrackLink } from '@/components/track-link'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
-    { label: 'Services', href: '/services' },
-    { label: 'Org Audit', href: '/ai-native-org-audit' },
-    { label: 'AI-Native Org Demos', href: '/ai-native-org' },
+    { label: 'Company Brain', href: '/what-we-ship/company-brain' },
+    { label: 'Company Harness', href: '/what-we-ship/company-harness' },
+    { label: 'Agentic Document Processing', href: '/what-we-ship/document-processing' },
+    { label: 'Workflows', href: '/workflows' },
+    { label: 'Who We Serve', href: '/who-we-serve' },
     { label: 'Pricing', href: '/pricing' },
-    { label: 'Site Audit', href: '/audit' },
   ],
   Explore: [
-    { label: 'Guides', href: '/guides' },
-    { label: 'Framework', href: '/framework' },
-    { label: 'How it works', href: '/#how-it-works' },
+    { label: '60s Company Brain Audit', href: '/audits/company-brain' },
+    { label: '60s Company Harness Audit', href: '/audits/company-harness' },
+    { label: '60s Document Workflow Audit', href: '/audits/document-workflow' },
+    { label: 'AI-Ready Site Audit', href: '/audits/ai-ready-site' },
+    { label: 'How it works', href: '/how-it-works' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
   ],
@@ -41,31 +45,9 @@ export function Footer() {
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {[
-          { label: 'Accounting, Tax & Audit Firms', href: '/who-we-serve/accounting-tax-audit' },
-          { label: 'PE & VC Deal Teams', href: '/who-we-serve/pe-vc-deal-teams' },
-          { label: 'M&A & Corporate Development', href: '/who-we-serve/ma-corporate-dev' },
-          { label: 'Commercial Insurance Brokers', href: '/who-we-serve/commercial-insurance' },
-          { label: 'Logistics & Freight Forwarders', href: '/who-we-serve/logistics-freight' },
-          { label: 'Consulting & Advisory Firms', href: '/who-we-serve/consulting-advisory' },
-          { label: 'B2B Sales & Enterprise Revenue', href: '/who-we-serve/b2b-sales-revops' },
-          { label: 'Digital & Creative Agencies', href: '/who-we-serve/digital-creative-agencies' },
-          { label: 'Construction & Commercial Real Estate', href: '/who-we-serve/construction-real-estate' },
-          { label: 'Biotech & Healthcare', href: '/who-we-serve/biotech-healthcare' },
-          { label: 'Manufacturing', href: '/who-we-serve/manufacturing' },
-          { label: 'Automotive & Supply Chain', href: '/who-we-serve/automotive-supply-chain' },
-          { label: 'Defense Tech & Contractors', href: '/who-we-serve/defense-tech' },
-          { label: 'Agritech & Food Export', href: '/who-we-serve/agritech' },
-          { label: 'Natural Resources & Mining', href: '/who-we-serve/natural-resources-mining' },
-          { label: 'Legal & Compliance Operations', href: '/who-we-serve/legal-compliance' },
-          { label: 'Recruitment Agencies & Talent Networks', href: '/who-we-serve/recruitment-talent-networks' },
-          { label: 'Energy & Utilities', href: '/who-we-serve/energy-utilities' },
-          { label: 'Wealth Management & Family Offices', href: '/who-we-serve/wealth-management-family-offices' },
-          { label: 'Mortgage Lenders & Title Companies', href: '/who-we-serve/mortgage-lenders-title-companies' },
-          { label: 'Clinical Research Organizations (CROs) & Pharma', href: '/who-we-serve/clinical-research-organizations' },
-        ].map((item) => (
-          <Link key={item.href} href={item.href} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-slate-900 hover:bg-slate-50 hover:no-underline" style={{ color: '#111111', fontFamily: 'var(--font-sans)' }}>
-            {item.label}
+        {INDUSTRIES.map((industry) => (
+          <Link key={industry.slug} href={`/who-we-serve/${industry.slug}`} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-slate-900 hover:bg-slate-50 hover:no-underline" style={{ color: '#111111', fontFamily: 'var(--font-sans)' }}>
+            {industry.name}
           </Link>
         ))}
       </div>

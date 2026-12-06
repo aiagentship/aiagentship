@@ -5,7 +5,7 @@ import { ContentShell } from '@/components/content-shell'
 import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { CompanyHarnessDeployment } from '@/components/company-harness-deployment'
 import { INDUSTRIES, getIndustry, harnessNameFor, deploymentPricingFor } from '@/lib/industries'
-import { BRAND, CTAS } from '@/lib/offer'
+import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -136,8 +136,9 @@ export default async function WhoWeServePage({ params }: Props) {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/document-audit" className="glass-button glass-button--primary">60s document workflow audit</Link>
-            <Link href={CTAS.booking.url} className="glass-button">Book 15-minute scoping call</Link>
+            <Link href="/audits/company-brain" className="glass-button glass-button--primary">60s Company Brain Audit</Link>
+            <Link href="/audits/company-harness" className="glass-button">60s Company Harness Audit</Link>
+            <Link href="/audits/document-workflow" className="glass-button">60s Document Workflow Audit</Link>
           </div>
         </div>
       </section>
@@ -164,13 +165,13 @@ export default async function WhoWeServePage({ params }: Props) {
 
       <section className="!pt-6">
         <div className="glass-panel glass-strong p-8 text-center md:p-12">
-          <h2 className="mx-auto max-w-2xl">Want this pipeline running on your real files?</h2>
+          <h2 className="mx-auto max-w-2xl">Want this workflow running on your real files?</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
-            Send us 1 sample batch and get a verified deliverable in 14 days. Or book 15-minute scoping call to scope the full build.
+            Start with one high-value workflow. We map your Company Brain, scope the document pipeline, and show you exactly what runs first. No rip-and-replace.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/document-audit" className="glass-button glass-button--primary">60s document workflow audit</Link>
-            <Link href={CTAS.booking.url} className="glass-button">Book 15-minute scoping call</Link>
+            <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your Company Brain (60s) →</Link>
+            <Link href="/audits/document-workflow" className="glass-button">Audit Your Document Workflow (60s)</Link>
           </div>
         </div>
       </section>
