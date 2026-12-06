@@ -1,0 +1,198 @@
+import type { AgentUseCase } from './types'
+
+const UC = (r: Omit<AgentUseCase, 'brainSources'> & { brain: string[] }): AgentUseCase => {
+  const { brain, ...rest } = r
+  return { ...rest, brainSources: brain }
+}
+
+export const AGENT_USE_CASES_4: AgentUseCase[] = [
+  // Operations
+  UC({
+    slug: 'operations-sop-extractor', title: 'SOP Extractor', department: 'Operations',
+    industries: ['Consulting & Agencies', 'Manufacturing', 'B2B Revenue'],
+    summary: 'Turns calls and threads into a versioned SOP with owners and exceptions.',
+    job: 'Reads source material, extracts steps, roles, inputs, exceptions, approvals, and links the original evidence.',
+    brain: ['Call transcripts', 'Slack threads', 'Existing SOPs', 'Policy'], skill: 'sop-extractor', tools: ['Fireflies', 'Notion', 'Slack'],
+    output: 'Structured SOP markdown, source links, owner, and review date.',
+    approval: 'Process owner approves before publishing.', metric: 'SOP adoption, exceptions, time to update.',
+  }),
+  UC({
+    slug: 'operations-vendor-scorecard', title: 'Vendor Scorecard Analyst', department: 'Operations',
+    industries: ['Manufacturing', 'Technology', 'Consulting & Agencies'],
+    summary: 'Scores vendors on SLA, cost, risk, and responsiveness with evidence.',
+    job: 'Gathers tickets, invoices, contract terms, and incidents; computes metrics; drafts renewal questions.',
+    brain: ['Vendor contracts', 'SLA reports', 'Invoices', 'Incident log'], skill: 'vendor-scorecard', tools: ['Google Sheets', 'Slack', 'ERP'],
+    output: 'Vendor scorecard, risk flags, and renewal questions.',
+    approval: 'Ops lead validates before renewal decisions.', metric: 'SLA breaches, cost variance, renewal outcomes.',
+  }),
+  UC({
+    slug: 'operations-capacity-planner', title: 'Capacity Planner', department: 'Operations',
+    industries: ['Consulting & Agencies', 'B2B Revenue', 'Manufacturing'],
+    summary: 'Matches demand to team capacity and names the real bottleneck.',
+    job: 'Estimates demand, maps skills and availability, identifies constraints, and simulates reallocation.',
+    brain: ['Project pipeline', 'Team skills', 'Utilization data', 'Delivery model'], skill: 'capacity-planning', tools: ['Google Sheets', 'Notion', 'Slack'],
+    output: 'Capacity model, bottleneck list, and staffing options.',
+    approval: 'Delivery lead approves staffing changes.', metric: 'Utilization, overtime, project delays, burnout signals.',
+  }),
+  UC({
+    slug: 'operations-process-bottleneck', title: 'Process Bottleneck Miner', department: 'Operations',
+    industries: ['Financial Services', 'Manufacturing', 'B2B Revenue'],
+    summary: 'Finds cycle-time and handoff problems from logs instead of anecdotes.',
+    job: 'Reconstructs process from timestamps, computes wait states, segments by case type, and prioritizes fixes.',
+    brain: ['Process logs', 'SOPs', 'Team notes', 'Metrics'], skill: 'process-mining', tools: ['Google Sheets', 'Analytics', 'Slack'],
+    output: 'Bottleneck map, cycle-time drivers, and ranked opportunities.',
+    approval: 'Process owner approves before changes.', metric: 'Cycle time, touch time, rework, cost per case.',
+  }),
+
+  // Data Analytics
+  UC({
+    slug: 'data-metric-lineage', title: 'Metric Lineage Mapper', department: 'Data Analytics',
+    industries: ['Technology', 'Financial Services', 'PE / VC'],
+    summary: 'Documents each metric’s definition, formula, owner, source, and freshness.',
+    job: 'Traces dashboards to tables and code, detects conflicting definitions, and writes an owner map.',
+    brain: ['BI dashboards', 'SQL models', 'KPI glossary', 'Data catalog'], skill: 'metric-lineage', tools: ['GitHub', 'Analytics', 'Notion'],
+    output: 'Lineage map, definition conflicts, and ownership table.',
+    approval: 'Analytics lead approves canonical definitions.', metric: 'Conflicting metrics, freshness, trust score.',
+  }),
+  UC({
+    slug: 'data-anomaly-explainer', title: 'Anomaly Explainer', department: 'Data Analytics',
+    industries: ['B2B Revenue', 'Financial Services', 'Technology'],
+    summary: 'Investigates a metric jump and separates real change from tracking or seasonality.',
+    job: 'Checks instrumentation, segments the change, correlates events, and writes likely causes with confidence.',
+    brain: ['Metric definitions', 'Release log', 'Business events', 'Prior anomalies'], skill: 'anomaly-explainer', tools: ['Analytics', 'GitHub', 'Slack'],
+    output: 'Anomaly brief with segments, likely cause, confidence, and check steps.',
+    approval: 'Analyst confirms before business action.', metric: 'Time to explanation, false alarms, actions taken.',
+  }),
+  UC({
+    slug: 'data-dashboard-spec', title: 'Dashboard Spec Writer', department: 'Data Analytics',
+    industries: ['PE / VC', 'Consulting & Agencies', 'Technology'],
+    summary: 'Specs a dashboard around decisions and questions, not chart variety.',
+    job: 'Defines audience, decisions, questions, metric definitions, chart types, states, and refresh expectations.',
+    brain: ['KPI glossary', 'Decision log', 'Existing dashboards'], skill: 'dashboard-spec', tools: ['Notion', 'Analytics', 'Slack'],
+    output: 'Dashboard spec with questions, metrics, wireframe, and acceptance checks.',
+    approval: 'Stakeholder approves before build.', metric: 'Dashboard usage, question coverage, rework.',
+  }),
+  UC({
+    slug: 'data-query-reviewer', title: 'SQL Review Agent', department: 'Data Analytics',
+    industries: ['Technology', 'Financial Services', 'B2B Revenue'],
+    summary: 'Reviews SQL for correctness, semantics, joins, and cost.',
+    job: 'Checks grain, fan-out, null handling, filters, and performance; explains each finding with line references.',
+    brain: ['Data catalog', 'Style guide', 'Metric definitions'], skill: 'sql-review', tools: ['GitHub', 'Analytics'],
+    output: 'Line-referenced review with correctness and performance issues.',
+    approval: 'Engineer accepts changes before merge.', metric: 'Defects caught, query cost, review time.',
+  }),
+
+  // Knowledge
+  UC({
+    slug: 'knowledge-brain-curator', title: 'Company Brain Curator', department: 'Knowledge',
+    industries: ['Consulting & Agencies', 'Legal & Compliance', 'Technology'],
+    summary: 'Keeps the Company Brain current, deduplicated, owned, and permissioned.',
+    job: 'Detects stale or duplicate pages, proposes merges, checks links and owners, and flags sensitive content.',
+    brain: ['Company Brain index', 'Permission policy', 'Source systems', 'Usage logs'], skill: 'brain-curator', tools: ['MCP', 'Notion', 'Slack'],
+    output: 'Curation queue with duplicates, stale pages, and permission issues.',
+    approval: 'Knowledge owner approves merges or deletions.', metric: 'Freshness, duplicate rate, retrieval quality.',
+  }),
+  UC({
+    slug: 'knowledge-meeting-to-sop', title: 'Meeting to Decision & SOP', department: 'Knowledge',
+    industries: ['Consulting & Agencies', 'B2B Revenue', 'Technology'],
+    summary: 'Converts a meeting into decisions, actions, and SOP updates.',
+    job: 'Extracts decisions with evidence, assigns owners and dates, and proposes the exact SOP sections to update.',
+    brain: ['Meeting transcripts', 'SOP vault', 'Decision log'], skill: 'meeting-to-sop', tools: ['Fireflies', 'Notion', 'Slack'],
+    output: 'Decision record, action list, and SOP diff.',
+    approval: 'Owner approves SOP changes.', metric: 'Action completion, SOP freshness, repeat questions.',
+  }),
+  UC({
+    slug: 'knowledge-glossary-steward', title: 'Glossary Steward', department: 'Knowledge',
+    industries: ['Financial Services', 'Consulting & Agencies', 'Healthcare'],
+    summary: 'Maintains one definition per term across departments and documents.',
+    job: 'Collects candidate terms, identifies conflicting definitions, proposes canonical entries, and links usage.',
+    brain: ['Glossary', 'Documents', 'Department terms'], skill: 'glossary-steward', tools: ['Notion', 'Slack', 'MCP'],
+    output: 'Canonical glossary entries and conflict list.',
+    approval: 'Domain owner approves each definition.', metric: 'Conflicting terms, glossary coverage, lookup usage.',
+  }),
+  UC({
+    slug: 'knowledge-brain-qa', title: 'Brain Q&A Agent', department: 'Knowledge',
+    industries: ['Consulting & Agencies', 'Legal & Compliance', 'PE / VC'],
+    summary: 'Answers company questions from the Brain with citations and a gap list.',
+    job: 'Retrieves permissioned sources, answers only from evidence, cites paths, and says when the Brain lacks an answer.',
+    brain: ['Company Brain', 'Permission rules', 'Source index'], skill: 'brain-qa', tools: ['MCP', 'Slack', 'Telegram'],
+    output: 'Cited answer with source paths and explicit gaps.',
+    approval: 'No approval for read-only answers; sensitive topics escalate.', metric: 'Grounded rate, citation accuracy, gap reporting.',
+  }),
+
+  // Legal
+  UC({
+    slug: 'legal-contract-redline', title: 'Contract Redline Reviewer', department: 'Legal',
+    industries: ['Legal & Compliance', 'PE / VC', 'Technology'],
+    summary: 'Checks contracts against the firm playbook and proposes approved fallbacks.',
+    job: 'Extracts clauses, compares to preferred and fallback positions, flags deviations, and drafts redlines with citations.',
+    brain: ['Clause playbook', 'Approved fallbacks', 'Prior contracts', 'Policy'], skill: 'contract-redline', tools: ['Google Drive', 'Notion', 'Slack'],
+    output: 'Clause matrix, redline suggestions, and exception memo.',
+    approval: 'Qualified attorney approves all external redlines.', metric: 'Review time, clause deviations caught, legal risk.',
+  }),
+  UC({
+    slug: 'legal-nda-triage', title: 'NDA Triage Agent', department: 'Legal',
+    industries: ['Legal & Compliance', 'Technology', 'B2B Revenue'],
+    summary: 'Separates standard NDAs from nonstandard terms that need counsel.',
+    job: 'Compares to standard form, flags definition, term, residuals, governing law, and carve-outs, then routes.',
+    brain: ['NDA standard', 'Fallback rules', 'Prior exceptions'], skill: 'nda-triage', tools: ['Google Drive', 'Slack'],
+    output: 'Standard or escalate decision with clause evidence.',
+    approval: 'Counsel handles escalated terms.', metric: 'Turnaround, escalation precision, business delay.',
+  }),
+  UC({
+    slug: 'legal-obligation-tracker', title: 'Obligation Tracker', department: 'Legal',
+    industries: ['Legal & Compliance', 'Financial Services', 'PE / VC'],
+    summary: 'Extracts contractual obligations, dates, owners, and notice requirements.',
+    job: 'Reads agreements, lists obligations and deadlines, links source clauses, and creates reminders.',
+    brain: ['Contracts', 'Obligation policy', 'Calendar'], skill: 'obligation-tracker', tools: ['Google Drive', 'Notion', 'Slack'],
+    output: 'Obligation register with clause citations and due dates.',
+    approval: 'Legal owner confirms each obligation.', metric: 'Missed deadlines, coverage, notice compliance.',
+  }),
+  UC({
+    slug: 'legal-policy-drafter', title: 'Policy Drafter', department: 'Legal',
+    industries: ['Legal & Compliance', 'Healthcare', 'Financial Services'],
+    summary: 'Drafts internal policy with scope, roles, exceptions, and enforcement.',
+    job: 'Researches requirements, writes policy, defines owner, maps controls, and lists exceptions and review cadence.',
+    brain: ['Regulatory requirements', 'Existing policies', 'Incident history', 'Approval rules'], skill: 'policy-drafter', tools: ['Notion', 'Google Drive', 'Slack'],
+    output: 'Policy draft with scope, controls, exceptions, and review date.',
+    approval: 'Legal and executive owner approve.', metric: 'Policy coverage, exceptions, audit findings.',
+  }),
+
+  // PR & Communications
+  UC({
+    slug: 'pr-press-release', title: 'Press Release Drafter', department: 'PR & Communications',
+    industries: ['Technology', 'Consulting & Agencies', 'PE / VC'],
+    summary: 'Drafts an announcement from verified facts with no invented quotes.',
+    job: 'Checks facts, writes the lead, attributes quotes provided by people, adds boilerplate, and flags approvals.',
+    brain: ['Announcement facts', 'Boilerplate', 'Brand voice', 'Approved quotes'], skill: 'press-release', tools: ['Google Drive', 'Slack'],
+    output: 'Press release draft with fact checklist and approval flags.',
+    approval: 'Comms lead and executive approve.', metric: 'Fact accuracy, approval cycle time, pickup.',
+  }),
+  UC({
+    slug: 'pr-crisis-statement', title: 'Crisis Holding Statement Writer', department: 'PR & Communications',
+    industries: ['Technology', 'Financial Services', 'Healthcare'],
+    summary: 'Writes a careful holding statement from confirmed facts only.',
+    job: 'Separates confirmed from unknown, acknowledges impact, gives next update time, and lists approvers and legal constraints.',
+    brain: ['Incident facts', 'Comms policy', 'Legal constraints', 'Prior statements'], skill: 'crisis-statement', tools: ['Slack', 'Google Drive'],
+    output: 'Holding statement variants with unknowns and approval path.',
+    approval: 'Legal, comms, and incident owner approve before release.', metric: 'Time to statement, factual corrections, stakeholder feedback.',
+  }),
+  UC({
+    slug: 'pr-media-monitor', title: 'Media Monitor', department: 'PR & Communications',
+    industries: ['Technology', 'PE / VC', 'B2B Revenue'],
+    summary: 'Summarizes coverage themes with caution about sentiment accuracy.',
+    job: 'Collects mentions, groups themes, links sources, separates reported facts from opinion, and flags risks.',
+    brain: ['Media list', 'Positioning', 'Prior coverage'], skill: 'media-monitor', tools: ['Web', 'Notion', 'Slack'],
+    output: 'Coverage brief with themes, links, and response priorities.',
+    approval: 'Comms lead decides any response.', metric: 'Coverage quality, response time, message accuracy.',
+  }),
+  UC({
+    slug: 'pr-speaking-brief', title: 'Speaking Brief Builder', department: 'PR & Communications',
+    industries: ['Consulting & Agencies', 'Technology', 'PE / VC'],
+    summary: 'Builds a talk track, proof points, and Q&A for an executive appearance.',
+    job: 'Researches the audience and event, drafts a narrative, selects evidence, and prepares likely questions with approved answers.',
+    brain: ['Positioning', 'Proof points', 'Prior talks', 'Q&A bank'], skill: 'speaking-brief', tools: ['Notion', 'Slack', 'Google Drive'],
+    output: 'Talk track, proof points, Q&A, and stage logistics.',
+    approval: 'Executive approves final messaging.', metric: 'Talk coherence, follow-up quality, Q&A readiness.',
+  }),
+]

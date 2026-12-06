@@ -1,0 +1,198 @@
+import type { AgentUseCase } from './types'
+
+const UC = (r: Omit<AgentUseCase, 'brainSources'> & { brain: string[] }): AgentUseCase => {
+  const { brain, ...rest } = r
+  return { ...rest, brainSources: brain }
+}
+
+export const AGENT_USE_CASES_1: AgentUseCase[] = [
+  // Leadership
+  UC({
+    slug: 'leadership-okr-synthesis', title: 'Quarterly OKR Synthesis Agent', department: 'Leadership',
+    industries: ['Consulting & Agencies', 'Technology', 'PE / VC'],
+    summary: 'Turns scattered department updates into a scored OKR draft with evidence, risks, and owners.',
+    job: 'Reads goal trackers, Slack updates, and board metrics; reconciles progress; flags off-track key results; drafts owners and next actions.',
+    brain: ['Goal tracker', 'Slack updates', 'Board metrics', 'Prior quarterly reviews'], skill: 'okr-synthesis', tools: ['Slack', 'Google Drive', 'Notion'],
+    output: 'Scored OKR draft, confidence per KR, risk list, and owner assignments.',
+    approval: 'Human approves before publishing or changing targets.', metric: 'KR completion, forecast accuracy, rework, time to final OKR.',
+  }),
+  UC({
+    slug: 'leadership-board-narrative', title: 'Board Deck Narrative Builder', department: 'Leadership',
+    industries: ['PE / VC', 'Technology', 'Financial Services'],
+    summary: 'Assembles a board narrative from verified KPIs instead of hand-typed slides.',
+    job: 'Pulls verified metrics, reconciles definitions, writes the narrative, flags anomalies, and attaches sources for every number.',
+    brain: ['KPI definitions', 'Finance reports', 'Board packs', 'Prior board minutes'], skill: 'board-narrative', tools: ['Google Drive', 'Slack', 'ERP'],
+    output: 'Board narrative, KPI table with sources, anomaly notes, and open questions.',
+    approval: 'CEO or CFO approves every figure before the board sees it.', metric: 'Numeric accuracy, prep hours saved, director questions resolved.',
+  }),
+  UC({
+    slug: 'leadership-decision-log', title: 'Decision Log & Assumption Keeper', department: 'Leadership',
+    industries: ['Consulting & Agencies', 'Technology', 'Healthcare'],
+    summary: 'Records decisions, assumptions, dissent, and revisit dates so the company stops relitigating.',
+    job: 'Extracts decisions from meetings and threads, links evidence, records owners, and schedules review when assumptions change.',
+    brain: ['Meeting notes', 'Slack threads', 'Strategy docs', 'Prior decisions'], skill: 'decision-log', tools: ['Slack', 'Notion', 'Google Drive'],
+    output: 'Decision record with context, options, consequences, dissent, and revisit trigger.',
+    approval: 'Owner confirms the record; nothing is deleted without approval.', metric: 'Decision reuse, revisit accuracy, duplicate-debate reduction.',
+  }),
+  UC({
+    slug: 'leadership-operating-cadence', title: 'Operating Cadence Designer', department: 'Leadership',
+    industries: ['Consulting & Agencies', 'B2B Revenue', 'Technology'],
+    summary: 'Designs the meeting and reporting cadence that keeps a growing firm aligned.',
+    job: 'Maps decisions to forums, defines inputs and outputs, removes redundant meetings, and assigns owners and artifacts.',
+    brain: ['Calendar patterns', 'Team charters', 'Prior meeting notes'], skill: 'operating-cadence', tools: ['Google Calendar', 'Notion', 'Slack'],
+    output: 'Cadence map, meeting charters, artifact templates, and a pruning list.',
+    approval: 'Leadership approves before calendars change.', metric: 'Meeting hours, decision latency, artifact completeness.',
+  }),
+
+  // Executive
+  UC({
+    slug: 'executive-weekly-brief', title: 'Executive Weekly Brief', department: 'Executive',
+    industries: ['PE / VC', 'Consulting & Agencies', 'B2B Revenue'],
+    summary: 'A two-page cross-department brief from verified numbers, not vibes.',
+    job: 'Gathers KPIs, flags variance, explains likely causes, lists decisions needed, and cites every source.',
+    brain: ['KPI definitions', 'CRM', 'Finance reports', 'Operations metrics'], skill: 'executive-brief', tools: ['Slack', 'Google Drive', 'CRM'],
+    output: 'Two-page brief with KPI table, anomalies, decisions, and sources.',
+    approval: 'Executive approves before distribution.', metric: 'Forecast accuracy, decision latency, reader time saved.',
+  }),
+  UC({
+    slug: 'executive-scenario-modeler', title: 'Scenario & Trade-off Modeler', department: 'Executive',
+    industries: ['PE / VC', 'Financial Services', 'Consulting & Agencies'],
+    summary: 'Models strategic options with explicit assumptions and sensitivity.',
+    job: 'Structures options, estimates ranges, identifies assumptions, tests sensitivity, and recommends the most durable choice.',
+    brain: ['Financial model', 'Strategy docs', 'Prior decisions', 'Market data'], skill: 'scenario-modeling', tools: ['Google Sheets', 'Notion', 'Slack'],
+    output: 'Option comparison, assumptions, sensitivity, risks, and recommendation.',
+    approval: 'Human validates assumptions before capital decisions.', metric: 'Assumption quality, calibration, decision reversal rate.',
+  }),
+  UC({
+    slug: 'executive-investor-update', title: 'Investor Update Drafter', department: 'Executive',
+    industries: ['PE / VC', 'Technology', 'Financial Services'],
+    summary: 'Drafts the monthly investor update from verified metrics and real asks.',
+    job: 'Reconciles metrics, writes highlights and lowlights honestly, lists asks, and attaches source notes.',
+    brain: ['Finance metrics', 'Pipeline data', 'Board updates', 'Fundraising docs'], skill: 'investor-update', tools: ['Google Drive', 'Slack'],
+    output: 'Investor update draft with verified metrics and explicit asks.',
+    approval: 'Founder approves before sending.', metric: 'Metric accuracy, investor response rate, follow-up quality.',
+  }),
+  UC({
+    slug: 'executive-risk-register', title: 'Executive Risk Register Steward', department: 'Executive',
+    industries: ['Legal & Compliance', 'Financial Services', 'Healthcare'],
+    summary: 'Consolidates risks across departments into one owned, current register.',
+    job: 'Collects risks, scores likelihood and impact, links evidence, tracks mitigations, and flags stale entries.',
+    brain: ['Department risk logs', 'Incident reports', 'Audit findings', 'Policies'], skill: 'risk-register', tools: ['Notion', 'Slack', 'Google Drive'],
+    output: 'Risk register with owners, score, mitigation, evidence, and review date.',
+    approval: 'Risk owner confirms severity and closure.', metric: 'Stale risks, mitigation completion, incident recurrence.',
+  }),
+
+  // Research
+  UC({
+    slug: 'research-market-landscape', title: 'Market Landscape Researcher', department: 'Research',
+    industries: ['PE / VC', 'Consulting & Agencies', 'Technology'],
+    summary: 'Maps a market into segments, competitors, pricing, and credible sources.',
+    job: 'Collects public evidence, separates claims from facts, builds a comparison table, and notes gaps in available data.',
+    brain: ['Prior research', 'ICP notes', 'Competitor tracker', 'Source policy'], skill: 'market-landscape', tools: ['Web', 'Notion', 'Google Drive'],
+    output: 'Landscape map, source list, evidence table, and open questions.',
+    approval: 'Researcher reviews source quality before use.', metric: 'Source quality, claim coverage, citation precision.',
+  }),
+  UC({
+    slug: 'research-icp-interviews', title: 'ICP Interview Synthesizer', department: 'Research',
+    industries: ['B2B Revenue', 'Consulting & Agencies', 'Technology'],
+    summary: 'Extracts jobs, pains, triggers, and verbatim quotes from customer interviews.',
+    job: 'Reads transcripts, codes themes, counts evidence, distinguishes patterns from anecdotes, and links quotes to sources.',
+    brain: ['Interview transcripts', 'ICP definitions', 'Win/loss notes'], skill: 'icp-interviews', tools: ['Fireflies', 'Notion', 'Slack'],
+    output: 'Theme summary with counts, quotes, segments, and implications.',
+    approval: 'Researcher confirms themes before they reach positioning.', metric: 'Theme precision, quote traceability, sample coverage.',
+  }),
+  UC({
+    slug: 'research-source-verifier', title: 'Source Verification Researcher', department: 'Research',
+    industries: ['Legal & Compliance', 'Consulting & Agencies', 'Financial Services'],
+    summary: 'Checks each claim against a primary source and marks what cannot be verified.',
+    job: 'Locates primary sources, compares claim to evidence, flags paraphrase drift, and records retrieval date.',
+    brain: ['Claim list', 'Source policy', 'Prior citations'], skill: 'source-verification', tools: ['Web', 'Google Drive', 'Notion'],
+    output: 'Claim-by-claim verification table with status and source links.',
+    approval: 'Editor reviews unverifiable claims before publication.', metric: 'Verified rate, false-positive rate, broken links.',
+  }),
+  UC({
+    slug: 'research-competitive-teardown', title: 'Competitive Teardown Analyst', department: 'Research',
+    industries: ['Technology', 'B2B Revenue', 'PE / VC'],
+    summary: 'Builds an evidence-based view of a competitor’s product, pricing, and positioning.',
+    job: 'Reads public pages, pricing, docs, changelogs, and filings; separates observed facts from inference; updates the tracker.',
+    brain: ['Competitor tracker', 'Positioning docs', 'Win/loss notes'], skill: 'competitive-teardown', tools: ['Web', 'Notion', 'Slack'],
+    output: 'Teardown brief, pricing table, feature matrix, and implications.',
+    approval: 'Owner reviews before sales uses the claims.', metric: 'Evidence freshness, claim accuracy, sales usage.',
+  }),
+
+  // Design
+  UC({
+    slug: 'design-system-auditor', title: 'Design System Auditor', department: 'Design',
+    industries: ['Technology', 'Consulting & Agencies', 'B2B Revenue'],
+    summary: 'Finds inconsistent tokens, components, spacing, and states across the product.',
+    job: 'Scans components and styles, groups near-duplicates, checks contrast and state coverage, and proposes a migration order.',
+    brain: ['Design tokens', 'Component inventory', 'Brand guidelines'], skill: 'design-system-audit', tools: ['Figma', 'GitHub', 'Slack'],
+    output: 'Inconsistency report, duplicate inventory, and prioritized cleanup plan.',
+    approval: 'Design lead approves token changes.', metric: 'Duplicate count, adoption, visual regressions.',
+  }),
+  UC({
+    slug: 'design-ux-heuristic-review', title: 'UX Heuristic Reviewer', department: 'Design',
+    industries: ['Technology', 'B2B Revenue', 'Healthcare'],
+    summary: 'Reviews a flow against usability heuristics and accessibility basics.',
+    job: 'Walks each screen and state, checks labels, errors, empty states, focus, and recovery, and severity-ranks findings.',
+    brain: ['Design principles', 'User research', 'Component library'], skill: 'ux-heuristic-review', tools: ['Figma', 'Browser', 'Notion'],
+    output: 'Severity-ranked findings with screen references and fixes.',
+    approval: 'Design owner triages before backlog entry.', metric: 'Issues resolved, task success, support contacts.',
+  }),
+  UC({
+    slug: 'design-brief-to-wireframe', title: 'Brief to Wireframe Spec', department: 'Design',
+    industries: ['Consulting & Agencies', 'Technology', 'B2B Revenue'],
+    summary: 'Turns a product brief into a wireframe spec with states and content rules.',
+    job: 'Extracts the job to be done, drafts hierarchy, lists states and edge cases, and writes placeholder content rules.',
+    brain: ['Product briefs', 'Design system', 'Prior flows'], skill: 'wireframe-spec', tools: ['Figma', 'Notion'],
+    output: 'Wireframe spec, state list, content rules, and open questions.',
+    approval: 'Product and design approve before high-fidelity work.', metric: 'Rework, state coverage, handoff clarity.',
+  }),
+  UC({
+    slug: 'design-accessibility-checker', title: 'Accessibility Checker', department: 'Design',
+    industries: ['Healthcare', 'Government', 'Technology'],
+    summary: 'Checks contrast, labels, keyboard paths, alt text, and semantic structure.',
+    job: 'Runs automated checks, inspects markup and states, separates real failures from false positives, and writes fixes.',
+    brain: ['Accessibility standard', 'Component library', 'Page inventory'], skill: 'accessibility-check', tools: ['Browser', 'GitHub', 'Figma'],
+    output: 'Issue list with WCAG reference, evidence, severity, and fix.',
+    approval: 'Engineer and design owner confirm remediation.', metric: 'Open violations, keyboard coverage, regression count.',
+  }),
+
+  // Strategy
+  UC({
+    slug: 'strategy-portfolio-review', title: 'Portfolio Review Analyst', department: 'Strategy',
+    industries: ['PE / VC', 'Consulting & Agencies', 'B2B Revenue'],
+    summary: 'Ranks offers and bets by margin, strategic fit, evidence, and risk.',
+    job: 'Builds a consistent scorecard, separates evidence from opinion, models trade-offs, and recommends a sequence.',
+    brain: ['Offer catalog', 'Financials', 'Customer evidence', 'Prior strategy memos'], skill: 'portfolio-review', tools: ['Google Sheets', 'Notion', 'Slack'],
+    output: 'Ranked portfolio, scorecard, risks, and recommendation.',
+    approval: 'Leadership approves any reallocation.', metric: 'Decision quality, calibration, realized outcomes.',
+  }),
+  UC({
+    slug: 'strategy-pricing-packaging', title: 'Pricing & Packaging Strategist', department: 'Strategy',
+    industries: ['B2B Revenue', 'Technology', 'Consulting & Agencies'],
+    summary: 'Proposes packaging and price metrics grounded in value and delivery cost.',
+    job: 'Segments buyers, identifies value metrics, models margins, tests willingness-to-pay assumptions, and drafts guardrails.',
+    brain: ['Rate card', 'Win/loss data', 'Delivery costs', 'Pricing guardrails'], skill: 'pricing-packaging', tools: ['Google Sheets', 'CRM', 'Slack'],
+    output: 'Packaging options, margin model, guardrails, and rollout plan.',
+    approval: 'Partners approve price changes before quoting.', metric: 'Margin, win rate, discount leakage, cycle time.',
+  }),
+  UC({
+    slug: 'strategy-build-buy-partner', title: 'Build / Buy / Partner Evaluator', department: 'Strategy',
+    industries: ['PE / VC', 'Technology', 'Financial Services'],
+    summary: 'Compares build, buy, and partner options on the same criteria.',
+    job: 'Defines criteria and weights, gathers evidence, estimates total cost and risk, and states what would change the answer.',
+    brain: ['Strategy docs', 'Vendor research', 'Financial model', 'Prior decisions'], skill: 'build-buy-partner', tools: ['Notion', 'Google Sheets', 'Web'],
+    output: 'Decision matrix, assumptions, risks, and recommendation.',
+    approval: 'Investment committee approves any commitment.', metric: 'Assumption accuracy, integration cost, time to value.',
+  }),
+  UC({
+    slug: 'strategy-positioning-narrative', title: 'Positioning Narrative Writer', department: 'Strategy',
+    industries: ['B2B Revenue', 'Consulting & Agencies', 'Technology'],
+    summary: 'Sharpens the company narrative from customer evidence instead of adjectives.',
+    job: 'Synthesizes ICP, alternatives, differentiators, proof, and objections into a clear narrative with claims we can support.',
+    brain: ['ICP research', 'Win/loss notes', 'Product facts', 'Brand voice'], skill: 'positioning-narrative', tools: ['Notion', 'Slack', 'Google Drive'],
+    output: 'Positioning statement, message hierarchy, proof points, and objections.',
+    approval: 'Founder approves claims before external use.', metric: 'Message clarity, sales adoption, claim substantiation.',
+  }),
+]

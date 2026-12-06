@@ -254,6 +254,8 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Nothing external sends without approval.
 - **24 target industries:** ${absoluteUrl('/who-we-serve')}
 - **Workflows library:** ${absoluteUrl('/workflows')}
+- **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
+- **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
 
 ## Production workflows
 

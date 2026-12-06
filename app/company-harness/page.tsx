@@ -69,6 +69,10 @@ export default function CompanyHarnessPage() {
           <p className="mt-4 max-w-3xl text-muted-foreground">
             AI Departments, not AI Employees. One shared harness can run multiple role-specific analysts with different job descriptions, evidence standards, tool permissions, numeric checks, approval thresholds, and cost targets. Owned infrastructure, no lock-in.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/ai-departments" className="glass-button">Explore all 25 AI Departments →</Link>
+            <Link href="/agent-factory" className="glass-button">Browse 100 Agent Factory Use Cases →</Link>
+          </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {analysts.map((a) => (
               <article key={a.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-slate-900">

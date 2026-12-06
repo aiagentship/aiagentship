@@ -11,7 +11,7 @@ export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Co
 export default function PricingPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Company Brain · Company Harness · Agentic Document Processing</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Three clean offers. Company Brain anchored at $2,500 + $500/mo. Company Harness & Agent Factory scoped separately. Agentic Document Processing / ADP scoped separately. No bundled SaaS tier.</p></header>
+      <header className="page-hero !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Company Brain · Company Harness · Agentic Document Processing</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Every engagement is a custom deployment into your infrastructure, not a self-serve subscription. The foundation for a service-as-software model or an AI-Native service company. Company Brain at $2,500 + optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately.</p></header>
       <CompanyHarnessPricing />
       <CompanyHarnessFaq />
       <FinalCta />

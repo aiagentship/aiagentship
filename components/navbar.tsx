@@ -9,6 +9,7 @@ import { NAV_LINKS, CTAS } from '@/lib/offer'
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const goTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1024px)')
@@ -45,7 +46,7 @@ export function Navbar() {
                     <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded="false">{link.label} ▾</button>
                     <div className="invisible absolute left-0 top-full z-50 min-w-72 max-w-[min(32rem,calc(100vw-32px))] rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-[visibility,opacity] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       {children.map((child) => (
-                        <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[13px] text-[#111111] hover:bg-[#F8FAFC]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
+                        <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[13px] text-[#111111] hover:bg-[#F8FAFC]" onClick={() => { goTop(); track('nav_link_click', { label: child.label, url: child.url }) }}>
                           <span className="block font-semibold break-words">{child.label}</span>
                           {'tag' in child && child.tag ? <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">{child.tag}</span> : null}
                           {'description' in child && child.description ? <span className="mt-1 block text-[11px] leading-relaxed text-slate-500 break-words">{child.description}</span> : null}
@@ -56,7 +57,7 @@ export function Navbar() {
                 )
               }
               return (
-                <Link key={link.url} href={link.url} className="nav-link" onClick={() => track('nav_link_click', { label: link.label, url: link.url })}>
+                <Link key={link.url} href={link.url} className="nav-link" onClick={() => { goTop(); track('nav_link_click', { label: link.label, url: link.url }) }}>
                   {link.label}
                 </Link>
               )
@@ -78,14 +79,14 @@ export function Navbar() {
               const children = 'children' in link ? link.children : []
               return (
                 <div key={link.url + link.label}>
-                  <Link href={link.url} className="nav-link block" onClick={() => setMobileOpen(false)}>{link.label}</Link>
+                  <Link href={link.url} className="nav-link block" onClick={() => { goTop(); setMobileOpen(false) }}>{link.label}</Link>
                   {children.map((child) => (
-                    <Link key={child.url} href={child.url} className="nav-link block pl-6" onClick={() => setMobileOpen(false)}>{child.label}</Link>
+                    <Link key={child.url} href={child.url} className="nav-link block pl-6" onClick={() => { goTop(); setMobileOpen(false) }}>{child.label}</Link>
                   ))}
                 </div>
               )
             })}
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary mt-2" onClick={() => { track('cta_click', { location: 'navbar_mobile', label: CTAS.primary.label }); setMobileOpen(false) }}>
+            <Link href={CTAS.primary.url} className="glass-button glass-button--primary mt-2" onClick={() => { goTop(); track('cta_click', { location: 'navbar_mobile', label: CTAS.primary.label }); setMobileOpen(false) }}>
               {CTAS.primary.label}
             </Link>
           </nav>

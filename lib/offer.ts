@@ -45,7 +45,7 @@ export const SERVICE_PRICING = {
 
 export const COMPANY_HARNESS_PRICING = {
   h2: '3 distinct core infrastructure offers',
-  body: 'Company Brain, Company Harness, and Agentic Document Processing are separate pillars. Clients own code, SKILL.md, Markdown, and infrastructure. Direct pass-through API/compute billing. Zero token markup.',
+  body: 'Company Brain, Company Harness, and Agentic Document Processing are separate pillars. Every engagement is a custom deployment into your infrastructure, never a self-serve SaaS subscription, and the foundation for a service-as-software or AI-Native service company. Clients own code, SKILL.md, Markdown, and infrastructure. Direct pass-through API/compute billing. Zero token markup.',
   tiers: [
     {
       name: 'Company Brain Deployment',
@@ -762,6 +762,8 @@ export const NAV_LINKS = [
       { label: 'Company Brain', tag: 'PILLAR 01 · SHARED MEMORY', description: 'The shared institutional knowledge used by every agent in your firm.', url: '/what-we-ship/company-brain' },
       { label: 'Company Harness', tag: 'PILLAR 02 · CORE RUNTIME', description: 'Sandboxed compute, Model Router, MCP tool mesh, and the Agent Factory that mints departmental AI analysts.', url: '/what-we-ship/company-harness' },
       { label: 'Agentic Document Processing', tag: 'PILLAR 03 · DOCUMENT ENGINE', description: 'The visual parsing layer where agents handle messy PDFs and data rooms like humans, so everything works.', url: '/what-we-ship/document-processing' },
+      { label: 'Agent Factory', tag: 'MINT · EVAL · DEPLOY', description: '100 departmental use cases across 25 departments, each with its job, sources, tools, approval gate, and metric.', url: '/agent-factory' },
+      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Every department equipped with an AI Strategy Analyst inside one Company Harness.', url: '/ai-departments' },
     ],
   },
   {
@@ -799,7 +801,7 @@ export const GUARDRAILS = {
 // SERVICES PAGE CONTENT
 export const SERVICES = {
   h2: 'What we build',
-  body: 'Service-as-software building, done for you, plus a self-serve kit for teams who want to run it themselves. Distribution, Development, and Delivery infrastructure.',
+  body: 'Three pillars, deployed inside your infrastructure: Company Brain (shared knowledge), Company Harness with the Agent Factory (execution and role minting), and Agentic Document Processing (human-grade document work). Built for service-as-software and AI-Native service companies.',
   items: [
     {
       slug: 'ai-native-org-build',
@@ -836,11 +838,11 @@ export const SERVICES = {
   ],
 } as const
 export const ABOUT = {
-  h2: 'We help service firms deliver at SaaS scale.',
+  h2: 'We build the infrastructure for AI-Native service companies.',
   body:
-    'AI Agentship exists for service firms that sell expertise and want to become service-as-software companies: delivery that scales like a product, not like a payroll. We design the company brain, build the AI agent team, orchestrations, and harnesses that run the service end-to-end, and hand your team a system they own. Service at SaaS scale: audit first, build the Foundation, then expand the workforce from proof. Every site we touch still has to convert humans; every agent we ship still has a human approval gate.',
+    'AI Agentship deploys Company Brain, Company Harness with the Agent Factory, and Agentic Document Processing as custom systems inside your infrastructure. The goal is not another subscription; it is the foundation for a service-as-software model or an AI-Native service company: delivery that scales like a product, not like a payroll. We design the shared knowledge layer, mint the departmental analysts, govern the tools, and hand your team a system they own. Start with one high-value workflow, prove quality and cost per completed task, then expand. Every site we touch still has to convert humans; every agent we ship still has an approval gate.',
   metaDescription:
-    'About AI Agentship: we build AI-Native Service Operations for service firms, the agent team, orchestrations, and harnesses that deliver your service at scale, starting with a free audit.',
+    'About AI Agentship: custom Company Brain, Company Harness and Agent Factory, and Agentic Document Processing deployments inside your infrastructure. The foundation for a service-as-software or AI-Native service company.',
   fddNote: BRAND.fddNote,
   principles: [
     {

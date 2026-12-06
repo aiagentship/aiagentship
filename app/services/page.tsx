@@ -40,11 +40,14 @@ export default function ServicesPage() {
         <h1 className="mt-3">{SERVICES.h2}</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{SERVICES.body}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
-            {CTAS.booking.label}
-          </Link>
-          <Link href={CTAS.primary.url} className="glass-button">
+          <Link href={CTAS.primary.url} className="glass-button glass-button--primary">
             {CTAS.primary.label}
+          </Link>
+          <Link href="/agent-factory" className="glass-button">
+            Agent Factory Use Cases
+          </Link>
+          <Link href="/ai-departments" className="glass-button">
+            AI Departments
           </Link>
         </div>
       </header>

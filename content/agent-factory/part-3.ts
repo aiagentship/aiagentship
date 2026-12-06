@@ -1,0 +1,198 @@
+import type { AgentUseCase } from './types'
+
+const UC = (r: Omit<AgentUseCase, 'brainSources'> & { brain: string[] }): AgentUseCase => {
+  const { brain, ...rest } = r
+  return { ...rest, brainSources: brain }
+}
+
+export const AGENT_USE_CASES_3: AgentUseCase[] = [
+  // Revenue
+  UC({
+    slug: 'revenue-forecast-reconciler', title: 'Forecast Reconciler', department: 'Revenue',
+    industries: ['B2B Revenue', 'PE / VC', 'Financial Services'],
+    summary: 'Reconciles CRM pipeline, finance forecast, and commitments, then explains the gap.',
+    job: 'Matches deal stages to finance categories, flags pulled-in or slipped revenue, and documents assumptions.',
+    brain: ['CRM data', 'Finance model', 'Forecast policy', 'Commitments'], skill: 'forecast-reconciliation', tools: ['CRM', 'Google Sheets', 'Slack'],
+    output: 'Reconciled forecast, variance bridge, and risk list.',
+    approval: 'CRO and CFO approve the forecast submitted upward.', metric: 'Forecast accuracy, unexplained variance, cycle time.',
+  }),
+  UC({
+    slug: 'revenue-renewal-risk', title: 'Renewal Risk Analyst', department: 'Revenue',
+    industries: ['B2B Revenue', 'Technology', 'Financial Services'],
+    summary: 'Scores upcoming renewals from usage, tickets, stakeholders, and payment signals.',
+    job: 'Gathers evidence, assigns risk drivers, drafts a save plan, and flags accounts needing human contact.',
+    brain: ['Account history', 'Usage data', 'Support tickets', 'Renewal terms'], skill: 'renewal-risk', tools: ['CRM', 'Zendesk', 'Slack'],
+    output: 'Risk-ranked renewal list with evidence and save actions.',
+    approval: 'Account owner approves outreach and concessions.', metric: 'Gross retention, save rate, intervention lead time.',
+  }),
+  UC({
+    slug: 'revenue-expansion-signal', title: 'Expansion Signal Finder', department: 'Revenue',
+    industries: ['B2B Revenue', 'Technology', 'Consulting & Agencies'],
+    summary: 'Finds upsell triggers with evidence instead of guessing from vibes.',
+    job: 'Combines usage, requests, new stakeholders, and service history, then drafts a relevant expansion hypothesis.',
+    brain: ['Usage data', 'Service history', 'Tickets', 'Offer catalog'], skill: 'expansion-signal', tools: ['CRM', 'Analytics', 'Slack'],
+    output: 'Ranked expansion opportunities with evidence and talk track.',
+    approval: 'Account owner validates before outreach.', metric: 'Expansion pipeline, conversion, churn impact.',
+  }),
+  UC({
+    slug: 'revenue-commission-qa', title: 'Commission QA Analyst', department: 'Revenue',
+    industries: ['B2B Revenue', 'Financial Services', 'Technology'],
+    summary: 'Checks commission math against plan terms and flags exceptions before payroll.',
+    job: 'Recomputes credits, compares to plan rules, identifies anomalies, and lists questions for revops.',
+    brain: ['Comp plan', 'Closed-won data', 'Payroll export', 'Policy'], skill: 'commission-qa', tools: ['Google Sheets', 'CRM', 'Slack'],
+    output: 'Exception list with calculations, sources, and resolution owner.',
+    approval: 'RevOps and finance approve final payouts.', metric: 'Error rate, dispute volume, payout accuracy.',
+  }),
+
+  // Project Management
+  UC({
+    slug: 'project-weekly-status', title: 'Weekly Status Synthesizer', department: 'Project Management',
+    industries: ['Consulting & Agencies', 'Technology', 'B2B Revenue'],
+    summary: 'Builds a plan-versus-actual status from tasks, threads, and notes.',
+    job: 'Reads updates, reconciles dates, lists blockers and decisions, and flags scope or dependency risk.',
+    brain: ['Project plan', 'SOW', 'Slack threads', 'Meeting notes'], skill: 'weekly-status', tools: ['Slack', 'Jira', 'Notion'],
+    output: 'Status report, blockers, decisions needed, and next week plan.',
+    approval: 'PM approves before client or leadership delivery.', metric: 'Status accuracy, blockers resolved, client escalations.',
+  }),
+  UC({
+    slug: 'project-dependency-mapper', title: 'Dependency Mapper', department: 'Project Management',
+    industries: ['Consulting & Agencies', 'Technology', 'Manufacturing'],
+    summary: 'Maps cross-team dependencies and the critical path before slips compound.',
+    job: 'Reads plans and tickets, links dependencies, identifies owners and dates, and simulates the impact of a delay.',
+    brain: ['Project plans', 'Team charters', 'Ticket links'], skill: 'dependency-mapping', tools: ['Jira', 'Notion', 'Slack'],
+    output: 'Dependency graph, critical path, and risk-ranked delays.',
+    approval: 'Delivery lead confirms dates before re-planning.', metric: 'Slip rate, blocked days, rework.',
+  }),
+  UC({
+    slug: 'project-scope-change', title: 'Scope Change Detector', department: 'Project Management',
+    industries: ['Consulting & Agencies', 'B2B Revenue', 'Technology'],
+    summary: 'Compares new requests to the SOW and flags scope creep in real time.',
+    job: 'Reads client threads and tickets, matches to agreed scope, quantifies effort, and drafts a change-order note.',
+    brain: ['SOW', 'Change log', 'Client threads', 'Rate card'], skill: 'scope-change', tools: ['Slack', 'Notion', 'CRM'],
+    output: 'Scope-change flags, effort estimate, and change-order draft.',
+    approval: 'Account owner approves before client conversation.', metric: 'Unbilled scope, margin, change-order acceptance.',
+  }),
+  UC({
+    slug: 'project-retro-synthesizer', title: 'Retro Synthesizer', department: 'Project Management',
+    industries: ['Consulting & Agencies', 'Technology', 'B2B Revenue'],
+    summary: 'Turns retro notes into themes, owned actions, and measurable follow-ups.',
+    job: 'Clusters feedback, separates symptoms from causes, assigns owners, and checks prior actions for completion.',
+    brain: ['Retro notes', 'Prior actions', 'Project metrics'], skill: 'retro-synthesis', tools: ['Notion', 'Slack'],
+    output: 'Retro summary, theme counts, and owned action list.',
+    approval: 'Team lead approves actions before tracking.', metric: 'Action completion, recurring themes, team adoption.',
+  }),
+
+  // Finance & Capital
+  UC({
+    slug: 'finance-budget-variance', title: 'Budget Variance Analyst', department: 'Finance & Capital',
+    industries: ['PE / VC', 'Financial Services', 'Consulting & Agencies'],
+    summary: 'Explains actual-versus-budget variance instead of listing it.',
+    job: 'Reconciles ledger and budget, decomposes drivers, separates timing from run-rate, and drafts owner questions.',
+    brain: ['Budget', 'General ledger', 'Department notes', 'KPI definitions'], skill: 'budget-variance', tools: ['Google Sheets', 'ERP', 'Slack'],
+    output: 'Variance bridge, explanations, and follow-up questions.',
+    approval: 'Finance lead approves before management reporting.', metric: 'Explanation quality, close time, forecast accuracy.',
+  }),
+  UC({
+    slug: 'finance-cash-runway', title: 'Cash Runway Modeler', department: 'Finance & Capital',
+    industries: ['PE / VC', 'Technology', 'Financial Services'],
+    summary: 'Models runway scenarios from verified cash and commitments.',
+    job: 'Reconciles bank and ledger, lists committed spend, models base and downside cases, and states assumptions.',
+    brain: ['Cash reports', 'Payroll', 'Committed contracts', 'Forecast'], skill: 'cash-runway', tools: ['Google Sheets', 'ERP', 'Slack'],
+    output: 'Runway scenarios, assumptions, triggers, and risk notes.',
+    approval: 'CFO verifies before board or fundraising use.', metric: 'Cash accuracy, assumption calibration, forecast error.',
+  }),
+  UC({
+    slug: 'finance-fundraise-data-room', title: 'Fundraise Data Room Builder', department: 'Finance & Capital',
+    industries: ['PE / VC', 'Technology', 'Financial Services'],
+    summary: 'Organizes and cites the artifacts investors actually request.',
+    job: 'Indexes documents, checks completeness and consistency, flags stale numbers, and drafts a request tracker.',
+    brain: ['Fundraise narrative', 'Financial model', 'Legal docs', 'Prior data rooms'], skill: 'data-room-builder', tools: ['Google Drive', 'Notion', 'Slack'],
+    output: 'Data room index, gap list, request tracker, and source map.',
+    approval: 'Founder and counsel approve disclosure before sharing.', metric: 'Diligence requests resolved, time to close, consistency.',
+  }),
+  UC({
+    slug: 'finance-unit-economics', title: 'Unit Economics Analyst', department: 'Finance & Capital',
+    industries: ['B2B Revenue', 'PE / VC', 'Technology'],
+    summary: 'Computes CAC, LTV, payback, and margin with explicit assumptions.',
+    job: 'Reconciles spend and revenue, defines cohorts, separates gross from net, and tests sensitivity.',
+    brain: ['Revenue data', 'Cost data', 'CRM', 'Finance model'], skill: 'unit-economics', tools: ['Google Sheets', 'CRM', 'ERP'],
+    output: 'Unit-economics table, assumptions, sensitivity, and recommendations.',
+    approval: 'CFO validates before external claims.', metric: 'Assumption accuracy, margin, payback error.',
+  }),
+
+  // Accounting
+  UC({
+    slug: 'accounting-close-checklist', title: 'Close Checklist Orchestrator', department: 'Accounting',
+    industries: ['Accounting & Audit', 'Financial Services', 'PE / VC'],
+    summary: 'Runs the monthly close as an owned checklist with tie-outs and exceptions.',
+    job: 'Assigns tasks, checks evidence, reconciles totals, flags missing items, and tracks status by owner.',
+    brain: ['Close calendar', 'Accounting policy', 'Workpapers', 'Prior exceptions'], skill: 'close-checklist', tools: ['Google Sheets', 'ERP', 'Slack'],
+    output: 'Close dashboard, exceptions, and evidence links.',
+    approval: 'Controller approves the close package.', metric: 'Days to close, exception count, audit adjustments.',
+  }),
+  UC({
+    slug: 'accounting-accrual-review', title: 'Accrual Review Agent', department: 'Accounting',
+    industries: ['Accounting & Audit', 'Financial Services', 'Consulting & Agencies'],
+    summary: 'Checks accrual support and flags entries without evidence.',
+    job: 'Matches accruals to contracts, invoices, and approvals, tests reasonableness, and lists unsupported balances.',
+    brain: ['General ledger', 'Contracts', 'Approval policy', 'Prior accruals'], skill: 'accrual-review', tools: ['ERP', 'Google Drive', 'Slack'],
+    output: 'Accrual exception list with evidence status.',
+    approval: 'Controller approves adjustments.', metric: 'Unsupported accruals, adjustment size, review time.',
+  }),
+  UC({
+    slug: 'accounting-revenue-recognition', title: 'Revenue Recognition Checker', department: 'Accounting',
+    industries: ['Accounting & Audit', 'Technology', 'B2B Revenue'],
+    summary: 'Compares contract terms to revenue policy and flags recognition gaps.',
+    job: 'Reads contracts, identifies performance obligations, checks timing and allocation, and cites clauses.',
+    brain: ['Revenue policy', 'Contract clauses', 'Billing data', 'Audit notes'], skill: 'revenue-recognition', tools: ['ERP', 'Google Drive', 'Slack'],
+    output: 'Contract-by-contract recognition matrix and exceptions.',
+    approval: 'Controller and auditors review exceptions.', metric: 'Recognition errors, restatements, audit findings.',
+  }),
+  UC({
+    slug: 'accounting-audit-pbc', title: 'Audit PBC Pack Builder', department: 'Accounting',
+    industries: ['Accounting & Audit', 'Financial Services', 'PE / VC'],
+    summary: 'Assembles the requested audit evidence with an index and open-item list.',
+    job: 'Maps PBC requests to files, checks completeness and period, names owners, and flags gaps before auditor follow-up.',
+    brain: ['PBC list', 'Workpapers', 'Policies', 'Prior audit notes'], skill: 'audit-pbc', tools: ['Google Drive', 'Google Sheets', 'Slack'],
+    output: 'PBC index, evidence links, and open-item tracker.',
+    approval: 'Controller approves before delivery to auditors.', metric: 'PBC completeness, auditor follow-ups, delay days.',
+  }),
+
+  // HR & Talent
+  UC({
+    slug: 'hr-role-scorecard', title: 'Role Scorecard & JD Writer', department: 'HR & Talent',
+    industries: ['Consulting & Agencies', 'Technology', 'B2B Revenue'],
+    summary: 'Writes the JD from outcomes and competencies, not a wish list.',
+    job: 'Defines mission, outcomes, competencies, interview loop, and what success looks like at 30/90 days.',
+    brain: ['Org chart', 'Role levels', 'Interview process', 'Brand voice'], skill: 'role-scorecard', tools: ['Notion', 'Slack', 'Google Drive'],
+    output: 'Role scorecard, JD, interview loop, and sourcing notes.',
+    approval: 'Hiring manager and people lead approve.', metric: 'Qualified applicants, time to hire, offer acceptance.',
+  }),
+  UC({
+    slug: 'hr-candidate-evidence', title: 'Candidate Evidence Screener', department: 'HR & Talent',
+    industries: ['Consulting & Agencies', 'Technology', 'Financial Services'],
+    summary: 'Summarizes candidate evidence against the scorecard without inventing claims.',
+    job: 'Maps resume and interview evidence to criteria, notes gaps, and avoids protected-class inference.',
+    brain: ['Role scorecard', 'Interview rubric', 'Hiring policy'], skill: 'candidate-evidence', tools: ['ATS', 'Notion', 'Slack'],
+    output: 'Criterion-by-criterion evidence summary and gap list.',
+    approval: 'Human interviewer makes every hire decision.', metric: 'Evidence coverage, interview time, adverse impact review.',
+  }),
+  UC({
+    slug: 'hr-onboarding-plan', title: 'Onboarding Plan Builder', department: 'HR & Talent',
+    industries: ['Consulting & Agencies', 'Technology', 'B2B Revenue'],
+    summary: 'Builds a 30/60/90 onboarding plan with owners, artifacts, and checkpoints.',
+    job: 'Adapts to role, lists meetings and deliverables, assigns owners, and schedules check-ins.',
+    brain: ['Role expectations', 'Team docs', 'Tool access list', 'Onboarding template'], skill: 'onboarding-plan', tools: ['Notion', 'Slack', 'Calendar'],
+    output: 'Onboarding plan, access checklist, and 30/60/90 milestones.',
+    approval: 'Hiring manager approves the plan.', metric: 'Time to first contribution, new-hire clarity, retention.',
+  }),
+  UC({
+    slug: 'hr-performance-evidence', title: 'Performance Evidence Synthesizer', department: 'HR & Talent',
+    industries: ['Consulting & Agencies', 'Technology', 'Financial Services'],
+    summary: 'Gathers concrete feedback examples into a balanced, cited summary.',
+    job: 'Collects peer and manager input, groups themes, keeps examples, separates evidence from opinion, and drafts prompts for the reviewer.',
+    brain: ['Review policy', 'Role scorecard', 'Feedback notes', 'Goals'], skill: 'performance-evidence', tools: ['Notion', 'Slack'],
+    output: 'Evidence summary with themes, examples, and open questions.',
+    approval: 'Manager writes and owns the final review.', metric: 'Evidence quality, calibration, review completion.',
+  }),
+]

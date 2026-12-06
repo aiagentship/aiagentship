@@ -8,6 +8,8 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Company Brain', href: '/what-we-ship/company-brain' },
     { label: 'Company Harness', href: '/what-we-ship/company-harness' },
     { label: 'Agentic Document Processing', href: '/what-we-ship/document-processing' },
+    { label: 'Agent Factory', href: '/agent-factory' },
+    { label: 'AI Departments', href: '/ai-departments' },
     { label: 'Workflows', href: '/workflows' },
     { label: 'Who We Serve', href: '/who-we-serve' },
     { label: 'Pricing', href: '/pricing' },

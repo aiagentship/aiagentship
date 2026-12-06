@@ -71,6 +71,10 @@ export default async function WhoWeServePage({ params }: Props) {
               <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Score completion, numeric accuracy, citation quality, rework, reviewer time, approval latency, escalation rate, customer outcomes, and cost per completed task.</p>
             </div>
           </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/agent-factory" className="glass-button">Agent Factory use cases →</Link>
+            <Link href="/ai-departments" className="glass-button">All AI Departments →</Link>
+          </div>
         </div>
       </section>
 

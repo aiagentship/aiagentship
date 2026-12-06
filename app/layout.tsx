@@ -7,6 +7,7 @@ import { GlassEffects } from '@/components/glass-effects'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 import { WebMcpRegistration } from '@/components/webmcp-registration'
+import { ScrollToTop } from '@/components/scroll-to-top'
 import { LEADFEEDER_TRACKING_SCRIPT } from '@/lib/site-tracking'
 
 const inter = Inter({
@@ -60,6 +61,7 @@ export default function RootLayout({
         <GlassBackground />
         <GlassEffects />
         <WebMcpRegistration />
+        <ScrollToTop />
         <a href="#main-content" className="skip-link">Skip to content</a>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

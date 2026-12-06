@@ -1,0 +1,198 @@
+import type { AgentUseCase } from './types'
+
+const UC = (r: Omit<AgentUseCase, 'brainSources'> & { brain: string[] }): AgentUseCase => {
+  const { brain, ...rest } = r
+  return { ...rest, brainSources: brain }
+}
+
+export const AGENT_USE_CASES_2: AgentUseCase[] = [
+  // Engineering
+  UC({
+    slug: 'engineering-rfc-review', title: 'RFC Reviewer', department: 'Engineering',
+    industries: ['Technology', 'Financial Services', 'Government'],
+    summary: 'Reviews an RFC for missing risks, alternatives, migration, and rollback.',
+    job: 'Checks problem statement, constraints, data model, failure modes, observability, security, cost, and rollback before implementation.',
+    brain: ['Architecture docs', 'Engineering standards', 'Prior RFCs', 'Incident history'], skill: 'rfc-review', tools: ['GitHub', 'Notion', 'Slack'],
+    output: 'Structured RFC review with blocking questions and risk list.',
+    approval: 'Author resolves; tech lead approves.', metric: 'Review findings accepted, incidents prevented, rework.',
+  }),
+  UC({
+    slug: 'engineering-incident-postmortem', title: 'Incident Postmortem Writer', department: 'Engineering',
+    industries: ['Technology', 'Financial Services', 'Healthcare'],
+    summary: 'Builds a blameless timeline, cause analysis, and owned actions from logs and threads.',
+    job: 'Reconciles timestamps, separates trigger from root cause, lists customer impact, and drafts corrective actions with owners.',
+    brain: ['Incident logs', 'Slack threads', 'Runbooks', 'Prior postmortems'], skill: 'incident-postmortem', tools: ['Slack', 'GitHub', 'Datadog'],
+    output: 'Postmortem draft, timeline, impact statement, and action list.',
+    approval: 'Incident owner confirms facts before publication.', metric: 'Action completion, recurrence, time to resolution.',
+  }),
+  UC({
+    slug: 'engineering-migration-planner', title: 'Migration Planner', department: 'Engineering',
+    industries: ['Technology', 'Financial Services', 'Manufacturing'],
+    summary: 'Turns a migration goal into dependencies, stages, checks, and rollback.',
+    job: 'Maps systems and data dependencies, sequences stages, defines validation, estimates risk, and writes rollback criteria.',
+    brain: ['Architecture docs', 'Schema', 'Runbooks', 'Change policy'], skill: 'migration-plan', tools: ['GitHub', 'Notion', 'Slack'],
+    output: 'Migration plan, dependency graph, validation checks, and rollback plan.',
+    approval: 'Staff engineer and owner approve cutover steps.', metric: 'Downtime, data loss, rollback rate, cutover time.',
+  }),
+  UC({
+    slug: 'engineering-codebase-orientation', title: 'Codebase Orientation Agent', department: 'Engineering',
+    industries: ['Technology', 'Consulting & Agencies'],
+    summary: 'Explains modules, entry points, tests, and conventions to a new engineer.',
+    job: 'Reads the repo, maps boundaries, identifies risky areas, and produces a guided reading path with file references.',
+    brain: ['Repository docs', 'Architecture notes', 'Test map'], skill: 'codebase-orientation', tools: ['GitHub', 'Notion'],
+    output: 'Orientation guide, module map, reading order, and first tasks.',
+    approval: 'Maintainer corrects before onboarding use.', metric: 'Time to first PR, onboarding questions, accuracy.',
+  }),
+
+  // Product
+  UC({
+    slug: 'product-prd-writer', title: 'PRD Writer', department: 'Product',
+    industries: ['Technology', 'B2B Revenue', 'Consulting & Agencies'],
+    summary: 'Writes an execution-ready PRD with users, scope, acceptance criteria, and non-goals.',
+    job: 'Clarifies the problem, lists user stories, defines success metrics, edge cases, dependencies, and open questions.',
+    brain: ['Product briefs', 'Research', 'Support themes', 'Strategy docs'], skill: 'prd-writer', tools: ['Notion', 'Slack', 'Linear'],
+    output: 'PRD with scope, non-goals, acceptance criteria, metrics, and risks.',
+    approval: 'Product and engineering approve before build.', metric: 'Rework, acceptance clarity, scope creep.',
+  }),
+  UC({
+    slug: 'product-feedback-clusterer', title: 'Feedback Clusterer', department: 'Product',
+    industries: ['Technology', 'B2B Revenue', 'Healthcare'],
+    summary: 'Clusters tickets, calls, and reviews into themes with counts and evidence.',
+    job: 'Normalizes language, groups themes, links verbatim sources, segments by customer type, and ranks by impact.',
+    brain: ['Support tickets', 'Call transcripts', 'NPS verbatims', 'Roadmap'], skill: 'feedback-clustering', tools: ['Slack', 'Notion', 'Zendesk'],
+    output: 'Theme report with counts, segments, quotes, and opportunities.',
+    approval: 'Product reviews before roadmap priority changes.', metric: 'Theme coverage, evidence traceability, decision use.',
+  }),
+  UC({
+    slug: 'product-release-notes', title: 'Release Notes Writer', department: 'Product',
+    industries: ['Technology', 'B2B Revenue', 'Financial Services'],
+    summary: 'Writes customer-facing release notes from merged work and real outcomes.',
+    job: 'Reads issues and PRs, separates user-visible changes from internal work, writes plain-language value, and links documentation.',
+    brain: ['Merged PRs', 'Issue tracker', 'Docs', 'Brand voice'], skill: 'release-notes', tools: ['GitHub', 'Linear', 'Notion'],
+    output: 'Release notes grouped by value, with docs links and known issues.',
+    approval: 'Product and support approve before publication.', metric: 'Accuracy, support-ticket change, docs coverage.',
+  }),
+  UC({
+    slug: 'product-metrics-definer', title: 'Product Metrics Definer', department: 'Product',
+    industries: ['Technology', 'PE / VC', 'B2B Revenue'],
+    summary: 'Defines north-star, guardrail, and event metrics so teams measure the same thing.',
+    job: 'Maps the value chain, writes definitions and formulas, specifies events and owners, and flags proxy risks.',
+    brain: ['Product strategy', 'Analytics schema', 'KPI glossary'], skill: 'metrics-definer', tools: ['Notion', 'Analytics', 'Slack'],
+    output: 'Metric tree, definitions, event schema, owners, and guardrails.',
+    approval: 'Data and product leads approve definitions.', metric: 'Definition consistency, instrumentation coverage, trust.',
+  }),
+
+  // Marketing
+  UC({
+    slug: 'marketing-content-repurposer', title: 'Content Repurposer', department: 'Marketing',
+    industries: ['Consulting & Agencies', 'B2B Revenue', 'Technology'],
+    summary: 'Turns one deep asset into channel-native variants without losing the argument.',
+    job: 'Extracts claims and evidence, adapts format and length per channel, preserves citations, and writes hooks that match the audience.',
+    brain: ['Source asset', 'Brand voice', 'Audience notes', 'Proof points'], skill: 'content-repurposing', tools: ['Notion', 'Slack', 'Google Drive'],
+    output: 'LinkedIn post, email, short video script, and carousel outline with sources.',
+    approval: 'Marketing lead approves before publishing.', metric: 'Engagement, qualified traffic, claim accuracy.',
+  }),
+  UC({
+    slug: 'marketing-seo-brief', title: 'SEO Brief Generator', department: 'Marketing',
+    industries: ['B2B Revenue', 'Consulting & Agencies', 'Technology'],
+    summary: 'Builds a search brief from intent, competitor gaps, and internal evidence.',
+    job: 'Clusters queries, identifies intent, outlines headings, lists questions to answer, and gathers credible sources.',
+    brain: ['Keyword research', 'Existing content', 'Customer questions', 'Brand voice'], skill: 'seo-brief', tools: ['Web', 'Notion', 'Analytics'],
+    output: 'Brief with intent, outline, questions, sources, and internal links.',
+    approval: 'Editor approves before drafting.', metric: 'Ranking, helpful-content coverage, conversion.',
+  }),
+  UC({
+    slug: 'marketing-campaign-postmortem', title: 'Campaign Postmortem Analyst', department: 'Marketing',
+    industries: ['B2B Revenue', 'Consulting & Agencies', 'Technology'],
+    summary: 'Compares campaign results to plan and separates signal from noise.',
+    job: 'Reconciles channel data, computes rates with denominators, notes attribution limits, and recommends the next test.',
+    brain: ['Campaign plan', 'Channel metrics', 'CRM outcomes', 'Prior postmortems'], skill: 'campaign-postmortem', tools: ['Analytics', 'Google Sheets', 'Slack'],
+    output: 'Postmortem with results, caveats, learnings, and next test.',
+    approval: 'Marketing owner confirms before budget changes.', metric: 'Cost per qualified lead, pipeline, test reuse.',
+  }),
+  UC({
+    slug: 'marketing-brand-voice-checker', title: 'Brand Voice Checker', department: 'Marketing',
+    industries: ['Consulting & Agencies', 'Technology', 'B2B Revenue'],
+    summary: 'Enforces tone, terminology, and banned phrases before anything ships.',
+    job: 'Flags tone drift, jargon, unsubstantiated claims, inconsistent names, and banned words with suggested fixes.',
+    brain: ['Brand guidelines', 'Glossary', 'Approved examples'], skill: 'brand-voice-check', tools: ['Notion', 'Slack'],
+    output: 'Annotated draft with issues, rationale, and fixes.',
+    approval: 'Writer accepts or rejects each suggestion.', metric: 'Issues per draft, consistency, edit time.',
+  }),
+
+  // Sales
+  UC({
+    slug: 'sales-account-research', title: 'Account Research Tracker', department: 'Sales',
+    industries: ['B2B Revenue', 'PE / VC', 'Consulting & Agencies'],
+    summary: 'Builds a cited account brief with buying signals, people, and risks.',
+    job: 'Researches the company, leadership, hiring, funding, public priorities, and past email history; separates facts from inference.',
+    brain: ['ICP', 'Past deals', 'CRM history', 'Objection map'], skill: 'account-research', tools: ['Web', 'CRM', 'Slack'],
+    output: 'One-page dossier with signals, people, risk, and first-touch angle.',
+    approval: 'Rep reviews before outreach.', metric: 'Reply rate, meeting rate, research time saved.',
+  }),
+  UC({
+    slug: 'sales-rfp-response', title: 'RFP Response Drafter', department: 'Sales',
+    industries: ['B2B Revenue', 'Government', 'Consulting & Agencies'],
+    summary: 'Maps RFP requirements to approved evidence and drafts compliant responses.',
+    job: 'Parses requirements, finds prior approved answers, flags gaps, checks numbers, and assembles the response matrix.',
+    brain: ['Past proposals', 'Capability evidence', 'Pricing rules', 'Compliance matrix'], skill: 'rfp-response', tools: ['Google Drive', 'Slack', 'Notion'],
+    output: 'Requirement matrix, drafted responses, gap list, and citations.',
+    approval: 'Proposal owner approves every commitment.', metric: 'Compliance coverage, win rate, response time, rework.',
+  }),
+  UC({
+    slug: 'sales-objection-map', title: 'Objection Map Builder', department: 'Sales',
+    industries: ['B2B Revenue', 'Technology', 'Consulting & Agencies'],
+    summary: 'Turns won and lost calls into an evidence-backed objection map.',
+    job: 'Codes objections, links outcomes, extracts proof, and writes responses without overclaiming.',
+    brain: ['Call transcripts', 'Win/loss notes', 'Proof points', 'ICP'], skill: 'objection-map', tools: ['Fireflies', 'Notion', 'Slack'],
+    output: 'Objection taxonomy, evidence, approved responses, and gaps.',
+    approval: 'Sales lead approves claims before enablement use.', metric: 'Objection resolution rate, win rate, claim accuracy.',
+  }),
+  UC({
+    slug: 'sales-pipeline-diagnostic', title: 'Pipeline Diagnostic Analyst', department: 'Sales',
+    industries: ['B2B Revenue', 'PE / VC', 'Technology'],
+    summary: 'Finds stage aging, stalled deals, and missing next steps before the forecast breaks.',
+    job: 'Reads CRM fields and activity, compares to stage definitions, flags hygiene gaps, and drafts next actions per owner.',
+    brain: ['CRM data', 'Stage definitions', 'Win/loss patterns', 'Forecast notes'], skill: 'pipeline-diagnostic', tools: ['CRM', 'Slack', 'Google Sheets'],
+    output: 'Risk-ranked pipeline, hygiene issues, and owner-level actions.',
+    approval: 'RevOps or sales leader confirms before CRM edits.', metric: 'Forecast accuracy, stage aging, conversion.',
+  }),
+
+  // Customer Support
+  UC({
+    slug: 'support-ticket-triage', title: 'Ticket Triage & Router', department: 'Customer Support',
+    industries: ['Technology', 'B2B Revenue', 'Healthcare'],
+    summary: 'Classifies, prioritizes, and routes tickets with cited knowledge.',
+    job: 'Detects intent and severity, checks entitlement, finds relevant KB, assigns owner, and drafts first response.',
+    brain: ['KB articles', 'Product docs', 'Escalation rules', 'Customer history'], skill: 'ticket-triage', tools: ['Zendesk', 'Slack', 'CRM'],
+    output: 'Tagged ticket, priority, owner, cited first response, and escalation flag.',
+    approval: 'Agent approves customer-facing replies.', metric: 'First response time, misroutes, CSAT, reopen rate.',
+  }),
+  UC({
+    slug: 'support-kb-answer-drafter', title: 'KB Answer Drafter', department: 'Customer Support',
+    industries: ['Technology', 'B2B Revenue', 'Financial Services'],
+    summary: 'Drafts grounded replies from approved KB only, and says when knowledge is missing.',
+    job: 'Retrieves approved answers, adapts to customer context, cites articles, and flags gaps instead of guessing.',
+    brain: ['KB articles', 'Product docs', 'Macros', 'Known issues'], skill: 'kb-answer', tools: ['Zendesk', 'Notion'],
+    output: 'Reply draft with citations, next step, or a knowledge-gap note.',
+    approval: 'Support agent approves every send.', metric: 'Grounded rate, handle time, reopen rate.',
+  }),
+  UC({
+    slug: 'support-escalation-summarizer', title: 'Escalation Summarizer', department: 'Customer Support',
+    industries: ['Technology', 'Healthcare', 'Financial Services'],
+    summary: 'Packages context, severity, owners, and SLA risk for an escalation.',
+    job: 'Reconstructs the timeline, separates facts from customer assumptions, states business impact, and lists asks.',
+    brain: ['Ticket thread', 'Account data', 'SLA policy', 'Known issues'], skill: 'escalation-summary', tools: ['Zendesk', 'Slack', 'CRM'],
+    output: 'Escalation brief with timeline, impact, owners, and next checkpoint.',
+    approval: 'Support lead reviews before executive escalation.', metric: 'Time to resolution, handoff clarity, SLA breaches.',
+  }),
+  UC({
+    slug: 'support-voice-of-customer', title: 'Voice-of-Customer Synthesizer', department: 'Customer Support',
+    industries: ['Technology', 'B2B Revenue', 'Healthcare'],
+    summary: 'Turns a week of tickets into themes with counts, quotes, and product impact.',
+    job: 'Clusters issues, links accounts and ARR bands, separates one-offs from patterns, and routes to owners.',
+    brain: ['Tickets', 'Account data', 'Product changelog', 'Known issues'], skill: 'voice-of-customer', tools: ['Zendesk', 'Notion', 'Slack'],
+    output: 'Weekly VoC brief with themes, counts, quotes, and owners.',
+    approval: 'Support and product leads confirm before roadmap use.', metric: 'Theme precision, issue resolution, churn signals.',
+  }),
+]
