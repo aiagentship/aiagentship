@@ -49,6 +49,9 @@ export default function ServicesPage() {
           <Link href="/ai-departments" className="glass-button">
             AI Departments
           </Link>
+          <Link href="/what-we-ship/fine-tuning" className="glass-button">
+            Domain Fine-Tuning
+          </Link>
         </div>
       </header>
 

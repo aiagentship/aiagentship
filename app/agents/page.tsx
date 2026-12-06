@@ -145,6 +145,7 @@ export default function AgentsPage() {
               ['/robots.txt', 'Crawler policy, including explicit AI crawler allowances.'],
               ['/workflows', 'Production workflow blueprints and long-form AEO guides.'],
               ['/agent-factory', '100 departmental Agent Factory use cases across 25 departments.'],
+              ['/what-we-ship/fine-tuning', 'Domain fine-tuning paired with Company Brain and Harness tuning.'],
               ['/ai-departments', 'The 25-department operating model on one Company Harness.'],
               ['/who-we-serve', '24 industry deployments with matching workflow blueprints.'],
               ['/pricing', 'Current offers: Company Brain, Company Harness, and Agentic Document Processing.'],

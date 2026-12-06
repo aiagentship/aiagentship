@@ -58,6 +58,7 @@ export function WhoWeServeDirectory() {
           <article key={v.slug} className="glass-panel flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-base font-semibold leading-snug text-slate-900 break-words">{copy.title}</h2>
             <p className="mt-1 text-[11px] font-medium text-slate-600">{copy.harnessName}</p>
+            <p className="mt-2 inline-block self-start rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Domain-Tuned Model + Industry Company Brain &amp; Harness</p>
             <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Primary Pain Point</p>
             <p className="mt-1 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">{copy.primaryPainPoint ?? copy.problem}</p>
             <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Recommended Starting Pillar</p>

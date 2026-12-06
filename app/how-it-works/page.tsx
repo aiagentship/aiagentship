@@ -48,7 +48,7 @@ export default function HowItWorksPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Task-and-Workflow Training Loops</span>
           <h2 id="loop-h" className="mt-3">We train agents on your existing domain knowledge, or build the knowledge architecture from scratch.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every task is different. So the training corpus, rubrics, edge cases, and verification rules are tailored to the exact task and workflow, not a generic prompt template.</p>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every task is different. So the training corpus, rubrics, edge cases, and verification rules are tailored to the exact task and workflow, not a generic prompt template. Where the task needs it, we fine-tune open-weight models on your domain corpus, then pair them with the live Company Brain and Harness so the model knows your language and the Brain knows your current truth.</p>
           <CalibrationLoop />
         </div>
       </section>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const extraPages = [
     '/what-we-ship/company-brain',
     '/what-we-ship/company-harness',
+    '/what-we-ship/fine-tuning',
     '/what-we-ship/document-processing',
     '/audits/company-brain',
     '/audits/company-harness',

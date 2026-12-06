@@ -43,7 +43,7 @@ export default async function WhoWeServePage({ params }: Props) {
       </nav>
 
       <header className="page-hero !px-0 !pt-6">
-        <span className="glass-chip glass-chip--accent">{v.name} · Domain-Trained Expert Agent · Machine-speed document workflows</span>
+        <span className="glass-chip glass-chip--accent">{v.name} · Domain-Tuned Model + Industry Company Brain &amp; Harness</span>
         <h1 className="mt-4">Run {v.name} With a Domain-Trained Expert Agent Inside Your Company Harness.</h1>
         <p className="mt-3 max-w-3xl text-lg" style={{ color: 'var(--accent-ink)' }}>
           {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}

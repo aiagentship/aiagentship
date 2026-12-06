@@ -7,6 +7,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
     { label: 'Company Brain', href: '/what-we-ship/company-brain' },
     { label: 'Company Harness', href: '/what-we-ship/company-harness' },
+    { label: 'Domain Fine-Tuning', href: '/what-we-ship/fine-tuning' },
     { label: 'Agentic Document Processing', href: '/what-we-ship/document-processing' },
     { label: 'Agent Factory', href: '/agent-factory' },
     { label: 'AI Departments', href: '/ai-departments' },

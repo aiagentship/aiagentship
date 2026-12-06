@@ -39,6 +39,16 @@ export const INFRASTRUCTURE_PILLARS: InfrastructurePillar[] = [
   },
 ]
 
+export const DOMAIN_FINE_TUNING = {
+  id: 'domain-fine-tuning',
+  name: 'Domain Fine-Tuning',
+  role: 'Model + Company Brain calibration capability',
+  definition:
+    'Custom model fine-tuning and rubric calibration on your industry terminology, edge cases, schemas, and Slack or Telegram approval feedback loops. Fine-tuned open-weight models are paired with a live Company Brain and the 8-Layer Company Harness, because weights alone go stale and context alone cannot teach domain language.',
+  page: '/what-we-ship/fine-tuning',
+  audit: '/audits/company-harness',
+} as const
+
 export const CURRENT_OFFERS = COMPANY_HARNESS_PRICING.tiers.map((tier) => ({
   name: tier.name,
   price: tier.price,

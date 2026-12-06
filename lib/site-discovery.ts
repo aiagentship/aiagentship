@@ -38,6 +38,7 @@ export const SITE_SECTIONS = {
   faq: { title: 'Questions and answers', path: '/#faq-h' },
   companyBrain: { title: 'Company Brain', path: '/what-we-ship/company-brain' },
   companyHarness: { title: 'Company Harness & Agent Factory', path: '/what-we-ship/company-harness' },
+  fineTuning: { title: 'Domain Fine-Tuning', path: '/what-we-ship/fine-tuning' },
   documentProcessing: { title: 'Agentic Document Processing', path: '/what-we-ship/document-processing' },
   agentFactory: { title: 'Agent Factory use cases', path: '/agent-factory' },
   aiDepartments: { title: 'AI Departments', path: '/ai-departments' },
@@ -253,6 +254,8 @@ Updated: ${SITE_UPDATED}
 
 export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure definitions
 
+**Era:** The AI Workforce Era. Service-as-Software: manual expertise becomes software-speed delivery without linear headcount.
+
 **Identity:** Forward Deployed Operators building Domain-Trained Expert Agents.
 
 **Delivery model:** Specialists embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into \`SKILL.md\` playbooks, and train task-specific agents rather than shipping generic prompt wrappers.
@@ -289,6 +292,17 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 - Page: ${absoluteUrl('/what-we-ship/document-processing')}
 - Audit: ${absoluteUrl('/audits/document-workflow')}
+
+## Domain Fine-Tuning (Capability across all three pillars)
+
+**Core Concept:** Custom model fine-tuning and rubric calibration on your industry terminology, edge cases, schemas, and Slack or Telegram approval feedback loops.
+
+**Why it is paired with the Company Brain:** Fine-tuning teaches the model your domain language and structure. The live Company Brain supplies current facts, permissions, and evidence. Fine-tuning weights alone goes stale; context alone cannot teach dense domain language. Together they compound.
+
+**Service-as-Software:** We build this stack for expert firms turning manual expertise into software-speed delivery without linear headcount.
+
+- Page: ${absoluteUrl('/what-we-ship/fine-tuning')}
+- Comparison: Generic AI Wrappers (untuned model, no Company Brain, manual copy-paste) vs Model-Only Fine-Tuning (tuned weights, static context, no workflow governance) vs AI Agentship Stack (domain-tuned models + live Company Brain + 8-Layer Company Harness + HITL loops = machine-speed delivery).
 
 ## Infrastructure facts
 
@@ -559,6 +573,7 @@ export const PUBLIC_PAGES = [
   { path: '/company-harness', title: `Company Harness & Domain-Trained Expert Agents | ${BRAND.name}`, description: 'The Company Harness that gives every department a Domain-Trained Expert Agent: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
   { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },
+  { path: '/what-we-ship/fine-tuning', title: `Domain Fine-Tuning | ${BRAND.name}`, description: 'Domain fine-tuning on industry terminology, schemas, and edge cases, paired with a live Company Brain and Harness. Slack and Telegram HITL edits become new training examples.' },
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
   { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },

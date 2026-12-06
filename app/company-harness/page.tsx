@@ -6,7 +6,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Company Harness | ${BRAND.name}`,
-  'Forward Deployed Operators build Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory, with Model Router, sandboxed compute, governed MCP, ADP, and Slack & Telegram HITL calibration.',
+  'AI Agentship builds Service-as-Software delivery: Forward Deployed Operators fine-tune models and deploy Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory, with Model Router, sandboxed compute, governed MCP, ADP, and Slack & Telegram HITL calibration.',
   '/company-harness',
 )
 
@@ -35,9 +35,9 @@ const analysts = [
 
 const layers = [
   ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, Slack & Telegram, and transcripts.', 'company-brain/frameworks.md'],
-  ['02. Model Router (Frontier & Private Open Models)', 'Task-level routing across Claude, GPT, Gemini, and self-hosted open-weight models with strict token budgets.', 'model-router.md'],
+  ['02. Model Router & Domain Fine-Tuning', 'Task-level routing across frontier models and domain-tuned open-weight models trained on your industry’s terminology, schemas, and edge cases.', 'model-router.md'],
   ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'agent-computer.md'],
-  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Mints, benchmarks, and continuously retrains Domain-Trained Expert Agents from HITL feedback loops and deterministic rubrics.', 'agent-factory.md'],
+  ['04. The Agent Factory (Model + Brain Calibration Engine)', 'Pairs domain-tuned models with Company Brain schemas, SKILL.md playbooks, and HITL feedback loops to mint and recalibrate Expert Agents.', 'agent-factory.md'],
   ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'skills/diligence-pack.md'],
   ['06. Governed MCP Tool Mesh (Zero-Migration Connectors)', 'Read/write Model Context Protocol bridges into Slack & Telegram, Drive, CRM, ERP, and internal databases with full audit logs.', 'mcp-tools.yml'],
   ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'verification-finops.md'],

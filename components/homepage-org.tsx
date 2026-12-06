@@ -35,9 +35,9 @@ const analysts = [
 
 const harnessLayers = [
   ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, and transcripts.', 'Zero context repetition; every agent operates from verified firm truth.'],
-  ['02. Model Router (Frontier & Private Open Models)', 'Task-level routing across Claude, GPT, Gemini, and self-hosted open-weight models with strict token budgets.', 'Maximum reasoning accuracy on complex strategy while cutting inference spend.'],
+  ['02. Model Router & Domain Fine-Tuning', 'Task-level routing across frontier models (Claude, GPT, Gemini) and domain-tuned open-weight models trained on your industry’s terminology, schemas, and edge cases.', 'Specialist-grade reasoning accuracy on complex industry tasks while cutting inference spend.'],
   ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'Agents finish heavy analytical work without touching your local machines.'],
-  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Mints, benchmarks, and continuously retrains Domain-Trained Expert Agents from HITL feedback loops and deterministic rubrics.', 'Spin up new department experts in hours instead of hiring high-cost headcount.'],
+  ['04. The Agent Factory (Model + Brain Calibration Engine)', 'Meta-system that mints Domain-Trained Expert Agents by pairing domain-tuned models with industry-specific Company Brain schemas, SKILL.md playbooks, and HITL feedback loops.', 'Every approval or edit in Slack & Telegram sharpens both your Company Brain and your underlying model.'],
   ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'Predictable, repeatable outputs that follow your exact house style every time.'],
   ['06. Governed MCP Tool Mesh (Zero-Migration Connectors)', 'Read/write Model Context Protocol bridges into Slack & Telegram, Drive, CRM, ERP, and internal databases with full audit logs.', 'Agents work inside your existing stack with zero rip-and-replace migration.'],
   ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'Eliminates silent hallucinations and prevents runaway API bills.'],
@@ -53,15 +53,15 @@ export function HomepageOrg() {
             <div className="hero-copy rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                FORWARD DEPLOYED OPERATORS · COMPANY BRAIN · AGENT FACTORY
+                SERVICE-AS-SOFTWARE · COMPANY BRAIN · FINE-TUNED EXPERT AGENTS
               </span>
 
               <h1 id="hero-h" className="hero-title mt-5 max-w-4xl text-3xl font-bold tracking-tight md:text-5xl">
-                Generic AI writes MBA fluff. Give every agent a shared Company Brain, and deploy Domain-Trained Expert Agents across every department.
+                Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.
               </h1>
 
               <p className="hero-lede mt-5 max-w-3xl text-base text-slate-600 md:text-lg">
-                Our Forward Deployed Operators embed into your stack to train task-specific Expert Agents on your domain rules, edge cases, and Company Brain, delivering verified, human-approved outputs in Slack and Telegram within 5-7 days.
+                Built for firms scaling Service-as-Software. Our Forward Deployed Operators embed into your stack to pair fine-tuned models with a governed Company Brain and sandboxed Harness, delivering verified, human-approved work in Slack and Telegram within 5-7 days.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
@@ -75,6 +75,7 @@ export function HomepageOrg() {
 
               <div className="mt-6 flex flex-wrap gap-2" aria-label="Proof">
                 {[
+                  'Service-as-Software Delivery',
                   'Live in 5-7 Days',
                   'Shared Agent Knowledge',
                   'Agent Factory Runtime',
@@ -108,7 +109,7 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">THE 2027 REALITY CHECK</span>
+          <span className="section-eyebrow">THE AI WORKFORCE ERA</span>
           <h2 id="problem-h" className="mt-3">The Problem (Why Generic AI Fails)</h2>
           <h3 className="mt-3 text-lg font-semibold">Raw AI Guesses. Your Business Needs Truth.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">

@@ -38,6 +38,21 @@ const pillars = [
   -> Deployed Analyst`,
   },
   {
+    id: 'fine-tuning',
+    n: 'Capability',
+    title: 'Domain Fine-Tuning (Model + Company Brain Calibration)',
+    body: 'Custom model fine-tuning and rubric calibration on your industry terminology, edge cases, and Slack or Telegram approval feedback loops.',
+    href: '/what-we-ship/fine-tuning',
+    cta: 'Explore Domain Fine-Tuning →',
+    preview: `domain corpus + real tasks
+  -> fine-tune open weights
+  -> held-out eval set
+  -> pair with Company Brain
+  -> HITL edits in Slack / Telegram
+  -> new examples
+  -> model + brain calibration`,
+  },
+  {
     id: 'adp',
     n: 'Pillar 03',
     title: 'Agentic Document Processing (Human-Grade Document Layer)',
@@ -61,9 +76,9 @@ export function CompanyHarnessPillars() {
     <section className="py-20 px-6" aria-labelledby="pillars-h">
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
         <span className="section-eyebrow">What We Ship</span>
-        <h2 id="pillars-h" className="mt-3">The 3-Pillar Stack</h2>
-        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Company Brain + Company Harness & Agent Factory + Agentic Document Processing. Interactive architecture cards with terminal and file-tree previews.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3" role="tablist" aria-label="Three pillar stack">
+        <h2 id="pillars-h" className="mt-3">The 3-Pillar Stack, Plus Domain Fine-Tuning</h2>
+        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Company Brain + Company Harness &amp; Agent Factory + Agentic Document Processing, with Domain Fine-Tuning as the model and Brain calibration capability across all three. Interactive architecture cards with terminal and file-tree previews.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Pillars and fine-tuning capability">
           {pillars.map((p) => (
             <button key={p.id} type="button" role="tab" aria-selected={active === p.id} aria-controls={`pillar-${p.id}`} onClick={() => setActive(p.id)} className={`rounded-xl border p-5 text-left shadow-sm transition-colors ${active === p.id ? 'border-slate-900 bg-white' : 'border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50'}`}>
               <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{p.n}</span>

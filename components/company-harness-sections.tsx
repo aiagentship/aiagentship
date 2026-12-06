@@ -36,9 +36,9 @@ const pillars = [
 
 const layers = [
   ['01', 'Company Brain', 'Permissioned, version-controlled memory for frameworks, SOPs, transcripts, evidence, pricing, and past decisions.'],
-  ['02', 'Model Router', 'Task-level routing across frontier and private open-weight models with strict token budgets.'],
+  ['02', 'Model Router & Domain Fine-Tuning', 'Task-level routing across frontier and domain-tuned open-weight models trained on your industry terminology, schemas, and edge cases.'],
   ['03', 'Sandboxed Agent Computer', 'Isolated client-owned runtime for long-running research, code execution, and browser work.'],
-  ['04', 'Agent Factory', 'Mints, benchmarks, versions, and deploys departmental Domain-Trained Expert Agents against deterministic rubrics.'],
+  ['04', 'Agent Factory', 'Pairs domain-tuned models with Company Brain schemas, SKILL.md playbooks, and HITL loops to mint and recalibrate Expert Agents.'],
   ['05', 'Departmental Skills Packs', 'SKILL.md instructions, pricing boundaries, escalation rules, and domain rubrics.'],
   ['06', 'Governed MCP Tool Mesh', 'Read/write connectors into Slack & Telegram, Drive, CRM, ERP, and internal databases with audit logs.'],
   ['07', 'Deterministic Verification & FinOps', 'Math checks, citation validators, rate limits, and per-task cost tracking.'],
@@ -69,7 +69,7 @@ export function CompanyHarnessSections() {
     <>
       <section className="py-24 px-6" aria-labelledby="reality-check-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm md:p-12">
-          <span className="section-eyebrow">The 2027 Reality Check</span>
+          <span className="section-eyebrow">The AI Workforce Era</span>
           <h2 id="reality-check-h" className="mt-3">Why Typing Prompts Isn&rsquo;t Automation</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {reality.map((c) => <Card key={c.title} title={c.title} body={c.body} />)}

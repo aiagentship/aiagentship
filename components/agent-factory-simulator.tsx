@@ -20,7 +20,7 @@ export function AgentFactorySimulator() {
       </div>
       <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
         <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-white p-4 font-mono text-[12px] leading-relaxed text-slate-700">{`SKILL.md + Company Brain
-  -> Model Router (Frontier + Open Weights)
+  -> Model Router + Domain Fine-Tuning
   -> Sandboxed Agent Computer
   -> Agent Factory mint + eval
   -> ${role}

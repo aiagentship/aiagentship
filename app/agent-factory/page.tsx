@@ -9,7 +9,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Factory | ${BRAND.name}`,
-  `${AGENT_FACTORY_STATS.useCases} Agent Factory use cases across ${AGENT_FACTORY_STATS.departments} departments. Forward Deployed Operators train Domain-Trained Expert Agents from Company Brain context, SKILL.md blueprints, and HITL feedback inside a governed Company Harness.`,
+  `${AGENT_FACTORY_STATS.useCases} Agent Factory use cases across ${AGENT_FACTORY_STATS.departments} departments. Service-as-Software delivery: Forward Deployed Operators fine-tune models and train Domain-Trained Expert Agents from Company Brain context, SKILL.md blueprints, and HITL feedback inside a governed Company Harness.`,
   '/agent-factory',
 )
 
@@ -39,6 +39,24 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
           <Link href="/ai-departments" className="glass-button">Explore AI Departments →</Link>
         </div>
       </header>
+      <section className="py-12 px-6" aria-labelledby="service-as-software-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">Service-as-Software</span>
+          <h2 id="service-as-software-h" className="mt-3">Why a wrapper or a fine-tuned model alone is not a delivery system.</h2>
+          <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[720px] text-left text-[13.5px]">
+              <thead><tr className="border-b border-slate-200 bg-slate-50"><th className="p-3">Approach</th><th className="p-3">Model</th><th className="p-3">Knowledge</th><th className="p-3">Governance</th></tr></thead>
+              <tbody>
+                <tr className="border-b border-slate-200"><td className="p-3 font-semibold">Generic AI Wrappers</td><td className="p-3 text-muted-foreground">Untuned model</td><td className="p-3 text-muted-foreground">No Company Brain</td><td className="p-3 text-muted-foreground">Manual copy-paste</td></tr>
+                <tr className="border-b border-slate-200"><td className="p-3 font-semibold">Model-Only Fine-Tuning</td><td className="p-3 text-muted-foreground">Tuned weights</td><td className="p-3 text-muted-foreground">Static or stale context</td><td className="p-3 text-muted-foreground">No workflow governance</td></tr>
+                <tr><td className="p-3 font-semibold">AI Agentship Stack</td><td className="p-3 text-muted-foreground">Domain-tuned models</td><td className="p-3 text-muted-foreground">Live Company Brain</td><td className="p-3 text-muted-foreground">8-Layer Company Harness + HITL Loops = Machine-Speed Delivery</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[13px] leading-relaxed text-slate-500">Service-as-Software: turn manual expertise into software-speed delivery without linear headcount.</p>
+        </div>
+      </section>
+
       <section className="py-12 px-6" aria-labelledby="factory-library-h">
         <div className="mx-auto max-w-7xl">
           <h2 id="factory-library-h" className="sr-only">Agent Factory use case library</h2>
