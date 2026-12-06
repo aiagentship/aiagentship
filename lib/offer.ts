@@ -48,11 +48,11 @@ export const COMPANY_HARNESS_PRICING = {
   body: 'Start with one high-value workflow. Scale to a company-wide knowledge workforce. Owned infrastructure, no lock-in.',
   tiers: [
     {
-      name: 'Single-Workflow / Core Department Harness',
-      badge: 'MOST POPULAR · 7-DAY DELIVERY',
-      price: '$5,000',
-      meta: 'Week 1 · one high-value AI Strategy Analyst',
-      body: 'Deploy your first high-value AI Strategy Analyst with Company Brain, Skills Pack, governed MCP tools, evaluation rubric, cited outputs, and approval gates.',
+      name: 'Company Brain OS / Self-Serve Kit',
+      badge: 'TIER 1 · ENTRY',
+      price: 'Entry',
+      meta: 'Company Brain OS / Self-Serve Kit',
+      body: 'Self-serve Company Brain kit. Connect sources, structure permissioned markdown, expose governed MCP, and start with one high-value workflow.',
       bestFor: 'One painful recurring workflow in one department: sales strategy, executive research, diligence, operations, or another high-value knowledge job.',
       monthly: 'Optional $1,000/month maintenance, monitoring, Company Brain updates, and knowledge refresh.',
       popular: true,
@@ -69,11 +69,11 @@ export const COMPANY_HARNESS_PRICING = {
       cta: 'Start with one high-value workflow',
     },
     {
-      name: 'Multi-Department Company Harness',
-      badge: 'COMPANY-WIDE · MONTH 1',
-      price: '$10,000',
-      meta: 'Month 1 · reusable company-wide knowledge workforce',
-      body: 'Expand across every department with role-specific analysts, shared Company Brain, metrics, handoffs, and cost-per-completed-task evaluation.',
+      name: 'Done-For-You Company Brain Deployment',
+      badge: 'TIER 2 · DONE-FOR-YOU',
+      price: '$2,500 one-time setup + $500/mo managed ingestion & sync',
+      meta: '5-7 Day Turnaround',
+      body: 'Done-for-you Company Brain deployment with managed ingestion and sync, permissioned structure, governed MCP, and verified agent-ready output.',
       bestFor: 'Teams adding departmental analysts after the first workflow proves output quality, approval flow, and measurable time saved.',
       monthly: 'Optional maintenance retainer for monitoring, API updates, governance, and Company Brain maintenance.',
       popular: false,
@@ -90,11 +90,11 @@ export const COMPANY_HARNESS_PRICING = {
       cta: 'Scale to a company-wide knowledge workforce',
     },
     {
-      name: 'Private VPC / Enterprise ADP Fleet',
-      badge: 'REGULATED · MULTI-WORKFLOW',
-      price: '$25,000',
-      meta: 'Enterprise · Private VPC / on-prem · multi-workflow',
-      body: 'Private VPC / on-prem deployment, multi-workflow governance, high-volume PDF and financial tie-out automation, ADP Document Harnesses, and enterprise support.',
+      name: 'Full Company Harness & Agent Factory + ADP',
+      badge: 'TIER 3 · FULL STACK',
+      price: '$5,000-$50,000 custom department-wide rollout',
+      meta: 'Full Company Harness & Agent Factory + ADP',
+      body: 'Full Company Harness & Agent Factory + ADP. Custom department-wide rollout, sandboxed compute, MCP, SKILL.md, Slack approval, evaluation, Agentic Document Processing, and Private VPC options.',
       bestFor: 'Regulated firms and multi-workflow enterprises needing Private VPC, strict data isolation, multi-department governance, and high-volume document harnesses.',
       monthly: 'Custom SLA, forward-deployed engineering, maintenance, monitoring, and governance retainer.',
       popular: false,
@@ -268,12 +268,12 @@ export const BOOKING_URL = 'https://cal.com'
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
-  primary: { label: 'Take the 60s Company Harness Audit', url: '/harness-audit' },
-  secondary: { label: 'See the AI Agentship Demo', url: '/#demo' },
-  auditRun: { label: 'Run free audit', url: '/audit' },
-  agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audit' },
+  primary: { label: 'Map Your Company Brain (60s) →', url: '/audits/company-brain' },
+  secondary: { label: 'Browse Production Workflows →', url: '/workflows' },
+  auditRun: { label: 'Run free audit', url: '/audits/ai-ready-site' },
+  agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audits/ai-ready-site' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
-  booking: { label: 'Book 15-Min Call', url: BOOKING_URL },
+  booking: { label: 'Map Your Company Brain (60s)', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
 
@@ -779,20 +779,28 @@ export const FINAL_CTA = {
 
 // NAVIGATION
 export const NAV_LINKS = [
-  { label: 'Company Harness', url: '/company-harness' },
   {
-    label: 'Audits',
-    url: '/harness-audit',
+    label: 'What We Ship',
+    url: '/what-we-ship/company-brain',
     children: [
-      { label: '60s Company Harness Audit', url: '/harness-audit' },
-      { label: '60s Document Workflow Audit', url: '/document-audit' },
-      { label: 'AI-Ready Site Audit', url: '/audit' },
-      { label: 'Agentic CRM', url: '/agentic-crm' },
+      { label: 'Company Brain', tag: 'LAYER 01 · ENTRY OFFER', description: 'The shared institutional knowledge used by every agent in your firm.', url: '/what-we-ship/company-brain' },
+      { label: 'Company Harness', tag: 'LAYER 02 · CORE RUNTIME', description: 'Sandboxed compute, MCP tool mesh, and the Agent Factory that mints departmental AI analysts.', url: '/what-we-ship/company-harness' },
+      { label: 'Agentic Document Processing', tag: 'LAYER 03 · DOCUMENT ENGINE', description: 'The visual parsing layer where agents handle messy PDFs and data rooms like humans, so everything works.', url: '/what-we-ship/document-processing' },
     ],
   },
+  {
+    label: 'Audits',
+    url: '/audits/company-brain',
+    children: [
+      { label: '60s Company Brain Audit', tag: 'DEFAULT ENTRY DIAGNOSTIC', url: '/audits/company-brain' },
+      { label: '60s Company Harness & Agent Factory Audit', url: '/audits/company-harness' },
+      { label: '60s Document Workflow Audit', url: '/audits/document-workflow' },
+      { label: 'AI-Ready Site Audit', url: '/audits/ai-ready-site' },
+    ],
+  },
+  { label: 'Workflows', url: '/workflows' },
   { label: 'Who We Serve', url: '/who-we-serve' },
   { label: 'Pricing', url: '/pricing' },
-  { label: 'Book 15-Min Call', url: BOOKING_URL },
 ] as const
 
 // TRUST & GUARDRAILS (claims discipline), 

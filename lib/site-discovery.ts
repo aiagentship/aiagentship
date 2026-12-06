@@ -187,6 +187,8 @@ export const companyMarkdown = () => `# ${BRAND.name}
 
 > ${BRAND.positioningNote}
 
+${agentDefinitionsMarkdown()}
+
 **Category:** ${CATEGORY_LANGUAGE.join(' · ')}
 
 **Core promise:** ${BRAND.corePromise}
@@ -215,7 +217,45 @@ Source: ${absoluteUrl('/company.md')}
 Updated: ${SITE_UPDATED}
 `
 
+export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure definitions
+
+## 1. Company Brain (The Shared Knowledge Layer)
+
+**Core Concept:** The single source of shared institutional knowledge used by all agents across the company.
+
+**Copy Angle:** Eliminates fragmented silos. Structures SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled memory layer with zero forced migration off existing tools (Drive, Notion, Slack).
+
+- Page: ${absoluteUrl('/what-we-ship/company-brain')}
+- Audit: ${absoluteUrl('/audits/company-brain')}
+
+## 2. Company Harness & The Agent Factory (The Execution & Generation Runtime)
+
+**Core Concept:** Long-running compute, sandboxed agent computers, MCP connectors, Slack approval gates, AND the **Agent Factory**, the meta-system that mints, tests, versions, and deploys new department-specific AI Strategy Analysts from shared Company Brain context and \`SKILL.md\` blueprints.
+
+**Copy Angle:** You do not hire individual brittle bots; you install an **Agent Factory** inside a governed Company Harness that spins up role-specific AI Strategy Analysts across every department on demand.
+
+- Page: ${absoluteUrl('/what-we-ship/company-harness')}
+- Audit: ${absoluteUrl('/audits/company-harness')}
+
+## 3. Agentic Document Processing / ADP (The Human-Grade Document Layer)
+
+**Core Concept:** The specialized perception and extraction layer where agents read, parse, cross-reference, and verify messy real-world documents (PDFs, scans, invoices, data rooms, contracts) like humans do, so downstream workflows actually work without breaking on tables or layouts.
+
+**Copy Angle:** Most agent workflows fail because raw LLMs choke on real-world PDFs and messy tables. Our ADP layer gives agents human-level visual document comprehension with clickable PDF bounding-box citations and deterministic tie-outs.
+
+- Page: ${absoluteUrl('/what-we-ship/document-processing')}
+- Audit: ${absoluteUrl('/audits/document-workflow')}
+
+## Production workflows
+
+- Workflows hub: ${absoluteUrl('/workflows')}
+- 10 production workflows and 8 long-form guides.
+- Default audit: ${absoluteUrl('/audits/company-brain')}
+`
+
 export const servicesMarkdown = () => `# Services
+
+${agentDefinitionsMarkdown()}
 
 ${SERVICES.body}
 
@@ -234,6 +274,17 @@ Updated: ${SITE_UPDATED}
 `
 
 export const pricingMarkdown = () => `# Pricing
+
+${agentDefinitionsMarkdown()}
+
+## 3-tier Company Harness value ladder
+
+- **Tier 1: Company Brain OS / Self-Serve Kit (Entry)**
+- **Tier 2: Done-For-You Company Brain Deployment ($2,500 one-time setup + $500/mo managed ingestion & sync, 5-7 Day Turnaround)**
+- **Tier 3: Full Company Harness & Agent Factory + ADP ($5,000-$50,000 custom department-wide rollout)**
+- **Primary action:** Start 60s Audit to Unlock Scope → ${absoluteUrl('/audits/company-brain')}
+
+## Legacy agent workforce pricing
 
 ${PRICING.h2}
 
@@ -269,6 +320,8 @@ Updated: ${SITE_UPDATED}
 `
 
 export const faqMarkdown = () => `# Questions and answers
+
+${agentDefinitionsMarkdown()}
 
 ${FAQS.map((item) => `## ${item.q}\n${item.a}`).join('\n\n')}
 
@@ -351,6 +404,8 @@ export const llmsSummary = () => `# ${BRAND.name}
 ## What AI Agentship is
 
 ${BRAND.positioningNote}
+
+${agentDefinitionsMarkdown()}
 
 ## Category
 

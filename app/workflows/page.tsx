@@ -1,0 +1,31 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ContentShell } from '@/components/content-shell'
+import { WorkflowsExplorer } from '@/components/workflows-explorer'
+import { WORKFLOWS } from '@/content/workflows'
+import { GUIDES } from '@/content/guides'
+import { BRAND, absoluteUrl } from '@/lib/offer'
+import { serializeJsonLd } from '@/lib/site-discovery'
+import { metadataForPage } from '@/lib/seo'
+
+export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, 'Expansive AEO/SEO workflow library. 10 production workflows, 8 long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.', '/workflows')
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: 'Production Workflows', url: absoluteUrl('/workflows'), numberOfItems: WORKFLOWS.length },
+    { '@type': 'ItemList', itemListElement: WORKFLOWS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: absoluteUrl(`/workflows/${w.slug}`) })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') }, { '@type': 'ListItem', position: 2, name: 'Workflows', item: absoluteUrl('/workflows') }] },
+  ],
+}
+
+export default function WorkflowsPage() {
+  return (
+    <ContentShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+      <header className="page-hero !px-0 !pt-0" aria-labelledby="workflows-h"><span className="section-eyebrow">AEO/SEO Blueprint &amp; Article Hub</span><h1 id="workflows-h" className="mt-3">Production Workflows</h1><p className="mt-5 max-w-3xl text-lg text-slate-600">Searchable, filterable, statically generated workflows for Company Brain, Agent Factory & Harness, and Agentic Document Processing. Every workflow includes AEO quick answer, architecture badges, execution pipeline, copyable SKILL.md, JSON-LD, and embedded 60s audit CTA.</p></header>
+      <section className="py-12 px-6"><div className="mx-auto max-w-7xl"><WorkflowsExplorer /></div></section>
+      <section className="py-12 px-6" aria-labelledby="guides-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">Long-form AEO/SEO Authority Articles</span><h2 id="guides-h" className="mt-3">8 Technical Guides</h2><div className="mt-6 grid gap-4 md:grid-cols-2">{GUIDES.map((g) => <Link key={g.slug} href={`/workflows/guides/${g.slug}`} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-900"><h3 className="text-base font-semibold">{g.title}</h3><p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{g.answer}</p></Link>)}</div></div></section>
+    </ContentShell>
+  )
+}

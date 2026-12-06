@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { CTAS } from '@/lib/offer'
 import { CompanyHarnessAuditQuiz } from '@/components/company-harness-audit-quiz'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
+import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 
 const analysts = [
@@ -14,7 +14,7 @@ const analysts = [
     title: 'Sales & Revenue Strategy Analyst',
     body: 'Turns 15-minute discovery calls, CRM data, and past proposals into cited account research trackers and priced SOWs. Track pipeline quality, win rate, cycle time, rework, approval latency, and cost per completed task.',
     tag: 'skills / sales-strategy.md',
-    href: '/agentic-crm',
+    href: '/what-we-ship/company-brain',
   },
   {
     title: 'Deal, Finance & Diligence Analyst (ADP Module)',
@@ -29,11 +29,12 @@ const analysts = [
 ]
 
 const harnessLayers = [
-  ['01. Company Brain (Your Frameworks & IP)', 'Permanent memory of SOPs, frameworks, pricing, transcripts, evidence, firm rules, and past decisions.'],
-  ['02. Departmental Skills Packs (SKILL.md)', 'Role-specific playbooks, rubrics, examples, guardrails, approval thresholds, and handoffs for every analyst agent.'],
-  ['03. Governed MCP Tool Mesh', 'Permissioned connectors into Slack, Drive, Notion, transcripts, CRM, finance, project tools, and internal data with audit logs.'],
-  ['04. Sandboxed Agent Computer', 'Private client-owned runtime for scheduled, long-running, browser, file, and cross-tool work outside employee laptops.'],
-  ['05. Slack Approval Gates', 'Monochrome Slack approval cards with cited drafts, changes, confidence, cost, risk, and one-click approve, edit, or reject controls.'],
+  ['01. Company Brain (Shared Knowledge Layer)', 'One governed, permissioned, version-controlled memory layer for SOPs, transcripts, pricing, past deals, frameworks, and evidence.'],
+  ['02. The Agent Factory (Role Minting, Rubrics & Eval Engine)', 'Mint, test, version, evaluate, and deploy new department-specific AI Strategy Analysts from shared context and SKILL.md blueprints.'],
+  ['03. Departmental Skills Packs (SKILL.md Playbooks)', 'Role-specific instructions, examples, guardrails, approval thresholds, handoffs, and deterministic rubrics.'],
+  ['04. Agentic Document Processing (Human-Grade Visual Parsing)', 'Read messy PDFs, scans, invoices, tables, data rooms, and contracts with structured outputs and clickable bounding-box citations.'],
+  ['05. Governed MCP Tool Mesh & Sandboxed Agent Computer', 'Permissioned connectors, audit logs, private long-running compute, scheduled jobs, browser work, and safe tool execution.'],
+  ['06. Monochrome Slack Approval Gates', 'Approve, edit, or reject high-stakes actions with cited drafts, verified tie-outs, confidence, cost, and risk.'],
 ]
 
 export function HomepageOrg() {
@@ -45,31 +46,32 @@ export function HomepageOrg() {
             <div className="hero-copy rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                COMPANY HARNESS DEPLOYMENT · DEPARTMENT-WIDE AI STRATEGY ANALYSTS
+                COMPANY BRAIN · AGENT FACTORY HARNESS · AGENTIC DOCUMENT PROCESSING
               </span>
 
               <h1 id="hero-h" className="hero-title mt-5 max-w-4xl text-3xl font-bold tracking-tight md:text-5xl">
-                Generic AI writes MBA fluff. Deploy a team of AI Strategy Analysts across every department, without adding $200k+ in monthly payroll.
+                Generic AI writes MBA fluff. Give every agent a shared Company Brain, and deploy an Agent Factory across every department.
               </h1>
 
               <p className="hero-lede mt-5 max-w-3xl text-base text-slate-600 md:text-lg">
-                We build the Company Harness that gives every department an AI Strategy Analyst trained on your firm’s frameworks, call transcripts, and market intelligence, delivering cited research trackers, diligence packs, and two-page decision drafts directly in Slack.
+                We install your Company Brain (shared knowledge for all agents), your Company Harness (sandboxed compute + Agent Factory), and human-grade Agentic Document Processing, delivering cited decision drafts and verified tie-outs directly in Slack in 5-7 days.
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <a href="#harness-audit" className="glass-button glass-button--primary">
-                  Build My AI Strategy Analyst Blueprint (60s Audit) →
+                <a href="/audits/company-brain" className="glass-button glass-button--primary">
+                  Build My Company Brain Blueprint (60s Audit) →
                 </a>
-                <Link href={CTAS.booking.url || 'https://cal.com'} className="glass-button">
-                  Book 15-Min Scoping Call
+                <Link href="/workflows" className="glass-button">
+                  Browse Production Workflows →
                 </Link>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2" aria-label="Proof">
                 {[
-                  'Live in 7 Days',
-                  '$150k/Yr Analyst Output at Compute Cost',
-                  'Clickable Source Citations',
+                  'Live in 5-7 Days',
+                  'Shared Agent Knowledge',
+                  'Agent Factory Runtime',
+                  'Bounding-Box PDF Citations',
                   '100% Client-Owned Stack',
                 ].map((pill) => (
                   <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
@@ -85,6 +87,8 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <CompanyHarnessPillars />
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
@@ -151,9 +155,10 @@ export function HomepageOrg() {
             {analysts.map((a) => (
               <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900">
                 <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-600">{a.tag}</span>
+                <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Uses: Company Brain + Agent Factory + ADP</span>
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
-                {'href' in a && a.href ? <Link href={a.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Deploy Agentic CRM →</Link> : null}
+                {'href' in a && a.href ? <Link href={a.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Deploy Company Brain →</Link> : null}
                 <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack approval card: Approve · Edit · Reject</div>
               </article>
             ))}
@@ -163,8 +168,8 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Under the Hood: The 5-Layer Company Harness (Installed in 7 Days)</span>
-          <h2 id="harness-layers-h" className="mt-3">Inside the 5-Layer Company Harness Architecture</h2>
+          <span className="section-eyebrow">Under the Hood: The 6-Layer Company Harness (Installed in 5-7 Days)</span>
+          <h2 id="harness-layers-h" className="mt-3">Inside the 6-Layer Company Harness Architecture</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
             {harnessLayers.map(([title, body]) => (
               <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">

@@ -1,0 +1,82 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+
+const pillars = [
+  {
+    id: 'brain',
+    n: 'Pillar 01',
+    title: 'Company Brain (Shared Knowledge Layer)',
+    body: 'One governed memory layer accessed by every agent. Zero forced migration off Drive, Notion, or Slack.',
+    href: '/what-we-ship/company-brain',
+    cta: 'Explore Company Brain →',
+    preview: `company-brain/
+  frameworks/
+    sales-playbook.md
+    proposal-rubric.md
+  pricing-rules.md
+  call-transcripts/
+    2026-12-06-discovery.md
+  sop-vault/
+    onboarding.md
+    approval-policy.md`,
+  },
+  {
+    id: 'factory',
+    n: 'Pillar 02',
+    title: 'Company Harness & Agent Factory (Execution & Minting Layer)',
+    body: 'Long-running agent computers paired with an internal Agent Factory that spins up, evaluates, and governs new departmental AI Strategy Analysts.',
+    href: '/what-we-ship/company-harness',
+    cta: 'Explore Company Harness →',
+    preview: `SKILL.md + Company Brain
+  -> Agent Factory
+  -> Test + Version + Rubric
+  -> Sandboxed Compute
+  -> MCP Tool Mesh
+  -> Slack Approval Gate
+  -> Deployed Analyst`,
+  },
+  {
+    id: 'adp',
+    n: 'Pillar 03',
+    title: 'Agentic Document Processing (Human-Grade Document Layer)',
+    body: 'The visual intelligence layer where agents read contracts, invoices, and 500-page data rooms like humans, so downstream workflows never break.',
+    href: '/what-we-ship/document-processing',
+    cta: 'Explore Document Processing →',
+    preview: `PDF page 142
+  table row / column header retained
+  [bbox: 142, 310, 480, 355]
+  -> extracted cell
+  -> deterministic tie-out
+  -> Verified Tie-Out`,
+  },
+] as const
+
+export function CompanyHarnessPillars() {
+  const [active, setActive] = useState<string>('brain')
+  const pillar = pillars.find((p) => p.id === active) ?? pillars[0]
+
+  return (
+    <section className="py-20 px-6" aria-labelledby="pillars-h">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+        <span className="section-eyebrow">What We Ship</span>
+        <h2 id="pillars-h" className="mt-3">The 3-Pillar Stack</h2>
+        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Company Brain + Company Harness & Agent Factory + Agentic Document Processing. Interactive architecture cards with terminal and file-tree previews.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3" role="tablist" aria-label="Three pillar stack">
+          {pillars.map((p) => (
+            <button key={p.id} type="button" role="tab" aria-selected={active === p.id} aria-controls={`pillar-${p.id}`} onClick={() => setActive(p.id)} className={`rounded-xl border p-5 text-left shadow-sm transition-colors ${active === p.id ? 'border-slate-900 bg-white' : 'border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50'}`}>
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{p.n}</span>
+              <span className="mt-2 block text-base font-semibold text-slate-900 break-words">{p.title}</span>
+              <span className="mt-2 block text-[13px] leading-relaxed text-muted-foreground">{p.body}</span>
+            </button>
+          ))}
+        </div>
+        <div id={`pillar-${pillar.id}`} role="tabpanel" className="mt-5 grid gap-5 rounded-xl border border-slate-200 bg-white p-5 lg:grid-cols-2">
+          <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[12px] leading-relaxed text-slate-700">{pillar.preview}</pre>
+          <div><h3 className="text-lg font-semibold">{pillar.title}</h3><p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{pillar.body}</p><Link href={pillar.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">{pillar.cta}</Link></div>
+        </div>
+      </div>
+    </section>
+  )
+}

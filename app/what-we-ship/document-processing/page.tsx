@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ContentShell } from '@/components/content-shell'
+import { BRAND } from '@/lib/offer'
+import { metadataForPage } from '@/lib/seo'
+
+export const metadata: Metadata = metadataForPage(
+  `Agentic Document Processing | ${BRAND.name}`,
+  'Agentic Document Processing. Human-grade visual parsing for messy PDFs, scans, tables, data rooms, contracts, invoices. Bounding-box citations, deterministic tie-outs, structured output. 60s Document Workflow Audit.',
+  '/what-we-ship/document-processing',
+)
+
+const cases = [
+  'PE/VC Data Rooms',
+  'Accounting Close & Tie-Outs',
+  'Commercial Insurance Policy Comparisons',
+  'Legal Contract Redlines',
+]
+
+export default function DocumentProcessingPage() {
+  return (
+    <ContentShell>
+      <header className="page-hero !px-0 !pt-0" aria-labelledby="adp-h"><span className="section-eyebrow">LAYER 03 · DOCUMENT ENGINE</span><h1 id="adp-h" className="mt-3 max-w-4xl">Agentic Document Processing: Where Agents Read Messy Documents Like Humans, So Everything Works.</h1><p className="mt-5 max-w-3xl text-lg text-slate-600">The specialized perception and extraction layer where agents read, parse, cross-reference, and verify messy real-world documents, PDFs, scans, invoices, data rooms, and contracts like humans do, so downstream workflows actually work without breaking on tables or layouts.</p></header>
+      <section className="py-16 px-6" aria-labelledby="ocr-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">Why Standard OCR &amp; RAG Fail</span><h2 id="ocr-h" className="mt-3">Complex multi-column financial tables, scanned signatures, footnotes, and cross-document tie-outs break standard text chunking.</h2><p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Text-only retrieval loses reading order, table headers, merged cells, layout, handwriting, figures, and visual evidence. Human-grade visual grounding needs both machine-readable structure and rendered source regions.</p></div></section>
+      <section className="py-16 px-6" aria-labelledby="grounding-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">Human-Grade Visual Grounding</span><h2 id="grounding-h" className="mt-3">Visual inspection, structured JSON, math checks, clickable PDF bounding-box citations.</h2><div className="mt-6 grid gap-5 md:grid-cols-2"><div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="text-lg font-semibold">ADP pipeline</h3><p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">Inspect pages visually. Extract structured output. Reconstruct tables. Preserve reading order. Reconcile numbers. Attach source version, page, and region. Verify tie-outs.</p></div><pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[12px] leading-relaxed text-slate-700">{`[bbox: 142, 310, 480, 355] -> Verified Tie-Out
+page: 142
+table header retained
+row + column association
+source version retained
+structured JSON / database output`}</pre></div></div></section>
+      <section className="py-16 px-6" aria-labelledby="cases-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">High-Stakes Use Cases</span><h2 id="cases-h" className="mt-3">Where human-grade document work is required.</h2><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{cases.map((c) => <article key={c} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm text-[14px] font-semibold text-slate-900">{c}</article>)}</div></div></section>
+      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Test messy documents on real files.</h2><Link href="/audits/document-workflow" className="glass-button glass-button--primary mt-6">Run the 60s Document Workflow Audit →</Link></div></section>
+    </ContentShell>
+  )
+}

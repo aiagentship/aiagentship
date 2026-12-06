@@ -43,10 +43,12 @@ export function Navbar() {
                 return (
                   <div key={link.url + link.label} className="group relative">
                     <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded="false">{link.label} ▾</button>
-                    <div className="invisible absolute left-0 top-full z-50 min-w-60 rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-[visibility,opacity] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="invisible absolute left-0 top-full z-50 min-w-72 max-w-[min(32rem,calc(100vw-32px))] rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-[visibility,opacity] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       {children.map((child) => (
-                        <Link key={child.url} href={child.url} className="block rounded-lg px-3 py-2 text-[13px] text-[#111111] hover:bg-[#F8FAFC]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
-                          {child.label}
+                        <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[13px] text-[#111111] hover:bg-[#F8FAFC]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
+                          <span className="block font-semibold break-words">{child.label}</span>
+                          {'tag' in child && child.tag ? <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-slate-500">{child.tag}</span> : null}
+                          {'description' in child && child.description ? <span className="mt-1 block text-[11px] leading-relaxed text-slate-500 break-words">{child.description}</span> : null}
                         </Link>
                       ))}
                     </div>

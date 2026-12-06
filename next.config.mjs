@@ -11,6 +11,9 @@ const nextConfig = {
       { source: '/token-cost-estimator/:path*', destination: '/ai-cost-estimator/:path*', permanent: true },
       { source: '/industries', destination: '/who-we-serve', permanent: true },
       { source: '/industries/:path*', destination: '/who-we-serve/:path*', permanent: true },
+      { source: '/audits/agentic-crm', destination: '/audits/company-brain', permanent: true },
+      { source: '/agentic-crm', destination: '/audits/company-brain', permanent: true },
+      { source: '/audits/agentic-crm/:path*', destination: '/audits/company-brain', permanent: true },
     ]
   },
 }
