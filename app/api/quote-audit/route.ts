@@ -30,6 +30,7 @@ export async function POST(request: NextRequest) {
   const documentTypes = Array.isArray(body.document_types) ? body.document_types.map((x) => String(x).slice(0, 60)).slice(0, 12) : []
   const avgPagesPerDoc = String(body.avg_pages_per_doc ?? '').trim().slice(0, 40)
   const teamSizeReviewing = String(body.team_size_reviewing ?? '').trim().slice(0, 40)
+  const organizationStage = String(body.organization_stage ?? '').trim().slice(0, 60)
   const deploymentMode = String(body.deployment_mode ?? '').trim().slice(0, 80)
   const workEmail = String(body.work_email ?? '').trim().slice(0, 320)
   const samplePdfUrl = String(body.sample_pdf_url ?? '').trim().slice(0, 500)
@@ -64,6 +65,7 @@ export async function POST(request: NextRequest) {
     document_types: documentTypes,
     avg_pages_per_doc: avgPagesPerDoc || null,
     team_size_reviewing: teamSizeReviewing || null,
+    organization_stage: organizationStage || null,
     deployment_mode: deploymentMode || null,
     ...quote,
     build_price: BUILD_PRICE,

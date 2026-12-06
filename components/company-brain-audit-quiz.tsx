@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
 const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
+const ORGANIZATION_STAGES = ['Startup / Boutique', 'Growth Business', 'Enterprise'] as const
 const KNOWLEDGE_SOURCES = ['Google Drive / SharePoint', 'Notion / Confluence', 'Slack / Teams', 'Call Transcripts', 'PDFs & Financial Spreadsheets'] as const
 const BOTTLENECKS = [
   'Senior staff constantly re-explaining SOPs, pricing, or frameworks',
@@ -23,6 +24,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
   const [companyName, setCompanyName] = useState(initialCompanyName)
   const [url, setUrl] = useState(initialWebsiteUrl)
   const [teamSize, setTeamSize] = useState('')
+  const [organizationStage, setOrganizationStage] = useState('')
   const [sources, setSources] = useState<string[]>([])
   const [bottlenecks, setBottlenecks] = useState<string[]>([])
   const [permission, setPermission] = useState('')
@@ -38,6 +40,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
       if (!companyName.trim()) return 'Enter company name.'
       if (!url.trim()) return 'Enter company URL.'
       if (!teamSize) return 'Select team size.'
+      if (!organizationStage) return 'Select organization stage.'
       if (sources.length === 0) return 'Select at least one knowledge source.'
     }
     if (current === 1 && bottlenecks.length === 0) return 'Select at least one context bottleneck.'
@@ -59,6 +62,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           <div><label htmlFor="cb-company" className="block text-sm font-semibold">Company Name <span className="text-red-600">*</span></label><input id="cb-company" name="company_name" autoComplete="organization" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={`${inputCls} mt-2`} /></div>
           <div><label htmlFor="cb-url" className="block text-sm font-semibold">Company URL <span className="text-red-600">*</span></label><input id="cb-url" name="website_url" type="url" inputMode="url" autoComplete="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" className={`${inputCls} mt-2`} /></div>
           <fieldset><legend className="text-sm font-semibold">Team Size <span className="text-red-600">*</span></legend><div className="mt-2 flex flex-wrap gap-2">{TEAM_SIZES.map((t) => <Chip key={t} active={teamSize === t} onClick={() => setTeamSize(t)}>{t}</Chip>)}</div></fieldset>
+          <fieldset><legend className="text-sm font-semibold">Organization Stage <span className="text-red-600">*</span></legend><div className="mt-2 flex flex-wrap gap-2">{ORGANIZATION_STAGES.map((stage) => <Chip key={stage} active={organizationStage === stage} onClick={() => setOrganizationStage(stage)}>{stage}</Chip>)}</div></fieldset>
           <fieldset><legend className="text-sm font-semibold">Knowledge Sources <span className="text-red-600">*</span></legend><div className="mt-2 flex flex-wrap gap-2">{KNOWLEDGE_SOURCES.map((s) => <Chip key={s} active={sources.includes(s)} onClick={() => setSources((v) => toggle(v, s))}>{s}</Chip>)}</div></fieldset>
         </>}
         {step === 1 && <fieldset><legend className="text-sm font-semibold">Context Bottlenecks <span className="text-red-600">*</span></legend><div className="mt-2 grid gap-2">{BOTTLENECKS.map((b) => <Chip key={b} active={bottlenecks.includes(b)} onClick={() => setBottlenecks((v) => toggle(v, b))}>{b}</Chip>)}</div></fieldset>}
@@ -68,10 +72,10 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
         </>}
         {step === 3 && <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <h3 className="text-lg font-semibold">Your Company Brain Blueprint</h3>
-          <div className="grid gap-3 sm:grid-cols-2"><Metric label="Company Brain Readiness Score" value={`${score} / 100`} /><Metric label="5-7 Day Rollout Plan" value="Connect -> Structure -> Permission -> MCP -> Evaluate" /></div>
+          <div className="grid gap-3 sm:grid-cols-2"><Metric label="Company Brain Readiness Score" value={`${score} / 100`} /><Metric label="Organization Stage" value={organizationStage || 'Not selected'} /><Metric label="5-7 Day Rollout Plan" value="Connect -> Structure -> Permission -> MCP -> Evaluate" /></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Priority Connector Stack</p><p className="mt-1 text-[13px] text-slate-700">{sources.join(', ') || 'Select sources in Step 1'}</p></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Vault &amp; Permission Schema</p><p className="mt-1 text-[13px] text-slate-700">company-brain/ + {permission || 'permission model'} + {primaryInterface || 'primary interface'}</p></div>
-          <Link href="/audits/company-harness" className="glass-button glass-button--primary w-full">Generate Full Scope &amp; Quote →</Link>
+          <Link href={organizationStage ? `/audits/company-harness?stage=${encodeURIComponent(organizationStage)}` : '/audits/company-harness'} className="glass-button glass-button--primary w-full">Generate Full Scope &amp; Quote →</Link>
         </div>}
         {error && <p role="alert" className="text-[14px] text-red-600">{error}</p>}
         <div className="flex flex-wrap items-center justify-between gap-3">{step > 0 ? <button type="button" className="glass-button" onClick={() => setStep(step - 1)}>Back</button> : <span />}{step < 3 ? <button type="button" className="glass-button glass-button--primary" onClick={next}>Next</button> : null}</div>

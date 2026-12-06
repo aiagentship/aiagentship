@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react'
 
 const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
+const ORGANIZATION_STAGES = ['Startup / Boutique', 'Growth Business', 'Enterprise'] as const
 const AI_SETUPS = [
   'Team manually typing prompts into ChatGPT / Claude web',
   'Operators / devs using Claude Code, Codex, or Cursor manually',
@@ -42,11 +43,12 @@ type Blueprint = {
   domain_expert_agents?: string[]
 }
 
-export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = '', initialWebsiteUrl = '' }: { compact?: boolean; initialCompanyName?: string; initialWebsiteUrl?: string }) {
+export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = '', initialWebsiteUrl = '', initialOrganizationStage = '' }: { compact?: boolean; initialCompanyName?: string; initialWebsiteUrl?: string; initialOrganizationStage?: string }) {
   const [step, setStep] = useState(0)
   const [companyName, setCompanyName] = useState(initialCompanyName)
   const [websiteUrl, setWebsiteUrl] = useState(initialWebsiteUrl)
   const [teamSize, setTeamSize] = useState('')
+  const [organizationStage, setOrganizationStage] = useState(initialOrganizationStage)
   const [currentAiSetup, setCurrentAiSetup] = useState('')
   const [weeklyPromptingHours, setWeeklyPromptingHours] = useState('')
   const [toolStack, setToolStack] = useState<string[]>([])
@@ -68,6 +70,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
       if (!companyName.trim()) return 'Enter your company name.'
       if (!websiteUrl.trim()) return 'Enter your company website URL.'
       if (!teamSize) return 'Select your team size.'
+      if (!organizationStage) return 'Select your organization stage.'
       if (!currentAiSetup) return 'Select your current AI setup.'
       if (!weeklyPromptingHours) return 'Select weekly prompting hours.'
     }
@@ -99,6 +102,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           company_name: companyName.trim(),
           website_url: websiteUrl.trim(),
           team_size: teamSize,
+          organization_stage: organizationStage,
           current_ai_setup: currentAiSetup,
           weekly_prompting_hours: weeklyPromptingHours,
           tool_stack: toolStack,
@@ -168,6 +172,12 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
               <p className="text-sm font-semibold">Team Size <Required /></p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {TEAM_SIZES.map((t) => <Chip key={t} active={teamSize === t} onClick={() => setTeamSize(t)}>{t}</Chip>)}
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-semibold">Organization Stage <Required /></p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {ORGANIZATION_STAGES.map((stage) => <Chip key={stage} active={organizationStage === stage} onClick={() => setOrganizationStage(stage)}>{stage}</Chip>)}
               </div>
             </div>
             <div>

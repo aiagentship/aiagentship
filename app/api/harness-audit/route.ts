@@ -60,6 +60,7 @@ export async function POST(request: NextRequest) {
   const companyName = String(body.company_name ?? '').trim().slice(0, 160)
   const websiteUrl = String(body.website_url ?? '').trim().slice(0, 300)
   const teamSize = String(body.team_size ?? '').trim().slice(0, 60)
+  const organizationStage = String(body.organization_stage ?? '').trim().slice(0, 60)
   const currentAiSetup = String(body.current_ai_setup ?? '').trim().slice(0, 160)
   const weeklyPromptingHours = String(body.weekly_prompting_hours ?? '').trim().slice(0, 60)
   const toolStack = list(body.tool_stack)
@@ -98,6 +99,7 @@ export async function POST(request: NextRequest) {
   )))
 
   const result = {
+    organization_stage: organizationStage || null,
     agent_readiness_score: score,
     annual_hours_reclaimed: annualHoursReclaimed,
     weekly_hours_reclaimed: Math.round(weeklyHours * AUTOMATION_RATE),
@@ -147,9 +149,10 @@ export async function POST(request: NextRequest) {
 
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;color:#18181b;">
     <h1 style="font-size:22px;">Your Custom Company Harness &amp; Domain-Trained Expert Agent Blueprint</h1>
-    <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Thanks ${escapeHtml(fullName)}. We are deploying a governed Company Harness inside your stack in ${DELIVERY_DAYS} days, with mandatory human approval gates.</p>
+    <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Thanks ${escapeHtml(fullName)}. We are deploying a governed Company Harness inside your stack in 5-7 days, with mandatory human approval gates.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:16px 0;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
       <tr><td style="padding:12px 16px;"><strong>Company:</strong> ${escapeHtml(companyName)}</td></tr>
+      <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Organization stage:</strong> ${escapeHtml(organizationStage || 'Not provided')}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Agent Readiness Score:</strong> ${score}/100</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Annual hours reclaimed:</strong> ${annualHoursReclaimed.toLocaleString()} hrs/yr</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Estimated dollar value reclaimed:</strong> $${estimatedDollarValueReclaimed.toLocaleString()}</td></tr>
@@ -158,7 +161,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Recommended MCP connectors:</strong> ${recommendedMcpConnectors.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Skills Packs:</strong> ${customSkillsPacks.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
     </table>
-    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://cal.com">Book 15-Min Scoping Call</a> · <a href="https://www.aiagentship.com/adp">Explore ADP Document Harnesses</a> · <a href="https://www.aiagentship.com/document-audit">Run 60s Document Audit</a></p>
+    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://www.aiagentship.com/audits/company-brain">Map Your Company Brain (60s)</a> · <a href="https://www.aiagentship.com/audits/company-harness">Scope Your Company Harness (60s)</a> · <a href="https://www.aiagentship.com/audits/document-workflow">Audit Your Document Workflow (60s)</a></p>
     <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
     <p style="font-size:12px;color:#71717a;"><strong>AI Agentship · Company Harness Infrastructure Deployment</strong><br/>www.aiagentship.com | chat@aiagentship.com</p>
   </div>`

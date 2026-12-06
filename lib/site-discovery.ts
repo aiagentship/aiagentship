@@ -311,6 +311,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **24 target industries:** ${absoluteUrl('/who-we-serve')}
+- **Segments served:** Startups / Boutique Firms, Growth Businesses, and Enterprises, across all 24 verticals.
 - **Workflows library:** ${absoluteUrl('/workflows')}
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
 - **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
@@ -353,6 +354,13 @@ ${agentDefinitionsMarkdown()}
 - **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
 - **Ownership:** Clients own 100% of code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API/compute billing. Zero token markup.
 - **Primary action:** Map Your Company Brain (60s Audit) -> ${absoluteUrl('/audits/company-brain')}
+
+## Built for Every Stage
+
+- **Startups / Boutique Firms:** Start with the fixed $2,500 Company Brain deployment + optional $500/mo FinOps Care. One high-value workflow, 5-7 days, to scale Service-as-Software fast.
+- **Growth Businesses:** Layer on departmental Domain-Trained Expert Agents in the Company Harness.
+- **Enterprises:** Deploy private VPC Company Harnesses with Domain Fine-Tuning and Agentic Document Processing.
+- Forward Deployed Operators deploy across Startups, Growth Businesses, and Enterprises in all 24 verticals.
 
 Source: ${absoluteUrl('/pricing.md')}
 Updated: ${SITE_UPDATED}

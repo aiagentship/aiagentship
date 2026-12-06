@@ -46,6 +46,7 @@ const BOTTLENECKS = ['Inbox chasing & missing documents', 'Copy-pasting PDF numb
 const STACKS = ['Google Drive', 'Excel / Google Sheets', 'Slack', 'CRM / ERP', 'Virtual Data Room (VDR)', 'Notion / Airtable', 'Private VPC']
 
 const STEPS = ['Vertical & document types', 'Volume, complexity & team', 'Stack & hosting', 'Website URL & work email']
+const ORGANIZATION_STAGES = ['Startup / Boutique', 'Growth Business', 'Enterprise'] as const
 
 function LivePreview({ quote }: { quote: QuoteCalculation }) {
   return (
@@ -72,6 +73,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [monthlyDocs, setMonthlyDocs] = useState<MonthlyDocs | ''>('')
   const [avgPages, setAvgPages] = useState<AvgPagesPerDoc | ''>('')
   const [teamSize, setTeamSize] = useState<TeamSizeReviewing | ''>('')
+  const [organizationStage, setOrganizationStage] = useState('')
   const [bottleneck, setBottleneck] = useState('')
   const [stack, setStack] = useState<string[]>([])
   const [deploymentMode, setDeploymentMode] = useState<DeploymentMode | ''>('')
@@ -96,7 +98,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   }), [vertical, docTypes, monthlyDocs, avgPages, teamSize, deploymentMode, stack])
 
   const inputCls = 'glass-input w-full px-4 py-3 text-[15px]'
-  const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages && teamSize)
+  const hasRequiredSelection = Boolean(vertical && monthlyDocs && avgPages && teamSize && organizationStage)
   const selectedVertical = VERTICALS.find((v) => v.value === vertical)
 
   function validationError(currentStep: number): string {
@@ -105,6 +107,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
       if (!monthlyDocs) return 'Select your monthly document count.'
       if (!avgPages) return 'Select your average pages per document.'
       if (!teamSize) return 'Select your team size.'
+      if (!organizationStage) return 'Select your organization stage.'
     }
     if (currentStep === 3) {
       if (!url.trim()) return 'Enter your company website URL.'
@@ -139,6 +142,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           document_types: docTypes,
           avg_pages_per_doc: avgPages,
           team_size_reviewing: teamSize,
+          organization_stage: organizationStage,
           deployment_mode: deploymentMode,
           ...preview,
           build_price: BUILD_PRICE,
@@ -165,7 +169,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
           <li>3. Emailing the PDF to {email}, usually under a minute.</li>
         </ol>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="https://cal.com" className="glass-button glass-button--primary">Want a human walkthrough? Book 15-minute scoping call</Link>
+          <Link href="/audits/company-harness" className="glass-button glass-button--primary">Want a human walkthrough? Scope Your Company Harness (60s)</Link>
         </div>
       </div>
     )
@@ -238,6 +242,17 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
                     <button type="button" key={t} aria-pressed={teamSize === t} onClick={() => setTeamSize(t)}
                       className={`glass-chip cursor-pointer px-3 py-1.5 text-[12.5px] font-semibold transition ${teamSize === t ? 'glass-chip--accent' : 'hover:border-white/90'}`}>
                       {formatQuoteOptionLabel(t)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="block text-sm font-semibold">Organization Stage *</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {ORGANIZATION_STAGES.map((stage) => (
+                    <button type="button" key={stage} aria-pressed={organizationStage === stage} onClick={() => setOrganizationStage(stage)}
+                      className={`glass-chip cursor-pointer px-3 py-1.5 text-[12.5px] font-semibold transition ${organizationStage === stage ? 'glass-chip--accent' : 'hover:border-white/90'}`}>
+                      {stage}
                     </button>
                   ))}
                 </div>
