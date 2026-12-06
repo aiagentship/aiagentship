@@ -34,7 +34,7 @@ const pillars = [
   -> Test + Version + Rubric
   -> Sandboxed Compute
   -> MCP Tool Mesh
-  -> Slack Approval Gate
+  -> Slack & Telegram Approval Gate
   -> Deployed Analyst`,
   },
   {

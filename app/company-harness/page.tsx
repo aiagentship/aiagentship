@@ -34,11 +34,14 @@ const analysts = [
 ]
 
 const layers = [
-  ['01. Company Brain (Your IP, Frameworks & Call Wisdom)', 'Permanent memory of SOPs, frameworks, pricing logic, transcripts, firm rules, prior decisions, and evidence.', 'company-brain/frameworks.md'],
-  ['02. Strategy Skills Packs (SKILL.md)', 'Repeatable role instructions, rubrics, templates, examples, guardrails, approval thresholds, and handoffs for every agent.', 'skills/diligence-pack.md'],
-  ['03. Governed MCP Tool Mesh', 'Permissioned connectors into Drive, Notion, Slack, transcripts, CRM, finance, project tools, and internal data with audit logs.', 'mcp-tools.yml'],
-  ['04. Sandboxed Agent Computer', 'Private client-owned runtime for long-running, scheduled, browser, file, and cross-tool work outside employee laptops.', 'agent-computer.md'],
-  ['05. One-Click Slack Approval Gates', 'Reviewable drafts with citations, confidence, changes, cost, and risk; approve, reject, or edit before external action.', 'approvals.md'],
+  ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, Slack & Telegram, and transcripts.', 'company-brain/frameworks.md'],
+  ['02. Model Router (Frontier & Private Open Models)', 'Task-level routing across Claude, GPT, Gemini, and self-hosted open-weight models with strict token budgets.', 'model-router.md'],
+  ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'agent-computer.md'],
+  ['04. The Agent Factory (Role Minting & Eval Engine)', 'Meta-system that mints, benchmarks, and versions new departmental Strategy Analysts against deterministic rubrics.', 'agent-factory.md'],
+  ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'skills/diligence-pack.md'],
+  ['06. Governed MCP Tool Mesh (Zero-Migration Connectors)', 'Read/write Model Context Protocol bridges into Slack & Telegram, Drive, CRM, ERP, and internal databases with full audit logs.', 'mcp-tools.yml'],
+  ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'verification-finops.md'],
+  ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards with clickable source citations and confidence scores.', 'approvals.md'],
 ]
 
 export default function CompanyHarnessPage() {
@@ -73,7 +76,7 @@ export default function CompanyHarnessPage() {
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
                 <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-500">
-                  Slack approval card: Approve · Edit · Reject
+                  Slack & Telegram approval card: Approve · Edit · Reject
                 </div>
               </article>
             ))}
@@ -84,8 +87,8 @@ export default function CompanyHarnessPage() {
       <section className="!py-16" aria-labelledby="layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">7-Day Deployment</span>
-          <h2 id="layers-h" className="mt-3">Inside the 5-Layer Company Harness Architecture</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+          <h2 id="layers-h" className="mt-3">Inside the 8-Layer Company Harness Architecture</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {layers.map(([title, body, tag]) => (
               <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <span className="font-mono text-[11px] text-slate-500">{tag}</span>

@@ -19,10 +19,10 @@ export const GUIDES: Guide[] = [
   {
     slug: 'what-is-a-company-harness-and-agent-factory',
     title: 'What Is a Company Harness? Inside the Agent Factory Architecture for Enterprise Knowledge Work',
-    answer: 'A Company Harness is the governed execution runtime around a Company Brain: sandboxed compute, MCP tools, SKILL.md, evaluation, ADP, Slack approval, and an Agent Factory that mints departmental AI Strategy Analysts.',
+    answer: 'A Company Harness is the governed execution runtime around a Company Brain: sandboxed compute, MCP tools, SKILL.md, evaluation, ADP, Slack & Telegram approval, and an Agent Factory that mints departmental AI Strategy Analysts.',
     body: ['An Agent Factory is a meta-system that mints, tests, versions, evaluates, and deploys role-specific agents from shared context and SKILL.md blueprints.', 'Enterprise knowledge work needs memory, runtime, tools, document perception, approvals, audit logs, and evaluation, not just a prompt.'],
     table: [{ left: 'Company Brain', right: 'Shared knowledge layer' }, { left: 'Company Harness', right: 'Execution runtime' }, { left: 'Agent Factory', right: 'Mint, test, version, deploy analysts' }, { left: 'ADP', right: 'Human-grade document processing' }],
-    architecture: 'Company Brain -> Agent Factory -> SKILL.md -> Sandboxed Compute -> MCP -> ADP -> Slack Approval',
+    architecture: 'Company Brain -> Agent Factory -> SKILL.md -> Sandboxed Compute -> MCP -> ADP -> Slack & Telegram Approval',
   },
   {
     slug: 'agentic-document-processing-explained',
@@ -58,8 +58,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'human-in-the-loop-slack-approval-gates',
-    title: 'Designing High-Trust Slack Approval Gates: How to Keep Humans in Control of Autonomous Agents',
-    answer: 'High-trust Slack approval gates pause high-stakes actions, show cited drafts, verified tie-outs, confidence, cost, and risk, and require Approve, Edit, or Reject before external action.',
+    title: 'Designing High-Trust Slack & Telegram Approval Gates: How to Keep Humans in Control of Autonomous Agents',
+    answer: 'High-trust Slack & Telegram approval gates pause high-stakes actions, show cited drafts, verified tie-outs, confidence, cost, and risk, and require Approve, Edit, or Reject before external action.',
     body: ['Autonomous agents prepare work; humans remain in control of high-stakes actions. Monochrome Slack cards make evidence inspectable.', 'No external action should happen without scoped permissions, audit logs, and approval thresholds.'],
     table: [{ left: 'Approve', right: 'Allow action' }, { left: 'Edit', right: 'Modify draft first' }, { left: 'Reject', right: 'Stop action' }, { left: 'Evidence', right: 'Citations, tie-outs, confidence, cost, risk' }],
     architecture: 'Agent -> Cited draft -> Slack gate -> Human decision -> Action / Stop',

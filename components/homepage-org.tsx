@@ -34,7 +34,7 @@ const harnessLayers = [
   ['03. Departmental Skills Packs (SKILL.md Playbooks)', 'Role-specific instructions, examples, guardrails, approval thresholds, handoffs, and deterministic rubrics.'],
   ['04. Agentic Document Processing (Human-Grade Visual Parsing)', 'Read messy PDFs, scans, invoices, tables, data rooms, and contracts with structured outputs and clickable bounding-box citations.'],
   ['05. Governed MCP Tool Mesh & Sandboxed Agent Computer', 'Permissioned connectors, audit logs, private long-running compute, scheduled jobs, browser work, and safe tool execution.'],
-  ['06. Monochrome Slack Approval Gates', 'Approve, edit, or reject high-stakes actions with cited drafts, verified tie-outs, confidence, cost, and risk.'],
+  ['06. Monochrome Slack & Telegram Approval Gates', 'Approve, edit, or reject high-stakes actions with cited drafts, verified tie-outs, confidence, cost, and risk.'],
 ]
 
 export function HomepageOrg() {
@@ -159,7 +159,7 @@ export function HomepageOrg() {
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
                 {'href' in a && a.href ? <Link href={a.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Deploy Company Brain →</Link> : null}
-                <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack approval card: Approve · Edit · Reject</div>
+                <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack & Telegram approval card: Approve · Edit · Reject</div>
               </article>
             ))}
           </div>
@@ -168,8 +168,8 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Under the Hood: The 6-Layer Company Harness (Installed in 5-7 Days)</span>
-          <h2 id="harness-layers-h" className="mt-3">Inside the 6-Layer Company Harness Architecture</h2>
+          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in 5-7 Days)</span>
+          <h2 id="harness-layers-h" className="mt-3">Inside the 8-Layer Company Harness Architecture</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
             {harnessLayers.map(([title, body]) => (
               <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">

@@ -230,7 +230,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 ## 2. Company Harness & The Agent Factory (The Execution & Generation Runtime)
 
-**Core Concept:** Long-running compute, sandboxed agent computers, MCP connectors, Slack approval gates, AND the **Agent Factory**, the meta-system that mints, tests, versions, and deploys new department-specific AI Strategy Analysts from shared Company Brain context and \`SKILL.md\` blueprints.
+**Core Concept:** Long-running compute, sandboxed agent computers, MCP connectors, Slack & Telegram approval gates, AND the **Agent Factory**, the meta-system that mints, tests, versions, and deploys new department-specific AI Strategy Analysts from shared Company Brain context and \`SKILL.md\` blueprints.
 
 **Copy Angle:** You do not hire individual brittle bots; you install an **Agent Factory** inside a governed Company Harness that spins up role-specific AI Strategy Analysts across every department on demand.
 
