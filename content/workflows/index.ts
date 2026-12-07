@@ -345,6 +345,26 @@ export const WORKFLOWS: Workflow[] = [
     faqs: [faq('Can it send to the client?', 'Only after a human approves.'), faq('Does it invent progress?', 'No. Missing evidence is stated as missing.')],
     cta: '60s Company Harness & Agent Factory Audit',
   },
+  {
+    slug: 'ai-project-manager-delivery-ops',
+    title: 'AI Project Manager & Delivery Ops',
+    answer: 'A Company Harness workflow that reads SOWs, kickoff transcripts, and project threads to track milestones, catch scope creep, draft client status briefs, and route Approve, Edit, or Reject cards to Slack or Telegram.',
+    pillar: 'Agent Factory & Harness',
+    industries: ['Consulting & Agencies', 'B2B Revenue', 'Technology'],
+    badges: ['Company Brain', 'Agent Factory', 'SKILL.md', 'ADP', 'MCP', 'Slack & Telegram Approval Gate'],
+    brainSources: ['Signed SOWs', 'Pricing guardrails', 'Kickoff transcripts', 'Project threads', 'Change log'],
+    skill: 'pm-delivery-ops',
+    adp: true,
+    mcp: ['Slack & Telegram', 'Google Drive', 'Jira', 'Notion', 'MCP'],
+    input: 'Signed SOW, kickoff call transcript, project plan, daily Slack or Telegram threads, change log.',
+    ingestion: 'Extract milestones, owners, dates, commitments, requests, and pricing references; link each to its source thread or page.',
+    reasoning: 'Compare requests to signed scope, detect unbilled work and stalled deliverables, reconcile effort, and draft a polite change-order or status brief with citations.',
+    approval: 'PM or partner approves every client-facing message, change order, and status report in Slack or Telegram.',
+    output: 'Milestone tracker, cited scope-creep alerts, change-order drafts, and weekly client status briefs.',
+    skillMd: `---\nname: pm-delivery-ops\ndescription: Project management and delivery operations with scope guardrails\n---\n\n# PM Delivery Ops\n\n- Read the signed SOW before judging scope.\n- Cite the clause or thread behind every alert.\n- Flag unbilled work early, not after delivery.\n- Draft the change order or status brief.\n- Pause in Slack or Telegram for approval.\n- Capture the edit into SKILL.md and the eval set.`,
+    faqs: [faq('Does it replace the PM?', 'No. It prepares tracked, cited work; the PM owns judgment and client relationships.'), faq('Can it message clients directly?', 'No. Every external message requires approval in Slack or Telegram.')],
+    cta: '60s Company Harness & Agent Factory Audit',
+  },
 ]
 
 export const WORKFLOW_PILLARS = ['All', 'Company Brain', 'Agent Factory & Harness', 'Agentic Document Processing'] as const

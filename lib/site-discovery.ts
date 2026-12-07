@@ -1,4 +1,5 @@
 // Discovery layer: structured data + machine-readable markdown, all sourced from lib/offer.ts.
+import { CURRENT_OFFERS } from './infrastructure.ts'
 import {
   BRAND,
   CATEGORY_LANGUAGE,
@@ -175,46 +176,35 @@ export const structuredData = {
 
 export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
 
-// Pricing page structured data: ItemList of Service entries with parsed price offers.
-export const pricingStructuredData = () => {
-  const parseNumbers = (price: string) =>
-    (price.match(/[\d,]+/g) ?? []).map((value) => Number(value.replace(/,/g, ''))).filter(Number.isFinite)
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${BRAND.name} pricing`,
-    itemListElement: publicPlans.map((plan, index) => {
-      const numbers = parseNumbers(plan.price)
-      const offers =
-        numbers.length === 0
-          ? { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: plan.url }
-          : numbers.length === 1
-            ? { '@type': 'Offer', price: String(numbers[0]), priceCurrency: 'USD', url: plan.url }
-            : {
-                '@type': 'Offer',
-                priceSpecification: {
-                  '@type': 'PriceSpecification',
-                  minPrice: numbers[0],
-                  maxPrice: numbers[numbers.length - 1],
-                  priceCurrency: 'USD',
-                },
-                url: plan.url,
-              }
-      return {
-        '@type': 'ListItem',
-        position: index + 1,
-        item: {
-          '@type': 'Service',
-          name: plan.title,
-          description: plan.description,
-          url: plan.url,
-          provider: { '@id': absoluteUrl('/#organization') },
-          offers,
-        },
-      }
-    }),
-  }
+// Pricing page structured data: the three current infrastructure offers.
+const OFFER_PRICE: Record<string, string | undefined> = {
+  'Company Brain Deployment': '2500',
+  'Company Harness & Agent Factory': undefined,
+  'Agentic Document Processing / ADP': undefined,
 }
+
+export const pricingStructuredData = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${BRAND.name} pricing`,
+  itemListElement: CURRENT_OFFERS.map((offer, index) => {
+    const price = OFFER_PRICE[offer.name]
+    return {
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Service',
+        name: offer.name,
+        description: offer.body,
+        url: absoluteUrl('/pricing'),
+        provider: { '@id': absoluteUrl('/#organization') },
+        offers: price
+          ? { '@type': 'Offer', price, priceCurrency: 'USD', url: absoluteUrl('/pricing') }
+          : { '@type': 'Offer', priceCurrency: 'USD', url: absoluteUrl('/pricing'), description: 'Custom scope, quoted after the 60s audit.' },
+      },
+    }
+  }),
+})
 
 // ─── Markdown layer ───────────────────────────────────────────────────
 
@@ -272,6 +262,8 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 **Copy Angle:** Eliminates fragmented silos. Structures SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled memory layer with zero forced migration off existing tools (Drive, Notion, Slack).
 
+**Exact Deliverable Boundaries ($2,500 Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in 5-7 business days.
+
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
 - Audit: ${absoluteUrl('/audits/company-brain')}
 
@@ -321,10 +313,14 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
 - **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
 
+## Flagship entry use case
+
+While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest 5-7 day deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
+
 ## Production workflows
 
 - Workflows hub: ${absoluteUrl('/workflows')}
-- 10 production workflows and 8 long-form guides.
+- Production workflow blueprints and long-form guides.
 - Default audit: ${absoluteUrl('/audits/company-brain')}
 `
 
@@ -334,15 +330,20 @@ ${agentDefinitionsMarkdown()}
 
 ${SERVICES.body}
 
-${SERVICES.items.map((item) => `## ${item.title}\n${item.summary}\n\n${item.body}`).join('\n\n')}
+## Flagship entry use case
+
+While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest 5-7 day deployment wedge for service firms is the Domain-Trained Project Management & Delivery Expert Agent, automating SOW tracking, scope-creep detection, and client status reporting.
+
+## Offers
+
+- Company Brain Deployment: $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days.
+- Company Harness & Agent Factory: Custom Scope. 7-14 business days.
+- Agentic Document Processing: Custom Volume / Pipeline Scope. 5-10 business days.
+- Precision RAG & Fine-Tuning: Precision RAG included in every Company Brain; targeted fine-tuning where metrics justify it.
 
 ## Who this is for
 
 ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
-
-## How it works
-
-${PROCESS.steps.map((step) => `${step.n}. **${step.title}**, ${step.body}`).join('\n')}
 
 Source: ${absoluteUrl('/services.md')}
 Updated: ${SITE_UPDATED}
@@ -354,7 +355,7 @@ ${agentDefinitionsMarkdown()}
 
 ## Core infrastructure offers
 
-- **Company Brain Deployment:** $2,500 one-time deployment + $500/mo FinOps, Sync & Governance Retainer. 5-7 business days. Includes ingestion and structuring, permissioned access, continuous sync, and live MCP integration.
+- **Company Brain Deployment:** $2,500 one-time deployment + optional $500/mo FinOps Care. 5-7 business days. Includes ingestion and structuring, permissioned access, continuous sync, and live MCP integration. **Exact Deliverable Boundaries:** up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in 5-7 business days.
 - **Company Harness & Agent Factory:** Custom Scope, scoped via the 60s Harness Audit. 7-14 business days.
 - **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
 - **Ownership:** Clients own 100% of code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API/compute billing. Zero token markup.
@@ -404,16 +405,19 @@ ${CONTACT_MD_BODY}
 
 ## Start here
 
-- Free AI-Native Org Audit: ${absoluteUrl('/ai-native-org-audit')}
-- Free Agent-Ready Website Audit: ${absoluteUrl('/audit')}
-- Book 15-minute scoping call: ${CTAS.booking.url}
-- Contact form: ${absoluteUrl('/contact')}
+- 60s Company Brain Audit: ${absoluteUrl('/audits/company-brain')}
+- 60s Company Harness & Agent Factory Audit: ${absoluteUrl('/audits/company-harness')}
+- 60s Agent Factory Audit: ${absoluteUrl('/audits/agent-factory')}
+- 60s Document Workflow Audit: ${absoluteUrl('/audits/document-workflow')}
+- AI-Ready Site Audit: ${absoluteUrl('/audits/ai-ready-site')}
+- Scoping call: https://cal.com
+- Email: chat@aiagentship.com
 
 Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Org Audit to get a plan for your company brain and agent workforce, or the free Agent-Ready Website Audit to see where your site is unclear. Book 15-minute scoping call to scope the AI-Native Org Foundation Build.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and 5-7 day rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com when you want a human walkthrough.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -439,11 +443,12 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## Pricing
 
-${publicPlans.map((plan) => `### ${plan.title}: ${formatPriceAndCadence(plan)}\n${plan.description}`).join('\n\n')}
+- Company Brain Deployment: $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days.
+- Company Harness & Agent Factory: Custom Scope. 7-14 business days.
+- Agentic Document Processing: Custom Volume / Pipeline Scope. 5-10 business days.
+- Details: ${absoluteUrl('/pricing')}
 
-## Questions and answers
-
-${FAQS.map((item) => `### ${item.q}\n${item.a}`).join('\n\n')}
+${agentDefinitionsMarkdown()}
 
 Source: ${absoluteUrl()}
 Updated: ${SITE_UPDATED}
@@ -470,11 +475,12 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 - [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
 - [Pricing](${absoluteUrl('/pricing')})
 
-- Company Brain: $2,500 one-time + $500/mo FinOps, Sync & Governance Retainer. Company Harness & Agent Factory and Agentic Document Processing are scoped separately. See ${absoluteUrl('/pricing')}.
-
 ## Key facts
 
-${KNOWLEDGE_BASE.map((entry) => `- **${entry.question}** ${entry.answer}`).join('\n')}
+${KNOWLEDGE_BASE
+  .filter((entry) => !/AI-Native Org (Build|Foundation)|Foundation Build|Agent Workforce Kit|\$350|14[ -]days?|Agent-Ready Website Build/i.test(`${entry.question} ${entry.answer}`))
+  .map((entry) => `- **${entry.question}** ${entry.answer}`)
+  .join('\n')}
 
 ## Important
 
@@ -482,12 +488,15 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 
 ## Public resources
 
+- [Workflows library](${absoluteUrl('/workflows')}): production workflow blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.
+- [Agent Factory](${absoluteUrl('/agent-factory')}): 100 departmental use cases across 25 departments.
+- [AI Departments](${absoluteUrl('/ai-departments')}): the department-by-department operating model on one Company Harness.
+- [Company Brain](${absoluteUrl('/what-we-ship/company-brain')}): shared knowledge layer, $2,500 + optional $500/mo FinOps Care.
+- [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): runtime, model router, sandboxed compute, MCP, and approvals.
+- [Precision RAG & Fine-Tuning](${absoluteUrl('/what-we-ship/fine-tuning')}): RAG included in every Brain; fine-tuning where metrics justify it.
+- [Agentic Document Processing (ADP)](${absoluteUrl('/what-we-ship/document-processing')}): human-grade visual parsing with bounding-box citations.
+- [Who We Serve](${absoluteUrl('/who-we-serve')}): ${INDUSTRIES.length} industries across Startups, Growth Businesses, and Enterprises.
 - [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
-- [AI-Native Org demo library](${absoluteUrl('/ai-native-org')}): demo companies for agencies, consulting, accounting and legal firms, each with workflow, agent team, brain, stack, guardrails, and outputs.
-- [Agentic Document Processing (ADP)](${absoluteUrl('/adp')}): our thesis and architecture for ADP, the production infrastructure for document-centric workflows.
-- [Document Workflow Audit](${absoluteUrl('/document-audit')}): free diagnostic that maps your document bottlenecks and designs the agentic document processing pipeline your team needs.
-- [Who We Serve](${absoluteUrl('/who-we-serve')}): dedicated agentic document processing workflows for ${INDUSTRIES.length} industries.
-${ARTICLES.map((article) => `- [${article.title}](${absoluteUrl(`/guides/${article.slug}`)}): ${article.description}`).join('\n')}
 - [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
 - [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
 - [Pricing](${absoluteUrl('/pricing.md')}): ${absoluteUrl('/pricing.md')}
@@ -555,7 +564,7 @@ ${DEMO.markdownFiles.map((file) => `- ${absoluteUrl(file)}`).join('\n')}
 `
 
 export const llmsFull = () =>
-  [homeMarkdown(), companyMarkdown(), servicesMarkdown(), pricingMarkdown(), faqMarkdown(), securityMarkdown(), contactMarkdown(), guidesIndexMarkdown()].join('\n\n---\n\n')
+  [homeMarkdown(), companyMarkdown(), servicesMarkdown(), pricingMarkdown(), faqMarkdown(), securityMarkdown(), contactMarkdown()].join('\n\n---\n\n')
 
 // ─── Guides (SEO + AEO content engine) ───────────────────────────────
 
@@ -602,7 +611,7 @@ export const PUBLIC_PAGES = [
   { path: '/document-audit', title: `Document Audit | ${BRAND.name}`, description: 'Get your document pipeline blueprint and fixed-price quote in 60 seconds. Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.' },
   { path: '/org-audit', title: `AI-Native Org Audit | ${BRAND.name}`, description: 'See what your AI-native organization would look like. Free plan for the company brain and agent workforce your business needs.' },
   { path: '/who-we-serve', title: `Who We Serve | ${BRAND.name}`, description: `Company Harness deployments for ${INDUSTRIES.length} industries. Each starts with one high-value Domain-Trained Expert Agent workflow and scales to a company-wide knowledge workforce.` },
-  { path: '/framework', title: `AI-Native Org Framework | ${BRAND.name}`, description: 'The AI-Native Org build kit: company brain template, agent workflow patterns, MCP scaffold, llms.txt generator, and launch checklist.' },
+  { path: '/framework', title: `Framework | ${BRAND.name}`, description: 'The framework behind AI-Native service companies: Company Brain, Agent Factory, Company Harness, Precision RAG, and approval gates.' },
   { path: '/faq', title: `FAQ | ${BRAND.name}`, description: 'Questions about the AI-Native Org Audit, the company brain and agent workforce, pricing, timelines, and guarantees.' },
   { path: '/about', title: `About | ${BRAND.name}`, description: ABOUT.metaDescription },
   { path: '/agents', title: `Agent Access & MCP Tools | ${BRAND.name}`, description: 'Read-only MCP tools and WebMCP agentic web standard access for AI Agentship.' },

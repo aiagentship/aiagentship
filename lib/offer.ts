@@ -63,6 +63,7 @@ export const COMPANY_HARNESS_PRICING = {
         'Optional FinOps Care: continuous pipeline monitoring, token/compute FinOps optimization, schema updates, quarterly knowledge pruning',
         '5-7 business day turnaround',
         'Zero migration off existing tools',
+        'Exact Deliverable Boundaries: includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in 5-7 business days',
       ],
       cta: 'Map Your Company Brain (60s Audit) →',
     },
@@ -275,23 +276,23 @@ export const PROBLEM = {
 } as const
 export const SOLUTION = {
   eyebrow: 'The solution',
-  h2: 'Build a company brain. Run an agent workforce on it.',
+  h2: 'One Company Brain. One Company Harness. Human-grade document work.',
   body:
-    'AI Agentship builds the AI-Native Org Build: a structured, maintained knowledge layer of your company (services, past work, processes, voice, pricing) plus an agent doing one real job with it. Organize it once so agents can work from it.',
+    'AI Agentship deploys a governed Company Brain, an 8-Layer Company Harness with the Agent Factory, and Agentic Document Processing inside your existing stack. Forward Deployed Operators extract your domain knowledge, train Domain-Trained Expert Agents, and keep humans at every high-stakes approval.',
   pillars: [
     {
       title: 'Company Brain',
-      summary: 'A structured, maintained knowledge layer of your business: services, past work, processes, voice, pricing.',
+      summary: 'Shared, permissioned, version-controlled knowledge for every agent, with zero forced migration off Drive, Notion, or Slack.',
       icon: 'context',
     },
     {
-      title: 'Agent workforce',
-      summary: 'Agents doing real jobs with the brain: research, proposals, follow-up, reporting, with automated validation.',
+      title: 'Company Harness & Agent Factory',
+      summary: 'Model Router, Precision RAG, targeted fine-tuning, sandboxed compute, MCP tools, SKILL.md packs, deterministic verification, and Slack or Telegram approval gates.',
       icon: 'agent',
     },
     {
-      title: 'Human in control',
-      summary: 'Every sensitive action requires explicit human approval. Agents propose; you decide.',
+      title: 'Agentic Document Processing',
+      summary: 'Human-grade visual parsing of messy PDFs, tables, contracts, invoices, and data rooms with bounding-box citations and tie-outs.',
       icon: 'design',
     },
   ],

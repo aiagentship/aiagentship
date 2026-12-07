@@ -12,7 +12,7 @@ import {
   answerFromKnowledgeBase,
 } from './offer'
 import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl } from './site-discovery'
-import { INFRASTRUCTURE_PILLARS, PRECISION_RAG_FINE_TUNING, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure'
+import { INFRASTRUCTURE_PILLARS, PRECISION_RAG_FINE_TUNING, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure.ts'
 import { WORKFLOWS } from '@/content/workflows'
 import { AGENT_USE_CASES } from '@/content/agent-factory'
 import { AI_DEPARTMENTS } from '@/content/departments'

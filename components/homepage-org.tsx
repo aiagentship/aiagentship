@@ -7,6 +7,13 @@ import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 
 const analysts = [
   {
+    title: 'Operations & Project Management Expert',
+    body: 'Reads signed SOWs, kickoff transcripts, and project threads to track milestones, catch scope creep, and draft client status briefs. Measure completion rate, unbilled scope caught, handoff latency, rework, escalation rate, and cost per completed task.',
+    tag: 'skills / pm-operations-expert.md',
+    badge: 'FLAGSHIP LAUNCH WORKFLOW · SERVICE FIRMS',
+    uses: 'Company Brain + Agent Factory',
+  },
+  {
     title: 'Executive & Corporate Intelligence Expert',
     body: 'Synthesizes cross-department KPIs, board metrics, and market intelligence into two-page decision drafts in Slack. Evaluate clarity, correctness, completeness, calibration, citation quality, reviewer time saved, and cost per completed task.',
     tag: 'company-brain / exec-expert.md',
@@ -24,12 +31,6 @@ const analysts = [
     body: 'Audits financial statements, invoices, and data rooms into verified diligence packs with clickable PDF bounding-box citations. Score numeric accuracy, tie-out quality, exception detection, citation accuracy, rework, and verified output time.',
     tag: 'skills / diligence-pack.md',
     uses: 'Company Brain + ADP',
-  },
-  {
-    title: 'Operations & Scope Governance Expert',
-    body: 'Maps call transcripts and SOPs into project scopes, risk trackers, and client readiness briefs automatically. Measure completion rate, handoff latency, rework, escalation rate, customer outcomes, and cost per completed task.',
-    tag: 'skills / operations-brief.md',
-    uses: 'Company Brain + Agent Factory',
   },
 ]
 
@@ -144,20 +145,21 @@ export function HomepageOrg() {
             We don’t give you a conversational agent. We deploy role-specific AI knowledge workers that execute complex, multi-step research and analysis directly inside your existing Slack and Drive stack.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Flagship service-firm wedge</span>
+              <h3 className="mt-3 text-lg font-semibold">Card 1: The Project Management &amp; Delivery Expert Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads signed SOWs, kickoff call transcripts, and daily Slack/Telegram threads. Automatically tracks milestones, flags out-of-scope client requests before margin leaks, and drafts weekly client status briefs.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Cited scope-creep alerts and ready-to-send client status reports delivered in Slack or Telegram. Your senior partners click Approve, Edit, or Reject in seconds.</p>
+            </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 1: The Deal &amp; Sales Expert Agent</h3>
+              <h3 className="text-lg font-semibold">Card 2: The Deal &amp; Sales Expert Agent</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads 50-page RFPs, cross-references them against your historical win/loss data, and drafts a fully cited Go/No-Go decision memo and pricing strategy.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Delivered in Slack as a cited draft. Your partners click Approve or Request Revision.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> RFP Go/No-Go memos and cited pricing SOWs delivered in Slack. Your partners click Approve or Request Revision.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 2: The Market Intelligence Expert Agent</h3>
+              <h3 className="text-lg font-semibold">Card 3: The Market Intelligence Expert Agent</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Scrapes competitor websites, reads dense industry reports, and tracks regulatory changes. It synthesizes findings into a weekly State of the Market briefing.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> A structured Notion database of market signals, automatically updated and summarized for your executive team every Monday morning.</p>
-            </article>
-            <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 3: The Operations &amp; Scope Governance Expert</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads messy client onboarding transcripts and project update threads. It identifies scope creep risks, flags stalled deliverables, and drafts the weekly client status report.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Zero manual data entry. Your human PMs spend their time managing relationships, not updating Jira tickets.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Competitor &amp; regulatory signal tracking in a structured Notion database, updated and summarized for your executive team every Monday morning.</p>
             </article>
           </div>
         </div>
@@ -172,6 +174,7 @@ export function HomepageOrg() {
             {analysts.map((a) => (
               <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900">
                 <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-600">{a.tag}</span>
+                {'badge' in a && a.badge ? <span className="mt-3 block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-center text-[10px] font-semibold text-white">{a.badge}</span> : null}
                 <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Uses: {a.uses}</span>
                 <span className="mt-2 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Eval: HITL Feedback Loop &amp; Edge-Case Accuracy</span>
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
@@ -180,6 +183,24 @@ export function HomepageOrg() {
                 <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack & Telegram approval card: Approve · Edit · Reject</div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-6" aria-labelledby="pm-before-after-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">FLAGSHIP LAUNCH WORKFLOW · SERVICE FIRMS</span>
+          <h2 id="pm-before-after-h" className="mt-3">Before vs. After: Project Management Expert Agent</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Before · Manual Service Delivery</span>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Senior PMs spend 10+ hrs/week chasing Slack threads, missing subtle scope creep in client calls, and manually writing Friday status updates.</p>
+            </article>
+            <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
+              <span className="inline-block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">After · Domain-Trained PM Expert Agent</span>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Connected to your Company Brain (signed SOW + pricing guardrails + call transcripts). Automatically detects a client’s unbilled feature request in Slack, cites Clause 4.2 of the SOW, drafts a polite change-order memo, and sends an Approve · Edit · Reject card to Slack or Telegram.</p>
+              <div aria-hidden="true" className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] leading-relaxed text-slate-500">Slack / Telegram card<br />Scope-creep alert · SOW Clause 4.2<br />Change-order memo attached<br />[ Approve ] [ Edit ] [ Reject ]</div>
+            </article>
           </div>
         </div>
       </section>

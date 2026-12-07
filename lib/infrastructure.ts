@@ -1,4 +1,4 @@
-import { COMPANY_HARNESS_PRICING } from './offer'
+import { COMPANY_HARNESS_PRICING } from './offer.ts'
 
 export type InfrastructurePillar = {
   id: string
