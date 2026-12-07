@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useMemo, useState } from 'react'
 
 const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
@@ -126,9 +127,10 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
         <span className="section-eyebrow">Company Harness &amp; Domain-Trained Expert Agent Blueprint</span>
-        <h3 className="mt-3 text-xl font-semibold">Your custom Company Harness &amp; Domain-Trained Expert Agent Blueprint is ready.</h3>
-        <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
-          On-screen summary below. Executive email sent to {workEmail} via Plunk. Numbers are planning estimates from your answers, not guarantees.
+        <h3 className="mt-3 text-xl font-semibold">Your Company Harness &amp; Domain-Trained Expert Agent Blueprint</h3>
+        <p className="mt-2 text-[13.5px] font-semibold text-slate-800">Your custom Company Harness PDF Blueprint is being compiled.</p>
+        <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+          Live site &amp; industry verification is running now, check {workEmail} in ~30 seconds. On-screen summary below. Numbers are planning estimates from your answers, not guarantees.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <Metric label="Agent Readiness Score" value={`${blueprint?.agent_readiness_score ?? '-'} / 100`} />
@@ -143,6 +145,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           <p className="mt-2"><strong>MCP connectors:</strong> {(blueprint?.recommended_mcp_connectors ?? []).join(', ') || 'Scoped from your stack'}</p>
           <p className="mt-2"><strong>Skills Packs:</strong> {(blueprint?.custom_skills_packs ?? []).join(', ') || 'Scoped from your workflows'}</p>
         </div>
+        <Link href="/workflows" className="glass-button mt-5">Explore Production Workflows →</Link>
       </div>
     )
   }
@@ -240,7 +243,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
             <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
-              {status === 'submitting' ? 'Generating blueprint...' : 'Generate My Company Harness Blueprint →'}
+              {status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Generate My Company Harness Blueprint →'}
             </button>
           )}
         </div>

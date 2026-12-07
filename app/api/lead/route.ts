@@ -6,6 +6,8 @@ import { buildAuditReportEmail } from '@/lib/audit/report-email'
 import { buildContactAckEmail } from '@/lib/contact-email'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { absoluteUrl, BOOKING_URL, CTAS } from '@/lib/offer'
+import { auditPayload } from '@/lib/audit-payload'
+import { dispatchAudit } from '@/lib/audit-dispatch'
 
 // Lead intake: validates input, rate-limits in-memory per IP,
 // records the contact and event in Plunk (useplunk.com),
@@ -64,6 +66,17 @@ export async function POST(request: NextRequest) {
   }
 
   const payload = { name, email, website, goal, source, receivedAt: new Date().toISOString(), ip }
+
+  if (source === 'audit') {
+    await dispatchAudit(auditPayload({
+      audit_type: 'ai-ready-site',
+      source_page: '/audits/ai-ready-site',
+      company_name: requestedDomain || hostnameOf(website),
+      website_url: website,
+      email,
+      answers: { domain: requestedDomain || hostnameOf(website), goal, source },
+    }))
+  }
 
   const webhook = process.env.LEAD_WEBHOOK_URL
   if (webhook) {

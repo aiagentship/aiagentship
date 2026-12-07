@@ -29,6 +29,8 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
   const [bottlenecks, setBottlenecks] = useState<string[]>([])
   const [permission, setPermission] = useState('')
   const [primaryInterface, setPrimaryInterface] = useState('')
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const [error, setError] = useState('')
 
   const score = useMemo(() => Math.min(100, 35 + sources.length * 8 + bottlenecks.length * 5 + (permission ? 12 : 0) + (primaryInterface ? 10 : 0) + (companyName.trim() && url.trim() ? 10 : 0)), [bottlenecks.length, companyName, permission, primaryInterface, sources.length, url])
@@ -44,11 +46,51 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
       if (sources.length === 0) return 'Select at least one knowledge source.'
     }
     if (current === 1 && bottlenecks.length === 0) return 'Select at least one context bottleneck.'
-    if (current === 2 && (!permission || !primaryInterface)) return 'Select permission model and primary interface.'
+    if (current === 2) {
+      if (!permission || !primaryInterface) return 'Select permission model and primary interface.'
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
+    }
     return ''
   }
 
-  function next() { const message = validationError(step); if (message) { setError(message); return } setError(''); setStep((s) => Math.min(3, s + 1)) }
+  async function next() {
+    const message = validationError(step)
+    if (message) { setError(message); return }
+    setError('')
+    if (step === 2) {
+      setStatus('submitting')
+      try {
+        const response = await fetch('/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            audit_type: 'company-brain',
+            source_page: typeof window !== 'undefined' ? window.location.pathname : '/audits/company-brain',
+            company_name: companyName.trim(),
+            website_url: url.trim(),
+            email: email.trim(),
+            team_size: teamSize,
+            organization_stage: organizationStage,
+            answers: {
+              knowledge_sources: sources,
+              context_bottlenecks: bottlenecks,
+              permission_model: permission,
+              primary_interface: primaryInterface,
+            },
+          }),
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
+        setStatus('idle')
+        setStep(3)
+      } catch (err) {
+        setStatus('error')
+        setError(err instanceof Error ? err.message : 'Submission failed. Please try again.')
+      }
+      return
+    }
+    setStep((s) => Math.min(3, s + 1))
+  }
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
@@ -69,16 +111,22 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
         {step === 2 && <>
           <fieldset><legend className="text-sm font-semibold">Permission Model <span className="text-red-600">*</span></legend><div className="mt-2 grid gap-2">{PERMISSIONS.map((p) => <Chip key={p} active={permission === p} onClick={() => setPermission(p)}>{p}</Chip>)}</div></fieldset>
           <fieldset><legend className="text-sm font-semibold">Primary Interface <span className="text-red-600">*</span></legend><div className="mt-2 flex flex-wrap gap-2">{INTERFACES.map((i) => <Chip key={i} active={primaryInterface === i} onClick={() => setPrimaryInterface(i)}>{i}</Chip>)}</div></fieldset>
+          <div><label htmlFor="cb-email" className="block text-sm font-semibold">Work Email <span className="text-red-600">*</span></label><input id="cb-email" name="email" type="email" autoComplete="email" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputCls} mt-2`} /></div>
         </>}
         {step === 3 && <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
           <h3 className="text-lg font-semibold">Your Company Brain Blueprint</h3>
+          <p className="text-[13.5px] font-semibold text-slate-800">Your custom Company Brain PDF Blueprint is being compiled.</p>
+          <p className="text-[13px] leading-relaxed text-slate-600">Live site &amp; industry verification is running now, check {email} in ~30 seconds.</p>
           <div className="grid gap-3 sm:grid-cols-2"><Metric label="Company Brain Readiness Score" value={`${score} / 100`} /><Metric label="Organization Stage" value={organizationStage || 'Not selected'} /><Metric label="5-7 Day Rollout Plan" value="Connect -> Structure -> Permission -> MCP -> Evaluate" /></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Priority Connector Stack</p><p className="mt-1 text-[13px] text-slate-700">{sources.join(', ') || 'Select sources in Step 1'}</p></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Vault &amp; Permission Schema</p><p className="mt-1 text-[13px] text-slate-700">company-brain/ + {permission || 'permission model'} + {primaryInterface || 'primary interface'}</p></div>
-          <Link href={organizationStage ? `/audits/company-harness?stage=${encodeURIComponent(organizationStage)}` : '/audits/company-harness'} className="glass-button glass-button--primary w-full">Generate Full Scope &amp; Quote →</Link>
+          <div className="flex flex-wrap gap-2">
+            <Link href={organizationStage ? `/audits/company-harness?stage=${encodeURIComponent(organizationStage)}` : '/audits/company-harness'} className="glass-button glass-button--primary">Generate Full Scope &amp; Quote →</Link>
+            <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
+          </div>
         </div>}
         {error && <p role="alert" className="text-[14px] text-red-600">{error}</p>}
-        <div className="flex flex-wrap items-center justify-between gap-3">{step > 0 ? <button type="button" className="glass-button" onClick={() => setStep(step - 1)}>Back</button> : <span />}{step < 3 ? <button type="button" className="glass-button glass-button--primary" onClick={next}>Next</button> : null}</div>
+        <div className="flex flex-wrap items-center justify-between gap-3">{step > 0 ? <button type="button" className="glass-button" onClick={() => setStep(step - 1)} disabled={status === 'submitting'}>Back</button> : <span />}{step < 3 ? <button type="button" className="glass-button glass-button--primary" onClick={next} disabled={status === 'submitting'}>{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Next'}</button> : null}</div>
       </div>
     </div>
   )

@@ -3,6 +3,8 @@ import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { pushLeadToAttio } from '@/lib/attio'
 import { INDUSTRIES } from '@/lib/industries'
 import { BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
+import { auditPayload } from '@/lib/audit-payload'
+import { dispatchAudit } from '@/lib/audit-dispatch'
 import {
   calculateQuote,
   QUOTE_AVG_PAGES_PER_DOC,
@@ -23,6 +25,7 @@ export async function POST(request: NextRequest) {
   }
 
   const websiteUrl = String(body.website_url ?? '').trim().slice(0, 300)
+  const companyName = String(body.company_name ?? '').trim().slice(0, 160)
   const vertical = String(body.vertical ?? '').trim().slice(0, 120)
   const monthlyDocs = String(body.monthly_docs ?? body.monthly_pages ?? '').trim().slice(0, 60)
   const currentStack = Array.isArray(body.current_stack) ? body.current_stack.map((x) => String(x).slice(0, 60)).slice(0, 12) : []
@@ -56,44 +59,32 @@ export async function POST(request: NextRequest) {
     current_stack: currentStack,
   })
 
-  const payload = {
+  // Unified audit webhook (best effort): standardized payload for every 60s audit.
+  await dispatchAudit(auditPayload({
+    audit_type: 'document-workflow',
+    source_page: sourcePage || '/audits/document-workflow',
+    company_name: companyName || domain || 'Document workflow client',
     website_url: websiteUrl,
-    vertical,
-    monthly_docs: monthlyDocs,
-    current_stack: currentStack,
-    biggest_bottleneck: bottleneck,
-    document_types: documentTypes,
-    avg_pages_per_doc: avgPagesPerDoc || null,
-    team_size_reviewing: teamSizeReviewing || null,
-    organization_stage: organizationStage || null,
-    deployment_mode: deploymentMode || null,
-    ...quote,
-    build_price: BUILD_PRICE,
-    build_tier_label: BUILD_TIER_LABEL,
-    delivery_days: DELIVERY_DAYS,
-    work_email: workEmail,
-    sample_pdf_url: samplePdfUrl || null,
-    sample_pdf_name: samplePdfName || null,
-    source_page: sourcePage,
-    timestamp: new Date().toISOString(),
-  }
-
-  // Forward to n8n webhook (best effort).
-  const webhook = process.env.N8N_QUOTE_WEBHOOK_URL
-  if (webhook) {
-    try {
-      await fetch(webhook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(10000),
-      })
-    } catch (e) {
-      console.warn('[quote-audit] n8n webhook failed:', e instanceof Error ? e.message : e)
-    }
-  } else {
-    console.warn('[quote-audit] N8N_QUOTE_WEBHOOK_URL not set; payload logged:', JSON.stringify(payload))
-  }
+    email: workEmail,
+    team_size: teamSizeReviewing,
+    organization_stage: organizationStage,
+    answers: {
+      vertical,
+      monthly_docs: monthlyDocs,
+      document_types: documentTypes,
+      avg_pages_per_doc: avgPagesPerDoc,
+      deployment_mode: deploymentMode,
+      current_stack: currentStack,
+      biggest_bottleneck: bottleneck,
+      quote,
+      fixed_build_price: BUILD_PRICE,
+      build_tier_label: BUILD_TIER_LABEL,
+      delivery_days: DELIVERY_DAYS,
+      sample_pdf_url: samplePdfUrl || null,
+      sample_pdf_name: samplePdfName || null,
+      source_page: sourcePage,
+    },
+  }))
 
   // Capture lead in Plunk.
   const tracked = await trackPlunkEvent({

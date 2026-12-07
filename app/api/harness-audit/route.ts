@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
+import { auditPayload } from '@/lib/audit-payload'
+import { dispatchAudit } from '@/lib/audit-dispatch'
 
 export const runtime = 'nodejs'
 
@@ -130,19 +132,29 @@ export async function POST(request: NextRequest) {
     timestamp: new Date().toISOString(),
   }
 
-  const webhook = process.env.N8N_HARNESS_WEBHOOK_URL
-  if (webhook) {
-    try {
-      await fetch(webhook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(10000),
-      })
-    } catch (e) {
-      console.warn('[harness-audit] n8n webhook failed:', e instanceof Error ? e.message : e)
-    }
-  }
+  await dispatchAudit(auditPayload({
+    audit_type: 'company-harness',
+    source_page: source || '/audits/company-harness',
+    company_name: companyName,
+    website_url: websiteUrl,
+    email: workEmail,
+    team_size: teamSize,
+    organization_stage: organizationStage,
+    answers: {
+      current_ai_setup: currentAiSetup,
+      weekly_prompting_hours: weeklyPromptingHours,
+      tool_stack: toolStack,
+      priority_workflows: priorityWorkflows,
+      agent_readiness_score: score,
+      annual_hours_reclaimed: annualHoursReclaimed,
+      estimated_dollar_value_reclaimed: estimatedDollarValueReclaimed,
+      recommended_mcp_connectors: recommendedMcpConnectors,
+      custom_skills_packs: customSkillsPacks,
+      domain_expert_agents: priorityWorkflows,
+      sandboxed_agent_computer: agentComputer,
+      fixed_5_7_day_deployment_quote: fixedDeploymentQuote,
+    },
+  }))
 
   const tracked = await trackPlunkEvent({ email: workEmail, event: 'harness_audit_submitted', data: payload })
   if (!tracked.ok) console.warn('[harness-audit] plunk track failed:', tracked.error)

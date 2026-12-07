@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CompanyHarnessAuditQuiz } from '@/components/company-harness-audit-quiz'
+import { HomepageAuditWidget } from '@/components/homepage-audit-widget'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { CalibrationLoop } from '@/components/calibration-loop'
@@ -90,7 +90,7 @@ export function HomepageOrg() {
             </div>
 
             <div id="harness-audit" className="hero-visual-wrap scroll-mt-24">
-              <CompanyHarnessAuditQuiz compact />
+              <HomepageAuditWidget />
             </div>
           </div>
         </div>

@@ -3,24 +3,31 @@ import { crawlSite, UnsafeUrlError } from '@/lib/audit/crawler'
 import { runChecks, categoryScore, totalScore, buildFixList } from '@/lib/audit/engine'
 import { saveAudit, rateLimit } from '@/lib/audit/store'
 import { AuditReport } from '@/lib/audit/types'
+import { auditPayload, isAuditType, isValidEmail, normalizeWebsiteUrl } from '@/lib/audit-payload'
+import { dispatchAudit } from '@/lib/audit-dispatch'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
 
 export async function POST(request: NextRequest) {
+  let body: Record<string, unknown>
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+  }
+
+  // Unified 60s audit submission: standardized JSON to the n8n audit webhook.
+  if (body.audit_type !== undefined) {
+    return submitAudit(body, request)
+  }
+
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
   if (rateLimit(ip, 'ip')) {
     return NextResponse.json(
       { error: 'Too many audits from this connection. Please try again in a few minutes.' },
       { status: 429 },
     )
-  }
-
-  let body: { url?: string }
-  try {
-    body = await request.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   }
 
   const raw = String(body.url ?? '').trim()
@@ -77,4 +84,31 @@ export async function POST(request: NextRequest) {
       { status: 502 },
     )
   }
+}
+
+async function submitAudit(body: Record<string, unknown>, request: NextRequest) {
+  if (!isAuditType(body.audit_type)) {
+    return NextResponse.json({ error: 'Unknown audit_type.' }, { status: 400 })
+  }
+  const companyName = String(body.company_name ?? '').trim().slice(0, 160)
+  const websiteUrl = normalizeWebsiteUrl(body.website_url)
+  const email = String(body.email ?? '').trim().slice(0, 320)
+  if (!companyName) return NextResponse.json({ error: 'Company name is required.' }, { status: 400 })
+  if (!websiteUrl) return NextResponse.json({ error: 'Company website is required.' }, { status: 400 })
+  if (!isValidEmail(email)) return NextResponse.json({ error: 'Enter a valid work email.' }, { status: 400 })
+
+  const answers = body.answers && typeof body.answers === 'object' && !Array.isArray(body.answers) ? (body.answers as Record<string, unknown>) : {}
+  const payload = auditPayload({
+    audit_type: body.audit_type,
+    source_page: String(body.source_page ?? request.headers.get('referer') ?? '/'),
+    company_name: companyName,
+    website_url: websiteUrl,
+    email,
+    team_size: body.team_size ? String(body.team_size) : undefined,
+    organization_stage: body.organization_stage ? String(body.organization_stage) : undefined,
+    answers,
+  })
+  const dispatched = await dispatchAudit(payload)
+  if (!dispatched.ok) return NextResponse.json({ ok: false, error: dispatched.error }, { status: 502 })
+  return NextResponse.json({ ok: true, status: dispatched.status, audit_type: payload.audit_type })
 }

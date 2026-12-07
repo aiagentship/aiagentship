@@ -68,6 +68,7 @@ function LivePreview({ quote }: { quote: QuoteCalculation }) {
 export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [step, setStep] = useState(0)
   const [url, setUrl] = useState('')
+  const [companyName, setCompanyName] = useState('')
   const [vertical, setVertical] = useState('')
   const [docTypes, setDocTypes] = useState<string[]>([])
   const [monthlyDocs, setMonthlyDocs] = useState<MonthlyDocs | ''>('')
@@ -110,6 +111,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
       if (!organizationStage) return 'Select your organization stage.'
     }
     if (currentStep === 3) {
+      if (!companyName.trim()) return 'Enter your company name.'
       if (!url.trim()) return 'Enter your company website URL.'
       if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
     }
@@ -134,6 +136,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           website_url: url.trim(),
+          company_name: companyName.trim(),
           vertical,
           monthly_docs: monthlyDocs,
           current_stack: stack,
@@ -162,14 +165,11 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   if (status === 'done') {
     return (
       <div className="glass-panel glass-strong p-6 md:p-8 text-center">
-        <h3 className="text-xl font-semibold">Your blueprint is being built.</h3>
-        <ol className="mx-auto mt-4 max-w-md space-y-2 text-left text-[14.5px] leading-relaxed text-muted-foreground">
-          <li>1. Reading your public pages.</li>
-          <li>2. Pricing compute and build scope.</li>
-          <li>3. Emailing the PDF to {email}, usually under a minute.</li>
-        </ol>
+        <h3 className="text-xl font-semibold">Your custom Document Workflow PDF Blueprint is being compiled.</h3>
+        <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-relaxed text-muted-foreground">Live site &amp; industry verification is running now, check {email} in ~30 seconds.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/audits/company-harness" className="glass-button glass-button--primary">Want a human walkthrough? Scope Your Company Harness (60s)</Link>
+          <Link href="/workflows" className="glass-button glass-button--primary">Explore Production Workflows →</Link>
+          <Link href="/audits/company-harness" className="glass-button">Scope Your Company Harness (60s)</Link>
         </div>
       </div>
     )
@@ -296,6 +296,10 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
         {step === 3 && (
           <>
             <div>
+              <label htmlFor="qa-company" className="block text-sm font-semibold">Company Name *</label>
+              <input id="qa-company" name="company_name" autoComplete="organization" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className={`${inputCls} mt-2`} />
+            </div>
+            <div>
               <label htmlFor="qa-url" className="block text-sm font-semibold">Website URL *</label>
               <input id="qa-url" type="text" inputMode="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://yourcompany.com" className={`${inputCls} mt-2`} />
             </div>
@@ -345,7 +349,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
             <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
-              {status === 'submitting' ? 'Running your workflow through our ADP harness…' : 'Send my blueprint + quote'}
+              {status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Send my blueprint + quote'}
             </button>
           )}
         </div>
