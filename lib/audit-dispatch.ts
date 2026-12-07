@@ -9,9 +9,11 @@ export type DispatchResult =
  * Without a configured URL the standardized payload is logged so the UI still works locally.
  */
 export async function dispatchAudit(payload: AuditSubmission): Promise<DispatchResult> {
-  const webhook = process.env.N8N_AUDIT_WEBHOOK_URL
+  // One n8n audit webhook for every audit. Reuse the existing ADP webhook when
+  // N8N_AUDIT_WEBHOOK_URL has not been set separately.
+  const webhook = process.env.N8N_AUDIT_WEBHOOK_URL || process.env.N8N_QUOTE_WEBHOOK_URL
   if (!webhook) {
-    console.info('[audit-dispatch] N8N_AUDIT_WEBHOOK_URL not set; standardized payload:', JSON.stringify(payload))
+    console.info('[audit-dispatch] no n8n audit webhook configured; standardized payload:', JSON.stringify(payload))
     return { ok: true, status: 'queued_local' }
   }
 

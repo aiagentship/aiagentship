@@ -20,7 +20,7 @@ export type AuditSubmission = {
   email: string
   team_size?: string
   organization_stage?: string
-  booking_url: string
+  booking_url?: string
   answers: Record<string, unknown>
 }
 
@@ -57,7 +57,7 @@ export function auditPayload(input: {
     email: String(input.email ?? '').trim().slice(0, 320),
     team_size: input.team_size ? String(input.team_size).slice(0, 60) : undefined,
     organization_stage: input.organization_stage ? String(input.organization_stage).slice(0, 60) : undefined,
-    booking_url: bookingUrlFor(input.audit_type),
+    booking_url: bookingUrlFor(input.audit_type) || undefined,
     answers: input.answers ?? {},
   }
 }
