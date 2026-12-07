@@ -237,7 +237,7 @@ export function contactOptions() {
       { label: CTAS.primary.label, url: absoluteUrl(CTAS.primary.url), type: 'audit' },
       { label: '60s Company Harness Audit', url: absoluteUrl('/audits/company-harness'), type: 'audit' },
       { label: '60s Document Workflow Audit', url: absoluteUrl('/audits/document-workflow'), type: 'audit' },
-      { label: 'Scoping call', url: 'https://cal.com', type: 'booking' },
+      { label: 'Scoping call', url: 'https://cal.com/rajivbhusalapp/scopingcall', type: 'booking' },
       { label: 'Email AI Agentship', url: 'mailto:chat@aiagentship.com', type: 'email' },
       { label: 'Agent access guide', url: absoluteUrl('/agents'), type: 'agent' },
     ],
@@ -374,7 +374,7 @@ export function scopingCall() {
   return {
     status: 'approval_required',
     requestedAction: 'Open a 15-minute scoping call',
-    url: 'https://cal.com',
+    url: 'https://cal.com/rajivbhusalapp/scopingcall',
     note: 'No call is booked by this tool. The human chooses a time on the booking page.',
   }
 }

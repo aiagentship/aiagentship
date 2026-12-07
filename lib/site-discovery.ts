@@ -66,7 +66,7 @@ export const SITE_ACTIONS = {
   agentFactory: { label: 'Agent Factory', url: '/agent-factory', section: 'agentFactory', selector: '#main-content a' },
   aiDepartments: { label: 'AI Departments', url: '/ai-departments', section: 'aiDepartments', selector: '#main-content a' },
   workflows: { label: 'Production Workflows', url: '/workflows', section: 'workflows', selector: '#main-content a' },
-  scopingCall: { label: 'Book a Scoping Call', url: 'https://cal.com', section: 'agents', selector: '#main-content a' },
+  scopingCall: { label: 'Book a Scoping Call', url: 'https://cal.com/rajivbhusalapp/scopingcall', section: 'agents', selector: '#main-content a' },
 } as const
 
 export const publicPlans = PRICING.plans.map((plan) => ({
@@ -410,14 +410,14 @@ ${CONTACT_MD_BODY}
 - 60s Agent Factory Audit: ${absoluteUrl('/audits/agent-factory')}
 - 60s Document Workflow Audit: ${absoluteUrl('/audits/document-workflow')}
 - AI-Ready Site Audit: ${absoluteUrl('/audits/ai-ready-site')}
-- Scoping call: https://cal.com
+- Scoping call: https://cal.com/rajivbhusalapp/scopingcall
 - Email: chat@aiagentship.com
 
 Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and 5-7 day rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com when you want a human walkthrough.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and 5-7 day rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com/rajivbhusalapp/scopingcall when you want a human walkthrough.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 

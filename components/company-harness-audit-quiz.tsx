@@ -59,7 +59,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null)
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com')
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
 
   const toggle = (list: string[], setList: (v: string[]) => void, val: string) =>
     setList(list.includes(val) ? list.filter((x) => x !== val) : [...list, val])
@@ -117,7 +117,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Submission failed. Please try again.')
       setBlueprint(data.blueprint ?? {})
-      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com')
+      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall')
       setStatus('done')
     } catch (err) {
       setStatus('error')

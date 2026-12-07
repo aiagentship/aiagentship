@@ -246,7 +246,7 @@ export const THREE_AUDIENCES = [
 ] as const
 
 // The one booking link used by every 15-minute scoping-call button on the site.
-export const BOOKING_URL = 'https://cal.com'
+export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
   // Agent Workforce Kit (paid, $350).
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
@@ -902,7 +902,7 @@ export const ABOUT = {
 export const CONTACT = {
   h2: 'Start with the 60-second audit, or open a scoping call.',
   body:
-    'Map your Company Brain with the 60s audit, or open a scoping call at https://cal.com to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
+    'Map your Company Brain with the 60s audit, or open a scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -1080,7 +1080,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com to scope any engagement.',
+      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -1152,7 +1152,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a 15-minute scoping call at https://cal.com to scope the AI-Native Org Build, or use the contact page.',
+      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope the AI-Native Org Build, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },
@@ -1183,7 +1183,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'book-call',
     question: 'How do I book 15-minute scoping call?',
     answer:
-      'Book a 15-minute scoping call at https://cal.com. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
+      'Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
     source: '/contact.md',
     keywords: ['book', 'call', 'strategy', 'meeting', 'scoping-call', 'calendar', 'schedule', 'talk', 'consultation'],
   },

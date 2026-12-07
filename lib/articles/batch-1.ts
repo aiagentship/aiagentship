@@ -57,7 +57,7 @@ export const BATCH_1: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free audit to get a baseline score. Fix the priority-1 items yourself using the copy-ready snippets, or have us do it, the [Agent-Ready Website Build](/services#agent-ready-build) starts at $2,500 and ships the full layer: design, copy, schema, llms.txt, Company Brain pack, and a 30-day review. Firms with a repeatable sales workflow then add the [agentic funnel itself](/services#agentic-funnel): qualification, booking, and follow-up with approval gates. If you would rather talk it through first, [book 15-minute scoping call](https://cal.com).',
+          'Run the free audit to get a baseline score. Fix the priority-1 items yourself using the copy-ready snippets, or have us do it, the [Agent-Ready Website Build](/services#agent-ready-build) starts at $2,500 and ships the full layer: design, copy, schema, llms.txt, Company Brain pack, and a 30-day review. Firms with a repeatable sales workflow then add the [agentic funnel itself](/services#agentic-funnel): qualification, booking, and follow-up with approval gates. If you would rather talk it through first, [book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],

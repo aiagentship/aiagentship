@@ -30,7 +30,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
   const [permission, setPermission] = useState('')
   const [primaryInterface, setPrimaryInterface] = useState('')
   const [email, setEmail] = useState('')
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com')
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -82,7 +82,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
         })
         const data = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
-        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com')
+        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall')
         setStatus('idle')
         setStep(3)
       } catch (err) {

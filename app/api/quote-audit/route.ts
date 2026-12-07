@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
       ${documentTypes.length ? `<tr><td style="padding:12px 16px;font-size:13.5px;color:#3f3f46;border-top:1px solid #e4e4e7;"><strong>Document types:</strong> ${documentTypes.join(', ')}</td></tr>` : ''}
     </table>
     <p style="font-size:13.5px;color:#525b5b;line-height:1.6;margin:16px 0;">
-      <a href="https://cal.com" style="display:inline-block;background:#18181b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;">Book 15-minute scoping call →</a>
+      <a href="https://cal.com/rajivbhusalapp/scopingcall" style="display:inline-block;background:#18181b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600;">Book 15-minute scoping call →</a>
     </p>
     <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
     <p style="font-size:12px;color:#71717a;line-height:1.5;margin:0;">

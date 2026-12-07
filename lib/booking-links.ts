@@ -1,10 +1,10 @@
 export type BookableAuditType = 'company-brain' | 'company-harness' | 'agent-factory' | 'document-workflow' | 'ai-ready-site'
 
-const FALLBACK_BOOKING_URL = 'https://cal.com'
+const FALLBACK_BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 
 /**
  * One dedicated Cal.com link per audit, resolved server-side only.
- * Any unset variable falls back to https://cal.com.
+ * Any unset variable falls back to https://cal.com/rajivbhusalapp/scopingcall.
  */
 export function bookingUrlFor(auditType: BookableAuditType): string {
   // The AI-Ready Site audit runs entirely on the website; it has no booking step.

@@ -60,7 +60,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free Agent-Ready Website Audit](/audit) to see whether your context layer is solid enough to justify MCP at all, it scores Discovery, Data Quality, and Actionability. If the score is strong and agents are a real channel, scope an endpoint as part of a [Full Agentic Funnel Build](/pricing) ($15,000-$25,000) or a [Managed Agentic Growth System](/pricing) (from $7,500/mo). Either way, start by talking it through on a [15-minute scoping call](https://cal.com).',
+          'Run the [free Agent-Ready Website Audit](/audit) to see whether your context layer is solid enough to justify MCP at all, it scores Discovery, Data Quality, and Actionability. If the score is strong and agents are a real channel, scope an endpoint as part of a [Full Agentic Funnel Build](/pricing) ($15,000-$25,000) or a [Managed Agentic Growth System](/pricing) (from $7,500/mo). Either way, start by talking it through on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],
@@ -137,7 +137,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Most firms should not start here. Start with the [free audit](/audit) and the context layer; if your site scores well and you have a real interactive element worth exposing, WebMCP becomes a line item in a [Full Agentic Funnel Build](/pricing). Talk scope on a [15-minute scoping call](https://cal.com).',
+          'Most firms should not start here. Start with the [free audit](/audit) and the context layer; if your site scores well and you have a real interactive element worth exposing, WebMCP becomes a line item in a [Full Agentic Funnel Build](/pricing). Talk scope on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],
@@ -213,7 +213,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free Agent-Ready Website Audit](/audit) to score your context layer. Fix the priority-1 items yourself, or hand them to us with the [Agent-Ready Website Build](/services#agent-ready-build) (from $2,500). Firms with a repeatable sales or research workflow then add the [Agentic Funnel](/pricing) (from $5,000 setup plus a $3,000-$7,500/mo retainer). Scope it on a [15-minute scoping call](https://cal.com).',
+          'Run the [free Agent-Ready Website Audit](/audit) to score your context layer. Fix the priority-1 items yourself, or hand them to us with the [Agent-Ready Website Build](/services#agent-ready-build) (from $2,500). Firms with a repeatable sales or research workflow then add the [Agentic Funnel](/pricing) (from $5,000 setup plus a $3,000-$7,500/mo retainer). Scope it on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],
@@ -282,13 +282,13 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to avoid overpaying',
         paragraphs: [
-          'Three rules. First, do not buy a full build when a retrofit will do, the audit tells you which. Second, do not buy MCP before the context layer is solid; it is the most common upsell that delivers nothing. Third, do not let anyone quote a single "AI website" price without a scope; if they will not break it down, the number is a guess. We scope everything in writing before a contract, on a [15-minute scoping call](https://cal.com).',
+          'Three rules. First, do not buy a full build when a retrofit will do, the audit tells you which. Second, do not buy MCP before the context layer is solid; it is the most common upsell that delivers nothing. Third, do not let anyone quote a single "AI website" price without a scope; if they will not break it down, the number is a guess. We scope everything in writing before a contract, on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free Agent-Ready Website Audit](/audit) first, it scores your site in about 30 seconds and hands you a prioritized fix list with copy-ready code. Many of the highest-impact fixes (robots.txt allowances, missing schema, buried pricing) are a day of work, not a new site. If the audit shows a rebuild is warranted, book a [15-minute scoping call](https://cal.com) and we will send a written scope with pricing, no obligation.',
+          'Run the [free Agent-Ready Website Audit](/audit) first, it scores your site in about 30 seconds and hands you a prioritized fix list with copy-ready code. Many of the highest-impact fixes (robots.txt allowances, missing schema, buried pricing) are a day of work, not a new site. If the audit shows a rebuild is warranted, book a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall) and we will send a written scope with pricing, no obligation.',
         ],
       },
     ],
