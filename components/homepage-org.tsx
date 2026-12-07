@@ -14,23 +14,22 @@ const analysts = [
     uses: 'Company Brain + Agent Factory',
   },
   {
+    title: 'HR & Talent Operations Expert',
+    body: 'Screens candidates against structured criteria, validates pre-joining documents, runs onboarding checklists, and drafts cited performance summaries. Measure time to hire, onboarding completion, review quality, and escalation accuracy.',
+    tag: 'skills / hr-talent-operations-expert.md',
+    uses: 'Company Brain + Agent Factory',
+  },
+  {
+    title: 'Accounting & Capital Allocation Expert',
+    body: 'Reconciles invoices and expenses with deterministic math checks, links delivery hours to talent cost, and models runway and ROI. Score tie-out accuracy, margin detection, citation quality, and sign-off latency.',
+    tag: 'skills / accounting-capital-expert.md',
+    uses: 'Company Brain + Agent Factory + ADP',
+  },
+  {
     title: 'Executive & Corporate Intelligence Expert',
     body: 'Synthesizes cross-department KPIs, board metrics, and market intelligence into two-page decision drafts in Slack. Evaluate clarity, correctness, completeness, calibration, citation quality, reviewer time saved, and cost per completed task.',
     tag: 'company-brain / exec-expert.md',
     uses: 'Company Brain + Agent Factory',
-  },
-  {
-    title: 'Deal, RFP & Revenue Expert Agent',
-    body: 'Turns 15-minute discovery calls, CRM data, and past proposals into cited account research trackers and priced SOWs. Track pipeline quality, win rate, cycle time, rework, approval latency, and cost per completed task.',
-    tag: 'skills / sales-strategy.md',
-    href: '/what-we-ship/company-brain',
-    uses: 'Company Brain + Agent Factory',
-  },
-  {
-    title: 'Financial Tie-Out & Diligence Expert (ADP)',
-    body: 'Audits financial statements, invoices, and data rooms into verified diligence packs with clickable PDF bounding-box citations. Score numeric accuracy, tie-out quality, exception detection, citation accuracy, rework, and verified output time.',
-    tag: 'skills / diligence-pack.md',
-    uses: 'Company Brain + ADP',
   },
 ]
 
@@ -111,26 +110,25 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">THE AI WORKFORCE ERA</span>
-          <h2 id="problem-h" className="mt-3">The Problem (Why Generic AI Fails)</h2>
-          <h3 className="mt-3 text-lg font-semibold">Raw AI Guesses. Your Business Needs Truth.</h3>
+          <h2 id="problem-h" className="mt-3">Generic AI Guesses. Your Firm Needs Governed Execution.</h2>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            Buying a few ChatGPT seats didn’t automate your firm; it just replaced clicking software with typing prompts. When your team asks a generic AI for strategy, they get three things:
+            Buying chat seats didn’t automate operations, it just gave your senior team more prompt-writing homework.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><Search size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">The Context Gap</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Generic AI doesn’t know your firm’s proprietary frameworks, your past winning deals, or your pricing boundaries. It writes plausible-sounding fluff that falls apart on scrutiny.</p>
+              <h3 className="mt-4 text-lg font-semibold">Siloed Context</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Generic models don’t know your signed scopes, hiring bars, or margin rules, so every prompt starts from zero.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><AlertTriangle size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">The Hallucination Trap</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Raw models invent citations, break on complex tables, and confidently state wrong numbers. Without deterministic checks, trusting AI is a massive liability.</p>
+              <h3 className="mt-4 text-lg font-semibold">Unverified Outputs</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Without deterministic checks or source citations, raw AI guesses on numbers, policies, and client commitments.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><ClipboardList size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">The Manual Bottleneck</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Your highest-paid experts are still downloading PDFs, copy-pasting prompts, and manually formatting output into slide decks. The AI isn’t doing the work; it’s just giving them homework.</p>
+              <h3 className="mt-4 text-lg font-semibold">Disconnected Workflows</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Point conversational agents sit outside your actual delivery, people, and finance loops, leaving senior staff stuck doing manual handoffs.</p>
             </article>
           </div>
         </div>
@@ -139,27 +137,29 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Section 2 · DEPLOYED IN 5-7 DAYS</span>
-          <h2 id="solution-h" className="mt-3">The Solution (Meet Your Domain-Trained Expert Agents)</h2>
-          <h3 className="mt-3 text-lg font-semibold">Every Department Gets a Domain-Trained Expert Agent.</h3>
+          <h2 id="solution-h" className="mt-3">The Solution: Meet Your Operating Triad.</h2>
+          <h3 className="mt-3 text-lg font-semibold">Three Expert Agents. One Company Harness.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            We don’t give you a conversational agent. We deploy role-specific AI knowledge workers that execute complex, multi-step research and analysis directly inside your existing Slack and Drive stack.
+            We don’t ship another point conversational agent. We deploy a governed operating triad inside your Company Harness, with shared context, deterministic checks, and one-click approval in Slack or Telegram.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Flagship service-firm wedge</span>
-              <h3 className="mt-3 text-lg font-semibold">Card 1: The Project Management &amp; Delivery Expert Agent</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads signed SOWs, kickoff call transcripts, and daily Slack/Telegram threads. Automatically tracks milestones, flags out-of-scope client requests before margin leaks, and drafts weekly client status briefs.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Cited scope-creep alerts and ready-to-send client status reports delivered in Slack or Telegram. Your senior partners click Approve, Edit, or Reject in seconds.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">01 · DELIVERY &amp; SCOPE</span>
+              <h3 className="mt-3 text-lg font-semibold">Project Management Expert Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads signed agreements, kickoff notes, and live team threads to track milestones, catch unbilled scope creep early, and compile weekly client updates.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Cited scope-creep alerts and ready-to-send status briefs delivered to Slack or Telegram for one-click human approval.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 2: The Deal &amp; Sales Expert Agent</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads 50-page RFPs, cross-references them against your historical win/loss data, and drafts a fully cited Go/No-Go decision memo and pricing strategy.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> RFP Go/No-Go memos and cited pricing SOWs delivered in Slack. Your partners click Approve or Request Revision.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">02 · PEOPLE &amp; ONBOARDING</span>
+              <h3 className="mt-3 text-lg font-semibold">HR &amp; Talent Operations Expert Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Runs structured candidate screening, validates pre-joining documents, orchestrates onboarding checklists, and drafts objective performance summaries from work logs.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Qualified talent pipelines, automated onboarding trackers, and cited review briefs, escalating hiring, pay, and sensitive people decisions to humans.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-semibold">Card 3: The Market Intelligence Expert Agent</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Scrapes competitor websites, reads dense industry reports, and tracks regulatory changes. It synthesizes findings into a weekly State of the Market briefing.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Competitor &amp; regulatory signal tracking in a structured Notion database, updated and summarized for your executive team every Monday morning.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">03 · MARGINS &amp; TREASURY</span>
+              <h3 className="mt-3 text-lg font-semibold">Accounting &amp; Capital Allocation Expert Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reconciles invoices and expenses with deterministic math checks, pairs project delivery hours with talent costs, and models cash runway and ROI.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Audit-ready close tie-outs, project margin alerts, and capital allocation memos delivered with verifiable citations and human sign-off gates.</p>
             </article>
           </div>
         </div>
@@ -179,11 +179,11 @@ export function HomepageOrg() {
                 <span className="mt-2 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Eval: HITL Feedback Loop &amp; Edge-Case Accuracy</span>
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
-                {'href' in a && a.href ? <Link href={a.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Deploy Company Brain →</Link> : null}
                 <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack & Telegram approval card: Approve · Edit · Reject</div>
               </article>
             ))}
           </div>
+          <Link href="/agent-factory" className="mt-6 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Browse the full Agent Factory catalog →</Link>
         </div>
       </section>
 
