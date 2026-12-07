@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/what-we-ship/document-processing',
     '/audits/company-brain',
     '/audits/company-harness',
+    '/audits/agent-factory',
     '/audits/document-workflow',
     '/audits/ai-ready-site',
     '/workflows',

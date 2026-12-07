@@ -3,14 +3,16 @@
 import { useState } from 'react'
 import { CompanyBrainAuditQuiz } from '@/components/company-brain-audit-quiz'
 import { CompanyHarnessAuditQuiz } from '@/components/company-harness-audit-quiz'
+import { AgentFactoryAuditQuiz } from '@/components/agent-factory-audit-quiz'
 
 const tabs = [
   { id: 'brain', label: 'Company Brain Audit' },
   { id: 'harness', label: 'Company Harness Audit' },
+  { id: 'factory', label: 'Agent Factory Audit' },
 ] as const
 
 export function HomepageAuditWidget() {
-  const [mode, setMode] = useState<'brain' | 'harness'>('brain')
+  const [mode, setMode] = useState<'brain' | 'harness' | 'factory'>('brain')
 
   return (
     <div>
@@ -28,7 +30,7 @@ export function HomepageAuditWidget() {
           </button>
         ))}
       </div>
-      {mode === 'brain' ? <CompanyBrainAuditQuiz /> : <CompanyHarnessAuditQuiz compact />}
+      {mode === 'brain' ? <CompanyBrainAuditQuiz /> : mode === 'harness' ? <CompanyHarnessAuditQuiz compact /> : <AgentFactoryAuditQuiz />}
     </div>
   )
 }

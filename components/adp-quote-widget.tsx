@@ -82,6 +82,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [file, setFile] = useState<File | null>(null)
   const [fileUrl, setFileUrl] = useState('')
   const [status, setStatus] = useState<'idle' | 'uploading' | 'submitting' | 'done' | 'error'>('idle')
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com')
   const [error, setError] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -158,6 +159,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Submission failed. Please try again.')
+      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com')
       setStatus('done')
     } catch (err) { setStatus('error'); setError(err instanceof Error ? err.message : 'Submission failed. Please try again.') }
   }
@@ -168,8 +170,8 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
         <h3 className="text-xl font-semibold">Your custom Document Workflow PDF Blueprint is being compiled.</h3>
         <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-relaxed text-muted-foreground">Live site &amp; industry verification is running now, check {email} in ~30 seconds.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/workflows" className="glass-button glass-button--primary">Explore Production Workflows →</Link>
-          <Link href="/audits/company-harness" className="glass-button">Scope Your Company Harness (60s)</Link>
+          <Link href={bookingUrl} className="glass-button glass-button--primary">Book Your Document Workflow Scoping Call →</Link>
+          <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
         </div>
       </div>
     )

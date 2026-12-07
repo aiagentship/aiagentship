@@ -110,5 +110,5 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
   })
   const dispatched = await dispatchAudit(payload)
   if (!dispatched.ok) return NextResponse.json({ ok: false, error: dispatched.error }, { status: 502 })
-  return NextResponse.json({ ok: true, status: dispatched.status, audit_type: payload.audit_type })
+  return NextResponse.json({ ok: true, status: dispatched.status, audit_type: payload.audit_type, booking_url: payload.booking_url })
 }

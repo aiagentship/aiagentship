@@ -30,6 +30,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
   const [permission, setPermission] = useState('')
   const [primaryInterface, setPrimaryInterface] = useState('')
   const [email, setEmail] = useState('')
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -81,6 +82,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
         })
         const data = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
+        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com')
         setStatus('idle')
         setStep(3)
       } catch (err) {
@@ -121,7 +123,8 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Priority Connector Stack</p><p className="mt-1 text-[13px] text-slate-700">{sources.join(', ') || 'Select sources in Step 1'}</p></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Vault &amp; Permission Schema</p><p className="mt-1 text-[13px] text-slate-700">company-brain/ + {permission || 'permission model'} + {primaryInterface || 'primary interface'}</p></div>
           <div className="flex flex-wrap gap-2">
-            <Link href={organizationStage ? `/audits/company-harness?stage=${encodeURIComponent(organizationStage)}` : '/audits/company-harness'} className="glass-button glass-button--primary">Generate Full Scope &amp; Quote →</Link>
+            <Link href={bookingUrl} className="glass-button glass-button--primary">Book Your Company Brain Scoping Call →</Link>
+            <Link href={organizationStage ? `/audits/company-harness?stage=${encodeURIComponent(organizationStage)}` : '/audits/company-harness'} className="glass-button">Generate Full Scope &amp; Quote →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>}

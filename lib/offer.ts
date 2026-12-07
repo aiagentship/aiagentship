@@ -481,6 +481,7 @@ export const DEMO = {
     'start_company_brain_audit',
     'start_company_harness_audit',
     'start_document_workflow_audit',
+    'start_agent_factory_audit',
   ],
 } as const
 
@@ -795,6 +796,7 @@ export const NAV_LINKS = [
     children: [
       { label: '60s Company Brain Audit', tag: 'START HERE · 60-SECOND DIAGNOSTIC', url: '/audits/company-brain' },
       { label: '60s Company Harness & Agent Factory Audit', url: '/audits/company-harness' },
+      { label: '60s Agent Factory Audit', url: '/audits/agent-factory' },
       { label: '60s Document Workflow Audit', url: '/audits/document-workflow' },
       { label: 'AI-Ready Site Audit', url: '/audits/ai-ready-site' },
     ],

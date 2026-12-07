@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { auditPayload } from '@/lib/audit-payload'
 import { dispatchAudit } from '@/lib/audit-dispatch'
+import { bookingUrlFor } from '@/lib/booking-links'
 
 export const runtime = 'nodejs'
 
@@ -189,5 +190,5 @@ export async function POST(request: NextRequest) {
     emailSent = sent.ok
   } catch { /* best effort */ }
 
-  return NextResponse.json({ ok: true, emailSent, blueprint: result })
+  return NextResponse.json({ ok: true, emailSent, booking_url: bookingUrlFor('company-harness'), blueprint: result })
 }

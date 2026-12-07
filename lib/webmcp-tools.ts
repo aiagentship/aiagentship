@@ -136,6 +136,7 @@ export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('start_company_brain_audit', 'Open the 60s Company Brain Audit. The human must confirm on the page before anything is submitted.', auditActionSchema, 'webmcp', false),
   descriptor('start_company_harness_audit', 'Open the 60s Company Harness & Agent Factory Audit. The human must confirm on the page.', auditActionSchema, 'webmcp', false),
   descriptor('start_document_workflow_audit', 'Open the 60s Document Workflow Audit. The human must confirm on the page.', auditActionSchema, 'webmcp', false),
+  descriptor('start_agent_factory_audit', 'Open the 60s Agent Factory Audit. The human must confirm on the page.', auditActionSchema, 'webmcp', false),
 ]
 
 export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIPTORS]
@@ -166,6 +167,7 @@ const validators: Record<string, z.ZodTypeAny> = {
   start_company_brain_audit: auditActionInput,
   start_company_harness_audit: auditActionInput,
   start_document_workflow_audit: auditActionInput,
+  start_agent_factory_audit: auditActionInput,
 }
 
 const matches = (text: string, query = '') =>
@@ -250,6 +252,7 @@ export function auditAvailability() {
     audits: [
       { id: 'company-brain', label: '60s Company Brain Audit', url: absoluteUrl('/audits/company-brain'), note: 'Default entry diagnostic. Maps knowledge sources, bottlenecks, permissions, and interface.' },
       { id: 'company-harness', label: '60s Company Harness & Agent Factory Audit', url: absoluteUrl('/audits/company-harness'), note: 'Maps the first analyst role, MCP connectors, Skills Packs, and deployment investment.' },
+      { id: 'agent-factory', label: '60s Agent Factory Audit', url: absoluteUrl('/audits/agent-factory'), note: 'Maps target departments, bottlenecks, SKILL.md playbooks, RAG vs fine-tuning needs, and approval gates.' },
       { id: 'document-workflow', label: '60s Document Workflow Audit', url: absoluteUrl('/audits/document-workflow'), note: 'Maps document volumes, types, and ADP pipeline scope.' },
       { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audits/ai-ready-site'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
@@ -473,6 +476,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     start_company_brain_audit: { path: '/audits/company-brain', label: 'Start the 60s Company Brain Audit' },
     start_company_harness_audit: { path: '/audits/company-harness', label: 'Start the 60s Company Harness & Agent Factory Audit' },
     start_document_workflow_audit: { path: '/audits/document-workflow', label: 'Start the 60s Document Workflow Audit' },
+    start_agent_factory_audit: { path: '/audits/agent-factory', label: 'Start the 60s Agent Factory Audit' },
   }
 
   const executors = toolExecutors()

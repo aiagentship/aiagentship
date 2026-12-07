@@ -314,6 +314,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
+- **60s audits:** Company Brain (${absoluteUrl('/audits/company-brain')}), Company Harness & Agent Factory (${absoluteUrl('/audits/company-harness')}), Agent Factory (${absoluteUrl('/audits/agent-factory')}), Document Workflow (${absoluteUrl('/audits/document-workflow')}), AI-Ready Site (${absoluteUrl('/audits/ai-ready-site')}). Each audit resolves a dedicated Cal.com booking link.
 - **24 target industries:** ${absoluteUrl('/who-we-serve')}
 - **Segments served:** Startups / Boutique Firms, Growth Businesses, and Enterprises, across all 24 verticals.
 - **Workflows library:** ${absoluteUrl('/workflows')}
@@ -589,6 +590,7 @@ export const PUBLIC_PAGES = [
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
   { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
+  { path: '/audits/agent-factory', title: `60s Agent Factory Audit | ${BRAND.name}`, description: 'Mint Domain-Trained Expert Agents across every department in 5-7 days. Map SKILL.md playbooks, Precision RAG vs Fine-Tuning, and Slack & Telegram HITL calibration.' },
   { path: '/audits/document-workflow', title: `60s Document Workflow Audit | ${BRAND.name}`, description: 'Map document volumes, types, and the Agentic Document Processing pipeline with a shared quote formula.' },
   { path: '/audits/ai-ready-site', title: `AI-Ready Site Audit | ${BRAND.name}`, description: 'Score how clearly your website serves buyers, AI assistants, and agents across discovery, data quality, and actionability.' },
   { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },

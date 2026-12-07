@@ -5,6 +5,7 @@ import { INDUSTRIES } from '@/lib/industries'
 import { BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
 import { auditPayload } from '@/lib/audit-payload'
 import { dispatchAudit } from '@/lib/audit-dispatch'
+import { bookingUrlFor } from '@/lib/booking-links'
 import {
   calculateQuote,
   QUOTE_AVG_PAGES_PER_DOC,
@@ -144,5 +145,5 @@ export async function POST(request: NextRequest) {
   } catch { /* best effort */ }
 
   console.warn('[quote-audit]', JSON.stringify({ websiteUrl, vertical, monthlyDocs, workEmail, domain }))
-  return NextResponse.json({ ok: true, emailSent, quote })
+  return NextResponse.json({ ok: true, emailSent, booking_url: bookingUrlFor('document-workflow'), quote })
 }

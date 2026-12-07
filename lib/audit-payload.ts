@@ -1,9 +1,12 @@
-export const AUDIT_TYPES = ['company-brain', 'company-harness', 'document-workflow', 'ai-ready-site'] as const
+import { bookingUrlFor } from './booking-links'
+
+export const AUDIT_TYPES = ['company-brain', 'company-harness', 'agent-factory', 'document-workflow', 'ai-ready-site'] as const
 export type AuditType = (typeof AUDIT_TYPES)[number]
 
 export const AUDIT_NAMES: Record<AuditType, string> = {
   'company-brain': 'Company Brain',
   'company-harness': 'Company Harness',
+  'agent-factory': 'Agent Factory',
   'document-workflow': 'Document Workflow',
   'ai-ready-site': 'AI-Ready Site',
 }
@@ -17,6 +20,7 @@ export type AuditSubmission = {
   email: string
   team_size?: string
   organization_stage?: string
+  booking_url: string
   answers: Record<string, unknown>
 }
 
@@ -53,6 +57,7 @@ export function auditPayload(input: {
     email: String(input.email ?? '').trim().slice(0, 320),
     team_size: input.team_size ? String(input.team_size).slice(0, 60) : undefined,
     organization_stage: input.organization_stage ? String(input.organization_stage).slice(0, 60) : undefined,
+    booking_url: bookingUrlFor(input.audit_type),
     answers: input.answers ?? {},
   }
 }

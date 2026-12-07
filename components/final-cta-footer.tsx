@@ -18,6 +18,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Explore: [
     { label: '60s Company Brain Audit', href: '/audits/company-brain' },
     { label: '60s Company Harness Audit', href: '/audits/company-harness' },
+    { label: '60s Agent Factory Audit', href: '/audits/agent-factory' },
     { label: '60s Document Workflow Audit', href: '/audits/document-workflow' },
     { label: 'AI-Ready Site Audit', href: '/audits/ai-ready-site' },
     { label: 'How it works', href: '/how-it-works' },

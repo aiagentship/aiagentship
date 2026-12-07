@@ -59,6 +59,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null)
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com')
 
   const toggle = (list: string[], setList: (v: string[]) => void, val: string) =>
     setList(list.includes(val) ? list.filter((x) => x !== val) : [...list, val])
@@ -116,6 +117,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Submission failed. Please try again.')
       setBlueprint(data.blueprint ?? {})
+      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com')
       setStatus('done')
     } catch (err) {
       setStatus('error')
@@ -145,7 +147,10 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           <p className="mt-2"><strong>MCP connectors:</strong> {(blueprint?.recommended_mcp_connectors ?? []).join(', ') || 'Scoped from your stack'}</p>
           <p className="mt-2"><strong>Skills Packs:</strong> {(blueprint?.custom_skills_packs ?? []).join(', ') || 'Scoped from your workflows'}</p>
         </div>
-        <Link href="/workflows" className="glass-button mt-5">Explore Production Workflows →</Link>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link href={bookingUrl} className="glass-button glass-button--primary">Book Your Company Harness Scoping Call →</Link>
+          <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
+        </div>
       </div>
     )
   }
