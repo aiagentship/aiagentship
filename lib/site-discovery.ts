@@ -38,7 +38,7 @@ export const SITE_SECTIONS = {
   faq: { title: 'Questions and answers', path: '/#faq-h' },
   companyBrain: { title: 'Company Brain', path: '/what-we-ship/company-brain' },
   companyHarness: { title: 'Company Harness & Agent Factory', path: '/what-we-ship/company-harness' },
-  fineTuning: { title: 'Domain Fine-Tuning', path: '/what-we-ship/fine-tuning' },
+  fineTuning: { title: 'Precision RAG & Fine-Tuning', path: '/what-we-ship/fine-tuning' },
   documentProcessing: { title: 'Agentic Document Processing', path: '/what-we-ship/document-processing' },
   agentFactory: { title: 'Agent Factory use cases', path: '/agent-factory' },
   aiDepartments: { title: 'AI Departments', path: '/ai-departments' },
@@ -293,20 +293,24 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - Page: ${absoluteUrl('/what-we-ship/document-processing')}
 - Audit: ${absoluteUrl('/audits/document-workflow')}
 
-## Domain Fine-Tuning (Capability across all three pillars)
+## Precision RAG & Fine-Tuning (Capability across all three pillars)
 
-**Core Concept:** Custom model fine-tuning and rubric calibration on your industry terminology, edge cases, schemas, and Slack or Telegram approval feedback loops.
+**Core Concept:** Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Not every workflow requires fine-tuning model weights; we deploy the right combination for each task.
 
-**Why it is paired with the Company Brain:** Fine-tuning teaches the model your domain language and structure. The live Company Brain supplies current facts, permissions, and evidence. Fine-tuning weights alone goes stale; context alone cannot teach dense domain language. Together they compound.
+**Precision Hybrid RAG (included in every Company Brain):** Used for live, changing facts such as pricing guardrails, active deals, SOPs, and recent call transcripts. It provides deterministic citation grounding and needs no retraining when documents change.
+
+**Domain Fine-Tuning (targeted calibration):** Used when a workflow requires deep mastery of specialized industry terminology, complex structured schemas, or recurring edge-case judgment learned from Slack or Telegram HITL edits.
+
+**Default:** Most clients start with Precision RAG on their Company Brain and layer in Domain Fine-Tuning only where evaluation metrics prove it boosts accuracy or cuts inference cost.
 
 **Service-as-Software:** We build this stack for expert firms turning manual expertise into software-speed delivery without linear headcount.
 
 - Page: ${absoluteUrl('/what-we-ship/fine-tuning')}
-- Comparison: Generic AI Wrappers (untuned model, no Company Brain, manual copy-paste) vs Model-Only Fine-Tuning (tuned weights, static context, no workflow governance) vs AI Agentship Stack (domain-tuned models + live Company Brain + 8-Layer Company Harness + HITL loops = machine-speed delivery).
+- Comparison: Generic AI Wrappers (untuned model, no Company Brain, manual copy-paste) vs Model-Only Fine-Tuning (tuned weights, static context, no workflow governance) vs AI Agentship Stack (Precision RAG + domain-tuned models when justified + live Company Brain + 8-Layer Company Harness + HITL loops = machine-speed delivery).
 
 ## Infrastructure facts
 
-- **8-Layer Company Harness Architecture:** Company Brain; Model Router (frontier & private open models); Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
+- **8-Layer Company Harness Architecture:** Company Brain; Model Router, Precision RAG & Fine-Tuning; Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
 - **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
@@ -359,7 +363,7 @@ ${agentDefinitionsMarkdown()}
 
 - **Startups / Boutique Firms:** Start with the fixed $2,500 Company Brain deployment + optional $500/mo FinOps Care. One high-value workflow, 5-7 days, to scale Service-as-Software fast.
 - **Growth Businesses:** Layer on departmental Domain-Trained Expert Agents in the Company Harness.
-- **Enterprises:** Deploy private VPC Company Harnesses with Domain Fine-Tuning and Agentic Document Processing.
+- **Enterprises:** Deploy private VPC Company Harnesses with Precision RAG & Fine-Tuning and Agentic Document Processing.
 - Forward Deployed Operators deploy across Startups, Growth Businesses, and Enterprises in all 24 verticals.
 
 Source: ${absoluteUrl('/pricing.md')}
@@ -581,7 +585,7 @@ export const PUBLIC_PAGES = [
   { path: '/company-harness', title: `Company Harness & Domain-Trained Expert Agents | ${BRAND.name}`, description: 'The Company Harness that gives every department a Domain-Trained Expert Agent: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
   { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },
-  { path: '/what-we-ship/fine-tuning', title: `Domain Fine-Tuning | ${BRAND.name}`, description: 'Domain fine-tuning on industry terminology, schemas, and edge cases, paired with a live Company Brain and Harness. Slack and Telegram HITL edits become new training examples.' },
+  { path: '/what-we-ship/fine-tuning', title: `Precision RAG & Fine-Tuning | ${BRAND.name}`, description: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Most clients start with RAG and layer in fine-tuning only where metrics prove it.' },
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
   { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },

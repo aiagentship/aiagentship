@@ -35,7 +35,7 @@ const analysts = [
 
 const layers = [
   ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, Slack & Telegram, and transcripts.', 'company-brain/frameworks.md'],
-  ['02. Model Router & Domain Fine-Tuning', 'Task-level routing across frontier models and domain-tuned open-weight models trained on your industry’s terminology, schemas, and edge cases.', 'model-router.md'],
+  ['02. Model Router, Precision RAG & Fine-Tuning', 'Combines governed hybrid retrieval over your live Company Brain with task-level routing across frontier models and domain-tuned open-weight models, using fine-tuning only where edge-case accuracy or unit economics justify it.', 'precision-rag.md'],
   ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'agent-computer.md'],
   ['04. The Agent Factory (Model + Brain Calibration Engine)', 'Pairs domain-tuned models with Company Brain schemas, SKILL.md playbooks, and HITL feedback loops to mint and recalibrate Expert Agents.', 'agent-factory.md'],
   ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'skills/diligence-pack.md'],

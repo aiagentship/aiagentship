@@ -5,7 +5,7 @@ import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`FAQ | ${BRAND.name}`, 'Service-as-Software, Forward Deployed Operators, Domain-Trained Expert Agents, Domain Fine-Tuning, Company Brain, Company Harness, Agent Factory, Agentic Document Processing, HITL calibration, 5-7 day delivery, Slack & Telegram approval, $2,500 + $500/mo pricing, separate ADP scope.', '/faq')
+export const metadata: Metadata = metadataForPage(`FAQ | ${BRAND.name}`, 'Service-as-Software, Forward Deployed Operators, Domain-Trained Expert Agents, Precision RAG & Fine-Tuning, Company Brain, Company Harness, Agent Factory, Agentic Document Processing, HITL calibration, 5-7 day delivery, Slack & Telegram approval, $2,500 + $500/mo pricing, separate ADP scope.', '/faq')
 
 export default function FaqPage() {
   return (

@@ -16,7 +16,7 @@ const stages = [
   {
     name: 'Enterprises',
     price: 'Private VPC Scope',
-    body: 'Deploy private VPC Company Harnesses with Model Router, Domain Fine-Tuning, broader MCP governance, and Agentic Document Processing across departments.',
+    body: 'Deploy private VPC Company Harnesses with Model Router, Precision RAG & Fine-Tuning, broader MCP governance, and Agentic Document Processing across departments.',
     href: '/audits/company-harness',
     cta: 'Scope Enterprise Architecture (60s) →',
   },

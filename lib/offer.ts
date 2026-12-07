@@ -765,7 +765,7 @@ export const FAQS = [
   },
   {
     q: 'Do you fine-tune AI models, or do you build agent workflows?',
-    a: 'We do both, because neither works reliably alone in high-stakes industries. We pair domain-tuned models (trained on industry schemas, terminology, and edge cases) with a custom-built Company Brain and 8-Layer Company Harness. Every Slack or Telegram human approval feeds back into both your Company Brain playbooks and your model evaluation loops.',
+    a: 'We do both, and we start with retrieval. Precision RAG on your live Company Brain is included in every deployment. We add Domain Fine-Tuning only when a workflow requires deep mastery of specialized vocabulary, complex schemas, or recurring edge-case judgment learned from Slack or Telegram HITL edits, and only where evaluation metrics prove it boosts accuracy or cuts inference cost. Every approval also feeds both your Company Brain playbooks and your model evaluation loops.',
   },
 ] as const
 
@@ -783,7 +783,7 @@ export const NAV_LINKS = [
     children: [
       { label: 'Company Brain', tag: 'PILLAR 01 · SHARED MEMORY', description: 'The shared institutional knowledge used by every agent in your firm.', url: '/what-we-ship/company-brain' },
       { label: 'Company Harness', tag: 'PILLAR 02 · CORE RUNTIME', description: 'Sandboxed compute, Model Router, MCP tool mesh, and the Agent Factory that mints departmental AI analysts.', url: '/what-we-ship/company-harness' },
-      { label: 'Domain Fine-Tuning', tag: 'CAPABILITY · MODEL + BRAIN', description: 'Custom model fine-tuning and rubric calibration on your industry terminology, edge cases, and Slack/Telegram approval feedback loops.', url: '/what-we-ship/fine-tuning' },
+      { label: 'Precision RAG & Fine-Tuning', tag: 'CAPABILITY · RAG + MODEL', description: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it.', url: '/what-we-ship/fine-tuning' },
       { label: 'Agentic Document Processing', tag: 'PILLAR 03 · DOCUMENT ENGINE', description: 'The visual parsing layer where agents handle messy PDFs and data rooms like humans, so everything works.', url: '/what-we-ship/document-processing' },
       { label: 'Agent Factory', tag: 'MINT · EVAL · DEPLOY', description: '100 departmental use cases across 25 departments, each with its job, sources, tools, approval gate, and metric.', url: '/agent-factory' },
       { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Every department equipped with a Domain-Trained Expert Agent inside one Company Harness.', url: '/ai-departments' },

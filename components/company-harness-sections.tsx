@@ -36,7 +36,7 @@ const pillars = [
 
 const layers = [
   ['01', 'Company Brain', 'Permissioned, version-controlled memory for frameworks, SOPs, transcripts, evidence, pricing, and past decisions.'],
-  ['02', 'Model Router & Domain Fine-Tuning', 'Task-level routing across frontier and domain-tuned open-weight models trained on your industry terminology, schemas, and edge cases.'],
+  ['02', 'Model Router, Precision RAG & Fine-Tuning', 'Governed hybrid retrieval over the live Company Brain, with routing across frontier and domain-tuned models; fine-tuning only where accuracy or unit economics justify it.'],
   ['03', 'Sandboxed Agent Computer', 'Isolated client-owned runtime for long-running research, code execution, and browser work.'],
   ['04', 'Agent Factory', 'Pairs domain-tuned models with Company Brain schemas, SKILL.md playbooks, and HITL loops to mint and recalibrate Expert Agents.'],
   ['05', 'Departmental Skills Packs', 'SKILL.md instructions, pricing boundaries, escalation rules, and domain rubrics.'],

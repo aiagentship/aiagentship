@@ -12,7 +12,7 @@ import {
   answerFromKnowledgeBase,
 } from './offer'
 import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl } from './site-discovery'
-import { INFRASTRUCTURE_PILLARS, DOMAIN_FINE_TUNING, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure'
+import { INFRASTRUCTURE_PILLARS, PRECISION_RAG_FINE_TUNING, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure'
 import { WORKFLOWS } from '@/content/workflows'
 import { AGENT_USE_CASES } from '@/content/agent-factory'
 import { AI_DEPARTMENTS } from '@/content/departments'
@@ -295,7 +295,7 @@ export function searchPublicContent(term: string) {
 export function infrastructureDefinitions() {
   return {
     pillars: INFRASTRUCTURE_PILLARS.map((pillar) => ({ ...pillar, page: absoluteUrl(pillar.page), audit: absoluteUrl(pillar.audit) })),
-    fineTuning: { ...DOMAIN_FINE_TUNING, page: absoluteUrl(DOMAIN_FINE_TUNING.page), audit: absoluteUrl(DOMAIN_FINE_TUNING.audit) },
+    fineTuning: { ...PRECISION_RAG_FINE_TUNING, page: absoluteUrl(PRECISION_RAG_FINE_TUNING.page), audit: absoluteUrl(PRECISION_RAG_FINE_TUNING.audit) },
     serviceAsSoftware: 'We build this stack for expert firms turning manual expertise into software-speed delivery without linear headcount.',
     separation:
       'The three pillars are architecturally distinct: Company Brain is shared knowledge, Company Harness is execution and role minting, and Agentic Document Processing is visual document extraction and tie-outs.',

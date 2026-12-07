@@ -13,7 +13,7 @@ const STAGES: Stage[] = ['Startup / Boutique', 'Growth Business', 'Enterprise']
 const STAGE_GUIDE: Record<Stage, string> = {
   'Startup / Boutique': 'Start with the fixed $2,500 Company Brain deployment plus optional $500/mo FinOps Care. One high-value workflow, 5-7 days.',
   'Growth Business': 'Layer on departmental Domain-Trained Expert Agents in the Company Harness as the first workflow proves quality and cost per completed task.',
-  Enterprise: 'Deploy private VPC Company Harnesses with Domain Fine-Tuning, governed MCP, and Agentic Document Processing across departments.',
+  Enterprise: 'Deploy private VPC Company Harnesses with Precision RAG & Fine-Tuning, governed MCP, and Agentic Document Processing across departments.',
 }
 
 const WORKFLOW_FOR_INDUSTRY: Record<string, string> = {

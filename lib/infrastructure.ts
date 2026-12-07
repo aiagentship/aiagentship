@@ -39,12 +39,12 @@ export const INFRASTRUCTURE_PILLARS: InfrastructurePillar[] = [
   },
 ]
 
-export const DOMAIN_FINE_TUNING = {
-  id: 'domain-fine-tuning',
-  name: 'Domain Fine-Tuning',
-  role: 'Model + Company Brain calibration capability',
+export const PRECISION_RAG_FINE_TUNING = {
+  id: 'precision-rag-fine-tuning',
+  name: 'Precision RAG & Fine-Tuning',
+  role: 'Retrieval + model calibration capability',
   definition:
-    'Custom model fine-tuning and rubric calibration on your industry terminology, edge cases, schemas, and Slack or Telegram approval feedback loops. Fine-tuned open-weight models are paired with a live Company Brain and the 8-Layer Company Harness, because weights alone go stale and context alone cannot teach domain language.',
+    'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Precision Hybrid RAG is included in every Company Brain and handles live, changing facts with deterministic citation grounding. Domain Fine-Tuning is targeted calibration for specialized terminology, complex structured schemas, or recurring edge-case judgment learned from Slack or Telegram HITL edits. Most clients start with Precision RAG and layer in fine-tuning only where evaluation metrics prove it boosts accuracy or cuts inference cost.',
   page: '/what-we-ship/fine-tuning',
   audit: '/audits/company-harness',
 } as const

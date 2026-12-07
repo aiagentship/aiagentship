@@ -50,7 +50,7 @@ export default function ServicesPage() {
             AI Departments
           </Link>
           <Link href="/what-we-ship/fine-tuning" className="glass-button">
-            Domain Fine-Tuning
+            Precision RAG &amp; Fine-Tuning
           </Link>
         </div>
       </header>
