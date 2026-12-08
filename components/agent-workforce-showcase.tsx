@@ -7,6 +7,7 @@ const agents = [
     image: '/agents/project-management.png',
     accent: '#8FB8DC',
     summary: 'Tracks deliverables, scopes, timelines, and project documentation.',
+    file: 'scope-harness.md',
     tags: ['Scope tracking', 'Status briefs'],
   },
   {
@@ -15,6 +16,7 @@ const agents = [
     image: '/agents/accounting.png',
     accent: '#C9A6E8',
     summary: 'Processes invoices, reconciliations, expense logs, and financial records.',
+    file: 'ledger-reconcile.md',
     tags: ['Tie-outs', 'Margin alerts'],
   },
   {
@@ -23,6 +25,7 @@ const agents = [
     image: '/agents/hr.png',
     accent: '#B7A6E8',
     summary: 'Manages onboarding files, SOPs, compliance docs, and candidate screening.',
+    file: 'onboarding-sop.md',
     tags: ['Onboarding', 'Screening'],
   },
   {
@@ -31,6 +34,7 @@ const agents = [
     image: '/agents/operations.png',
     accent: '#9AD9A8',
     summary: 'Coordinates internal workflows, vendor documentation, and process execution.',
+    file: 'workflow-triage.md',
     tags: ['SOPs', 'Vendor ops'],
   },
   {
@@ -39,6 +43,7 @@ const agents = [
     image: '/agents/marketing.png',
     accent: '#8FD9C0',
     summary: 'Synthesizes brand knowledge, campaign briefs, and content assets from the company file system.',
+    file: 'brand-brain.md',
     tags: ['Brand voice', 'Campaigns'],
   },
   {
@@ -47,13 +52,14 @@ const agents = [
     image: '/agents/sales.png',
     accent: '#F0B7A6',
     summary: 'Prepares proposals, RFP responses, pipeline follow-ups, and client briefs.',
+    file: 'rfp-proposal.md',
     tags: ['RFPs', 'Proposals'],
   },
 ]
 
 export function AgentWorkforceShowcase() {
   return (
-    <section className="py-20 px-6" aria-labelledby="agent-workforce-h">
+    <section className="agent-showcase-section py-20 px-6" aria-labelledby="agent-workforce-h">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="section-eyebrow font-tech">[ 01 // AGENTIC WORKFORCE ]</span>
@@ -73,6 +79,9 @@ export function AgentWorkforceShowcase() {
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {agent.tags.map((tag) => <span key={tag} className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-slate-600">{tag}</span>)}
                 </div>
+                <p className="mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[10px] text-slate-600">
+                  <span className="agent-card__dot" />~/company-brain/{agent.file}
+                </p>
               </div>
             </article>
           ))}

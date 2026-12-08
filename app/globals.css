@@ -492,3 +492,12 @@ main .max-w-7xl { max-width:1200px; }
 .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s var(--p-ease),transform .6s var(--p-ease); }
 .reveal.is-visible { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+
+/* Vertical rhythm: generous, but no double-stacked dead space between adjacent showcases. */
+@media (min-width:768px) {
+  main > section:not(.hero-section):not(.trust-strip) { padding-top:80px; padding-bottom:80px; }
+  main > section.agent-showcase-section { padding-bottom:24px; }
+  main > section.dark-spotlight { padding-top:24px; padding-bottom:64px; }
+  main > section.why-choose-section { padding-top:64px; }
+}
+.hero-section { padding:150px 24px 64px; }

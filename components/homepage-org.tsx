@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { HomepageAuditWidget } from '@/components/homepage-audit-widget'
+import { EngineeringWindow } from '@/components/engineering-window'
 import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
 import { WhyChooseUs } from '@/components/why-choose-us'
@@ -53,57 +53,48 @@ export function HomepageOrg() {
     <main id="main-content" tabIndex={-1}>
       <section className="hero-section" aria-labelledby="hero-h">
         <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14">
-            <div className="hero-copy rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-              <span className="layer-tag">
-                <span className="layer-dot" />
-                <span className="font-tech">[ 01 // AGENTIC INFRASTRUCTURE ]</span>
-                <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE</span>
-              </span>
+          <div className="mx-auto max-w-4xl text-center">
+            <span className="layer-tag">
+              <span className="layer-dot" />
+              <span className="font-tech">[ 01 // AGENTIC INFRASTRUCTURE ]</span>
+              <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE</span>
+            </span>
 
-              <h1 id="hero-h" className="hero-title mt-5 max-w-4xl text-4xl font-semibold md:text-5xl lg:text-[3.4rem]">
-                Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.
-              </h1>
+            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-4xl text-4xl font-semibold md:text-6xl lg:text-[4.2rem]">
+              Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.
+            </h1>
 
-              <p className="hero-lede mt-5 max-w-3xl text-base text-slate-600 md:text-lg">
-                Built for firms scaling Service-as-Software. Our Forward Deployed Operators embed into your stack to pair fine-tuned models with a governed Company Brain and sandboxed Harness, delivering verified, human-approved work in Slack and Telegram within 5-7 days.
-              </p>
+            <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
+              Built for firms scaling Service-as-Software. Our Forward Deployed Operators embed into your stack to pair fine-tuned models with a governed Company Brain and sandboxed Harness, delivering verified, human-approved work in Slack and Telegram within 5-7 days.
+            </p>
 
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/audits/company-brain" className="glass-button glass-button--primary">
-                  Map Your Company Brain (60s) →
-                </Link>
-                <Link href="/workflows" className="glass-button">
-                  Explore the File System →
-                </Link>
-              </div>
-
-              <div className="premium-pipeline mt-7" aria-label="Document to execution pipeline">
-                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#8FB8DC' } as CSSProperties} />UNSTRUCTURED_DOCS</span>
-                <span className="premium-pipeline__arrow" aria-hidden="true">→</span>
-                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#9AD9A8' } as CSSProperties} />COMPANY_BRAIN.MD</span>
-                <span className="premium-pipeline__arrow" aria-hidden="true">→</span>
-                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#C9A6E8' } as CSSProperties} />AGENT_FACTORY</span>
-                <span className="premium-pipeline__arrow" aria-hidden="true">→</span>
-                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#0D4A36' } as CSSProperties} />SLACK_APPROVAL</span>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-2" aria-label="Proof">
-                {[
-                  'Service-as-Software Delivery',
-                  'Live in 5-7 Days',
-                  'Shared Agent Knowledge',
-                  'Agent Factory Runtime',
-                  'Bounding-Box PDF Citations',
-                  '100% Client-Owned Stack',
-                ].map((pill) => (
-                  <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
-                    {pill}
-                  </span>
-                ))}
-              </div>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <Link href="/audits/company-brain" className="glass-button glass-button--primary">
+                Map Your Company Brain (60s) →
+              </Link>
+              <Link href="/workflows" className="glass-button">
+                Explore the File System →
+              </Link>
             </div>
 
+            <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
+              {[
+                'Service-as-Software Delivery',
+                'Live in 5-7 Days',
+                'Shared Agent Knowledge',
+                'Agent Factory Runtime',
+                'Bounding-Box PDF Citations',
+                '100% Client-Owned Stack',
+              ].map((pill) => (
+                <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
+                  {pill}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
+            <EngineeringWindow />
             <div id="harness-audit" className="hero-visual-wrap scroll-mt-24">
               <HomepageAuditWidget />
             </div>

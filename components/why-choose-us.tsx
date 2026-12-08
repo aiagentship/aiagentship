@@ -18,7 +18,7 @@ const reasons = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-20 px-6" aria-labelledby="why-choose-h">
+    <section className="why-choose-section py-20 px-6" aria-labelledby="why-choose-h">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <span className="section-eyebrow font-tech">[ 03 // WHY AI AGENTSHIP ]</span>
