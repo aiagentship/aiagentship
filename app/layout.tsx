@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Geist_Mono } from 'next/font/google'
+import { Inter, Geist_Mono, Handjet } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { GlassBackground } from '@/components/glass-background'
@@ -8,6 +8,7 @@ import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 import { WebMcpRegistration } from '@/components/webmcp-registration'
 import { ScrollToTop } from '@/components/scroll-to-top'
+import { ScrollReveal } from '@/components/scroll-reveal'
 import { LEADFEEDER_TRACKING_SCRIPT } from '@/lib/site-tracking'
 
 const inter = Inter({
@@ -19,6 +20,13 @@ const inter = Inter({
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
+  display: 'swap',
+})
+
+const handjet = Handjet({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-handjet',
   display: 'swap',
 })
 
@@ -58,7 +66,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${geistMono.variable} bg-background`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${handjet.variable} bg-background`}>
       <head>
         <link rel="alternate" type="application/rss+xml" title="AI Agentship Guides" href="/rss.xml" />
         {/* Google tag (gtag.js) */}
@@ -78,6 +86,7 @@ export default function RootLayout({
         <GlassEffects />
         <WebMcpRegistration />
         <ScrollToTop />
+        <ScrollReveal />
         <a href="#main-content" className="skip-link">Skip to content</a>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

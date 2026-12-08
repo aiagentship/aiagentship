@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { HomepageAuditWidget } from '@/components/homepage-audit-widget'
+import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
+import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
+import { WhyChooseUs } from '@/components/why-choose-us'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { CalibrationLoop } from '@/components/calibration-loop'
@@ -53,10 +57,11 @@ export function HomepageOrg() {
             <div className="hero-copy rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
               <span className="layer-tag">
                 <span className="layer-dot" />
-                SERVICE-AS-SOFTWARE · COMPANY BRAIN · FINE-TUNED EXPERT AGENTS
+                <span className="font-tech">[ 01 // AGENTIC INFRASTRUCTURE ]</span>
+                <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE</span>
               </span>
 
-              <h1 id="hero-h" className="hero-title mt-5 max-w-4xl text-3xl font-bold tracking-tight md:text-5xl">
+              <h1 id="hero-h" className="hero-title mt-5 max-w-4xl text-4xl font-semibold md:text-5xl lg:text-[3.4rem]">
                 Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.
               </h1>
 
@@ -66,11 +71,21 @@ export function HomepageOrg() {
 
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link href="/audits/company-brain" className="glass-button glass-button--primary">
-                  Build My Company Brain Blueprint (60s Audit) →
+                  Map Your Company Brain (60s) →
                 </Link>
                 <Link href="/workflows" className="glass-button">
-                  Browse Production Workflows →
+                  Explore the File System →
                 </Link>
+              </div>
+
+              <div className="premium-pipeline mt-7" aria-label="Document to execution pipeline">
+                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#8FB8DC' } as CSSProperties} />UNSTRUCTURED_DOCS</span>
+                <span className="premium-pipeline__arrow" aria-hidden="true">→</span>
+                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#9AD9A8' } as CSSProperties} />COMPANY_BRAIN.MD</span>
+                <span className="premium-pipeline__arrow" aria-hidden="true">→</span>
+                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#C9A6E8' } as CSSProperties} />AGENT_FACTORY</span>
+                <span className="premium-pipeline__arrow" aria-hidden="true">→</span>
+                <span className="premium-pipeline__node"><span className="premium-pipeline__dot" style={{ '--node-color': '#0D4A36' } as CSSProperties} />SLACK_APPROVAL</span>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2" aria-label="Proof">
@@ -95,6 +110,12 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <AgentWorkforceShowcase />
+
+      <ArchitectureSpotlight />
+
+      <WhyChooseUs />
 
       <CompanyHarnessPillars />
 
@@ -239,6 +260,17 @@ export function HomepageOrg() {
       </section>
 
       <CompanyHarnessFaq />
+
+      <section className="py-20 px-6" aria-labelledby="closing-h">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your Company Brain (60s) →</Link>
+            <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
+          </div>
+        </div>
+      </section>
     </main>
   )
 }
