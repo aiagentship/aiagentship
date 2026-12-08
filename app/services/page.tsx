@@ -4,6 +4,7 @@ import { ContentShell } from '@/components/content-shell'
 import { SERVICES, AUDIENCES, PROCESS, CTAS, BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 import { JotformAgent } from '@/components/jotform-agent'
+import { GuidedByAgent } from '@/components/guided-by-agent'
 import { absoluteUrl, serializeJsonLd } from '@/lib/site-discovery'
 
 export const metadata: Metadata = metadataForPage(
@@ -140,6 +141,17 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <GuidedByAgent
+        name="Operations Agent"
+        role="OPERATIONS // PROCESS EXECUTION"
+        image="/agents/operations.png"
+        accent="#9AD9A8"
+        href="/audits/company-harness"
+        cta="Scope Your Company Harness (60s) →"
+      >
+        This page is about the work we actually install: Company Brain, the 8-Layer Harness, Agent Factory roles, and Agentic Document Processing. The Operations Agent keeps the scope, vendors, and handoffs honest while you read.
+      </GuidedByAgent>
     </ContentShell>
   )
 }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { ABOUT, BRAND, CTAS, GUARDRAILS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
+import { GuidedByAgent } from '@/components/guided-by-agent'
 
 export const metadata: Metadata = metadataForPage(`About | ${BRAND.name}`, ABOUT.metaDescription, '/about')
 
@@ -56,6 +57,17 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <GuidedByAgent
+        name="Sales Agent"
+        role="SALES_OPS // CLIENT BRIEFS"
+        image="/agents/sales.png"
+        accent="#F0B7A6"
+        href="/audits/company-brain"
+        cta="Map Your Company Brain (60s) →"
+      >
+        We are Forward Deployed Operators, not a product catalog. If you want to know where a deployment would start for your firm, the 60-second Company Brain Audit is the fastest honest answer.
+      </GuidedByAgent>
     </ContentShell>
   )
 }

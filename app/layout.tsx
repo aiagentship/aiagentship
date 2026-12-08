@@ -9,6 +9,7 @@ import { metadataForPage } from '@/lib/seo'
 import { WebMcpRegistration } from '@/components/webmcp-registration'
 import { ScrollToTop } from '@/components/scroll-to-top'
 import { ScrollReveal } from '@/components/scroll-reveal'
+import { PageAccent } from '@/components/page-accent'
 import { LEADFEEDER_TRACKING_SCRIPT } from '@/lib/site-tracking'
 
 const inter = Inter({
@@ -87,6 +88,8 @@ export default function RootLayout({
         <WebMcpRegistration />
         <ScrollToTop />
         <ScrollReveal />
+        <PageAccent />
+        <div className="page-accent-glow" aria-hidden="true" />
         <a href="#main-content" className="skip-link">Skip to content</a>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

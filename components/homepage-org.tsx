@@ -60,8 +60,8 @@ export function HomepageOrg() {
               <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE</span>
             </span>
 
-            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-4xl text-4xl font-semibold md:text-6xl lg:text-[4.2rem]">
-              Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.
+            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[34ch] font-semibold">
+              Generic AI writes MBA fluff. Give every agent a shared <span className="font-tech text-[#0D4A36]">Company Brain</span>, fine-tune them on your domain, and deploy Expert Agents across every department.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">

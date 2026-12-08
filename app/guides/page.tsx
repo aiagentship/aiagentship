@@ -5,6 +5,7 @@ import { BRAND, CTAS, GUARDRAILS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 import { ARTICLES, GUIDE_CATEGORIES, articlesByCategory } from '@/lib/articles/registry'
 import { serializeJsonLd, absoluteUrl } from '@/lib/site-discovery'
+import { GuidedByAgent } from '@/components/guided-by-agent'
 
 const HUB_DESCRIPTION =
   'Answer-first playbooks for AI-native organizations: company brains, agent workforces, org readiness, workflow triage (eliminate, automate, augment, keep human), llms.txt, AI crawlers, schema, MCP, and AEO.'
@@ -116,6 +117,17 @@ export default function GuidesPage() {
           </p>
         </div>
       </section>
+
+      <GuidedByAgent
+        name="Marketing Agent"
+        role="MARKETING // BRAND + CONTENT"
+        image="/agents/marketing.png"
+        accent="#8FD9C0"
+        href="/agent-factory"
+        cta="Explore Agent Factory Use Cases →"
+      >
+        The Marketing Agent keeps this library on-message: answer-first, no invented statistics, and no guarantee language. If a guide raises a workflow question, the Agent Factory catalog shows where an Expert Agent could run it.
+      </GuidedByAgent>
     </ContentShell>
   )
 }

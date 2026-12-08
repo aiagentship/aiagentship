@@ -16,7 +16,7 @@ export function HomepageAuditWidget() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Choose a 60-second audit" className="mb-3 flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Choose a 60-second audit" className="segmented-toggle mb-3">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -24,7 +24,6 @@ export function HomepageAuditWidget() {
             role="tab"
             aria-selected={mode === tab.id}
             onClick={() => setMode(tab.id)}
-            className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors ${mode === tab.id ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-900'}`}
           >
             {tab.label}
           </button>

@@ -6,6 +6,8 @@ import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { CompanyHarnessDeployment } from '@/components/company-harness-deployment'
 import { INDUSTRIES, getIndustry, harnessNameFor, deploymentPricingFor } from '@/lib/industries'
 import { domainTrainingFor } from '@/lib/industries/domain-training'
+import { nicheCopyFor } from '@/lib/industries/niche-copy'
+import { GuidedByAgent } from '@/components/guided-by-agent'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
@@ -31,6 +33,12 @@ export default async function WhoWeServePage({ params }: Props) {
   const v = getIndustry(slug)
   if (!v) notFound()
   const training = domainTrainingFor(v.slug)
+  const copy = nicheCopyFor(v.slug, v.name, v.harnessName ?? harnessNameFor(v.slug))
+  const guide = copy.recommendedStartingPillar === 'Agentic Document Processing'
+    ? { name: 'Accounting Agent', role: 'ACCOUNTING // DOCUMENT OPS', image: '/agents/accounting.png', accent: '#C9A6E8' }
+    : copy.recommendedStartingPillar === 'Agent Factory Harness'
+      ? { name: 'Operations Agent', role: 'OPERATIONS // WORKFLOW TRIAGE', image: '/agents/operations.png', accent: '#9AD9A8' }
+      : { name: 'Project Management Agent', role: 'PROJECT_OPS // SCOPE', image: '/agents/project-management.png', accent: '#8FB8DC' }
 
   return (
     <ContentShell>
@@ -198,6 +206,17 @@ export default async function WhoWeServePage({ params }: Props) {
           ))}
         </div>
       </section>
+
+      <GuidedByAgent
+        name={guide.name}
+        role={guide.role}
+        image={guide.image}
+        accent={guide.accent}
+        href="/audits/company-brain"
+        cta={`Map Your ${v.name} Company Brain (60s) →`}
+      >
+        For {v.name}, we start with one high-value workflow, prove it against your real documents, and expand from evidence. This page is a map of the work, not a promise of a specific business outcome.
+      </GuidedByAgent>
 
       <section className="!pt-6">
         <div className="glass-panel glass-strong p-8 text-center md:p-12">
