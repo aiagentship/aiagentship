@@ -497,6 +497,9 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 - [Agentic Document Processing (ADP)](${absoluteUrl('/what-we-ship/document-processing')}): human-grade visual parsing with bounding-box citations.
 - [Who We Serve](${absoluteUrl('/who-we-serve')}): ${INDUSTRIES.length} industries across Startups, Growth Businesses, and Enterprises.
 - [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
+- [Privacy Policy](${absoluteUrl('/privacy')}): data we collect, providers, retention, rights, and our no-sale commitment.
+- [Terms & Conditions](${absoluteUrl('/terms')}): rules for the site, audits, and deployments.
+- [Refund Policy](${absoluteUrl('/refund-policy')}): standard refund and cancellation practice.
 - [Company overview](${absoluteUrl('/company.md')}): ${absoluteUrl('/company.md')}
 - [Services](${absoluteUrl('/services.md')}): ${absoluteUrl('/services.md')}
 - [Pricing](${absoluteUrl('/pricing.md')}): ${absoluteUrl('/pricing.md')}
@@ -606,6 +609,9 @@ export const PUBLIC_PAGES = [
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
   { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: '5-7 day delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
+  { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect audit, document, agent, and analytics data. We do not sell personal information.' },
+  { path: '/terms', title: `Terms & Conditions | ${BRAND.name}`, description: 'Terms for the site, audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing.' },
+  { path: '/refund-policy', title: `Refund Policy | ${BRAND.name}`, description: 'Standard refund and cancellation practice for audits, deployments, custom scopes, and the optional FinOps Care retainer.' },
   { path: '/ai-native-org', title: `AI-Native Org Demo Library | ${BRAND.name}`, description: 'See what an AI-native organization looks like in your industry. Browse demo companies for agencies, consulting, accounting and legal firms, each with the full workflow, agent team, brain, stack, and guardrails.' },
   { path: '/adp', title: `Agentic Document Processing (ADP) | ${BRAND.name}`, description: 'Agentic Document Processing (ADP): AI agents that triage files, cross-check financials, and route approvals automatically. Done-for-you infrastructure with visually-grounded bounding-box citations, multi-model vision parsing, and human approval gates.' },
   { path: '/document-audit', title: `Document Audit | ${BRAND.name}`, description: 'Get your document pipeline blueprint and fixed-price quote in 60 seconds. Pick your document types, drop in your domain, and we send the audit of how your documents flow today, plus exact monthly compute cost and a fixed-price build quote as a PDF. Under a minute, no call.' },

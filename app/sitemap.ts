@@ -22,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/how-it-works',
     '/agent-factory',
     '/ai-departments',
+    '/privacy',
+    '/terms',
+    '/refund-policy',
   ]
   return [
     ...extraPages.map((path) => ({ url: absoluteUrl(path), lastModified: SITE_UPDATED, changeFrequency: 'monthly' as const, priority: 0.8 })),

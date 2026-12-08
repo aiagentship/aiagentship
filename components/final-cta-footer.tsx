@@ -90,12 +90,19 @@ export function Footer() {
             </nav>
           ))}
         </div>
-        <div className="border-t border-hairline pt-8 flex flex-wrap justify-between gap-4 text-sm text-muted-foreground">
-          <p>&copy; 2026 AI Agentship. All rights reserved.</p>
-          <p>
-            We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases. Humans stay in
-            control of high-risk actions.
-          </p>
+        <div className="border-t border-hairline pt-8 space-y-4 text-sm text-muted-foreground">
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/privacy" className="font-medium text-foreground hover:underline">Privacy Policy</Link>
+            <Link href="/terms" className="font-medium text-foreground hover:underline">Terms &amp; Conditions</Link>
+            <Link href="/refund-policy" className="font-medium text-foreground hover:underline">Refund Policy</Link>
+          </nav>
+          <div className="flex flex-wrap justify-between gap-4">
+            <p>&copy; 2026 AI Agentship. All rights reserved.</p>
+            <p>
+              We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases. Humans stay in
+              control of high-risk actions.
+            </p>
+          </div>
         </div>
       </div>
     </footer>
