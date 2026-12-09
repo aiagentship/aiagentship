@@ -311,7 +311,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
-- **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a prioritized 90-day recovery roadmap.
+- **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a one week deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **Segments served:** Startups / Boutique Firms, Growth Businesses, and Enterprises, across all 24 verticals.
 - **Workflows library:** ${absoluteUrl('/workflows')}

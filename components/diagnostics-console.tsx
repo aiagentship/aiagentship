@@ -217,7 +217,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
             <div className="rounded-xl border border-[#0D4A36]/20 bg-[#F7FAF8] p-4" aria-live="polite">
               <p className="text-[13px] font-semibold text-[#0D4A36]">Recovery plan sent. Your PDF blueprint is on its way by email.</p>
               <a href={bookingUrl} className="glass-button glass-button--primary mt-3 w-full sm:w-auto">Book Your AI Systems Recovery Plan Call →</a>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">30-minute Cal Video session · We’ll turn your diagnostic score into a prioritized 90-day recovery roadmap.</p>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">30-minute Cal Video session · You’ll leave with: your top priority leak fixes, a one week deployment plan for your first AI Expert Agent, and a phased expansion sequence across your firm.</p>
             </div>
           )}
         </>}
