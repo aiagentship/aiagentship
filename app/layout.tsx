@@ -38,6 +38,10 @@ export const metadata: Metadata = {
   creator: 'AI Agentship', publisher: 'AI Agentship',
   icons: { icon: '/logo.png', apple: '/logo.png' },
   category: 'AI consulting',
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
+  },
   keywords: [
     'Company Brain',
     'Company Harness',

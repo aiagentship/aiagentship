@@ -8,7 +8,10 @@ import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  ...metadataForPage(`${BRAND.headline} | ${BRAND.name}`, BRAND.metaDescription),
+  ...metadataForPage(
+    `AI-native operating systems for service firms | ${BRAND.name}`,
+    BRAND.metaDescription,
+  ),
 }
 
 export default function Home() {

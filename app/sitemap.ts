@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/ai-departments',
     '/diagnostics',
     ...REVENUE_AUDITS.map((audit) => `/audits/${audit.slug}`),
+    '/glossary',
     '/privacy',
     '/terms',
     '/refund-policy',

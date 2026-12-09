@@ -42,6 +42,37 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# AI assistant and answer-engine crawlers
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
 # Content-Signal communicates an advisory preference; it is not access control.
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 

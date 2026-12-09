@@ -22,6 +22,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Delivery & Deadline Risk Audit', href: '/audits/delivery-deadline-risk' },
     { label: 'All Audits', href: '/diagnostics' },
     { label: 'How it works', href: '/how-it-works' },
+    { label: 'Glossary', href: '/glossary' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
   ],

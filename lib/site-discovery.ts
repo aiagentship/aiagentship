@@ -2,6 +2,7 @@
 import { CURRENT_OFFERS } from './infrastructure.ts'
 import { REVENUE_AUDITS } from '../content/revenue-audits/index.ts'
 import { FEATURED_VERTICALS } from './industries/featured.ts'
+import { HOME_FAQS } from './faq-content.ts'
 import {
   BRAND,
   CATEGORY_LANGUAGE,
@@ -111,11 +112,24 @@ export const structuredData = {
         ...CATEGORY_LANGUAGE,
       ],
       sameAs: ['https://linkedin.com/company/aiagentship', 'https://github.com/aiagentship', 'https://x.com/aiagentship', 'https://youtube.com/@aiagentship'],
-      founder: {
-        '@type': 'Person',
-        name: 'AI Agentship',
-        jobTitle: BRAND.founderRole,
-        url: absoluteUrl('/about'),
+      email: 'chat@aiagentship.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'chat@aiagentship.com',
+        areaServed: 'Worldwide',
+        availableLanguage: 'English',
+      },
+      areaServed: 'Worldwide',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'AI-native service operations',
+        itemListElement: [
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Company Brain', url: absoluteUrl('/what-we-ship/company-brain') } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Company Harness & Agent Factory', url: absoluteUrl('/what-we-ship/company-harness') } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Agentic Document Processing', url: absoluteUrl('/what-we-ship/document-processing') } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Departments', url: absoluteUrl('/ai-departments') } },
+        ],
       },
     },
     {
@@ -169,7 +183,7 @@ export const structuredData = {
       '@type': 'FAQPage',
       '@id': absoluteUrl('/#faq'),
       url: absoluteUrl('/#faq'),
-      mainEntity: FAQS.map(({ q, a }) => ({
+      mainEntity: HOME_FAQS.map(({ q, a }) => ({
         '@type': 'Question',
         name: q,
         acceptedAnswer: { '@type': 'Answer', text: a },
@@ -504,6 +518,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 ## Public resources
 
 - [Workflows library](${absoluteUrl('/workflows')}): production workflow blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.
+- [Glossary](${absoluteUrl('/glossary')}): plain definitions of the entities and terms used across the site.
 - [Agent Factory](${absoluteUrl('/agent-factory')}): 100 departmental use cases across 25 departments.
 - [AI Departments](${absoluteUrl('/ai-departments')}): the department-by-department operating model on one Company Harness.
 - [Company Brain](${absoluteUrl('/what-we-ship/company-brain')}): shared knowledge layer, Phase 01 custom build + $1 per 1M tokens ($250/mo minimum).
@@ -622,7 +637,8 @@ export const PUBLIC_PAGES = [
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
   { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'one week delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
-  { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect audit, document, agent, and analytics data. We do not sell personal information.' },
+  { path: '/glossary', title: `AI Agent Glossary | ${BRAND.name}`, description: 'Plain definitions of Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, ADP, Forward Deployed Operator, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak.' },
+  { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect diagnostic, document, agent, and analytics data. We do not sell personal information.' },
   { path: '/terms', title: `Terms & Conditions | ${BRAND.name}`, description: 'Terms for the site, audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing.' },
   { path: '/refund-policy', title: `Refund Policy | ${BRAND.name}`, description: 'Standard refund and cancellation practice for audits, deployments, custom scopes, and the optional FinOps Care retainer.' },
   { path: '/ai-native-org', title: `AI-Native Org Demo Library | ${BRAND.name}`, description: 'See what an AI-native organization looks like in your industry. Browse demo companies for agencies, consulting, accounting and legal firms, each with the full workflow, agent team, brain, stack, and guardrails.' },
