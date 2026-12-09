@@ -32,7 +32,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   const [companyUrl, setCompanyUrl] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent'>('idle')
   const [error, setError] = useState('')
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/ai-recovery-plan-call')
   const [copied, setCopied] = useState(false)
   const consoleRef = useRef<HTMLDivElement>(null)
   const firstRender = useRef(true)
@@ -210,10 +210,16 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
             <div><label htmlFor="dx-url" className="block text-[13px] font-semibold">Website URL <span className="text-slate-400">(optional)</span></label><input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" value={companyUrl} onChange={(event) => setCompanyUrl(event.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" /></div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={submit} disabled={status === 'submitting'} className="glass-button glass-button--primary w-full sm:w-auto">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Send Full Recovery Plan & Book 15-Min Walkthrough →'}</button>
+            <button type="button" onClick={submit} disabled={status === 'submitting'} className="glass-button glass-button--primary w-full sm:w-auto">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Send Full Recovery Plan & Book Your Call →'}</button>
             <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
           </div>
-          {status === 'sent' && <p className="rounded-xl border border-[#0D4A36]/20 bg-[#F7FAF8] p-3 text-[13px] font-semibold text-[#0D4A36]" aria-live="polite">Plan sent. <a href={bookingUrl} className="underline">Book your 15-minute walkthrough →</a></p>}
+          {status === 'sent' && (
+            <div className="rounded-xl border border-[#0D4A36]/20 bg-[#F7FAF8] p-4" aria-live="polite">
+              <p className="text-[13px] font-semibold text-[#0D4A36]">Recovery plan sent. Your PDF blueprint is on its way by email.</p>
+              <a href={bookingUrl} className="glass-button glass-button--primary mt-3 w-full sm:w-auto">Book Your AI Systems Recovery Plan Call →</a>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">30-minute Cal Video session · We’ll turn your diagnostic score into a prioritized 90-day recovery roadmap.</p>
+            </div>
+          )}
         </>}
 
         {error && <p role="alert" className="text-[13px] text-red-600">{error}</p>}

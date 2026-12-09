@@ -5,7 +5,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Refund Policy | ${BRAND.name}`,
-  'Refund terms for AI Agentship audits, Company Brain deployment, Company Harness and Agent Factory, Agentic Document Processing, and the optional FinOps Care retainer.',
+  'Refund terms for AI Agentship diagnostics, the Phase 01 infrastructure build, the Phase 02 managed runtime, custom Company Harness and Agent Factory work, and Agentic Document Processing.',
   '/refund-policy',
 )
 
@@ -16,29 +16,29 @@ const sections: LegalSection[] = [
     body: <>
       <p>We want the commercial terms to be as clear as the work. This page summarizes our standard refund practice. Your signed scope or order form controls if it differs. Nothing here reduces a right you have under local consumer law.</p>
       <ul className="list-disc space-y-1 pl-5">
-        <li>60-second audits: free, so there is nothing to refund.</li>
-        <li>Company Brain one-time deployment: refundable before kickoff, partial after kickoff, not after handoff.</li>
+        <li>60-second diagnostics: free, so there is nothing to refund.</li>
+        <li>Phase 01 infrastructure build: refundable before kickoff, partial after kickoff, not after handoff.</li>
+        <li>Phase 02 managed runtime: month to month, no refund for tokens already consumed.</li>
         <li>Custom Company Harness or ADP work: governed by the signed scope and milestones.</li>
-        <li>FinOps Care retainer: cancel anytime, no refund for the month already served.</li>
       </ul>
     </>,
   },
   {
     id: 'audits',
-    title: 'Free 60-second audits',
+    title: 'Free 60-second diagnostics',
     body: <>
-      <p>The Company Brain, Company Harness, Agent Factory, Document Workflow, and AI-Ready Site audits are free. No payment is collected, so no refund applies. If an audit leads to a paid scope, that scope has its own terms.</p>
+      <p>The Billable-Hour Leak, Client Input, Scope &amp; Margin, Delivery Risk, and AI-Ready Site diagnostics are free. No payment is collected, so no refund applies. If a diagnostic leads to a paid scope, that scope has its own terms.</p>
     </>,
   },
   {
-    id: 'company-brain',
-    title: 'Company Brain deployment ($2,500)',
+    id: 'build',
+    title: 'Phase 01 infrastructure build',
     body: <>
       <ul className="list-disc space-y-1 pl-5">
-        <li>Cancel before kickoff: 100% refund of the one-time fee.</li>
-        <li>Cancel after kickoff and before handoff: 50% refund of the one-time fee, less any third-party API or storage costs already consumed on your behalf.</li>
-        <li>After handoff, or two weeks after the delivered Company Brain, whichever comes first: no refund, but you keep what was delivered.</li>
-        <li>If we cannot deliver the agreed boundaries (sources, structured content, permissions, MCP integrations) we will finish the work or refund the undelivered portion. Your choice.</li>
+        <li>Cancel before kickoff: 100% refund of the one-time build fee.</li>
+        <li>Cancel after kickoff and before handoff: 50% refund of the one-time build fee, less any third-party API or storage costs already consumed on your behalf.</li>
+        <li>After handoff: no refund, but you keep the delivered Company Brain, Harness configuration, SKILL.md files, and documentation.</li>
+        <li>If we cannot deliver the agreed scope, we will finish the work or refund the undelivered portion. Your choice.</li>
       </ul>
     </>,
   },
@@ -56,10 +56,10 @@ const sections: LegalSection[] = [
     </>,
   },
   {
-    id: 'finops',
-    title: 'FinOps Care ($500/mo)',
+    id: 'runtime',
+    title: 'Phase 02 managed runtime ($1 per 1M tokens, $250/mo minimum)',
     body: <>
-      <p>The retainer is optional and month to month. Cancel with 30 days’ notice, or before the next renewal if your scope allows shorter notice. We do not refund the month already served, and we do not charge a cancellation fee. If you cancel mid-month, service continues until the end of the paid period. This is not a long-term lock-in.</p>
+      <p>The managed runtime is month to month. The $250 minimum covers the first 250M tokens, and volume tiers apply automatically at 1B+ tokens per month. Cancel with 30 days’ notice. We do not refund token fees already consumed or the month already served, and we do not charge a cancellation fee. Model API usage is paid by you to your provider and is not refundable by us. This is not a long-term lock-in.</p>
     </>,
   },
   {
@@ -107,5 +107,5 @@ const sections: LegalSection[] = [
 ]
 
 export default function RefundPolicyPage() {
-  return <LegalPage eyebrow="Legal · Billing" title="Refund Policy" updated="December 8, 2026" intro="Our standard refund practice for audits, deployments, custom scopes, and the optional FinOps Care retainer. Your signed scope controls if it differs." sections={sections} />
+  return <LegalPage eyebrow="Legal · Billing" title="Refund Policy" updated="December 9, 2026" intro="Our standard refund practice for diagnostics, the Phase 01 build, the Phase 02 managed runtime, and custom scopes. Your signed scope controls if it differs." sections={sections} />
 }

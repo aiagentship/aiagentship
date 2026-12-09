@@ -181,7 +181,7 @@ export const BRAND = {
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship builds AI-native operating systems for service firms. Recover billable hours, prevent scope and revenue leakage, and get paid faster with Forward Deployed Operators, a Company Brain, an 8-Layer Company Harness, and human approval. Start with the Billable-Hour Leak Audit.',
+    'AI Agentship builds AI-native operating systems for service firms. Recover billable hours, prevent scope and revenue leakage, and get paid faster with Forward Deployed Operators, a Company Brain, an 8-Layer Company Harness, and human approval. Run the free 60-second Billable-Hour Leak Diagnostic, then book the AI Systems Recovery Plan call.',
   category: 'AI consulting',
   positioningNote:
     'AI Agentship builds AI-native operating systems for service firms that bill for expertise. We help firms recover billable hours, prevent revenue leakage, and get paid faster by connecting client requests, documents, approvals, delivery, scope changes, billing, and collections. Forward Deployed Operators train Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Agentic Document Processing handles messy real-world documents. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees.',

@@ -5,10 +5,9 @@ import { saveAudit, rateLimit } from '@/lib/audit/store'
 import { AuditReport } from '@/lib/audit/types'
 import { auditPayload, isAuditType, isValidEmail, normalizeWebsiteUrl } from '@/lib/audit-payload'
 import { dispatchAudit } from '@/lib/audit-dispatch'
-import { bookingUrlFor } from '@/lib/booking-links'
+import { bookingUrlFor, withBookingContact } from '@/lib/booking-links'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
-
-const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+import { buildDiagnosticEmail } from '@/lib/diagnostic-email'
 
 const AUDIT_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
@@ -127,7 +126,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       answers,
     }
     const dispatched = await dispatchAudit(payload)
-    const resolvedBooking = bookingUrlFor(payload.audit_type)
+    const resolvedBooking = withBookingContact(bookingUrlFor(payload.audit_type), firstName, email)
     const auditLabel = AUDIT_LABEL[payload.audit_type] ?? 'Revenue Leak'
 
     // Best-effort transactional confirmation through Plunk. n8n owns the PDF blueprint.
@@ -140,18 +139,15 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       await sendPlunkEmail({
         to: email,
         subject: `Your ${auditLabel} Score: ${payload.leak_score}/100`,
-        body: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:640px;margin:0 auto;color:#18181b;">
-          <h1 style="font-size:22px;margin:0 0 8px;">Your ${escapeHtml(auditLabel)} result</h1>
-          <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Hi ${escapeHtml(firstName)}, thanks for running the audit for ${escapeHtml(companyName)}.</p>
-          <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:16px 0;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
-            <tr><td style="padding:12px 16px;"><strong>Leak score:</strong> ${payload.leak_score}/100</td></tr>
-            <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Severity:</strong> ${escapeHtml(payload.severity_tier)}</td></tr>
-            <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Estimated monthly revenue at risk:</strong> $${payload.estimated_monthly_leak_usd.toLocaleString()}</td></tr>
-          </table>
-          <p style="font-size:13px;line-height:1.6;color:#52525b;">The estimate is a planning estimate from your answers, not a guarantee. Your PDF blueprint is being compiled and will arrive shortly.</p>
-          ${resolvedBooking ? `<p style="margin:16px 0;"><a href="${resolvedBooking}" style="display:inline-block;background:#0D4A36;color:#fff;text-decoration:none;padding:10px 18px;border-radius:12px;font-weight:600;">Book a Scoping Call</a></p>` : ''}
-          <p style="font-size:12px;color:#71717a;">AI Agentship · aiagentship.com · chat@aiagentship.com</p>
-        </div>`,
+        body: buildDiagnosticEmail({
+          firstName,
+          companyName,
+          auditName: auditLabel,
+          score: payload.leak_score,
+          severity: payload.severity_tier,
+          monthlyLeak: payload.estimated_monthly_leak_usd,
+          bookingUrl: resolvedBooking,
+        }),
       })
     } catch {
       // A confirmation email failure must not block the audit response.

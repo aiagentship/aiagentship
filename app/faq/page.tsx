@@ -5,12 +5,12 @@ import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`FAQ | ${BRAND.name}`, 'Service-as-Software, Forward Deployed Operators, Domain-Trained Expert Agents, Precision RAG & Fine-Tuning, Company Brain, Company Harness, Agent Factory, Agentic Document Processing, HITL calibration, one week delivery, Slack & Telegram approval, $2,500 + $500/mo pricing, separate ADP scope.', '/faq')
+export const metadata: Metadata = metadataForPage(`FAQ | ${BRAND.name}`, 'Service-as-Software, Forward Deployed Operators, Domain-Trained Expert Agents, Precision RAG & Fine-Tuning, Company Brain, Company Harness, Agent Factory, Agentic Document Processing, HITL calibration, one week delivery, Slack & Telegram approval, Phase 01 build plus $1 per 1M tokens managed runtime, separate ADP scope.', '/faq')
 
 export default function FaqPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0"><span className="section-eyebrow">FAQ</span><h1 className="mt-3">Questions about Company Brain, Company Harness, and Agentic Document Processing, answered.</h1><p className="mt-4 max-w-3xl text-muted-foreground">The AI Workforce Era. One week delivery. Forward Deployed Operators embedded in your stack. Zero rip-and-replace. Slack &amp; Telegram HITL calibration. Company Brain $2,500 + $500/mo; Harness and ADP scoped separately.</p></header>
+      <header className="page-hero !px-0 !pt-0"><span className="section-eyebrow">FAQ</span><h1 className="mt-3">Questions about Company Brain, Company Harness, and Agentic Document Processing, answered.</h1><p className="mt-4 max-w-3xl text-muted-foreground">The AI Workforce Era. One week delivery. Forward Deployed Operators embedded in your stack. Zero rip-and-replace. Slack &amp; Telegram HITL calibration. Phase 01 build plus $1 per 1M tokens managed runtime; Harness and ADP scoped separately.</p></header>
       <CompanyHarnessFaq />
       <FaqSection />
       <FinalCta />

@@ -77,7 +77,7 @@ export default function AuditsHubPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">AFTER THE AUDIT</span>
           <h2 id="next-step-h" className="mt-3">Scope the deployment the leak points to.</h2>
-          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with Company Brain at $2,500 plus optional $500/mo FinOps Care, then add Company Harness and Agent Factory or Agentic Document Processing as the workflow requires it.</p>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with a Phase 01 infrastructure build inside your stack, then run it on the Phase 02 managed runtime at $1 per 1M tokens with a $250/mo minimum. Book the AI Systems Recovery Plan call to turn your score into a 90-day roadmap.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link href="/pricing" className="glass-button glass-button--primary">See Pricing →</Link>
             <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>

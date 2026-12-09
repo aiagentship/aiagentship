@@ -182,20 +182,20 @@ export default function AgentsPage() {
         <div className="glass-panel mt-6 p-8">
           <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
-              <strong className="text-foreground">Company Brain Deployment</strong>: $2,500 one-time, plus optional
-              $500/mo FinOps Care. One week. Zero migration.
+              <strong className="text-foreground">Phase 01 · Infrastructure Build</strong>: custom scope. Company
+              Brain, ADP pipelines, and 6-department Harness deployed inside your infrastructure on your AI provider
+              keys.
             </li>
             <li>
-              <strong className="text-foreground">Company Harness &amp; Agent Factory</strong>: custom scope, 7-14
-              business days. Private sandboxed compute, Model Router, MCP, SKILL.md, Slack &amp; Telegram gates.
+              <strong className="text-foreground">Phase 02 · Managed Runtime</strong>: $1 per 1M tokens of agent
+              activity, $250/mo minimum, enterprise tiers at 1B+ tokens. Pass-through model cost at zero markup.
             </li>
             <li>
-              <strong className="text-foreground">Agentic Document Processing</strong>: custom volume / pipeline
-              scope, one to two weeks. Bounding-box citations and deterministic tie-outs.
+              <strong className="text-foreground">60s Diagnostics</strong>: free. Billable-Hour Leak, Client Input,
+              Scope &amp; Margin, Delivery Risk, and AI-Ready Site.
             </li>
             <li>
-              <strong className="text-foreground">60s Audits</strong>: free. Company Brain, Company Harness, Document
-              Workflow, and AI-Ready Site.
+              <strong className="text-foreground">Recovery plan call</strong>: https://cal.com/rajivbhusalapp/ai-recovery-plan-call.
             </li>
           </ul>
         </div>

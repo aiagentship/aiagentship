@@ -36,7 +36,7 @@ const sections: LegalSection[] = [
     id: 'fees',
     title: 'Fees and payment',
     body: <>
-      <p>Current starting prices are shown on the Pricing page. Company Brain deployment is $2,500 one-time, with an optional $500 per month FinOps Care retainer. Company Harness &amp; Agent Factory and Agentic Document Processing are custom scopes quoted after their audits. 60-second audits are free unless a page says otherwise.</p>
+      <p>Current prices are shown on the Pricing page. The commercial model has two parts. Phase 01 is a custom infrastructure build and agent deployment, quoted after the Billable-Hour Recovery Plan diagnostic. Phase 02 is a managed runtime billed at $1 per 1M tokens of agent activity, with a $250 per month minimum covering the first 250M tokens, enterprise volume tiers at 1B+ tokens per month, and pass-through model API costs paid directly to your provider at zero markup. 60-second diagnostics are free unless a page says otherwise. A recovery plan call can be booked at https://cal.com/rajivbhusalapp/ai-recovery-plan-call.</p>
       <p>Unless a quote says otherwise, one-time fees are due at kickoff, retainers are billed monthly in advance, and third-party API or compute usage is passed through at cost or billed as stated in the scope. Late amounts may pause work. Taxes are your responsibility except for taxes on our income. Prices may change for new scopes, not for an already signed scope.</p>
     </>,
   },
@@ -149,5 +149,5 @@ const sections: LegalSection[] = [
 ]
 
 export default function TermsPage() {
-  return <LegalPage eyebrow="Legal · Terms" title="Terms & Conditions" updated="December 8, 2026" intro="The rules for using our site, our audits, and our Company Brain, Company Harness, Agent Factory, and Agentic Document Processing services." sections={sections} />
+  return <LegalPage eyebrow="Legal · Terms" title="Terms & Conditions" updated="December 9, 2026" intro="The rules for using our site, our audits, and our Company Brain, Company Harness, Agent Factory, and Agentic Document Processing services." sections={sections} />
 }

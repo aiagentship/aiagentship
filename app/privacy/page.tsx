@@ -25,12 +25,12 @@ const sections: LegalSection[] = [
       <p>We collect only what a request or workflow needs:</p>
       <ul className="list-disc space-y-1 pl-5">
         <li>Contact and business details: name, work email, company name, website, team size, organization stage, and anything you type into a form.</li>
-        <li>Audit answers: current AI setup, weekly prompting hours, tool stack, priority workflows, target departments, bottlenecks, permission preferences, interface choice, approval gate preference, document types, document volume, average pages, deployment mode, and existing stack.</li>
-        <li>Documents you choose to upload: for example a redacted sample PDF in the Document Workflow Audit. Upload only material you are authorized to share.</li>
+        <li>Diagnostic answers: firm type, billable headcount, average hourly rate, bottleneck selections, current software stack, and the contact details you submit with a diagnostic.</li>
+        <li>Documents you choose to upload in a document workflow request. Upload only material you are authorized to share.</li>
         <li>Derived outputs: readiness scores, estimated hours or value, recommended connectors, Skills Packs, quotes, blueprints, and the messages we send you.</li>
         <li>Technical data: IP address, browser and device information, timestamps, requested pages, referrers, rate-limit counters, and server error logs.</li>
         <li>Agent interactions: tool calls, search terms, and session metadata when an AI assistant or agent uses our MCP or WebMCP tools.</li>
-        <li>Communications: emails, replies, and scoping-call details handled through Cal.com.</li>
+        <li>Communications: emails, replies, and recovery-plan call details handled through Cal.com.</li>
       </ul>
     </>,
   },
@@ -65,8 +65,8 @@ const sections: LegalSection[] = [
         <li>Vercel for hosting, deployment, edge delivery, Blob storage, and privacy-friendly web analytics.</li>
         <li>Plunk for transactional email and event tracking.</li>
         <li>Attio for customer relationship records.</li>
-        <li>n8n for workflow automation and audit delivery, on operator-controlled infrastructure.</li>
-        <li>Cal.com for booking a scoping call when you choose to book.</li>
+        <li>n8n for workflow automation and diagnostic delivery, on operator-controlled infrastructure.</li>
+        <li>Cal.com for booking the AI Systems Recovery Plan call when you choose to book.</li>
         <li>Slack or Telegram to deliver approval cards when your deployment uses them.</li>
         <li>Model and document-processing providers such as Groq, NVIDIA, Ollama, String AI, and DocsRouter as configured for a given workflow, with zero data retention where the provider offers it.</li>
         <li>Google Analytics, Leadfeeder, and ColdIQ scripts loaded on the public site for measurement and company-level visitor insight.</li>
@@ -86,7 +86,7 @@ const sections: LegalSection[] = [
     id: 'retention',
     title: 'How long we keep data',
     body: <>
-      <p>We keep audit and lead records while we work with you and for up to 24 months after your last interaction, unless a longer period is required for tax, accounting, security, or legal reasons. You can ask us to delete them earlier.</p>
+      <p>We keep diagnostic and lead records while we work with you and for up to 24 months after your last interaction, unless a longer period is required for tax, accounting, security, or legal reasons. You can ask us to delete them earlier.</p>
       <p>Uploaded sample documents are kept only as long as needed for the requested workflow and are deleted on request. Server and security logs are kept for a short operational window, typically 30 to 90 days. Billing records are kept as long as law requires. Backups expire on their own schedule, and deleted records are not restored to active use.</p>
     </>,
   },
@@ -118,7 +118,7 @@ const sections: LegalSection[] = [
     title: 'AI-specific notes',
     body: <>
       <p>Our agents retrieve from your Company Brain and may call model providers to reason over the result. We use zero data retention configurations where a provider supports them. Outputs can be wrong, incomplete, or based on missing documents, which is why high-stakes actions pause at a human approval gate. A human decision is still a human decision, and the approval record shows what was presented.</p>
-      <p>Agent tools are read-only by default. Audit tools may navigate your browser to an audit page, but they never submit a form, send a message, book a call, or take payment. You confirm every action on the destination page.</p>
+      <p>Agent tools are read-only by default. Diagnostic tools may open a diagnostic page and, with explicit human intent, submit a completed diagnostic to our own systems. They never send an external client message, book a call, or take payment. You confirm every action on the destination page.</p>
     </>,
   },
   {
@@ -145,5 +145,5 @@ const sections: LegalSection[] = [
 ]
 
 export default function PrivacyPage() {
-  return <LegalPage eyebrow="Legal · Privacy" title="Privacy Policy" updated="December 8, 2026" intro="We collect the minimum needed to run an audit or a deployment, we keep it inside our own systems and those of our infrastructure providers, and we never sell it." sections={sections} />
+  return <LegalPage eyebrow="Legal · Privacy" title="Privacy Policy" updated="December 9, 2026" intro="We collect the minimum needed to run an audit or a deployment, we keep it inside our own systems and those of our infrastructure providers, and we never sell it." sections={sections} />
 }
