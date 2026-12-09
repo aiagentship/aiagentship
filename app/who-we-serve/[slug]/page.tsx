@@ -125,7 +125,7 @@ export default async function WhoWeServePage({ params }: Props) {
             </article>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
             <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default async function WhoWeServePage({ params }: Props) {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
           </div>
         </div>
       </section>
@@ -218,7 +218,7 @@ export default async function WhoWeServePage({ params }: Props) {
         role={guide.role}
         image={guide.image}
         accent={guide.accent}
-        href="/audits/billable-hour-leak"
+        href="/diagnostics/billable-hour-leak"
         cta="Get My Billable-Hour Leak Audit →"
       >
         For {v.name}, we start with one high-value workflow, prove it against your real documents, and expand from evidence. This page is a map of the work, not a promise of a specific business outcome.
@@ -231,8 +231,8 @@ export default async function WhoWeServePage({ params }: Props) {
             Start with one high-value workflow. We map your Company Brain, scope the document pipeline, and show you exactly what runs first. No rip-and-replace.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
-            <Link href="/audits/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
           </div>
         </div>
       </section>

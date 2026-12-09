@@ -31,7 +31,7 @@ export default async function WorkflowPage({ params }: Props) {
   const { slug } = await params
   const w = getWorkflow(slug)
   if (!w) notFound()
-  const auditHref = '/audits/billable-hour-leak'
+  const auditHref = '/diagnostics/billable-hour-leak'
   const url = absoluteUrl(`/workflows/${w.slug}`)
   const related = [...WORKFLOWS.filter((x) => x.slug !== w.slug && x.pillar === w.pillar), ...WORKFLOWS.filter((x) => x.slug !== w.slug && x.pillar !== w.pillar)].slice(0, 3)
   const rubric = ['Job completion against the stated output', 'Numeric accuracy and reconciled totals', 'Citation precision and source-region correctness', 'Evidence completeness and calibration', 'Rework and reviewer time', 'Approval latency and escalation rate', 'Cost per completed task']

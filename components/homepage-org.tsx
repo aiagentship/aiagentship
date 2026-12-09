@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { RevenueAuditQuiz } from '@/components/revenue-audit-quiz'
-import { REVENUE_AUDITS } from '@/content/revenue-audits'
+import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { EngineeringWindow } from '@/components/engineering-window'
 import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
@@ -93,7 +92,7 @@ export function HomepageOrg() {
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">
+              <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
                 Find where your firm is losing billable hours
               </Link>
               <Link href="/workflows" className="glass-button">
@@ -116,12 +115,12 @@ export function HomepageOrg() {
           </div>
 
           <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24">
-            <RevenueAuditQuiz audit={REVENUE_AUDITS[0]} compact />
+            <DiagnosticsConsole initialType="billable_leak" compact />
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {[
-                { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/audits/client-intake' },
-                { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Margin Leak Audit', href: '/audits/scope-margin' },
-                { question: 'Deadlines slipping and work getting redone?', name: 'Delivery & Deadline Risk Audit', href: '/audits/delivery-risk' },
+                { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/diagnostics/client-intake' },
+                { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Margin Leak Audit', href: '/diagnostics/scope-margin' },
+                { question: 'Deadlines slipping and work getting redone?', name: 'Delivery & Deadline Risk Audit', href: '/diagnostics/delivery-risk' },
               ].map((path) => (
                 <Link key={path.href} href={path.href} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-slate-900">
                   <p className="flex-1 text-[12px] leading-snug text-slate-600">{path.question}</p>
@@ -283,7 +282,7 @@ export function HomepageOrg() {
           <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Find where your firm is losing billable hours →</Link>
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Find where your firm is losing billable hours →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>

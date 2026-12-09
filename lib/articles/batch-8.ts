@@ -97,7 +97,7 @@ export const BATCH_8: Article[] = [
         h2: 'How to start',
         paragraphs: [
           'Pick one workflow you run every week and run the four buckets on it this week. The output is a shorter workflow, a short list of agent candidates, and a clear line between what stays human and what does not.',
-          'Then run the free [Billable-Hour Leak Audit](/audits/billable-hour-leak) to see which layer you are missing: knowledge, workflow, tools, team, or governance. The [Foundation Build](/services) ships the first version of this in practice: one agent with a charter, approval gates, the brain collections it reads, and a roadmap for the next four.',
+          'Then run the free [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) to see which layer you are missing: knowledge, workflow, tools, team, or governance. The [Foundation Build](/services) ships the first version of this in practice: one agent with a charter, approval gates, the brain collections it reads, and a roadmap for the next four.',
         ],
       },
     ],

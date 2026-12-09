@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/how-it-works',
     '/agent-factory',
     '/ai-departments',
-    '/audits',
+    '/diagnostics',
     ...REVENUE_AUDITS.map((audit) => `/audits/${audit.slug}`),
     '/privacy',
     '/terms',

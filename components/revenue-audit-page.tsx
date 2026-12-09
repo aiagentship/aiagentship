@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
-import { RevenueAuditQuiz } from '@/components/revenue-audit-quiz'
+import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
 
 export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
@@ -18,7 +18,7 @@ export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
       </header>
       <section className="py-12 px-6">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_320px]">
-          <div className="min-w-0"><RevenueAuditQuiz audit={audit} /></div>
+          <div className="min-w-0"><DiagnosticsConsole initialType={audit.type} /></div>
           <aside className="space-y-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-base font-semibold">Who this is for</h2>
@@ -35,7 +35,7 @@ export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <p className="font-tech text-[10px] text-slate-500">OTHER AUDITS</p>
               <div className="mt-2 flex flex-col gap-1.5 text-[12.5px]">
-                <Link href="/audits" className="font-semibold hover:underline">All audits</Link>
+                <Link href="/diagnostics" className="font-semibold hover:underline">All audits</Link>
                 {REVENUE_AUDITS.filter((entry) => entry.slug !== audit.slug).map((entry) => (
                   <Link key={entry.slug} href={`/audits/${entry.slug}`} className="hover:underline">{entry.name}</Link>
                 ))}

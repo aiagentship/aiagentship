@@ -51,7 +51,7 @@ source version retained
 structured JSON / database output`}</pre></div></div></section>
       <section className="py-16 px-6" aria-labelledby="before-after-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">Interactive Before/After Extraction Viewer</span><h2 id="before-after-h" className="mt-3">Messy scanned PDF → bounding-box verified JSON + tie-out report.</h2><AdpBeforeAfter /></div></section>
       <section className="py-16 px-6" aria-labelledby="cases-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">High-Stakes Use Cases</span><h2 id="cases-h" className="mt-3">Where human-grade document work is required.</h2><div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{cases.map((c) => <article key={c} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm text-[14px] font-semibold text-slate-900">{c}</article>)}</div></div></section>
-      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Test messy documents on real files.</h2><Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary mt-6">Get My Billable-Hour Leak Audit →</Link></div></section>
+      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Test messy documents on real files.</h2><Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary mt-6">Get My Billable-Hour Leak Audit →</Link></div></section>
     </ContentShell>
   )
 }

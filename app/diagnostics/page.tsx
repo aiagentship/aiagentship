@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
+import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { REVENUE_AUDITS } from '@/content/revenue-audits'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
-  `Audits | ${BRAND.name}`,
-  'Four money-linked audits for service firms: Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, and Delivery & Deadline Risk. Each diagnoses one expensive leak in the client to cash chain.',
-  '/audits',
+  `Diagnostics | ${BRAND.name}`,
+  'Four money-linked diagnostics for service firms: Billable-Hour Leak, Client Input, Scope & Margin, and Delivery Risk. Each diagnoses one expensive leak in the client to cash chain.',
+  '/diagnostics',
 )
 
 const chain = ['Client request', 'Input recovery', 'Delivery', 'Scope protection', 'Billing', 'Cash']
@@ -24,10 +25,14 @@ export default function AuditsHubPage() {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0 text-center" aria-labelledby="audits-h">
-        <span className="section-eyebrow font-tech">AUDITS // DIAGNOSTIC BEFORE DEPLOYMENT</span>
-        <h1 id="audits-h" className="mx-auto mt-3 max-w-4xl">Audits that start with money, not AI adoption.</h1>
-        <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">Each audit diagnoses one expensive leak in the client to cash chain, gives you a score and the patterns behind it, and names the first agent to deploy.</p>
+        <span className="section-eyebrow font-tech">DIAGNOSTICS // CLIENT TO CASH</span>
+        <h1 id="audits-h" className="mx-auto mt-3 max-w-4xl">Diagnostics that start with money, not AI adoption.</h1>
+        <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">Each diagnostic targets one expensive leak in the client to cash chain, gives you a recovery plan preview, and names the expert agents to deploy.</p>
       </header>
+
+      <section className="py-8 px-6" aria-label="Interactive diagnostics console">
+        <DiagnosticsConsole />
+      </section>
 
       <section className="py-12 px-6" aria-labelledby="chain-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
@@ -46,7 +51,7 @@ export default function AuditsHubPage() {
 
       <section className="py-12 px-6" aria-labelledby="revenue-audits-h">
         <div className="mx-auto max-w-7xl">
-          <span className="section-eyebrow font-tech">FOUR REVENUE LEAK AUDITS</span>
+          <span className="section-eyebrow font-tech">FOUR REVENUE LEAK DIAGNOSTICS</span>
           <h2 id="revenue-audits-h" className="mt-3">Start with the leak you can feel.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {REVENUE_AUDITS.map((audit) => {

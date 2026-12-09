@@ -27,7 +27,7 @@ export default async function RevenueAuditRoute({ params }: Props) {
     '@graph': [
       { '@type': 'WebPage', name: audit.name, description: audit.subheadline, url: absoluteUrl(`/audits/${audit.slug}`) },
       { '@type': 'Service', name: audit.name, serviceType: 'AI operations audit for service firms', provider: { '@id': absoluteUrl('/#organization') } },
-      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Audits', item: absoluteUrl('/audits') }, { '@type': 'ListItem', position: 2, name: audit.name, item: absoluteUrl(`/audits/${audit.slug}`) }] },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Audits', item: absoluteUrl('/diagnostics') }, { '@type': 'ListItem', position: 2, name: audit.name, item: absoluteUrl(`/audits/${audit.slug}`) }] },
     ],
   }
   return (

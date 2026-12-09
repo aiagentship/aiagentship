@@ -16,11 +16,11 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Pricing', href: '/pricing' },
   ],
   Explore: [
-    { label: 'Billable-Hour Leak Audit', href: '/audits/billable-hour-leak' },
+    { label: 'Billable-Hour Leak Audit', href: '/diagnostics/billable-hour-leak' },
     { label: 'Client Input & Intake Audit', href: '/audits/client-input-intake' },
-    { label: 'Scope & Margin Leak Audit', href: '/audits/scope-margin-leak' },
+    { label: 'Scope & Margin Leak Audit', href: '/diagnostics/scope-margin-leak' },
     { label: 'Delivery & Deadline Risk Audit', href: '/audits/delivery-deadline-risk' },
-    { label: 'All Audits', href: '/audits' },
+    { label: 'All Audits', href: '/diagnostics' },
     { label: 'How it works', href: '/how-it-works' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
@@ -73,7 +73,7 @@ export function Footer() {
               <span className="text-sm font-semibold">AI Agentship</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
-            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
               Find My Billable-Hour Leaks
             </Link>
           </div>

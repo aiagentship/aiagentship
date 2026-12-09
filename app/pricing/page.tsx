@@ -7,12 +7,12 @@ import { PricingStageGuide } from '@/components/pricing-stage-guide'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Forward Deployed Operators. Service-as-Software delivery. Company Brain $2,500 one-time + optional $500/mo FinOps Care. 8-Layer Company Harness & Agent Factory with Precision RAG & Fine-Tuning, custom scope. Agentic Document Processing custom volume scope. Slack & Telegram HITL. Custom deployment into your infrastructure.', '/pricing')
+export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Build + Managed Runtime & FinOps. Custom infrastructure build inside your stack on your AI provider keys, then $1 per 1M tokens of agent activity with a $250/mo minimum and enterprise tiers at 1B+. Zero API markup, context caching, spend guardrails, and an Agent Observability Ledger.', '/pricing')
 
 export default function PricingPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Company Brain · Company Harness · Agentic Document Processing</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">Every engagement is a custom deployment into your infrastructure, not a self-serve subscription. The foundation for Service-as-Software delivery or an AI-Native service company. Company Brain at $2,500 + optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately. Precision RAG is included in every Company Brain; fine-tuning is layered in only where evaluation proves it pays.</p></header>
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Build once. Run it on your own keys, at cost.</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">A one-time Company Brain, ADP, and 6-department Harness build inside your infrastructure. Then a managed runtime at $1 per 1M tokens of agent activity, with a $250/mo minimum, pass-through model costs at zero markup, and enterprise volume tiers at 1B+ tokens per month.</p></header>
       <CompanyHarnessPricing />
       <PricingStageGuide />
       <CompanyHarnessFaq />

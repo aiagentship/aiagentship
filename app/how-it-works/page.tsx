@@ -31,7 +31,7 @@ export default function HowItWorksPage() {
         <h1 id="how-h" className="mt-3">We embed, codify your domain, and train the agents inside your stack.</h1>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward Deployed Operators are specialists who work inside your workflows, not from a distance. We extract tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
           <Link href="/agent-factory" className="glass-button">Browse Expert Agent Use Cases →</Link>
         </div>
       </header>

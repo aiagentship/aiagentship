@@ -229,8 +229,8 @@ export function contactOptions() {
   return {
     options: [
       { label: CTAS.primary.label, url: absoluteUrl(CTAS.primary.url), type: 'audit' },
-      { label: 'Scope & Margin Leak Audit', url: absoluteUrl('/audits/scope-margin'), type: 'audit' },
-      { label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/audits/delivery-risk'), type: 'audit' },
+      { label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), type: 'audit' },
+      { label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/diagnostics/delivery-risk'), type: 'audit' },
       { label: 'Scoping call', url: 'https://cal.com/rajivbhusalapp/scopingcall', type: 'booking' },
       { label: 'Email AI Agentship', url: 'mailto:chat@aiagentship.com', type: 'email' },
       { label: 'Agent access guide', url: absoluteUrl('/agents'), type: 'agent' },
@@ -244,15 +244,15 @@ export function auditAvailability() {
   return {
     available: true,
     audits: [
-      { id: 'billable-hour-leak', label: 'Billable-Hour Leak Audit', url: absoluteUrl('/audits/billable-hour-leak'), note: 'Default entry diagnostic. Where revenue leaks between work delivered and cash collected.' },
-      { id: 'client-intake', label: 'Client Input & Intake Audit', url: absoluteUrl('/audits/client-intake'), note: 'Why client work stalls before it starts.' },
-      { id: 'scope-margin', label: 'Scope & Margin Leak Audit', url: absoluteUrl('/audits/scope-margin'), note: 'How much out-of-scope work is done for free.' },
-      { id: 'delivery-risk', label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/audits/delivery-risk'), note: 'Why deadlines slip and work gets redone.' },
+      { id: 'billable-hour-leak', label: 'Billable-Hour Leak Audit', url: absoluteUrl('/diagnostics/billable-hour-leak'), note: 'Default entry diagnostic. Where revenue leaks between work delivered and cash collected.' },
+      { id: 'client-intake', label: 'Client Input & Intake Audit', url: absoluteUrl('/diagnostics/client-intake'), note: 'Why client work stalls before it starts.' },
+      { id: 'scope-margin', label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), note: 'How much out-of-scope work is done for free.' },
+      { id: 'delivery-risk', label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/diagnostics/delivery-risk'), note: 'Why deadlines slip and work gets redone.' },
       { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audits/ai-ready-site'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
     price: 'Free',
     note: 'These tools never submit an audit on the human behalf. They open the audit page; the human confirms before anything is submitted.',
-    source: absoluteUrl('/audits'),
+    source: absoluteUrl('/diagnostics'),
   }
 }
 
@@ -467,7 +467,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
 
   const auditRoutes: Record<string, { path: string; label: string }> = {
     start_audit_request: { path: '/audits/ai-ready-site', label: 'Start the AI-Ready Site Audit' },
-    start_billable_hour_audit: { path: '/audits/billable-hour-leak', label: 'Start the Billable-Hour Leak Audit' },
+    start_billable_hour_audit: { path: '/diagnostics/billable-hour-leak', label: 'Start the Billable-Hour Leak Audit' },
   }
 
   const executors = toolExecutors()

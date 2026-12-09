@@ -1,24 +1,24 @@
 const stages = [
   {
     name: 'Startups / Boutique Firms',
-    price: '$2,500 + $500/mo',
-    body: 'Start with the fixed Company Brain deployment and optional FinOps Care. One high-value workflow, live in one week, to scale Service-as-Software fast without linear headcount.',
-    href: '/audits/billable-hour-leak',
-    cta: 'Get My Billable-Hour Leak Audit →',
+    price: 'Build + $1 / 1M tokens',
+    body: 'Start with the Phase 01 infrastructure build, then run the managed runtime at $1 per 1M tokens with a $250/mo minimum. One high-value workflow, live in one week.',
+    href: '/diagnostics/billable-hour-leak',
+    cta: 'Get My Billable-Hour Recovery Plan →',
   },
   {
     name: 'Growth Businesses',
-    price: 'Layer on Expert Agents',
-    body: 'Add departmental Domain-Trained Expert Agents on the Company Harness once the first workflow proves quality, approval flow, and cost per completed task.',
-    href: '/audits/billable-hour-leak',
-    cta: 'Get My Billable-Hour Leak Audit → →',
+    price: 'Scale token volume',
+    body: 'Layer departmental Expert Agents on the same Harness. Token volume grows with the work, and context caching plus smart routing keep the direct API bill down.',
+    href: '/diagnostics/billable-hour-leak',
+    cta: 'Get My Billable-Hour Recovery Plan →',
   },
   {
     name: 'Enterprises',
-    price: 'Private VPC Scope',
-    body: 'Deploy private VPC Company Harnesses with Model Router, Precision RAG & Fine-Tuning, broader MCP governance, and Agentic Document Processing across departments.',
-    href: '/audits/billable-hour-leak',
-    cta: 'Scope Enterprise Architecture (60s) →',
+    price: 'Private VPC + volume tiers',
+    body: 'Deploy private VPC Company Harnesses with Model Router, Precision RAG and Fine-Tuning, broader MCP governance, and enterprise volume tiers at 1B+ tokens per month.',
+    href: '/diagnostics/billable-hour-leak',
+    cta: 'Get My Billable-Hour Recovery Plan →',
   },
 ]
 

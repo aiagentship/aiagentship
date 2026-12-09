@@ -27,6 +27,8 @@ export type RevenueAudit = {
   paidNextStep: string
   step2: AuditField[]
   step3: AuditField[]
+  bottleneck: { id: string; label: string; options: string[] }
+  recoveryStack: string[]
 }
 
 export const FIRM_TYPES = ['Law Firm', 'Accounting or Bookkeeping', 'Marketing or Creative Agency', 'Consulting', 'IT or MSP', 'BPO or Back Office', 'Civil or Structural Engineering', 'Recruitment or Executive Search', 'Other'] as const
@@ -52,6 +54,17 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     agentRole: 'BILLING // TIME + SCOPE + CASH',
     firstWorkflow: 'Consolidates time, approved scope changes, expenses, and deliverables into invoice-ready packets, then drafts collections follow-up.',
     paidNextStep: 'Client to Cash Recovery Sprint',
+    bottleneck: {
+      id: 'billable_bottleneck',
+      label: 'Where do senior staff lose the most unbilled hours each week?',
+      options: [
+        'Chasing client files, approvals & missing inputs',
+        'Rewriting proposals, SOWs & status updates manually',
+        'Absorbing out-of-scope client requests without billing',
+        'Reconciling timesheets, invoices & delivery handoffs',
+      ],
+    },
+    recoveryStack: ['Billing Readiness Agent', 'Scope-Guard Agent', 'Client Input Recovery Agent'],
     step2: [
       { id: 'same_day_time_entry', label: 'How often does your team log billable time the same day?', type: 'single', options: ['Always', 'Usually', 'Rarely, reconstructed weekly', 'Never, guessed at month-end'] },
       { id: 'weekly_admin_hours', label: 'How many hours per week does each billable person spend chasing clients or doing admin?', type: 'single', options: ['Under 5 hrs', '5–10 hrs', '10–20 hrs', '20+ hrs'] },
@@ -81,6 +94,16 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     agentRole: 'INTAKE // DOCUMENT CHASING',
     firstWorkflow: 'Identifies missing items, sends personalized follow-ups, logs responses, and routes complete requests to the right owner.',
     paidNextStep: 'Client Input Recovery Sprint',
+    bottleneck: {
+      id: 'intake_bottleneck',
+      label: 'How long does client onboarding & document collection take?',
+      options: [
+        '1–3 days (mostly manual email follow-ups)',
+        '4–10 days (files scattered across email, Drive & Slack)',
+        '2+ weeks (projects stall waiting on client paperwork)',
+      ],
+    },
+    recoveryStack: ['Client Input Recovery Agent', 'Delivery Control Agent', 'Billing Readiness Agent'],
     step2: [
       { id: 'request_channels', label: 'Where do client requests and files arrive?', type: 'multi', options: ['Email threads', 'Slack / WhatsApp', 'Client portal', 'Phone / calls'] },
       { id: 'incomplete_request_freq', label: 'How often do client requests arrive missing required documents or approvals?', type: 'single', options: ['Occasionally (under 25%)', 'About half the time (50%)', 'Almost always (75%+)'] },
@@ -110,6 +133,16 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     agentRole: 'SCOPE // CHANGE CONTROL',
     firstWorkflow: 'Classifies incoming requests, compares them with approved scope, drafts a change-order response, and routes exceptions for human approval.',
     paidNextStep: 'Scope-Guard Sprint',
+    bottleneck: {
+      id: 'scope_bottleneck',
+      label: 'How often does work slip past the original SOW unbilled?',
+      options: [
+        'Occasionally (5–10% margin leakage)',
+        'Frequently (10–20% unbilled scope creep)',
+        'Constantly (no real-time tracking between Slack/email & SOW)',
+      ],
+    },
+    recoveryStack: ['Scope-Guard Agent', 'Billing Readiness Agent', 'Project Management Expert'],
     step2: [
       { id: 'billing_mix', label: 'How do you primarily bill clients?', type: 'single', options: ['Monthly retainers', 'Fixed-fee projects', 'Hourly / T&M', 'Hybrid mix'] },
       { id: 'small_change_freq', label: 'How often do clients ask for one quick change outside the original scope?', type: 'single', options: ['Weekly', 'Monthly', 'Rarely'] },
@@ -139,6 +172,16 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     agentRole: 'DELIVERY // VERSION + BLOCKERS',
     firstWorkflow: 'Creates a structured task record, assigns ownership, tracks dependencies, flags blocked work, and maintains one source of truth for deliverables.',
     paidNextStep: 'Delivery Control Sprint',
+    bottleneck: {
+      id: 'delivery_bottleneck',
+      label: 'What causes most deadline slips or partner escalations?',
+      options: [
+        'Late visibility into stalled tasks across departments',
+        'Handoff drops between Sales, Project Ops & Delivery',
+        'Partner bottleneck on final QA & client approvals',
+      ],
+    },
+    recoveryStack: ['Delivery Control Agent', 'Project Management Expert', 'Client Input Recovery Agent'],
     step2: [
       { id: 'active_engagements', label: 'How many active client projects, matters, or engagements do you run simultaneously?', type: 'single', options: ['1–10', '11–30', '31–75', '75+'] },
       { id: 'top_delay_cause', label: 'What most commonly causes missed deadlines or rework?', type: 'single', options: ['Unclear client instructions', 'Outdated file / drawing versions', 'Waiting on internal partner review', 'Unclear task owner in chat/email'] },

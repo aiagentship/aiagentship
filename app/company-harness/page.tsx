@@ -57,7 +57,7 @@ export default function CompanyHarnessPage() {
           One shared Company Brain, a Model Router across frontier and private open models, sandboxed compute, an Agent Factory that mints and evaluates departmental analysts, governed MCP tools, deterministic verification, and Slack or Telegram approval gates. Agentic Document Processing stays a separate pillar.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
           <Link href="/what-we-ship/company-harness" className="glass-button">Explore the Agent Factory →</Link>
         </div>
       </header>
@@ -115,7 +115,7 @@ export default function CompanyHarnessPage() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/adp" className="glass-button glass-button--primary">Explore ADP</Link>
-            <Link href="/audits/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
           </div>
         </div>
       </section>

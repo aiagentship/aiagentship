@@ -36,7 +36,7 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
           {[`${AGENT_FACTORY_STATS.useCases} use cases`, `${AGENT_FACTORY_STATS.departments} departments`, 'Company Brain', 'Company Harness', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}
         </div>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
           <Link href="/ai-departments" className="glass-button">Explore AI Departments →</Link>
         </div>
       </header>
