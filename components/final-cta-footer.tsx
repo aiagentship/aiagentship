@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { BRAND, NAV_LINKS, WORKFORCE_KIT_URL } from '@/lib/offer'
-import { INDUSTRIES } from '@/lib/industries'
+import { FEATURED_VERTICALS } from '@/lib/industries/featured'
 import { TrackLink } from '@/components/track-link'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
@@ -16,10 +16,10 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Pricing', href: '/pricing' },
   ],
   Explore: [
-    { label: 'Billable-Hour Leak Audit', href: '/audits/revenue/billable-hour-leak' },
-    { label: 'Client Input & Intake Audit', href: '/audits/revenue/client-input-intake' },
-    { label: 'Scope & Margin Leak Audit', href: '/audits/revenue/scope-margin-leak' },
-    { label: 'Delivery & Deadline Risk Audit', href: '/audits/revenue/delivery-deadline-risk' },
+    { label: 'Billable-Hour Leak Audit', href: '/audits/billable-hour-leak' },
+    { label: 'Client Input & Intake Audit', href: '/audits/client-input-intake' },
+    { label: 'Scope & Margin Leak Audit', href: '/audits/scope-margin-leak' },
+    { label: 'Delivery & Deadline Risk Audit', href: '/audits/delivery-deadline-risk' },
     { label: 'All Audits', href: '/audits' },
     { label: 'How it works', href: '/how-it-works' },
     { label: 'About', href: '/about' },
@@ -59,9 +59,9 @@ export function Footer() {
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {INDUSTRIES.map((industry) => (
-          <Link key={industry.slug} href={`/who-we-serve/${industry.slug}`} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-slate-900 hover:bg-slate-50 hover:no-underline" style={{ color: '#111111', fontFamily: 'var(--font-sans)' }}>
-            {industry.name}
+        {FEATURED_VERTICALS.map((vertical) => (
+          <Link key={vertical.name} href={vertical.href} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-slate-900 hover:bg-slate-50 hover:no-underline" style={{ color: '#111111', fontFamily: 'var(--font-sans)' }}>
+            {vertical.name}
           </Link>
         ))}
       </div>

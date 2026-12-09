@@ -33,7 +33,7 @@ export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
               <div className="mt-2 flex flex-col gap-1.5 text-[12.5px]">
                 <Link href="/audits" className="font-semibold hover:underline">All audits</Link>
                 {REVENUE_AUDITS.filter((entry) => entry.slug !== audit.slug).map((entry) => (
-                  <Link key={entry.slug} href={`/audits/revenue/${entry.slug}`} className="hover:underline">{entry.name}</Link>
+                  <Link key={entry.slug} href={`/audits/${entry.slug}`} className="hover:underline">{entry.name}</Link>
                 ))}
               </div>
             </div>

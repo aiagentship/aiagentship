@@ -8,7 +8,7 @@ export const SITE_CONSULTATION_URL = 'https://cal.com/rajivbhusalapp/scopingcall
 export const SITE_CONSULTATION_LABEL = 'Discuss a Managed Research Intelligence System'
 export const SITE_TITLE = 'Research Intelligence Systems for Business Teams | AI Agentship'
 export const SITE_HEADLINE = 'Research intelligence systems for business research teams.'
-export const SITE_SUBHEADLINE = 'AIAgentship builds the AI-agent research layer behind your sales, delivery, and strategy work, turning accounts, markets, competitors, and signals into expert-reviewed intelligence.'
+export const SITE_SUBHEADLINE = 'AI Agentship builds the AI-agent research layer behind your sales, delivery, and strategy work, turning accounts, markets, competitors, and signals into expert-reviewed intelligence.'
 export const SITE_DESCRIPTION = 'AI research intelligence systems for GTM teams, agencies, consultancies, and recruiters. Turn recurring account and market research into expert-reviewed briefs.'
 export const SITE_OPERATOR_COPY = {
   eyebrow: 'Forward-Deployed Operator',
@@ -67,15 +67,15 @@ export const SITE_PACKAGES = [
 ] as const
 export const SITE_FAQS = [
   { q: 'What is a research intelligence system?', a: 'It turns a recurring business question into a repeatable AI-assisted workflow with approved sources, evidence records, and expert review.' },
-  { q: 'Do you build AI agents?', a: 'Yes. AIAgentship builds bounded AI-agent workflows for collecting, comparing, and structuring research. Humans review and approve outputs before use.' },
+  { q: 'Do you build AI agents?', a: 'Yes. AI Agentship builds bounded AI-agent workflows for collecting, comparing, and structuring research. Humans review and approve outputs before use.' },
   { q: 'Do you replace our team’s judgment?', a: 'No. The system removes repetitive research preparation; your experts retain judgment and approve the intelligence.' },
   { q: 'What is the difference between this and an AI workspace?', a: 'An AI workspace stores documents and helps draft content. A research intelligence system defines the question, sources, workflow, evidence standards, review process, and recurring operation.' },
-  { q: 'What is the difference between this and a GTM agency?', a: 'AIAgentship does not run campaigns or send outreach. We build the research layer behind your GTM work.' },
+  { q: 'What is the difference between this and a GTM agency?', a: 'AI Agentship does not run campaigns or send outreach. We build the research layer behind your GTM work.' },
   { q: 'What data sources can we use?', a: 'Approved internal sources, public web sources, CRM data, documents, research databases, and permitted third-party providers may be used, subject to access and permissions.' },
   { q: 'How do you prevent inaccurate or unsupported claims?', a: 'Approved sources, evidence links, confidence levels, contradiction tracking, acceptance criteria, and named review help surface unsupported or conflicting claims. Review does not guarantee correctness.' },
   { q: 'Who reviews the research?', a: 'Your named expert reviews and approves the output before anyone uses it.' },
   { q: 'How long does implementation take?', a: 'Timing depends on source access, workflow complexity, review requirements, and client availability.' },
-  { q: 'What happens after the first workflow is live?', a: 'AIAgentship monitors quality, maintains sources, handles exceptions, tunes agent instructions, and improves the workflow over time.' },
+  { q: 'What happens after the first workflow is live?', a: 'AI Agentship monitors quality, maintains sources, handles exceptions, tunes agent instructions, and improves the workflow over time.' },
   { q: 'Do we need technical staff?', a: 'Not always. More advanced integrations may require support from your team or a technology provider.' },
   { q: 'Can you work with our existing CRM, data providers, and AI tools?', a: 'Yes, where access and permissions allow.' },
 ]

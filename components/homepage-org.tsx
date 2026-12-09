@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { HomepageAuditWidget } from '@/components/homepage-audit-widget'
+import { BillableHourWidget } from '@/components/billable-hour-widget'
 import { EngineeringWindow } from '@/components/engineering-window'
 import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
@@ -65,11 +65,11 @@ export function HomepageOrg() {
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              AIagentship builds AI-native operating systems for service firms. We turn scattered client requests, documents, approvals, project updates, and scope changes into structured workflows your team and your AI agents can execute.
+              We deploy AI native systems that capture client requests, collect missing inputs, protect scope, prepare billing evidence, and follow up on invoices, so your team gets paid for the work it already does.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/audits/revenue/billable-hour-leak" className="glass-button glass-button--primary">
+              <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">
                 Find where your firm is losing billable hours
               </Link>
               <Link href="/workflows" className="glass-button">
@@ -93,8 +93,18 @@ export function HomepageOrg() {
 
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
             <EngineeringWindow />
-            <div id="harness-audit" className="hero-visual-wrap scroll-mt-24">
-              <HomepageAuditWidget />
+            <div id="harness-audit" className="hero-visual-wrap scroll-mt-24 space-y-3">
+              <BillableHourWidget />
+              {[
+                { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/audits/client-intake' },
+                { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Margin Leak Audit', href: '/audits/scope-margin' },
+                { question: 'Deadlines slipping and work getting redone?', name: 'Delivery & Deadline Risk Audit', href: '/audits/delivery-risk' },
+              ].map((path) => (
+                <Link key={path.href} href={path.href} className="block rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-slate-900">
+                  <p className="text-[12px] leading-snug text-slate-600">{path.question}</p>
+                  <p className="mt-1 text-[12.5px] font-semibold text-slate-900">{path.name} →</p>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -258,7 +268,7 @@ export function HomepageOrg() {
           <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/audits/revenue/billable-hour-leak" className="glass-button glass-button--primary">Find where your firm is losing billable hours →</Link>
+            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Find where your firm is losing billable hours →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>

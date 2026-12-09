@@ -11,14 +11,6 @@ export const metadata: Metadata = metadataForPage(
   '/audits',
 )
 
-const infrastructureAudits = [
-  { name: '60s Company Brain Audit', href: '/audits/company-brain', body: 'Map knowledge sources, context bottlenecks, permissions, interface, and a 5-7 day rollout plan.' },
-  { name: '60s Company Harness & Agent Factory Audit', href: '/audits/company-harness', body: 'Map your first Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
-  { name: '60s Agent Factory Audit', href: '/audits/agent-factory', body: 'Map target departments, bottlenecks, SKILL.md playbooks, RAG vs fine-tuning needs, and approval gates.' },
-  { name: '60s Document Workflow Audit', href: '/audits/document-workflow', body: 'Map document volumes, types, and the Agentic Document Processing pipeline.' },
-  { name: 'AI-Ready Site Audit', href: '/audits/ai-ready-site', body: 'Score how clearly your website serves buyers, AI assistants, and agents.' },
-]
-
 export default function AuditsHubPage() {
   return (
     <ContentShell>
@@ -34,7 +26,7 @@ export default function AuditsHubPage() {
           <h2 id="revenue-audits-h" className="mt-3">Start with the leak you can feel.</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {REVENUE_AUDITS.map((audit) => (
-              <Link key={audit.slug} href={`/audits/revenue/${audit.slug}`} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900">
+              <Link key={audit.slug} href={`/audits/${audit.slug}`} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900">
                 <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">{audit.minutes}</p>
                 <h3 className="mt-2 text-xl font-semibold">{audit.name}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{audit.short}</p>
@@ -45,18 +37,15 @@ export default function AuditsHubPage() {
         </div>
       </section>
 
-      <section className="py-12 px-6" aria-labelledby="infra-audits-h">
-        <div className="mx-auto max-w-7xl">
-          <span className="section-eyebrow">Technical Audits</span>
-          <h2 id="infra-audits-h" className="mt-3">Then scope the infrastructure.</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {infrastructureAudits.map((audit) => (
-              <Link key={audit.href} href={audit.href} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-slate-900">
-                <h3 className="text-base font-semibold">{audit.name}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{audit.body}</p>
-                <span className="mt-3 inline-flex text-[12.5px] font-semibold text-slate-900">Open audit →</span>
-              </Link>
-            ))}
+      <section className="py-12 px-6" aria-labelledby="next-step-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow">After the audit</span>
+          <h2 id="next-step-h" className="mt-3">Scope the deployment the leak points to.</h2>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with Company Brain at $2,500 plus optional $500/mo FinOps Care, then add Company Harness and Agent Factory or Agentic Document Processing as the workflow requires it.</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link href="/pricing" className="glass-button glass-button--primary">See Pricing →</Link>
+            <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>
+            <Link href="/workflows" className="glass-button">Production Workflows</Link>
           </div>
         </div>
       </section>

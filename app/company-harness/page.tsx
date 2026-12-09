@@ -57,7 +57,7 @@ export default function CompanyHarnessPage() {
           One shared Company Brain, a Model Router across frontier and private open models, sandboxed compute, an Agent Factory that mints and evaluates departmental analysts, governed MCP tools, deterministic verification, and Slack or Telegram approval gates. Agentic Document Processing stays a separate pillar.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/audits/company-harness" className="glass-button glass-button--primary">Take the 60s Company Harness Audit →</Link>
+          <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
           <Link href="/what-we-ship/company-harness" className="glass-button">Explore the Agent Factory →</Link>
         </div>
       </header>
@@ -111,11 +111,11 @@ export default function CompanyHarnessPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <Step n="Week 1" title="Deploy your first high-value Domain-Trained Expert Agent" body="$5,000. One workflow, cited outputs, approvals, evaluation rubric, and working harness. Measure cost per completed task and quality before expanding." />
             <Step n="Month 1" title="Expand across every department" body="$10,000. Reuse Company Brain and governed tools; add role-specific skills, agents, evaluations, and metrics. Compare output quality, latency, rework, and cost per completed task." />
-            <Step n="Phase 2" title="Add high-volume PDF & financial tie-out harnesses" body="ADP Document Harness. Add /adp and /document-audit for bounding-box proof, PDF reconciliation, and financial evidence." />
+            <Step n="Phase 2" title="Add high-volume PDF & financial tie-out harnesses" body="ADP Document Harness. Add /adp for bounding box proof, PDF reconciliation, and financial evidence." />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/adp" className="glass-button glass-button--primary">Explore ADP</Link>
-            <Link href="/document-audit" className="glass-button">Run 60s Document Workflow Audit</Link>
+            <Link href="/audits/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
           </div>
         </div>
       </section>

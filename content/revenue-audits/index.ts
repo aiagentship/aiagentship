@@ -59,7 +59,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     ],
   },
   {
-    slug: 'client-input-intake',
+    slug: 'client-intake',
     type: 'client-input-intake',
     name: 'Client Input & Intake Audit',
     short: 'Why client work stalls before it starts.',
@@ -90,7 +90,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     ],
   },
   {
-    slug: 'scope-margin-leak',
+    slug: 'scope-margin',
     type: 'scope-margin-leak',
     name: 'Scope & Margin Leak Audit',
     short: 'How much out-of-scope work you do for free.',
@@ -121,7 +121,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     ],
   },
   {
-    slug: 'delivery-deadline-risk',
+    slug: 'delivery-risk',
     type: 'delivery-deadline-risk',
     name: 'Delivery & Deadline Risk Audit',
     short: 'Why deadlines slip and work gets redone.',

@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/agent-factory',
     '/ai-departments',
     '/audits',
-    ...REVENUE_AUDITS.map((audit) => `/audits/revenue/${audit.slug}`),
+    ...REVENUE_AUDITS.map((audit) => `/audits/${audit.slug}`),
     '/privacy',
     '/terms',
     '/refund-policy',

@@ -348,7 +348,7 @@ export function CookbookClient() {
             review gates is what we build. If a recipe matches a bottleneck you live with, book 15-minute scoping call and we will scope it.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/audits/revenue/billable-hour-leak" className="glass-button glass-button--primary">
+            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">
               Run the Billable-Hour Leak Audit
             </Link>
             <Link href="/services" className="glass-button">

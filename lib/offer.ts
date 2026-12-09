@@ -189,7 +189,7 @@ export const BRAND = {
     'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   ],
   subheadline:
-    'AIagentship builds AI-native operating systems for service firms. We turn scattered client requests, documents, approvals, project updates, and scope changes into structured workflows your team and your AI agents can execute.',
+    'We deploy AI native systems that capture client requests, collect missing inputs, protect scope, prepare billing evidence, and follow up on invoices, so your team gets paid for the work it already does.',
   corePromise: 'Recover billable hours, prevent revenue leakage, and get paid faster.',
   heroEyebrow: 'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   fddNote:
@@ -251,10 +251,10 @@ export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
-  primary: { label: 'Find My Billable-Hour Leaks', url: '/audits/revenue/billable-hour-leak' },
+  primary: { label: 'Find My Billable-Hour Leaks', url: '/audits/billable-hour-leak' },
   secondary: { label: 'Explore the File System', url: '/workflows' },
-  auditRun: { label: 'Run free audit', url: '/audits/revenue/billable-hour-leak' },
-  agentReadyAudit: { label: 'Billable-Hour Leak Audit', url: '/audits/revenue/billable-hour-leak' },
+  auditRun: { label: 'Run free audit', url: '/audits/billable-hour-leak' },
+  agentReadyAudit: { label: 'Billable-Hour Leak Audit', url: '/audits/billable-hour-leak' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
@@ -783,22 +783,21 @@ export const NAV_LINKS = [
     label: 'What We Ship',
     url: '/what-we-ship/company-brain',
     children: [
-      { label: 'Company Brain', tag: 'PILLAR 01 · SHARED MEMORY', description: 'The shared institutional knowledge used by every agent in your firm.', url: '/what-we-ship/company-brain' },
-      { label: 'Company Harness', tag: 'PILLAR 02 · CORE RUNTIME', description: 'Sandboxed compute, Model Router, MCP tool mesh, and the Agent Factory that mints departmental AI analysts.', url: '/what-we-ship/company-harness' },
-      { label: 'Precision RAG & Fine-Tuning', tag: 'CAPABILITY · RAG + MODEL', description: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it.', url: '/what-we-ship/fine-tuning' },
-      { label: 'Agentic Document Processing', tag: 'PILLAR 03 · DOCUMENT ENGINE', description: 'The visual parsing layer where agents handle messy PDFs and data rooms like humans, so everything works.', url: '/what-we-ship/document-processing' },
-      { label: 'Agent Factory', tag: 'MINT · EVAL · DEPLOY', description: '100 departmental use cases across 25 departments, each with its job, sources, tools, approval gate, and metric.', url: '/agent-factory' },
-      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Every department equipped with a Domain-Trained Expert Agent inside one Company Harness.', url: '/ai-departments' },
+      { label: 'Company Brain', tag: 'SHARED CLIENT & DELIVERY MEMORY', description: 'Shared client and delivery memory with hybrid RAG.', url: '/company-brain' },
+      { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: 'Approval gates and governed runtime.', url: '/company-harness' },
+      { label: 'Agent Factory', tag: 'EXPERT AGENTS & CALIBRATION', description: 'Domain-trained expert agents and calibration.', url: '/agent-factory' },
+      { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Client docs and billing evidence parsing.', url: '/adp' },
+      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Role by role operating model.', url: '/ai-departments' },
     ],
   },
   {
     label: 'Audits',
     url: '/audits',
     children: [
-      { label: 'Billable-Hour Leak Audit', tag: 'START HERE · REVENUE LEAK', description: 'Where revenue leaks between work delivered and cash collected.', url: '/audits/revenue/billable-hour-leak' },
-      { label: 'Client Input & Intake Audit', tag: 'REVENUE LEAK', description: 'Why client work stalls before it starts.', url: '/audits/revenue/client-input-intake' },
-      { label: 'Scope & Margin Leak Audit', tag: 'REVENUE LEAK', description: 'How much out-of-scope work you do for free.', url: '/audits/revenue/scope-margin-leak' },
-      { label: 'Delivery & Deadline Risk Audit', tag: 'REVENUE LEAK', description: 'Why deadlines slip and work gets redone.', url: '/audits/revenue/delivery-deadline-risk' },
+      { label: 'Billable-Hour Leak Audit', tag: 'START HERE · REVENUE LEAK', description: 'Where revenue leaks between work delivered and cash collected.', url: '/audits/billable-hour-leak' },
+      { label: 'Client Input & Intake Audit', tag: 'REVENUE LEAK', description: 'Why client work stalls before it starts.', url: '/audits/client-input-intake' },
+      { label: 'Scope & Margin Leak Audit', tag: 'REVENUE LEAK', description: 'How much out-of-scope work you do for free.', url: '/audits/scope-margin-leak' },
+      { label: 'Delivery & Deadline Risk Audit', tag: 'REVENUE LEAK', description: 'Why deadlines slip and work gets redone.', url: '/audits/delivery-deadline-risk' },
       { label: 'All Audits', tag: 'HUB', description: 'Revenue leak audits plus the technical Company Brain, Harness, Agent Factory, Document, and AI-Ready Site audits.', url: '/audits' },
     ],
   },
