@@ -56,21 +56,21 @@ export function HomepageOrg() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
               <span className="layer-dot" />
-              <span className="font-tech">[ 01 // AGENTIC INFRASTRUCTURE ]</span>
+              <span className="font-tech">[ 01 // CLIENT-TO-CASH OPERATING SYSTEM ]</span>
               <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE</span>
             </span>
 
-            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[34ch] font-semibold">
-              Generic AI writes MBA fluff. Give every agent a shared <span className="font-tech text-[#0D4A36]">Company Brain</span>, fine-tune them on your domain, and deploy Expert Agents across every department.
+            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
+              Stop losing billable hours in the gaps between client requests, delivery, and invoicing.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              Built for firms scaling Service-as-Software. Our Forward Deployed Operators embed into your stack to pair fine-tuned models with a governed Company Brain and sandboxed Harness, delivering verified, human-approved work in Slack and Telegram within 5-7 days.
+              AIagentship builds AI-native operating systems for service firms. We turn scattered client requests, documents, approvals, project updates, and scope changes into structured workflows your team and your AI agents can execute.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/audits/company-brain" className="glass-button glass-button--primary">
-                Map Your Company Brain (60s) →
+              <Link href="/audits/revenue/billable-hour-leak" className="glass-button glass-button--primary">
+                Find where your firm is losing billable hours
               </Link>
               <Link href="/workflows" className="glass-button">
                 Explore the File System →
@@ -79,11 +79,9 @@ export function HomepageOrg() {
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                'Service-as-Software Delivery',
+                'Law · Accounting · Agencies · Consulting · Engineering',
                 'Live in 5-7 Days',
-                'Shared Agent Knowledge',
-                'Agent Factory Runtime',
-                'Bounding-Box PDF Citations',
+                'Human approval on every high-stakes action',
                 '100% Client-Owned Stack',
               ].map((pill) => (
                 <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
@@ -121,26 +119,29 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">THE AI WORKFORCE ERA</span>
-          <h2 id="problem-h" className="mt-3">Generic AI Guesses. Your Firm Needs Governed Execution.</h2>
+          <span className="section-eyebrow font-tech">[ 02 // THE BILLABLE-HOUR PROBLEM ]</span>
+          <h2 id="problem-h" className="mt-3">Your firm is not short on talent. It is losing billable time to operational friction.</h2>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            Buying chat seats didn’t automate operations, it just gave your senior team more prompt-writing homework.
+            Client requests arrive by email, Slack, phone, and portal. Files sit in shared drives and inboxes. Approvals wait on the wrong person. Scope changes are absorbed quietly. Time is logged late. Invoices go out incomplete or too late.
+          </p>
+          <p className="mt-4 max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-[11.5px] whitespace-nowrap text-slate-600">
+            MISSING_INPUTS → DELAYED_WORK → UNTRACKED_HOURS → LATE_INVOICES → SLOW_CASH → OWNER_STRESS
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><Search size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Siloed Context</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Generic models don’t know your signed scopes, hiring bars, or margin rules, so every prompt starts from zero.</p>
+              <h3 className="mt-4 text-lg font-semibold">Missing Inputs</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Client documents, approvals, and decisions are scattered across channels, so work waits and senior staff chase.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><AlertTriangle size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Unverified Outputs</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Without deterministic checks or source citations, raw AI guesses on numbers, policies, and client commitments.</p>
+              <h3 className="mt-4 text-lg font-semibold">Unbilled Scope</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Extra work and revision loops are absorbed without change orders, then never reach the invoice.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><ClipboardList size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Disconnected Workflows</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Point conversational agents sit outside your actual delivery, people, and finance loops, leaving senior staff stuck doing manual handoffs.</p>
+              <h3 className="mt-4 text-lg font-semibold">Slow Cash</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Time is captured late, invoices go out incomplete, and collections follow-up is inconsistent.</p>
             </article>
           </div>
         </div>
@@ -148,30 +149,30 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Section 2 · DEPLOYED IN 5-7 DAYS</span>
-          <h2 id="solution-h" className="mt-3">The Solution: Meet Your Operating Triad.</h2>
-          <h3 className="mt-3 text-lg font-semibold">Three Expert Agents. One Company Harness.</h3>
+          <span className="section-eyebrow font-tech">[ 03 // THE CLIENT-TO-CASH SOLUTION ]</span>
+          <h2 id="solution-h" className="mt-3">The Solution: An AI-native client-to-cash system.</h2>
+          <h3 className="mt-3 text-lg font-semibold">Agents that do real operational work inside that system.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            We don’t ship another point conversational agent. We deploy a governed operating triad inside your Company Harness, with shared context, deterministic checks, and one-click approval in Slack or Telegram.
+            We build a structured knowledge base of your services, clients, processes, templates, pricing, and delivery rules. Then we deploy agents that capture requests, collect missing inputs, protect scope, track deadlines, prepare billing evidence, and follow up on receivables. Humans stay in control of client communication, pricing, legal judgment, and high-risk decisions.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">01 · DELIVERY &amp; SCOPE</span>
-              <h3 className="mt-3 text-lg font-semibold">Project Management Expert Agent</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reads signed agreements, kickoff notes, and live team threads to track milestones, catch unbilled scope creep early, and compile weekly client updates.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Cited scope-creep alerts and ready-to-send status briefs delivered to Slack or Telegram for one-click human approval.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">01 · INPUT RECOVERY</span>
+              <h3 className="mt-3 text-lg font-semibold">Client Input Recovery Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Captures every client request, identifies missing documents, approvals, credentials, or decisions, chases the right person, and routes complete work to the right owner.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> A clean intake record, missing-item list, automated follow-ups, and an audit trail for scope and billing.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">02 · PEOPLE &amp; ONBOARDING</span>
-              <h3 className="mt-3 text-lg font-semibold">HR &amp; Talent Operations Expert Agent</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Runs structured candidate screening, validates pre-joining documents, orchestrates onboarding checklists, and drafts objective performance summaries from work logs.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Qualified talent pipelines, automated onboarding trackers, and cited review briefs, escalating hiring, pay, and sensitive people decisions to humans.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">02 · SCOPE PROTECTION</span>
+              <h3 className="mt-3 text-lg font-semibold">Scope-Guard Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Classifies incoming requests against the approved SOW or retainer, drafts a change-order response, logs approved changes, and flags margin risk.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Cited scope alerts, change-order drafts, and a client-level margin-risk list for one-click approval in Slack or Telegram.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">03 · MARGINS &amp; TREASURY</span>
-              <h3 className="mt-3 text-lg font-semibold">Accounting &amp; Capital Allocation Expert Agent</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Reconciles invoices and expenses with deterministic math checks, pairs project delivery hours with talent costs, and models cash runway and ROI.</p>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Audit-ready close tie-outs, project margin alerts, and capital allocation memos delivered with verifiable citations and human sign-off gates.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">03 · BILLING &amp; CASH</span>
+              <h3 className="mt-3 text-lg font-semibold">Billing Readiness Agent</h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Consolidates time, approved changes, expenses, and deliverables into invoice-ready packets, checks for write-downs and missing evidence, and drafts collections follow-up.</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Audit-ready billing packets, dispute evidence, and receivables follow-up delivered in Slack or Telegram with human sign-off.</p>
             </article>
           </div>
         </div>
@@ -257,7 +258,7 @@ export function HomepageOrg() {
           <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your Company Brain (60s) →</Link>
+            <Link href="/audits/revenue/billable-hour-leak" className="glass-button glass-button--primary">Find where your firm is losing billable hours →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>

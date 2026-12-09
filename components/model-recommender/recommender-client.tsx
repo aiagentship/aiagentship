@@ -324,8 +324,8 @@ export function ModelRecommenderClient() {
             <Link href="/ai-cost-estimator" className="glass-button glass-button--primary">
               Estimate your AI costs
             </Link>
-            <Link href="/ai-native-org-audit" className="glass-button">
-              Run the AI-Native Org Audit
+            <Link href="/audits/revenue/billable-hour-leak" className="glass-button">
+              Run the Billable-Hour Leak Audit
             </Link>
           </div>
         </div>

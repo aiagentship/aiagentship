@@ -1,15 +1,24 @@
-export type BookableAuditType = 'company-brain' | 'company-harness' | 'agent-factory' | 'document-workflow' | 'ai-ready-site'
+export type BookableAuditType =
+  | 'company-brain'
+  | 'company-harness'
+  | 'agent-factory'
+  | 'document-workflow'
+  | 'ai-ready-site'
+  | 'billable-hour-leak'
+  | 'client-input-intake'
+  | 'scope-margin-leak'
+  | 'delivery-deadline-risk'
 
 const FALLBACK_BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 
 /**
  * One dedicated Cal.com link per audit, resolved server-side only.
- * Any unset variable falls back to https://cal.com/rajivbhusalapp/scopingcall.
+ * Any unset variable falls back to the scoping-call link.
  */
 export function bookingUrlFor(auditType: BookableAuditType): string {
   // The AI-Ready Site audit runs entirely on the website; it has no booking step.
   if (auditType === 'ai-ready-site') return ''
-  const links: Record<Exclude<BookableAuditType, 'ai-ready-site'>, string | undefined> = {
+  const links: Partial<Record<BookableAuditType, string | undefined>> = {
     'company-brain': process.env.CAL_BOOKING_COMPANY_BRAIN,
     'company-harness': process.env.CAL_BOOKING_COMPANY_HARNESS,
     'agent-factory': process.env.CAL_BOOKING_AGENT_FACTORY,

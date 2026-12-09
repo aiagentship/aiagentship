@@ -1,5 +1,6 @@
 // Discovery layer: structured data + machine-readable markdown, all sourced from lib/offer.ts.
 import { CURRENT_OFFERS } from './infrastructure.ts'
+import { REVENUE_AUDITS } from '../content/revenue-audits/index.ts'
 import {
   BRAND,
   CATEGORY_LANGUAGE,
@@ -313,6 +314,16 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
 - **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
 
+## Revenue leak audits
+
+Service firms sell expertise, judgment, and deliverables. The commercial chain is: missing inputs -> delayed work -> untracked hours -> late or incomplete invoices -> slow cash -> owner stress.
+
+- [Billable-Hour Leak Audit](${absoluteUrl('/audits/revenue/billable-hour-leak')}): where revenue leaks between work delivered and cash collected. Default audit.
+- [Client Input & Intake Audit](${absoluteUrl('/audits/revenue/client-input-intake')}): why client work stalls before it starts.
+- [Scope & Margin Leak Audit](${absoluteUrl('/audits/revenue/scope-margin-leak')}): how much out-of-scope work is done for free.
+- [Delivery & Deadline Risk Audit](${absoluteUrl('/audits/revenue/delivery-deadline-risk')}): why deadlines slip and work gets redone.
+- [All audits](${absoluteUrl('/audits')}): revenue leak audits plus the technical Company Brain, Harness, Agent Factory, Document Workflow, and AI-Ready Site audits.
+
 ## Flagship entry use case
 
 While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest 5-7 day deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
@@ -600,6 +611,8 @@ export const PUBLIC_PAGES = [
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },
   { path: '/what-we-ship/fine-tuning', title: `Precision RAG & Fine-Tuning | ${BRAND.name}`, description: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Most clients start with RAG and layer in fine-tuning only where metrics prove it.' },
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
+  { path: '/audits', title: `Audits | ${BRAND.name}`, description: 'Money-linked audits for service firms: Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, and Delivery & Deadline Risk, plus the technical infrastructure audits.' },
+  ...REVENUE_AUDITS.map((audit) => ({ path: `/audits/revenue/${audit.slug}`, title: `${audit.name} | ${BRAND.name}`, description: audit.subheadline })),
   { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
   { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
   { path: '/audits/agent-factory', title: `60s Agent Factory Audit | ${BRAND.name}`, description: 'Mint Domain-Trained Expert Agents across every department in 5-7 days. Map SKILL.md playbooks, Precision RAG vs Fine-Tuning, and Slack & Telegram HITL calibration.' },

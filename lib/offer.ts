@@ -182,25 +182,25 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.',
+  headline: 'Stop losing billable hours in the gaps between client requests, delivery, and invoicing.',
   headlineVariations: [
-    'Generic AI writes MBA fluff. Give every agent a shared Company Brain, fine-tune them on your domain, and deploy Expert Agents across every department.',
-    'Forward Deployed Operators. Fine-Tuned Expert Agents. One Company Harness.',
-    'SERVICE-AS-SOFTWARE · COMPANY BRAIN · FINE-TUNED EXPERT AGENTS',
+    'Stop losing billable hours in the gaps between client requests, delivery, and invoicing.',
+    'Recover billable hours. Prevent revenue leakage. Get paid faster.',
+    'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   ],
   subheadline:
-    'Built for firms scaling Service-as-Software. Our Forward Deployed Operators embed into your stack to pair fine-tuned models with a governed Company Brain and sandboxed Harness, delivering verified, human-approved work in Slack and Telegram within 5-7 days.',
-  corePromise: 'Forward Deployed Operators building fine-tuned Expert Agents inside your Company Harness.',
-  heroEyebrow: 'SERVICE-AS-SOFTWARE · COMPANY BRAIN · FINE-TUNED EXPERT AGENTS',
+    'AIagentship builds AI-native operating systems for service firms. We turn scattered client requests, documents, approvals, project updates, and scope changes into structured workflows your team and your AI agents can execute.',
+  corePromise: 'Recover billable hours, prevent revenue leakage, and get paid faster.',
+  heroEyebrow: 'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   fddNote:
     'Forward Deployed Operators are specialists who embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into SKILL.md playbooks, and train task-specific agents rather than shipping generic prompt wrappers.',
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship builds Service-as-Software delivery for expert firms. Forward Deployed Operators pair domain fine-tuning with a governed Company Brain and 8-Layer Company Harness + Agent Factory, plus Agentic Document Processing and Slack/Telegram HITL loops. Company Brain $2,500 + $500/mo FinOps Care. Take the 60s Company Brain Audit.',
+    'AI Agentship builds AI-native operating systems for service firms. Recover billable hours, prevent scope and revenue leakage, and get paid faster with Forward Deployed Operators, a Company Brain, an 8-Layer Company Harness, and human approval. Start with the Billable-Hour Leak Audit.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship is a Forward Deployed Operator firm. We embed with client teams, extract unwritten tribal knowledge, and build Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Agentic Document Processing handles messy real-world documents. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees.',
+    'AI Agentship builds AI-native operating systems for service firms that bill for expertise. We help firms recover billable hours, prevent revenue leakage, and get paid faster by connecting client requests, documents, approvals, delivery, scope changes, billing, and collections. Forward Deployed Operators train Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Agentic Document Processing handles messy real-world documents. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
@@ -251,12 +251,12 @@ export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
-  primary: { label: 'Map Your Company Brain (60s) →', url: '/audits/company-brain' },
-  secondary: { label: 'Browse Production Workflows →', url: '/workflows' },
-  auditRun: { label: 'Run free audit', url: '/audits/ai-ready-site' },
-  agentReadyAudit: { label: 'Agent-Ready Audit', url: '/audits/ai-ready-site' },
+  primary: { label: 'Find My Billable-Hour Leaks', url: '/audits/revenue/billable-hour-leak' },
+  secondary: { label: 'Explore the File System', url: '/workflows' },
+  auditRun: { label: 'Run free audit', url: '/audits/revenue/billable-hour-leak' },
+  agentReadyAudit: { label: 'Billable-Hour Leak Audit', url: '/audits/revenue/billable-hour-leak' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
-  booking: { label: 'Map Your Company Brain (60s)', url: BOOKING_URL },
+  booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
 
@@ -793,13 +793,13 @@ export const NAV_LINKS = [
   },
   {
     label: 'Audits',
-    url: '/audits/company-brain',
+    url: '/audits',
     children: [
-      { label: '60s Company Brain Audit', tag: 'START HERE · 60-SECOND DIAGNOSTIC', url: '/audits/company-brain' },
-      { label: '60s Company Harness & Agent Factory Audit', url: '/audits/company-harness' },
-      { label: '60s Agent Factory Audit', url: '/audits/agent-factory' },
-      { label: '60s Document Workflow Audit', url: '/audits/document-workflow' },
-      { label: 'AI-Ready Site Audit', url: '/audits/ai-ready-site' },
+      { label: 'Billable-Hour Leak Audit', tag: 'START HERE · REVENUE LEAK', description: 'Where revenue leaks between work delivered and cash collected.', url: '/audits/revenue/billable-hour-leak' },
+      { label: 'Client Input & Intake Audit', tag: 'REVENUE LEAK', description: 'Why client work stalls before it starts.', url: '/audits/revenue/client-input-intake' },
+      { label: 'Scope & Margin Leak Audit', tag: 'REVENUE LEAK', description: 'How much out-of-scope work you do for free.', url: '/audits/revenue/scope-margin-leak' },
+      { label: 'Delivery & Deadline Risk Audit', tag: 'REVENUE LEAK', description: 'Why deadlines slip and work gets redone.', url: '/audits/revenue/delivery-deadline-risk' },
+      { label: 'All Audits', tag: 'HUB', description: 'Revenue leak audits plus the technical Company Brain, Harness, Agent Factory, Document, and AI-Ready Site audits.', url: '/audits' },
     ],
   },
   { label: 'Workflows', url: '/workflows' },

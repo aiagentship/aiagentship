@@ -5,6 +5,7 @@ import { ORG_DEMOS } from '@/lib/ai-native-org'
 import { INDUSTRIES } from '@/lib/industries'
 import { WORKFLOWS } from '@/content/workflows'
 import { GUIDES } from '@/content/guides'
+import { REVENUE_AUDITS } from '@/content/revenue-audits'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const extraPages = [
@@ -22,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/how-it-works',
     '/agent-factory',
     '/ai-departments',
+    '/audits',
+    ...REVENUE_AUDITS.map((audit) => `/audits/revenue/${audit.slug}`),
     '/privacy',
     '/terms',
     '/refund-policy',
