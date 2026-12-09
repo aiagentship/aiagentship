@@ -1,5 +1,3 @@
-import type { AuditSubmission } from './audit-payload'
-
 export type DispatchResult =
   | { ok: true; status: 'processing' | 'queued_local' }
   | { ok: false; status: 'webhook_error'; error: string }
@@ -8,7 +6,7 @@ export type DispatchResult =
  * Single server-side exit for every audit form. The n8n URL never reaches the browser.
  * Without a configured URL the standardized payload is logged so the UI still works locally.
  */
-export async function dispatchAudit(payload: AuditSubmission): Promise<DispatchResult> {
+export async function dispatchAudit(payload: object): Promise<DispatchResult> {
   // One n8n audit webhook for every audit. Reuse the existing ADP webhook when
   // N8N_AUDIT_WEBHOOK_URL has not been set separately.
   const webhook = process.env.N8N_AUDIT_WEBHOOK_URL || process.env.N8N_QUOTE_WEBHOOK_URL

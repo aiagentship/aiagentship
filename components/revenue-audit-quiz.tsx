@@ -2,81 +2,109 @@
 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import type { RevenueAudit } from '@/content/revenue-audits'
+import { AVG_HOURLY_RATES, BILLABLE_HEADCOUNTS, FIRM_TYPES, type AuditField, type RevenueAudit } from '@/content/revenue-audits'
 
-const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
-const TEAM_MIDPOINT: Record<string, number> = { '1–5': 3, '6–20': 13, '21–50': 35, '50+': 75 }
-const RATE_OPTIONS = ['Under $100', '$100-$200', '$200-$350', '$350+'] as const
-const RATE_MIDPOINT: Record<string, number> = { 'Under $100': 75, '$100-$200': 150, '$200-$350': 275, '$350+': 425 }
+const STEPS = ['Firm profile', 'Leak details', 'Billing & delivery', 'Unlock your score']
+
+const HEADCOUNT_MID: Record<string, number> = { '1–5': 3, '6–20': 13, '21–50': 35, '50+': 75 }
+const RATE_MID: Record<string, number> = { 'Under $100': 75, '$100–$200': 150, '$200–$350': 275, '$350+': 425 }
 
 type Result = {
   score: number
-  severity: 'High' | 'Moderate' | 'Low'
-  patterns: string[]
-  estimate: string
-  bookingUrl: string
+  severity: 'Critical' | 'High' | 'Moderate' | 'Low'
+  estimate: number
+  focus: string[]
 }
 
-const severityFor = (score: number): Result['severity'] => score >= 70 ? 'High' : score >= 45 ? 'Moderate' : 'Low'
+const severityFor = (score: number): Result['severity'] => score >= 75 ? 'Critical' : score >= 55 ? 'High' : score >= 35 ? 'Moderate' : 'Low'
 
-function estimateFor(estimator: RevenueAudit['estimator'], score: number, teamSize: string, rate: string): string {
-  const people = TEAM_MIDPOINT[teamSize] ?? 5
-  if (estimator === 'revenue') {
-    const hourly = RATE_MIDPOINT[rate] ?? 150
-    const leakHours = 0.4 + (score / 100) * 1.2
-    const low = Math.round((people * hourly * 4.33 * leakHours) / 100) * 100
-    const high = Math.round((low * 1.8) / 100) * 100
-    return `$${low.toLocaleString()} to $${high.toLocaleString()} per month`
-  }
-  if (estimator === 'rework') {
-    const hours = Math.round(people * 4.33 * (0.5 + (score / 100) * 1.5))
-    return `${hours} rework hours per month`
-  }
-  const days = Math.round(1 + (score / 100) * 8)
-  return `Up to ${days} days of avoidable delay per engagement`
+function scoreField(field: AuditField, value: string | string[] | undefined): number {
+  if (field.scored === false || value === undefined) return 0
+  if (field.type === 'multi') return Math.min(3, Array.isArray(value) ? value.length : 0)
+  const index = field.options.indexOf(String(value))
+  if (index < 0) return 0
+  const ratio = field.options.length > 1 ? index / (field.options.length - 1) : 0
+  return (field.reverse ? 1 - ratio : ratio) * 3
 }
 
-export function RevenueAuditQuiz({ audit }: { audit: RevenueAudit }) {
-  const [companyName, setCompanyName] = useState('')
-  const [website, setWebsite] = useState('')
-  const [teamSize, setTeamSize] = useState('')
+export function RevenueAuditQuiz({ audit, compact = false }: { audit: RevenueAudit; compact?: boolean }) {
+  const [step, setStep] = useState(0)
+  const [firmType, setFirmType] = useState('')
+  const [headcount, setHeadcount] = useState('')
   const [rate, setRate] = useState('')
-  const [answers, setAnswers] = useState<Record<string, number>>({})
+  const [singles, setSingles] = useState<Record<string, string>>({})
+  const [multis, setMultis] = useState<Record<string, string[]>>({})
+  const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
-  const [error, setError] = useState('')
+  const [companyName, setCompanyName] = useState('')
+  const [companyUrl, setCompanyUrl] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting'>('idle')
+  const [error, setError] = useState('')
   const [result, setResult] = useState<Result | null>(null)
+  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
 
-  const maxScore = audit.questions.length * 3
-  const answeredCount = useMemo(() => audit.questions.filter((question) => answers[question.id] !== undefined).length, [answers, audit.questions])
+  const fields = useMemo(() => [...audit.step2, ...audit.step3], [audit])
+  const progress = Math.round((step / 3) * 100)
 
-  function validate(): string {
-    if (!companyName.trim()) return 'Enter your company or firm name.'
-    if (!website.trim()) return 'Enter your company website.'
-    if (!teamSize) return 'Select your team size.'
-    if (audit.estimator === 'revenue' && !rate) return 'Select your average blended rate.'
-    if (answeredCount < audit.questions.length) return 'Answer every diagnostic question.'
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
+  const valueOf = (field: AuditField) => field.type === 'multi' ? (multis[field.id] ?? []) : (singles[field.id] ?? '')
+  const isAnswered = (field: AuditField) => field.type === 'multi' ? (multis[field.id]?.length ?? 0) > 0 : Boolean(singles[field.id])
+
+  function toggle(field: AuditField, option: string) {
+    setMultis((current) => {
+      const list = current[field.id] ?? []
+      return { ...current, [field.id]: list.includes(option) ? list.filter((item) => item !== option) : [...list, option] }
+    })
+  }
+
+  function validationError(current: number): string {
+    if (current === 0) {
+      if (!firmType) return 'Select your firm type.'
+      if (!headcount) return 'Select billable headcount.'
+      if (!rate) return 'Select your average hourly rate.'
+    }
+    if (current === 1 && !audit.step2.every(isAnswered)) return 'Answer every question in this step.'
+    if (current === 2 && !audit.step3.every(isAnswered)) return 'Answer every question in this step.'
+    if (current === 3) {
+      if (!firstName.trim()) return 'Enter your first name.'
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
+      if (!companyName.trim()) return 'Enter your firm name.'
+    }
     return ''
   }
 
-  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const message = validate()
+  function next() {
+    const message = validationError(step)
     if (message) { setError(message); return }
     setError('')
+    setStep((current) => Math.min(3, current + 1))
+  }
+
+  function computeResult(): Result {
+    const scored = fields.filter((field) => field.scored !== false)
+    const total = scored.reduce((sum, field) => sum + scoreField(field, valueOf(field)), 0)
+    const max = scored.length * 3
+    const score = max > 0 ? Math.round((total / max) * 100) : 0
+    const people = HEADCOUNT_MID[headcount] ?? 5
+    const hourly = RATE_MID[rate] ?? 150
+    const lostHours = 0.5 + (score / 100) * 2.5
+    const estimate = Math.round((people * hourly * 4.33 * lostHours) / 100) * 100
+    const focus = [...scored]
+      .sort((a, b) => scoreField(b, valueOf(b)) - scoreField(a, valueOf(a)))
+      .slice(0, 3)
+      .map((field) => field.label)
+    return { score, severity: severityFor(score), estimate, focus }
+  }
+
+  async function submit() {
+    const message = validationError(3)
+    if (message) { setError(message); return }
+    setError('')
+    const computed = computeResult()
+    setResult(computed)
     setStatus('submitting')
 
-    const total = audit.questions.reduce((sum, question) => sum + (answers[question.id] ?? 0), 0)
-    const score = Math.round((total / maxScore) * 100)
-    const counts = new Map<string, number>()
-    for (const question of audit.questions) {
-      const option = question.options[answers[question.id]]
-      if (option?.pattern) counts.set(option.pattern, (counts.get(option.pattern) ?? 0) + 1)
-    }
-    const patterns = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([pattern]) => pattern)
-    const severity = severityFor(score)
-    const estimate = estimateFor(audit.estimator, score, teamSize, rate)
+    const answers: Record<string, unknown> = {}
+    for (const field of fields) answers[field.id] = valueOf(field)
 
     try {
       const response = await fetch('/api/audit', {
@@ -84,113 +112,136 @@ export function RevenueAuditQuiz({ audit }: { audit: RevenueAudit }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           audit_type: audit.type,
-          source_page: typeof window !== 'undefined' ? window.location.pathname : `/audits/${audit.slug}`,
-          company_name: companyName.trim(),
-          website_url: website.trim(),
+          first_name: firstName.trim(),
           email: email.trim(),
-          team_size: teamSize,
-          answers: {
-            diagnostic_answers: answers,
-            leak_score: score,
-            severity,
-            top_patterns: patterns,
-            planning_estimate: estimate,
-            estimated_blended_rate: audit.estimator === 'revenue' ? rate : undefined,
-            first_agent: audit.agentName,
-          },
+          company_name: companyName.trim(),
+          company_url: companyUrl.trim(),
+          firm_type: firmType,
+          billable_headcount: headcount,
+          avg_hourly_rate: rate,
+          leak_score: computed.score,
+          severity_tier: computed.severity,
+          estimated_monthly_leak_usd: computed.estimate,
+          answers,
         }),
       })
       const data = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
-      setResult({ score, severity, patterns, estimate, bookingUrl: typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall' })
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Submission failed. Please try again.')
+      if (typeof data.booking_url === 'string' && data.booking_url) setBookingUrl(data.booking_url)
+    } catch {
+      // The score is already shown; a webhook failure should not block the visitor.
     } finally {
       setStatus('idle')
     }
   }
 
+  const fieldGroup = (group: AuditField[]) => group.map((field) => (
+    <fieldset key={field.id} className="rounded-xl border border-slate-200 bg-white p-4">
+      <legend className="px-1 text-[13px] font-semibold text-slate-800">{field.label}</legend>
+      {field.type === 'multi' ? (
+        <div className="mt-2 flex flex-wrap gap-1.5">{field.options.map((option) => <Choice key={option} active={(multis[field.id] ?? []).includes(option)} onClick={() => toggle(field, option)}>{option}</Choice>)}</div>
+      ) : (
+        <div className="mt-2 flex flex-wrap gap-1.5">{field.options.map((option) => <Choice key={option} active={singles[field.id] === option} onClick={() => setSingles((current) => ({ ...current, [field.id]: option }))}>{option}</Choice>)}</div>
+      )}
+    </fieldset>
+  ))
+
   if (result) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8" aria-live="polite">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <span className="section-eyebrow">{audit.name} · Result</span>
-            <h3 className="mt-2 text-2xl font-semibold tracking-[-.02em]">{audit.resultLead} {result.severity} {audit.name.replace(' Audit', '')} Score.</h3>
+      <div className={`rounded-2xl border border-slate-200 bg-white shadow-lg ${compact ? 'p-5' : 'p-6 md:p-8'}`} aria-live="polite">
+        <span className="section-eyebrow">{audit.name} · Result</span>
+        <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h3 className="text-2xl font-semibold tracking-[-.02em]">Your {audit.name.replace(' Audit', '')} Score</h3>
+            <p className="mt-2 text-[13.5px] font-semibold text-slate-700">Severity tier: {result.severity}</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Estimated monthly revenue at risk: <strong>${result.estimate.toLocaleString()}</strong>. Planning estimate from your answers, not a guarantee.</p>
           </div>
-          <div className="flex h-20 w-20 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50">
-            <span className="text-2xl font-bold">{result.score}</span>
-            <span className="text-[9px] font-semibold uppercase tracking-wide text-slate-500">of 100</span>
+          <div className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-200 bg-slate-50">
+            <span className="text-3xl font-bold leading-none">{result.score}</span>
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-wide text-slate-500">of 100</span>
           </div>
         </div>
 
-        <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">Your responses point to {result.patterns.length ? result.patterns.join(', ').toLowerCase() : 'operational friction'} as the main drivers. {audit.short}</p>
+        {result.focus.length > 0 && (
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Biggest leak areas</p>
+            <ul className="mt-2 space-y-1 text-[13px] leading-relaxed text-slate-600">{result.focus.map((item) => <li key={item}>• {item}</li>)}</ul>
+          </div>
+        )}
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Planning estimate</p><p className="mt-1 text-base font-semibold">{result.estimate}</p><p className="mt-1 text-[11px] text-slate-500">Derived from your score, team size, and answers. Not a guarantee.</p></div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">First agent to deploy</p><p className="mt-1 text-base font-semibold">{audit.agentName}</p><p className="mt-1 text-[12px] text-slate-500">{audit.agentRole}</p></div>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Top patterns</p>
-          <ul className="mt-2 space-y-1 text-[13.5px] text-muted-foreground">{result.patterns.map((pattern) => <li key={pattern}>• {pattern}</li>)}</ul>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-slate-200 bg-white p-4">
+        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">14-day recovery plan</p>
-          <ol className="mt-2 space-y-1 text-[13.5px] leading-relaxed text-muted-foreground">
-            <li>1. Confirm the leak with 5 real examples from the last 30 days.</li>
-            <li>2. Deploy {audit.agentName} on one workflow with cited outputs and a Slack or Telegram gate.</li>
-            <li>3. Measure captured hours, recovered scope, or rework reduction, then expand.</li>
+          <ol className="mt-2 space-y-1 text-[13px] leading-relaxed text-slate-600">
+            <li>1. Days 1-3: confirm the leak with five real examples and connect the highest-friction source.</li>
+            <li>2. Days 4-7: deploy the {audit.agentName} on one workflow with cited output and a Slack or Telegram approval gate.</li>
+            <li>3. Days 8-14: measure recovered hours or scope against cost per completed task, then expand.</li>
           </ol>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Link href={result.bookingUrl} className="glass-button glass-button--primary">Book a Scoping Call →</Link>
-          <Link href="/pricing" className="glass-button">See {audit.paidNextStep} →</Link>
-          <button type="button" onClick={() => setResult(null)} className="glass-button">Run another audit</button>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Link href={bookingUrl} className="glass-button glass-button--primary">Book a Scoping Call →</Link>
+          <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
+          <button type="button" onClick={() => { setResult(null); setStep(0) }} className="glass-button">Run another audit</button>
         </div>
+        {status === 'submitting' && <p className="mt-3 text-[12px] text-slate-500">Dispatching to Forward Deployed Operator Engine…</p>}
       </div>
     )
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
-      <div className="grid gap-4 md:grid-cols-2">
-        <div><label htmlFor={`${audit.slug}-company`} className="block text-sm font-semibold">Company or firm name <span className="text-red-600">*</span></label><input id={`${audit.slug}-company`} name="company_name" autoComplete="organization" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="glass-input mt-2 w-full px-4 py-3" /></div>
-        <div><label htmlFor={`${audit.slug}-website`} className="block text-sm font-semibold">Company website <span className="text-red-600">*</span></label><input id={`${audit.slug}-website`} name="website_url" type="url" inputMode="url" autoComplete="url" required value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-2 w-full px-4 py-3" /></div>
-        <div><label htmlFor={`${audit.slug}-team`} className="block text-sm font-semibold">Team size <span className="text-red-600">*</span></label><select id={`${audit.slug}-team`} name="team_size" required value={teamSize} onChange={(e) => setTeamSize(e.target.value)} className="glass-input mt-2 w-full px-3 py-3"><option value="">Select team size</option>{TEAM_SIZES.map((size) => <option key={size} value={size}>{size}</option>)}</select></div>
-        {audit.estimator === 'revenue' && <div><label htmlFor={`${audit.slug}-rate`} className="block text-sm font-semibold">Average blended hourly rate <span className="text-red-600">*</span></label><select id={`${audit.slug}-rate`} name="blended_rate" required value={rate} onChange={(e) => setRate(e.target.value)} className="glass-input mt-2 w-full px-3 py-3"><option value="">Select a range</option>{RATE_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}</select></div>}
+    <div className={`rounded-2xl border border-slate-200 bg-white shadow-lg ${compact ? 'p-5' : 'p-6 md:p-8'}`}>
+      <span className="section-eyebrow">60-SECOND DIAGNOSTIC · FREE REVENUE-LEAK ESTIMATE</span>
+      <h3 className="mt-2 text-lg font-semibold leading-snug">{audit.headline}</h3>
+      <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">{audit.subheadline}</p>
+      <p className="mt-3 text-[12px] font-semibold text-slate-500">Step {step + 1} of 4: {STEPS[step]}</p>
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
+        <div className="h-full rounded-full bg-slate-900 transition-transform" style={{ width: `${progress}%`, transformOrigin: 'left' }} />
       </div>
 
-      <div className="mt-8 space-y-6">
-        {audit.questions.map((question, index) => (
-          <fieldset key={question.id} className="rounded-xl border border-slate-200 bg-white p-4">
-            <legend className="px-1 text-[13.5px] font-semibold text-slate-800">{index + 1}. {question.prompt}</legend>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {question.options.map((option, optionIndex) => (
-                <label key={option.label} className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-[13px] leading-snug transition-colors ${answers[question.id] === optionIndex ? 'border-slate-900 bg-slate-50 font-semibold' : 'border-slate-200 hover:border-slate-400'}`}>
-                  <input type="radio" name={question.id} value={optionIndex} checked={answers[question.id] === optionIndex} onChange={() => setAnswers((current) => ({ ...current, [question.id]: optionIndex }))} className="mt-0.5" />
-                  <span>{option.label}</span>
-                </label>
-              ))}
-            </div>
+      <div className="mt-4 space-y-4">
+        {step === 0 && <>
+          <div>
+            <label htmlFor={`${audit.slug}-firm`} className="block text-[13px] font-semibold">Firm Type <span className="text-red-600">*</span></label>
+            <select id={`${audit.slug}-firm`} name="firm_type" value={firmType} onChange={(event) => setFirmType(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]">
+              <option value="">Select firm type</option>
+              {FIRM_TYPES.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </div>
+          <fieldset>
+            <legend className="text-[13px] font-semibold">Billable Headcount <span className="text-red-600">*</span></legend>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">{BILLABLE_HEADCOUNTS.map((item) => <Choice key={item} active={headcount === item} onClick={() => setHeadcount(item)}>{item}</Choice>)}</div>
           </fieldset>
-        ))}
-      </div>
+          <div>
+            <label htmlFor={`${audit.slug}-rate`} className="block text-[13px] font-semibold">Average Hourly Rate <span className="text-red-600">*</span></label>
+            <select id={`${audit.slug}-rate`} name="avg_hourly_rate" value={rate} onChange={(event) => setRate(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]">
+              <option value="">Select a range</option>
+              {AVG_HOURLY_RATES.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </div>
+        </>}
 
-      <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-        <label htmlFor={`${audit.slug}-email`} className="block text-sm font-semibold">Work email <span className="text-red-600">*</span></label>
-        <input id={`${audit.slug}-email`} name="email" type="email" autoComplete="email" spellCheck={false} required value={email} onChange={(e) => setEmail(e.target.value)} className="glass-input mt-2 w-full px-4 py-3" />
-        <p className="mt-2 text-[12px] text-slate-500">Your personalized result and next step are shown here. We may email a copy. We never sell your data.</p>
-      </div>
+        {step === 1 && fieldGroup(audit.step2)}
+        {step === 2 && fieldGroup(audit.step3)}
 
-      {error && <p role="alert" className="mt-4 text-[14px] text-red-600">{error}</p>}
+        {step === 3 && <>
+          <div><label htmlFor={`${audit.slug}-first`} className="block text-[13px] font-semibold">First Name <span className="text-red-600">*</span></label><input id={`${audit.slug}-first`} name="first_name" autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]" /></div>
+          <div><label htmlFor={`${audit.slug}-email`} className="block text-[13px] font-semibold">Work Email <span className="text-red-600">*</span></label><input id={`${audit.slug}-email`} name="email" type="email" autoComplete="email" spellCheck={false} value={email} onChange={(event) => setEmail(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]" /></div>
+          <div><label htmlFor={`${audit.slug}-company`} className="block text-[13px] font-semibold">Firm Name <span className="text-red-600">*</span></label><input id={`${audit.slug}-company`} name="company_name" autoComplete="organization" value={companyName} onChange={(event) => setCompanyName(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]" /></div>
+          <div><label htmlFor={`${audit.slug}-url`} className="block text-[13px] font-semibold">Website URL <span className="text-slate-400">(optional)</span></label><input id={`${audit.slug}-url`} name="company_url" type="url" inputMode="url" autoComplete="url" value={companyUrl} onChange={(event) => setCompanyUrl(event.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3 text-[15px]" /></div>
+        </>}
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[12px] text-slate-500">{answeredCount} of {audit.questions.length} questions answered</p>
-        <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : audit.cta}</button>
+        {error && <p role="alert" className="text-[13px] text-red-600">{error}</p>}
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="glass-button" disabled={status === 'submitting'}>Back</button> : <span />}
+          {step < 3
+            ? <button type="button" onClick={next} className="glass-button glass-button--primary">{step === 2 ? 'Continue to results →' : 'Next'}</button>
+            : <button type="button" onClick={submit} disabled={status === 'submitting'} className="glass-button glass-button--primary">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Unlock my score & 14-day plan →'}</button>}
+        </div>
       </div>
-    </form>
+    </div>
   )
+}
+
+function Choice({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return <button type="button" aria-pressed={active} onClick={onClick} className={`glass-chip cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-[12px] font-semibold transition-colors ${active ? 'border-slate-900 bg-slate-50' : 'hover:border-slate-900'}`}>{children}</button>
 }

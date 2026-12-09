@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { BillableHourWidget } from '@/components/billable-hour-widget'
+import { RevenueAuditQuiz } from '@/components/revenue-audit-quiz'
+import { REVENUE_AUDITS } from '@/content/revenue-audits'
 import { EngineeringWindow } from '@/components/engineering-window'
 import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
@@ -115,7 +116,7 @@ export function HomepageOrg() {
           </div>
 
           <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24">
-            <BillableHourWidget />
+            <RevenueAuditQuiz audit={REVENUE_AUDITS[0]} compact />
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {[
                 { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/audits/client-intake' },

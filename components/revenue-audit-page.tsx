@@ -6,11 +6,15 @@ import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
 export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="revenue-audit-h">
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="revenue-audit-h">
         <span className="section-eyebrow font-tech">REVENUE LEAK AUDIT // {audit.type.toUpperCase()}</span>
         <h1 id="revenue-audit-h" className="mt-3 max-w-4xl">{audit.headline}</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">{audit.subheadline}</p>
-        <p className="mt-3 text-[12px] font-semibold uppercase tracking-wide text-slate-500">Estimated completion: {audit.minutes}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">Free diagnostic</span>
+          <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">{audit.minutes}</span>
+          <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">Instant score + 14-day plan</span>
+        </div>
       </header>
       <section className="py-12 px-6">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_320px]">

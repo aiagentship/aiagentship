@@ -561,3 +561,12 @@ main > section.dark-spotlight { background:#0B0D0C !important; color:#F5F5F7; }
 .page-hero--center p { margin-left:auto; margin-right:auto; }
 .page-hero--center .layer-tag { margin-left:auto; margin-right:auto; }
 .page-hero--center .flex { justify-content:center; }
+
+/* Footer: single Handjet voice, per request. */
+.glass-footer,
+.glass-footer * {
+  font-family: var(--font-handjet), var(--font-geist-mono), monospace !important;
+  letter-spacing: .02em;
+}
+.glass-footer { font-size: 15px; line-height: 1.5; }
+.glass-footer .section-eyebrow { font-size: 13px; }

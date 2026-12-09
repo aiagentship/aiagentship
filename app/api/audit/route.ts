@@ -5,6 +5,7 @@ import { saveAudit, rateLimit } from '@/lib/audit/store'
 import { AuditReport } from '@/lib/audit/types'
 import { auditPayload, isAuditType, isValidEmail, normalizeWebsiteUrl } from '@/lib/audit-payload'
 import { dispatchAudit } from '@/lib/audit-dispatch'
+import { bookingUrlFor } from '@/lib/booking-links'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -90,6 +91,44 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
   if (!isAuditType(body.audit_type)) {
     return NextResponse.json({ error: 'Unknown audit_type.' }, { status: 400 })
   }
+
+  // Commercial revenue-leak audits use the shared 4-step payload.
+  if (['billable_leak', 'client_intake', 'scope_margin', 'delivery_risk'].includes(body.audit_type)) {
+    const firstName = String(body.first_name ?? '').trim().slice(0, 80)
+    const email = String(body.email ?? '').trim().slice(0, 320)
+    const companyName = String(body.company_name ?? '').trim().slice(0, 160)
+    const companyUrl = normalizeWebsiteUrl(body.company_url)
+    if (!firstName) return NextResponse.json({ error: 'First name is required.' }, { status: 400 })
+    if (!companyName) return NextResponse.json({ error: 'Firm name is required.' }, { status: 400 })
+    if (!isValidEmail(email)) return NextResponse.json({ error: 'Enter a valid work email.' }, { status: 400 })
+    const answers = body.answers && typeof body.answers === 'object' && !Array.isArray(body.answers) ? (body.answers as Record<string, unknown>) : {}
+    const payload = {
+      audit_type: body.audit_type,
+      first_name: firstName,
+      email,
+      company_name: companyName,
+      company_url: companyUrl,
+      firm_type: String(body.firm_type ?? '').slice(0, 80),
+      billable_headcount: String(body.billable_headcount ?? '').slice(0, 60),
+      avg_hourly_rate: String(body.avg_hourly_rate ?? '').slice(0, 60),
+      leak_score: Number(body.leak_score) || 0,
+      severity_tier: String(body.severity_tier ?? '').slice(0, 20),
+      estimated_monthly_leak_usd: Number(body.estimated_monthly_leak_usd) || 0,
+      answers,
+    }
+    const dispatched = await dispatchAudit(payload)
+    if (!dispatched.ok) return NextResponse.json({ ok: false, error: dispatched.error }, { status: 502 })
+    return NextResponse.json({
+      ok: true,
+      status: dispatched.status,
+      audit_type: payload.audit_type,
+      booking_url: bookingUrlFor(payload.audit_type),
+      leak_score: payload.leak_score,
+      severity_tier: payload.severity_tier,
+      estimated_monthly_leak_usd: payload.estimated_monthly_leak_usd,
+    })
+  }
+
   const companyName = String(body.company_name ?? '').trim().slice(0, 160)
   const websiteUrl = normalizeWebsiteUrl(body.website_url)
   const email = String(body.email ?? '').trim().slice(0, 320)
