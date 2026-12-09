@@ -110,7 +110,7 @@ export default function FrameworkPage() {
           <h2>Want it built for you instead?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
             The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full
-            team handoff for $2,500, delivered in 5-7 days.
+            team handoff for $2,500, delivered in one week.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href={CTAS.booking.url} className="glass-button glass-button--primary">

@@ -95,7 +95,7 @@ export function AgentFactoryAuditQuiz() {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
       <span className="section-eyebrow">60-SECOND AGENT FACTORY AUDIT · DOMAIN-TRAINED EXPERT AGENTS</span>
-      <h3 className="mt-3 text-lg font-semibold leading-snug">Mint Domain-Trained Expert Agents across every department in 5-7 days.</h3>
+      <h3 className="mt-3 text-lg font-semibold leading-snug">Mint Domain-Trained Expert Agents across every department in one week.</h3>
       <p className="mt-2 text-[13px] leading-relaxed text-slate-500">Identify which manual workflows to turn into Domain-Trained Expert Agents, map your SKILL.md playbooks and Precision RAG vs. Fine-Tuning needs, and design your Slack &amp; Telegram HITL calibration loop.</p>
       <p className="mt-3 text-[13px] text-slate-500">Step {step + 1} of 4: {STEPS[step]}</p>
       <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}><div className="h-full rounded-full bg-slate-900 transition-transform" style={{ width: `${progress}%`, transformOrigin: 'left' }} /></div>

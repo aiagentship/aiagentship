@@ -98,7 +98,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8">
       <span className="section-eyebrow">60-SECOND COMPANY BRAIN AUDIT · SHARED AGENT KNOWLEDGE</span>
       <h3 className="mt-3 text-lg font-semibold leading-snug">Stop letting generic AI guess. Map your Company Brain in 60 seconds.</h3>
-      <p className="mt-2 text-[13px] leading-relaxed text-slate-500">Diagnose your knowledge silos, identify which sources every agent needs first, and generate a 5-7 day deployment blueprint.</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-slate-500">Diagnose your knowledge silos, identify which sources every agent needs first, and generate a one week deployment blueprint.</p>
       <p className="mt-3 text-[13px] text-slate-500">Step {step + 1} of 4: {STEPS[step]}</p>
       <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}><div className="h-full rounded-full bg-slate-900 transition-transform" style={{ width: `${progress}%`, transformOrigin: 'left' }} /></div>
       <div className="mt-5 space-y-5">
@@ -119,7 +119,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           <h3 className="text-lg font-semibold">Your Company Brain Blueprint</h3>
           <p className="text-[13.5px] font-semibold text-slate-800">Your custom Company Brain PDF Blueprint is being compiled.</p>
           <p className="text-[13px] leading-relaxed text-slate-600">Live site &amp; industry verification is running now, check {email} in ~30 seconds.</p>
-          <div className="grid gap-3 sm:grid-cols-2"><Metric label="Company Brain Readiness Score" value={`${score} / 100`} /><Metric label="Organization Stage" value={organizationStage || 'Not selected'} /><Metric label="5-7 Day Rollout Plan" value="Connect -> Structure -> Permission -> MCP -> Evaluate" /></div>
+          <div className="grid gap-3 sm:grid-cols-2"><Metric label="Company Brain Readiness Score" value={`${score} / 100`} /><Metric label="Organization Stage" value={organizationStage || 'Not selected'} /><Metric label="one week Rollout Plan" value="Connect -> Structure -> Permission -> MCP -> Evaluate" /></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Priority Connector Stack</p><p className="mt-1 text-[13px] text-slate-700">{sources.join(', ') || 'Select sources in Step 1'}</p></div>
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Vault &amp; Permission Schema</p><p className="mt-1 text-[13px] text-slate-700">company-brain/ + {permission || 'permission model'} + {primaryInterface || 'primary interface'}</p></div>
           <div className="flex flex-wrap gap-2">

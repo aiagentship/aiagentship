@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
       <ul className="list-disc space-y-1 pl-5">
         <li>Cancel before kickoff: 100% refund of the one-time fee.</li>
         <li>Cancel after kickoff and before handoff: 50% refund of the one-time fee, less any third-party API or storage costs already consumed on your behalf.</li>
-        <li>After handoff, or 14 days after the delivered Company Brain, whichever comes first: no refund, but you keep what was delivered.</li>
+        <li>After handoff, or two weeks after the delivered Company Brain, whichever comes first: no refund, but you keep what was delivered.</li>
         <li>If we cannot deliver the agreed boundaries (sources, structured content, permissions, MCP integrations) we will finish the work or refund the undelivered portion. Your choice.</li>
       </ul>
     </>,

@@ -7,7 +7,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `How It Works | ${BRAND.name}`,
-  'Forward Deployed Operators embed in your stack, codify domain expertise, and train Domain-Trained Expert Agents in 5-7 days. Task-and-workflow training loops with Slack & Telegram HITL calibration. Zero rip-and-replace.',
+  'Forward Deployed Operators embed in your stack, codify domain expertise, and train Domain-Trained Expert Agents in one week. Task-and-workflow training loops with Slack & Telegram HITL calibration. Zero rip-and-replace.',
   '/how-it-works',
 )
 
@@ -27,7 +27,7 @@ export default function HowItWorksPage() {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0" aria-labelledby="how-h">
-        <span className="section-eyebrow">FORWARD DEPLOYED OPERATORS · 5-7 DAY DELIVERY</span>
+        <span className="section-eyebrow">FORWARD DEPLOYED OPERATORS · One week DELIVERY</span>
         <h1 id="how-h" className="mt-3">We embed, codify your domain, and train the agents inside your stack.</h1>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward Deployed Operators are specialists who work inside your workflows, not from a distance. We extract tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
 
       <section className="py-16 px-6" aria-labelledby="phases-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">The 5-7 Day Deployment</span>
+          <span className="section-eyebrow">The one week Deployment</span>
           <h2 id="phases-h" className="mt-3">Embed, codify, calibrate, hand over.</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">{phases.map(([n, title, body]) => <article key={n} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p className="font-mono text-[12px] text-slate-500">{n}</p><h3 className="mt-2 text-lg font-semibold">{title}</h3><p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p></article>)}</div>
         </div>

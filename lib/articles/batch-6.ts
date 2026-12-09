@@ -62,7 +62,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free [Billable-Hour Leak Audit](/audits/billable-hour-leak). It maps the brain your agents need, designs a starter team, and recommends the first workflow. Prefer to see how machines read your public site first? Use the free [Agent-Ready Audit](/audit). When you are ready to build, the [Foundation Build](/services) ships the brain plus one production agent in 14 days.',
+          'Run the free [Billable-Hour Leak Audit](/audits/billable-hour-leak). It maps the brain your agents need, designs a starter team, and recommends the first workflow. Prefer to see how machines read your public site first? Use the free [Agent-Ready Audit](/audit). When you are ready to build, the [Foundation Build](/services) ships the brain plus one production agent in two weeks.',
         ],
       },
     ],
@@ -160,7 +160,7 @@ export const BATCH_6: Article[] = [
       },
       {
         q: 'How long does it take to build the first version?',
-        a: 'A public-surface draft can be mapped in the free audit in minutes. A confirmed first version for one workflow usually takes days of owner input, not months. The Foundation Build packages extraction, structure, and handoff in 14 days.',
+        a: 'A public-surface draft can be mapped in the free audit in minutes. A confirmed first version for one workflow usually takes days of owner input, not months. The Foundation Build packages extraction, structure, and handoff in two weeks.',
       },
     ],
     related: ['what-is-an-ai-native-organization', 'how-to-build-an-agent-workforce', 'ai-native-org-readiness-checklist'],
@@ -322,7 +322,7 @@ export const BATCH_6: Article[] = [
         h2: 'What to do with your score',
         paragraphs: [
           'Strong on knowledge, weak on agents: you are ready to ship the first workflow. Strong on agents, weak on governance: stop expanding until approval gates and logs exist. Weak everywhere: start with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak) for a blueprint, or the [Agent-Ready Audit](/audit) if the public site is the bottleneck.',
-          'When you want the system built for you, the [Foundation Build](/services) covers brain, first agent, roadmap, and handoff in 14 days.',
+          'When you want the system built for you, the [Foundation Build](/services) covers brain, first agent, roadmap, and handoff in two weeks.',
         ],
       },
     ],

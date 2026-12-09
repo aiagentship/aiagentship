@@ -32,7 +32,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -77,7 +77,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -122,7 +122,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -167,7 +167,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -212,7 +212,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -257,7 +257,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -302,7 +302,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -347,7 +347,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -392,7 +392,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -685,7 +685,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Contract & Matter Harness",
     category: "regulated",
     heroSub:
-      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in 5-7 days, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof.",
+      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in one week, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof.",
     revenueEngine: "Billable hours and fixed-fee matter engagements where realization rates and malpractice protection depend on fast contract turnaround and zero missed obligations.",
     keyActivities: [
       "Chasing clients and counterparties over email for signed agreements, corporate formation docs, KYC/AML records, missing exhibits.",
@@ -707,7 +707,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -730,7 +730,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Candidate & Placement Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in 5-7 days, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically.",
+      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in one week, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically.",
     revenueEngine: "Placement fees and contractor markups where speed-to-submit wins exclusive requisitions and rapid credential verification prevents delayed start dates.",
     keyActivities: [
       "Manually re-keying unstructured PDF resumes, portfolios, work histories into ATS/CRM and standardized templates.",
@@ -752,7 +752,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -797,7 +797,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -820,7 +820,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Portfolio & Tax-Packet Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI portfolio and tax-packet harness inside your Private VPC in 5-7 days, reconciling K-1s, capital calls, custodian statements, trust deeds, and alternative investment subscriptions with bounding-box proof.",
+      "We install an owned AI portfolio and tax-packet harness inside your Private VPC in one week, reconciling K-1s, capital calls, custodian statements, trust deeds, and alternative investment subscriptions with bounding-box proof.",
     revenueEngine: "Multi-family offices and RIAs manage HNW client assets on AUM fees, processing hundreds of quarterly K-1s, capital call notices, custodian statements, trust deeds, and alternative investment subscriptions.",
     keyActivities: [
       "Chasing late K-1s across fund portals.",
@@ -843,7 +843,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -866,7 +866,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Loan File & Closing Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI loan-file and closing harness inside your LOS in 5-7 days, reconciling borrower income, catching missing title endorsements, and clearing closing disclosures with bounding-box proof.",
+      "We install an owned AI loan-file and closing harness inside your LOS in one week, reconciling borrower income, catching missing title endorsements, and clearing closing disclosures with bounding-box proof.",
     revenueEngine: "Origination teams and title agencies earn per-loan fees and title premiums by underwriting 300+ page loan packets, W-2s, tax returns, bank statements, appraisals, title commitments, closing disclosures.",
     keyActivities: [
       "Reconciling borrower income across tax transcripts and paystubs.",
@@ -888,7 +888,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -911,7 +911,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The eTMF & Trial Compliance Harness",
     category: "regulated",
     heroSub:
-      "We deploy a Private VPC eTMF harness inside your trial stack in 5-7 days, auditing site regulatory binders, tracking credential expirations, and preparing audit-ready eTMF submissions with bounding-box proof.",
+      "We deploy a Private VPC eTMF harness inside your trial stack in one week, auditing site regulatory binders, tracking credential expirations, and preparing audit-ready eTMF submissions with bounding-box proof.",
     revenueEngine: "CROs and sponsors run multi-site clinical trials under milestone contracts, managing Investigator Site Files, IRB approvals, protocol deviations, informed consent forms, FDA 1572 packets.",
     keyActivities: [
       "Auditing incomplete site regulatory binders.",
@@ -933,7 +933,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'From $2,500 + $500/mo',
-      body: 'Start with a 5-7 day Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {

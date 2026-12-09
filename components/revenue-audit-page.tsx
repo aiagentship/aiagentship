@@ -13,7 +13,7 @@ export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
         <div className="mt-4 flex flex-wrap gap-2">
           <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">Free diagnostic</span>
           <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">{audit.minutes}</span>
-          <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">Instant score + 14-day plan</span>
+          <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">Instant score + two-week plan</span>
         </div>
       </header>
       <section className="py-12 px-6">

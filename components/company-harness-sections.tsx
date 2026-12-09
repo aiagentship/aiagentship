@@ -92,7 +92,7 @@ export function CompanyHarnessSections() {
 
       <section className="py-24 px-6" aria-labelledby="five-layer-h">
         <div className="mx-auto max-w-7xl">
-          <span className="section-eyebrow">Deployed in 7 Days</span>
+          <span className="section-eyebrow">Deployed in one week</span>
           <h2 id="five-layer-h" className="mt-3">Inside the 8-Layer Company Harness</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-5">
             {layers.map(([n, title, body]) => (

@@ -169,7 +169,7 @@ export function RevenueAuditQuiz({ audit, compact = false }: { audit: RevenueAud
         )}
 
         <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">14-day recovery plan</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">two-week recovery plan</p>
           <ol className="mt-2 space-y-1 text-[13px] leading-relaxed text-slate-600">
             <li>1. Days 1-3: confirm the leak with five real examples and connect the highest-friction source.</li>
             <li>2. Days 4-7: deploy the {audit.agentName} on one workflow with cited output and a Slack or Telegram approval gate.</li>
@@ -231,11 +231,11 @@ export function RevenueAuditQuiz({ audit, compact = false }: { audit: RevenueAud
 
         {error && <p role="alert" className="text-[13px] text-red-600">{error}</p>}
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="glass-button" disabled={status === 'submitting'}>Back</button> : <span />}
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+          {step > 0 ? <button type="button" onClick={() => setStep(step - 1)} className="glass-button w-full sm:w-auto" disabled={status === 'submitting'}>Back</button> : <span className="hidden sm:block" />}
           {step < 3
-            ? <button type="button" onClick={next} className="glass-button glass-button--primary">{step === 2 ? 'Continue to results →' : 'Next'}</button>
-            : <button type="button" onClick={submit} disabled={status === 'submitting'} className="glass-button glass-button--primary">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Unlock my score & 14-day plan →'}</button>}
+            ? <button type="button" onClick={next} className="glass-button glass-button--primary w-full sm:w-auto">{step === 2 ? 'Continue to results →' : 'Next'}</button>
+            : <button type="button" onClick={submit} disabled={status === 'submitting'} className="glass-button glass-button--primary w-full sm:w-auto">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Unlock my score & two-week plan →'}</button>}
         </div>
       </div>
     </div>

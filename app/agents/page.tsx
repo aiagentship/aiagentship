@@ -183,7 +183,7 @@ export default function AgentsPage() {
           <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
               <strong className="text-foreground">Company Brain Deployment</strong>: $2,500 one-time, plus optional
-              $500/mo FinOps Care. 5-7 business days. Zero migration.
+              $500/mo FinOps Care. One week. Zero migration.
             </li>
             <li>
               <strong className="text-foreground">Company Harness &amp; Agent Factory</strong>: custom scope, 7-14
@@ -191,7 +191,7 @@ export default function AgentsPage() {
             </li>
             <li>
               <strong className="text-foreground">Agentic Document Processing</strong>: custom volume / pipeline
-              scope, 5-10 business days. Bounding-box citations and deterministic tie-outs.
+              scope, one to two weeks. Bounding-box citations and deterministic tie-outs.
             </li>
             <li>
               <strong className="text-foreground">60s Audits</strong>: free. Company Brain, Company Harness, Document

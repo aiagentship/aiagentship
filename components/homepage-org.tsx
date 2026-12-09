@@ -104,7 +104,7 @@ export function HomepageOrg() {
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
                 'Law · Accounting · Agencies · Consulting · Engineering',
-                'Live in 5-7 Days',
+                'Live in one week',
                 'Human approval on every high-stakes action',
                 '100% Client-Owned Stack',
               ].map((pill) => (
@@ -222,7 +222,7 @@ export function HomepageOrg() {
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">AI Departments, not AI Employees. Start with the department leaking the most time or margin, then expand without rebuilding the brain, permissions, or approval model.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {analysts.map((a) => (
-              <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900" style={{ borderTopColor: a.accent, borderTopWidth: 3 }}>
+              <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900" style={{ borderTopColor: a.accent, borderTopWidth: 3, backgroundColor: `${a.accent}0D` }}>
                 <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full" style={{ background: a.accent }} /><span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-600">{a.tag}</span></span>
                 {'badge' in a && a.badge ? <span className="mt-3 block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-center text-[10px] font-semibold text-white">{a.badge}</span> : null}
                 <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Uses: {a.uses}</span>
@@ -260,12 +260,12 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in 5-7 Days)</span>
+          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in one week)</span>
           <h2 id="harness-layers-h" className="mt-3">Eight layers between a raw document and an approved action.</h2>
           <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each layer removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {harnessLayers.map(([title, body, outcome], index) => (
-              <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style={{ borderTopColor: layerColors[index % layerColors.length], borderTopWidth: 3 }}>
+              <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style={{ borderTopColor: layerColors[index % layerColors.length], borderTopWidth: 3, backgroundColor: `${layerColors[index % layerColors.length]}0D` }}>
                 <h3 className="text-base font-semibold">{title}</h3>
                 <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] font-semibold leading-relaxed text-slate-600">Without it: {layerPains[index]}.</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p>

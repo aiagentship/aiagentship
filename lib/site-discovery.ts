@@ -266,7 +266,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 **Copy Angle:** Eliminates fragmented silos. Structures SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled memory layer with zero forced migration off existing tools (Drive, Notion, Slack).
 
-**Exact Deliverable Boundaries ($2,500 Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in 5-7 business days.
+**Exact Deliverable Boundaries ($2,500 Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in one week.
 
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
 
@@ -307,8 +307,8 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 ## Infrastructure facts
 
 - **8-Layer Company Harness Architecture:** Company Brain; Model Router, Precision RAG & Fine-Tuning; Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
-- **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days. Zero migration.
-- **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
+- **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. One week. Zero migration.
+- **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **60s audits:** Billable-Hour Leak (${absoluteUrl('/audits/billable-hour-leak')}), Client Input & Intake (${absoluteUrl('/audits/client-intake')}), Scope & Margin Leak (${absoluteUrl('/audits/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/audits/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audits/ai-ready-site')}). Each bookable audit resolves a Cal.com booking link.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
@@ -329,7 +329,7 @@ Service firms sell expertise, judgment, and deliverables. The commercial chain i
 
 ## Flagship entry use case
 
-While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest 5-7 day deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
+While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest one week deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
 
 ## Production workflows
 
@@ -346,13 +346,13 @@ ${SERVICES.body}
 
 ## Flagship entry use case
 
-While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest 5-7 day deployment wedge for service firms is the Domain-Trained Project Management & Delivery Expert Agent, automating SOW tracking, scope-creep detection, and client status reporting.
+While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest one week deployment wedge for service firms is the Domain-Trained Project Management & Delivery Expert Agent, automating SOW tracking, scope-creep detection, and client status reporting.
 
 ## Offers
 
-- Company Brain Deployment: $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days.
-- Company Harness & Agent Factory: Custom Scope. 7-14 business days.
-- Agentic Document Processing: Custom Volume / Pipeline Scope. 5-10 business days.
+- Company Brain Deployment: $2,500 one-time + optional $500/mo FinOps Care. One week.
+- Company Harness & Agent Factory: Custom Scope. One to two weeks.
+- Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Precision RAG & Fine-Tuning: Precision RAG included in every Company Brain; targeted fine-tuning where metrics justify it.
 
 ## Who this is for
@@ -369,15 +369,15 @@ ${agentDefinitionsMarkdown()}
 
 ## Core infrastructure offers
 
-- **Company Brain Deployment:** $2,500 one-time deployment + optional $500/mo FinOps Care. 5-7 business days. Includes ingestion and structuring, permissioned access, continuous sync, and live MCP integration. **Exact Deliverable Boundaries:** up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in 5-7 business days.
-- **Company Harness & Agent Factory:** Custom Scope, scoped via the 60s Harness Audit. 7-14 business days.
-- **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
+- **Company Brain Deployment:** $2,500 one-time deployment + optional $500/mo FinOps Care. One week. Includes ingestion and structuring, permissioned access, continuous sync, and live MCP integration. **Exact Deliverable Boundaries:** up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in one week.
+- **Company Harness & Agent Factory:** Custom Scope, scoped via the 60s Harness Audit. One to two weeks.
+- **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. One to two weeks.
 - **Ownership:** Clients own 100% of code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API/compute billing. Zero token markup.
 - **Primary action:** Map Your Company Brain (60s Audit) -> ${absoluteUrl('/audits/company-brain')}
 
 ## Built for Every Stage
 
-- **Startups / Boutique Firms:** Start with the fixed $2,500 Company Brain deployment + optional $500/mo FinOps Care. One high-value workflow, 5-7 days, to scale Service-as-Software fast.
+- **Startups / Boutique Firms:** Start with the fixed $2,500 Company Brain deployment + optional $500/mo FinOps Care. One high-value workflow, one week, to scale Service-as-Software fast.
 - **Growth Businesses:** Layer on departmental Domain-Trained Expert Agents in the Company Harness.
 - **Enterprises:** Deploy private VPC Company Harnesses with Precision RAG & Fine-Tuning and Agentic Document Processing.
 - Forward Deployed Operators deploy across Startups, Growth Businesses, and Enterprises in all 24 verticals.
@@ -431,7 +431,7 @@ Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and 5-7 day rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com/rajivbhusalapp/scopingcall when you want a human walkthrough.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and one week rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com/rajivbhusalapp/scopingcall when you want a human walkthrough.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -457,9 +457,9 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## Pricing
 
-- Company Brain Deployment: $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days.
-- Company Harness & Agent Factory: Custom Scope. 7-14 business days.
-- Agentic Document Processing: Custom Volume / Pipeline Scope. 5-10 business days.
+- Company Brain Deployment: $2,500 one-time + optional $500/mo FinOps Care. One week.
+- Company Harness & Agent Factory: Custom Scope. One to two weeks.
+- Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Details: ${absoluteUrl('/pricing')}
 
 ${agentDefinitionsMarkdown()}
@@ -484,9 +484,9 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 
 ## Offers
 
-- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): $2,500 one-time + $500/mo FinOps, Sync & Governance Retainer. 5-7 business days.
-- [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): Custom Scope, scoped via the 60s Harness Audit. 7-14 business days.
-- [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. 5-10 business days.
+- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): $2,500 one-time + $500/mo FinOps, Sync & Governance Retainer. One week.
+- [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): Custom Scope, scoped via the 60s Harness Audit. One to two weeks.
+- [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. One to two weeks.
 - [Pricing](${absoluteUrl('/pricing')})
 
 ## Key facts
@@ -616,15 +616,15 @@ export const PUBLIC_PAGES = [
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/audits', title: `Audits | ${BRAND.name}`, description: 'Money-linked audits for service firms: Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, and Delivery & Deadline Risk, plus the technical infrastructure audits.' },
   ...REVENUE_AUDITS.map((audit) => ({ path: `/audits/${audit.slug}`, title: `${audit.name} | ${BRAND.name}`, description: audit.subheadline })),
-  { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and 5-7 day rollout blueprint.' },
+  { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and one week rollout blueprint.' },
   { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
-  { path: '/audits/agent-factory', title: `60s Agent Factory Audit | ${BRAND.name}`, description: 'Mint Domain-Trained Expert Agents across every department in 5-7 days. Map SKILL.md playbooks, Precision RAG vs Fine-Tuning, and Slack & Telegram HITL calibration.' },
+  { path: '/audits/agent-factory', title: `60s Agent Factory Audit | ${BRAND.name}`, description: 'Mint Domain-Trained Expert Agents across every department in one week. Map SKILL.md playbooks, Precision RAG vs Fine-Tuning, and Slack & Telegram HITL calibration.' },
   { path: '/audits/document-workflow', title: `60s Document Workflow Audit | ${BRAND.name}`, description: 'Map document volumes, types, and the Agentic Document Processing pipeline with a shared quote formula.' },
   { path: '/audits/ai-ready-site', title: `AI-Ready Site Audit | ${BRAND.name}`, description: 'Score how clearly your website serves buyers, AI assistants, and agents across discovery, data quality, and actionability.' },
   { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
-  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: '5-7 day delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
+  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'one week delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
   { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect audit, document, agent, and analytics data. We do not sell personal information.' },
   { path: '/terms', title: `Terms & Conditions | ${BRAND.name}`, description: 'Terms for the site, audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing.' },
   { path: '/refund-policy', title: `Refund Policy | ${BRAND.name}`, description: 'Standard refund and cancellation practice for audits, deployments, custom scopes, and the optional FinOps Care retainer.' },

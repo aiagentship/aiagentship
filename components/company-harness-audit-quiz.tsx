@@ -138,7 +138,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           <Metric label="Agent Readiness Score" value={`${blueprint?.agent_readiness_score ?? '-'} / 100`} />
           <Metric label="Annual hours reclaimed" value={`${(blueprint?.annual_hours_reclaimed ?? 0).toLocaleString()} hrs/yr`} />
           <Metric label="Estimated dollar value reclaimed" value={`$${(blueprint?.estimated_dollar_value_reclaimed ?? 0).toLocaleString()}`} />
-          <Metric label="5-7 day investment" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$5,000'} />
+          <Metric label="one week investment" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$5,000'} />
           <Metric label="Agent Computer" value={blueprint?.sandboxed_agent_computer?.spec ?? '2 vCPU / 4GB RAM'} />
           <Metric label="Role evaluation" value="Job criteria, evidence standards, approval thresholds, handoffs, and cost per completed task" />
         </div>
@@ -159,7 +159,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
     <div className={`rounded-2xl border border-slate-200 bg-white p-6 shadow-lg md:p-8 ${compact ? '' : ''}`}>
       <span className="section-eyebrow">60-SECOND COMPANY BRAIN &amp; HARNESS AUDIT</span>
       <h3 className="mt-3 text-lg font-semibold leading-snug">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h3>
-      <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department Domain-Trained Expert Agent, required Company Brain sources, MCP connectors, and 5-7 day deployment investment in under a minute.</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-text-dim">Map your first department Domain-Trained Expert Agent, required Company Brain sources, MCP connectors, and one week deployment investment in under a minute.</p>
       <p className="mt-3 text-[13px] text-text-dim">Step {step + 1} of 4: {STEPS[step]}</p>
       <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={`Step ${step + 1} of 4`}>
         <div className="h-full rounded-full bg-slate-900 transition-transform" style={{ width: `${progress}%` }} />
@@ -226,7 +226,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
         {step === 3 && (
           <>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13.5px] text-muted-foreground">
-              <p className="font-semibold">Your fixed 5-7 day deployment investment</p>
+              <p className="font-semibold">Your fixed one week deployment investment</p>
               <p className="mt-1">{(teamSize === '21–50' || teamSize === '50+') ? '$10,000 Multi-Department Harness' : '$5,000 Core Single-Team Harness'} for {teamSize || 'your team'}.</p>
             </div>
             <div>

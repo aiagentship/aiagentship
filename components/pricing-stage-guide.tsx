@@ -2,7 +2,7 @@ const stages = [
   {
     name: 'Startups / Boutique Firms',
     price: '$2,500 + $500/mo',
-    body: 'Start with the fixed Company Brain deployment and optional FinOps Care. One high-value workflow, live in 5-7 days, to scale Service-as-Software fast without linear headcount.',
+    body: 'Start with the fixed Company Brain deployment and optional FinOps Care. One high-value workflow, live in one week, to scale Service-as-Software fast without linear headcount.',
     href: '/audits/billable-hour-leak',
     cta: 'Get My Billable-Hour Leak Audit →',
   },
