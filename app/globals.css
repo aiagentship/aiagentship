@@ -570,3 +570,16 @@ main > section.dark-spotlight { background:#0B0D0C !important; color:#F5F5F7; }
 }
 .glass-footer { font-size: 15px; line-height: 1.5; }
 .glass-footer .section-eyebrow { font-size: 13px; }
+
+/* Handjet site-wide, with monospace reserved for code and file-system artifacts. */
+:root { --font-sans: var(--font-handjet), var(--font-inter); }
+html, body { font-family: var(--font-sans), sans-serif; }
+body { font-size: 17px; line-height: 1.55; letter-spacing: .015em; }
+button, input, select, textarea, optgroup { font-family: inherit; }
+pre, code, kbd, samp { font-family: var(--font-geist-mono), monospace; }
+
+/* Larger, reliable tap targets for interactive audit chips. */
+button.glass-chip { min-height: 40px; padding-top: .5rem; padding-bottom: .5rem; }
+@media (max-width: 639px) {
+  button.glass-chip { width: 100%; justify-content: flex-start; }
+}

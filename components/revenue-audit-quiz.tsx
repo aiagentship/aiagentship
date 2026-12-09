@@ -138,9 +138,9 @@ export function RevenueAuditQuiz({ audit, compact = false }: { audit: RevenueAud
     <fieldset key={field.id} className="rounded-xl border border-slate-200 bg-white p-4">
       <legend className="px-1 text-[13px] font-semibold text-slate-800">{field.label}</legend>
       {field.type === 'multi' ? (
-        <div className="mt-2 flex flex-wrap gap-1.5">{field.options.map((option) => <Choice key={option} active={(multis[field.id] ?? []).includes(option)} onClick={() => toggle(field, option)}>{option}</Choice>)}</div>
+        <div className="mt-2 flex flex-wrap gap-1.5">{field.options.map((option) => <Choice key={option} type="checkbox" name={field.id} active={(multis[field.id] ?? []).includes(option)} onClick={() => toggle(field, option)}>{option}</Choice>)}</div>
       ) : (
-        <div className="mt-2 flex flex-wrap gap-1.5">{field.options.map((option) => <Choice key={option} active={singles[field.id] === option} onClick={() => setSingles((current) => ({ ...current, [field.id]: option }))}>{option}</Choice>)}</div>
+        <div className="mt-2 flex flex-wrap gap-1.5">{field.options.map((option) => <Choice key={option} name={field.id} active={singles[field.id] === option} onClick={() => setSingles((current) => ({ ...current, [field.id]: option }))}>{option}</Choice>)}</div>
       )}
     </fieldset>
   ))
@@ -208,7 +208,7 @@ export function RevenueAuditQuiz({ audit, compact = false }: { audit: RevenueAud
           </div>
           <fieldset>
             <legend className="text-[13px] font-semibold">Billable Headcount <span className="text-red-600">*</span></legend>
-            <div className="mt-1.5 flex flex-wrap gap-1.5">{BILLABLE_HEADCOUNTS.map((item) => <Choice key={item} active={headcount === item} onClick={() => setHeadcount(item)}>{item}</Choice>)}</div>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">{BILLABLE_HEADCOUNTS.map((item) => <Choice key={item} name="billable_headcount" active={headcount === item} onClick={() => setHeadcount(item)}>{item}</Choice>)}</div>
           </fieldset>
           <div>
             <label htmlFor={`${audit.slug}-rate`} className="block text-[13px] font-semibold">Average Hourly Rate <span className="text-red-600">*</span></label>
@@ -242,6 +242,12 @@ export function RevenueAuditQuiz({ audit, compact = false }: { audit: RevenueAud
   )
 }
 
-function Choice({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" aria-pressed={active} onClick={onClick} className={`glass-chip cursor-pointer rounded-lg px-2.5 py-1.5 text-left text-[12px] font-semibold transition-colors ${active ? 'border-slate-900 bg-slate-50' : 'hover:border-slate-900'}`}>{children}</button>
+function Choice({ active, onClick, children, type = 'radio', name }: { active: boolean; onClick: () => void; children: React.ReactNode; type?: 'radio' | 'checkbox'; name?: string }) {
+  return (
+    <label className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold transition-colors sm:w-auto ${active ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
+      <input type={type} name={name} checked={active} onChange={onClick} className="sr-only" />
+      <span>{children}</span>
+      <span aria-hidden="true" className={`text-[11px] transition-opacity ${active ? 'opacity-100' : 'opacity-0'}`}>✓</span>
+    </label>
+  )
 }
