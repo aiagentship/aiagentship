@@ -8,6 +8,7 @@ const pillars = [
     id: 'brain',
     n: 'Pillar 01',
     title: 'Company Brain (Shared Knowledge Layer)',
+    pain: 'Agents guess because your truth is scattered across Drive, Notion, Slack, and people’s heads.',
     body: 'One governed memory layer accessed by every agent. Zero forced migration off Drive, Notion, or Slack.',
     href: '/what-we-ship/company-brain',
     cta: 'Explore Company Brain →',
@@ -26,6 +27,7 @@ const pillars = [
     id: 'factory',
     n: 'Pillar 02',
     title: 'Company Harness & Agent Factory (Execution & Minting Layer)',
+    pain: 'Work runs without permissions, approvals, or a record of what changed.',
     body: 'Long-running agent computers paired with an internal Agent Factory that spins up, evaluates, governs, and continuously retrains departmental Domain-Trained Expert Agents from HITL feedback loops.',
     href: '/what-we-ship/company-harness',
     cta: 'Explore Company Harness →',
@@ -41,6 +43,7 @@ const pillars = [
     id: 'fine-tuning',
     n: 'Capability',
     title: 'Precision RAG & Fine-Tuning (Hybrid Retrieval + Model Calibration)',
+    pain: 'Answers are stale or generic, and fine-tuning gets used where retrieval would have won.',
     body: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it.',
     href: '/what-we-ship/fine-tuning',
     cta: 'Explore Precision RAG & Fine-Tuning →',
@@ -56,6 +59,7 @@ const pillars = [
     id: 'adp',
     n: 'Pillar 03',
     title: 'Agentic Document Processing (Human-Grade Document Layer)',
+    pain: 'Your most expensive people still read the PDFs, and a wrong cell becomes a wrong decision.',
     body: 'The visual intelligence layer where agents read contracts, invoices, and 500-page data rooms like humans, so downstream workflows never break.',
     href: '/what-we-ship/document-processing',
     cta: 'Explore Document Processing →',
@@ -76,8 +80,8 @@ export function CompanyHarnessPillars() {
     <section className="py-20 px-6" aria-labelledby="pillars-h">
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
         <span className="section-eyebrow">What We Ship</span>
-        <h2 id="pillars-h" className="mt-3">The 3-Pillar Stack, Plus Precision RAG &amp; Fine-Tuning</h2>
-        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Company Brain + Company Harness &amp; Agent Factory + Agentic Document Processing, with Precision RAG included in every Company Brain and fine-tuning layered in only where it pays. Interactive architecture cards with terminal and file-tree previews.</p>
+        <h2 id="pillars-h" className="mt-3">Built for the four places your firm leaks money.</h2>
+        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Every client request, document, approval, and invoice moves through the same chain. These are the layers we install so time, scope, and cash stop disappearing between them.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Pillars and fine-tuning capability">
           {pillars.map((p) => (
             <button key={p.id} type="button" role="tab" aria-selected={active === p.id} aria-controls={`pillar-${p.id}`} onClick={() => setActive(p.id)} className={`rounded-xl border p-5 text-left shadow-sm transition-colors ${active === p.id ? 'border-slate-900 bg-white' : 'border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50'}`}>
@@ -89,7 +93,7 @@ export function CompanyHarnessPillars() {
         </div>
         <div id={`pillar-${pillar.id}`} role="tabpanel" className="mt-5 grid gap-5 rounded-xl border border-slate-200 bg-white p-5 lg:grid-cols-2">
           <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-[12px] leading-relaxed text-slate-700">{pillar.preview}</pre>
-          <div><h3 className="text-lg font-semibold">{pillar.title}</h3><p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{pillar.body}</p><Link href={pillar.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">{pillar.cta}</Link></div>
+          <div><h3 className="text-lg font-semibold">{pillar.title}</h3><p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12.5px] font-semibold leading-relaxed text-slate-600">The pain: {pillar.pain}</p><p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{pillar.body}</p><Link href={pillar.href} className="mt-4 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">{pillar.cta}</Link></div>
         </div>
       </div>
     </section>

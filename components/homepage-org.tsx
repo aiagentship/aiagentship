@@ -13,6 +13,8 @@ import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 const analysts = [
   {
     title: 'Operations & Project Management Expert',
+    pain: 'Clients ask for one small change, and nobody knows whether it was billed.',
+    accent: '#8FB8DC',
     body: 'Reads signed SOWs, kickoff transcripts, and project threads to track milestones, catch scope creep, and draft client status briefs. Measure completion rate, unbilled scope caught, handoff latency, rework, escalation rate, and cost per completed task.',
     tag: 'skills / pm-operations-expert.md',
     badge: 'FLAGSHIP LAUNCH WORKFLOW · SERVICE FIRMS',
@@ -20,18 +22,24 @@ const analysts = [
   },
   {
     title: 'HR & Talent Operations Expert',
+    pain: 'Hiring and onboarding files live in five places, and nobody owns the checklist.',
+    accent: '#B7A6E8',
     body: 'Screens candidates against structured criteria, validates pre-joining documents, runs onboarding checklists, and drafts cited performance summaries. Measure time to hire, onboarding completion, review quality, and escalation accuracy.',
     tag: 'skills / hr-talent-operations-expert.md',
     uses: 'Company Brain + Agent Factory',
   },
   {
     title: 'Accounting & Capital Allocation Expert',
+    pain: 'Hours are delivered, but the invoice cannot prove them.',
+    accent: '#C9A6E8',
     body: 'Reconciles invoices and expenses with deterministic math checks, links delivery hours to talent cost, and models runway and ROI. Score tie-out accuracy, margin detection, citation quality, and sign-off latency.',
     tag: 'skills / accounting-capital-expert.md',
     uses: 'Company Brain + Agent Factory + ADP',
   },
   {
     title: 'Executive & Corporate Intelligence Expert',
+    pain: 'The board pack takes days and still disagrees with finance.',
+    accent: '#8FD9C0',
     body: 'Synthesizes cross-department KPIs, board metrics, and market intelligence into two-page decision drafts in Slack. Evaluate clarity, correctness, completeness, calibration, citation quality, reviewer time saved, and cost per completed task.',
     tag: 'company-brain / exec-expert.md',
     uses: 'Company Brain + Agent Factory',
@@ -48,6 +56,19 @@ const harnessLayers = [
   ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'Eliminates silent hallucinations and prevents runaway API bills.'],
   ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards with clickable citations. Every human edit or rejection feeds directly back into the agent training loop.', 'Humans stay in command of every external email, SOW, or financial sign-off, and corrections make the next run sharper.'],
 ]
+
+const layerPains = [
+  'every agent starts from zero and contradicts the last answer',
+  'you overpay for the wrong model and retrieve stale context',
+  'work runs on someone’s laptop with no audit trail',
+  'every new role is a bespoke build',
+  'output style depends on who prompted it',
+  'agents get broad access or no access',
+  'wrong numbers look confident and spend is invisible',
+  'external actions happen without a human record',
+]
+
+const layerColors = ['#8FB8DC', '#9AD9A8', '#8FD9C0', '#C9A6E8', '#B7A6E8', '#F0B7A6', '#8FB8DC', '#0D4A36']
 
 export function HomepageOrg() {
   return (
@@ -125,9 +146,9 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="calibration-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Task-and-Workflow Training Loops · HITL Calibration</span>
-          <h2 id="calibration-h" className="mt-3">How We Build Domain-Trained Experts (The Calibration Loop)</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">We either train agents on your existing domain knowledge or build domain-specific knowledge architectures from scratch, tailored to the exact task and workflow. Then the loop keeps improving them.</p>
+          <span className="section-eyebrow font-tech">[ 03 // TASK + WORKFLOW TRAINING LOOPS ]</span>
+          <h2 id="calibration-h" className="mt-3">Your experts correct the agent. The agent keeps the correction.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Most AI deployments lose the correction. Ours captures every edit, exception, and rejection into SKILL.md and a golden evaluation set, so the same mistake does not come back next week. We train on your existing domain knowledge or build the knowledge architecture from scratch for the exact task.</p>
           <CalibrationLoop />
         </div>
       </section>
@@ -196,16 +217,17 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="departments-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">One Company Harness. Every Department Equipped</span>
-          <h2 id="departments-h" className="mt-3">4 Departmental Expert Agent Cards</h2>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">AI Departments, not AI Employees. Every department starts with one high-value Domain-Trained Expert Agent workflow inside the Company Harness, then scales to a company-wide knowledge workforce.</p>
+          <h2 id="departments-h" className="mt-3">Four departments. Four experts. One shared brain.</h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">AI Departments, not AI Employees. Start with the department leaking the most time or margin, then expand without rebuilding the brain, permissions, or approval model.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {analysts.map((a) => (
-              <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900">
-                <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-mono text-slate-600">{a.tag}</span>
+              <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900" style={{ borderTopColor: a.accent, borderTopWidth: 3 }}>
+                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full" style={{ background: a.accent }} /><span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-600">{a.tag}</span></span>
                 {'badge' in a && a.badge ? <span className="mt-3 block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-center text-[10px] font-semibold text-white">{a.badge}</span> : null}
                 <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Uses: {a.uses}</span>
                 <span className="mt-2 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Eval: HITL Feedback Loop &amp; Edge-Case Accuracy</span>
                 <h3 className="mt-4 text-lg font-semibold">{a.title}</h3>
+                <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] font-semibold leading-relaxed text-slate-600">The pain: {a.pain}</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{a.body}</p>
                 <div aria-hidden="true" className="mt-5 rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] text-slate-500">Slack & Telegram approval card: Approve · Edit · Reject</div>
               </article>
@@ -238,11 +260,13 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in 5-7 Days)</span>
-          <h2 id="harness-layers-h" className="mt-3">Inside the 8-Layer Company Harness Architecture</h2>
+          <h2 id="harness-layers-h" className="mt-3">Eight layers between a raw document and an approved action.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each layer removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {harnessLayers.map(([title, body, outcome]) => (
-              <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            {harnessLayers.map(([title, body, outcome], index) => (
+              <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style={{ borderTopColor: layerColors[index % layerColors.length], borderTopWidth: 3 }}>
                 <h3 className="text-base font-semibold">{title}</h3>
+                <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] font-semibold leading-relaxed text-slate-600">Without it: {layerPains[index]}.</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
                 <p className="mt-3 text-[13px] font-semibold leading-relaxed text-slate-700"><span className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Outcome</span>{outcome}</p>
               </article>
