@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { COMPANY_HARNESS_PRICING } from '@/lib/offer'
 
-const auditFor = (name: string) => name === 'Company Brain Deployment' ? '/audits/company-brain' : name === 'Company Harness & Agent Factory' ? '/audits/company-harness' : '/audits/document-workflow'
+const auditFor = (name: string) => name === 'Company Brain Deployment' ? '/audits/billable-hour-leak' : name === 'Company Harness & Agent Factory' ? '/audits/billable-hour-leak' : '/audits/billable-hour-leak'
 
 export function CompanyHarnessPricing() {
   return (

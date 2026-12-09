@@ -84,7 +84,7 @@ export function HomepageOrg() {
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
-              Stop losing billable hours in the gaps between client requests, delivery, and invoicing.
+              Stop losing <span className="font-tech text-[#0D4A36]">billable hours</span> in the gaps between client requests, delivery, and invoicing.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">

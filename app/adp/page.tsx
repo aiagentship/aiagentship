@@ -48,7 +48,7 @@ const ARCHITECTURE = [
 export default function AdpPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0">
+      <header className="page-hero page-hero--center !px-0 !pt-0">
         <span className="section-eyebrow">Agentic Document Processing</span>
         <h1 className="mt-3">Agentic Document Processing (ADP): Route Your Documents From Humans to Harness.</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground">

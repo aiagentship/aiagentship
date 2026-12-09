@@ -125,7 +125,7 @@ export default async function WhoWeServePage({ params }: Props) {
             </article>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your {v.name} Company Brain (60s) →</Link>
+            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
             <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>
           </div>
         </div>
@@ -231,8 +231,8 @@ export default async function WhoWeServePage({ params }: Props) {
             Start with one high-value workflow. We map your Company Brain, scope the document pipeline, and show you exactly what runs first. No rip-and-replace.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your Company Brain (60s) →</Link>
-            <Link href="/audits/document-workflow" className="glass-button">Audit Your Document Workflow (60s)</Link>
+            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/audits/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
           </div>
         </div>
       </section>

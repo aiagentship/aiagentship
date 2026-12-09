@@ -59,8 +59,8 @@ export default function FineTuningPage() {
         <h1 id="fine-tuning-h" className="mt-3 max-w-4xl">Precision RAG on Your Company Brain, Fine-Tuning Only Where It Pays.</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Not every workflow requires fine-tuning weights, so we deploy the right combination for each task.</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/audits/company-brain" className="glass-button glass-button--primary">Map Your Company Brain (60s) →</Link>
-          <Link href="/audits/company-harness" className="glass-button">Scope Your Harness (60s)</Link>
+          <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/audits/billable-hour-leak" className="glass-button">Scope Your Harness (60s)</Link>
         </div>
       </header>
 
@@ -121,7 +121,7 @@ export default function FineTuningPage() {
         </div>
       </section>
 
-      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Start with the knowledge, then decide on fine-tuning.</h2><p className="mt-3 text-muted-foreground">Forward Deployed Operators map what your experts know, what the documents prove, and whether the task needs retrieval alone or targeted calibration.</p><Link href="/audits/company-brain" className="glass-button glass-button--primary mt-6">Map Your Company Brain (60s) →</Link></div></section>
+      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Start with the knowledge, then decide on fine-tuning.</h2><p className="mt-3 text-muted-foreground">Forward Deployed Operators map what your experts know, what the documents prove, and whether the task needs retrieval alone or targeted calibration.</p><Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary mt-6">Get My Billable-Hour Leak Audit →</Link></div></section>
     </ContentShell>
   )
 }

@@ -21,7 +21,7 @@ const steps = [
 export default function CompanyBrainPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="company-brain-h">
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="company-brain-h">
         <span className="section-eyebrow">PILLAR 01 · SHARED MEMORY</span>
         <h1 id="company-brain-h" className="mt-3 max-w-4xl">One Company Brain. Shared Knowledge for Every Agent You Deploy.</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">The shared domain memory used by every Domain-Trained Expert Agent in your firm. Forward Deployed Operators extract unwritten tribal knowledge and structure SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled layer with zero forced migration off existing tools. Every Slack or Telegram edit feeds back into it. Precision RAG keeps answers grounded in current truth, while Domain Fine-Tuning teaches a model your terminology and edge cases when the metrics justify it.</p>

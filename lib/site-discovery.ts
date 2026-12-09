@@ -48,9 +48,10 @@ export const SITE_SECTIONS = {
   workflows: { title: 'Production workflows', path: '/workflows' },
   whoWeServe: { title: 'Who we serve', path: '/who-we-serve' },
   pricing: { title: 'Pricing', path: '/pricing' },
-  companyBrainAudit: { title: '60s Company Brain Audit', path: '/audits/company-brain' },
-  companyHarnessAudit: { title: '60s Company Harness Audit', path: '/audits/company-harness' },
-  documentWorkflowAudit: { title: '60s Document Workflow Audit', path: '/audits/document-workflow' },
+  billableHourAudit: { title: 'Billable-Hour Leak Audit', path: '/audits/billable-hour-leak' },
+  clientIntakeAudit: { title: 'Client Input & Intake Audit', path: '/audits/client-intake' },
+  scopeMarginAudit: { title: 'Scope & Margin Leak Audit', path: '/audits/scope-margin' },
+  deliveryRiskAudit: { title: 'Delivery & Deadline Risk Audit', path: '/audits/delivery-risk' },
   aiReadySiteAudit: { title: 'AI-Ready Site Audit', path: '/audits/ai-ready-site' },
   agents: { title: 'Agent access and tools', path: '/agents' },
   services: { title: 'Services', path: '/services' },
@@ -60,9 +61,10 @@ export const SITE_SECTIONS = {
 export type SectionKey = keyof typeof SITE_SECTIONS
 
 export const SITE_ACTIONS = {
-  companyBrainAudit: { label: CTAS.primary.label, url: CTAS.primary.url, section: 'companyBrainAudit', selector: '#main-content a' },
-  companyHarnessAudit: { label: 'Scope Your Company Harness (60s)', url: '/audits/company-harness', section: 'companyHarnessAudit', selector: '#main-content a' },
-  documentWorkflowAudit: { label: 'Audit Your Document Workflow (60s)', url: '/audits/document-workflow', section: 'documentWorkflowAudit', selector: '#main-content a' },
+  billableHourAudit: { label: CTAS.primary.label, url: CTAS.primary.url, section: 'billableHourAudit', selector: '#main-content a' },
+  clientIntakeAudit: { label: 'Client Input & Intake Audit', url: '/audits/client-intake', section: 'clientIntakeAudit', selector: '#main-content a' },
+  scopeMarginAudit: { label: 'Scope & Margin Leak Audit', url: '/audits/scope-margin', section: 'scopeMarginAudit', selector: '#main-content a' },
+  deliveryRiskAudit: { label: 'Delivery & Deadline Risk Audit', url: '/audits/delivery-risk', section: 'deliveryRiskAudit', selector: '#main-content a' },
   aiReadySiteAudit: { label: 'AI-Ready Site Audit', url: '/audits/ai-ready-site', section: 'aiReadySiteAudit', selector: '#main-content a' },
   pricing: { label: 'Pricing', url: '/pricing', section: 'pricing', selector: '#main-content a' },
   agentFactory: { label: 'Agent Factory', url: '/agent-factory', section: 'agentFactory', selector: '#main-content a' },
@@ -267,7 +269,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 **Exact Deliverable Boundaries ($2,500 Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in 5-7 business days.
 
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
-- Audit: ${absoluteUrl('/audits/company-brain')}
+
 
 ## 2. Company Harness & The Agent Factory (The Execution & Generation Runtime)
 
@@ -276,7 +278,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 **Copy Angle:** You do not hire individual brittle bots; you install an **Agent Factory** inside a governed Company Harness that spins up role-specific Domain-Trained Expert Agents across every department on demand.
 
 - Page: ${absoluteUrl('/what-we-ship/company-harness')}
-- Audit: ${absoluteUrl('/audits/company-harness')}
+
 
 ## 3. Agentic Document Processing / ADP (The Human-Grade Document Layer)
 
@@ -285,7 +287,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 **Copy Angle:** Most agent workflows fail because raw LLMs choke on real-world PDFs and messy tables. Our ADP layer gives agents human-level visual document comprehension with clickable PDF bounding-box citations and deterministic tie-outs.
 
 - Page: ${absoluteUrl('/what-we-ship/document-processing')}
-- Audit: ${absoluteUrl('/audits/document-workflow')}
+
 
 ## Precision RAG & Fine-Tuning (Capability across all three pillars)
 
@@ -308,7 +310,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Company Brain Deployment:** $2,500 one-time + optional $500/mo FinOps Care. 5-7 business days. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, 7-14 business days. **Agentic Document Processing:** custom volume/pipeline scope, 5-10 business days.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
-- **60s audits:** Company Brain (${absoluteUrl('/audits/company-brain')}), Company Harness & Agent Factory (${absoluteUrl('/audits/company-harness')}), Agent Factory (${absoluteUrl('/audits/agent-factory')}), Document Workflow (${absoluteUrl('/audits/document-workflow')}), AI-Ready Site (${absoluteUrl('/audits/ai-ready-site')}). Each audit resolves a dedicated Cal.com booking link.
+- **60s audits:** Billable-Hour Leak (${absoluteUrl('/audits/billable-hour-leak')}), Client Input & Intake (${absoluteUrl('/audits/client-intake')}), Scope & Margin Leak (${absoluteUrl('/audits/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/audits/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audits/ai-ready-site')}). Each bookable audit resolves a Cal.com booking link.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **Segments served:** Startups / Boutique Firms, Growth Businesses, and Enterprises, across all 24 verticals.
 - **Workflows library:** ${absoluteUrl('/workflows')}
@@ -606,7 +608,7 @@ export const PUBLIC_PAGES = [
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Company Brain $2,500 one-time plus optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately through their 60s audits. Custom deployment into your infrastructure.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Company Brain $2,500 one-time plus optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately. Custom deployment into your infrastructure.' },
   { path: '/company-harness', title: `Company Harness & Domain-Trained Expert Agents | ${BRAND.name}`, description: 'The Company Harness that gives every department a Domain-Trained Expert Agent: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
   { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },

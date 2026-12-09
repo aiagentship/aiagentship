@@ -47,7 +47,7 @@ const layers = [
 export default function CompanyHarnessPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0">
+      <header className="page-hero page-hero--center !px-0 !pt-0">
         <span className="section-eyebrow">PILLAR 02 · AGENT FACTORY HARNESS · FORWARD DEPLOYED OPERATORS</span>
         <h1 className="mt-3 max-w-4xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h1>
         <p className="mt-6 max-w-3xl text-lg text-slate-600">

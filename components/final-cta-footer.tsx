@@ -58,9 +58,9 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {FEATURED_VERTICALS.map((vertical) => (
-          <Link key={vertical.name} href={vertical.href} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:border-slate-900 hover:bg-slate-50 hover:no-underline" style={{ color: '#111111', fontFamily: 'var(--font-sans)' }}>
+          <Link key={vertical.name} href={vertical.href} className="font-tech text-[13px] tracking-wide text-slate-600 transition-colors hover:text-[#0D4A36] hover:no-underline">
             {vertical.name}
           </Link>
         ))}

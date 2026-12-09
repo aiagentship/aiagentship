@@ -28,7 +28,7 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
   return (
     <ContentShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="agent-factory-h">
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="agent-factory-h">
         <span className="section-eyebrow">AGENT FACTORY · DEPARTMENTAL DOMAIN-TRAINED EXPERT AGENTS</span>
         <h1 id="agent-factory-h" className="mt-3 max-w-4xl">One Agent Factory. Every Department Equipped.</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">Forward Deployed Operators embed with your team, extract tribal knowledge, and train task-specific Domain-Trained Expert Agents. The Agent Factory mints, benchmarks, versions, and deploys them from shared Company Brain context and SKILL.md blueprints, while every HITL edit updates the playbook and eval set. This library maps {AGENT_FACTORY_STATS.useCases} production use cases across {AGENT_FACTORY_STATS.departments} departments, each with its job, sources, tools, output, approval gate, training loop, and evaluation metric.</p>

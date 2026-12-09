@@ -6,7 +6,7 @@ import { useState } from 'react'
 const pillars = [
   {
     id: 'brain',
-    n: 'Pillar 01',
+    n: 'Shared memory',
     title: 'Company Brain (Shared Knowledge Layer)',
     pain: 'Agents guess because your truth is scattered across Drive, Notion, Slack, and people’s heads.',
     body: 'One governed memory layer accessed by every agent. Zero forced migration off Drive, Notion, or Slack.',
@@ -25,7 +25,7 @@ const pillars = [
   },
   {
     id: 'factory',
-    n: 'Pillar 02',
+    n: 'Execution runtime',
     title: 'Company Harness & Agent Factory (Execution & Minting Layer)',
     pain: 'Work runs without permissions, approvals, or a record of what changed.',
     body: 'Long-running agent computers paired with an internal Agent Factory that spins up, evaluates, governs, and continuously retrains departmental Domain-Trained Expert Agents from HITL feedback loops.',
@@ -41,7 +41,7 @@ const pillars = [
   },
   {
     id: 'fine-tuning',
-    n: 'Capability',
+    n: 'Model calibration',
     title: 'Precision RAG & Fine-Tuning (Hybrid Retrieval + Model Calibration)',
     pain: 'Answers are stale or generic, and fine-tuning gets used where retrieval would have won.',
     body: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it.',
@@ -57,7 +57,7 @@ const pillars = [
   },
   {
     id: 'adp',
-    n: 'Pillar 03',
+    n: 'Document engine',
     title: 'Agentic Document Processing (Human-Grade Document Layer)',
     pain: 'Your most expensive people still read the PDFs, and a wrong cell becomes a wrong decision.',
     body: 'The visual intelligence layer where agents read contracts, invoices, and 500-page data rooms like humans, so downstream workflows never break.',
@@ -82,12 +82,12 @@ export function CompanyHarnessPillars() {
         <span className="section-eyebrow">What We Ship</span>
         <h2 id="pillars-h" className="mt-3">Built for the four places your firm leaks money.</h2>
         <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Every client request, document, approval, and invoice moves through the same chain. These are the layers we install so time, scope, and cash stop disappearing between them.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Pillars and fine-tuning capability">
+        <div className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Pillars and fine-tuning capability">
           {pillars.map((p) => (
-            <button key={p.id} type="button" role="tab" aria-selected={active === p.id} aria-controls={`pillar-${p.id}`} onClick={() => setActive(p.id)} className={`rounded-xl border p-5 text-left shadow-sm transition-colors ${active === p.id ? 'border-slate-900 bg-white' : 'border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50'}`}>
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{p.n}</span>
-              <span className="mt-2 block text-base font-semibold text-slate-900 break-words">{p.title}</span>
-              <span className="mt-2 block text-[13px] leading-relaxed text-muted-foreground">{p.body}</span>
+            <button key={p.id} type="button" role="tab" aria-selected={active === p.id} aria-controls={`pillar-${p.id}`} onClick={() => setActive(p.id)} className={`flex h-full flex-col rounded-xl border p-5 text-left shadow-sm transition-colors ${active === p.id ? 'border-slate-900 bg-white' : 'border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50'}`}>
+              <span className="font-tech text-[11px] uppercase tracking-wide text-slate-500">{p.n}</span>
+              <span className="mt-2 block text-base font-semibold leading-snug text-slate-900 break-words">{p.title}</span>
+              <span className="mt-2 block flex-1 text-[13px] leading-relaxed text-muted-foreground">{p.body}</span>
             </button>
           ))}
         </div>

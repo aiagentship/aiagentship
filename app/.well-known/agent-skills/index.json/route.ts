@@ -6,24 +6,10 @@ export function GET() {
       $schema: 'https://agentskills.io/schema/agent-skills.json',
       skills: [
         {
-          name: 'company-brain-audit',
+          name: 'revenue-leak-audits',
           type: 'workflow',
-          description: 'Run the 60s Company Brain Audit to map knowledge sources, context bottlenecks, permissions, interface, and a 5-7 day rollout blueprint.',
-          url: 'https://www.aiagentship.com/audits/company-brain',
-          sha256: 'not-applicable-public-web-flow',
-        },
-        {
-          name: 'company-harness-agent-factory-audit',
-          type: 'workflow',
-          description: 'Run the 60s Company Harness & Agent Factory Audit to map the first analyst role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.',
-          url: 'https://www.aiagentship.com/audits/company-harness',
-          sha256: 'not-applicable-public-web-flow',
-        },
-        {
-          name: 'document-workflow-audit',
-          type: 'workflow',
-          description: 'Run the 60s Document Workflow Audit to map document volumes, types, and the Agentic Document Processing pipeline.',
-          url: 'https://www.aiagentship.com/audits/document-workflow',
+          description: 'Run the Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, or Delivery & Deadline Risk audit and get a score, top patterns, and the first agent to deploy.',
+          url: 'https://www.aiagentship.com/audits',
           sha256: 'not-applicable-public-web-flow',
         },
         {

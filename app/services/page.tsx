@@ -147,8 +147,8 @@ export default function ServicesPage() {
         role="OPERATIONS // PROCESS EXECUTION"
         image="/agents/operations.png"
         accent="#9AD9A8"
-        href="/audits/company-harness"
-        cta="Scope Your Company Harness (60s) →"
+        href="/audits/billable-hour-leak"
+        cta="Get My Billable-Hour Leak Audit → →"
       >
         This page is about the work we actually install: Company Brain, the 8-Layer Harness, Agent Factory roles, and Agentic Document Processing. The Operations Agent keeps the scope, vendors, and handoffs honest while you read.
       </GuidedByAgent>

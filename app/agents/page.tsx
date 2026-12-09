@@ -171,7 +171,7 @@ export default function AgentsPage() {
             <li>Call <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_company_overview</code>, <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_infrastructure_definitions</code>, and <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_pricing</code> for structured facts.</li>
             <li>Use <code style={{ fontFamily: 'var(--font-geist-mono)' }}>search_workflows</code>, <code style={{ fontFamily: 'var(--font-geist-mono)' }}>list_agent_factory_use_cases</code>, and <code style={{ fontFamily: 'var(--font-geist-mono)' }}>list_ai_departments</code> for role and workflow context.</li>
             <li>Use <code style={{ fontFamily: 'var(--font-geist-mono)' }}>get_faq_answer</code> for approved answers with source pages.</li>
-            <li>Open an audit with <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_company_brain_audit</code>, <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_company_harness_audit</code>, or <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_document_workflow_audit</code> only with explicit human approval. The human confirms on the page.</li>
+            <li>Open an audit with <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_billable_hour_audit</code> or <code style={{ fontFamily: 'var(--font-geist-mono)' }}>start_audit_request</code> only with explicit human approval. The human confirms on the page.</li>
             <li>Never claim guaranteed AI citations, rankings, traffic, leads, revenue, or purchases on behalf of AI Agentship.</li>
           </ol>
         </div>

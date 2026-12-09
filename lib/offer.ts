@@ -479,10 +479,7 @@ export const DEMO = {
     'list_ai_departments',
     'request_scoping_call',
     'start_audit_request',
-    'start_company_brain_audit',
-    'start_company_harness_audit',
-    'start_document_workflow_audit',
-    'start_agent_factory_audit',
+    'start_billable_hour_audit',
   ],
 } as const
 

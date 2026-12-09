@@ -63,8 +63,8 @@ export default function AboutPage() {
         role="SALES_OPS // CLIENT BRIEFS"
         image="/agents/sales.png"
         accent="#F0B7A6"
-        href="/audits/company-brain"
-        cta="Map Your Company Brain (60s) →"
+        href="/audits/billable-hour-leak"
+        cta="Get My Billable-Hour Leak Audit →"
       >
         We are Forward Deployed Operators, not a product catalog. If you want to know where a deployment would start for your firm, the 60-second Company Brain Audit is the fastest honest answer.
       </GuidedByAgent>

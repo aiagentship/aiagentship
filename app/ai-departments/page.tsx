@@ -31,14 +31,14 @@ export default function AiDepartmentsPage() {
   return (
     <ContentShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="ai-departments-h">
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="ai-departments-h">
         <span className="section-eyebrow">AI DEPARTMENTS · NOT AI EMPLOYEES</span>
         <h1 id="ai-departments-h" className="mt-3 max-w-4xl">Every Department Gets a Domain-Trained Expert Agent.</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">A department is not a chatbot. It is a role with a job, a shared knowledge base, governed tools, an evaluation rubric, an approval threshold, and a cost target. The Company Harness supplies the runtime; the Agent Factory mints the analysts; the Company Brain keeps everyone consistent.</p>
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Scope">{[`${AI_DEPARTMENTS.length} departments`, 'Company Brain', 'Agent Factory', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}</div>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/agent-factory" className="glass-button glass-button--primary">Browse Agent Factory Use Cases →</Link>
-          <Link href="/audits/company-harness" className="glass-button">Scope Your Company Harness (60s)</Link>
+          <Link href="/audits/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
         </div>
       </header>
       <section className="py-12 px-6" aria-labelledby="flow-h">

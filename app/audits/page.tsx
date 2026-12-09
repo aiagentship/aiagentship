@@ -7,39 +7,70 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Audits | ${BRAND.name}`,
-  'Four money-linked audits for service firms: Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, and Delivery & Deadline Risk. Plus the technical Company Brain, Company Harness, Agent Factory, Document Workflow, and AI-Ready Site audits.',
+  'Four money-linked audits for service firms: Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, and Delivery & Deadline Risk. Each diagnoses one expensive leak in the client to cash chain.',
   '/audits',
 )
+
+const chain = ['Client request', 'Input recovery', 'Delivery', 'Scope protection', 'Billing', 'Cash']
+
+const lifecycle: Record<string, { stage: string; question: string }> = {
+  'billable-hour-leak': { stage: 'Entire client to cash chain', question: 'Where is revenue leaking?' },
+  'client-intake': { stage: 'Client request and kickoff', question: 'Why is work not starting?' },
+  'scope-margin': { stage: 'Delivery and change management', question: 'Why is margin disappearing?' },
+  'delivery-risk': { stage: 'Delivery execution', question: 'Why are deadlines slipping?' },
+}
 
 export default function AuditsHubPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="audits-h">
+      <header className="page-hero !px-0 !pt-0 text-center" aria-labelledby="audits-h">
         <span className="section-eyebrow font-tech">AUDITS // DIAGNOSTIC BEFORE DEPLOYMENT</span>
-        <h1 id="audits-h" className="mt-3 max-w-4xl">Audits that start with money, not AI adoption.</h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-600">Each audit diagnoses one expensive leak in the client-to-cash chain: client request, input recovery, delivery, scope protection, billing, and cash. The result is a score, the patterns behind it, and the first agent to deploy.</p>
+        <h1 id="audits-h" className="mx-auto mt-3 max-w-4xl">Audits that start with money, not AI adoption.</h1>
+        <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">Each audit diagnoses one expensive leak in the client to cash chain, gives you a score and the patterns behind it, and names the first agent to deploy.</p>
       </header>
+
+      <section className="py-12 px-6" aria-labelledby="chain-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <span className="section-eyebrow font-tech">THE CLIENT TO CASH CHAIN</span>
+          <h2 id="chain-h" className="mt-2 text-xl font-semibold">Where the money disappears.</h2>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {chain.map((step, index) => (
+              <span key={step} className="flex items-center gap-2">
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-700">{step}</span>
+                {index < chain.length - 1 && <span aria-hidden="true" className="text-slate-300">→</span>}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="py-12 px-6" aria-labelledby="revenue-audits-h">
         <div className="mx-auto max-w-7xl">
-          <span className="section-eyebrow">Revenue Leak Audits</span>
+          <span className="section-eyebrow font-tech">FOUR REVENUE LEAK AUDITS</span>
           <h2 id="revenue-audits-h" className="mt-3">Start with the leak you can feel.</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {REVENUE_AUDITS.map((audit) => (
-              <Link key={audit.slug} href={`/audits/${audit.slug}`} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900">
-                <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">{audit.minutes}</p>
-                <h3 className="mt-2 text-xl font-semibold">{audit.name}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{audit.short}</p>
-                <span className="mt-4 inline-flex text-[13px] font-semibold text-slate-900">{audit.cta} →</span>
-              </Link>
-            ))}
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {REVENUE_AUDITS.map((audit) => {
+              const meta = lifecycle[audit.slug]
+              return (
+                <Link key={audit.slug} href={`/audits/${audit.slug}`} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900" style={{ borderTopColor: audit.accent, borderTopWidth: 3 }}>
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: audit.accent }} />
+                    <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">{meta?.stage ?? 'Client to cash'} · {audit.minutes}</p>
+                  </div>
+                  <h3 className="mt-2 text-xl font-semibold leading-snug">{audit.name}</h3>
+                  <p className="mt-2 flex-1 text-[14px] leading-relaxed text-muted-foreground">{audit.short}</p>
+                  <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] font-semibold text-slate-600">Question it answers: {meta?.question ?? 'Where is revenue leaking?'}</p>
+                  <span className="mt-4 inline-flex text-[13px] font-semibold text-slate-900">{audit.cta} →</span>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
 
       <section className="py-12 px-6" aria-labelledby="next-step-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">After the audit</span>
+          <span className="section-eyebrow font-tech">AFTER THE AUDIT</span>
           <h2 id="next-step-h" className="mt-3">Scope the deployment the leak points to.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with Company Brain at $2,500 plus optional $500/mo FinOps Care, then add Company Harness and Agent Factory or Agentic Document Processing as the workflow requires it.</p>
           <div className="mt-5 flex flex-wrap gap-2">
