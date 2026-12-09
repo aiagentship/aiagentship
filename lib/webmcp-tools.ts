@@ -15,6 +15,8 @@ import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl } from './site-discovery'
 import { INFRASTRUCTURE_PILLARS, PRECISION_RAG_FINE_TUNING, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure.ts'
 import { WORKFLOWS } from '@/content/workflows'
 import { AGENT_USE_CASES } from '@/content/agent-factory'
+import { REVENUE_AUDITS } from '@/content/revenue-audits'
+import { recoveryFor } from './diagnostics'
 import { AI_DEPARTMENTS } from '@/content/departments'
 
 type Input = Record<string, unknown>
@@ -80,6 +82,35 @@ const auditActionSchema = {
   additionalProperties: false,
 }
 
+const DIAGNOSTIC_TYPES = ['billable_leak', 'client_intake', 'scope_margin', 'delivery_risk'] as const
+const diagnosticOpenSchema = {
+  type: 'object',
+  properties: {
+    audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES], description: 'Which diagnostic to open.' },
+    firm_type: { type: 'string', maxLength: 80, description: 'Optional firm type to prefill.' },
+    team_size: { type: 'string', maxLength: 40, description: 'Optional team size to prefill.' },
+    bottleneck: { type: 'string', maxLength: 160, description: 'Optional bottleneck to prefill.' },
+  },
+  required: ['audit_type'],
+  additionalProperties: false,
+}
+const diagnosticSubmitSchema = {
+  type: 'object',
+  properties: {
+    audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES] },
+    firm_type: { type: 'string', maxLength: 80 },
+    team_size: { type: 'string', maxLength: 40 },
+    bottleneck: { type: 'string', maxLength: 160 },
+    current_stack: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10 },
+    first_name: { type: 'string', maxLength: 80 },
+    email: { type: 'string', maxLength: 320 },
+    company_name: { type: 'string', maxLength: 160 },
+    company_url: { type: 'string', maxLength: 300 },
+  },
+  required: ['audit_type', 'firm_type', 'team_size', 'bottleneck', 'first_name', 'email', 'company_name'],
+  additionalProperties: false,
+}
+
 const descriptor = (
   name: string,
   description: string,
@@ -134,6 +165,8 @@ export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('list_ai_departments', 'List AI Departments and what each owns inside the Company Harness.', optionalQuery, 'webmcp'),
   descriptor('request_scoping_call', 'Return the scoping-call link. Does not book a call.', empty, 'webmcp', false),
   descriptor('start_billable_hour_audit', 'Open the Billable-Hour Leak Audit. The human must confirm on the page before anything is submitted.', auditActionSchema, 'webmcp', false),
+  descriptor('open_diagnostic', 'Open a revenue-leak diagnostic with optional prefill. The human completes and submits it.', diagnosticOpenSchema, 'webmcp', false),
+  descriptor('submit_diagnostic', 'Submit a completed diagnostic and return the leak score, severity, estimate, and booking URL. Invoke only on explicit human intent.', diagnosticSubmitSchema, 'webmcp', false),
 ]
 
 export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIPTORS]
@@ -146,6 +179,23 @@ const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => ite
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
 const factoryInput = z.object({ department: z.string().trim().max(80).optional(), industry: z.string().trim().max(80).optional(), query: z.string().trim().max(160).optional() }).strict()
 const auditActionInput = z.object({ company_name: z.string().trim().max(160).optional(), website_url: z.string().trim().max(300).optional() }).strict()
+const diagnosticOpenInput = z.object({
+  audit_type: z.enum(DIAGNOSTIC_TYPES),
+  firm_type: z.string().trim().max(80).optional(),
+  team_size: z.string().trim().max(40).optional(),
+  bottleneck: z.string().trim().max(160).optional(),
+}).strict()
+const diagnosticSubmitInput = z.object({
+  audit_type: z.enum(DIAGNOSTIC_TYPES),
+  firm_type: z.string().trim().max(80),
+  team_size: z.string().trim().max(40),
+  bottleneck: z.string().trim().max(160),
+  current_stack: z.array(z.string().trim().max(80)).max(10).optional(),
+  first_name: z.string().trim().max(80),
+  email: z.string().trim().max(320),
+  company_name: z.string().trim().max(160),
+  company_url: z.string().trim().max(300).optional(),
+}).strict()
 
 const validators: Record<string, z.ZodTypeAny> = {
   get_company_overview: noInput,
@@ -162,6 +212,8 @@ const validators: Record<string, z.ZodTypeAny> = {
   list_ai_departments: queryInput,
   request_scoping_call: noInput,
   start_billable_hour_audit: auditActionInput,
+  open_diagnostic: diagnosticOpenInput,
+  submit_diagnostic: diagnosticSubmitInput,
 }
 
 const matches = (text: string, query = '') =>
@@ -248,7 +300,7 @@ export function auditAvailability() {
       { id: 'client-intake', label: 'Client Input & Intake Audit', url: absoluteUrl('/diagnostics/client-intake'), note: 'Why client work stalls before it starts.' },
       { id: 'scope-margin', label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), note: 'How much out-of-scope work is done for free.' },
       { id: 'delivery-risk', label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/diagnostics/delivery-risk'), note: 'Why deadlines slip and work gets redone.' },
-      { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audits/ai-ready-site'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
+      { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audit'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
     price: 'Free',
     note: 'These tools never submit an audit on the human behalf. They open the audit page; the human confirms before anything is submitted.',
@@ -413,6 +465,53 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       })),
     list_ai_departments: ({ query }) => result(aiDepartments(String(query ?? ''))),
     request_scoping_call: () => result(scopingCall()),
+    submit_diagnostic: async (input) => {
+      if (typeof window === 'undefined') return errorResult('This tool runs in the browser.')
+      const audit = REVENUE_AUDITS.find((item) => item.type === String(input.audit_type ?? ''))
+      if (!audit) return errorResult('Unknown diagnostic.')
+      const recovery = recoveryFor(audit, String(input.team_size ?? ''), String(input.bottleneck ?? ''))
+      try {
+        const response = await fetch('/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            audit_type: audit.type,
+            first_name: String(input.first_name ?? ''),
+            email: String(input.email ?? ''),
+            company_name: String(input.company_name ?? ''),
+            company_url: String(input.company_url ?? ''),
+            firm_type: String(input.firm_type ?? ''),
+            billable_headcount: String(input.team_size ?? ''),
+            avg_hourly_rate: 'Provided by the agent tool',
+            leak_score: recovery.leakScore,
+            severity_tier: recovery.severity,
+            estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
+            answers: {
+              bottleneck_question: audit.bottleneck.label,
+              bottleneck: String(input.bottleneck ?? ''),
+              current_stack: Array.isArray(input.current_stack) ? input.current_stack : [],
+              monthly_billable_hours_recovered: recovery.monthlyHours,
+              annual_margin_reclaimed: recovery.annualMargin,
+              recovery_stack: audit.recoveryStack,
+            },
+          }),
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok) return errorResult(data.error || 'Diagnostic submission failed.')
+        return result({
+          ok: true,
+          audit_type: audit.type,
+          leak_score: recovery.leakScore,
+          severity_tier: recovery.severity,
+          estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
+          monthly_billable_hours_recovered: recovery.monthlyHours,
+          booking_url: data.booking_url,
+          note: 'Confirmation email is sent by the site. No external client message is sent.',
+        })
+      } catch (error) {
+        return errorResult(error instanceof Error ? error.message : 'Diagnostic submission failed.')
+      }
+    },
     'search-site': ({ query }) => result(searchPublicContent(String(query ?? ''))),
     'find-site-section': ({ section }) => {
       const key = String(section ?? '')
@@ -465,8 +564,14 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     throw new Error('The requested page section is not available yet.')
   }
 
+  const diagnosticSlugs: Record<string, string> = {
+    billable_leak: 'billable-hour-leak',
+    client_intake: 'client-intake',
+    scope_margin: 'scope-margin',
+    delivery_risk: 'delivery-risk',
+  }
   const auditRoutes: Record<string, { path: string; label: string }> = {
-    start_audit_request: { path: '/audits/ai-ready-site', label: 'Start the AI-Ready Site Audit' },
+    start_audit_request: { path: '/audit', label: 'Start the AI-Ready Site Audit' },
     start_billable_hour_audit: { path: '/diagnostics/billable-hour-leak', label: 'Start the Billable-Hour Leak Audit' },
   }
 
@@ -477,6 +582,23 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
       const validator = validators[tool.name]
       const parsed = validator ? validator.parse(input ?? {}) : (input as Input) ?? {}
       if (tool.name === 'find-site-section') return navigateSection(String((parsed as Input).section ?? ''))
+      if (tool.name === 'open_diagnostic') {
+        const slug = diagnosticSlugs[String((parsed as Input).audit_type ?? '')]
+        if (!slug) return errorResult('Unknown diagnostic.')
+        const params = new URLSearchParams()
+        for (const key of ['firm_type', 'team_size', 'bottleneck']) {
+          const value = (parsed as Input)[key]
+          if (value) params.set(key, String(value))
+        }
+        const destination = `/diagnostics/${slug}${params.toString() ? `?${params.toString()}` : ''}`
+        navigate(destination)
+        return result({
+          status: 'approval_required',
+          requestedAction: 'Open the diagnostic with prefills',
+          url: absoluteUrl(destination),
+          note: 'The diagnostic is open. The human completes and submits it.',
+        })
+      }
       const audit = auditRoutes[tool.name]
       if (audit) {
         // Reveal the audit flow and require the human to press the button.

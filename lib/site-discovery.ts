@@ -52,7 +52,7 @@ export const SITE_SECTIONS = {
   clientIntakeAudit: { title: 'Client Input & Intake Audit', path: '/diagnostics/client-intake' },
   scopeMarginAudit: { title: 'Scope & Margin Leak Audit', path: '/diagnostics/scope-margin' },
   deliveryRiskAudit: { title: 'Delivery & Deadline Risk Audit', path: '/diagnostics/delivery-risk' },
-  aiReadySiteAudit: { title: 'AI-Ready Site Audit', path: '/audits/ai-ready-site' },
+  aiReadySiteAudit: { title: 'AI-Ready Site Audit', path: '/audit' },
   agents: { title: 'Agent access and tools', path: '/agents' },
   services: { title: 'Services', path: '/services' },
   about: { title: 'About', path: '/about' },
@@ -65,7 +65,7 @@ export const SITE_ACTIONS = {
   clientIntakeAudit: { label: 'Client Input & Intake Audit', url: '/diagnostics/client-intake', section: 'clientIntakeAudit', selector: '#main-content a' },
   scopeMarginAudit: { label: 'Scope & Margin Leak Audit', url: '/diagnostics/scope-margin', section: 'scopeMarginAudit', selector: '#main-content a' },
   deliveryRiskAudit: { label: 'Delivery & Deadline Risk Audit', url: '/diagnostics/delivery-risk', section: 'deliveryRiskAudit', selector: '#main-content a' },
-  aiReadySiteAudit: { label: 'AI-Ready Site Audit', url: '/audits/ai-ready-site', section: 'aiReadySiteAudit', selector: '#main-content a' },
+  aiReadySiteAudit: { label: 'AI-Ready Site Audit', url: '/audit', section: 'aiReadySiteAudit', selector: '#main-content a' },
   pricing: { label: 'Pricing', url: '/pricing', section: 'pricing', selector: '#main-content a' },
   agentFactory: { label: 'Agent Factory', url: '/agent-factory', section: 'agentFactory', selector: '#main-content a' },
   aiDepartments: { label: 'AI Departments', url: '/ai-departments', section: 'aiDepartments', selector: '#main-content a' },
@@ -310,7 +310,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Company Brain Deployment:** Phase 01 custom build + $1 per 1M tokens ($250/mo minimum). One week. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
-- **60s audits:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input & Intake (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin Leak (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audits/ai-ready-site')}). Each bookable audit resolves a Cal.com booking link.
+- **60s audits:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input & Intake (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin Leak (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable audit resolves a Cal.com booking link.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **Segments served:** Startups / Boutique Firms, Growth Businesses, and Enterprises, across all 24 verticals.
 - **Workflows library:** ${absoluteUrl('/workflows')}
@@ -322,9 +322,9 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 Service firms sell expertise, judgment, and deliverables. The commercial chain is: missing inputs -> delayed work -> untracked hours -> late or incomplete invoices -> slow cash -> owner stress.
 
 - [Billable-Hour Leak Audit](${absoluteUrl('/diagnostics/billable-hour-leak')}): where revenue leaks between work delivered and cash collected. Default audit.
-- [Client Input & Intake Audit](${absoluteUrl('/audits/client-input-intake')}): why client work stalls before it starts.
+- [Client Input Diagnostic](${absoluteUrl('/diagnostics/client-intake')}): why client work stalls before it starts.
 - [Scope & Margin Leak Audit](${absoluteUrl('/diagnostics/scope-margin-leak')}): how much out-of-scope work is done for free.
-- [Delivery & Deadline Risk Audit](${absoluteUrl('/audits/delivery-deadline-risk')}): why deadlines slip and work gets redone.
+- [Delivery & Deadline Diagnostic](${absoluteUrl('/diagnostics/delivery-risk')}): why deadlines slip and work gets redone.
 - [All audits](${absoluteUrl('/diagnostics')}): revenue leak audits plus the technical Company Brain, Harness, Agent Factory, Document Workflow, and AI-Ready Site audits.
 
 ## Flagship entry use case
@@ -335,7 +335,7 @@ While our Company Brain and 8-Layer Harness power 25 departments across 24 verti
 
 - Workflows hub: ${absoluteUrl('/workflows')}
 - Production workflow blueprints and long-form guides.
-- Default audit: ${absoluteUrl('/audits/company-brain')}
+- Default diagnostic: ${absoluteUrl('/diagnostics/billable-hour-leak')}
 `
 
 export const servicesMarkdown = () => `# Services
@@ -373,7 +373,7 @@ ${agentDefinitionsMarkdown()}
 - **Company Harness & Agent Factory:** Custom Scope, scoped via the 60s Harness Audit. One to two weeks.
 - **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. One to two weeks.
 - **Ownership:** Clients own 100% of code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API/compute billing. Zero token markup.
-- **Primary action:** Map Your Company Brain (60s Audit) -> ${absoluteUrl('/audits/company-brain')}
+- **Primary action:** Get My Billable-Hour Recovery Plan -> ${absoluteUrl('/diagnostics/billable-hour-leak')}
 
 ## Built for Every Stage
 
@@ -419,11 +419,11 @@ ${CONTACT_MD_BODY}
 
 ## Start here
 
-- 60s Company Brain Audit: ${absoluteUrl('/audits/company-brain')}
-- 60s Company Harness & Agent Factory Audit: ${absoluteUrl('/audits/company-harness')}
-- 60s Agent Factory Audit: ${absoluteUrl('/audits/agent-factory')}
-- 60s Document Workflow Audit: ${absoluteUrl('/audits/document-workflow')}
-- AI-Ready Site Audit: ${absoluteUrl('/audits/ai-ready-site')}
+- Billable-Hour Leak Diagnostic: ${absoluteUrl('/diagnostics/billable-hour-leak')}
+- Client Input Diagnostic: ${absoluteUrl('/diagnostics/client-intake')}
+- Scope & Margin Diagnostic: ${absoluteUrl('/diagnostics/scope-margin')}
+- Delivery & Deadline Diagnostic: ${absoluteUrl('/diagnostics/delivery-risk')}
+- AI-Ready Site Audit: ${absoluteUrl('/audit')}
 - Scoping call: https://cal.com/rajivbhusalapp/scopingcall
 - Email: chat@aiagentship.com
 
@@ -556,10 +556,11 @@ ${DEMO.webmcpTools.map((tool) => `- ${tool}`).join('\n')}
 
 ## Audits (agent-navigable, human-confirmed)
 
-- 60s Company Brain Audit (default): ${absoluteUrl('/audits/company-brain')}
-- 60s Company Harness & Agent Factory Audit: ${absoluteUrl('/audits/company-harness')}
-- 60s Document Workflow Audit: ${absoluteUrl('/audits/document-workflow')}
-- AI-Ready Site Audit: ${absoluteUrl('/audits/ai-ready-site')}
+- Billable-Hour Leak Diagnostic (default): ${absoluteUrl('/diagnostics/billable-hour-leak')}
+- Client Input Diagnostic: ${absoluteUrl('/diagnostics/client-intake')}
+- Scope & Margin Diagnostic: ${absoluteUrl('/diagnostics/scope-margin')}
+- Delivery & Deadline Diagnostic: ${absoluteUrl('/diagnostics/delivery-risk')}
+- AI-Ready Site Audit: ${absoluteUrl('/audit')}
 
 ## Content agents can read
 
@@ -615,12 +616,7 @@ export const PUBLIC_PAGES = [
   { path: '/what-we-ship/fine-tuning', title: `Precision RAG & Fine-Tuning | ${BRAND.name}`, description: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Most clients start with RAG and layer in fine-tuning only where metrics prove it.' },
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/diagnostics', title: `Audits | ${BRAND.name}`, description: 'Money-linked audits for service firms: Billable-Hour Leak, Client Input & Intake, Scope & Margin Leak, and Delivery & Deadline Risk, plus the technical infrastructure audits.' },
-  ...REVENUE_AUDITS.map((audit) => ({ path: `/audits/${audit.slug}`, title: `${audit.name} | ${BRAND.name}`, description: audit.subheadline })),
-  { path: '/audits/company-brain', title: `60s Company Brain Audit | ${BRAND.name}`, description: 'Map knowledge sources, context bottlenecks, permissions, and interface, then generate a Company Brain Readiness Score and one week rollout blueprint.' },
-  { path: '/audits/company-harness', title: `60s Company Harness & Agent Factory Audit | ${BRAND.name}`, description: 'Map your first Domain-Trained Expert Agent role, MCP connectors, Skills Packs, sandboxed compute, and deployment investment.' },
-  { path: '/audits/agent-factory', title: `60s Agent Factory Audit | ${BRAND.name}`, description: 'Mint Domain-Trained Expert Agents across every department in one week. Map SKILL.md playbooks, Precision RAG vs Fine-Tuning, and Slack & Telegram HITL calibration.' },
-  { path: '/audits/document-workflow', title: `60s Document Workflow Audit | ${BRAND.name}`, description: 'Map document volumes, types, and the Agentic Document Processing pipeline with a shared quote formula.' },
-  { path: '/audits/ai-ready-site', title: `AI-Ready Site Audit | ${BRAND.name}`, description: 'Score how clearly your website serves buyers, AI assistants, and agents across discovery, data quality, and actionability.' },
+  ...REVENUE_AUDITS.map((audit) => ({ path: `/diagnostics/${audit.slug}`, title: `${audit.name} | ${BRAND.name}`, description: audit.subheadline })),
   { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },

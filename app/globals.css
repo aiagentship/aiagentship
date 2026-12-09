@@ -615,3 +615,29 @@ main .text-\[14px\] { font-size: 16px; }
 main .text-\[14\.5px\] { font-size: 16.5px; }
 main .text-\[15px\] { font-size: 17px; }
 main .text-\[15\.5px\] { font-size: 17.5px; }
+
+/* Final readability pass: +2 to +3 points on the editorial scale. */
+body { font-size: 20px; }
+.hero-lede { font-size: 1.3rem; }
+.section-eyebrow { font-size: 15px; }
+.glass-footer { font-size: 16px; }
+main .text-sm { font-size: 16px; }
+main .text-base { font-size: 20px; }
+main .text-lg { font-size: 22px; }
+main .text-xl { font-size: 24px; }
+main .text-2xl { font-size: 28px; }
+main .text-3xl { font-size: 34px; }
+main .text-4xl { font-size: 40px; }
+main .text-5xl { font-size: 52px; }
+main .text-\[10px\] { font-size: 13px; }
+main .text-\[10\.5px\] { font-size: 13.5px; }
+main .text-\[11px\] { font-size: 14px; }
+main .text-\[11\.5px\] { font-size: 14.5px; }
+main .text-\[12px\] { font-size: 15px; }
+main .text-\[12\.5px\] { font-size: 15.5px; }
+main .text-\[13px\] { font-size: 16px; }
+main .text-\[13\.5px\] { font-size: 16.5px; }
+main .text-\[14px\] { font-size: 17px; }
+main .text-\[14\.5px\] { font-size: 17.5px; }
+main .text-\[15px\] { font-size: 18px; }
+main .text-\[15\.5px\] { font-size: 18.5px; }

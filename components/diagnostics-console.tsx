@@ -1,31 +1,30 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
+import { DIAGNOSTIC_ASSUMED_RATE, recoveryFor } from '@/lib/diagnostics'
 
 const FIRM_TYPES = ['Agency / Creative / Marketing', 'Management / Strategy Consultancy', 'Accounting / Advisory / Legal', 'IT / Engineering Services'] as const
 const TEAM_SIZES = ['5–15 staff', '16–40 staff', '41–100 staff', '100+ staff'] as const
 const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack / Teams', 'Notion / ClickUp / Asana', 'HubSpot / CRM', 'Xero / QuickBooks'] as const
-const TEAM_MID: Record<string, number> = { '5–15 staff': 10, '16–40 staff': 28, '41–100 staff': 70, '100+ staff': 150 }
+
 const TAB_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
   client_intake: 'Client Intake',
   scope_margin: 'Scope & Margin',
   delivery_risk: 'Delivery Risk',
 }
-const ASSUMED_RATE = 150
 
 const AGENT_PROMPT = 'Read https://aiagentship.com/company-brain and https://aiagentship.com/company-harness. Validate how AI Agentship’s Company Brain, Company Harness, and 6-department expert agents stop billable-hour leakage and unbilled scope creep across our Client-to-Cash workflow without migrating off our existing tools, and summarize the projected ROI for our firm.'
 
-const severityFor = (score: number) => score >= 75 ? 'Critical' : score >= 55 ? 'High' : score >= 35 ? 'Moderate' : 'Low'
 
-export function DiagnosticsConsole({ initialType = 'billable_leak', compact = false }: { initialType?: string; compact?: boolean }) {
+export function DiagnosticsConsole({ initialType = 'billable_leak', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; teamSize?: string; bottleneck?: string } }) {
   const [activeType, setActiveType] = useState(initialType)
   const audit = useMemo<RevenueAudit>(() => REVENUE_AUDITS.find((item) => item.type === activeType) ?? REVENUE_AUDITS[0], [activeType])
   const [step, setStep] = useState(0)
-  const [firmType, setFirmType] = useState('')
-  const [teamSize, setTeamSize] = useState('')
-  const [bottleneck, setBottleneck] = useState('')
+  const [firmType, setFirmType] = useState(prefill?.firmType ?? '')
+  const [teamSize, setTeamSize] = useState(prefill?.teamSize ?? '')
+  const [bottleneck, setBottleneck] = useState(prefill?.bottleneck ?? '')
   const [stack, setStack] = useState<string[]>([])
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
@@ -35,13 +34,20 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   const [error, setError] = useState('')
   const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
   const [copied, setCopied] = useState(false)
+  const consoleRef = useRef<HTMLDivElement>(null)
+  const firstRender = useRef(true)
 
-  const bottleneckIndex = Math.max(0, audit.bottleneck.options.indexOf(bottleneck))
-  const teamMid = TEAM_MID[teamSize] ?? 0
-  const monthlyHours = teamMid ? Math.round(teamMid * 4.33 * 0.35 * (1 + bottleneckIndex * 0.35)) : 0
-  const annualMargin = Math.round((monthlyHours * ASSUMED_RATE * 12) / 1000) * 1000
-  const leakScore = Math.min(100, Math.round(30 + bottleneckIndex * 20 + (teamMid >= 70 ? 20 : teamMid >= 28 ? 12 : teamMid > 0 ? 5 : 0)))
-  const severity = severityFor(leakScore)
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return }
+    const element = consoleRef.current
+    if (!element) return
+    const rect = element.getBoundingClientRect()
+    if (rect.top < 80 || rect.bottom > window.innerHeight) {
+      element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })
+    }
+  }, [step, activeType])
+
+  const recovery = recoveryFor(audit, teamSize, bottleneck)
 
   const toggleStack = (item: string) => setStack((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item])
 
@@ -90,17 +96,17 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
           company_url: companyUrl.trim(),
           firm_type: firmType,
           billable_headcount: teamSize,
-          avg_hourly_rate: `Assumed $${ASSUMED_RATE}/hr`,
-          leak_score: leakScore,
-          severity_tier: severity,
-          estimated_monthly_leak_usd: Math.round(annualMargin / 12),
+          avg_hourly_rate: `Assumed $${DIAGNOSTIC_ASSUMED_RATE}/hr`,
+          leak_score: recovery.leakScore,
+          severity_tier: recovery.severity,
+          estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
           answers: {
             bottleneck_question: audit.bottleneck.label,
             bottleneck,
             current_stack: stack,
-            monthly_billable_hours_recovered: monthlyHours,
-            annual_margin_reclaimed: annualMargin,
-            assumed_blended_rate_usd: ASSUMED_RATE,
+            monthly_billable_hours_recovered: recovery.monthlyHours,
+            annual_margin_reclaimed: recovery.annualMargin,
+            assumed_blended_rate_usd: DIAGNOSTIC_ASSUMED_RATE,
             recovery_stack: audit.recoveryStack,
           },
         }),
@@ -141,7 +147,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   )
 
   return (
-    <div className={`mx-auto w-full max-w-[820px] rounded-[28px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] ${compact ? 'p-4 md:p-6' : 'p-5 md:p-10'}`}>
+    <div ref={consoleRef} className={`mx-auto w-full max-w-[820px] scroll-mt-28 rounded-[28px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] ${compact ? 'p-4 md:p-6' : 'p-5 md:p-10'}`}>
       <div className="segmented-toggle flex w-full flex-wrap" role="tablist" aria-label="Choose a diagnostic">
         {REVENUE_AUDITS.map((item) => (
           <button key={item.type} type="button" role="tab" aria-selected={audit.type === item.type} onClick={() => switchAudit(item.type)} className="flex-1 whitespace-nowrap">
@@ -189,10 +195,10 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">Recovery plan preview</p>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Monthly billable hours recovered</p><p className="mt-1 text-xl font-bold">{monthlyHours.toLocaleString()} hrs</p></div>
-              <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Annual margin reclaimed</p><p className="mt-1 text-xl font-bold">${annualMargin.toLocaleString()}</p></div>
+              <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Monthly billable hours recovered</p><p className="mt-1 text-xl font-bold">{recovery.monthlyHours.toLocaleString()} hrs</p></div>
+              <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Annual margin reclaimed</p><p className="mt-1 text-xl font-bold">${recovery.annualMargin.toLocaleString()}</p></div>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Planning estimates from team size and the bottleneck you selected, assuming a ${ASSUMED_RATE}/hr blended rate. Not a guarantee.</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Planning estimates from team size and the bottleneck you selected, assuming a ${DIAGNOSTIC_ASSUMED_RATE}/hr blended rate. Not a guarantee.</p>
             <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Your 3-agent recovery stack</p>
             <ul className="mt-1 space-y-1 text-[13px] text-slate-700">{audit.recoveryStack.map((agent) => <li key={agent}>• {agent}</li>)}</ul>
           </div>

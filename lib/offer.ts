@@ -464,6 +464,8 @@ export const DEMO = {
     'request_scoping_call',
     'start_audit_request',
     'start_billable_hour_audit',
+    'open_diagnostic',
+    'submit_diagnostic',
   ],
 } as const
 

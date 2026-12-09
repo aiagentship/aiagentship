@@ -3,7 +3,7 @@ import { ContentShell } from '@/components/content-shell'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
 
-export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
+export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; prefill?: { firmType?: string; teamSize?: string; bottleneck?: string } }) {
   return (
     <ContentShell>
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="revenue-audit-h">
@@ -18,7 +18,7 @@ export function RevenueAuditPage({ audit }: { audit: RevenueAudit }) {
       </header>
       <section className="py-12 px-6">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_320px]">
-          <div className="min-w-0"><DiagnosticsConsole initialType={audit.type} /></div>
+          <div className="min-w-0"><DiagnosticsConsole initialType={audit.type} prefill={prefill} /></div>
           <aside className="space-y-4">
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="text-base font-semibold">Who this is for</h2>
