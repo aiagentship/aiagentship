@@ -157,6 +157,20 @@ export const NICHE_COPY: Record<string, NicheCopy> = {
     solution: 'We deploy a Private VPC Company Harness inside your eTMF and trial stack, with a Company Brain holding protocol requirements, IRB rules, FDA 1572 requirements, site evidence, and monitoring checklists, Role-Specific Skills Packs, a Governed MCP Tool Mesh, a Sandboxed Agent Computer, and Human-in-the-Loop Approval Gates. Agents audit, track, and flag; qualified reviewers approve.',
     outcome: 'Produce audit-ready eTMF submissions with clearer compliance proof.',
   },
+  'it-services-msps': {
+    title: 'IT Services & Managed Service Providers (MSPs)',
+    harnessName: 'The Ticket, SLA & Billing Harness',
+    problem: 'Requests arrive by phone, email, chat, portal, and text. Some become tickets, many do not. SLA clocks are discovered after a breach, change requests go unbilled, and recurring billing is reconciled by hand.',
+    solution: 'We deploy a Company Harness across your PSA, RMM, inbox, and contracts, with a Company Brain holding client agreements, SLA terms, device context, and approved runbooks, Role-Specific Skills Packs, a Governed MCP Tool Mesh, and Slack or Telegram approval gates. Agents capture, triage, gather missing context, track SLA risk, log changes, and prepare billing evidence; technicians and service managers approve.',
+    outcome: 'Recover unbilled work, protect SLA margin, and send complete invoices sooner.',
+  },
+  'bpo-back-office-operations': {
+    title: 'BPOs & Back Office Operations Firms',
+    harnessName: 'The Volume, Quality & Margin Harness',
+    problem: 'High volumes of client tickets, documents, and data entry requests run against client specific SOPs. Exceptions hide, quality samples are thin, contract volume is hard to prove, and margin erodes quietly.',
+    solution: 'We deploy a Company Harness across your delivery queue, client portals, and document systems, with a permissioned Company Brain per client, SOP versioned Skills Packs, Governed MCP tools, and Slack or Telegram approval gates. Agents process, check quality, log exceptions, and prepare billing support; your team handles exceptions and client relationships.',
+    outcome: 'Protect margin per client with governed throughput, quality evidence, and billing support.',
+  },
 }
 
 const STARTING_PILLAR: Record<string, 'Company Brain' | 'Agentic Document Processing' | 'Agent Factory Harness'> = {
@@ -184,6 +198,8 @@ const STARTING_PILLAR: Record<string, 'Company Brain' | 'Agentic Document Proces
   'natural-resources-mining': 'Company Brain',
   'wealth-management-family-offices': 'Company Brain',
   'architecture-engineering-infrastructure': 'Company Brain',
+  'it-services-msps': 'Agent Factory Harness',
+  'bpo-back-office-operations': 'Agent Factory Harness',
 }
 
 const DOMAIN_EXPERT_AGENT_LAYER =

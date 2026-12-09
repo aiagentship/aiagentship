@@ -26,7 +26,7 @@ export const BATCH_7: Article[] = [
       'Four layers matter: cognitive, coordination, control, and governance.',
       'Model capability is rarely the failure point; missing structure is.',
       'Start with one workflow inside a written model, then extend it.',
-      'See your current gaps with the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'See your current gaps with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -63,7 +63,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free [AI-Native Org Audit](/ai-native-org-audit) to see which layer you are missing today. The [Foundation Build](/services) ships the first version of the model in practice: one agent with a charter, approval gates, brain collections it reads, and a roadmap for the next four.',
+          'Run the free [Billable-Hour Leak Audit](/audits/billable-hour-leak) to see which layer you are missing today. The [Foundation Build](/services) ships the first version of the model in practice: one agent with a charter, approval gates, brain collections it reads, and a roadmap for the next four.',
         ],
       },
     ],
@@ -107,7 +107,7 @@ export const BATCH_7: Article[] = [
       'Use in-the-loop for anything client-facing, financial, or irreversible.',
       'Use on-the-loop for high-volume routine work with clear thresholds.',
       'Every escalation needs a named owner or supervision quietly stops happening.',
-      'Map your approval design with the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'Map your approval design with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -187,7 +187,7 @@ export const BATCH_7: Article[] = [
       'If the knowledge lives only in one person head, fix that before automating.',
       'Proposals, reporting, onboarding, and triage are the usual first picks for service firms.',
       'One workflow to production beats five workflows in demo.',
-      'Get your ranked list from the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'Get your ranked list from the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -228,7 +228,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'The [AI-Native Org Audit](/ai-native-org-audit) scores your candidate workflows on these factors and ranks them, with the knowledge gaps named per candidate. The [Foundation Build](/services) then ships the winner as your first production agent with approval gates attached.',
+          'The [Billable-Hour Leak Audit](/audits/billable-hour-leak) scores your candidate workflows on these factors and ranks them, with the knowledge gaps named per candidate. The [Foundation Build](/services) then ships the winner as your first production agent with approval gates attached.',
         ],
       },
     ],
@@ -272,7 +272,7 @@ export const BATCH_7: Article[] = [
       'Update on events (project close, pricing change) and on a short calendar, whichever comes first.',
       'The maintenance cost is minutes per week, not a documentation project.',
       'Retire old material; an outdated page is worse than a missing one.',
-      'See which collections your audit found missing with the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'See which collections your audit found missing with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -308,7 +308,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'The [AI-Native Org Audit](/ai-native-org-audit) maps which collections you have and which are missing, so maintenance starts from a known baseline. The [Foundation Build](/services) ships the brain with owners and a maintenance SOP your team runs at handoff.',
+          'The [Billable-Hour Leak Audit](/audits/billable-hour-leak) maps which collections you have and which are missing, so maintenance starts from a known baseline. The [Foundation Build](/services) ships the brain with owners and a maintenance SOP your team runs at handoff.',
         ],
       },
     ],
@@ -352,7 +352,7 @@ export const BATCH_7: Article[] = [
       'It reads from the company brain instead of embedding facts in the prompt.',
       'Tool connectors are named and bounded per skill, not granted broadly.',
       'The review gate is part of the file, not an afterthought.',
-      'Get your first skill written with the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'Get your first skill written with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -389,7 +389,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'The [AI-Native Org Audit](/ai-native-org-audit) designs your starter team and names the first workflow. The [Foundation Build](/services) ships it as a production skill file with connectors and a review gate wired into your stack.',
+          'The [Billable-Hour Leak Audit](/audits/billable-hour-leak) designs your starter team and names the first workflow. The [Foundation Build](/services) ships it as a production skill file with connectors and a review gate wired into your stack.',
         ],
       },
     ],

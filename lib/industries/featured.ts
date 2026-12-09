@@ -29,12 +29,12 @@ export const FEATURED_VERTICALS: FeaturedVertical[] = [
   {
     name: 'IT Services & Managed Service Providers (MSPs)',
     description: 'Recover unbilled out of scope tickets, track SLA handoffs between support and project delivery, and reconcile recurring billing.',
-    href: '/workflows',
+    href: '/who-we-serve/it-services-msps',
   },
   {
     name: 'BPOs & Back Office Operations Firms',
     description: 'Turn high volume, repetitive client ticket, compliance, and document workflows into governed, high margin AI operated delivery.',
-    href: '/workflows',
+    href: '/who-we-serve/bpo-back-office-operations',
   },
   {
     name: 'Civil, Structural & Engineering Practices',

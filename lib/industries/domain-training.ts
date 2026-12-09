@@ -155,6 +155,18 @@ export const DOMAIN_TRAINING: Record<string, DomainTraining> = {
     flagship: 'Proposal and invoice compliance: map requirements, reconcile costs to evidence, track deliverables, and draft the submission packet.',
     hitl: 'Authorized officials approve submissions and invoices; edits update the requirement matrix.',
   },
+  'it-services-msps': {
+    tribal: 'Requests hide outside the PSA, SLA clocks are read after a breach, and small change requests never become invoice lines.',
+    corpus: 'Client contracts, SLA terms, device context, approved runbooks, escalation policy, and recurring billing rules.',
+    flagship: 'Ticket to billing: capture every request, triage and assign it, gather missing context, track SLA risk, log approved changes, and prepare the invoice evidence.',
+    hitl: 'Technicians and service managers approve closures and changes in Slack or Telegram; edits update triage and billing rules.',
+  },
+  'bpo-back-office-operations': {
+    tribal: 'Client SOPs differ, exceptions hide inside volume, and proving what was delivered is harder than doing the work.',
+    corpus: 'Per client SOPs, quality checklists, contract volume terms, exception taxonomies, and data handling rules.',
+    flagship: 'Governed delivery queue: classify each request, process against the client SOP, sample quality, log exceptions, and assemble billing support.',
+    hitl: 'Team leads approve exceptions and client-facing output; corrections update the SOP version and quality rubric.',
+  },
 }
 
 export function domainTrainingFor(slug: string): DomainTraining | undefined {

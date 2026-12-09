@@ -1151,7 +1151,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free AI-Native Org Audit at aiagentship.com/ai-native-org-audit, or the free Agent-Ready Website Audit at aiagentship.com/audit. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope the AI-Native Org Build, or use the contact page.',
+      'Start with the free Billable-Hour Leak Audit at aiagentship.com/audits/billable-hour-leak. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope a deployment, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },

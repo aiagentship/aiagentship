@@ -989,6 +989,68 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "$2,500 + $500/mo", body: "Start with compliance Company Brain, then add ADP for proposal/evidence review or a full Company Harness." },
     faqs: [{ q: "Can it guarantee award or compliance?", a: "No. It prepares cited work; responsible officials retain review and submission." }, { q: "Can it handle grants and contracts?", a: "Yes, scoped workflows can cover solicitation response, invoicing, progress reports, and evidence tracking." }],
   },
+  {
+    slug: "it-services-msps",
+    name: "IT Services & Managed Service Providers (MSPs)",
+    harnessName: "The Ticket, SLA & Billing Harness",
+    category: "standard",
+    heroSub: "Stop losing unbilled tickets and project overruns between support and delivery. Turn every client request into a tracked ticket, a clear owner, an SLA clock, and a billing line.",
+    revenueEngine: "Recurring managed service fees, project work, licenses, hardware, and time and materials revenue depend on fast triage, SLA compliance, clean handoffs, and complete billing.",
+    keyActivities: [
+      "Triaging requests arriving by phone, email, chat, portal, and text into a single ticket queue with priority and owner.",
+      "Tracking SLA response and resolution clocks per client contract while gathering access, device details, and missing context.",
+      "Reconciling recurring fees, licenses, project hours, and change requests into accurate invoices.",
+    ],
+    workflow: {
+      input: "Client tickets, alerts, emails, chat, device details, project handoffs, recurring contracts",
+      extraction: "Ticket, device, owner, SLA, priority, change-request, and billing-line extraction",
+      validation: "SLA clock, duplicate ticket, missing context, and unbilled change checks",
+      output: "Triaged ticket queue, SLA risk list, and billing-ready change log",
+    },
+    discrepancies: [
+      "Every client request must become a ticket before work starts.",
+      "SLA response and resolution clocks must be tracked per contract.",
+      "Change requests must have an approval record and an invoice line.",
+      "Recurring fees, licenses, and project hours must reconcile to the contract.",
+    ],
+    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "From $2,500 + $500/mo", body: "Start with an MSP Company Brain, then add the Harness for ticket triage and billing readiness or ADP for contract and invoice parsing." },
+    faqs: [
+      { q: "Does it replace our PSA or RMM?", a: "No. It works with your existing stack and adds a governed agent layer for triage, context, SLA risk, and billing evidence." },
+      { q: "Can it see every client request?", a: "Only the channels you connect. Unconnected channels stay invisible, which is exactly the gap the intake workflow closes." },
+      { q: "Who approves changes?", a: "Technicians and service managers approve in Slack or Telegram before anything is sent or billed." },
+    ],
+  },
+  {
+    slug: "bpo-back-office-operations",
+    name: "BPOs & Back Office Operations Firms",
+    harnessName: "The Volume, Quality & Margin Harness",
+    category: "standard",
+    heroSub: "Protect margin on high volume back office delivery. Turn repetitive client tickets, compliance checks, and document workflows into governed AI operated work with quality evidence and human approval.",
+    revenueEngine: "Per-seat, per-transaction, and outcome-based back office contracts depend on throughput, quality, SLA compliance, and margin per client.",
+    keyActivities: [
+      "Processing high volumes of client tickets, documents, and data-entry requests against client-specific SOPs.",
+      "Maintaining compliance evidence, quality samples, exception logs, and client reporting.",
+      "Preparing billing support and reconciling delivered volume against contract terms.",
+    ],
+    workflow: {
+      input: "Client tickets, documents, SOPs, compliance checklists, quality samples, contracts",
+      extraction: "Request, field, document, SLA, and quality-check extraction with source regions",
+      validation: "SOP conformance, duplicate work, exception, and contract-volume checks",
+      output: "Governed work queue, exception log, quality evidence, and billing support",
+    },
+    discrepancies: [
+      "Client SOP versions must match the work being processed.",
+      "Delivered volume must reconcile to the contract billing basis.",
+      "Quality samples must reflect every exception pattern.",
+      "Personal or regulated data must follow the client's handling rules.",
+    ],
+    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "From $2,500 + $500/mo", body: "Start with a client-governed Company Brain, then add ADP for document-heavy work or the Harness for routed delivery and billing evidence." },
+    faqs: [
+      { q: "Is this replacing our team?", a: "It is an operating layer. Agents handle repetitive processing; your team handles exceptions, client relationships, and approvals." },
+      { q: "How is client data separated?", a: "Permissioned Company Brain spaces and scoped MCP tools keep client boundaries, with audit logs of what each agent accessed." },
+      { q: "Can it handle multiple clients and SOPs?", a: "Yes, scoped by client, with SOP versioning and approval gates before client-facing output." },
+    ],
+  },
 ]
 
 export function getIndustry(slug: string): IndustryVertical | undefined {

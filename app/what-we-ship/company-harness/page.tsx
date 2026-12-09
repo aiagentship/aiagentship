@@ -4,6 +4,7 @@ import { ContentShell } from '@/components/content-shell'
 import { SlackApprovalCard } from '@/components/slack-approval-card'
 import { AgentFactorySimulator } from '@/components/agent-factory-simulator'
 import { CalibrationLoop } from '@/components/calibration-loop'
+import { ProblemOutcome } from '@/components/problem-outcome'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
@@ -29,6 +30,25 @@ export default function CompanyHarnessProductPage() {
     <ContentShell>
       <header className="page-hero !px-0 !pt-0" aria-labelledby="harness-product-h"><span className="section-eyebrow">PILLAR 02 · CORE RUNTIME</span><h1 id="harness-product-h" className="mt-3 max-w-4xl">The Company Harness & Agent Factory: Turn Shared Knowledge into Autonomous AI Departments.</h1><p className="mt-5 max-w-3xl text-lg text-slate-600">Sandboxed compute, Model Router, MCP connectors, Slack & Telegram approval gates, and an Agent Factory inside a governed Company Harness. You do not buy brittle single-purpose bots; you install an Agent Factory that mints, evaluates, governs, and deploys role-specific Domain-Trained Expert Agents across every department on demand. Agentic Document Processing remains a separate pillar.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/audits/company-harness" className="glass-button glass-button--primary">Run the 60s Company Harness Audit →</Link><Link href="/agent-factory" className="glass-button">Browse 100 Agent Factory Use Cases →</Link><Link href="/ai-departments" className="glass-button">Explore AI Departments →</Link></div></header>
       <section className="py-16 px-6" aria-labelledby="factory-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">The Agent Factory Concept</span><h2 id="factory-h" className="mt-3">Instead of buying single-purpose point tools, install an Agent Factory inside private sandboxed compute.</h2><p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">New Domain-Trained Expert Agents are minted from SKILL.md specs, tested against deterministic rubrics, governed by shared Company Brain context and MCP permissions, and deployed to Slack or Telegram in hours. Evaluation, versioning, escalation, and cost tracking are part of the runtime.</p></div></section>
+      <ProblemOutcome
+        problemTitle="You bought tools, but nobody owns the workflow between them."
+        problemBody="Agents run without a runtime, approvals happen in email, and nothing captures what the human changed. Each new department role is rebuilt from scratch."
+        problems={[
+          'Bots without sandboxed compute, scoped tools, or audit logs.',
+          'Approvals scattered across email, chat, and someone’s memory.',
+          'No evaluation or cost control, so nobody knows what a task really costs.',
+          'Every new role restarts the same prompt and permission work.',
+        ]}
+        outcomeTitle="An Agent Factory that mints, evaluates, and retrains experts."
+        outcomeBody="The 8-Layer Harness supplies Model Router, Precision RAG, fine-tuning only where justified, sandboxed compute, governed MCP tools, deterministic checks, FinOps guardrails, and Slack or Telegram approval gates."
+        outcomes={[
+          'New department experts ship in hours, not hiring cycles.',
+          'Every approval, edit, or rejection becomes training data.',
+          'Cost per completed task is visible and owned.',
+          'Humans stay in command of every external action.',
+        ]}
+      />
+
       <section className="py-16 px-6" aria-labelledby="training-loop-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">Task-Based Training &amp; HITL Feedback Loop</span><h2 id="training-loop-h" className="mt-3">How edits in Slack or Telegram update SKILL.md playbooks and golden eval sets.</h2><CalibrationLoop /></div></section>
       <section className="py-16 px-6" aria-labelledby="simulator-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">Interactive Agent Factory Minting Simulator</span><h2 id="simulator-h" className="mt-3">Company Brain + SKILL.md + Model Router → minted analyst → approval card.</h2><AgentFactorySimulator /></div></section>
       <section className="py-16 px-6" aria-labelledby="architecture-h"><div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10"><span className="section-eyebrow">8-Layer Architecture Deep Dive</span><h2 id="architecture-h" className="mt-3">Outcome-driven 4x2 grid. No ADP inside the Harness stack.</h2><div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{layers.map(([title, body, outcome]) => <details key={title} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><summary className="cursor-pointer font-semibold text-slate-900">{title}</summary><p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p><p className="mt-3 text-[13px] font-semibold text-slate-700"><span className="block text-[11px] uppercase tracking-wide text-slate-500">Outcome</span>{outcome}</p></details>)}</div></div></section>

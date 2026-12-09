@@ -46,6 +46,8 @@ export const HARNESS_NAMES: Record<string, string> = {
   'architecture-engineering-infrastructure': 'The Drawing & Submittal Harness',
   'export-import-customs-trade-compliance': 'The Trade & Customs Harness',
   'government-contractors-grant-funded-research': 'The Compliance & Grant Harness',
+  'it-services-msps': 'The Ticket, SLA & Billing Harness',
+  'bpo-back-office-operations': 'The Volume, Quality & Margin Harness',
 }
 
 export const REGULATED_SLUGS = new Set(['biotech-healthcare', 'manufacturing', 'automotive-supply-chain', 'defense-tech', 'agritech', 'natural-resources-mining', 'legal-compliance', 'energy-utilities', 'clinical-research-organizations', 'architecture-engineering-infrastructure', 'export-import-customs-trade-compliance', 'government-contractors-grant-funded-research'])

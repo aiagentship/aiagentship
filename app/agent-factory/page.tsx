@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { AgentFactoryDirectory } from '@/components/agent-factory-directory'
+import { ProblemOutcome } from '@/components/problem-outcome'
 import { AGENT_FACTORY_STATS, AGENT_USE_CASES } from '@/content/agent-factory'
 import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
@@ -39,6 +40,25 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
           <Link href="/ai-departments" className="glass-button">Explore AI Departments →</Link>
         </div>
       </header>
+      <ProblemOutcome
+        problemTitle="Hiring more people is the only way you know to add capacity."
+        problemBody="Each new department role needs context, tools, a rubric, and oversight. Building that from scratch is slow, inconsistent, and impossible to evaluate."
+        problems={[
+          'Role definitions live in job descriptions, not rubrics.',
+          'Agents get tools they should not have, or lack the ones they need.',
+          'Quality is judged by vibes instead of edge-case accuracy.',
+          'Expansion means another hire, another ramp, another silo.',
+        ]}
+        outcomeTitle="100 department use cases, minted from one shared brain."
+        outcomeBody="The Agent Factory pairs domain-tuned models with Company Brain schemas, SKILL.md playbooks, and HITL feedback loops. Each role is a governed job, not a prompt."
+        outcomes={[
+          'Each role has a job, sources, tools, output, gate, and metric.',
+          'New agents reuse the same brain, permissions, and governance.',
+          'Every edit sharpens both the model evaluation and the Brain.',
+          'Expansion follows measured evidence and cost per completed task.',
+        ]}
+      />
+
       <section className="py-12 px-6" aria-labelledby="service-as-software-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Service-as-Software</span>

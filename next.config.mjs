@@ -17,6 +17,9 @@ const nextConfig = {
       { source: '/what-we-ship/agent-factory', destination: '/agent-factory', permanent: true },
       { source: '/audits/revenue/:path*', destination: '/audits/:path*', permanent: true },
       { source: '/company-brain', destination: '/what-we-ship/company-brain', permanent: true },
+      { source: '/ai-native-org-audit', destination: '/audits', permanent: true },
+      { source: '/ai-native-org-audit/:path*', destination: '/audits', permanent: true },
+      { source: '/org-audit', destination: '/audits', permanent: true },
     ]
   },
 }

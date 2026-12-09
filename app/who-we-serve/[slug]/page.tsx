@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContentShell } from '@/components/content-shell'
-import { AdpQuoteWidget } from '@/components/adp-quote-widget'
 import { CompanyHarnessDeployment } from '@/components/company-harness-deployment'
 import { INDUSTRIES, getIndustry, harnessNameFor, deploymentPricingFor } from '@/lib/industries'
 import { domainTrainingFor } from '@/lib/industries/domain-training'
@@ -57,6 +56,20 @@ export default async function WhoWeServePage({ params }: Props) {
           {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
         </p>
       </header>
+
+      <section className="!py-8" aria-labelledby="problem-outcome-h">
+        <h2 id="problem-outcome-h" className="sr-only">Problem and outcome</h2>
+        <div className="grid gap-5 md:grid-cols-2">
+          <article className="glass-panel p-6">
+            <span className="section-eyebrow">The problem</span>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{copy.problem}</p>
+          </article>
+          <article className="glass-panel p-6">
+            <span className="section-eyebrow">The outcome</span>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{copy.outcome}</p>
+          </article>
+        </div>
+      </section>
 
       <CompanyHarnessDeployment niche={v.name} harnessName={v.harnessName ?? harnessNameFor(v.slug)} />
 
@@ -180,16 +193,9 @@ export default async function WhoWeServePage({ params }: Props) {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/audits/company-brain" className="glass-button glass-button--primary">60s Company Brain Audit</Link>
-            <Link href="/audits/company-harness" className="glass-button">60s Company Harness Audit</Link>
-            <Link href="/audits/document-workflow" className="glass-button">60s Document Workflow Audit</Link>
+            <Link href="/audits/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
           </div>
         </div>
-      </section>
-
-      <section className="!py-8" aria-labelledby="audit-h">
-        <h2 id="audit-h">Run the document workflow audit on your firm</h2>
-        <AdpQuoteWidget />
       </section>
 
       <section className="!py-8" aria-labelledby="faq-h">
@@ -212,8 +218,8 @@ export default async function WhoWeServePage({ params }: Props) {
         role={guide.role}
         image={guide.image}
         accent={guide.accent}
-        href="/audits/company-brain"
-        cta={`Map Your ${v.name} Company Brain (60s) →`}
+        href="/audits/billable-hour-leak"
+        cta="Get My Billable-Hour Leak Audit →"
       >
         For {v.name}, we start with one high-value workflow, prove it against your real documents, and expand from evidence. This page is a map of the work, not a promise of a specific business outcome.
       </GuidedByAgent>

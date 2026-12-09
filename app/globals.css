@@ -531,3 +531,15 @@ main > section.dark-spotlight { background:#0B0D0C !important; color:#F5F5F7; }
 @media (min-width:1024px) {
   .hero-visual-wrap { display:block; }
 }
+
+/* Multi-agent depth: low-opacity character colors behind the hero. */
+.hero-section { position:relative; overflow:hidden; }
+.hero-section > * { position:relative; z-index:1; }
+.hero-aurora {
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(420px circle at 18% 12%, rgba(143,184,220,.14), transparent 65%),
+    radial-gradient(420px circle at 82% 18%, rgba(201,166,232,.12), transparent 65%),
+    radial-gradient(380px circle at 30% 78%, rgba(154,217,168,.12), transparent 65%),
+    radial-gradient(380px circle at 72% 82%, rgba(240,183,166,.12), transparent 65%);
+}

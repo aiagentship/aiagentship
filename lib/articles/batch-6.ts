@@ -25,7 +25,7 @@ export const BATCH_6: Article[] = [
       'The company brain holds services, past work, processes, voice, and pricing so agents stop guessing.',
       'An agent workforce does real jobs with review gates, not toy demos.',
       'Start with one workflow, prove it, then expand.',
-      'See your gaps with the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'See your gaps with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -62,7 +62,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free [AI-Native Org Audit](/ai-native-org-audit). It maps the brain your agents need, designs a starter team, and recommends the first workflow. Prefer to see how machines read your public site first? Use the free [Agent-Ready Audit](/audit). When you are ready to build, the [Foundation Build](/services) ships the brain plus one production agent in 14 days.',
+          'Run the free [Billable-Hour Leak Audit](/audits/billable-hour-leak). It maps the brain your agents need, designs a starter team, and recommends the first workflow. Prefer to see how machines read your public site first? Use the free [Agent-Ready Audit](/audit). When you are ready to build, the [Foundation Build](/services) ships the brain plus one production agent in 14 days.',
         ],
       },
     ],
@@ -106,7 +106,7 @@ export const BATCH_6: Article[] = [
       'Write for agents and humans: short facts, clear owners, no marketing fluff.',
       'Version control it (Git, Notion history, or Claude Code) like any other production asset.',
       'Assign an owner and a review cadence; a stale brain is worse than no brain.',
-      'Map what you are missing with the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'Map what you are missing with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -132,7 +132,7 @@ export const BATCH_6: Article[] = [
         h2: 'How to extract what you already have',
         paragraphs: [
           'Pull from the usual suspects: website and sales decks, proposal templates, onboarding checklists, pricing pages, past SOWs, and the answers your best people give on calls. Cluster them into the five collections. Delete contradictions. Mark confidence: drafted from public info vs confirmed by an owner.',
-          'Our free [AI-Native Org Audit](/ai-native-org-audit) does this pass on your public presence and emails you a map of what exists and what is missing.',
+          'Our free [Billable-Hour Leak Audit](/audits/billable-hour-leak) does this pass on your public presence and emails you a map of what exists and what is missing.',
         ],
       },
       {
@@ -189,7 +189,7 @@ export const BATCH_6: Article[] = [
       'Every agent needs a job description, tools, brain access, and a review gate.',
       'Human approval on anything client-facing or financial, by default.',
       'Measure cycle time and rework before you celebrate automation.',
-      'Get a starter team design from the free [AI-Native Org Audit](/ai-native-org-audit).',
+      'Get a starter team design from the free [Billable-Hour Leak Audit](/audits/billable-hour-leak).',
     ],
     sections: [
       {
@@ -268,7 +268,7 @@ export const BATCH_6: Article[] = [
       'Missing docs and ambiguous pricing block agents more than model choice does.',
       'One documented workflow beats ten vague automation ideas.',
       'Governance (approval gates, audit logs) is a ship requirement, not a phase two.',
-      'Validate externally with the free [AI-Native Org Audit](/ai-native-org-audit) and [Agent-Ready Audit](/audit).',
+      'Validate externally with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak) and [Agent-Ready Audit](/audit).',
     ],
     sections: [
       {
@@ -321,7 +321,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'What to do with your score',
         paragraphs: [
-          'Strong on knowledge, weak on agents: you are ready to ship the first workflow. Strong on agents, weak on governance: stop expanding until approval gates and logs exist. Weak everywhere: start with the free [AI-Native Org Audit](/ai-native-org-audit) for a blueprint, or the [Agent-Ready Audit](/audit) if the public site is the bottleneck.',
+          'Strong on knowledge, weak on agents: you are ready to ship the first workflow. Strong on agents, weak on governance: stop expanding until approval gates and logs exist. Weak everywhere: start with the free [Billable-Hour Leak Audit](/audits/billable-hour-leak) for a blueprint, or the [Agent-Ready Audit](/audit) if the public site is the bottleneck.',
           'When you want the system built for you, the [Foundation Build](/services) covers brain, first agent, roadmap, and handoff in 14 days.',
         ],
       },
@@ -333,7 +333,7 @@ export const BATCH_6: Article[] = [
       },
       {
         q: 'Does this checklist replace the free audit?',
-        a: 'No. This is a self-check. The AI-Native Org Audit researches your public presence and designs a starter brain and team. The Agent-Ready Audit scores how machines read your website. Use the checklist to know what questions to ask.',
+        a: 'No. This is a self-check. The Billable-Hour Leak Audit researches your public presence and designs a starter brain and team. The Agent-Ready Audit scores how machines read your website. Use the checklist to know what questions to ask.',
       },
       {
         q: 'How often should we re-run it?',

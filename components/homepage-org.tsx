@@ -4,6 +4,7 @@ import { EngineeringWindow } from '@/components/engineering-window'
 import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
 import { WhyChooseUs } from '@/components/why-choose-us'
+import { LifecycleLayers } from '@/components/lifecycle-layers'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { CalibrationLoop } from '@/components/calibration-loop'
@@ -52,6 +53,7 @@ export function HomepageOrg() {
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="hero-section" aria-labelledby="hero-h">
+        <div className="hero-aurora" aria-hidden="true" />
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
@@ -231,22 +233,7 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      <section className="py-20 px-6" aria-labelledby="factory-band-h">
-        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-2">
-          <Link href="/agent-factory" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900 md:p-8">
-            <span className="section-eyebrow">Agent Factory</span>
-            <h2 id="factory-band-h" className="mt-3 text-2xl font-semibold">100 use cases. 25 departments.</h2>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Browse every minted analyst role with its job, Company Brain sources, tools, output, approval gate, and evaluation metric.</p>
-            <span className="mt-4 inline-flex text-[13px] font-semibold text-slate-900">Explore the Agent Factory →</span>
-          </Link>
-          <Link href="/ai-departments" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900 md:p-8">
-            <span className="section-eyebrow">AI Departments</span>
-            <h2 className="mt-3 text-2xl font-semibold">Every department, one Harness.</h2>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">From leadership to QA, see what each department owns, which analysts get minted, and how its work is evaluated.</p>
-            <span className="mt-4 inline-flex text-[13px] font-semibold text-slate-900">See AI Departments →</span>
-          </Link>
-        </div>
-      </section>
+      <LifecycleLayers />
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
