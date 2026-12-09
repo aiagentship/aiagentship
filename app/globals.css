@@ -521,3 +521,13 @@ main > section.dark-spotlight { background:#0B0D0C !important; color:#F5F5F7; }
 .guided-banner { position:relative; overflow:hidden; }
 .guided-banner__avatar { position:absolute; right:24px; bottom:0; }
 @media (max-width:639px) { .guided-banner__avatar { display:none; } }
+
+/* Audit console: centered, wide, and aligned with the editorial hero. */
+.audit-console { max-width:820px; }
+.audit-console > div:first-child { border-radius:28px; padding:40px; }
+@media (max-width:767px) {
+  .audit-console > div:first-child { border-radius:20px; padding:20px; }
+}
+@media (min-width:1024px) {
+  .hero-visual-wrap { display:block; }
+}

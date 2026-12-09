@@ -91,21 +91,24 @@ export function HomepageOrg() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_.9fr] lg:items-start">
-            <EngineeringWindow />
-            <div id="harness-audit" className="hero-visual-wrap scroll-mt-24 space-y-3">
-              <BillableHourWidget />
+          <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24">
+            <BillableHourWidget />
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {[
                 { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/audits/client-intake' },
                 { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Margin Leak Audit', href: '/audits/scope-margin' },
                 { question: 'Deadlines slipping and work getting redone?', name: 'Delivery & Deadline Risk Audit', href: '/audits/delivery-risk' },
               ].map((path) => (
-                <Link key={path.href} href={path.href} className="block rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-slate-900">
-                  <p className="text-[12px] leading-snug text-slate-600">{path.question}</p>
+                <Link key={path.href} href={path.href} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-slate-900">
+                  <p className="flex-1 text-[12px] leading-snug text-slate-600">{path.question}</p>
                   <p className="mt-1 text-[12.5px] font-semibold text-slate-900">{path.name} →</p>
                 </Link>
               ))}
             </div>
+          </div>
+
+          <div className="mx-auto mt-10 w-full">
+            <EngineeringWindow />
           </div>
         </div>
       </section>
