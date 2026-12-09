@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
 
 const handjet = Handjet({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: '600',
   variable: '--font-handjet',
   display: 'swap',
 })
