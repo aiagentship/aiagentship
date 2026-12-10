@@ -24,7 +24,10 @@ export default function WorkflowsPage() {
   return (
     <ContentShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <header className="page-hero !px-0 !pt-0" aria-labelledby="workflows-h"><span className="section-eyebrow">AEO/SEO Blueprint &amp; Article Hub</span><h1 id="workflows-h" className="mt-3">Production Workflows</h1><p className="mt-5 max-w-3xl text-lg text-slate-600">Searchable, filterable, statically generated workflows for Company Brain, Agent Factory & Harness, and Agentic Document Processing. Every workflow includes AEO quick answer, architecture badges, execution pipeline, copyable SKILL.md, JSON-LD, and embedded 60s audit CTA.</p></header>
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="workflows-h">
+        <h1 id="workflows-h" className="mt-3">Production Workflows</h1>
+        <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">Searchable, filterable, statically generated workflows for Company Brain, Agent Factory &amp; Harness, and Agentic Document Processing. Every workflow includes a quick answer, architecture badges, an execution pipeline, a copyable SKILL.md, JSON-LD, and a next step.</p>
+      </header>
       <section className="py-12 px-6" aria-labelledby="featured-workflows-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-900 bg-white p-6 shadow-sm md:p-8">
           <span className="section-eyebrow">Featured Launch Workflows</span>
