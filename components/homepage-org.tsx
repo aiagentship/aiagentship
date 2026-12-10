@@ -84,28 +84,28 @@ export function HomepageOrg() {
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
-              Stop losing <span className="font-tech text-[#0D4A36]">billable hours</span> in the gaps between client requests, delivery, and invoicing.
+              Stop losing <span className="font-tech text-[#0D4A36]">revenue</span> in the gaps between client requests, delivery, and invoicing.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We deploy AI native systems that capture client requests, collect missing inputs, protect scope, prepare billing evidence, and follow up on invoices, so your team gets paid for the work it already does.
+              Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors. We deploy AI native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit ready billing evidence, so you collect 100% of the work you deliver.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
-                Find where your firm is losing billable hours
+                Get My Revenue Recovery Plan (60s) →
               </Link>
-              <Link href="/workflows" className="glass-button">
-                Explore the File System →
+              <Link href="/audits" className="glass-button">
+                Find where your firm is leaking revenue
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                'Law · Accounting · Agencies · Consulting · Engineering',
-                'Live in two weeks',
+                '4.5% avg. firm revenue lost to leakage',
+                '4.0% EBITDA margin gap',
+                'Live in 1 to 2 weeks',
                 'Human approval on every high-stakes action',
-                '100% Client-Owned Stack',
               ].map((pill) => (
                 <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
                   {pill}
@@ -119,8 +119,8 @@ export function HomepageOrg() {
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               {[
                 { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/diagnostics/client-intake' },
-                { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Margin Leak Audit', href: '/diagnostics/scope-margin' },
-                { question: 'Deadlines slipping and work getting redone?', name: 'Delivery & Deadline Risk Audit', href: '/diagnostics/delivery-risk' },
+                { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Change-Order Audit', href: '/diagnostics/scope-margin' },
+                { question: 'Missed milestones, billing errors, and slow invoice approvals?', name: 'Billing & Cash-Velocity Audit', href: '/diagnostics/billing-cash' },
               ].map((path) => (
                 <Link key={path.href} href={path.href} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-slate-900">
                   <p className="flex-1 text-[12px] leading-snug text-slate-600">{path.question}</p>
@@ -155,29 +155,29 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">[ 02 // THE BILLABLE-HOUR PROBLEM ]</span>
-          <h2 id="problem-h" className="mt-3">Your firm is not short on talent. It is losing billable time to operational friction.</h2>
+          <span className="section-eyebrow font-tech">[ 02 // THE REVENUE LEAKAGE PROBLEM ]</span>
+          <h2 id="problem-h" className="mt-3">Your firm is not short on talent. It is leaking earned revenue between delivery and invoicing.</h2>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            Client requests arrive by email, Slack, phone, and portal. Files sit in shared drives and inboxes. Approvals wait on the wrong person. Scope changes are absorbed quietly. Time is logged late. Invoices go out incomplete or too late.
+            Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Usage and hours go unrecorded. Invoices go out late or incomplete, costing firms up to 4 points in EBITDA margin.
           </p>
           <p className="mt-4 max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-[11.5px] whitespace-nowrap text-slate-600">
-            MISSING_INPUTS → DELAYED_WORK → UNTRACKED_HOURS → LATE_INVOICES → SLOW_CASH → OWNER_STRESS
+            MISSING_INPUTS → UNBILLED_SCOPE → DELAYED_DELIVERY → BILLING_ERRORS → SLOW_CASH → MARGIN_EROSION
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><Search size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Missing Inputs</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Client documents, approvals, and decisions are scattered across channels, so work waits and senior staff chase.</p>
+              <h3 className="mt-4 text-lg font-semibold">Stalled Client Inputs</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Missing documents, approvals, and credentials delay project milestones and delay milestone billing.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><AlertTriangle size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Unbilled Scope</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Extra work and revision loops are absorbed without change orders, then never reach the invoice.</p>
+              <h3 className="mt-4 text-lg font-semibold">Unbilled Scope &amp; Usage</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Extra requests, revision loops, and overages are absorbed without change orders or updated billing terms.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><ClipboardList size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Slow Cash</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Time is captured late, invoices go out incomplete, and collections follow-up is inconsistent.</p>
+              <h3 className="mt-4 text-lg font-semibold">Billing Errors &amp; Slow Cash</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Disconnected delivery and finance records cause invoice rework (1.8% industry avg.), write downs, and late collections.</p>
             </article>
           </div>
         </div>

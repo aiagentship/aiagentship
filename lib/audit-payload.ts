@@ -1,6 +1,6 @@
 import { bookingUrlFor } from './booking-links'
 
-export const AUDIT_TYPES = ['company-brain', 'company-harness', 'agent-factory', 'document-workflow', 'ai-ready-site', 'billable-hour-leak', 'client-input-intake', 'scope-margin-leak', 'delivery-deadline-risk', 'billable_leak', 'client_intake', 'scope_margin', 'delivery_risk'] as const
+export const AUDIT_TYPES = ['company-brain', 'company-harness', 'agent-factory', 'document-workflow', 'ai-ready-site', 'billable-hour-leak', 'client-input-intake', 'scope-margin-leak', 'delivery-deadline-risk', 'billable_leak', 'client_intake', 'scope_margin', 'delivery_risk', 'billing_cash'] as const
 export type AuditType = (typeof AUDIT_TYPES)[number]
 
 export const AUDIT_NAMES: Record<AuditType, string> = {
@@ -17,6 +17,7 @@ export const AUDIT_NAMES: Record<AuditType, string> = {
   client_intake: 'Client Input & Intake',
   scope_margin: 'Scope & Margin Leak',
   delivery_risk: 'Delivery & Deadline Risk',
+  billing_cash: 'Billing & Cash-Velocity',
 }
 
 export type AuditSubmission = {

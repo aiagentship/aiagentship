@@ -52,7 +52,7 @@ export const SITE_SECTIONS = {
   billableHourAudit: { title: 'Billable-Hour Leak Diagnostic', path: '/diagnostics/billable-hour-leak' },
   clientIntakeAudit: { title: 'Client Input & Intake Audit', path: '/diagnostics/client-intake' },
   scopeMarginAudit: { title: 'Scope & Margin Leak Audit', path: '/diagnostics/scope-margin' },
-  deliveryRiskAudit: { title: 'Delivery & Deadline Risk Audit', path: '/diagnostics/delivery-risk' },
+  billingCashAudit: { title: 'Billing & Cash-Velocity Audit', path: '/diagnostics/billing-cash' },
   aiReadySiteAudit: { title: 'AI-Ready Site Audit', path: '/audit' },
   agents: { title: 'Agent access and tools', path: '/agents' },
   services: { title: 'Services', path: '/services' },
@@ -65,7 +65,7 @@ export const SITE_ACTIONS = {
   billableHourAudit: { label: CTAS.primary.label, url: CTAS.primary.url, section: 'billableHourAudit', selector: '#main-content a' },
   clientIntakeAudit: { label: 'Client Input & Intake Audit', url: '/diagnostics/client-intake', section: 'clientIntakeAudit', selector: '#main-content a' },
   scopeMarginAudit: { label: 'Scope & Margin Leak Audit', url: '/diagnostics/scope-margin', section: 'scopeMarginAudit', selector: '#main-content a' },
-  deliveryRiskAudit: { label: 'Delivery & Deadline Risk Audit', url: '/diagnostics/delivery-risk', section: 'deliveryRiskAudit', selector: '#main-content a' },
+  billingCashAudit: { label: 'Billing & Cash-Velocity Audit', url: '/diagnostics/billing-cash', section: 'billingCashAudit', selector: '#main-content a' },
   aiReadySiteAudit: { label: 'AI-Ready Site Audit', url: '/audit', section: 'aiReadySiteAudit', selector: '#main-content a' },
   pricing: { label: 'Pricing', url: '/pricing', section: 'pricing', selector: '#main-content a' },
   agentFactory: { label: 'Agent Factory', url: '/agent-factory', section: 'agentFactory', selector: '#main-content a' },
@@ -323,10 +323,10 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **Company Brain Deployment:** $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). Two weeks. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
-- **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
+- **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Billing & Cash-Velocity (${absoluteUrl('/diagnostics/billing-cash')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
 - **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a two weeks deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
-- **ICP:** Service Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
+- **ICP:** Professional Services Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
 - **Workflows library:** ${absoluteUrl('/workflows')}
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
 - **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
@@ -338,7 +338,7 @@ Service firms sell expertise, judgment, and deliverables. The commercial chain i
 - [Billable-Hour Leak Diagnostic](${absoluteUrl('/diagnostics/billable-hour-leak')}): where revenue leaks between work delivered and cash collected. Default diagnostic.
 - [Client Input Diagnostic](${absoluteUrl('/diagnostics/client-intake')}): why client work stalls before it starts.
 - [Scope & Margin Leak Audit](${absoluteUrl('/diagnostics/scope-margin-leak')}): how much out-of-scope work is done for free.
-- [Delivery & Deadline Diagnostic](${absoluteUrl('/diagnostics/delivery-risk')}): why deadlines slip and work gets redone.
+- [Billing & Cash-Velocity Diagnostic](${absoluteUrl('/diagnostics/billing-cash')}): why invoices go out late, wrong, or unpaid.
 - [All diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics and the AI-Ready Site diagnostic.
 
 ## Flagship entry use case
@@ -438,7 +438,7 @@ ${CONTACT_MD_BODY}
 - Billable-Hour Leak Diagnostic: ${absoluteUrl('/diagnostics/billable-hour-leak')}
 - Client Input Diagnostic: ${absoluteUrl('/diagnostics/client-intake')}
 - Scope & Margin Diagnostic: ${absoluteUrl('/diagnostics/scope-margin')}
-- Delivery & Deadline Diagnostic: ${absoluteUrl('/diagnostics/delivery-risk')}
+- Billing & Cash-Velocity Diagnostic: ${absoluteUrl('/diagnostics/billing-cash')}
 - AI-Ready Site Audit: ${absoluteUrl('/audit')}
 - Scoping call: https://cal.com/rajivbhusalapp/scopingcall
 - Email: chat@aiagentship.com
@@ -528,7 +528,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 - [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): runtime, model router, sandboxed compute, MCP, and approvals.
 - [Precision RAG & Fine-Tuning](${absoluteUrl('/what-we-ship/fine-tuning')}): RAG included in every Brain; fine-tuning where metrics justify it.
 - [Agentic Document Processing (ADP)](${absoluteUrl('/what-we-ship/document-processing')}): human-grade visual parsing with bounding-box citations.
-- [Who We Serve](${absoluteUrl('/who-we-serve')}): Service Firms Building an Agent Workforce.
+- [Who We Serve](${absoluteUrl('/who-we-serve')}): Professional Services Firms Building an Agent Workforce.
 - [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
 - [Privacy Policy](${absoluteUrl('/privacy')}): data we collect, providers, retention, rights, and our no-sale commitment.
 - [Terms & Conditions](${absoluteUrl('/terms')}): rules for the site, audits, and deployments.
@@ -578,7 +578,7 @@ ${DEMO.webmcpTools.map((tool) => `- ${tool}`).join('\n')}
 - Billable-Hour Leak Diagnostic (default): ${absoluteUrl('/diagnostics/billable-hour-leak')}
 - Client Input Diagnostic: ${absoluteUrl('/diagnostics/client-intake')}
 - Scope & Margin Diagnostic: ${absoluteUrl('/diagnostics/scope-margin')}
-- Delivery & Deadline Diagnostic: ${absoluteUrl('/diagnostics/delivery-risk')}
+- Billing & Cash-Velocity Diagnostic: ${absoluteUrl('/diagnostics/billing-cash')}
 - AI-Ready Site Audit: ${absoluteUrl('/audit')}
 
 ## Content agents can read

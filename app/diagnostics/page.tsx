@@ -18,7 +18,7 @@ const lifecycle: Record<string, { stage: string; question: string }> = {
   'billable-hour-leak': { stage: 'Entire client to cash chain', question: 'Where is revenue leaking?' },
   'client-intake': { stage: 'Client request and kickoff', question: 'Why is work not starting?' },
   'scope-margin': { stage: 'Delivery and change management', question: 'Why is margin disappearing?' },
-  'delivery-risk': { stage: 'Delivery execution', question: 'Why are deadlines slipping?' },
+  'billing-cash': { stage: 'Billing and collections', question: 'Why is cash slow or wrong?' },
 }
 
 export default function AuditsHubPage() {

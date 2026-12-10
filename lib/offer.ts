@@ -220,15 +220,15 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Stop losing billable hours in the gaps between client requests, delivery, and invoicing.',
+  headline: 'Stop losing revenue in the gaps between client requests, delivery, and invoicing.',
   headlineVariations: [
-    'Stop losing billable hours in the gaps between client requests, delivery, and invoicing.',
-    'Recover billable hours. Prevent revenue leakage. Get paid faster.',
-    'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
+    'Stop losing revenue in the gaps between client requests, delivery, and invoicing.',
+    'Protect scope. Accelerate delivery. Get paid faster.',
+    'REVENUE RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   ],
   subheadline:
-    'We deploy AI native systems that capture client requests, collect missing inputs, protect scope, prepare billing evidence, and follow up on invoices, so your team gets paid for the work it already does.',
-  corePromise: 'Recover billable hours, prevent revenue leakage, and get paid faster.',
+    'Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors. We deploy AI native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit ready billing evidence, so you collect 100% of the work you deliver.',
+  corePromise: 'Stop revenue leakage, protect delivery margins, and get paid faster.',
   heroEyebrow: 'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   fddNote:
     'Forward Deployed Operators are specialists who embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into SKILL.md playbooks, and train task-specific agents rather than shipping generic prompt wrappers.',
@@ -831,10 +831,10 @@ export const NAV_LINKS = [
     label: 'Diagnostics',
     url: '/diagnostics',
     children: [
-      { label: 'Billable-Hour Leak Diagnostic', tag: 'START HERE · 60s', url: '/diagnostics/billable-hour-leak' },
+      { label: 'Revenue Leak Diagnostic', tag: 'START HERE · 60s', url: '/diagnostics/billable-hour-leak' },
       { label: 'Client Input Diagnostic', tag: '60s', url: '/diagnostics/client-intake' },
-      { label: 'Scope & Margin Diagnostic', tag: '60s', url: '/diagnostics/scope-margin' },
-      { label: 'Delivery & Deadline Diagnostic', tag: '60s', url: '/diagnostics/delivery-risk' },
+      { label: 'Scope & Change-Order Diagnostic', tag: '60s', url: '/diagnostics/scope-margin' },
+      { label: 'Billing & Cash Diagnostic', tag: '60s', url: '/diagnostics/billing-cash' },
       { label: 'Diagnostics Hub', tag: 'ALL', url: '/diagnostics' },
     ],
   },

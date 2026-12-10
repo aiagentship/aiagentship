@@ -12,6 +12,7 @@ export type BookableAuditType =
   | 'client_intake'
   | 'scope_margin'
   | 'delivery_risk'
+  | 'billing_cash'
 
 export const RECOVERY_PLAN_URL = 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call'
 

@@ -9,7 +9,7 @@ export type AuditField = {
 
 export type RevenueAudit = {
   slug: string
-  type: 'billable_leak' | 'client_intake' | 'scope_margin' | 'delivery_risk'
+  type: 'billable_leak' | 'client_intake' | 'scope_margin' | 'delivery_risk' | 'billing_cash'
   name: string
   short: string
   headline: string
@@ -152,42 +152,43 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     ],
   },
   {
-    slug: 'delivery-risk',
-    type: 'delivery_risk',
-    name: 'Delivery & Deadline Risk Audit',
-    short: 'Why deadlines slip and work gets redone.',
-    headline: 'Find out why deadlines slip, work gets redone, and nobody knows what is blocked.',
-    subheadline: 'Diagnose the handoffs, version-control gaps, approvals, and task chaos slowing your delivery.',
-    cta: 'Diagnose my delivery bottlenecks',
-    who: 'Agencies, engineering teams, consulting firms, and MSPs already convinced they have an operations problem.',
-    diagnoses: ['Work assigned verbally or across chat', 'No single owner, due date, or dependency', 'Deliverables stored in multiple places', 'Teams working from outdated versions'],
-    receive: ['Delivery risk score and severity tier', 'Estimated monthly revenue at risk', 'The first agent to deploy', 'A two-week recovery plan'],
+    slug: 'billing-cash',
+    type: 'billing_cash',
+    name: 'Billing & Cash-Velocity Audit',
+    short: 'Why invoices go out late, wrong, or unpaid.',
+    headline: 'Find out why billing errors and slow invoice approvals are holding your cash hostage.',
+    subheadline: 'Diagnose invoice rework, write downs, approval delays, and collections follow up across your client to cash chain.',
+    cta: 'Diagnose my billing and cash delays',
+    who: 'Finance, billing, and delivery leaders in professional services firms with month end bottlenecks and aging receivables.',
+    diagnoses: ['Invoices corrected after sending', 'Missing expenses, disbursements, or approved change orders', 'Approval bottlenecks before invoice release', 'Inconsistent collections follow up'],
+    receive: ['Billing and cash risk score', 'Top three revenue leak points', 'The first agent to deploy', 'A two week recovery plan'],
     minutes: 'About 2 minutes',
     accent: '#8FB8DC',
-    avatar: '/agents/project-management.png',
-    agentName: 'Delivery Control Agent',
-    agentRole: 'DELIVERY // VERSION + BLOCKERS',
-    firstWorkflow: 'Creates a structured task record, assigns ownership, tracks dependencies, flags blocked work, and maintains one source of truth for deliverables.',
-    paidNextStep: 'Delivery Control Sprint',
+    avatar: '/agents/accounting.png',
+    agentName: 'Billing Readiness Agent',
+    agentRole: 'BILLING // APPROVAL + CASH',
+    firstWorkflow: 'Consolidates time, approved changes, expenses, and deliverables into invoice ready packets, routes approvals, and drafts collections follow up.',
+    paidNextStep: 'Billing Readiness Sprint',
     bottleneck: {
-      id: 'delivery_bottleneck',
-      label: 'What causes most deadline slips or partner escalations?',
+      id: 'billing_bottleneck',
+      label: 'Where does billing slow down the most?',
       options: [
-        'Late visibility into stalled tasks across departments',
-        'Handoff drops between Sales, Project Ops & Delivery',
-        'Partner bottleneck on final QA & client approvals',
+        'Invoice assembly and evidence',
+        'Approval before release',
+        'Client disputes and corrections',
+        'Collections follow up',
       ],
     },
-    recoveryStack: ['Delivery Control Agent', 'Project Management Expert', 'Client Input Recovery Agent'],
+    recoveryStack: ['Billing Readiness Agent', 'Scope-Guard Agent', 'Client Input Recovery Agent'],
     step2: [
-      { id: 'active_engagements', label: 'How many active client projects, matters, or engagements do you run simultaneously?', type: 'single', options: ['1–10', '11–30', '31–75', '75+'] },
-      { id: 'top_delay_cause', label: 'What most commonly causes missed deadlines or rework?', type: 'single', options: ['Unclear client instructions', 'Outdated file / drawing versions', 'Waiting on internal partner review', 'Unclear task owner in chat/email'] },
-      { id: 'version_control_method', label: 'How do staff confirm which file or deliverable version is current?', type: 'single', options: ['Structured naming / DMS', 'Asking in Slack / email', 'Checking multiple folders'] },
+      { id: 'invoice_rework', label: 'How often are invoices corrected after being sent?', type: 'single', options: ['Never', 'Sometimes', 'Often', 'Constantly'] },
+      { id: 'missing_evidence', label: 'How often do invoices miss expenses, disbursements, or approved change orders?', type: 'single', options: ['Rarely', 'Sometimes', 'Often', 'Constantly'] },
+      { id: 'approval_delay', label: 'How long does partner or finance approval take before an invoice is released?', type: 'single', options: ['Same day', '1-3 days', '4-7 days', '7+ days'] },
     ],
     step3: [
-      { id: 'weekly_status_hours', label: 'How many hours per week does your team spend compiling client status updates?', type: 'single', options: ['Under 3 hrs', '3–8 hrs', '8–15 hrs', '15+ hrs'] },
-      { id: 'weakest_handoff', label: 'Which handoff breaks most often in your firm?', type: 'single', options: ['Sales-to-delivery kickoff', 'Delivery-to-client approval', 'Delivery-to-billing close'] },
-      { id: 'key_person_risk', label: 'What happens when your lead PM or senior specialist is out for a week?', type: 'single', options: ['Work continues smoothly', 'Approvals & updates slow down', 'Client delivery stalls'] },
+      { id: 'late_paid_pct', label: 'What share of invoices are paid late?', type: 'single', options: ['Under 10%', '10-25%', '25-50%', '50%+'] },
+      { id: 'collections_owner', label: 'Who follows up on overdue invoices?', type: 'single', options: ['Dedicated and consistent', 'Part time', 'Ad hoc', 'Nobody'] },
+      { id: 'billing_tools', label: 'Which billing tools do you use?', type: 'multi', scored: false, options: ['QuickBooks / Xero', 'FreshBooks', 'Clio', 'Deltek', 'Other'] },
     ],
   },
 ]

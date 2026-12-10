@@ -11,9 +11,10 @@ const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack 
 const PRIORITIES = ['Recover unbilled hours', 'Protect scope and margin', 'Speed up invoicing and cash', 'Reduce rework and missed deadlines'] as const
 
 const TAB_LABEL: Record<string, string> = {
-  billable_leak: 'Billable-Hour Leak',
-  client_intake: 'Client Intake',
-  scope_margin: 'Scope & Margin',
+  billable_leak: 'Revenue Leak',
+  client_intake: 'Client Input',
+  scope_margin: 'Scope & Change-Order',
+  billing_cash: 'Billing & Cash',
   delivery_risk: 'Delivery Risk',
 }
 
@@ -173,6 +174,12 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
 
   return (
     <div ref={consoleRef} className={`mx-auto w-full max-w-[820px] scroll-mt-28 rounded-[28px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] ${compact ? 'p-4 md:p-6' : 'p-5 md:p-10'}`}>
+      {compact && (
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <h3 className="text-lg font-semibold">Revenue Leak Audit</h3>
+          <span className="font-tech text-[10px] uppercase tracking-wide text-slate-500">SYS.READY</span>
+        </div>
+      )}
       <div className="segmented-toggle flex w-full flex-wrap" role="tablist" aria-label="Choose a diagnostic">
         {REVENUE_AUDITS.map((item) => (
           <button key={item.type} type="button" role="tab" aria-selected={audit.type === item.type} onClick={() => switchAudit(item.type)} className="flex-1 whitespace-nowrap">

@@ -59,7 +59,7 @@ export function Footer() {
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
       <p className="max-w-4xl font-tech text-[15px] leading-relaxed text-slate-600">
-        <span className="text-slate-900">Service Firms Building an Agent Workforce</span>
+        <span className="text-slate-900">Professional Services Firms Building an Agent Workforce</span>
         <span aria-hidden="true"> · </span>
         Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
       </p>
@@ -73,7 +73,7 @@ export function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
             <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
-              Find My Billable-Hour Leaks
+              Find My Revenue Leaks
             </Link>
           </div>
           {Object.entries(FOOTER_NAV).map(([section, links]) => (

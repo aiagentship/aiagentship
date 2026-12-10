@@ -82,7 +82,7 @@ const auditActionSchema = {
   additionalProperties: false,
 }
 
-const DIAGNOSTIC_TYPES = ['billable_leak', 'client_intake', 'scope_margin', 'delivery_risk'] as const
+const DIAGNOSTIC_TYPES = ['billable_leak', 'client_intake', 'scope_margin', 'billing_cash', 'delivery_risk'] as const
 const diagnosticOpenSchema = {
   type: 'object',
   properties: {
@@ -282,7 +282,7 @@ export function contactOptions() {
     options: [
       { label: CTAS.primary.label, url: absoluteUrl(CTAS.primary.url), type: 'audit' },
       { label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), type: 'audit' },
-      { label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/diagnostics/delivery-risk'), type: 'audit' },
+      { label: 'Billing & Cash-Velocity Audit', url: absoluteUrl('/diagnostics/billing-cash'), type: 'audit' },
       { label: 'Scoping call', url: 'https://cal.com/rajivbhusalapp/scopingcall', type: 'booking' },
       { label: 'Email AI Agentship', url: 'mailto:chat@aiagentship.com', type: 'email' },
       { label: 'Agent access guide', url: absoluteUrl('/agents'), type: 'agent' },
@@ -299,7 +299,7 @@ export function auditAvailability() {
       { id: 'billable-hour-leak', label: 'Billable-Hour Leak Audit', url: absoluteUrl('/diagnostics/billable-hour-leak'), note: 'Default entry diagnostic. Where revenue leaks between work delivered and cash collected.' },
       { id: 'client-intake', label: 'Client Input & Intake Audit', url: absoluteUrl('/diagnostics/client-intake'), note: 'Why client work stalls before it starts.' },
       { id: 'scope-margin', label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), note: 'How much out-of-scope work is done for free.' },
-      { id: 'delivery-risk', label: 'Delivery & Deadline Risk Audit', url: absoluteUrl('/diagnostics/delivery-risk'), note: 'Why deadlines slip and work gets redone.' },
+      { id: 'billing-cash', label: 'Billing & Cash-Velocity Audit', url: absoluteUrl('/diagnostics/billing-cash'), note: 'Why invoices go out late, wrong, or unpaid.' },
       { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audit'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
     price: 'Free',
@@ -568,7 +568,8 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     billable_leak: 'billable-hour-leak',
     client_intake: 'client-intake',
     scope_margin: 'scope-margin',
-    delivery_risk: 'delivery-risk',
+    billing_cash: 'billing-cash',
+    delivery_risk: 'billing-cash',
   }
   const auditRoutes: Record<string, { path: string; label: string }> = {
     start_audit_request: { path: '/audit', label: 'Start the AI-Ready Site Audit' },

@@ -14,6 +14,7 @@ const AUDIT_LABEL: Record<string, string> = {
   client_intake: 'Client Input & Intake',
   scope_margin: 'Scope & Margin Leak',
   delivery_risk: 'Delivery & Deadline Risk',
+  billing_cash: 'Billing & Cash-Velocity',
 }
 
 export const runtime = 'nodejs'
