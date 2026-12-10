@@ -664,11 +664,18 @@ main .text-\[15\.5px\] { font-size: 18.5px; }
 .audit-console legend,
 .audit-console p,
 .audit-console span,
-.audit-console summary,
-.audit-console button:not(.glass-button) {
-  font-family: var(--font-inter), sans-serif;
+.audit-console summary {
+  font-family: var(--font-handjet), var(--font-geist-mono), monospace;
 }
-.audit-console label { color: #111111; font-size: 15px; font-weight: 500; }
-.audit-console legend { color: #111111; font-size: 15px; font-weight: 600; }
+.audit-console label,
+.audit-console legend {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.audit-console p { color: #3F3F46 !important; -webkit-text-fill-color: #3F3F46; font-size: 17px; }
 .audit-console input[type='checkbox'],
 .audit-console input[type='radio'] { accent-color: #0D4A36; }
+.audit-console label:has(input:checked) { background-color: #E7F0EB !important; border-color: #0D4A36 !important; }
