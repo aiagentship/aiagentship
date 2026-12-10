@@ -2,7 +2,7 @@ const stages = [
   {
     name: 'Startups / Boutique Firms',
     price: '$5,000 + $500/mo',
-    body: 'One Workflow or Department Sprint: a single high-leakage workflow, one Domain-Trained Expert Agent, governed connectors, and Slack or Telegram approvals. Live in one week.',
+    body: 'One Workflow or Department Sprint: a single high-leakage workflow, one Domain-Trained Expert Agent, governed connectors, and Slack or Telegram approvals. Live in two weeks.',
     href: '/diagnostics/billable-hour-leak',
     cta: 'Get My Billable-Hour Recovery Plan →',
   },

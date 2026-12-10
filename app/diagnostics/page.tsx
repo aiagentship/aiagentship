@@ -77,7 +77,7 @@ export default function AuditsHubPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">AFTER THE AUDIT</span>
           <h2 id="next-step-h" className="mt-3">Scope the deployment the leak points to.</h2>
-          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with a $5,000 workflow sprint or a $12,000 to $25,000 multi-department build, then run on the $500/mo managed Harness runtime with 100M tokens included. Book the AI Systems Recovery Plan call to turn your score into a one week deployment plan.</p>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with a $5,000 workflow sprint or a $12,000 to $25,000 multi-department build, then run on the $500/mo managed Harness runtime with 100M tokens included. Book the AI Systems Recovery Plan call to turn your score into a two weeks deployment plan.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Link href="/pricing" className="glass-button glass-button--primary">See Pricing →</Link>
             <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>

@@ -49,9 +49,9 @@ export const COMPANY_HARNESS_PRICING = {
   tiers: [
     {
       name: '01 // Single Workflow Agent',
-      badge: 'START HERE · LIVE IN 1 WEEK',
+      badge: 'START HERE · LIVE IN 2 WEEKS',
       price: '$5,000 one-time',
-      meta: 'Live in one week',
+      meta: 'Live in two weeks',
       body: '1 Domain-Trained Expert Agent with SKILL.md and guardrails, permissioned company-brain/ Markdown on existing Drive, Notion, or Slack, governed MCP connectors, deterministic math and citation checks, and Slack or Telegram HITL approval cards.',
       bestFor: 'Any service firm, from a solo principal to a large practice, proving ROI on one high leverage workflow first.',
       monthly: 'Optional $500/mo Managed Harness Runtime after launch.',
@@ -63,7 +63,7 @@ export const COMPANY_HARNESS_PRICING = {
         'Deterministic math and citation checks',
         'Slack or Telegram HITL approval cards',
         'Full repo and infrastructure ownership',
-        'Live in one week',
+        'Live in two weeks',
       ],
       cta: 'Get My Billable-Hour Recovery Plan (60s) →',
     },
@@ -128,10 +128,10 @@ export const COMPANY_HARNESS_PRICING = {
   financialFootnote: 'Zero LLM Provider Markup. Transparent Harness Metering. You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw rates directly. The $500/month Managed Runtime covers the governance layer: deterministic verification, audit logging, MCP connector uptime, and continuous SKILL.md retraining from your team edits.',
   roi: {
     h2: 'In-house AI engineer vs. AI Agentship',
-    body: 'Own your agent workforce infrastructure in one week without hiring and managing full time engineering headcount.',
+    body: 'Own your agent workforce infrastructure in two weeks without hiring and managing full time engineering headcount.',
     rows: [
       { label: 'Year 1 cost', inHouse: '~$150,000 to $210,000+ (recruiting, salary, benefits)', agentship: '$11,000 to $31,000 ($5k to $25k build + $500/mo base runtime)' },
-      { label: 'Time to production', inHouse: '3 to 5 months', agentship: 'Live in one week for the first workflow' },
+      { label: 'Time to production', inHouse: '3 to 5 months', agentship: 'Live in two weeks for the first workflow' },
       { label: 'Ownership', inHouse: 'Depends on the employment agreement', agentship: '100% client-owned Markdown and code stack' },
       { label: 'Scaling', inHouse: 'Add headcount', agentship: 'Add agent scope and token throughput' },
     ],
@@ -654,10 +654,10 @@ export const OFFERS: Offer[] = [
     id: 'build',
     name: 'Agent-Ready Website Build or Retrofit',
     price: 'From $2,500',
-    pricingLogic: 'Project fee · 1 week',
+    pricingLogic: 'Project fee · 2 weeks',
     bestFor: 'B2B consulting and professional services firms',
     purpose:
-      'A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. Delivered in 1 week.',
+      'A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. Delivered in 2 weeks.',
     includes: [
       'Conversion-focused design (new build or retrofit of your existing site)',
       'Structured content and schema across key pages',

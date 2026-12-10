@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import { crawlSite, UnsafeUrlError } from '@/lib/audit/crawler'
 import { runChecks, categoryScore, totalScore, buildFixList } from '@/lib/audit/engine'
 import { saveAudit, rateLimit } from '@/lib/audit/store'
@@ -125,38 +125,41 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       estimated_monthly_leak_usd: Number(body.estimated_monthly_leak_usd) || 0,
       answers,
     }
-    const dispatched = await dispatchAudit(payload)
     const resolvedBooking = withBookingContact(bookingUrlFor(payload.audit_type), firstName, email)
     const auditLabel = AUDIT_LABEL[payload.audit_type] ?? 'Revenue Leak'
 
-    // Best-effort transactional confirmation through Plunk. n8n owns the PDF blueprint.
-    try {
-      await trackPlunkEvent({
-        email,
-        event: 'revenue_audit_submitted',
-        data: { audit_type: payload.audit_type, leak_score: payload.leak_score, severity_tier: payload.severity_tier, estimated_monthly_leak_usd: payload.estimated_monthly_leak_usd },
-      })
-      await sendPlunkEmail({
-        to: email,
-        subject: `Your ${auditLabel} Score: ${payload.leak_score}/100`,
-        body: buildDiagnosticEmail({
-          firstName,
-          companyName,
-          auditName: auditLabel,
-          score: payload.leak_score,
-          severity: payload.severity_tier,
-          monthlyLeak: payload.estimated_monthly_leak_usd,
-          bookingUrl: resolvedBooking,
-        }),
-      })
-    } catch {
-      // A confirmation email failure must not block the audit response.
-    }
+    // Respond immediately, then deliver the webhook and the Plunk confirmation
+    // after the response so a slow n8n workflow never blocks the visitor.
+    after(async () => {
+      const dispatched = await dispatchAudit(payload)
+      if (!dispatched.ok) console.warn('[audit] n8n dispatch failed:', dispatched.error)
+      try {
+        await trackPlunkEvent({
+          email,
+          event: 'revenue_audit_submitted',
+          data: { audit_type: payload.audit_type, leak_score: payload.leak_score, severity_tier: payload.severity_tier, estimated_monthly_leak_usd: payload.estimated_monthly_leak_usd },
+        })
+        await sendPlunkEmail({
+          to: email,
+          subject: `Your ${auditLabel} Score: ${payload.leak_score}/100`,
+          body: buildDiagnosticEmail({
+            firstName,
+            companyName,
+            auditName: auditLabel,
+            score: payload.leak_score,
+            severity: payload.severity_tier,
+            monthlyLeak: payload.estimated_monthly_leak_usd,
+            bookingUrl: resolvedBooking,
+          }),
+        })
+      } catch {
+        // A confirmation email failure must not affect the visitor.
+      }
+    })
 
-    if (!dispatched.ok) return NextResponse.json({ ok: false, error: dispatched.error }, { status: 502 })
     return NextResponse.json({
       ok: true,
-      status: dispatched.status,
+      status: 'processing',
       audit_type: payload.audit_type,
       booking_url: resolvedBooking,
       leak_score: payload.leak_score,

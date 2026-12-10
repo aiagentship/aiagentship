@@ -103,7 +103,7 @@ export function HomepageOrg() {
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
                 'Law · Accounting · Agencies · Consulting · Engineering',
-                'Live in one week',
+                'Live in two weeks',
                 'Human approval on every high-stakes action',
                 '100% Client-Owned Stack',
               ].map((pill) => (
@@ -259,7 +259,7 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in one week)</span>
+          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in two weeks)</span>
           <h2 id="harness-layers-h" className="mt-3">Eight layers between a raw document and an approved action.</h2>
           <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each layer removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

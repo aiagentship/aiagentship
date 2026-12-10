@@ -83,7 +83,7 @@ description: SOW tracking, scope-creep detection, client status briefs
 organization_stage: Growth Business
 sources_connected: 7
 readiness_score: 78 / 100
-rollout: One week
+rollout: Two weeks
 
 ## Priority connectors
 1. Google Drive

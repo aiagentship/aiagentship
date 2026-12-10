@@ -11,7 +11,7 @@ const PILLARS: Pillar[] = ['All 24 Niches', 'Company Brain', 'Agent Factory Harn
 type Stage = 'Startup / Boutique' | 'Growth Business' | 'Enterprise'
 const STAGES: Stage[] = ['Startup / Boutique', 'Growth Business', 'Enterprise']
 const STAGE_GUIDE: Record<Stage, string> = {
-  'Startup / Boutique': 'Start with the fixed $2,500 Company Brain deployment plus optional $500/mo FinOps Care. One high-value workflow, one week.',
+  'Startup / Boutique': 'Start with the fixed $2,500 Company Brain deployment plus optional $500/mo FinOps Care. One high-value workflow, two weeks.',
   'Growth Business': 'Layer on departmental Domain-Trained Expert Agents in the Company Harness as the first workflow proves quality and cost per completed task.',
   Enterprise: 'Deploy private VPC Company Harnesses with Precision RAG & Fine-Tuning, governed MCP, and Agentic Document Processing across departments.',
 }

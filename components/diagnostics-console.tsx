@@ -3,10 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
 import { DIAGNOSTIC_ASSUMED_RATE, recoveryFor } from '@/lib/diagnostics'
+import { FEATURED_VERTICALS } from '@/lib/industries/featured'
 
-const FIRM_TYPES = ['Agency / Creative / Marketing', 'Management / Strategy Consultancy', 'Accounting / Advisory / Legal', 'IT / Engineering Services'] as const
+const FIRM_TYPES = [...FEATURED_VERTICALS.map((vertical) => vertical.name), 'Other']
 const AGENT_SCOPES = ['Single Workflow Agent', 'Multi-Agent Workforce', 'Custom Agent Factory'] as const
-const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack / Teams', 'Notion / ClickUp / Asana', 'HubSpot / CRM', 'Xero / QuickBooks'] as const
+const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack / Teams', 'Notion / ClickUp / Asana', 'HubSpot / CRM', 'Xero / QuickBooks', 'Other'] as const
+const PRIORITIES = ['Recover unbilled hours', 'Protect scope and margin', 'Speed up invoicing and cash', 'Reduce rework and missed deadlines'] as const
 
 const TAB_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
@@ -26,6 +28,8 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   const [agentScope, setAgentScope] = useState(prefill?.agentScope ?? '')
   const [bottleneck, setBottleneck] = useState(prefill?.bottleneck ?? '')
   const [stack, setStack] = useState<string[]>([])
+  const [priority, setPriority] = useState('')
+  const [notes, setNotes] = useState('')
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [companyName, setCompanyName] = useState('')
@@ -64,10 +68,12 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       if (!agentScope) return 'Select your target agent workforce scope.'
     }
     if (current === 1 && !bottleneck) return 'Choose the bottleneck that costs you the most.'
+    if (current === 2 && !priority) return 'Select what the first agent should fix.'
     if (current === 3) {
       if (!firstName.trim()) return 'Enter your first name.'
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
       if (!companyName.trim()) return 'Enter your firm name.'
+      if (!companyUrl.trim()) return 'Enter your website URL so the agent can research your firm.'
     }
     return ''
   }
@@ -79,46 +85,66 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     setStep((current) => Math.min(3, current + 1))
   }
 
-  async function submit() {
+  function bookingWithContact(base: string, name: string, mail: string) {
+    try {
+      const url = new URL(base)
+      if (name) url.searchParams.set('name', name)
+      if (mail) url.searchParams.set('email', mail)
+      return url.toString()
+    } catch {
+      return base
+    }
+  }
+
+  function submit() {
     const message = validationError(3)
     if (message) { setError(message); return }
     setError('')
-    setStatus('submitting')
-    try {
-      const response = await fetch('/api/audit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          audit_type: audit.type,
-          first_name: firstName.trim(),
-          email: email.trim(),
-          company_name: companyName.trim(),
-          company_url: companyUrl.trim(),
-          firm_type: firmType,
-          agent_workforce_scope: agentScope,
-          avg_hourly_rate: `Assumed $${DIAGNOSTIC_ASSUMED_RATE}/hr`,
-          leak_score: recovery.leakScore,
-          severity_tier: recovery.severity,
-          estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
-          answers: {
-            bottleneck_question: audit.bottleneck.label,
-            bottleneck,
-            current_stack: stack,
-            monthly_billable_hours_recovered: recovery.monthlyHours,
-            annual_margin_reclaimed: recovery.annualMargin,
-            assumed_blended_rate_usd: DIAGNOSTIC_ASSUMED_RATE,
-            recovery_stack: audit.recoveryStack,
-          },
-        }),
-      })
-      const data = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
-      if (typeof data.booking_url === 'string' && data.booking_url) setBookingUrl(data.booking_url)
-      setStatus('sent')
-    } catch (err) {
-      setStatus('idle')
-      setError(err instanceof Error ? err.message : 'Submission failed. Please try again.')
+    const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/diagnostics'
+    const payload = {
+      audit_type: audit.type,
+      first_name: firstName.trim(),
+      email: email.trim(),
+      company_name: companyName.trim(),
+      company_url: companyUrl.trim(),
+      firm_type: firmType,
+      agent_workforce_scope: agentScope,
+      avg_hourly_rate: `Assumed $${DIAGNOSTIC_ASSUMED_RATE}/hr`,
+      leak_score: recovery.leakScore,
+      severity_tier: recovery.severity,
+      estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
+      answers: {
+        firm_type: firmType,
+        agent_workforce_scope: agentScope,
+        bottleneck_question: audit.bottleneck.label,
+        bottleneck,
+        current_stack: stack,
+        first_priority: priority,
+        notes,
+        monthly_billable_hours_recovered: recovery.monthlyHours,
+        annual_margin_reclaimed: recovery.annualMargin,
+        assumed_blended_rate_usd: DIAGNOSTIC_ASSUMED_RATE,
+        recovery_stack: audit.recoveryStack,
+        source_page: sourcePage,
+        diagnostic_version: '2.0',
+      },
     }
+
+    // Show the result instantly and let the webhook finish in the background.
+    setBookingUrl(bookingWithContact('https://cal.com/rajivbhusalapp/ai-recovery-plan-call', firstName.trim(), email.trim()))
+    setStatus('sent')
+    void fetch('/api/audit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}))
+        if (typeof data.booking_url === 'string' && data.booking_url) setBookingUrl(data.booking_url)
+      })
+      .catch(() => {
+        // The plan is already on screen; a webhook failure must not block it.
+      })
   }
 
   async function copyAgentPrompt() {
@@ -185,7 +211,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
                   type="button"
                   onClick={() => toggleStack(option)}
                   aria-pressed={stack.includes(option)}
-                  className={`ui-text flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-[15px] font-semibold transition-colors ${stack.includes(option) ? 'border-[#0D4A36] bg-[#E7F0EB] text-[#0D4A36]' : 'border-slate-300 bg-white text-slate-900 hover:border-slate-900'}`}
+                  className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-[15px] font-semibold transition-colors ${stack.includes(option) ? 'border-[#0D4A36] bg-[#E7F0EB] text-[#0D4A36]' : 'border-slate-300 bg-white text-slate-900 hover:border-slate-900'}`}
                 >
                   <span>{option}</span>
                   <span aria-hidden="true" className="text-base">{stack.includes(option) ? '✓' : '+'}</span>
@@ -193,6 +219,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
               ))}
             </div>
           </fieldset>
+          {fieldset('What should the first agent fix?', PRIORITIES, priority, setPriority, 'radio', 'first_priority')}
         </>}
 
         {step === 3 && <>
@@ -202,7 +229,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
               <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Monthly billable hours recovered</p><p className="mt-1 text-xl font-bold">{recovery.monthlyHours.toLocaleString()} hrs</p></div>
               <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Annual margin reclaimed</p><p className="mt-1 text-xl font-bold">${recovery.annualMargin.toLocaleString()}</p></div>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Planning estimates from team size and the bottleneck you selected, assuming a ${DIAGNOSTIC_ASSUMED_RATE}/hr blended rate. Not a guarantee.</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Planning estimates from your agent workforce scope and the bottleneck you selected, assuming a ${DIAGNOSTIC_ASSUMED_RATE}/hr blended rate. Not a guarantee.</p>
             <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Your 3-agent recovery stack</p>
             <ul className="mt-1 space-y-1 text-[13px] text-slate-700">{audit.recoveryStack.map((agent) => <li key={agent}>• {agent}</li>)}</ul>
           </div>
@@ -211,17 +238,18 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
             <div><label htmlFor="dx-first" className="block text-[13px] font-semibold">First name <span className="text-red-600">*</span></label><input id="dx-first" name="first_name" autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
             <div><label htmlFor="dx-email" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label><input id="dx-email" name="email" type="email" autoComplete="email" spellCheck={false} value={email} onChange={(event) => setEmail(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
             <div><label htmlFor="dx-company" className="block text-[13px] font-semibold">Firm name <span className="text-red-600">*</span></label><input id="dx-company" name="company_name" autoComplete="organization" value={companyName} onChange={(event) => setCompanyName(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
-            <div><label htmlFor="dx-url" className="block text-[13px] font-semibold">Website URL <span className="text-slate-400">(optional)</span></label><input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" value={companyUrl} onChange={(event) => setCompanyUrl(event.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" /></div>
+            <div><label htmlFor="dx-url" className="block text-[13px] font-semibold">Website URL <span className="text-red-600">*</span></label><input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" required value={companyUrl} onChange={(event) => setCompanyUrl(event.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" /></div>
+            <div className="sm:col-span-2"><label htmlFor="dx-notes" className="block text-[13px] font-semibold">Anything the agent should know? <span className="text-slate-400">(optional)</span></label><textarea id="dx-notes" name="notes" rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={submit} disabled={status === 'submitting'} className="glass-button glass-button--primary w-full sm:w-auto">{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Send Full Recovery Plan & Book Your Call →'}</button>
+            <button type="button" onClick={submit} disabled={status === 'sent'} className="glass-button glass-button--primary w-full sm:w-auto">{status === 'sent' ? 'Recovery plan sent' : 'Send Full Recovery Plan →'}</button>
             <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
           </div>
           {status === 'sent' && (
             <div className="rounded-xl border border-[#0D4A36]/20 bg-[#F7FAF8] p-4" aria-live="polite">
               <p className="text-[13px] font-semibold text-[#0D4A36]">Recovery plan sent. Your PDF blueprint is on its way by email.</p>
               <a href={bookingUrl} className="glass-button glass-button--primary mt-3 w-full sm:w-auto">Book Your AI Systems Recovery Plan Call →</a>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">30-minute Cal Video session · You’ll leave with: your top priority leak fixes, a one week deployment plan for your first AI Expert Agent, and a phased expansion sequence across your firm.</p>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">30-minute Cal Video session · You'll leave with: your top priority leak fixes, a two week deployment plan for your first AI Expert Agent, and a phased expansion sequence across your firm.</p>
             </div>
           )}
         </>}

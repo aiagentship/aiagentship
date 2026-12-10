@@ -102,6 +102,6 @@ export function fallbackDeploymentPricingFor(slug: string): { tier: string; pric
   return {
     tier: 'Company Brain + Agentic Document Processing',
     price: 'From $2,500 + $500/mo',
-    body: 'Start with a one week Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+    body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
   }
 }

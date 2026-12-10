@@ -279,7 +279,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 **Copy Angle:** Eliminates fragmented silos. Structures SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled memory layer with zero forced migration off existing tools (Drive, Notion, Slack).
 
-**Exact Deliverable Boundaries (Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in one week.
+**Exact Deliverable Boundaries (Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in two weeks.
 
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
 
@@ -320,11 +320,11 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 ## Infrastructure facts
 
 - **8-Layer Company Harness Architecture:** Company Brain; Model Router, Precision RAG & Fine-Tuning; Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
-- **Company Brain Deployment:** $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week. Zero migration.
+- **Company Brain Deployment:** $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). Two weeks. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
-- **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a one week deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
+- **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a two weeks deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **ICP:** Service Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
 - **Workflows library:** ${absoluteUrl('/workflows')}
@@ -343,7 +343,7 @@ Service firms sell expertise, judgment, and deliverables. The commercial chain i
 
 ## Flagship entry use case
 
-While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest one week deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
+While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest two weeks deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
 
 ## Production workflows
 
@@ -360,11 +360,11 @@ ${SERVICES.body}
 
 ## Flagship entry use case
 
-While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest one week deployment wedge for service firms is the Domain-Trained Project Management & Delivery Expert Agent, automating SOW tracking, scope-creep detection, and client status reporting.
+While our Company Brain and 8-Layer Harness power 25 departments across 24 verticals, our fastest two weeks deployment wedge for service firms is the Domain-Trained Project Management & Delivery Expert Agent, automating SOW tracking, scope-creep detection, and client status reporting.
 
 ## Offers
 
-- Company Brain Deployment: $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week.
+- Company Brain Deployment: $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). Two weeks.
 - Company Harness & Agent Factory: Custom Scope. One to two weeks.
 - Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Precision RAG & Fine-Tuning: Precision RAG included in every Company Brain; targeted fine-tuning where metrics justify it.
@@ -383,7 +383,7 @@ ${agentDefinitionsMarkdown()}
 
 ## Deployment (one-time, client-owned infrastructure)
 
-- **01 // Single Workflow Agent:** $5,000. One Domain-Trained Expert Agent with SKILL.md and guardrails, permissioned company-brain/ Markdown, governed MCP connectors, deterministic math and citation checks, and Slack or Telegram HITL approval cards. Live in one week. Fits any service firm, from a solo principal to a large practice, proving ROI on one workflow first.
+- **01 // Single Workflow Agent:** $5,000. One Domain-Trained Expert Agent with SKILL.md and guardrails, permissioned company-brain/ Markdown, governed MCP connectors, deterministic math and citation checks, and Slack or Telegram HITL approval cards. Live in two weeks. Fits any service firm, from a solo principal to a large practice, proving ROI on one workflow first.
 - **02 // Multi-Agent Workforce:** $12,000 to $25,000. End to end Client to Cash agent team (Intake, Scope Guard, Delivery, Billing), full 8-Layer Company Harness, Agentic Document Processing for SOWs, contracts, and invoices, shared memory graph, and golden evaluation sets. Live in 2 to 4 weeks.
 - **03 // Custom Agent Factory:** Custom Scope ($25,000+). Self minting Agent Factory infrastructure, sandboxed long running agent compute clusters, custom eval and retraining pipelines, and high concurrency orchestration.
 
@@ -447,7 +447,7 @@ Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and one week rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com/rajivbhusalapp/scopingcall when you want a human walkthrough.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the 60s Company Brain Audit for a knowledge map and two weeks rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at https://cal.com/rajivbhusalapp/scopingcall when you want a human walkthrough.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -473,7 +473,7 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## Pricing
 
-- Company Brain Deployment: $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week.
+- Company Brain Deployment: $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). Two weeks.
 - Company Harness & Agent Factory: Custom Scope. One to two weeks.
 - Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Details: ${absoluteUrl('/pricing')}
@@ -500,7 +500,7 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 
 ## Offers
 
-- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week.
+- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). Two weeks.
 - [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): included in the $12,000 to $25,000 Multi-Department Operating System, or scoped after the Billable-Hour Recovery Plan diagnostic. One to two weeks.
 - [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, quoted per document volume. One to two weeks.
 - [Pricing](${absoluteUrl('/pricing')})
@@ -640,7 +640,7 @@ export const PUBLIC_PAGES = [
   { path: '/workflows/insights', title: `Insights | ${BRAND.name}`, description: 'Field notes on billable hour recovery, client input, scope control, delivery, Company Brain, and the Agent Factory. Written for people and published as Markdown for agents.' },
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
-  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'one week delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
+  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'two weeks delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
   { path: '/glossary', title: `AI Agent Glossary | ${BRAND.name}`, description: 'Plain definitions of Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, ADP, Forward Deployed Operator, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak.' },
   { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect diagnostic, document, agent, and analytics data. We do not sell personal information.' },
   { path: '/terms', title: `Terms & Conditions | ${BRAND.name}`, description: 'Terms for the site, audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing.' },

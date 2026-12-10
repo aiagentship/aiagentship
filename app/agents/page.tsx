@@ -184,7 +184,7 @@ export default function AgentsPage() {
             <li>
               <strong className="text-foreground">Deployment · Single Workflow Sprint</strong>: $5,000 one-time.
               One high leakage workflow, one Expert Agent, governed connectors, and Slack or Telegram approvals.
-              Live in one week.
+              Live in two weeks.
             </li>
             <li>
               <strong className="text-foreground">Deployment · Multi-Department Operating System</strong>: $12,000

@@ -46,7 +46,7 @@ export function buildDiagnosticEmail(input: {
         <p style="margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#0D4A36;font-weight:700;">What you will receive</p>
         <ul style="margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.7;color:#3F3F46;">
           <li><strong>Your PDF blueprint is coming by email.</strong> It is being compiled now and will arrive shortly.</li>
-          <li>Your one week deployment plan for the first AI Expert Agent and a phased expansion sequence across your firm.</li>
+          <li>Your two weeks deployment plan for the first AI Expert Agent and a phased expansion sequence across your firm.</li>
           <li>The 3-agent recovery stack recommended for your firm.</li>
           <li>A copy of your score, severity, and planning estimate.</li>
         </ul>
@@ -59,7 +59,7 @@ export function buildDiagnosticEmail(input: {
           </td>
         </tr>
       </table>
-      <p style="margin:0 0 20px;font-size:12.5px;line-height:1.6;color:#6E6E73;">30-minute Cal Video session · You'll leave with: your top priority leak fixes, a one week deployment plan for your first AI Expert Agent, and a phased expansion sequence across your firm.</p>
+      <p style="margin:0 0 20px;font-size:12.5px;line-height:1.6;color:#6E6E73;">30-minute Cal Video session · You'll leave with: your top priority leak fixes, a two weeks deployment plan for your first AI Expert Agent, and a phased expansion sequence across your firm.</p>
 
       <p style="margin:0 0 6px;font-size:14px;line-height:1.6;color:#3F3F46;">You can keep reading while you wait:</p>
       <p style="margin:0 0 20px;font-size:14px;line-height:1.6;"><a href="https://www.aiagentship.com/diagnostics" style="color:#0D4A36;font-weight:600;">All diagnostics</a> · <a href="https://www.aiagentship.com/workflows" style="color:#0D4A36;font-weight:600;">Production workflows</a></p>
