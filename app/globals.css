@@ -656,3 +656,19 @@ main .text-\[15\.5px\] { font-size: 18.5px; }
 .prose-premium pre code { padding:0; background:transparent; color:inherit; }
 .prose-premium blockquote { margin:1rem 0; padding-left:1rem; border-left:2px solid #0D4A36; color:#6E6E73; }
 .prose-premium > :first-child { margin-top:0; }
+
+/* Form legibility inside the diagnostic console: keep Handjet for the technical chrome,
+   use the editorial face for questions, legends, and option text. */
+.audit-console { color-scheme: light; }
+.audit-console label,
+.audit-console legend,
+.audit-console p,
+.audit-console span,
+.audit-console summary,
+.audit-console button:not(.glass-button) {
+  font-family: var(--font-inter), sans-serif;
+}
+.audit-console label { color: #111111; font-size: 15px; font-weight: 500; }
+.audit-console legend { color: #111111; font-size: 15px; font-weight: 600; }
+.audit-console input[type='checkbox'],
+.audit-console input[type='radio'] { accent-color: #0D4A36; }
