@@ -679,3 +679,11 @@ main .text-\[15\.5px\] { font-size: 18.5px; }
 .audit-console input[type='checkbox'],
 .audit-console input[type='radio'] { accent-color: #0D4A36; }
 .audit-console label:has(input:checked) { background-color: #E7F0EB !important; border-color: #0D4A36 !important; }
+
+/* Guaranteed-legible UI text for interactive controls. */
+.ui-text,
+.ui-text * {
+  font-family: var(--font-inter), sans-serif !important;
+  letter-spacing: 0;
+}
+.ui-text { -webkit-text-fill-color: currentColor; }

@@ -178,12 +178,18 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
           <p className="text-[13px] leading-relaxed text-slate-600">Which systems hold your client request, delivery, and billing truth today? Select all that apply.</p>
           <fieldset>
             <legend className="text-[13px] font-semibold">Current core stack</legend>
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
               {STACK.map((option) => (
-                <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${stack.includes(option) ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
-                  <input type="checkbox" name="current_stack" checked={stack.includes(option)} onChange={() => toggleStack(option)} className="h-4 w-4 shrink-0 accent-[#0D4A36]" />
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => toggleStack(option)}
+                  aria-pressed={stack.includes(option)}
+                  className={`ui-text flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-[15px] font-semibold transition-colors ${stack.includes(option) ? 'border-[#0D4A36] bg-[#E7F0EB] text-[#0D4A36]' : 'border-slate-300 bg-white text-slate-900 hover:border-slate-900'}`}
+                >
                   <span>{option}</span>
-                </label>
+                  <span aria-hidden="true" className="text-base">{stack.includes(option) ? '✓' : '+'}</span>
+                </button>
               ))}
             </div>
           </fieldset>
