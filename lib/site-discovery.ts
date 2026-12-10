@@ -518,6 +518,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 ## Public resources
 
 - [Workflows library](${absoluteUrl('/workflows')}): production workflow blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.
+- [Diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics. Full text for agents at ${absoluteUrl('/diagnostics.md')}.
 - [Insights](${absoluteUrl('/workflows/insights')}): field notes on billable hour recovery, client input, scope, and delivery. Full text for agents at ${absoluteUrl('/workflows/insights.md')}.
 - [Glossary](${absoluteUrl('/glossary')}): plain definitions of the entities and terms used across the site.
 - [Agent Factory](${absoluteUrl('/agent-factory')}): 100 departmental use cases across 25 departments.
