@@ -5,6 +5,7 @@ import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { LifecycleLayers } from '@/components/lifecycle-layers'
+import { DeliveryModelShift } from '@/components/delivery-model-shift'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { CalibrationLoop } from '@/components/calibration-loop'
@@ -136,8 +137,6 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      <AgentWorkforceShowcase />
-
       <ArchitectureSpotlight />
 
       <WhyChooseUs />
@@ -185,7 +184,7 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">[ 03 // THE CLIENT-TO-CASH SOLUTION ]</span>
+          <span className="section-eyebrow font-tech">THE CLIENT-TO-CASH SOLUTION</span>
           <h2 id="solution-h" className="mt-3">The Solution: An AI-native client-to-cash system.</h2>
           <h3 className="mt-3 text-lg font-semibold">Agents that do real operational work inside that system.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
@@ -213,6 +212,10 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <DeliveryModelShift />
+
+      <AgentWorkforceShowcase />
 
       <section className="py-20 px-6" aria-labelledby="departments-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">

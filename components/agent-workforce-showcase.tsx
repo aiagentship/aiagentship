@@ -59,7 +59,7 @@ const agents = [
 
 export function AgentWorkforceShowcase() {
   return (
-    <section className="agent-showcase-section py-20 px-6" aria-labelledby="agent-workforce-h">
+    <section id="agentic-workforce" className="agent-showcase-section scroll-mt-28 py-20 px-6" aria-labelledby="agent-workforce-h">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="section-eyebrow font-tech">[ 01 // AGENTIC WORKFORCE ]</span>

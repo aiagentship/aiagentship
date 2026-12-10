@@ -1,4 +1,4 @@
-import { COMPANY_HARNESS_PRICING } from './offer.ts'
+import { COMPANY_HARNESS_PRICING, DELIVERY_PRICING } from './offer.ts'
 
 export type InfrastructurePillar = {
   id: string
@@ -49,7 +49,7 @@ export const PRECISION_RAG_FINE_TUNING = {
   audit: '/audits/company-harness',
 } as const
 
-export const CURRENT_OFFERS = COMPANY_HARNESS_PRICING.tiers.map((tier) => ({
+export const CURRENT_OFFERS = [...COMPANY_HARNESS_PRICING.tiers, ...DELIVERY_PRICING.tiers].map((tier) => ({
   name: tier.name,
   price: tier.price,
   meta: tier.meta,
