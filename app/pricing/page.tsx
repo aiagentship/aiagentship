@@ -7,12 +7,12 @@ import { PricingStageGuide } from '@/components/pricing-stage-guide'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Build + Managed Runtime & FinOps. Custom infrastructure build inside your stack on your AI provider keys, then $1 per 1M tokens of agent activity with a $250/mo minimum and enterprise tiers at 1B+. Zero API markup, context caching, spend guardrails, and an Agent Observability Ledger.', '/pricing')
+export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Forward-Deployed Integration + Managed Harness Runtime. $5,000 single workflow sprint or $12,000 to $25,000 multi-department operating system, then $500/mo including 100M orchestrated tokens with graduated volume tiers. Zero LLM provider markup.', '/pricing')
 
 export default function PricingPage() {
   return (
     <ContentShell>
-      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Build once. Run it on your own keys, at cost.</h1><p className="mt-4 max-w-3xl text-lg text-muted-foreground">A one-time Company Brain, ADP, and 6-department Harness build inside your infrastructure. Then a managed runtime at $1 per 1M tokens of agent activity, with a $250/mo minimum, pass-through model costs at zero markup, and enterprise volume tiers at 1B+ tokens per month.</p></header>
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">You own the stack. We run the Harness.</h1><p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">Forward-deployed integration plus managed runtime: $5,000 for one workflow sprint or $12,000 to $25,000 across departments, then $500/mo including 100M orchestrated tokens. Overage is $5 per 1M from 100M, $2.50 from 500M, and $1 above 2B. Connect your own Anthropic, OpenAI, or Google keys and pay raw provider rates.</p></header>
       <CompanyHarnessPricing />
       <PricingStageGuide />
       <CompanyHarnessFaq />

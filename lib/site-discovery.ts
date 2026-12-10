@@ -173,10 +173,10 @@ export const structuredData = {
       areaServed: 'Worldwide',
       offers: {
         '@type': 'Offer',
-        price: '2500',
+        price: '5000',
         priceCurrency: 'USD',
         url: absoluteUrl('/pricing'),
-        description: 'Company Brain is built in Phase 01 with a custom scope, then runs at $1 per 1M tokens of agent activity ($250/mo minimum). Company Harness and Agentic Document Processing are scoped separately.',
+        description: 'Company Brain is deployed in a $5,000 single workflow sprint or as part of a $12,000 to $25,000 multi-department operating system, then runs on the $500/mo managed Harness runtime with 100M orchestrated tokens included.',
       },
     },
     {
@@ -194,11 +194,10 @@ export const structuredData = {
 
 export const serializeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
 
-// Pricing page structured data: the three current infrastructure offers.
+// Pricing page structured data: the current deployment offers.
 const OFFER_PRICE: Record<string, string | undefined> = {
-  'Company Brain Deployment': '2500',
-  'Company Harness & Agent Factory': undefined,
-  'Agentic Document Processing / ADP': undefined,
+  'Single Workflow / Department Sprint': '5000',
+  'Multi-Department Operating System': undefined,
 }
 
 export const pricingStructuredData = () => ({
@@ -321,7 +320,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 ## Infrastructure facts
 
 - **8-Layer Company Harness Architecture:** Company Brain; Model Router, Precision RAG & Fine-Tuning; Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
-- **Company Brain Deployment:** Phase 01 custom build + $1 per 1M tokens ($250/mo minimum). One week. Zero migration.
+- **Company Brain Deployment:** $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
@@ -365,7 +364,7 @@ While our Company Brain and 8-Layer Harness power 25 departments across 24 verti
 
 ## Offers
 
-- Company Brain Deployment: Phase 01 custom build + $1 per 1M tokens ($250/mo minimum). One week.
+- Company Brain Deployment: $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week.
 - Company Harness & Agent Factory: Custom Scope. One to two weeks.
 - Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Precision RAG & Fine-Tuning: Precision RAG included in every Company Brain; targeted fine-tuning where metrics justify it.
@@ -382,20 +381,21 @@ export const pricingMarkdown = () => `# Pricing
 
 ${agentDefinitionsMarkdown()}
 
-## Core infrastructure offers
+## Deployment (one-time, client-owned infrastructure)
 
-- **Company Brain Deployment:** Phase 01 custom build + $1 per 1M tokens ($250/mo minimum). One week. Includes ingestion and structuring, permissioned access, continuous sync, and live MCP integration. **Exact Deliverable Boundaries:** up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in one week.
-- **Company Harness & Agent Factory:** Custom Scope, scoped via the 60s Harness Audit. One to two weeks.
-- **Agentic Document Processing / ADP:** Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. One to two weeks.
-- **Ownership:** Clients own 100% of code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API/compute billing. Zero token markup.
-- **Primary action:** Get My Billable-Hour Recovery Plan -> ${absoluteUrl('/diagnostics/billable-hour-leak')}
+- **Single Workflow / Department Sprint:** $5,000. One high leakage workflow, one Domain-Trained Expert Agent, governed MCP connectors, deterministic checks, Slack or Telegram approvals, and full repo ownership. Live in one week. Best for 5 to 15 person firms.
+- **Multi-Department Operating System:** $12,000 to $25,000, scoped by firm size and workflow complexity. Full 8-Layer Company Harness, multi-agent routing, custom document processing pipelines, golden evaluation datasets, and team onboarding. Best for 15 to 100+ person firms.
 
-## Built for Every Stage
+## Managed Harness Runtime (optional, ongoing)
 
-- **Startups / Boutique Firms:** Start with the Phase 01 build, then run at $1 per 1M tokens ($250/mo minimum). One high-value workflow, one week, to scale Service-as-Software fast.
-- **Growth Businesses:** Layer on departmental Domain-Trained Expert Agents in the Company Harness.
-- **Enterprises:** Deploy private VPC Company Harnesses with Precision RAG & Fine-Tuning and Agentic Document Processing.
-- Forward Deployed Operators deploy across Startups, Growth Businesses, and Enterprises in all 24 verticals.
+- **$500/mo**, including up to 100M orchestrated tokens. That is enough for roughly 10,000 to 20,000 governed agent runs for a typical 5 to 15 person service firm.
+- **Overage:** $5.00 per 1M tokens from 100M to 500M; $2.50 per 1M from 500M to 2B; $1.00 per 1M above 2B.
+- **Covers:** continuous SKILL.md and golden eval retraining from every Slack or Telegram Approve, Edit, or Reject; FinOps optimization such as prompt caching, model routing, and context pruning; 24/7 connector, MCP, and sandboxed runtime health monitoring; spend alerts at 80% of budget with an optional hard cap.
+- **Self-hosted option:** you own the code, the Markdown Company Brain, and the infrastructure, so the managed runtime is optional if you maintain and tune it internally.
+
+## Zero LLM Provider Markup. Transparent Harness Metering.
+
+You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw provider rates directly, with zero markup on model tokens. The $500/month Managed Runtime covers the governance layer: deterministic verification, audit logging, MCP connector uptime, and continuous SKILL.md retraining from your team edits.
 
 Source: ${absoluteUrl('/pricing.md')}
 Updated: ${SITE_UPDATED}
@@ -472,7 +472,7 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## Pricing
 
-- Company Brain Deployment: Phase 01 custom build + $1 per 1M tokens ($250/mo minimum). One week.
+- Company Brain Deployment: $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week.
 - Company Harness & Agent Factory: Custom Scope. One to two weeks.
 - Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Details: ${absoluteUrl('/pricing')}
@@ -499,9 +499,9 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 
 ## Offers
 
-- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): Phase 01 custom build + $1 per 1M tokens ($250/mo minimum). One week.
-- [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): Custom Scope, scoped via the 60s Harness Audit. One to two weeks.
-- [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, scoped via the 60s Document Audit. One to two weeks.
+- [Company Brain Deployment](${absoluteUrl('/what-we-ship/company-brain')}): $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included). One week.
+- [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): included in the $12,000 to $25,000 Multi-Department Operating System, or scoped after the Billable-Hour Recovery Plan diagnostic. One to two weeks.
+- [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, quoted per document volume. One to two weeks.
 - [Pricing](${absoluteUrl('/pricing')})
 
 ## Key facts
@@ -522,7 +522,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 - [Glossary](${absoluteUrl('/glossary')}): plain definitions of the entities and terms used across the site.
 - [Agent Factory](${absoluteUrl('/agent-factory')}): 100 departmental use cases across 25 departments.
 - [AI Departments](${absoluteUrl('/ai-departments')}): the department-by-department operating model on one Company Harness.
-- [Company Brain](${absoluteUrl('/what-we-ship/company-brain')}): shared knowledge layer, Phase 01 custom build + $1 per 1M tokens ($250/mo minimum).
+- [Company Brain](${absoluteUrl('/what-we-ship/company-brain')}): shared knowledge layer, $5,000 workflow sprint or $12,000 to $25,000 multi-department, plus $500/mo runtime (100M tokens included).
 - [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): runtime, model router, sandboxed compute, MCP, and approvals.
 - [Precision RAG & Fine-Tuning](${absoluteUrl('/what-we-ship/fine-tuning')}): RAG included in every Brain; fine-tuning where metrics justify it.
 - [Agentic Document Processing (ADP)](${absoluteUrl('/what-we-ship/document-processing')}): human-grade visual parsing with bounding-box citations.
@@ -626,7 +626,7 @@ export const PUBLIC_PAGES = [
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Build + Managed Runtime & FinOps: a custom Phase 01 infrastructure build inside your stack, then $1 per 1M tokens of agent activity with a $250/mo minimum and enterprise tiers at 1B+. Zero API markup.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Forward-Deployed Integration + Managed Harness Runtime: $5,000 single workflow sprint or $12,000 to $25,000 multi-department, then $500/mo including 100M orchestrated tokens with graduated volume tiers. Zero LLM provider markup.' },
   { path: '/company-harness', title: `Company Harness & Domain-Trained Expert Agents | ${BRAND.name}`, description: 'The Company Harness that gives every department a Domain-Trained Expert Agent: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
   { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },

@@ -1,22 +1,22 @@
 const stages = [
   {
     name: 'Startups / Boutique Firms',
-    price: 'Build + $1 / 1M tokens',
-    body: 'Start with the Phase 01 infrastructure build, then run the managed runtime at $1 per 1M tokens with a $250/mo minimum. One high-value workflow, live in one week.',
+    price: '$5,000 + $500/mo',
+    body: 'One Workflow or Department Sprint: a single high-leakage workflow, one Domain-Trained Expert Agent, governed connectors, and Slack or Telegram approvals. Live in one week.',
     href: '/diagnostics/billable-hour-leak',
     cta: 'Get My Billable-Hour Recovery Plan →',
   },
   {
     name: 'Growth Businesses',
-    price: 'Scale token volume',
-    body: 'Layer departmental Expert Agents on the same Harness. Token volume grows with the work, and context caching plus smart routing keep the direct API bill down.',
+    price: '$12,000 to $25,000 + usage',
+    body: 'The Multi-Department Operating System across Project Ops, Accounting, HR / People Ops, and Sales Ops, with the full 8-Layer Harness and team onboarding.',
     href: '/diagnostics/billable-hour-leak',
     cta: 'Get My Billable-Hour Recovery Plan →',
   },
   {
     name: 'Enterprises',
-    price: 'Private VPC + volume tiers',
-    body: 'Deploy private VPC Company Harnesses with Model Router, Precision RAG and Fine-Tuning, broader MCP governance, and enterprise volume tiers at 1B+ tokens per month.',
+    price: 'Managed runtime + volume tiers',
+    body: 'Heavy usage drops to $2.50 per 1M tokens from 500M and $1 per 1M above 2B, with private VPC options and 24/7 runtime monitoring.',
     href: '/diagnostics/billable-hour-leak',
     cta: 'Get My Billable-Hour Recovery Plan →',
   },

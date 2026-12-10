@@ -58,7 +58,7 @@ export default function HowItWorksPage() {
           <span className="section-eyebrow">Why This Model</span>
           <h2 id="contrast-h" className="mt-3">Not an agency. Not another SaaS seat.</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">{contrasts.map(([left, right]) => <article key={left} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="text-[13px] font-semibold uppercase tracking-wide text-slate-500">{left}</h3><p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{right}</p></article>)}</div>
-          <p className="mt-6 text-[14px] leading-relaxed text-muted-foreground">You own 100% of the code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API and compute billing. Zero token markup.</p>
+          <p className="mt-6 text-[14px] leading-relaxed text-muted-foreground">You own 100% of the code, SKILL.md files, Markdown Company Brain, and infrastructure. You connect your own model provider keys and pay raw rates. Zero LLM provider markup, with transparent Harness metering for the governance layer.</p>
         </div>
       </section>
 

@@ -182,13 +182,19 @@ export default function AgentsPage() {
         <div className="glass-panel mt-6 p-8">
           <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
-              <strong className="text-foreground">Phase 01 · Infrastructure Build</strong>: custom scope. Company
-              Brain, ADP pipelines, and 6-department Harness deployed inside your infrastructure on your AI provider
-              keys.
+              <strong className="text-foreground">Deployment · Single Workflow Sprint</strong>: $5,000 one-time.
+              One high leakage workflow, one Expert Agent, governed connectors, and Slack or Telegram approvals.
+              Live in one week.
             </li>
             <li>
-              <strong className="text-foreground">Phase 02 · Managed Runtime</strong>: $1 per 1M tokens of agent
-              activity, $250/mo minimum, enterprise tiers at 1B+ tokens. Pass-through model cost at zero markup.
+              <strong className="text-foreground">Deployment · Multi-Department Operating System</strong>: $12,000
+              to $25,000 one-time. Full 8-Layer Harness across Project Ops, Accounting, HR / People Ops, and Sales
+              Ops.
+            </li>
+            <li>
+              <strong className="text-foreground">Managed Harness Runtime</strong>: $500/mo including 100M
+              orchestrated tokens, then $5 per 1M from 100M, $2.50 from 500M, and $1 above 2B. Zero LLM provider
+              markup.
             </li>
             <li>
               <strong className="text-foreground">60s Diagnostics</strong>: free. Billable-Hour Leak, Client Input,

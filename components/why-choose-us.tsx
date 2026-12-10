@@ -12,7 +12,7 @@ const reasons = [
   {
     n: '03',
     title: 'Owned infrastructure',
-    body: 'You own the code, SKILL.md files, Markdown Company Brain, and infrastructure. Direct pass-through API and compute billing. No token markup, no lock-in.',
+    body: 'You own the code, SKILL.md files, Markdown Company Brain, and infrastructure. Zero LLM provider markup, transparent Harness metering, and no lock-in.',
   },
 ]
 

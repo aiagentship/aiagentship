@@ -5,7 +5,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Refund Policy | ${BRAND.name}`,
-  'Refund terms for AI Agentship diagnostics, the Phase 01 infrastructure build, the Phase 02 managed runtime, custom Company Harness and Agent Factory work, and Agentic Document Processing.',
+  'Refund terms for AI Agentship diagnostics, the one-time deployment and build, the managed Harness runtime, custom Company Harness and Agent Factory work, and Agentic Document Processing.',
   '/refund-policy',
 )
 
@@ -17,8 +17,8 @@ const sections: LegalSection[] = [
       <p>We want the commercial terms to be as clear as the work. This page summarizes our standard refund practice. Your signed scope or order form controls if it differs. Nothing here reduces a right you have under local consumer law.</p>
       <ul className="list-disc space-y-1 pl-5">
         <li>60-second diagnostics: free, so there is nothing to refund.</li>
-        <li>Phase 01 infrastructure build: refundable before kickoff, partial after kickoff, not after handoff.</li>
-        <li>Phase 02 managed runtime: month to month, no refund for tokens already consumed.</li>
+        <li>One-time deployment and build: refundable before kickoff, partial after kickoff, not after handoff.</li>
+        <li>Managed Harness Runtime: month to month, no refund for tokens already consumed.</li>
         <li>Custom Company Harness or ADP work: governed by the signed scope and milestones.</li>
       </ul>
     </>,
@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
   },
   {
     id: 'build',
-    title: 'Phase 01 infrastructure build',
+    title: 'One-time deployment and build',
     body: <>
       <ul className="list-disc space-y-1 pl-5">
         <li>Cancel before kickoff: 100% refund of the one-time build fee.</li>
@@ -57,9 +57,9 @@ const sections: LegalSection[] = [
   },
   {
     id: 'runtime',
-    title: 'Phase 02 managed runtime ($1 per 1M tokens, $250/mo minimum)',
+    title: 'Managed Harness Runtime ($500/mo, 100M tokens included)',
     body: <>
-      <p>The managed runtime is month to month. The $250 minimum covers the first 250M tokens, and volume tiers apply automatically at 1B+ tokens per month. Cancel with 30 days’ notice. We do not refund token fees already consumed or the month already served, and we do not charge a cancellation fee. Model API usage is paid by you to your provider and is not refundable by us. This is not a long-term lock-in.</p>
+      <p>The managed runtime is optional and month to month. The $500 base includes 100M orchestrated tokens, with overage at $5 per 1M from 100M, $2.50 from 500M, and $1 above 2B. Cancel with 30 days’ notice. We do not refund token fees already consumed or the month already served, and we do not charge a cancellation fee. Model API usage is paid by you to your provider and is not refundable by us. Because you own the code, the Markdown Company Brain, and the infrastructure, you can also cancel and self-host. This is not a long-term lock-in.</p>
     </>,
   },
   {
@@ -107,5 +107,5 @@ const sections: LegalSection[] = [
 ]
 
 export default function RefundPolicyPage() {
-  return <LegalPage eyebrow="Legal · Billing" title="Refund Policy" updated="December 9, 2026" intro="Our standard refund practice for diagnostics, the Phase 01 build, the Phase 02 managed runtime, and custom scopes. Your signed scope controls if it differs." sections={sections} />
+  return <LegalPage eyebrow="Legal · Billing" title="Refund Policy" updated="December 9, 2026" intro="Our standard refund practice for diagnostics, the one-time build, the managed Harness runtime, and custom scopes. Your signed scope controls if it differs." sections={sections} />
 }

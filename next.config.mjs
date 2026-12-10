@@ -12,6 +12,7 @@ const nextConfig = {
       { source: '/industries', destination: '/who-we-serve', permanent: true },
       { source: '/industries/:path*', destination: '/who-we-serve/:path*', permanent: true },
       { source: '/company-brain', destination: '/what-we-ship/company-brain', permanent: true },
+      { source: '/billable-hour-leak-audit', destination: '/diagnostics/billable-hour-leak', permanent: true },
       { source: '/what-we-ship/agent-factory', destination: '/agent-factory', permanent: true },
       { source: '/agentic-crm', destination: '/diagnostics', permanent: true },
       { source: '/audits/agentic-crm', destination: '/diagnostics', permanent: true },
