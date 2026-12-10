@@ -136,10 +136,9 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       <legend className="text-[13px] font-semibold">{label}</legend>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {options.map((option) => (
-          <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold transition-colors sm:w-auto ${value === option ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
-            <input type={type} name={name ?? label} checked={value === option} onChange={() => onChange(option)} className="sr-only" />
+          <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${value === option ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
+            <input type={type} name={name ?? label} checked={value === option} onChange={() => onChange(option)} className="h-4 w-4 shrink-0 accent-[#0D4A36]" />
             <span>{option}</span>
-            <span aria-hidden="true" className={`text-[11px] ${value === option ? 'opacity-100' : 'opacity-0'}`}>✓</span>
           </label>
         ))}
       </div>
@@ -181,10 +180,9 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
             <legend className="text-[13px] font-semibold">Current core stack</legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {STACK.map((option) => (
-                <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold transition-colors sm:w-auto ${stack.includes(option) ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
-                  <input type="checkbox" name="current_stack" checked={stack.includes(option)} onChange={() => toggleStack(option)} className="sr-only" />
+                <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${stack.includes(option) ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
+                  <input type="checkbox" name="current_stack" checked={stack.includes(option)} onChange={() => toggleStack(option)} className="h-4 w-4 shrink-0 accent-[#0D4A36]" />
                   <span>{option}</span>
-                  <span aria-hidden="true" className={`text-[11px] ${stack.includes(option) ? 'opacity-100' : 'opacity-0'}`}>✓</span>
                 </label>
               ))}
             </div>
