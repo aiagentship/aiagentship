@@ -3,7 +3,7 @@ import { ContentShell } from '@/components/content-shell'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
 
-export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; prefill?: { firmType?: string; teamSize?: string; bottleneck?: string } }) {
+export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; prefill?: { firmType?: string; agentScope?: string; bottleneck?: string } }) {
   return (
     <ContentShell>
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="revenue-audit-h">

@@ -326,7 +326,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Delivery & Deadline Risk (${absoluteUrl('/diagnostics/delivery-risk')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
 - **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a one week deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
-- **Segments served:** Startups / Boutique Firms, Growth Businesses, and Enterprises, across all 24 verticals.
+- **ICP:** Service Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
 - **Workflows library:** ${absoluteUrl('/workflows')}
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (100 use cases across 25 departments)
 - **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
@@ -383,12 +383,13 @@ ${agentDefinitionsMarkdown()}
 
 ## Deployment (one-time, client-owned infrastructure)
 
-- **Single Workflow / Department Sprint:** $5,000. One high leakage workflow, one Domain-Trained Expert Agent, governed MCP connectors, deterministic checks, Slack or Telegram approvals, and full repo ownership. Live in one week. Best for 5 to 15 person firms.
-- **Multi-Department Operating System:** $12,000 to $25,000, scoped by firm size and workflow complexity. Full 8-Layer Company Harness, multi-agent routing, custom document processing pipelines, golden evaluation datasets, and team onboarding. Best for 15 to 100+ person firms.
+- **01 // Single Workflow Agent:** $5,000. One Domain-Trained Expert Agent with SKILL.md and guardrails, permissioned company-brain/ Markdown, governed MCP connectors, deterministic math and citation checks, and Slack or Telegram HITL approval cards. Live in one week. Fits any service firm, from a solo principal to a large practice, proving ROI on one workflow first.
+- **02 // Multi-Agent Workforce:** $12,000 to $25,000. End to end Client to Cash agent team (Intake, Scope Guard, Delivery, Billing), full 8-Layer Company Harness, Agentic Document Processing for SOWs, contracts, and invoices, shared memory graph, and golden evaluation sets. Live in 2 to 4 weeks.
+- **03 // Custom Agent Factory:** Custom Scope ($25,000+). Self minting Agent Factory infrastructure, sandboxed long running agent compute clusters, custom eval and retraining pipelines, and high concurrency orchestration.
 
 ## Managed Harness Runtime (optional, ongoing)
 
-- **$500/mo**, including up to 100M orchestrated tokens. That is enough for roughly 10,000 to 20,000 governed agent runs for a typical 5 to 15 person service firm.
+- **$500/mo**, including up to 100M orchestrated tokens. Agents are the users, so billing follows agent scope and token throughput, not human seats.
 - **Overage:** $5.00 per 1M tokens from 100M to 500M; $2.50 per 1M from 500M to 2B; $1.00 per 1M above 2B.
 - **Covers:** continuous SKILL.md and golden eval retraining from every Slack or Telegram Approve, Edit, or Reject; FinOps optimization such as prompt caching, model routing, and context pruning; 24/7 connector, MCP, and sandboxed runtime health monitoring; spend alerts at 80% of budget with an optional hard cap.
 - **Self-hosted option:** you own the code, the Markdown Company Brain, and the infrastructure, so the managed runtime is optional if you maintain and tune it internally.
@@ -527,7 +528,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 - [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): runtime, model router, sandboxed compute, MCP, and approvals.
 - [Precision RAG & Fine-Tuning](${absoluteUrl('/what-we-ship/fine-tuning')}): RAG included in every Brain; fine-tuning where metrics justify it.
 - [Agentic Document Processing (ADP)](${absoluteUrl('/what-we-ship/document-processing')}): human-grade visual parsing with bounding-box citations.
-- [Who We Serve](${absoluteUrl('/who-we-serve')}): ${FEATURED_VERTICALS.length} focus verticals across Startups, Growth Businesses, and Enterprises.
+- [Who We Serve](${absoluteUrl('/who-we-serve')}): Service Firms Building an Agent Workforce.
 - [Guides library](${absoluteUrl('/guides')}): answer-first playbooks on AEO, agent-ready websites, llms.txt, AI crawlers, schema, MCP, and agentic funnels.
 - [Privacy Policy](${absoluteUrl('/privacy')}): data we collect, providers, retention, rights, and our no-sale commitment.
 - [Terms & Conditions](${absoluteUrl('/terms')}): rules for the site, audits, and deployments.

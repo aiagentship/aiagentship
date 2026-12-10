@@ -31,9 +31,6 @@ export type RevenueAudit = {
   recoveryStack: string[]
 }
 
-export const FIRM_TYPES = ['Law Firm', 'Accounting or Bookkeeping', 'Marketing or Creative Agency', 'Consulting', 'IT or MSP', 'BPO or Back Office', 'Civil or Structural Engineering', 'Recruitment or Executive Search', 'Other'] as const
-export const BILLABLE_HEADCOUNTS = ['1–5', '6–20', '21–50', '50+'] as const
-export const AVG_HOURLY_RATES = ['Under $100', '$100–$200', '$200–$350', '$350+'] as const
 
 export const REVENUE_AUDITS: RevenueAudit[] = [
   {

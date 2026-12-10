@@ -17,7 +17,7 @@ export function CompanyHarnessPricing() {
 
         <div className="mt-12">
           <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">Part A · One-time deployment and build · Client-owned infrastructure</p>
-          <div className="mt-4 grid gap-5 lg:grid-cols-2">
+          <div className="mt-4 grid gap-5 lg:grid-cols-3">
             {tiers.map((tier) => (
               <article key={tier.name} className={`rounded-2xl border bg-white p-6 shadow-sm md:p-8 ${tier.popular ? 'border-slate-900' : 'border-slate-200'}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -53,16 +53,11 @@ export function CompanyHarnessPricing() {
           <div className="mt-6">
             <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">Monthly usage tier breakdown</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-[#0D4A36]/30 bg-[#F7FAF8] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#0D4A36]">Included</p>
-                <p className="mt-1 text-base font-bold">Up to 100M</p>
-                <p className="text-[12px] text-slate-600">tokens in the $500/mo base</p>
-              </div>
-              {runtime.overage.map((tier) => (
-                <div key={tier.range} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{tier.range}</p>
+              {runtime.overage.map((tier, index) => (
+                <div key={tier.range} className={index === 0 ? 'rounded-xl border border-[#0D4A36]/30 bg-[#F7FAF8] p-4' : 'rounded-xl border border-slate-200 bg-slate-50 p-4'}>
+                  <p className={`text-[10px] font-semibold uppercase tracking-wide ${index === 0 ? 'text-[#0D4A36]' : 'text-slate-500'}`}>{index === 0 ? 'Included' : tier.range}</p>
                   <p className="mt-1 text-base font-bold">{tier.price}</p>
-                  <p className="text-[12px] text-slate-600">pay as you go</p>
+                  <p className="text-[12px] text-slate-600">{index === 0 ? 'up to 100M tokens' : 'pay as you go'}</p>
                 </div>
               ))}
             </div>

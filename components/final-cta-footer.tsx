@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { BRAND, NAV_LINKS, WORKFORCE_KIT_URL } from '@/lib/offer'
-import { FEATURED_VERTICALS } from '@/lib/industries/featured'
 import { TrackLink } from '@/components/track-link'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
@@ -59,13 +58,12 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-12 space-y-10">
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
-      <div className="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {FEATURED_VERTICALS.map((vertical) => (
-          <Link key={vertical.name} href={vertical.href} className="font-tech text-[13px] tracking-wide text-slate-600 transition-colors hover:text-[#0D4A36] hover:no-underline">
-            {vertical.name}
-          </Link>
-        ))}
-      </div>
+      <p className="max-w-4xl font-tech text-[15px] leading-relaxed text-slate-600">
+        <span className="text-slate-900">Service Firms Building an Agent Workforce</span>
+        <span aria-hidden="true"> · </span>
+        Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
+      </p>
+      <Link href="/who-we-serve" className="mt-3 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore who we serve →</Link>
     </div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
           <div className="space-y-4">

@@ -118,7 +118,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       company_name: companyName,
       company_url: companyUrl,
       firm_type: String(body.firm_type ?? '').slice(0, 80),
-      billable_headcount: String(body.billable_headcount ?? '').slice(0, 60),
+      agent_workforce_scope: String(body.agent_workforce_scope ?? '').slice(0, 60),
       avg_hourly_rate: String(body.avg_hourly_rate ?? '').slice(0, 60),
       leak_score: Number(body.leak_score) || 0,
       severity_tier: String(body.severity_tier ?? '').slice(0, 20),

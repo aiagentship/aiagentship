@@ -88,7 +88,7 @@ const diagnosticOpenSchema = {
   properties: {
     audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES], description: 'Which diagnostic to open.' },
     firm_type: { type: 'string', maxLength: 80, description: 'Optional firm type to prefill.' },
-    team_size: { type: 'string', maxLength: 40, description: 'Optional team size to prefill.' },
+    agent_scope: { type: 'string', maxLength: 60, description: 'Optional target agent workforce scope to prefill.' },
     bottleneck: { type: 'string', maxLength: 160, description: 'Optional bottleneck to prefill.' },
   },
   required: ['audit_type'],
@@ -99,7 +99,7 @@ const diagnosticSubmitSchema = {
   properties: {
     audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES] },
     firm_type: { type: 'string', maxLength: 80 },
-    team_size: { type: 'string', maxLength: 40 },
+    agent_scope: { type: 'string', maxLength: 60 },
     bottleneck: { type: 'string', maxLength: 160 },
     current_stack: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10 },
     first_name: { type: 'string', maxLength: 80 },
@@ -182,13 +182,13 @@ const auditActionInput = z.object({ company_name: z.string().trim().max(160).opt
 const diagnosticOpenInput = z.object({
   audit_type: z.enum(DIAGNOSTIC_TYPES),
   firm_type: z.string().trim().max(80).optional(),
-  team_size: z.string().trim().max(40).optional(),
+  agent_scope: z.string().trim().max(60).optional(),
   bottleneck: z.string().trim().max(160).optional(),
 }).strict()
 const diagnosticSubmitInput = z.object({
   audit_type: z.enum(DIAGNOSTIC_TYPES),
   firm_type: z.string().trim().max(80),
-  team_size: z.string().trim().max(40),
+  agent_scope: z.string().trim().max(60),
   bottleneck: z.string().trim().max(160),
   current_stack: z.array(z.string().trim().max(80)).max(10).optional(),
   first_name: z.string().trim().max(80),
@@ -481,7 +481,7 @@ export function toolExecutors(): Record<string, ToolExecutor> {
             company_name: String(input.company_name ?? ''),
             company_url: String(input.company_url ?? ''),
             firm_type: String(input.firm_type ?? ''),
-            billable_headcount: String(input.team_size ?? ''),
+            agent_workforce_scope: String(input.agent_scope ?? ''),
             avg_hourly_rate: 'Provided by the agent tool',
             leak_score: recovery.leakScore,
             severity_tier: recovery.severity,
@@ -586,7 +586,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
         const slug = diagnosticSlugs[String((parsed as Input).audit_type ?? '')]
         if (!slug) return errorResult('Unknown diagnostic.')
         const params = new URLSearchParams()
-        for (const key of ['firm_type', 'team_size', 'bottleneck']) {
+        for (const key of ['firm_type', 'agent_scope', 'bottleneck']) {
           const value = (parsed as Input)[key]
           if (value) params.set(key, String(value))
         }

@@ -5,7 +5,7 @@ import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
 import { DIAGNOSTIC_ASSUMED_RATE, recoveryFor } from '@/lib/diagnostics'
 
 const FIRM_TYPES = ['Agency / Creative / Marketing', 'Management / Strategy Consultancy', 'Accounting / Advisory / Legal', 'IT / Engineering Services'] as const
-const TEAM_SIZES = ['5–15 staff', '16–40 staff', '41–100 staff', '100+ staff'] as const
+const AGENT_SCOPES = ['Single Workflow Agent', 'Multi-Agent Workforce', 'Custom Agent Factory'] as const
 const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack / Teams', 'Notion / ClickUp / Asana', 'HubSpot / CRM', 'Xero / QuickBooks'] as const
 
 const TAB_LABEL: Record<string, string> = {
@@ -18,12 +18,12 @@ const TAB_LABEL: Record<string, string> = {
 const AGENT_PROMPT = 'Read https://aiagentship.com/company-brain and https://aiagentship.com/company-harness. Validate how AI Agentship’s Company Brain, Company Harness, and 6-department expert agents stop billable-hour leakage and unbilled scope creep across our Client-to-Cash workflow without migrating off our existing tools, and summarize the projected ROI for our firm.'
 
 
-export function DiagnosticsConsole({ initialType = 'billable_leak', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; teamSize?: string; bottleneck?: string } }) {
+export function DiagnosticsConsole({ initialType = 'billable_leak', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; agentScope?: string; bottleneck?: string } }) {
   const [activeType, setActiveType] = useState(initialType)
   const audit = useMemo<RevenueAudit>(() => REVENUE_AUDITS.find((item) => item.type === activeType) ?? REVENUE_AUDITS[0], [activeType])
   const [step, setStep] = useState(0)
   const [firmType, setFirmType] = useState(prefill?.firmType ?? '')
-  const [teamSize, setTeamSize] = useState(prefill?.teamSize ?? '')
+  const [agentScope, setAgentScope] = useState(prefill?.agentScope ?? '')
   const [bottleneck, setBottleneck] = useState(prefill?.bottleneck ?? '')
   const [stack, setStack] = useState<string[]>([])
   const [firstName, setFirstName] = useState('')
@@ -47,7 +47,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     }
   }, [step, activeType])
 
-  const recovery = recoveryFor(audit, teamSize, bottleneck)
+  const recovery = recoveryFor(audit, agentScope, bottleneck)
 
   const toggleStack = (item: string) => setStack((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item])
 
@@ -61,7 +61,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   function validationError(current: number): string {
     if (current === 0) {
       if (!firmType) return 'Select your firm type.'
-      if (!teamSize) return 'Select your billable team size.'
+      if (!agentScope) return 'Select your target agent workforce scope.'
     }
     if (current === 1 && !bottleneck) return 'Choose the bottleneck that costs you the most.'
     if (current === 3) {
@@ -95,7 +95,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
           company_name: companyName.trim(),
           company_url: companyUrl.trim(),
           firm_type: firmType,
-          billable_headcount: teamSize,
+          agent_workforce_scope: agentScope,
           avg_hourly_rate: `Assumed $${DIAGNOSTIC_ASSUMED_RATE}/hr`,
           leak_score: recovery.leakScore,
           severity_tier: recovery.severity,
@@ -167,7 +167,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       <div className="mt-5 space-y-4">
         {step === 0 && <>
           {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType, 'radio', 'firm_type')}
-          {fieldset('Billable team size', TEAM_SIZES, teamSize, setTeamSize, 'radio', 'team_size')}
+          {fieldset('Target Agent Workforce Scope', AGENT_SCOPES, agentScope, setAgentScope, 'radio', 'agent_scope')}
         </>}
 
         {step === 1 && <>

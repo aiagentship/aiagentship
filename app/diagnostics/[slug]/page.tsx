@@ -6,7 +6,7 @@ import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ firm_type?: string; team_size?: string; bottleneck?: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ firm_type?: string; agent_scope?: string; bottleneck?: string }> }
 
 export const dynamicParams = false
 export const generateStaticParams = () => REVENUE_AUDITS.map((audit) => ({ slug: audit.slug }))
@@ -34,7 +34,7 @@ export default async function RevenueAuditRoute({ params, searchParams }: Props)
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <RevenueAuditPage audit={audit} prefill={{ firmType: prefill.firm_type ?? '', teamSize: prefill.team_size ?? '', bottleneck: prefill.bottleneck ?? '' }} />
+      <RevenueAuditPage audit={audit} prefill={{ firmType: prefill.firm_type ?? '', agentScope: prefill.agent_scope ?? '', bottleneck: prefill.bottleneck ?? '' }} />
     </>
   )
 }
