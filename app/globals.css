@@ -641,3 +641,18 @@ main .text-\[14px\] { font-size: 17px; }
 main .text-\[14\.5px\] { font-size: 17.5px; }
 main .text-\[15px\] { font-size: 18px; }
 main .text-\[15\.5px\] { font-size: 18.5px; }
+
+/* Long-form Markdown for the insights content system. */
+.prose-premium h2 { margin:2rem 0 .75rem; font-size:1.6rem; font-weight:650; letter-spacing:-.02em; color:#1D1D1F; }
+.prose-premium h3 { margin:1.5rem 0 .5rem; font-size:1.25rem; font-weight:600; color:#1D1D1F; }
+.prose-premium p { margin:.75rem 0; line-height:1.7; color:#6E6E73; }
+.prose-premium ul,.prose-premium ol { margin:.75rem 0; padding-left:1.25rem; }
+.prose-premium li { margin:.35rem 0; line-height:1.65; color:#6E6E73; }
+.prose-premium li::marker { color:#0D4A36; }
+.prose-premium a { color:#0D4A36; text-decoration:underline; text-underline-offset:3px; }
+.prose-premium strong { color:#1D1D1F; }
+.prose-premium code { font-family:var(--font-geist-mono),monospace; font-size:.85em; background:#F5F5F7; padding:.15em .4em; border-radius:6px; }
+.prose-premium pre { margin:1rem 0; padding:16px; border-radius:14px; background:#0B0D0C; color:#F5F5F7; overflow-x:auto; }
+.prose-premium pre code { padding:0; background:transparent; color:inherit; }
+.prose-premium blockquote { margin:1rem 0; padding-left:1rem; border-left:2px solid #0D4A36; color:#6E6E73; }
+.prose-premium > :first-child { margin-top:0; }

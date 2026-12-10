@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "check:secrets": "node scripts/check-secrets.mjs",
+    "new:insight": "node scripts/new-insight.mjs",
     "guardrails:install": "git config core.hooksPath .githooks",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",

@@ -6,6 +6,7 @@ import { INDUSTRIES } from '@/lib/industries'
 import { WORKFLOWS } from '@/content/workflows'
 import { GUIDES } from '@/content/guides'
 import { REVENUE_AUDITS } from '@/content/revenue-audits'
+import { getAllInsights } from '@/lib/insights'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const extraPages = [
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/audits/ai-ready-site',
     '/workflows',
     '/workflows/guides',
+    '/workflows/insights',
     '/how-it-works',
     '/agent-factory',
     '/ai-departments',
@@ -61,6 +63,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+    })),
+    ...getAllInsights().map((post) => ({
+      url: absoluteUrl(`/workflows/insights/${post.slug}`),
+      lastModified: post.updated || post.date,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
     })),
     ...GUIDES.map((guide) => ({
       url: absoluteUrl(`/workflows/guides/${guide.slug}`),

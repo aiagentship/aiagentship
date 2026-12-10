@@ -518,6 +518,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 ## Public resources
 
 - [Workflows library](${absoluteUrl('/workflows')}): production workflow blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.
+- [Insights](${absoluteUrl('/workflows/insights')}): field notes on billable hour recovery, client input, scope, and delivery. Full text for agents at ${absoluteUrl('/workflows/insights.md')}.
 - [Glossary](${absoluteUrl('/glossary')}): plain definitions of the entities and terms used across the site.
 - [Agent Factory](${absoluteUrl('/agent-factory')}): 100 departmental use cases across 25 departments.
 - [AI Departments](${absoluteUrl('/ai-departments')}): the department-by-department operating model on one Company Harness.
@@ -633,7 +634,8 @@ export const PUBLIC_PAGES = [
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
   { path: '/diagnostics', title: `Diagnostics | ${BRAND.name}`, description: 'Money-linked diagnostics for service firms: Billable-Hour Leak, Client Input, Scope & Margin, and Delivery & Deadline Risk, plus the AI-Ready Site diagnostic.' },
   ...REVENUE_AUDITS.map((audit) => ({ path: `/diagnostics/${audit.slug}`, title: `${audit.name} | ${BRAND.name}`, description: audit.subheadline })),
-  { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
+  { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints, long-form guides, and daily insights across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
+  { path: '/workflows/insights', title: `Insights | ${BRAND.name}`, description: 'Field notes on billable hour recovery, client input, scope control, delivery, Company Brain, and the Agent Factory. Written for people and published as Markdown for agents.' },
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: '100 departmental Domain-Trained Expert Agent use cases across 25 departments, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The 25-department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
   { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'one week delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },

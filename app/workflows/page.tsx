@@ -4,6 +4,7 @@ import { ContentShell } from '@/components/content-shell'
 import { WorkflowsExplorer } from '@/components/workflows-explorer'
 import { WORKFLOWS } from '@/content/workflows'
 import { GUIDES } from '@/content/guides'
+import { getAllInsights } from '@/lib/insights'
 import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
@@ -35,6 +36,26 @@ export default function WorkflowsPage() {
                 <h3 className="mt-2 text-lg font-semibold">{w.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{w.answer}</p>
                 <span className="mt-3 inline-flex text-[12.5px] font-semibold text-slate-900">Open blueprint →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="py-12 px-6" aria-labelledby="latest-insights-h">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span className="section-eyebrow font-tech">INSIGHTS</span>
+              <h2 id="latest-insights-h" className="mt-2">Latest field notes.</h2>
+            </div>
+            <Link href="/workflows/insights" className="glass-button">All insights →</Link>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {getAllInsights().slice(0, 3).map((post) => (
+              <Link key={post.slug} href={`/workflows/insights/${post.slug}`} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-900">
+                <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">{post.category} · {post.readingTime} min</p>
+                <h3 className="mt-2 text-base font-semibold leading-snug">{post.title}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{post.description}</p>
               </Link>
             ))}
           </div>
