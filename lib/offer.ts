@@ -315,7 +315,7 @@ export const BRAND = {
   proofLine:
     'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
   metaDescription:
-    'AI Agentship builds AI-native operating systems for service firms. Recover billable hours, prevent scope and revenue leakage, and get paid faster with Forward Deployed Operators, a Company Brain, an 8-Layer Company Harness, and human approval. Run the free 60-second Billable-Hour Leak Diagnostic, then book the AI Systems Recovery Plan call.',
+    'AI Agentship builds AI-native operating systems for service firms. Recover billable hours, prevent scope and revenue leakage, and get paid faster with Forward Deployed Operators, a Company Brain, an 8-Layer Company Harness, and human approval. Run the free 60-second Revenue Leak Diagnostic, then book the AI Systems Recovery Plan call.',
   category: 'AI consulting',
   positioningNote:
     'AI Agentship builds AI-native operating systems for service firms that bill for expertise. We help firms recover billable hours, prevent revenue leakage, and get paid faster by connecting client requests, documents, approvals, delivery, scope changes, billing, and collections. Forward Deployed Operators train Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Agentic Document Processing handles messy real-world documents. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees.',
@@ -369,10 +369,10 @@ export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 export const WORKFORCE_KIT_URL = '/ai-native-org'
 export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
-  primary: { label: 'Get My Billable-Hour Recovery Plan (60s) →', url: '/diagnostics/billable-hour-leak' },
+  primary: { label: 'Get My Revenue Recovery Plan (60s) →', url: '/diagnostics/billable-hour-leak' },
   secondary: { label: 'Explore the File System', url: '/workflows' },
-  auditRun: { label: 'Get My Billable-Hour Recovery Plan →', url: '/diagnostics/billable-hour-leak' },
-  agentReadyAudit: { label: 'Billable-Hour Leak Diagnostic', url: '/diagnostics/billable-hour-leak' },
+  auditRun: { label: 'Get My Revenue Recovery Plan →', url: '/diagnostics/billable-hour-leak' },
+  agentReadyAudit: { label: 'Revenue Leak Diagnostic', url: '/diagnostics/billable-hour-leak' },
   sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
@@ -864,7 +864,7 @@ export const PRICING = {
 export const FAQS = [
   {
     q: 'How do we know which offer fits our firm?',
-    a: 'Start with the free Billable-Hour Leak Diagnostic. Then choose RECOVER (Recovery Map $10,000, credited toward a Sprint from $25,000, or a Desk from $7,500/mo plus a capped success share) or DELIVER (Capacity Map $7,500, credited toward a Pilot from $30,000, or a Desk from $10,000/mo per department). The managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
+    a: 'Start with the free Revenue Leak Diagnostic. Then choose RECOVER (Recovery Map $10,000, credited toward a Sprint from $25,000, or a Desk from $7,500/mo plus a capped success share) or DELIVER (Capacity Map $7,500, credited toward a Pilot from $30,000, or a Desk from $10,000/mo per department). The managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
   },
   {
     q: 'What does the Company Brain deployment include?',

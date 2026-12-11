@@ -183,7 +183,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     <div ref={consoleRef} className={`mx-auto w-full max-w-[820px] scroll-mt-28 rounded-[28px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] ${compact ? 'p-4 md:p-6' : 'p-5 md:p-10'}`}>
       {compact && (
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="text-lg font-semibold">Revenue Leak Audit</h3>
+          <h3 className="text-lg font-semibold">Revenue Leak Diagnostic</h3>
           <span className="font-tech text-[10px] uppercase tracking-wide text-slate-500">SYS.READY</span>
         </div>
       )}

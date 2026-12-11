@@ -57,7 +57,7 @@ export default function AuditsHubPage() {
             {REVENUE_AUDITS.map((audit) => {
               const meta = lifecycle[audit.slug]
               return (
-                <Link key={audit.slug} href={`/audits/${audit.slug}`} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900" style={{ borderTopColor: audit.accent, borderTopWidth: 3 }}>
+                <Link key={audit.slug} href={`/diagnostics/${audit.slug}`} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900" style={{ borderTopColor: audit.accent, borderTopWidth: 3 }}>
                   <div className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: audit.accent }} />
                     <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">{meta?.stage ?? 'Client to cash'} · {audit.minutes}</p>
@@ -75,7 +75,7 @@ export default function AuditsHubPage() {
 
       <section className="py-12 px-6" aria-labelledby="next-step-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">AFTER THE AUDIT</span>
+          <span className="section-eyebrow font-tech">AFTER THE DIAGNOSTIC</span>
           <h2 id="next-step-h" className="mt-3">Scope the deployment the leak points to.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Start with a free 60-second diagnostic. Then choose a Recovery Map at $10,000 or a Capacity Map at $7,500 (both credited toward delivery), with Sprints and Pilots from $25,000 and Desks from $7,500/mo, on the $500/mo managed Harness runtime with 100M tokens included. Book the AI Systems Recovery Plan call to turn your score into a two weeks deployment plan.</p>
           <div className="mt-5 flex flex-wrap gap-2">

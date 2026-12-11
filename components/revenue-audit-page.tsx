@@ -7,7 +7,7 @@ export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; pref
   return (
     <ContentShell>
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="revenue-audit-h">
-        <span className="section-eyebrow font-tech">REVENUE LEAK AUDIT // {audit.type.toUpperCase()}</span>
+        <span className="section-eyebrow font-tech">REVENUE LEAK DIAGNOSTIC // {audit.type.toUpperCase()}</span>
         <h1 id="revenue-audit-h" className="mt-3 max-w-4xl">{audit.headline}</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">{audit.subheadline}</p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -33,11 +33,11 @@ export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; pref
               <ul className="mt-2 space-y-1 text-[13.5px] leading-relaxed text-muted-foreground">{audit.receive.map((item) => <li key={item}>• {item}</li>)}</ul>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="font-tech text-[10px] text-slate-500">OTHER AUDITS</p>
+              <p className="font-tech text-[10px] text-slate-500">OTHER DIAGNOSTICS</p>
               <div className="mt-2 flex flex-col gap-1.5 text-[12.5px]">
-                <Link href="/diagnostics" className="font-semibold hover:underline">All audits</Link>
+                <Link href="/diagnostics" className="font-semibold hover:underline">All diagnostics</Link>
                 {REVENUE_AUDITS.filter((entry) => entry.slug !== audit.slug).map((entry) => (
-                  <Link key={entry.slug} href={`/audits/${entry.slug}`} className="hover:underline">{entry.name}</Link>
+                  <Link key={entry.slug} href={`/diagnostics/${entry.slug}`} className="hover:underline">{entry.name}</Link>
                 ))}
               </div>
             </div>

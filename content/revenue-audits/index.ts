@@ -36,7 +36,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'billable-hour-leak',
     type: 'billable_leak',
-    name: 'Revenue Leak Audit',
+    name: 'Revenue Leak Diagnostic',
     short: 'Where revenue leaks between work delivered and cash collected.',
     headline: 'Find out where your firm is leaking revenue, and how much margin is disappearing every month.',
     subheadline: 'Diagnose unlogged time, unbilled scope changes, and slow invoicing across your client to cash chain.',
@@ -76,7 +76,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'client-intake',
     type: 'client_intake',
-    name: 'Client Input & Intake Audit',
+    name: 'Client Input & Intake Diagnostic',
     short: 'Why client work stalls before it starts.',
     headline: 'Find out why client work keeps stalling before it starts.',
     subheadline: 'Diagnose the missing documents, approvals, and follow-up that delay delivery and consume billable time.',
@@ -115,7 +115,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'scope-margin',
     type: 'scope_margin',
-    name: 'Scope & Margin Leak Audit',
+    name: 'Scope & Margin Leak Diagnostic',
     short: 'How much out-of-scope work you do for free.',
     headline: 'Find out how much out-of-scope work your firm is doing for free.',
     subheadline: 'Diagnose scope creep, revision loops, unbilled change requests, and retainer margin leakage.',
@@ -154,7 +154,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'billing-cash',
     type: 'billing_cash',
-    name: 'Billing & Cash-Velocity Audit',
+    name: 'Billing & Cash-Velocity Diagnostic',
     short: 'Why invoices go out late, wrong, or unpaid.',
     headline: 'Find out why billing errors and slow invoice approvals are holding your cash hostage.',
     subheadline: 'Diagnose invoice rework, write downs, approval delays, and collections follow up across your client to cash chain.',

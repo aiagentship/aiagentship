@@ -323,7 +323,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **First engagements:** RECOVER (Recovery Map $10,000 credited → Recovery Sprint from $25,000 → Recovery Desk from $7,500/mo) or DELIVER (Capacity Map $7,500 credited → Delivery Pilot from $30,000 → Delivery Desk from $10,000/mo per department), plus $500/mo runtime (100M tokens included). Two to four weeks. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
-- **60s diagnostics:** Billable-Hour Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Billing & Cash-Velocity (${absoluteUrl('/diagnostics/billing-cash')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
+- **60s diagnostics:** Revenue Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Billing & Cash-Velocity (${absoluteUrl('/diagnostics/billing-cash')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
 - **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a two weeks deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **ICP:** Professional Services Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
@@ -335,11 +335,11 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 Service firms sell expertise, judgment, and deliverables. The commercial chain is: missing inputs -> delayed work -> untracked hours -> late or incomplete invoices -> slow cash -> owner stress.
 
-- [Billable-Hour Leak Diagnostic](${absoluteUrl('/diagnostics/billable-hour-leak')}): where revenue leaks between work delivered and cash collected. Default diagnostic.
+- [Revenue Leak Diagnostic](${absoluteUrl('/diagnostics/billable-hour-leak')}): where revenue leaks between work delivered and cash collected. Default diagnostic.
 - [Client Input Diagnostic](${absoluteUrl('/diagnostics/client-intake')}): why client work stalls before it starts.
-- [Scope & Margin Leak Audit](${absoluteUrl('/diagnostics/scope-margin-leak')}): how much out-of-scope work is done for free.
+- [Scope & Margin Leak Diagnostic](${absoluteUrl('/diagnostics/scope-margin')}): how much out-of-scope work is done for free.
 - [Billing & Cash-Velocity Diagnostic](${absoluteUrl('/diagnostics/billing-cash')}): why invoices go out late, wrong, or unpaid.
-- [All diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics and the AI-Ready Site diagnostic.
+- [All diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics.
 
 ## Flagship entry use case
 
