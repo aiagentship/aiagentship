@@ -54,7 +54,7 @@ export const COMPANY_HARNESS_PRICING = {
       meta: 'Credited 100% toward your Sprint',
       body: 'We read your time, billing, WIP, AR, and documents, then rank every leak in dollars. You get a baseline, a client-level leak list, and a 90-day recovery plan you can run with or without us.',
       bestFor: 'Firms that feel the leak but cannot see it, or need a board-ready number before committing.',
-      monthly: 'No retainer. The Map fee is credited if you start a Sprint within 30 days.',
+      monthly: 'No retainer. Credited 100% toward a Sprint started within 30 days. You keep the plan either way.',
       popular: false,
       includes: [
         'Twelve-month baseline on realization, WIP, write-offs, DSO, and lockup',
@@ -74,7 +74,7 @@ export const COMPANY_HARNESS_PRICING = {
       meta: 'One leak, one workflow, measured',
       body: 'We deploy one recovery workflow (scope-guard, client-input recovery, or billing readiness) on your existing stack, with a dashboard and a weekly recovery review. Live in 2 to 4 weeks.',
       bestFor: 'Firms with a visible leak and a partner who can sponsor a 30-day project.',
-      monthly: 'Optional success share on recovered cash. 50% deposit to start.',
+      monthly: 'Optional success share on recovered cash. 50% deposit to start. If the Map does not show at least 3× the Sprint fee in recoverable dollars, we tell you not to buy.',
       popular: true,
       includes: [
         'One recovery workflow from the RECOVER line',
@@ -864,7 +864,7 @@ export const PRICING = {
 export const FAQS = [
   {
     q: 'How do we know which offer fits our firm?',
-    a: 'Start with the Billable-Hour Leak Diagnostic. One-time deployment is $5,000 for a single workflow sprint or $12,000 to $25,000 across departments, then the optional managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
+    a: 'Start with the free Billable-Hour Leak Diagnostic. Then choose RECOVER (Recovery Map $10,000, credited toward a Sprint from $25,000, or a Desk from $7,500/mo plus a capped success share) or DELIVER (Capacity Map $7,500, credited toward a Pilot from $30,000, or a Desk from $10,000/mo per department). The managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
   },
   {
     q: 'What does the Company Brain deployment include?',

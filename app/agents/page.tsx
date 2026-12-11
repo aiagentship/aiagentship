@@ -182,14 +182,14 @@ export default function AgentsPage() {
         <div className="glass-panel mt-6 p-8">
           <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
-              <strong className="text-foreground">Deployment · Single Workflow Sprint</strong>: $5,000 one-time.
-              One high leakage workflow, one Expert Agent, governed connectors, and Slack or Telegram approvals.
-              Live in two weeks.
+              <strong className="text-foreground">RECOVER · Recovery Map → Sprint → Desk</strong>: Map $10,000
+              (credited), Sprint from $25,000, Desk from $7,500/mo plus a capped success share. One leak, one
+              workflow, measured in recovered dollars. Live in 2 to 4 weeks.
             </li>
             <li>
-              <strong className="text-foreground">Deployment · Multi-Department Operating System</strong>: $12,000
-              to $25,000 one-time. Full 8-Layer Harness across Project Ops, Accounting, HR / People Ops, and Sales
-              Ops.
+              <strong className="text-foreground">DELIVER · Capacity Map → Pilot → Desk</strong>: Map $7,500
+              (credited), Pilot from $30,000, Desk from $10,000/mo per department. Agent-operated departments on
+              the same Company Brain.
             </li>
             <li>
               <strong className="text-foreground">Managed Harness Runtime</strong>: $500/mo including 100M

@@ -9,8 +9,8 @@ export const runtime = 'nodejs'
 const WEEKS_PER_YEAR = 48
 const AUTOMATION_RATE = 0.75
 const HOURLY_RATE_USD = 75
-const HARNESS_CORE_PRICE = '$5,000'
-const HARNESS_MULTI_DEPARTMENT_PRICE = '$10,000'
+const HARNESS_CORE_PRICE = '$10,000'
+const HARNESS_MULTI_DEPARTMENT_PRICE = 'From $25,000'
 const DELIVERY_DAYS = 14
 
 const MCP_MAP: Record<string, string[]> = {
@@ -90,8 +90,8 @@ export async function POST(request: NextRequest) {
     ? { spec: '4 vCPU / 8GB RAM', monthlyComputeEstimate: '~$140/mo compute', monthlyComputeUsd: 140 }
     : { spec: '2 vCPU / 4GB RAM', monthlyComputeEstimate: '~$65/mo compute', monthlyComputeUsd: 65 }
   const fixedDeploymentQuote = multiDepartment
-    ? { price: HARNESS_MULTI_DEPARTMENT_PRICE, label: 'Multi-Department Harness', deliveryDays: DELIVERY_DAYS }
-    : { price: HARNESS_CORE_PRICE, label: 'Core Single-Team Harness', deliveryDays: DELIVERY_DAYS }
+    ? { price: HARNESS_MULTI_DEPARTMENT_PRICE, label: 'Recovery Sprint', deliveryDays: DELIVERY_DAYS }
+    : { price: HARNESS_CORE_PRICE, label: 'Recovery Map (credited toward your Sprint)', deliveryDays: DELIVERY_DAYS }
 
   const score = Math.max(0, Math.min(100, Math.round(
     35 +

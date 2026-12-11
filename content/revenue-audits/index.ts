@@ -36,11 +36,11 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'billable-hour-leak',
     type: 'billable_leak',
-    name: 'Billable-Hour Leak Audit',
+    name: 'Revenue Leak Audit',
     short: 'Where revenue leaks between work delivered and cash collected.',
-    headline: 'Find out where your firm is losing billable hours, and how much revenue is leaking every month.',
+    headline: 'Find out where your firm is leaking revenue, and how much margin is disappearing every month.',
     subheadline: 'Diagnose unlogged time, unbilled scope changes, and slow invoicing across your client to cash chain.',
-    cta: 'Get my Billable-Hour Leak Audit',
+    cta: 'Get my Revenue Recovery Plan',
     who: 'Law firms, accounting firms, agencies, consultants, MSPs, BPOs, engineering practices, and search firms that bill for expertise.',
     diagnoses: ['Time entered late or not at all', 'Delivered work that never reaches an invoice', 'Scope changes absorbed for free', 'Invoices corrected, disputed, or paid late'],
     receive: ['Leak score and severity tier', 'Estimated monthly revenue at risk', 'The first agent to deploy', 'A two-week recovery plan'],
@@ -53,7 +53,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     paidNextStep: 'Client to Cash Recovery Sprint',
     bottleneck: {
       id: 'billable_bottleneck',
-      label: 'Where do senior staff lose the most unbilled hours each week?',
+      label: 'Where does your firm leak the most revenue each week?',
       options: [
         'Chasing client files, approvals & missing inputs',
         'Rewriting proposals, SOWs & status updates manually',

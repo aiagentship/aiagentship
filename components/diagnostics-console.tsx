@@ -114,6 +114,13 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       leak_score: recovery.leakScore,
       severity_tier: recovery.severity,
       estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
+      estimated_monthly_hours_recovered: recovery.monthlyHours,
+      estimated_annual_margin_reclaimed: recovery.annualMargin,
+      recovery_stack: audit.recoveryStack,
+      audit_name: audit.name,
+      audit_slug: audit.slug,
+      source_page: sourcePage,
+      submitted_at: new Date().toISOString(),
       answers: {
         firm_type: firmType,
         agent_workforce_scope: agentScope,

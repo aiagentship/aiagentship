@@ -1,24 +1,24 @@
 const stages = [
   {
-    name: 'Startups / Boutique Firms',
-    price: '$5,000 + $500/mo',
-    body: 'One Workflow or Department Sprint: a single high-leakage workflow, one Domain-Trained Expert Agent, governed connectors, and Slack or Telegram approvals. Live in two weeks.',
+    name: 'RECOVER · Revenue Recovery',
+    price: 'Map $10,000 → Sprint from $25,000',
+    body: 'Recover billable revenue you already earned: unlogged time, unbilled scope, missing client inputs, write-downs, and slow collections. Start with the free Leak Scan, then a credited Recovery Map.',
     href: '/diagnostics/billable-hour-leak',
-    cta: 'Get My Billable-Hour Recovery Plan →',
+    cta: 'Run the Free Leak Scan →',
   },
   {
-    name: 'Growth Businesses',
-    price: '$12,000 to $25,000 + usage',
-    body: 'The Multi-Department Operating System across Project Ops, Accounting, HR / People Ops, and Sales Ops, with the full 8-Layer Harness and team onboarding.',
-    href: '/diagnostics/billable-hour-leak',
-    cta: 'Get My Billable-Hour Recovery Plan →',
+    name: 'DELIVER · Agent-Led Departments',
+    price: 'Map $7,500 → Pilot from $30,000',
+    body: 'Run one department at software speed: capacity mapping, two to three domain-trained agents, eval sets, and human approval gates. Priced per department, not per seat.',
+    href: '/diagnostics',
+    cta: 'Find Your Delivery Bottleneck →',
   },
   {
-    name: 'Enterprises',
-    price: 'Managed runtime + volume tiers',
-    body: 'Heavy usage drops to $2.50 per 1M tokens from 500M and $1 per 1M above 2B, with private VPC options and 24/7 runtime monitoring.',
-    href: '/diagnostics/billable-hour-leak',
-    cta: 'Get My Billable-Hour Recovery Plan →',
+    name: 'ENTERPRISE · Client-to-Cash OS',
+    price: 'Custom scope + runtime',
+    body: 'Firm-wide deployment across departments, private VPC, custom connectors, dedicated forward-deployed engineering, and volume token tiers down to $1 per 1M above 2B.',
+    href: '/pricing',
+    cta: 'See Enterprise Terms →',
   },
 ]
 
@@ -26,9 +26,9 @@ export function PricingStageGuide() {
   return (
     <section className="py-20 px-6" aria-labelledby="stage-guide-h">
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-        <span className="section-eyebrow">Segments</span>
-        <h2 id="stage-guide-h" className="mt-3">Built for Every Stage</h2>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">Forward Deployed Operators deploy across Startups, Growth Businesses, and Enterprises in all 24 verticals.</p>
+        <span className="section-eyebrow">Engagements</span>
+        <h2 id="stage-guide-h" className="mt-3">Built for Every Engagement</h2>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">Forward Deployed Operators deploy across recovery and delivery engagements in all 24 verticals.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {stages.map((stage) => (
             <article key={stage.name} className="flex flex-col rounded-xl border border-slate-200 bg-white p-6 shadow-sm">

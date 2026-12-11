@@ -89,7 +89,7 @@ export function HomepageOrg() {
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors. We deploy AI native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit ready billing evidence, so you collect 100% of the work you deliver.
+              Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors (SPI Research, 2025). We deploy AI-native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit-ready billing evidence - so you bill for the work you already did and get paid faster.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -103,7 +103,7 @@ export function HomepageOrg() {
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                '4.5% avg. firm revenue lost to leakage',
+                '4.5% avg. revenue lost to leakage (SPI)',
                 '4.0% EBITDA margin gap',
                 'Live in 1 to 2 weeks',
                 'Human approval on every high-stakes action',

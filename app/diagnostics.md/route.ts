@@ -23,7 +23,7 @@ ${REVENUE_AUDITS.map((audit) => `## ${audit.name}
 
 ## Pricing after the diagnostic
 
-- Deployment: $5,000 for a Single Workflow / Department Sprint, or $12,000 to $25,000 for a Multi-Department Operating System.
+- Deployment: Recovery Map $10,000 (credited) or Capacity Map $7,500 (credited), then Recovery Sprint or Delivery Pilot from $25,000, Recovery Desk from $7,500/mo, Delivery Desk from $10,000/mo per department.
 - Managed Harness Runtime: $500/mo including 100M orchestrated tokens, then $5 per 1M from 100M, $2.50 from 500M, and $1 above 2B.
 - Zero LLM provider markup. You connect your own provider accounts and pay raw rates.
 - Full pricing: ${absoluteUrl('/pricing.md')}

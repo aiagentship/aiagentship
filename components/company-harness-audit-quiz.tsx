@@ -138,7 +138,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           <Metric label="Agent Readiness Score" value={`${blueprint?.agent_readiness_score ?? '-'} / 100`} />
           <Metric label="Annual hours reclaimed" value={`${(blueprint?.annual_hours_reclaimed ?? 0).toLocaleString()} hrs/yr`} />
           <Metric label="Estimated dollar value reclaimed" value={`$${(blueprint?.estimated_dollar_value_reclaimed ?? 0).toLocaleString()}`} />
-          <Metric label="two weeks investment" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$5,000'} />
+          <Metric label="First engagement" value={blueprint?.fixed_7_day_deployment_quote?.price ?? '$10,000'} />
           <Metric label="Agent Computer" value={blueprint?.sandboxed_agent_computer?.spec ?? '2 vCPU / 4GB RAM'} />
           <Metric label="Role evaluation" value="Job criteria, evidence standards, approval thresholds, handoffs, and cost per completed task" />
         </div>
@@ -227,7 +227,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
           <>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13.5px] text-muted-foreground">
               <p className="font-semibold">Your fixed two weeks deployment investment</p>
-              <p className="mt-1">{(teamSize === '21–50' || teamSize === '50+') ? '$10,000 Multi-Department Harness' : '$5,000 Core Single-Team Harness'} for {teamSize || 'your team'}.</p>
+              <p className="mt-1">{(teamSize === '21–50' || teamSize === '50+') ? 'From $25,000 Recovery Sprint' : '$10,000 Recovery Map (credited toward your Sprint)'} for {teamSize || 'your team'}.</p>
             </div>
             <div>
               <label htmlFor="cha-name" className="block text-sm font-semibold">Full Name <Required /></label>

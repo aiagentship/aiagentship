@@ -109,7 +109,7 @@ export default function CompanyHarnessPage() {
           <span className="section-eyebrow">Expansion Path</span>
           <h2 id="expansion-h" className="mt-3">Workflow 1 → Company-Wide Workforce → Phase 2 ADP</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <Step n="Week 1" title="Deploy your first high-value Domain-Trained Expert Agent" body="$5,000. One workflow, cited outputs, approvals, evaluation rubric, and working harness. Measure cost per completed task and quality before expanding." />
+            <Step n="Week 1" title="Deploy your first high-value Domain-Trained Expert Agent" body="From $25,000. One workflow, cited outputs, approvals, evaluation rubric, and working harness. Measure cost per completed task and quality before expanding." />
             <Step n="Month 1" title="Expand across every department" body="$10,000. Reuse Company Brain and governed tools; add role-specific skills, agents, evaluations, and metrics. Compare output quality, latency, rework, and cost per completed task." />
             <Step n="Phase 2" title="Add high-volume PDF & financial tie-out harnesses" body="ADP Document Harness. Add /adp for bounding box proof, PDF reconciliation, and financial evidence." />
           </div>
