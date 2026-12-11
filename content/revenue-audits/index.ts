@@ -65,11 +65,13 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     step2: [
       { id: 'same_day_time_entry', label: 'How often does your team log billable time the same day?', type: 'single', options: ['Always', 'Usually', 'Rarely, reconstructed weekly', 'Never, guessed at month-end'] },
       { id: 'weekly_admin_hours', label: 'How many hours per week does each billable person spend chasing clients or doing admin?', type: 'single', options: ['Under 5 hrs', '5–10 hrs', '10–20 hrs', '20+ hrs'] },
-      { id: 'unbilled_work_pct', label: 'What percentage of delivered work or scope changes never makes it onto an invoice?', type: 'single', options: ['Under 5%', '5–15%', '15–25%', '25%+'] },
+      { id: 'unbilled_work_pct', label: 'What percentage of delivered work or scope changes never makes it onto an invoice?', type: 'single', options: ['Under 5%', '5-15%', '15-25%', '25%+'] },
+      { id: 'time_capture_method', label: 'How is time captured today?', type: 'single', options: ['Real time in a practice tool', 'Timer or calendar reconstruction', 'Excel or shared sheet', 'Memory at month end'] },
     ],
     step3: [
       { id: 'days_to_invoice', label: 'How many days pass between completing work and sending the invoice?', type: 'single', options: ['1–5 days', '6–15 days', '16–30 days', '30+ days'] },
-      { id: 'late_or_disputed_pct', label: 'What share of invoices get corrected, disputed, or paid late?', type: 'single', options: ['Under 10%', '10–25%', '25–50%', '50%+'] },
+      { id: 'late_or_disputed_pct', label: 'What share of invoices get corrected, disputed, or paid late?', type: 'single', options: ['Under 10%', '10-25%', '25-50%', '50%+'] },
+      { id: 'write_down_freq', label: 'How often are invoices written down or discounted?', type: 'single', options: ['Rarely', 'Sometimes', 'Often', 'Always'] },
       { id: 'current_tools', label: 'Which tools does your firm use today?', type: 'multi', scored: false, options: ['Google Drive / SharePoint', 'Slack / Teams', 'QuickBooks / Xero', 'Clio / Karbon / Deltek', 'ClickUp / Asana / Notion'] },
     ],
   },
@@ -105,11 +107,13 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
       { id: 'request_channels', label: 'Where do client requests and files arrive?', type: 'multi', options: ['Email threads', 'Slack / WhatsApp', 'Client portal', 'Phone / calls'] },
       { id: 'incomplete_request_freq', label: 'How often do client requests arrive missing required documents or approvals?', type: 'single', options: ['Occasionally (under 25%)', 'About half the time (50%)', 'Almost always (75%+)'] },
       { id: 'missing_input_types', label: 'Which missing inputs stall work most often?', type: 'multi', options: ['Bank statements / tax & financial docs', 'Signed contracts / approvals', 'System logins / credentials', 'Project briefs / specs'] },
+      { id: 'intake_owner', label: 'Who owns client intake today?', type: 'single', options: ['Dedicated ops role', 'Account manager', 'Partner or senior lead', 'Nobody'] },
     ],
     step3: [
       { id: 'followups_required', label: 'How many manual follow-ups does it usually take to get missing client items?', type: 'single', options: ['1–2', '3–5', '5+'] },
       { id: 'kickoff_delay_days', label: 'How long does missing client info typically delay project kickoff or delivery?', type: 'single', options: ['1–3 days', '4-7 days', '1–2 weeks', '2+ weeks'] },
       { id: 'who_chases', label: 'Who currently chases clients for missing items?', type: 'single', reverse: true, options: ['Senior partners / leads', 'Account / project managers', 'Admin / coordinators'] },
+      { id: 'client_response_time', label: 'How fast do clients usually respond to a missing item request?', type: 'single', options: ['Same day', '1-3 days', '4-7 days', 'More than a week'] },
     ],
   },
   {
@@ -144,11 +148,13 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
       { id: 'billing_mix', label: 'How do you primarily bill clients?', type: 'single', options: ['Monthly retainers', 'Fixed-fee projects', 'Hourly / T&M', 'Hybrid mix'] },
       { id: 'small_change_freq', label: 'How often do clients ask for one quick change outside the original scope?', type: 'single', options: ['Weekly', 'Monthly', 'Rarely'] },
       { id: 'no_change_order_freq', label: 'How often is that extra work done without a signed change order?', type: 'single', options: ['Always', 'Usually', 'Rarely'] },
+      { id: 'change_order_process', label: 'Do you have a written change order process?', type: 'single', options: ['Yes, formal and signed', 'Yes, but informal', 'No, we absorb it', 'No, we renegotiate after'] },
     ],
     step3: [
       { id: 'revision_rounds', label: 'How many revision rounds are typical per deliverable?', type: 'single', options: ['1–2 rounds', '3–4 rounds', '5+ rounds'] },
       { id: 'realtime_budget_visibility', label: 'Can project leads see remaining retainer or fixed-fee budget in real time?', type: 'single', options: ['Yes, live', 'Partially, manual check', 'No, only after close'] },
-      { id: 'unbilled_scope_pct', label: 'Roughly what percentage of client work goes unbilled due to scope creep?', type: 'single', options: ['Under 5%', '5–15%', '15–25%', '25%+'] },
+      { id: 'unbilled_scope_pct', label: 'Roughly what percentage of client work goes unbilled due to scope creep?', type: 'single', options: ['Under 5%', '5-15%', '15-25%', '25%+'] },
+      { id: 'approval_owner', label: 'Who approves out of scope work?', type: 'single', options: ['Clear owner with criteria', 'Partner or founder', 'Whoever is on the account', 'Nobody'] },
     ],
   },
   {
@@ -184,10 +190,13 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
       { id: 'invoice_rework', label: 'How often are invoices corrected after being sent?', type: 'single', options: ['Never', 'Sometimes', 'Often', 'Constantly'] },
       { id: 'missing_evidence', label: 'How often do invoices miss expenses, disbursements, or approved change orders?', type: 'single', options: ['Rarely', 'Sometimes', 'Often', 'Constantly'] },
       { id: 'approval_delay', label: 'How long does partner or finance approval take before an invoice is released?', type: 'single', options: ['Same day', '1-3 days', '4-7 days', '7+ days'] },
+      { id: 'invoice_approval_path', label: 'Who approves invoices before they go out?', type: 'single', options: ['Automated with thresholds', 'Finance only', 'Partner and finance', 'No formal approval'] },
     ],
     step3: [
       { id: 'late_paid_pct', label: 'What share of invoices are paid late?', type: 'single', options: ['Under 10%', '10-25%', '25-50%', '50%+'] },
       { id: 'collections_owner', label: 'Who follows up on overdue invoices?', type: 'single', options: ['Dedicated and consistent', 'Part time', 'Ad hoc', 'Nobody'] },
+      { id: 'billing_cadence', label: 'How often do you invoice?', type: 'single', options: ['Weekly', 'Biweekly', 'Monthly', 'Milestone only'] },
+      { id: 'dispute_causes', label: 'What most often causes invoice disputes?', type: 'multi', options: ['Missing time detail', 'Scope disagreement', 'Expense or disbursement gaps', 'Unclear deliverables'] },
       { id: 'billing_tools', label: 'Which billing tools do you use?', type: 'multi', scored: false, options: ['QuickBooks / Xero', 'FreshBooks', 'Clio', 'Deltek', 'Other'] },
     ],
   },

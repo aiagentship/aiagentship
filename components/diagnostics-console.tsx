@@ -117,6 +117,22 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       estimated_monthly_hours_recovered: recovery.monthlyHours,
       estimated_annual_margin_reclaimed: recovery.annualMargin,
       recovery_stack: audit.recoveryStack,
+      recovery_plan: {
+        first_agent: audit.recoveryStack[0],
+        agent_stack: audit.recoveryStack,
+        priority,
+        monthly_billable_hours_target: recovery.monthlyHours,
+        annual_margin_target: recovery.annualMargin,
+        week_1: [
+          'Connect the highest friction source and baseline five real examples.',
+          `Deploy ${audit.recoveryStack[0]} on one workflow with a Slack or Telegram approval gate.`,
+        ],
+        week_2: [
+          'Measure captured hours, recovered scope, or rework against the baseline.',
+          'Expand to the second agent only if cost per completed task improves.',
+        ],
+        kpis: ['leak_score', 'monthly_billable_hours_recovered', 'estimated_monthly_leak_usd', 'approval_latency', 'rework_rate'],
+      },
       audit_name: audit.name,
       audit_slug: audit.slug,
       source_page: sourcePage,

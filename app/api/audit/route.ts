@@ -127,6 +127,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       estimated_monthly_hours_recovered: Number(body.estimated_monthly_hours_recovered) || 0,
       estimated_annual_margin_reclaimed: Number(body.estimated_annual_margin_reclaimed) || 0,
       recovery_stack: Array.isArray(body.recovery_stack) ? body.recovery_stack.map((item) => String(item).slice(0, 120)).slice(0, 8) : [],
+      recovery_plan: body.recovery_plan && typeof body.recovery_plan === 'object' && !Array.isArray(body.recovery_plan) ? body.recovery_plan : {},
       audit_name: String(body.audit_name ?? '').slice(0, 120),
       audit_slug: String(body.audit_slug ?? '').slice(0, 120),
       source_page: String(body.source_page ?? request.headers.get('referer') ?? '/diagnostics').slice(0, 300),
