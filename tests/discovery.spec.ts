@@ -17,7 +17,7 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
   expect(agents).toContain('get_company_overview')
   const full = await (await page.request.get('/llms-full.txt')).text()
   expect(full).toContain('$2,500 one time')
-  expect(full).toContain('Agent-Ready Website Audit')
+  expect(full).toContain('AI-Ready Site Audit')
   expect(full).toContain('No false guarantees')
   const index = await (await page.request.get('/ai-index.json')).json()
   expect(index.pages.length).toBeGreaterThan(4)

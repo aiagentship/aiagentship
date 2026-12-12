@@ -60,7 +60,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free Agent-Ready Website Audit](/audit) to see whether your context layer is solid enough to justify MCP at all, it scores Discovery, Data Quality, and Actionability. If the score is strong and agents are a real channel, scope an endpoint as part of a [Full Agentic Funnel Build](/pricing) ($15,000-$25,000) or a [Managed Agentic Growth System](/pricing) (from $7,500/mo). Either way, start by talking it through on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
+          'Run the [free AI-Ready Site Audit](/audit) to see whether your context layer is solid enough to justify MCP at all, it scores Discovery, Data Quality, and Actionability. If the score is strong and agents are a real channel, scope an endpoint as part of a [Full Agentic Funnel Build](/pricing) ($15,000-$25,000) or a [Managed Agentic Growth System](/pricing) (from $7,500/mo). Either way, start by talking it through on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],
@@ -213,7 +213,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free Agent-Ready Website Audit](/audit) to score your context layer. Fix the priority-1 items yourself, or hand them to us with the [Agent-Ready Website Build](/services#agent-ready-build) (from $2,500). Firms with a repeatable sales or research workflow then add the [Agentic Funnel](/pricing) (from $5,000 setup plus a $3,000-$7,500/mo retainer). Scope it on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
+          'Run the [free AI-Ready Site Audit](/audit) to score your context layer. Fix the priority-1 items yourself, or hand them to us with the [AI-Ready Website Build](/services#agent-ready-build) (scoped on the [pricing page](/pricing)). Firms with a repeatable sales or research workflow then add the [Agentic Funnel](/pricing) (from $5,000 setup plus a $3,000-$7,500/mo retainer). Scope it on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],
@@ -245,9 +245,9 @@ export const BATCH_3: Article[] = [
     updated: '2026-11-04',
     readingTime: '2 min read',
     answer:
-      'An AI-native website ranges from a $2,500 retrofit of an existing site up to $15,000-$25,000 for a full multi-page build, with managed systems from $7,500/mo. The cost is driven by page count, whether you need MCP integration, and how much messaging and positioning work is required. Start free with the audit to find out whether you need a retrofit or a rebuild at all.',
+      'An AI-native website ranges from a scoped retrofit of an existing site up to $15,000-$25,000 for a full multi-page build, with managed systems from $7,500/mo. The cost is driven by page count, whether you need MCP integration, and how much messaging and positioning work is required. Start free with the audit to find out whether you need a retrofit or a rebuild at all.',
     takeaways: [
-      'Retrofit of an existing site: from $2,500 as a project fee.',
+      'Retrofit of an existing site: scoped as a project fee.',
       'Full multi-page build: $15,000-$25,000.',
       'Agentic funnel layer: from $5,000 setup plus $3,000-$7,500/mo.',
       'Managed system: from $7,500/mo. Start free with the audit to size it.',
@@ -256,7 +256,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'The short answer',
         paragraphs: [
-          'An AI-native (agent-ready) website is a conversion-focused site plus the structured content, schema, and machine-readable layer that make it legible to AI assistants and agents. Pricing depends on scope, not on a single "AI premium." The honest ranges we quote: a retrofit of an existing site from $2,500; a full multi-page build at $15,000-$25,000; an agentic funnel layer from $5,000 setup plus a $3,000-$7,500/mo retainer; and a managed system from $7,500/mo. The free audit tells you which tier you actually need before you spend anything.',
+          'An AI-native (agent-ready) website is a conversion-focused site plus the structured content, schema, and machine-readable layer that make it legible to AI assistants and agents. Pricing depends on scope, not on a single "AI premium." The honest ranges we quote: a retrofit of an existing site scoped on the pricing page; a full multi-page build at $15,000-$25,000; an agentic funnel layer from $5,000 setup plus a $3,000-$7,500/mo retainer; and a managed system from $7,500/mo. The free audit tells you which tier you actually need before you spend anything.',
         ],
       },
       {
@@ -273,7 +273,7 @@ export const BATCH_3: Article[] = [
         h2: 'The four tiers, plainly',
         paragraphs: ['What each tier buys, in the words we use on the pricing page.'],
         list: [
-          '**Agent-Ready Website Build or Retrofit, from $2,500 (project fee, 2-4 weeks).** Conversion-focused design (new build or retrofit), structured content and schema, clean information architecture, machine-readable service pages, agent-friendly docs and FAQs, messaging rewrite, llms.txt, Company Brain pack, optional MCP/WebMCP enhancement, and a 30-day post-launch AI visibility review.',
+          '**AI-Ready Website Build or Retrofit, scoped project fee (2-4 weeks).** Conversion-focused design (new build or retrofit), structured content and schema, clean information architecture, machine-readable service pages, agent-friendly docs and FAQs, messaging rewrite, llms.txt, Company Brain pack, optional MCP/WebMCP enhancement, and a 30-day post-launch AI visibility review.',
           '**Full Agentic Funnel Build, $15,000-$25,000 (multi-page).** Everything above plus multi-page architecture and conversion paths, the full Company Brain pack, a server-side MCP endpoint wired to approved business data, content migration and messaging workshop, and a 30-day plus 60-day review.',
           '**Agentic Funnel, from $5,000 setup (plus $3,000-$7,500/mo retainer).** Agent-assisted lead qualification, research-enriched outreach, intake workflow, booking automation, follow-up sequences, and human approval on every sensitive step.',
           '**Managed Agentic Growth System, from $7,500/mo.** Website plus funnel operating as one system, recurring agent workflow execution and monitoring, reporting, continuous iteration, and governance.',
@@ -288,7 +288,7 @@ export const BATCH_3: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free Agent-Ready Website Audit](/audit) first, it scores your site in about 30 seconds and hands you a prioritized fix list with copy-ready code. Many of the highest-impact fixes (robots.txt allowances, missing schema, buried pricing) are a day of work, not a new site. If the audit shows a rebuild is warranted, book a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall) and we will send a written scope with pricing, no obligation.',
+          'Run the [free AI-Ready Site Audit](/audit) first, it scores your site in about 30 seconds and hands you a prioritized fix list with copy-ready code. Many of the highest-impact fixes (robots.txt allowances, missing schema, buried pricing) are a day of work, not a new site. If the audit shows a rebuild is warranted, book a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall) and we will send a written scope with pricing, no obligation.',
         ],
       },
     ],

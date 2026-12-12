@@ -1,6 +1,6 @@
 // Email and lead tracking for the AI-Native Org Audit.
 //
-// Own transport and OWN templates, completely separate from the Agent-Ready
+// Own transport and OWN templates, completely separate from the AI-Ready
 // audit's email code (lib/audit/report-email.ts is never imported or modified).
 // Reuses only the generic Plunk HTTP shape; keys come from server env only:
 //   PLUNK_SECRET_KEY  — send transactional email

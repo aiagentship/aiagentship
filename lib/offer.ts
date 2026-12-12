@@ -43,13 +43,37 @@ export const SERVICE_PRICING = {
     'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month.',
 } as const
 
+// Top four high-velocity verticals: where leakage shows up first.
+export const HIGH_VELOCITY_VERTICALS = [
+  {
+    name: 'Fractional Service Firms',
+    example: 'unbilled advisory scope, stalled client financial/ops document intake, retainer overages and WIP write-offs',
+    href: '/who-we-serve/accounting-tax-audit',
+  },
+  {
+    name: 'Boutique Life-Sciences, Regulatory & Clinical Consultancies',
+    example: 'FDA/EMA dossier revision loops, 500-page document processing, audit-ready citations',
+    href: '/who-we-serve/biotech-healthcare',
+  },
+  {
+    name: 'Engineering, Architecture & Environmental Consultancies',
+    example: 'unbilled change orders, delayed milestone approvals',
+    href: '/who-we-serve/architecture-engineering-infrastructure',
+  },
+  {
+    name: 'GTM, Growth and RevOps Agencies',
+    example: 'Slack scope creep against signed SOWs, unbilled campaign/stack iterations',
+    href: '/who-we-serve/digital-creative-agencies',
+  },
+] as const
+
 export const COMPANY_HARNESS_PRICING = {
   h2: 'Two ways to put agents to work. One platform you own.',
   body: 'Start with a free diagnostic. Then choose RECOVER to get back the billable revenue you already earned, or DELIVER to run a department at software speed. Both run on the same Company Brain and governed Harness, and you own the stack.',
   tiers: [
     {
       name: '01 // Recovery Map',
-      badge: 'START HERE · 2 WEEKS',
+      badge: 'FASTEST ROI · START HERE · 2 WEEKS',
       price: '$10,000',
       meta: 'Credited 100% toward your Sprint',
       body: 'We read your time, billing, WIP, AR, and documents, then rank every leak in dollars. You get a baseline, a client-level leak list, and a 90-day recovery plan you can run with or without us.',
@@ -147,6 +171,7 @@ export const COMPANY_HARNESS_PRICING = {
     { q: 'What counts as an orchestrated token?', a: 'The meter tracks total tokens routed through the Company Harness governance layer, including cached context reads, inputs, and outputs. Slack alerts fire at 80% of the monthly budget, and a hard cap is optional, so there are no surprise bills.' },
     { q: 'Do we own the system if we cancel the monthly retainer?', a: 'Yes. 100% of the Company Brain, SKILL.md playbooks, and integration code live in your infrastructure with zero vendor lock-in. The managed runtime is optional, and Desk clients can buy out the stack at any time.' },
     { q: 'Do you price by human headcount or seats?', a: 'No. Agents are the users. We scope by agent architecture, departments operated, and orchestrated token throughput, so a solo principal running 500 agents and a 500 person firm running one high stakes billing agent are priced on what the agents actually do.' },
+    { q: 'Which firms leak the most, and what does it look like?', a: `The four highest-velocity verticals: ${HIGH_VELOCITY_VERTICALS.map((vertical) => `${vertical.name} (${vertical.example})`).join('; ')}.` },
   ],
 } as const
 
@@ -307,7 +332,7 @@ export const BRAND = {
     'REVENUE RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   ],
   subheadline:
-    'Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors. We deploy AI native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit ready billing evidence, so you collect 100% of the work you deliver.',
+    'Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors (SPI Research, 2025). We deploy AI-native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit-ready billing evidence - so you bill for the work you already did and get paid faster.',
   corePromise: 'Stop revenue leakage, protect delivery margins, and get paid faster.',
   heroEyebrow: 'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
   fddNote:
@@ -373,7 +398,7 @@ export const CTAS = {
   secondary: { label: 'Explore the File System', url: '/workflows' },
   auditRun: { label: 'Get My Revenue Recovery Plan →', url: '/diagnostics/billable-hour-leak' },
   agentReadyAudit: { label: 'Revenue Leak Diagnostic', url: '/diagnostics/billable-hour-leak' },
-  sprint: { label: 'Get an Agent-Ready Build', url: '/services#ai-native-org-build' },
+  sprint: { label: 'Get an AI-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
   kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
 } as const
@@ -436,9 +461,9 @@ export const BEFORE_AFTER = {
 } as const
 
 export const SPRINT_DELIVERABLES = {
-  h2: "What’s included in an Agent-Ready Website Build.",
+  h2: "What’s included in an AI-Ready Website Build.",
   items: [
-    'Agent-Ready Website Audit of your current website',
+    'AI-Ready Site Audit of your current website',
     'Conversion-focused website redesign or new landing page',
     'Messaging, positioning, and conversion copy rewrite',
     'Clean information architecture and machine-readable service pages',
@@ -496,7 +521,7 @@ export const PROCESS = {
   steps: [
     {
       n: 1,
-      title: 'Agent-Ready Website Audit',
+      title: 'AI-Ready Site Audit',
       body: 'We review how clearly your current site explains your company to humans, AI assistants, developers, and agents.',
     },
     {
@@ -604,7 +629,7 @@ export const DEMO = {
 } as const
 
 export const AUDIT_SECTION = {
-  eyebrow: 'Free Agent-Ready Website Audit',
+  eyebrow: 'Free AI-Ready Site Audit',
   h2: 'See your website the way AI sees it.',
   body:
     'Run a free technical AI-readiness check. Find out whether AI assistants, developers, and agents can discover, understand, and act on your website.',
@@ -618,7 +643,7 @@ export const AUDIT_SECTION = {
 export const OFFERS: Offer[] = [
   {
     id: 'audit',
-    name: 'Agent-Ready Website Audit',
+    name: 'AI-Ready Site Audit',
     price: 'Free online score',
     pricingLogic: 'Free · results in ~30 seconds',
     bestFor: 'Companies unsure where to start',
@@ -732,7 +757,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: 'build',
-    name: 'Agent-Ready Website Build or Retrofit',
+    name: 'AI-Ready Website Build or Retrofit',
     price: 'From $2,500',
     pricingLogic: 'Project fee · 2 weeks',
     bestFor: 'B2B consulting and professional services firms',
@@ -762,7 +787,7 @@ export const OFFERS: Offer[] = [
     purpose:
       'The complete build: a multi-page agent-ready website with the Company Brain pack and MCP integration, scoped end to end.',
     includes: [
-      'Everything in the Agent-Ready Website Build',
+      'Everything in the AI-Ready Website Build',
       'Multi-page site architecture and conversion paths',
       'Company Brain pack: product facts, use cases, objections, integrations, FAQs',
       'Server-side MCP endpoint wired to approved business data',
@@ -858,7 +883,7 @@ export const PRICING = {
       external: offer.external ?? false,
     })),
   footnote:
-    'Free Agent-Ready Audit. See how AI assistants read your site and what to fix first. The AI-Native Org Build is $2,500 one time, delivered in about two weeks. Rolling out across every team? Enterprise engagements start at $25,000. Prefer to build it yourself? Get the Agent Workforce Kit ($350).',
+    'Free AI-Ready Site Audit. See how AI assistants read your site and what to fix first. The AI-Native Org Build is $2,500 one time, delivered in about two weeks. Rolling out across every team? Enterprise engagements start at $25,000. Prefer to build it yourself? Get the Agent Workforce Kit ($350).',
 } as const
 
 export const FAQS = [
@@ -889,9 +914,9 @@ export const FAQS = [
 ] as const
 
 export const FINAL_CTA = {
-  h2: 'Make your business easy for humans to buy from and AI agents to understand.',
+  h2: 'Find the leak. Recover the revenue. Own the system.',
   subheadline:
-    "Start with an Agent-Ready Audit. We’ll show you where your site is unclear, what to fix, and how to prepare it for AI-assisted buyers and agents.",
+    'Start with the free 60-second Revenue Leak Diagnostic. We rank every leak in dollars, then deploy the recovery workflow with Slack or Telegram approval on every high-stakes action.',
 } as const
 
 // NAVIGATION
@@ -1164,7 +1189,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'what-we-do',
     question: 'What does AI Agentship do?',
     answer:
-      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company) and an agent workforce that works from it. Start with the free AI-Native Org Audit, or the free Agent-Ready Website Audit to see how AI reads your site. The paid offer is the AI-Native Org Build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
+      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company) and an agent workforce that works from it. Start with the free AI-Native Org Audit, or the free AI-Ready Site Audit to see how AI reads your site. The paid offer is the AI-Native Org Build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
     source: '/company.md',
     keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer', 'build'],
   },
@@ -1196,7 +1221,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the Agent-Ready Website Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
+      'The AI-Native Org Audit and the AI-Ready Site Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -1228,7 +1253,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'llms-txt',
     question: 'What is llms.txt?',
     answer:
-      'llms.txt is a markdown file, published at /llms.txt, that helps AI systems discover and understand the important pages on a website. AI Agentship generates and maintains it as part of every Agent-Ready Website Build.',
+      'llms.txt is a markdown file, published at /llms.txt, that helps AI systems discover and understand the important pages on a website. AI Agentship generates and maintains it as part of every AI-Ready Website Build.',
     source: '/faq.md',
     keywords: ['llms', 'txt', 'llms.txt', 'file', 'markdown', 'what', 'is'],
   },
@@ -1244,7 +1269,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'existing-site',
     question: 'Can you work with my existing website?',
     answer:
-      'Yes. We can retrofit an existing website or build a new one, depending on the platform and scope. The free Agent-Ready Website Audit is the fastest way to find out which path fits.',
+      'Yes. We can retrofit an existing website or build a new one, depending on the platform and scope. The free AI-Ready Site Audit is the fastest way to find out which path fits.',
     source: '/contact.md',
     keywords: ['existing', 'current', 'website', 'redesign', 'rebuild', 'improve', 'platform', 'framer'],
   },
@@ -1260,7 +1285,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'after-launch',
     question: 'What happens after launch?',
     answer:
-      'After launch, we review how AI assistants comprehend your site, monitor issues, and recommend improvements. Every Agent-Ready Website Build includes a 30-day post-launch AI visibility review; managed systems include continuous reporting and iteration.',
+      'After launch, we review how AI assistants comprehend your site, monitor issues, and recommend improvements. Every AI-Ready Website Build includes a 30-day post-launch AI visibility review; managed systems include continuous reporting and iteration.',
     source: '/faq.md',
     keywords: ['after', 'launch', 'post', 'support', 'review', 'monitor', 'maintenance'],
   },

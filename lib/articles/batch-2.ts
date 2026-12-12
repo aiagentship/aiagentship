@@ -20,7 +20,7 @@ export const BATCH_2: Article[] = [
       'Adoption is roughly 10% of sites and there is no measured citation or ranking impact, treat it as preparedness, not an SEO lever.',
       'Structure it as one H1, a two-sentence blockquote, then sections linking to company, services, pricing, FAQ, security, and contact.',
       'A stale file teaches clients the wrong things about you, publish it only if someone will maintain it.',
-      'The [Agent-Ready Website Audit](/audit) checks this layer along with roughly 40 others.',
+      'The [AI-Ready Site Audit](/audit) checks this layer along with roughly 40 others.',
     ],
     sections: [
       {
@@ -86,7 +86,7 @@ export const BATCH_2: Article[] = [
         h2: 'Where it fits in an agent-ready site',
         paragraphs: [
           'llms.txt is the top layer of an agent-ready site, not the foundation. What matters more is underneath: semantic HTML that carries the real content, JSON-LD that names your entities (see [schema markup for AI discovery](/guides/schema-markup-for-ai-discovery)), an accessible robots.txt, and pages deep enough to summarize. A map to a city that does not exist helps no one.',
-          "The [Agent-Ready Website Audit](/audit) checks exactly this stack, Discovery, Data Quality, and Actionability across roughly 40 checks, and returns a prioritized fix list with copy-ready code, including whether an llms.txt exists and whether its links still resolve. If that list is longer than your team's bandwidth, the [Agent-Ready Website Build](/services#agent-ready-build) starts at $2,500 and ships the whole layer; full multi-page builds run $15,000-$25,000, see [pricing](/pricing) for the range.",
+          "The [AI-Ready Site Audit](/audit) checks exactly this stack, Discovery, Data Quality, and Actionability across roughly 40 checks, and returns a prioritized fix list with copy-ready code, including whether an llms.txt exists and whether its links still resolve. If that list is longer than your team's bandwidth, the [AI-Ready Website Build](/services#agent-ready-build) is scoped on the [pricing page](/pricing) and ships the whole layer; full multi-page builds run $15,000-$25,000, see [pricing](/pricing) for the range.",
           'One honest limit: none of this guarantees a citation, a ranking, or a visitor. It removes the mechanical friction between your content and the systems that read it, which is the only part you control.',
         ],
       },
@@ -279,7 +279,7 @@ export const BATCH_2: Article[] = [
           '`  "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "email": "hello@example.com" },`',
           '`  "sameAs": ["https://www.linkedin.com/company/yourcompany"]`',
           '`}`',
-          'Then add a `Service` block to each service page and a `FAQPage` block to your FAQ page, reusing the same identifiers. Every value must be **byte-identical to what the page shows**: if the visible copy says `$2,500`, the schema says `$2,500`, not `$2500` and not "from $2500".',
+          'Then add a `Service` block to each service page and a `FAQPage` block to your FAQ page, reusing the same identifiers. Every value must be **byte-identical to what the page shows**: if the visible copy says `$10,000`, the schema says `$10,000`, not `$10000` and not "from $10000".',
         ],
       },
       {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { AI_DEPARTMENTS } from '@/content/departments'
+import { ARCHETYPE_INDEX, ICP_WORKFLOW_COUNT, VERTICAL_INDEX } from '@/content/workflows/icp-catalog'
 import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
@@ -46,6 +47,23 @@ export default function AiDepartmentsPage() {
           <span className="section-eyebrow">How a Department Runs on the Harness</span>
           <h2 id="flow-h" className="mt-3">One operating system, four steps.</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{harnessFlow.map(([title, body]) => <article key={title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="text-base font-semibold">{title}</h3><p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{body}</p></article>)}</div>
+        </div>
+      </section>
+      <section className="py-12 px-6" aria-labelledby="departments-coverage-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
+          <span className="section-eyebrow font-tech">[ VERTICAL + WORKFLOW COVERAGE ]</span>
+          <h2 id="departments-coverage-h" className="mt-3">{AI_DEPARTMENTS.length} departments, {VERTICAL_INDEX.length} verticals, {ICP_WORKFLOW_COUNT.toLocaleString()} workflows.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each department role below is exercised by the RECOVER + DELIVER workflow catalog. A workflow is one department job, for one vertical, delivered as a Sprint or operated as a Desk.</p>
+          <div className="mt-6 flex flex-wrap gap-2" aria-label="Verticals">{VERTICAL_INDEX.map((vertical) => <Link key={vertical.slug} href={vertical.href} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-600 hover:border-slate-900">{vertical.name}</Link>)}</div>
+          <div className="mt-8 grid gap-3 md:grid-cols-2">
+            {ARCHETYPE_INDEX.map((archetype) => (
+              <Link key={archetype.key} href="/workflows" className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-slate-900">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{archetype.path} · {archetype.pillar}</p>
+                <p className="mt-1 text-[14px] font-semibold">{archetype.title}</p>
+              </Link>
+            ))}
+          </div>
+          <Link href="/workflows" className="mt-6 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Open the full workflow catalog →</Link>
         </div>
       </section>
       <section className="py-12 px-6" aria-labelledby="departments-h">

@@ -2,19 +2,21 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { WorkflowsExplorer } from '@/components/workflows-explorer'
+import { IcpWorkflowCatalog } from '@/components/icp-workflow-catalog'
 import { WORKFLOWS } from '@/content/workflows'
+import { ICP_WORKFLOW_COUNT } from '@/content/workflows/icp-catalog'
 import { GUIDES } from '@/content/guides'
 import { getAllInsights } from '@/lib/insights'
 import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, `Expansive AEO/SEO workflow library. ${WORKFLOWS.length} production workflows, ${GUIDES.length} long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.`, '/workflows')
+export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, `Expansive AEO/SEO workflow library. ${WORKFLOWS.length + ICP_WORKFLOW_COUNT} production workflows across 30 verticals, ${GUIDES.length} long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.`, '/workflows')
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', name: 'Production Workflows', url: absoluteUrl('/workflows'), numberOfItems: WORKFLOWS.length },
+    { '@type': 'CollectionPage', name: 'Production Workflows', url: absoluteUrl('/workflows'), numberOfItems: WORKFLOWS.length + ICP_WORKFLOW_COUNT },
     { '@type': 'ItemList', itemListElement: WORKFLOWS.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.title, url: absoluteUrl(`/workflows/${w.slug}`) })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') }, { '@type': 'ListItem', position: 2, name: 'Workflows', item: absoluteUrl('/workflows') }] },
   ],
@@ -42,6 +44,14 @@ export default function WorkflowsPage() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="py-12 px-6" aria-labelledby="icp-workflows-h">
+        <div className="mx-auto max-w-7xl">
+          <span className="section-eyebrow font-tech">[ VERTICAL WORKFLOW CATALOG ]</span>
+          <h2 id="icp-workflows-h" className="mt-2">{ICP_WORKFLOW_COUNT.toLocaleString()} RECOVER + DELIVER workflows across 30 verticals.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every workflow is composed for one vertical from its harness, documents, agent roles and deterministic checks: 20 workflow archetypes across 12 RECOVER paths and 8 DELIVER paths, each delivered as a two-week Sprint or an operated Desk.</p>
+          <div className="mt-6"><IcpWorkflowCatalog /></div>
         </div>
       </section>
       <section className="py-12 px-6" aria-labelledby="latest-insights-h">

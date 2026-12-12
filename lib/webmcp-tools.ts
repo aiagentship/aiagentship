@@ -100,6 +100,7 @@ const diagnosticSubmitSchema = {
     audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES] },
     firm_type: { type: 'string', maxLength: 80 },
     agent_scope: { type: 'string', maxLength: 60 },
+    avg_hourly_rate: { type: 'string', maxLength: 60 },
     bottleneck: { type: 'string', maxLength: 160 },
     current_stack: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10 },
     first_name: { type: 'string', maxLength: 80 },
@@ -129,7 +130,7 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what the company brain and agent workforce offer is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Org Build.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the AI-Ready Site Audit, and the AI-Native Org Build.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'List the free 60-second audits and their URLs. Does not start an audit.'),
@@ -143,11 +144,11 @@ export const TOOL_DESCRIPTORS = [
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what the company brain and agent workforce offer is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the Agent-Ready Website Audit, and the AI-Native Org Build.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the AI-Ready Site Audit, and the AI-Native Org Build.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
-    'Open the free Agent-Ready Website Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
+    'Open the free AI-Ready Site Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
     {
       type: 'object',
       properties: {
@@ -189,6 +190,7 @@ const diagnosticSubmitInput = z.object({
   audit_type: z.enum(DIAGNOSTIC_TYPES),
   firm_type: z.string().trim().max(80),
   agent_scope: z.string().trim().max(60),
+  avg_hourly_rate: z.string().trim().max(60).optional(),
   bottleneck: z.string().trim().max(160),
   current_stack: z.array(z.string().trim().max(80)).max(10).optional(),
   first_name: z.string().trim().max(80),
@@ -449,7 +451,7 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       // Human-in-the-loop: never submit an audit on behalf of the user.
       return result({
         status: 'approval_required',
-        requestedAction: 'Start a free Agent-Ready Website Audit',
+        requestedAction: 'Start a free AI-Ready Site Audit',
         dataAccessed: ['The website URL the user provided in this tool call.'],
         url: absoluteUrl('/audit?url=' + encodeURIComponent(String(url ?? ''))),
         note: 'The human must confirm on the audit page before anything is crawled or stored. No data has been submitted.',
@@ -469,7 +471,12 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       if (typeof window === 'undefined') return errorResult('This tool runs in the browser.')
       const audit = REVENUE_AUDITS.find((item) => item.type === String(input.audit_type ?? ''))
       if (!audit) return errorResult('Unknown diagnostic.')
-      const recovery = recoveryFor(audit, String(input.team_size ?? ''), String(input.bottleneck ?? ''))
+      const recovery = recoveryFor(audit, {
+        agentScope: String(input.agent_scope ?? ''),
+        bottleneck: String(input.bottleneck ?? ''),
+        rate: String(input.avg_hourly_rate ?? ''),
+        answers: {},
+      })
       try {
         const response = await fetch('/api/audit', {
           method: 'POST',
@@ -482,10 +489,11 @@ export function toolExecutors(): Record<string, ToolExecutor> {
             company_url: String(input.company_url ?? ''),
             firm_type: String(input.firm_type ?? ''),
             agent_workforce_scope: String(input.agent_scope ?? ''),
-            avg_hourly_rate: 'Provided by the agent tool',
+            avg_hourly_rate: String(input.avg_hourly_rate ?? ''),
             leak_score: recovery.leakScore,
             severity_tier: recovery.severity,
-            estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
+            estimated_monthly_leak_usd: recovery.monthlyUsd,
+            calculation: recovery.calculation,
             answers: {
               bottleneck_question: audit.bottleneck.label,
               bottleneck: String(input.bottleneck ?? ''),

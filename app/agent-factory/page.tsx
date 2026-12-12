@@ -4,6 +4,7 @@ import { ContentShell } from '@/components/content-shell'
 import { AgentFactoryDirectory } from '@/components/agent-factory-directory'
 import { ProblemOutcome } from '@/components/problem-outcome'
 import { AGENT_FACTORY_STATS, AGENT_USE_CASES } from '@/content/agent-factory'
+import { ARCHETYPE_INDEX, ICP_WORKFLOW_COUNT, VERTICAL_INDEX } from '@/content/workflows/icp-catalog'
 import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
@@ -58,6 +59,17 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
           'Expansion follows measured evidence and cost per completed task.',
         ]}
       />
+
+      <section className="py-12 px-6" aria-labelledby="factory-workflows-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <span className="section-eyebrow font-tech">[ WORKFLOW COVERAGE ]</span>
+          <h2 id="factory-workflows-h" className="mt-2">Every use case maps to a RECOVER or DELIVER workflow.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">{ARCHETYPE_INDEX.length} workflow archetypes across {VERTICAL_INDEX.length} verticals, in Sprint and Desk modes, produce the {ICP_WORKFLOW_COUNT.toLocaleString()}-workflow production catalog. The use cases below are the department-level roles those workflows run on.</p>
+          <div className="mt-5 flex flex-wrap gap-2">{ARCHETYPE_INDEX.map((archetype) => <Link key={archetype.key} href="/workflows" className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-600 hover:border-slate-900">{archetype.title}</Link>)}</div>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">{VERTICAL_INDEX.map((vertical) => <Link key={vertical.slug} href={vertical.href} className="text-[12px] text-slate-500 hover:text-slate-900 hover:underline">{vertical.name}</Link>)}</div>
+          <Link href="/workflows" className="mt-5 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore {ICP_WORKFLOW_COUNT.toLocaleString()} RECOVER + DELIVER workflows →</Link>
+        </div>
+      </section>
 
       <section className="py-12 px-6" aria-labelledby="service-as-software-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">

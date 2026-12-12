@@ -101,7 +101,7 @@ export default function GuidesPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Measure your own site before you optimize it.</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            The free Agent-Ready Website Audit runs every check in these guides against your site in about 30
+            The free AI-Ready Site Audit runs every check in these guides against your site in about 30
             seconds, score, findings, and a prioritized fix list with copy-ready code.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

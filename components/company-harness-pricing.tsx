@@ -117,6 +117,7 @@ export function CompanyHarnessPricing() {
             <span className="font-tech rounded-full border border-[#0D4A36]/30 bg-[#F7FAF8] px-3 py-1 text-[10px] text-[#0D4A36]">MANAGED_RUNTIME // OPTIONAL</span>
           </div>
           <p className="mt-3 max-w-3xl text-[14px] leading-relaxed text-muted-foreground">{runtime.included}</p>
+          <p className="mt-3 max-w-3xl rounded-xl border border-[#0D4A36]/25 bg-[#F7FAF8] p-4 text-[13.5px] leading-relaxed text-slate-700"><strong>$500/mo is infrastructure only:</strong> token governance, MCP uptime and SKILL.md retraining for teams that self-operate the Harness. The Recovery Desk ($7,500+/mo) and Delivery Desk ($10,000+/mo) include full forward-deployed operations, and the runtime fee is already included in both.</p>
 
           <div className="mt-6">
             <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">Monthly usage tier breakdown</p>

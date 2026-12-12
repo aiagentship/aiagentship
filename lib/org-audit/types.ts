@@ -1,5 +1,5 @@
 // AI-Native Org Audit — domain types.
-// Completely separate from lib/audit (the Agent-Ready website audit).
+// Completely separate from lib/audit (the AI-Ready website audit).
 
 /** Where a fact came from. `inferred` is always surfaced as such to the visitor. */
 export type EvidenceSourceType = 'website' | 'search' | 'user_answer' | 'inferred'

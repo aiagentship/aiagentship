@@ -10,7 +10,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Close & Tie-Out Harness",
     category: "standard",
     heroSub:
-      "Turn a client’s shoebox of receipts and statements into audit-ready workpapers in a fraction of the time. Catch missing receipts, unmatched entries, and tie-out gaps before review instead of after.",
+      "Unbilled advisory scope, stalled K-1 and client-document intake, WIP write-offs. Turn the shoebox into audit-ready workpapers and recover the hours before review instead of after.",
     revenueEngine: "Fixed-fee monthly closes, tax returns, and audit engagements where firm profitability depends on senior-to-junior leverage and hitting strict filing deadlines without write-offs.",
     keyActivities: [
       "Chasing and collecting monthly bank statements, credit card PDFs, K-1s, W-2s, and payroll registers across hundreds of client entities.",
@@ -31,7 +31,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -76,7 +76,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -121,7 +121,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -166,7 +166,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -211,7 +211,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -256,7 +256,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -301,7 +301,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -325,7 +325,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Client Intake & Scope Harness",
     category: "standard",
     heroSub:
-      "Catch scope creep before it eats your margin and ship client reports on time. Match deliverables to SOWs and flag unapproved changes early.",
+      "Slack scope creep against signed SOWs. Catch it before it eats your margin, match deliverables to SOWs, and ship client reports on time.",
     revenueEngine: "Monthly retainers and campaign sprints where margins depend on fast client onboarding and preventing unbilled scope creep.",
     keyActivities: [
       "Collecting and verifying client onboarding questionnaires, brand guidelines, ad account exports, and creative briefs.",
@@ -346,7 +346,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -391,7 +391,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
@@ -415,7 +415,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Regulatory & Trial Harness",
     category: "regulated",
     heroSub:
-      "Turn protocol deviations and regulatory submissions into review-ready packages in days. Catch consent, dosing, and filing gaps before reaching the regulator.",
+      "FDA/EMA dossier revision loops, 500-page submissions, audit-ready citations. Turn protocol deviations and regulatory submissions into review-ready packages in days, and catch consent, dosing and filing gaps before the regulator does.",
     revenueEngine: "R&D milestones, clinical trial progression, and regulatory approvals where documentation accuracy directly governs FDA/GMP compliance and commercialization timelines.",
     keyActivities: [
       "Auditing batch manufacturing records and supplier Certificates of Analysis (CoAs) against release specifications.",
@@ -706,7 +706,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
@@ -751,7 +751,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
@@ -796,7 +796,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
@@ -842,7 +842,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
@@ -887,7 +887,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
@@ -932,7 +932,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     ],
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
-      price: 'From $2,500 + $500/mo',
+      price: 'From $10,000 Recovery Map + $500/mo runtime',
       body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC Ready deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
@@ -955,12 +955,12 @@ export const INDUSTRIES: IndustryVertical[] = [
     name: "Architecture, Engineering & Infrastructure Design",
     harnessName: "The Drawing & Submittal Harness",
     category: "regulated",
-    heroSub: "Keep drawings, revisions, RFIs, submittals, and code references in one verified project memory. Catch outdated sheets and conflicting requirements before issue.",
+    heroSub: "Unbilled change orders and delayed milestone approvals. Keep drawings, revisions, RFIs, submittals, and code references in one verified project memory, and catch outdated sheets and conflicting requirements before issue.",
     revenueEngine: "Project fees and retainers depend on coordination speed, RFI reduction, on-time submittals, and avoiding rework across complex construction packages.",
     keyActivities: ["Tracking drawing revisions, RFIs, submittals, shop drawings, specifications, and code changes.", "Cross-checking sheet references, schedules, notes, and calculations across disciplines.", "Producing cited review packets and issue logs without losing source provenance."],
     workflow: { input: "PDF drawing sets, CAD exports, specifications, RFIs, submittals, revision logs", extraction: "Sheet, revision, note, schedule, and reference extraction with source regions", validation: "Cross-discipline checks for stale references, missing attachments, and conflicting requirements", output: "Cited issue log, review packet, RFI draft, and revision tracker" },
     discrepancies: ["Stale sheet references are flagged when a newer revision exists.", "RFI responses are linked to affected drawings and schedules.", "Missing submittal attachments are listed before issue.", "Schedule and note conflicts are surfaced for engineer review."],
-    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "$2,500 + $500/mo", body: "Start with a cited project Company Brain, then add ADP for drawing/submittal review or a full Company Harness." },
+    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "From $10,000 Recovery Map + $500/mo runtime", body: "Start with a cited project Company Brain, then add ADP for drawing/submittal review or a full Company Harness." },
     faqs: [{ q: "Can it replace engineering review?", a: "No. It prepares cited issue logs and checks; licensed engineers retain approval." }, { q: "What formats work?", a: "PDF drawings, specifications, scans, CAD exports, RFIs, and spreadsheets where readable." }],
   },
   {
@@ -973,7 +973,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     keyActivities: ["Preparing commercial invoices, packing lists, certificates of origin, insurance, and customs declarations.", "Reconciling quantities, weights, values, HS codes, parties, and shipment identifiers across documents.", "Tracking licenses, sanctions screening, restricted parties, and trade-policy changes."],
     workflow: { input: "Commercial invoices, packing lists, bills of lading, certificates, licenses, shipment records", extraction: "Party, shipment, quantity, value, classification, and certificate extraction", validation: "Cross-document reconciliation, restricted-party checks, and missing endorsement flags", output: "Verified customs packet, exception list, and cited filing draft" },
     discrepancies: ["Invoice totals and quantities must reconcile to packing lists.", "Certificate scope must match shipped goods and origin claims.", "HS classification and license references must be reviewed.", "Restricted-party screening exceptions require human clearance."],
-    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "$2,500 + $500/mo", body: "Start with trade-ready Company Brain, then add ADP for customs packets or a full Company Harness." },
+    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "From $10,000 Recovery Map + $500/mo runtime", body: "Start with trade-ready Company Brain, then add ADP for customs packets or a full Company Harness." },
     faqs: [{ q: "Can it clear customs automatically?", a: "No. It prepares verified drafts; customs brokers and compliance owners retain responsibility." }, { q: "Can it screen restricted parties?", a: "Only with scoped, current data and mandatory human clearance for exceptions." }],
   },
   {
@@ -986,7 +986,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     keyActivities: ["Tracking solicitation requirements, evaluation factors, milestones, deliverables, and submission checklists.", "Reconciling costs, invoices, effort, and evidence against contract and grant terms.", "Maintaining CMMC, FAR, DFARS, IRB, export-control, and grant-condition evidence."],
     workflow: { input: "Solicitations, proposal sections, budgets, invoices, progress reports, grant terms, compliance evidence", extraction: "Requirement, milestone, budget, invoice, and evidence extraction", validation: "Cross-check proposal claims, costs, deliverables, and compliance conditions", output: "Cited proposal packet, compliance checklist, invoice review, and progress-report draft" },
     discrepancies: ["Solicitation requirements must map to proposal responses.", "Invoice costs must reconcile to supporting effort and evidence.", "Certification and funding-condition conflicts are flagged.", "Missing deliverables and reports are listed before submission."],
-    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "$2,500 + $500/mo", body: "Start with compliance Company Brain, then add ADP for proposal/evidence review or a full Company Harness." },
+    deploymentPricing: { tier: "Company Brain + Agentic Document Processing", price: "From $10,000 Recovery Map + $500/mo runtime", body: "Start with compliance Company Brain, then add ADP for proposal/evidence review or a full Company Harness." },
     faqs: [{ q: "Can it guarantee award or compliance?", a: "No. It prepares cited work; responsible officials retain review and submission." }, { q: "Can it handle grants and contracts?", a: "Yes, scoped workflows can cover solicitation response, invoicing, progress reports, and evidence tracking." }],
   },
   {

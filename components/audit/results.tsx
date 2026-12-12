@@ -398,7 +398,7 @@ export function AuditResults({ report }: { report: AuditReport }) {
             <div className="glass-panel glass-strong p-8">
               <h2 className="!text-2xl">Want this fixed for you?</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                The Agent-Ready Website Build designs, writes, and builds the fix: premium design for human buyers,
+                The AI-Ready Website Build designs, writes, and builds the fix: premium design for human buyers,
                 structured context for AI assistants, and optional tool access for agents. From $2,500.
               </p>
               <a href={CTAS.sprint.url} className="glass-button glass-button--primary mt-6 w-full">

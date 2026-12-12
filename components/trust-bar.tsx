@@ -8,7 +8,7 @@ const TRUST_ITEMS = [
   "Owned Infrastructure",
   "Service Firm Focus",
   "Audit to Blueprint to Build",
-  "Agent-Ready Sites",
+  "AI-Ready Sites",
   "Company Brain",
   "Agent Workforce",
   "Human Approval Gates",
@@ -18,7 +18,7 @@ const TRUST_ITEMS = [
   "Owned Infrastructure",
   "Service Firm Focus",
   "Audit to Blueprint to Build",
-  "Agent-Ready Sites",
+  "AI-Ready Sites",
 ]
 
 export function TrustBar() {

@@ -78,7 +78,7 @@ export function buildAuditReportEmail(input: {
       <tr><td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #e4e4e7;border-radius:16px;overflow:hidden;">
           <tr><td style="padding:28px 32px 8px 32px;">
-            <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#71717a;">${BRAND.name} · Agent-Ready Audit</p>
+            <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#71717a;">${BRAND.name} · AI-Ready Site Audit</p>
             <h1 style="margin:10px 0 0 0;font-size:24px;line-height:1.25;color:#09090b;">Your full audit for ${domain}</h1>
           </td></tr>
           <tr><td style="padding:8px 32px 0 32px;">

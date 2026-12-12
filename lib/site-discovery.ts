@@ -25,6 +25,7 @@ import {
   AUDIT_SECTION,
   FRAMEWORK,
   SERVICE_PRICING,
+  HIGH_VELOCITY_VERTICALS,
 } from './offer.ts'
 import { ARTICLES, articleToMarkdown } from './articles/registry.ts'
 import { ORG_DEMOS, ORG_INDUSTRY_LABELS } from './ai-native-org/index.ts'
@@ -241,6 +242,10 @@ ${BRAND.subheadline}
 
 ${BRAND.proofLine}
 
+## High-velocity verticals
+
+${HIGH_VELOCITY_VERTICALS.map((vertical) => `- **${vertical.name}:** ${vertical.example}.`).join('\n')}
+
 ## Three audiences
 
 ${['Human decision-makers', 'AI assistants', 'Agentic workflows']
@@ -372,6 +377,10 @@ While our Company Brain and 8-Layer Harness power 25 departments across 24 verti
 ## Who this is for
 
 ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
+
+## High-velocity verticals
+
+${HIGH_VELOCITY_VERTICALS.map((vertical) => `- **${vertical.name}:** ${vertical.example}.`).join('\n')}
 
 Source: ${absoluteUrl('/services.md')}
 Updated: ${SITE_UPDATED}
@@ -508,7 +517,7 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 ## Key facts
 
 ${KNOWLEDGE_BASE
-  .filter((entry) => !/AI-Native Org (Build|Foundation)|Foundation Build|Agent Workforce Kit|\$350|14[ -]days?|Agent-Ready Website Build/i.test(`${entry.question} ${entry.answer}`))
+  .filter((entry) => !/AI-Native Org (Build|Foundation)|Foundation Build|Agent Workforce Kit|\$350|14[ -]days?|AI-Ready Website Build/i.test(`${entry.question} ${entry.answer}`))
   .map((entry) => `- **${entry.question}** ${entry.answer}`)
   .join('\n')}
 
@@ -623,7 +632,7 @@ export const articleMarkdown = (slug: string): string | undefined => {
 export const PUBLIC_PAGES = [
   { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
   { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
-  { path: '/audit', title: `Free Agent-Ready Website Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
+  { path: '/audit', title: `Free AI-Ready Site Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
   { path: '/agent-skills', title: `Free Agent Skill Generator | ${BRAND.name}`, description: 'Describe an agent you want and get a complete, copy-paste-ready SKILL.md for Claude Code, OpenCode, Cursor and similar harnesses. Free, no sign-up.' },
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
@@ -694,7 +703,7 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/faq') return faqMarkdown()
   if (normalized === '/security') return securityMarkdown()
   if (normalized === '/agents') return agentsGuide()
-  if (normalized === '/audit') return `# Free Agent-Ready Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
+  if (normalized === '/audit') return `# Free AI-Ready Site Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
   if (normalized === '/framework') return `# AI-Native Org Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
   if (normalized === '/guides') return guidesIndexMarkdown()
   if (normalized === '/agent-skills') return `# Free Agent Skill Generator\n\nDescribe an agent you want and get a complete, copy-paste-ready SKILL.md for Claude Code, OpenCode, Cursor and similar harnesses. Free, no sign-up.\n\nSource: ${absoluteUrl('/agent-skills')}\n`

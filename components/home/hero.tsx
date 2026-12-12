@@ -89,7 +89,7 @@ function HumanLayerPreview() {
         <div className="mt-1.5 h-2 w-5/6 rounded-full" style={{ background: 'rgba(138,154,148,.3)' }} />
         <div className="mt-4 flex gap-2">
           <span className="glass-chip" style={{ color: '#0F3D3E', background: 'rgba(232,163,23,.25)' }}>
-            Get an Agent-Ready Audit
+            Get an AI-Ready Site Audit
           </span>
           <span className="glass-chip">See the Demo</span>
         </div>

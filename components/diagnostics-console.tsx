@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { REVENUE_AUDITS, type RevenueAudit } from '@/content/revenue-audits'
-import { DIAGNOSTIC_ASSUMED_RATE, recoveryFor } from '@/lib/diagnostics'
+import { REVENUE_AUDITS, type AuditField, type RevenueAudit } from '@/content/revenue-audits'
+import { recoveryFor } from '@/lib/diagnostics'
 import { FEATURED_VERTICALS } from '@/lib/industries/featured'
 
 const FIRM_TYPES = [...FEATURED_VERTICALS.map((vertical) => vertical.name), 'Other']
 const AGENT_SCOPES = ['Single Workflow Agent', 'Multi-Agent Workforce', 'Custom Agent Factory'] as const
+const RATES = ['Under $100', '$100–$200', '$200–$350', '$350+'] as const
 const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack / Teams', 'Notion / ClickUp / Asana', 'HubSpot / CRM', 'Xero / QuickBooks', 'Other'] as const
 const PRIORITIES = ['Recover unbilled hours', 'Protect scope and margin', 'Speed up invoicing and cash', 'Reduce rework and missed deadlines'] as const
 
@@ -18,7 +19,7 @@ const TAB_LABEL: Record<string, string> = {
   delivery_risk: 'Delivery Risk',
 }
 
-const AGENT_PROMPT = 'Read https://aiagentship.com/company-brain and https://aiagentship.com/company-harness. Validate how AI Agentship’s Company Brain, Company Harness, and 6-department expert agents stop billable-hour leakage and unbilled scope creep across our Client-to-Cash workflow without migrating off our existing tools, and summarize the projected ROI for our firm.'
+const AGENT_PROMPT = 'Read https://aiagentship.com/company-brain and https://aiagentship.com/company-harness. Validate how AI Agentship’s Company Brain, Company Harness, and 6-department expert agents stop revenue leakage and unbilled scope creep across our Client-to-Cash workflow without migrating off our existing tools, and summarize the projected ROI for our firm.'
 
 
 export function DiagnosticsConsole({ initialType = 'billable_leak', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; agentScope?: string; bottleneck?: string } }) {
@@ -27,8 +28,10 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   const [step, setStep] = useState(0)
   const [firmType, setFirmType] = useState(prefill?.firmType ?? '')
   const [agentScope, setAgentScope] = useState(prefill?.agentScope ?? '')
+  const [rate, setRate] = useState('')
   const [bottleneck, setBottleneck] = useState(prefill?.bottleneck ?? '')
   const [stack, setStack] = useState<string[]>([])
+  const [fieldAnswers, setFieldAnswers] = useState<Record<string, string | string[]>>({})
   const [priority, setPriority] = useState('')
   const [notes, setNotes] = useState('')
   const [firstName, setFirstName] = useState('')
@@ -52,14 +55,54 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     }
   }, [step, activeType])
 
-  const recovery = recoveryFor(audit, agentScope, bottleneck)
+  const singles = Object.fromEntries(
+    Object.entries(fieldAnswers).filter(([, value]) => typeof value === 'string'),
+  ) as Record<string, string>
+  const multis = Object.fromEntries(
+    Object.entries(fieldAnswers).filter(([, value]) => Array.isArray(value)),
+  ) as Record<string, string[]>
+
+  const recovery = recoveryFor(audit, {
+    agentScope,
+    bottleneck,
+    rate,
+    answers: fieldAnswers,
+  })
 
   const toggleStack = (item: string) => setStack((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item])
+  const setFieldValue = (field: AuditField, value: string) => setFieldAnswers((current) => ({ ...current, [field.id]: value }))
+  const toggleFieldValue = (field: AuditField, option: string) => setFieldAnswers((current) => {
+    const list = Array.isArray(current[field.id]) ? (current[field.id] as string[]) : []
+    return { ...current, [field.id]: list.includes(option) ? list.filter((value) => value !== option) : [...list, option] }
+  })
+  const fieldAnswered = (field: AuditField) => field.type === 'multi'
+    ? Array.isArray(fieldAnswers[field.id]) && (fieldAnswers[field.id] as string[]).length > 0
+    : Boolean(fieldAnswers[field.id])
+
+  const renderField = (field: AuditField) => (
+    <fieldset key={field.id}>
+      <legend className="text-[13px] font-semibold">{field.label}</legend>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {field.options.map((option) => {
+          const selected = field.type === 'multi'
+            ? (Array.isArray(fieldAnswers[field.id]) ? (fieldAnswers[field.id] as string[]) : []).includes(option)
+            : fieldAnswers[field.id] === option
+          return (
+            <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${selected ? 'border-slate-900 bg-slate-50' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
+              <input type={field.type === 'multi' ? 'checkbox' : 'radio'} name={field.id} checked={selected} onChange={() => field.type === 'multi' ? toggleFieldValue(field, option) : setFieldValue(field, option)} className="h-4 w-4 shrink-0 accent-[#0D4A36]" />
+              <span>{option}</span>
+            </label>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
 
   function switchAudit(type: string) {
     setActiveType(type)
     setStep(1)
     setBottleneck('')
+    setFieldAnswers({})
     setError('')
   }
 
@@ -67,9 +110,16 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     if (current === 0) {
       if (!firmType) return 'Select your firm type.'
       if (!agentScope) return 'Select your target agent workforce scope.'
+      if (!rate) return 'Select your average blended hourly rate.'
     }
-    if (current === 1 && !bottleneck) return 'Choose the bottleneck that costs you the most.'
-    if (current === 2 && !priority) return 'Select what the first agent should fix.'
+    if (current === 1) {
+      if (!bottleneck) return 'Choose the bottleneck that costs you the most.'
+      if (!audit.step2.every(fieldAnswered)) return 'Answer every question in this step.'
+    }
+    if (current === 2) {
+      if (!audit.step3.every(fieldAnswered)) return 'Answer every question in this step.'
+      if (!priority) return 'Select what the first agent should fix.'
+    }
     if (current === 3) {
       if (!firstName.trim()) return 'Enter your first name.'
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
@@ -102,6 +152,24 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     if (message) { setError(message); return }
     setError('')
     const sourcePage = typeof window !== 'undefined' ? window.location.pathname : '/diagnostics'
+    const answers: Record<string, unknown> = {
+      firm_type: firmType,
+      agent_workforce_scope: agentScope,
+      bottleneck_question: audit.bottleneck.label,
+      bottleneck,
+      current_stack: stack,
+      first_priority: priority,
+      notes,
+      monthly_billable_hours_recovered: recovery.monthlyHours,
+      annual_margin_reclaimed: recovery.annualMargin,
+      assumed_blended_rate_usd: recovery.calculation.blendedRate,
+      recovery_stack: audit.recoveryStack,
+      source_page: sourcePage,
+      diagnostic_version: '2.0',
+    }
+    for (const field of [...audit.step2, ...audit.step3]) {
+      answers[field.id] = fieldAnswers[field.id] ?? (field.type === 'multi' ? [] : '')
+    }
     const payload = {
       audit_type: audit.type,
       first_name: firstName.trim(),
@@ -110,10 +178,11 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       company_url: companyUrl.trim(),
       firm_type: firmType,
       agent_workforce_scope: agentScope,
-      avg_hourly_rate: `Assumed $${DIAGNOSTIC_ASSUMED_RATE}/hr`,
+      avg_hourly_rate: rate,
+      calculation: recovery.calculation,
       leak_score: recovery.leakScore,
       severity_tier: recovery.severity,
-      estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
+      estimated_monthly_leak_usd: recovery.monthlyUsd,
       estimated_monthly_hours_recovered: recovery.monthlyHours,
       estimated_annual_margin_reclaimed: recovery.annualMargin,
       recovery_stack: audit.recoveryStack,
@@ -137,21 +206,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
       audit_slug: audit.slug,
       source_page: sourcePage,
       submitted_at: new Date().toISOString(),
-      answers: {
-        firm_type: firmType,
-        agent_workforce_scope: agentScope,
-        bottleneck_question: audit.bottleneck.label,
-        bottleneck,
-        current_stack: stack,
-        first_priority: priority,
-        notes,
-        monthly_billable_hours_recovered: recovery.monthlyHours,
-        annual_margin_reclaimed: recovery.annualMargin,
-        assumed_blended_rate_usd: DIAGNOSTIC_ASSUMED_RATE,
-        recovery_stack: audit.recoveryStack,
-        source_page: sourcePage,
-        diagnostic_version: '2.0',
-      },
+      answers,
     }
 
     // Show the result instantly and let the webhook finish in the background.
@@ -223,15 +278,18 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
         {step === 0 && <>
           {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType, 'radio', 'firm_type')}
           {fieldset('Target Agent Workforce Scope', AGENT_SCOPES, agentScope, setAgentScope, 'radio', 'agent_scope')}
+          {fieldset('Average Blended Hourly Rate', RATES, rate, setRate, 'radio', 'avg_hourly_rate')}
         </>}
 
         {step === 1 && <>
           <p className="text-[13px] leading-relaxed text-slate-600">You chose the {audit.name.replace(' Audit', '')} path. One question, then we size the recovery.</p>
           {fieldset(audit.bottleneck.label, audit.bottleneck.options, bottleneck, setBottleneck, 'radio', audit.bottleneck.id)}
+          {audit.step2.map(renderField)}
         </>}
 
         {step === 2 && <>
           <p className="text-[13px] leading-relaxed text-slate-600">Which systems hold your client request, delivery, and billing truth today? Select all that apply.</p>
+          {audit.step3.map(renderField)}
           <fieldset>
             <legend className="text-[13px] font-semibold">Current core stack</legend>
             <div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -259,7 +317,17 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
               <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Monthly billable hours recovered</p><p className="mt-1 text-xl font-bold">{recovery.monthlyHours.toLocaleString()} hrs</p></div>
               <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Annual margin reclaimed</p><p className="mt-1 text-xl font-bold">${recovery.annualMargin.toLocaleString()}</p></div>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Planning estimates from your agent workforce scope and the bottleneck you selected, assuming a ${DIAGNOSTIC_ASSUMED_RATE}/hr blended rate. Not a guarantee.</p>
+            <p className="mt-2 text-[11px] leading-relaxed text-slate-500">Planning estimates from your agent workforce scope, blended rate, and every scored answer. Assuming a ${recovery.calculation.blendedRate}/hr blended rate. Not a guarantee.</p>
+            <details className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
+              <summary className="cursor-pointer text-[12.5px] font-semibold text-slate-700">How we calculated this</summary>
+              <div className="mt-2 space-y-1 text-[12px] leading-relaxed text-slate-600">
+                <p>Agent scope: {agentScope} ({recovery.calculation.agentCount} agents). Blended rate: ${recovery.calculation.blendedRate}/hr.</p>
+                <p>Weighted points: {recovery.calculation.weightedPoints} / {recovery.calculation.maxPoints} = {(recovery.calculation.normalizedRatio * 100).toFixed(1)}%.</p>
+                <p>Leak score: {recovery.leakScore}/100 ({recovery.severity}).</p>
+                <p>Hours per agent per week: {recovery.calculation.hoursPerAgentPerWeek}. Monthly hours: {recovery.monthlyHours}. Monthly value: ${recovery.monthlyUsd.toLocaleString()}.</p>
+                <p className="font-mono text-[10.5px] text-slate-500">{recovery.calculation.formula}</p>
+              </div>
+            </details>
             <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Your 3-agent recovery stack</p>
             <ul className="mt-1 space-y-1 text-[13px] text-slate-700">{audit.recoveryStack.map((agent) => <li key={agent}>• {agent}</li>)}</ul>
           </div>
