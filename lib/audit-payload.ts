@@ -8,7 +8,7 @@ export const AUDIT_NAMES: Record<AuditType, string> = {
   'company-harness': 'Company Harness',
   'agent-factory': 'Agent Factory',
   'document-workflow': 'Document Workflow',
-  'ai-ready-site': 'AI-Ready Site',
+  'ai-ready-site': 'AI-Native Website Audit',
   'billable-hour-leak': 'Billable-Hour Leak',
   'client-input-intake': 'Client Input & Intake',
   'scope-margin-leak': 'Scope & Margin Leak',

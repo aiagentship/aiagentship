@@ -37,6 +37,21 @@ export type AuditPage = {
   wordCount: number
 }
 
+export type InfrastructureInfo = {
+  /** Detected hosting/CDN platforms, e.g. ["Cloudflare", "Vercel"]. */
+  hosting: string[]
+  dns_provider: string | null
+  nameservers: string[]
+  ip_addresses: string[]
+  tls_issuer: string | null
+  server: string | null
+  powered_by: string | null
+  detected_tech: string[]
+  analytics: string[]
+  /** Selected response headers, values truncated. */
+  headers: Record<string, string>
+}
+
 export type AuditReport = {
   id: string
   domain: string
@@ -53,4 +68,5 @@ export type AuditReport = {
   pagesCrawled: string[]
   error?: string
   fixList: { priority: number; title: string; detail: string }[]
+  infrastructure?: InfrastructureInfo
 }

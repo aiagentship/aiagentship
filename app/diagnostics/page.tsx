@@ -8,7 +8,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Diagnostics | ${BRAND.name}`,
-  'Four money-linked diagnostics for service firms: Billable-Hour Leak, Client Input, Scope & Margin, and Delivery Risk. Each diagnoses one expensive leak in the client to cash chain.',
+  'Five money-linked diagnostics for service firms: Revenue Leak, Client Input, Scope & Margin, Billing & Cash, and Agent-Led Delivery. Each diagnoses one expensive leak in the client to cash chain.',
   '/diagnostics',
 )
 
@@ -19,6 +19,7 @@ const lifecycle: Record<string, { stage: string; question: string }> = {
   'client-intake': { stage: 'Client request and kickoff', question: 'Why is work not starting?' },
   'scope-margin': { stage: 'Delivery and change management', question: 'Why is margin disappearing?' },
   'billing-cash': { stage: 'Billing and collections', question: 'Why is cash slow or wrong?' },
+  'agent-led-delivery': { stage: 'Delivery transformation', question: 'How much delivery can agents run?' },
 }
 
 export default function AuditsHubPage() {
@@ -51,7 +52,7 @@ export default function AuditsHubPage() {
 
       <section className="py-12 px-6" aria-labelledby="revenue-audits-h">
         <div className="mx-auto max-w-7xl">
-          <span className="section-eyebrow font-tech">FOUR REVENUE LEAK DIAGNOSTICS</span>
+          <span className="section-eyebrow font-tech">FIVE REVENUE LEAK DIAGNOSTICS</span>
           <h2 id="revenue-audits-h" className="mt-3">Start with the leak you can feel.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {REVENUE_AUDITS.map((audit) => {
@@ -70,6 +71,23 @@ export default function AuditsHubPage() {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="py-12 px-6" aria-labelledby="ai-native-website-h">
+        <div className="mx-auto max-w-7xl">
+          <span className="section-eyebrow font-tech">AI-NATIVE WEBSITE</span>
+          <h2 id="ai-native-website-h" className="mt-3">Can AI agents actually use your website?</h2>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">A different question from the revenue leak diagnostics: not where money disappears, but whether AI crawlers can discover, understand and act on your site. You get an instant score across discovery, data quality and actionability, plus the full report by email.</p>
+          <Link href="/diagnostics/ai-native-website" className="mt-6 flex max-w-2xl flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-slate-900" style={{ borderTopColor: '#0D4A36', borderTopWidth: 3 }}>
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#0D4A36' }} />
+              <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">Website readiness · 2 minutes</p>
+            </div>
+            <h3 className="mt-2 text-xl font-semibold leading-snug">AI-Native Website Audit</h3>
+            <p className="mt-2 flex-1 text-[14px] leading-relaxed text-muted-foreground">Scores your site the way an agent sees it: robots.txt and AI crawler access, llms.txt and sitemaps, structured data, heading and link quality, MCP/WebMCP signals and conversion paths.</p>
+            <span className="mt-4 inline-flex text-[13px] font-semibold text-slate-900">Run the free website audit →</span>
+          </Link>
         </div>
       </section>
 

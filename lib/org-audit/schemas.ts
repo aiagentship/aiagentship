@@ -158,7 +158,7 @@ export const ToolRecommendationSchema = z.object({
 })
 
 export const RoadmapPhaseSchema = z.object({
-  /** Day ranges of the 14-day Foundation Build. */
+  /** Day ranges of the delivery roadmap. */
   phase: z.enum(['1-5', '6-10', '11-14']),
   title: z.string().trim().min(3).max(160),
   goals: z.array(z.string().trim().min(3).max(300)).min(1).max(6),

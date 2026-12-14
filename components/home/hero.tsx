@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND, CTAS, AUDIT_SECTION, THREE_AUDIENCES } from '@/lib/offer'
+import { BRAND, CTAS, THREE_AUDIENCES } from '@/lib/offer'
 
 export function Hero() {
   return (
@@ -21,27 +21,6 @@ export function Hero() {
               <Link href={CTAS.secondary.url} className="glass-button">
                 {CTAS.secondary.label}
               </Link>
-            </div>
-
-            <div className="glass-panel glass-inset mt-8 max-w-xl p-5">
-              <form action="/diagnostics/billable-hour-leak" method="get" className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label htmlFor="hero-audit-url" className="sr-only">
-                  {AUDIT_SECTION.inputLabel}
-                </label>
-                <input
-                  id="hero-audit-url"
-                  name="url"
-                  type="text"
-                  inputMode="url"
-                  required
-                  placeholder={AUDIT_SECTION.placeholder}
-                  className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
-                />
-                <button type="submit" className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
-                  Audit my website
-                </button>
-              </form>
-              <p className="mt-3 text-[13px] text-text-dim">{AUDIT_SECTION.heroMicrocopy}</p>
             </div>
 
             <p className="mt-7 max-w-xl text-[13.5px] leading-relaxed text-text-dim">{BRAND.proofLine}</p>

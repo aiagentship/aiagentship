@@ -593,7 +593,14 @@ function dataQualityChecks(crawl: CrawlResult): CheckResult[] {
     ),
   )
 
-  const internalLinks = pages.flatMap((page) => page.links).filter((link) => link.startsWith(crawl.origin))
+  const originHost = new URL(crawl.origin).hostname.replace(/^www\./, '')
+  const internalLinks = pages.flatMap((page) => page.links).filter((link) => {
+    try {
+      return new URL(link).hostname.replace(/^www\./, '') === originHost
+    } catch {
+      return false
+    }
+  })
   const uniqueInternal = new Set(internalLinks)
   checks.push(
     check(

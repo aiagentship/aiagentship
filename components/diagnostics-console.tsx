@@ -16,7 +16,7 @@ const TAB_LABEL: Record<string, string> = {
   client_intake: 'Client Input',
   scope_margin: 'Scope & Change-Order',
   billing_cash: 'Billing & Cash',
-  delivery_risk: 'Delivery Risk',
+  delivery_risk: 'Agent-Led Delivery',
 }
 
 const AGENT_PROMPT = 'Read https://aiagentship.com/company-brain and https://aiagentship.com/company-harness. Validate how AI Agentship’s Company Brain, Company Harness, and 6-department expert agents stop revenue leakage and unbilled scope creep across our Client-to-Cash workflow without migrating off our existing tools, and summarize the projected ROI for our firm.'
@@ -251,7 +251,7 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
   )
 
   return (
-    <div ref={consoleRef} className={`mx-auto w-full max-w-[820px] scroll-mt-28 rounded-[28px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] ${compact ? 'p-4 md:p-6' : 'p-5 md:p-10'}`}>
+    <div ref={consoleRef} className={`mx-auto w-full max-w-[820px] scroll-mt-28 rounded-[20px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] sm:rounded-[28px] ${compact ? 'p-3 sm:p-4 md:p-6' : 'p-4 sm:p-5 md:p-10'}`}>
       {compact && (
         <div className="mb-3 flex items-center justify-between gap-2">
           <h3 className="text-lg font-semibold">Revenue Leak Diagnostic</h3>

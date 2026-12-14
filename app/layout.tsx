@@ -11,6 +11,7 @@ import { ScrollToTop } from '@/components/scroll-to-top'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import { PageAccent } from '@/components/page-accent'
 import { LEADFEEDER_TRACKING_SCRIPT } from '@/lib/site-tracking'
+import Script from 'next/script'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -96,6 +97,7 @@ export default function RootLayout({
         <div className="page-accent-glow" aria-hidden="true" />
         <a href="#main-content" className="skip-link">Skip to content</a>
         {children}
+        <Script src="https://cdn.jotfor.ms/agent/embedjs/01a26f78f2187001a11f5df35f38ef90b693/embed.js" strategy="lazyOnload" />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

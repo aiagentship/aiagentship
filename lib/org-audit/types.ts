@@ -305,7 +305,7 @@ export type BrainCard = {
 /* ------------------------------------------------------------------ */
 
 export type RoadmapPhase = {
-  /** Day ranges of the 14-day Foundation Build. */
+  /** Day ranges of the delivery roadmap. */
   phase: '1-5' | '6-10' | '11-14'
   title: string
   goals: string[]

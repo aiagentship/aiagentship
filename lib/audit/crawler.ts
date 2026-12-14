@@ -1,7 +1,8 @@
 // SSRF-safe fetcher for the public audit tool.
 import dns from 'node:dns/promises'
 import net from 'node:net'
-import { AuditPage } from './types'
+import tls from 'node:tls'
+import { AuditPage, InfrastructureInfo } from './types'
 
 const FETCH_TIMEOUT_MS = 6_000
 const MAX_PAGES = 8
@@ -223,6 +224,161 @@ export type CrawlResult = {
   sitemapUrl: string | null
   crawlableWithoutJs: boolean
   crawledFrom: string
+  infrastructure: InfrastructureInfo
+}
+
+const NS_PROVIDERS: [RegExp, string][] = [
+  [/cloudflare\.com$/i, 'Cloudflare'],
+  [/spaceship\.net$/i, 'Spaceship'],
+  [/registrar-servers\.com$/i, 'Namecheap'],
+  [/awsdns/i, 'AWS Route 53'],
+  [/azure-dns/i, 'Azure DNS'],
+  [/googledomains\.com$|google\.com$/i, 'Google Cloud DNS'],
+  [/nsone\.net$/i, 'NS1'],
+  [/dnsimple\.com$/i, 'DNSimple'],
+  [/domaincontrol\.com$/i, 'GoDaddy'],
+  [/digitalocean\.com$/i, 'DigitalOcean'],
+  [/hetzner/i, 'Hetzner'],
+  [/ovh\.net$/i, 'OVH'],
+  [/vercel-dns\.com$/i, 'Vercel'],
+]
+
+function detectFromHeaders(headers: Record<string, string>): { hosting: string[]; server: string | null; powered_by: string | null } {
+  const hosting = new Set<string>()
+  const server = headers['server'] ?? null
+  const powered = headers['x-powered-by'] ?? null
+  const serverLower = (server ?? '').toLowerCase()
+
+  if (headers['cf-ray'] || serverLower.includes('cloudflare')) hosting.add('Cloudflare')
+  if (headers['x-vercel-id'] || serverLower === 'vercel') hosting.add('Vercel')
+  if (headers['x-nf-request-id'] || serverLower.includes('netlify')) hosting.add('Netlify')
+  if (headers['x-github-request-id'] || serverLower.includes('github.com')) hosting.add('GitHub Pages')
+  if (headers['x-amz-cf-id'] || (headers['via'] ?? '').toLowerCase().includes('cloudfront')) hosting.add('AWS CloudFront')
+  if (headers['x-azure-ref'] || headers['x-msedge-ref']) hosting.add('Azure')
+  if ((headers['x-served-by'] ?? '').toLowerCase().includes('fastly') || headers['x-fastly-request-id']) hosting.add('Fastly')
+  if (serverLower.includes('akamaighost') || headers['x-akamai-transformed']) hosting.add('Akamai')
+  if (serverLower.includes('gws') || serverLower.includes('google frontend')) hosting.add('Google Cloud')
+  if (serverLower.includes('nginx')) hosting.add('nginx')
+  if (serverLower.includes('apache')) hosting.add('Apache')
+  if (headers['x-cache'] && !hosting.size) hosting.add('CDN (unknown)')
+
+  return { hosting: [...hosting], server, powered_by: powered }
+}
+
+function detectTech(html: string): string[] {
+  const tech: string[] = []
+  const has = (pattern: RegExp) => pattern.test(html)
+  if (has(/_next\//) || has(/__NEXT_DATA__/)) tech.push('Next.js')
+  if (has(/data-reactroot|react-dom/)) tech.push('React')
+  if (has(/wp-content|wp-includes/)) tech.push('WordPress')
+  if (has(/cdn\.shopify\.com|shopify/)) tech.push('Shopify')
+  if (has(/webflow/)) tech.push('Webflow')
+  if (has(/squarespace/)) tech.push('Squarespace')
+  if (has(/wixstatic|wix\.com/)) tech.push('Wix')
+  if (has(/framerusercontent|framer\.com/)) tech.push('Framer')
+  if (has(/hs-scripts|hubspot/)) tech.push('HubSpot')
+  if (has(/ghost\/?v?\d|ghost\.org/)) tech.push('Ghost')
+  if (has(/drupal/i)) tech.push('Drupal')
+  if (has(/svelte/i)) tech.push('Svelte')
+  if (has(/__NUXT__/)) tech.push('Nuxt')
+  if (has(/data-v-[a-f0-9]/)) tech.push('Vue')
+  if (has(/astro-island|astro\.build/)) tech.push('Astro')
+  if (has(/__GATSBY|gatsby/)) tech.push('Gatsby')
+  if (has(/tailwind/i)) tech.push('Tailwind CSS')
+  return tech
+}
+
+function detectAnalytics(html: string): string[] {
+  const found: string[] = []
+  const has = (pattern: RegExp) => pattern.test(html)
+  if (has(/googletagmanager\.com/)) found.push('Google Tag Manager')
+  if (has(/gtag\/js|G-[A-Z0-9]{6,}/)) found.push('Google Analytics 4')
+  if (has(/connect\.facebook\.net|fbq\(/)) found.push('Meta Pixel')
+  if (has(/static\.hotjar\.com/)) found.push('Hotjar')
+  if (has(/clarity\.ms/)) found.push('Microsoft Clarity')
+  if (has(/plausible\.io/)) found.push('Plausible')
+  if (has(/usefathom\.com/)) found.push('Fathom')
+  if (has(/posthog\.com/)) found.push('PostHog')
+  if (has(/cdn\.segment\.com/)) found.push('Segment')
+  if (has(/cdn\.mxpnl\.com/)) found.push('Mixpanel')
+  if (has(/js\.hs-scripts\.com/)) found.push('HubSpot')
+  if (has(/widget\.intercom\.io/)) found.push('Intercom')
+  return found
+}
+
+async function tlsIssuer(hostname: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    let done = false
+    const finish = (value: string | null) => {
+      if (!done) {
+        done = true
+        resolve(value)
+      }
+    }
+    try {
+      const socket = tls.connect({ host: hostname, servername: hostname, port: 443, timeout: 5_000 }, () => {
+        const cert = socket.getPeerCertificate()
+        const issuer = cert && cert.issuer ? [cert.issuer.O, cert.issuer.CN].filter(Boolean).join(' - ') : null
+        finish(issuer || null)
+        socket.end()
+      })
+      socket.on('error', () => finish(null))
+      socket.on('timeout', () => {
+        socket.destroy()
+        finish(null)
+      })
+    } catch {
+      finish(null)
+    }
+  })
+}
+
+async function detectInfrastructure(origin: string, headers: Record<string, string>, html: string): Promise<InfrastructureInfo> {
+  const url = new URL(origin)
+  const hostname = url.hostname
+  let ip_addresses: string[] = []
+  let nameservers: string[] = []
+  try {
+    const records = await dns.lookup(hostname, { all: true })
+    ip_addresses = [...new Set(records.map((record) => record.address))].slice(0, 6)
+  } catch {
+    ip_addresses = []
+  }
+  try {
+    nameservers = (await dns.resolveNs(hostname)).slice(0, 6)
+  } catch {
+    nameservers = []
+  }
+  const dnsMatch = nameservers.length
+    ? NS_PROVIDERS.find(([pattern]) => nameservers.some((ns) => pattern.test(ns)))
+    : undefined
+  const dns_provider = dnsMatch ? dnsMatch[1] : nameservers.length ? nameservers[0].split('.').slice(-2).join('.') : null
+
+  const headerStyle = detectFromHeaders(headers)
+  const selectedHeaders: Record<string, string> = {}
+  for (const key of ['server', 'via', 'x-powered-by', 'cf-ray', 'cf-cache-status', 'x-vercel-id', 'x-nf-request-id', 'x-github-request-id', 'x-amz-cf-id', 'x-served-by', 'x-cache', 'alt-svc']) {
+    if (headers[key]) selectedHeaders[key] = headers[key].slice(0, 120)
+  }
+  const hosting = new Set(headerStyle.hosting)
+  const tech = detectTech(html)
+  if (tech.includes('Shopify')) hosting.add('Shopify')
+  if (tech.includes('Squarespace')) hosting.add('Squarespace')
+  if (tech.includes('Wix')) hosting.add('Wix')
+  if (tech.includes('Webflow')) hosting.add('Webflow')
+  if (tech.includes('Vercel')) hosting.add('Vercel')
+
+  return {
+    hosting: [...hosting],
+    dns_provider,
+    nameservers,
+    ip_addresses,
+    tls_issuer: url.protocol === 'https:' ? await tlsIssuer(hostname) : null,
+    server: headerStyle.server,
+    powered_by: headerStyle.powered_by,
+    detected_tech: tech,
+    analytics: detectAnalytics(html),
+    headers: selectedHeaders,
+  }
 }
 
 export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
@@ -264,27 +420,29 @@ export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
   const visited = new Set<string>()
   const queue = [url.href.split('#')[0]]
   const pages: AuditPage[] = []
-  const host = url.hostname
+  const host = url.hostname.replace(/^www\./, '')
   const CONCURRENCY = 4
+  let homeHeaders: Record<string, string> = {}
 
   const fetchOne = async (next: string) => {
     if (visited.has(next)) return
     visited.add(next)
     let parsed: URL
     try { parsed = new URL(next) } catch { return }
-    if (parsed.hostname !== host) return
+    if (parsed.hostname.replace(/^www\./, '') !== host) return
     if (!robotsAllows(robots, parsed.pathname + parsed.search)) return
     try {
       const { response, finalUrl } = await safeFetch(parsed)
       const contentType = response.headers.get('content-type') ?? ''
       if (!response.ok || !/html/i.test(contentType)) return
+      if (Object.keys(homeHeaders).length === 0) homeHeaders = Object.fromEntries(response.headers.entries())
       const html = (await response.text()).slice(0, MAX_HTML_BYTES)
       const page = parseHtml(html, finalUrl.href)
       pages.push(page)
       for (const link of page.links) {
         try {
           const parsedLink = new URL(link)
-          if (parsedLink.hostname !== host) continue
+          if (parsedLink.hostname.replace(/^www\./, '') !== host) continue
           parsedLink.hash = ''
           const key = parsedLink.href
           if (!visited.has(key) && queue.length < MAX_PAGES * 3) queue.push(key)
@@ -324,6 +482,8 @@ export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
     notFoundBody = (await response.text()).slice(0, 2000)
   } catch { notFoundStatus = 0; notFoundBody = '' }
 
+  const infrastructure = await detectInfrastructure(origin, homeHeaders, pages[0]?.html ?? '')
+
   return {
     origin,
     mcpManifest,
@@ -339,5 +499,6 @@ export async function crawlSite(inputUrl: string): Promise<CrawlResult> {
     sitemapUrl,
     crawlableWithoutJs,
     crawledFrom: url.href,
+    infrastructure,
   }
 }

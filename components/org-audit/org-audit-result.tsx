@@ -326,8 +326,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           We already drafted{' '}
           {(payload.brainPreview as { status: string }[]).filter((c) => c.status !== 'needs_input').length}/
           {(payload.brainPreview as { status: string }[]).length}
-          of {payload.domain}&apos;s Company Brain from public pages. In our 14-day AI-Native Org Foundation Build
-          ($2,500), we extract the remaining{' '}
+          of {payload.domain}&apos;s Company Brain from public pages. In a two-week engagement, we extract the remaining{' '}
           {(payload.brainPreview as { status: string }[]).filter((c) => c.status === 'needs_input').length} internal
           collections and deploy your live{' '}
           {(() => {
@@ -343,17 +342,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           <a href={payload.upgrade.bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
             Book 15-minute scoping call
           </a>
-          <a href={payload.upgrade.orgBuildUrl} target="_blank" rel="noopener noreferrer" className="glass-button">
-            Buy the Foundation Build ($2,500)
-          </a>
         </div>
-        <p className="mt-4 text-[13px] text-text-dim">
-          Prefer to build it yourself?{' '}
-          <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="underline">
-            Get the Agent Workforce Kit ($350)
-          </a>
-          .
-        </p>
       </section>
 
       {/* --------------------------------------------------- workflow map */}
@@ -698,8 +687,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
       <section className="mt-10">
         <h2 className="section-head !mb-4">14-day roadmap</h2>
         <p className="mb-4 max-w-2xl text-[14px] text-text-dim">
-          Three phases across 14 days, matching the AI-Native Org Foundation Build ($2,500, delivered in
-          14 days). Day one starts with one agent and the minimum brain it needs.
+          Three phases across 14 days. Day one starts with one agent and the minimum brain it needs.
         </p>
         <div className="grid gap-3 md:grid-cols-3">
           {roadmap.map((phase) => (
@@ -864,39 +852,15 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           >
             Book 15-minute scoping call
           </a>
-          <a
-            href={payload.upgrade.orgBuildUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass-button"
-          >
-            Buy the Foundation Build ($2,500)
-          </a>
         </div>
-        <p className="mt-4 text-[13px] text-text-dim">
-          Prefer to build it yourself?{' '}
-          <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="underline">
-            Get the Agent Workforce Kit ($350)
-          </a>
-          .
-        </p>
       </section>
 
-      <section className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="glass-panel p-5">
-          <h3 className="text-[15.5px] font-semibold">Want this team’s ready-to-use prompts and templates?</h3>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            The Agent Workforce Kit, $350: the prompts and templates behind the agents above, ready to adapt.
-          </p>
-          <a href={payload.upgrade.kitUrl} target="_blank" rel="noopener noreferrer" className="glass-button mt-4 inline-block">
-            Get the Agent Workforce Kit ($350)
-          </a>
-        </div>
+      <section className="mt-4">
         <div className="glass-panel p-5">
           <h3 className="text-[15.5px] font-semibold">Want it built for you?</h3>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            The AI-Native Org Foundation Build, $2,500 one time, delivered in 14 days: your company brain plus your
-            first production operator agent, wired into your existing tools.
+            Our forward-deployed operators install this on your stack: your Company Brain, the Harness and Agent
+            Factory, and Agentic Document Processing. You own the infrastructure.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <a
@@ -905,15 +869,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Book the AI-Native Org Foundation Build ($2,500)
-            </a>
-            <a
-              href={payload.upgrade.orgBuildUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-button"
-            >
-              Buy the Org Build
+              Book 15-minute scoping call
             </a>
           </div>
         </div>

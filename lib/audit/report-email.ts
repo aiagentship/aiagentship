@@ -78,11 +78,11 @@ export function buildAuditReportEmail(input: {
       <tr><td align="center">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #e4e4e7;border-radius:16px;overflow:hidden;">
           <tr><td style="padding:28px 32px 8px 32px;">
-            <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#71717a;">${BRAND.name} · AI-Ready Site Audit</p>
+            <p style="margin:0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#71717a;">${BRAND.name} · AI-Native Website Audit</p>
             <h1 style="margin:10px 0 0 0;font-size:24px;line-height:1.25;color:#09090b;">Your full audit for ${domain}</h1>
           </td></tr>
           <tr><td style="padding:8px 32px 0 32px;">
-            <p style="margin:0;font-size:15px;color:#3f3f46;line-height:1.6;">Hi ${name}, here is your AI-readiness score, category breakdown, top fixes, and tips. The full check-by-check report, with copy-ready code for every fix, is one click away.</p>
+            <p style="margin:0;font-size:15px;color:#3f3f46;line-height:1.6;">Hi ${name}, here is your AI-native website score, category breakdown, top fixes, and tips. The full check-by-check report, with copy-ready code for every fix, is one click away.</p>
           </td></tr>
           <tr><td style="padding:20px 32px 0 32px;">
             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#fafafa;border:1px solid #e4e4e7;border-radius:12px;">

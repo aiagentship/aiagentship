@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BRAND, NAV_LINKS, WORKFORCE_KIT_URL } from '@/lib/offer'
+import { BRAND, NAV_LINKS } from '@/lib/offer'
 import { TrackLink } from '@/components/track-link'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
@@ -8,6 +8,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Company Harness', href: '/what-we-ship/company-harness' },
     { label: 'Precision RAG & Fine-Tuning', href: '/what-we-ship/fine-tuning' },
     { label: 'Agentic Document Processing', href: '/what-we-ship/document-processing' },
+    { label: 'AI-Native Websites', href: '/what-we-ship/ai-native-websites' },
     { label: 'Agent Factory', href: '/agent-factory' },
     { label: 'AI Departments', href: '/ai-departments' },
     { label: 'Workflows', href: '/workflows' },
@@ -19,6 +20,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Client Input Diagnostic', href: '/diagnostics/client-intake' },
     { label: 'Scope & Margin Diagnostic', href: '/diagnostics/scope-margin' },
     { label: 'Billing & Cash Diagnostic', href: '/diagnostics/billing-cash' },
+    { label: 'AI-Native Website Audit', href: '/diagnostics/ai-native-website' },
     { label: 'All Diagnostics', href: '/diagnostics' },
     { label: 'How it works', href: '/how-it-works' },
     { label: 'Glossary', href: '/glossary' },

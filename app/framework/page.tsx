@@ -109,12 +109,12 @@ export default function FrameworkPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want it built for you instead?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            The AI-Native Org Foundation Build is the done-for-you path: company brain, first production agent, and full
-            team handoff. See Pricing for the current build and managed runtime model.
+            Our forward-deployed operators install this on your stack. Start with a free diagnostic and we will
+            scope the first workflow with you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
-              {CTAS.booking.label}
+            <Link href="/diagnostics" className="glass-button glass-button--primary">
+              Run a free diagnostic
             </Link>
             <Link href={CTAS.booking.url} className="glass-button">
               {CTAS.booking.label}

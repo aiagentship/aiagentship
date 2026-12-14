@@ -63,7 +63,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) to see which layer you are missing today. The [Foundation Build](/services) ships the first version of the model in practice: one agent with a charter, approval gates, brain collections it reads, and a roadmap for the next four.',
+          'Run the free [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) to see which layer you are missing today. The [our delivery engagements](/pricing) ships the first version of the model in practice: one agent with a charter, approval gates, brain collections it reads, and a roadmap for the next four.',
         ],
       },
     ],
@@ -143,7 +143,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'List the actions your first [agent workflow](/guides/how-to-choose-your-first-agent-workflow) will take, mark each as approve-every-time or exception-only, and assign an owner per exception. The [Foundation Build](/services) ships this as the approval-gate step: Slack or email checkpoints with an audit trail.',
+          'List the actions your first [agent workflow](/guides/how-to-choose-your-first-agent-workflow) will take, mark each as approve-every-time or exception-only, and assign an owner per exception. The [our delivery engagements](/pricing) ships this as the approval-gate step: Slack or email checkpoints with an audit trail.',
         ],
       },
     ],
@@ -228,7 +228,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'The [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) scores your candidate workflows on these factors and ranks them, with the knowledge gaps named per candidate. The [Foundation Build](/services) then ships the winner as your first production agent with approval gates attached.',
+          'The [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) scores your candidate workflows on these factors and ranks them, with the knowledge gaps named per candidate. The [our delivery engagements](/pricing) then ships the winner as your first production agent with approval gates attached.',
         ],
       },
     ],
@@ -308,7 +308,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'The [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) maps which collections you have and which are missing, so maintenance starts from a known baseline. The [Foundation Build](/services) ships the brain with owners and a maintenance SOP your team runs at handoff.',
+          'The [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) maps which collections you have and which are missing, so maintenance starts from a known baseline. The [our delivery engagements](/pricing) ships the brain with owners and a maintenance SOP your team runs at handoff.',
         ],
       },
     ],
@@ -389,7 +389,7 @@ export const BATCH_7: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'The [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) designs your starter team and names the first workflow. The [Foundation Build](/services) ships it as a production skill file with connectors and a review gate wired into your stack.',
+          'The [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) designs your starter team and names the first workflow. The [our delivery engagements](/pricing) ships it as a production skill file with connectors and a review gate wired into your stack.',
         ],
       },
     ],
@@ -400,7 +400,7 @@ export const BATCH_7: Article[] = [
       },
       {
         q: 'Do we write these ourselves?',
-        a: 'You can. Because they are plain Markdown, a technical founder or operator can draft and review them. If you would rather not, the Foundation Build writes them with you during handoff so your team can maintain them afterward.',
+        a: 'You can. Because they are plain Markdown, a technical founder or operator can draft and review them. If you would rather not, the delivery engagement writes them with you during handoff so your team can maintain them afterward.',
       },
       {
         q: 'How is a skill file different from a prompt?',

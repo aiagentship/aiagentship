@@ -17,7 +17,7 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
   expect(agents).toContain('get_company_overview')
   const full = await (await page.request.get('/llms-full.txt')).text()
   expect(full).toContain('$2,500 one time')
-  expect(full).toContain('AI-Ready Site Audit')
+  expect(full).toContain('AI-Native Website Audit')
   expect(full).toContain('No false guarantees')
   const index = await (await page.request.get('/ai-index.json')).json()
   expect(index.pages.length).toBeGreaterThan(4)
@@ -33,7 +33,7 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
 test('markdown layer serves semantic content with canonical parity', async ({ page }) => {
   const markdown = await page.request.get('/services.md')
   expect(markdown.headers()['content-type']).toContain('text/markdown')
-  expect(await markdown.text()).toContain('AI-Native Org Build')
+  expect(await markdown.text()).toContain('AI-Native Websites')
   const negotiated = await page.request.get('/faq', { headers: { Accept: 'text/markdown' } })
   expect(negotiated.headers()['content-type']).toContain('text/markdown')
   expect(await negotiated.text()).toContain('What do I get from the AI-Native Org Audit?')

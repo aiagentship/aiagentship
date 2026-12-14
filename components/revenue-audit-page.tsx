@@ -16,7 +16,7 @@ export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; pref
           <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">Instant score + two-week plan</span>
         </div>
       </header>
-      <section className="py-12 px-6">
+      <section className="py-12 px-3 sm:px-6">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_320px]">
           <div className="audit-console min-w-0"><DiagnosticsConsole initialType={audit.type} prefill={prefill} /></div>
           <aside className="space-y-4">

@@ -7,11 +7,16 @@ import type { Metadata } from 'next'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
+const baseMetadata = metadataForPage(
+  `AI-native delivery operations for service firms | ${BRAND.name}`,
+  BRAND.metaDescription,
+)
+
+// Only the homepage meta description changes here. Title, openGraph, twitter and
+// alternates stay exactly as metadataForPage produced them.
 export const metadata: Metadata = {
-  ...metadataForPage(
-    `AI-native operating systems for service firms | ${BRAND.name}`,
-    BRAND.metaDescription,
-  ),
+  ...baseMetadata,
+  description: 'Scale project delivery without scaling headcount. AI-native delivery operations, installed inside your firm in weeks.',
 }
 
 export default function Home() {

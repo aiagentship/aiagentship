@@ -319,31 +319,31 @@ export const ADP_PRICING = {
 
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-12-06'
+export const SITE_UPDATED = '2026-12-13'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Stop losing revenue in the gaps between client requests, delivery, and invoicing.',
+  headline: 'Run your delivery department at software speed, without adding headcount.',
   headlineVariations: [
-    'Stop losing revenue in the gaps between client requests, delivery, and invoicing.',
-    'Protect scope. Accelerate delivery. Get paid faster.',
-    'REVENUE RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
+    'Run your delivery department at software speed, without adding headcount.',
+    'Scale project delivery without scaling headcount.',
+    'AI-NATIVE DELIVERY OPERATIONS',
   ],
   subheadline:
-    'Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors (SPI Research, 2025). We deploy AI-native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit-ready billing evidence - so you bill for the work you already did and get paid faster.',
-  corePromise: 'Stop revenue leakage, protect delivery margins, and get paid faster.',
-  heroEyebrow: 'BILLABLE-HOUR RECOVERY · CLIENT-TO-CASH OPERATING SYSTEM',
+    'We install AI-native delivery operations inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.',
+  corePromise: 'Deliver at software speed. Keep the judgment. Own the stack.',
+  heroEyebrow: 'AI-NATIVE DELIVERY OPERATIONS',
   fddNote:
     'Forward Deployed Operators are specialists who embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into SKILL.md playbooks, and train task-specific agents rather than shipping generic prompt wrappers.',
   proofLine:
-    'Built for B2B consulting, agencies, and professional services firms (5-50 people) ready to deliver their service at scale.',
+    'Built for 20-200 person consulting, accounting, legal, agency, and engineering firms ready to scale delivery without scaling headcount.',
   metaDescription:
-    'AI Agentship builds AI-native operating systems for service firms. Recover billable hours, prevent scope and revenue leakage, and get paid faster with Forward Deployed Operators, a Company Brain, an 8-Layer Company Harness, and human approval. Run the free 60-second Revenue Leak Diagnostic, then book the AI Systems Recovery Plan call.',
+    'AI Agentship installs AI-native delivery operations for service firms: intake, scope, project delivery, QA, utilization, and billing readiness run by governed agents on your own stack. Your people keep the judgment and the client.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds AI-native operating systems for service firms that bill for expertise. We help firms recover billable hours, prevent revenue leakage, and get paid faster by connecting client requests, documents, approvals, delivery, scope changes, billing, and collections. Forward Deployed Operators train Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Agentic Document Processing handles messy real-world documents. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees.',
+    'AI Agentship builds AI-native operating systems for service firms that bill for expertise. We recover billable revenue lost between client requests, delivery, and invoicing, and we turn people-led delivery into agent-led delivery: client intake, documents, scope, project delivery, billing, and reporting run by Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Forward Deployed Operators extract tribal knowledge, Agentic Document Processing handles messy real-world documents, and Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees. We also make the website itself agent-native: discovery files, structured content, and WebMCP actions with human approval.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-native organization',
@@ -353,6 +353,7 @@ export const CATEGORY_LANGUAGE = [
   'domain-trained expert agents',
   'forward deployed operators',
   'agentic document processing',
+  'AI-native websites',
   'AI departments',
   'agent workforce',
   'AI-native audit',
@@ -390,9 +391,6 @@ export const THREE_AUDIENCES = [
 
 // The one booking link used by every 15-minute scoping-call button on the site.
 export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
-  // Agent Workforce Kit (paid, $350).
-export const WORKFORCE_KIT_URL = '/ai-native-org'
-export const ORG_BUILD_URL = '/pricing'
 export const CTAS = {
   primary: { label: 'Get My Revenue Recovery Plan (60s) →', url: '/diagnostics/billable-hour-leak' },
   secondary: { label: 'Explore the File System', url: '/workflows' },
@@ -400,7 +398,7 @@ export const CTAS = {
   agentReadyAudit: { label: 'Revenue Leak Diagnostic', url: '/diagnostics/billable-hour-leak' },
   sprint: { label: 'Get an AI-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
-  kit: { label: 'Get the Agent Workforce Kit ($350)', url: WORKFORCE_KIT_URL },
+  website: { label: 'Book the AI-Native Website call', url: 'https://cal.com/rajivbhusalapp/ai-native-website-development' },
 } as const
 
 
@@ -463,7 +461,7 @@ export const BEFORE_AFTER = {
 export const SPRINT_DELIVERABLES = {
   h2: "What’s included in an AI-Ready Website Build.",
   items: [
-    'AI-Ready Site Audit of your current website',
+    'AI-Native Website Audit of your current website',
     'Conversion-focused website redesign or new landing page',
     'Messaging, positioning, and conversion copy rewrite',
     'Clean information architecture and machine-readable service pages',
@@ -521,7 +519,7 @@ export const PROCESS = {
   steps: [
     {
       n: 1,
-      title: 'AI-Ready Site Audit',
+      title: 'AI-Native Website Audit',
       body: 'We review how clearly your current site explains your company to humans, AI assistants, developers, and agents.',
     },
     {
@@ -587,7 +585,6 @@ export const DEMO = {
     'What does AI Agentship do?',
     'Who is AI Agentship for?',
     'What is the AI-Native Org Audit?',
-    'What is included in the AI-Native Org Build?',
     'How much does AI Agentship cost?',
     'Does AI Agentship guarantee AI citations?',
     'What is the difference between MCP and WebMCP?',
@@ -629,7 +626,7 @@ export const DEMO = {
 } as const
 
 export const AUDIT_SECTION = {
-  eyebrow: 'Free AI-Ready Site Audit',
+  eyebrow: 'Free AI-Native Website Audit',
   h2: 'See your website the way AI sees it.',
   body:
     'Run a free technical AI-readiness check. Find out whether AI assistants, developers, and agents can discover, understand, and act on your website.',
@@ -643,7 +640,7 @@ export const AUDIT_SECTION = {
 export const OFFERS: Offer[] = [
   {
     id: 'audit',
-    name: 'AI-Ready Site Audit',
+    name: 'AI-Native Website Audit',
     price: 'Free online score',
     pricingLogic: 'Free · results in ~30 seconds',
     bestFor: 'Companies unsure where to start',
@@ -675,85 +672,10 @@ export const OFFERS: Offer[] = [
       'Company Brain map: seven collections, what exists and what only you can supply',
       'A department map: which departments apply and which agents stem from them',
       'A designed agent team with owners, review gates, skills and suggested tools',
-      'A two-week start-here roadmap aligned to the Foundation Build',
+      'A two-week start-here roadmap for your first production agent',
     ],
     cta: CTAS.primary.label,
     ctaUrl: CTAS.primary.url,
-  },
-  {
-    id: 'org-build',
-    name: 'AI-Native Org Foundation Build',
-    price: '$2,500 one time',
-    pricingLogic: 'One-time fee · Two weeks',
-    bestFor: 'B2B consulting and professional services firms',
-    purpose:
-      'Your company brain plus your first production agent, wired into the tools you already use and owned 100% by your team. Fixed $2,500, delivered in two weeks. We stay on it until your first agent runs, then hand the whole system to your team.',
-    includes: [
-      'Version-controlled Company Brain (Markdown repo) in your own GitHub, Notion, or Claude Code workspace',
-      '1 Production Operator Agent (live and wired) with executable skill.md files and MCP/API tool connectors',
-      'Human-in-the-loop approval gates with Slack/email review checkpoints and audit logs',
-      '5-Agent expansion roadmap with tool dependencies and build order',
-      '90-minute team handoff and maintenance SOP',
-      '100% owned infrastructure, zero monthly lock-in',
-    ],
-    cta: 'AI-Native Org Build',
-    ctaUrl: ORG_BUILD_URL,
-    external: true,
-  },
-  {
-    id: 'org-build-full',
-    name: 'AI-Native Org Full Build',
-    price: 'From $10,000',
-    pricingLogic: 'Scoped project · multi-week',
-    bestFor: 'Established firms wanting a full multi-agent workspace',
-    purpose:
-      'Full Multi-Agent workspace plus custom MCP/CRM integrations, built for you. A complete company brain and agent team across your whole operation, with custom integrations into your tools.',
-    includes: [
-      'Everything in the Foundation Build',
-      'Full Multi-Agent workspace across your operation',
-      'Custom MCP/CRM integrations',
-      'Multi-agent expansion and FinOps optimization',
-      'Dedicated forward-deployed operator support',
-    ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
-    external: true,
-  },
-  {
-    id: 'enterprise',
-    name: 'AI-Native Org Enterprise',
-    price: 'From $25,000',
-    pricingLogic: 'Scoped engagement · multi-phase',
-    bestFor: 'Firms rolling out AI-native operations across every department',
-    purpose:
-      'A company brain and agent workforce across your whole organization, with custom integrations, governance, and a rollout plan for every team. Scoped to your operation, built in phases.',
-    includes: [
-      'Everything in the Full Build',
-      'Company brain and agent teams across every department',
-      'Custom MCP/CRM integrations into your existing stack',
-      'Governance, approval gates, and audit logging for the whole org',
-      'Rollout plan with per-team handoff and training',
-      'Dedicated forward-deployed operator support',
-    ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
-    external: true,
-  },
-  {
-    id: 'kit',
-    name: 'Agent Workforce Kit',
-    price: '$350 one time',
-    pricingLogic: 'One-time purchase',
-    bestFor: 'Teams that want to build their own agent workforce',
-    purpose:
-      'The prompts and templates behind an agent team, ready to adapt. Run it yourself.',
-    includes: [
-      'Prompts and templates for an agent team',
-      'Ready to adapt to your company',
-    ],
-    cta: 'Get the Agent Workforce Kit ($350)',
-    ctaUrl: WORKFORCE_KIT_URL,
-    external: true,
   },
   {
     id: 'build',
@@ -883,7 +805,7 @@ export const PRICING = {
       external: offer.external ?? false,
     })),
   footnote:
-    'Free AI-Ready Site Audit. See how AI assistants read your site and what to fix first. The AI-Native Org Build is $2,500 one time, delivered in about two weeks. Rolling out across every team? Enterprise engagements start at $25,000. Prefer to build it yourself? Get the Agent Workforce Kit ($350).',
+    'Free AI-Native Website Audit. See how AI assistants read your site and what to fix first. AI-Native Website builds are $2,500 (Launch) or $5,000 (Full). Rolling out across every team? Recovery and delivery engagements start at a credited Map, with Sprints and Pilots from $25,000.',
 } as const
 
 export const FAQS = [
@@ -929,6 +851,7 @@ export const NAV_LINKS = [
       { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: 'Approval gates and governed runtime.', url: '/company-harness' },
       { label: 'Agent Factory', tag: 'EXPERT AGENTS & CALIBRATION', description: 'Domain-trained expert agents and calibration.', url: '/agent-factory' },
       { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Client docs and billing evidence parsing.', url: '/adp' },
+      { label: 'AI-Native Websites', tag: 'THE AGENT INTERFACE', description: 'Agent-ready websites with discovery files, WebMCP actions and AI-native intake.', url: '/what-we-ship/ai-native-websites' },
       { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Role by role operating model.', url: '/ai-departments' },
     ],
   },
@@ -940,6 +863,7 @@ export const NAV_LINKS = [
       { label: 'Client Input Diagnostic', tag: '60s', url: '/diagnostics/client-intake' },
       { label: 'Scope & Change-Order Diagnostic', tag: '60s', url: '/diagnostics/scope-margin' },
       { label: 'Billing & Cash Diagnostic', tag: '60s', url: '/diagnostics/billing-cash' },
+      { label: 'AI-Native Website Audit', tag: 'NEW · 2 min', url: '/diagnostics/ai-native-website' },
       { label: 'Diagnostics Hub', tag: 'ALL', url: '/diagnostics' },
     ],
   },
@@ -969,41 +893,78 @@ export const GUARDRAILS = {
 export const SERVICES = {
   h2: 'What we build',
   body: 'Three pillars, deployed inside your infrastructure: Company Brain (shared knowledge), Company Harness with the Agent Factory (execution and role minting), and Agentic Document Processing (human-grade document work). Built for service-as-software and AI-Native service companies.',
-  items: [
-    {
-      slug: 'ai-native-org-build',
-      title: 'AI-Native Org Foundation Build',
-      price: '$2,500 one time',
-      summary: 'Your company brain plus your first production agent, wired into the tools you already use and owned 100% by your team.',
-      body: '',
-      includes: [
-        'Version-controlled Company Brain in your own GitHub, Notion, or Claude Code workspace',
-        '1 Production Operator Agent, live and wired, with skill files and MCP/API connectors',
-        'Human-in-the-loop approval gates with Slack or email review checkpoints and audit logs',
-        '5-Agent expansion roadmap with tool dependencies and build order',
-        '90-minute team handoff and a maintenance SOP your team can run',
-        '100% owned infrastructure, zero monthly lock-in',
-      ],
-      cta: CTAS.booking.label,
-      ctaUrl: CTAS.booking.url,
-      external: true,
-    },
-    {
-      slug: 'agent-workforce-kit',
-      title: 'Agent Workforce Kit',
-      price: '$350 one time',
-      summary: 'The prompts and templates behind an agent team, ready to adapt.',
-      body: 'Prompts and templates for an agent team, ready to adapt to your company.',
-      includes: [
-        'Prompts and templates for a starter agent team',
-        'Structure you can adapt to your company brain',
-      ],
-      cta: 'Get the Agent Workforce Kit ($350)',
-      ctaUrl: WORKFORCE_KIT_URL,
-      external: true,
-    },
-  ],
+  items: [] as Array<{
+    slug: string
+    title: string
+    price: string
+    summary: string
+    body: string
+    includes: string[]
+    cta: string
+    ctaUrl: string
+    external: boolean
+  }>,
 } as const
+
+// AI-NATIVE WEBSITE OFFERS (services page)
+export const WEBSITE_OFFERS = [
+  {
+    slug: 'ai-native-website-launch',
+    name: 'AI-Native Website Launch',
+    price: '$2,500',
+    meta: 'one time · 1-2 weeks',
+    summary: 'The agent interface on your main funnel: discovery files, structured content and one real agent action.',
+    includes: [
+      'Agent discovery files: llms.txt, agents.txt / agents.json, clean robots.txt',
+      'Structured content pass: semantic HTML, unique titles, Organization and FAQ schema',
+      'One WebMCP action on your main conversion path (book, quote or intake)',
+      'AI-native intake wired into your workflow instead of an inbox',
+      'AI-Native Website Audit re-run before handover',
+    ],
+    cta: 'Run the free AI-Native Website Audit',
+    ctaUrl: '/diagnostics/ai-native-website',
+    external: false,
+    featured: false,
+  },
+  {
+    slug: 'ai-native-website-full',
+    name: 'AI-Native Website Full',
+    price: '$5,000',
+    meta: 'one time · 2-3 weeks',
+    summary: 'The whole site, not just the front door: every page legible, every conversion path agent-callable.',
+    includes: [
+      'Everything in Launch',
+      'Multi-page pass (up to 10 pages) with per-page schema and metadata',
+      'Full WebMCP action set across every conversion path',
+      'agents.json with a rich capability and permission map',
+      'Jotform AI agent embedded for intake',
+      'Monthly readiness re-audit for 90 days',
+    ],
+    cta: 'Run the free AI-Native Website Audit',
+    ctaUrl: '/diagnostics/ai-native-website',
+    external: false,
+    featured: true,
+  },
+  {
+    slug: 'gtm-agent-workforce',
+    name: 'GTM Agent Workforce',
+    price: 'Custom',
+    meta: 'scoped on the call',
+    summary: 'A go-to-market team of agents on top of your AI-native site, running on your Company Brain and Harness.',
+    includes: [
+      'Lead capture and enrichment agent',
+      'Research and account brief agent',
+      'Outreach drafting with human approval before anything sends',
+      'CRM updates and pipeline reporting',
+      'Runs on your Company Brain, Harness and Agent Factory',
+    ],
+    cta: 'Book the AI-Native Website call',
+    ctaUrl: 'https://cal.com/rajivbhusalapp/ai-native-website-development',
+    external: true,
+    featured: false,
+  },
+] as const
+
 export const ABOUT = {
   h2: 'Forward Deployed Operators building Domain-Trained Expert Agents.',
   body:
@@ -1189,7 +1150,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'what-we-do',
     question: 'What does AI Agentship do?',
     answer:
-      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company) and an agent workforce that works from it. Start with the free AI-Native Org Audit, or the free AI-Ready Site Audit to see how AI reads your site. The paid offer is the AI-Native Org Build: $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
+      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company), an agent workforce that works from it, and an AI-native website agents can act on. Start with the free AI-Native Org Audit or the free AI-Native Website Audit. Paid work runs through RECOVER (recovery of billable revenue) and DELIVER (agent-led departments), plus AI-Native Website builds from $2,500.',
     source: '/company.md',
     keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer', 'build'],
   },
@@ -1210,18 +1171,10 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['agentic', 'funnel', 'what', 'is', 'definition', 'mean'],
   },
   {
-    id: 'build-includes',
-    question: 'What is included in the AI-Native Org Build?',
-    answer:
-      'The AI-Native Org Build organizes your company knowledge once (services, past work, processes, voice, pricing), includes a designed agent team with owners, review gates and build order, a training session, and an update process. It is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery.',
-    source: '/pricing.md',
-    keywords: ['included', 'brain', 'deliverables', 'get', 'what', 'package', 'scope'],
-  },
-  {
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the AI-Ready Site Audit are both free. The AI-Native Org Build is $2,500 one time, delivered in about two weeks, with optional monthly support after delivery. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
+      'The AI-Native Org Audit and the AI-Native Website Audit are both free. AI-Native Website builds are $2,500 (Launch) or $5,000 (Full). Recovery and delivery engagements start with a credited Map ($7,500-$10,000), then Sprints and Pilots from $25,000-$30,000, on a $500/mo managed runtime with 100M tokens included. Book a call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -1269,7 +1222,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'existing-site',
     question: 'Can you work with my existing website?',
     answer:
-      'Yes. We can retrofit an existing website or build a new one, depending on the platform and scope. The free AI-Ready Site Audit is the fastest way to find out which path fits.',
+      'Yes. We can retrofit an existing website or build a new one, depending on the platform and scope. The free AI-Native Website Audit is the fastest way to find out which path fits.',
     source: '/contact.md',
     keywords: ['existing', 'current', 'website', 'redesign', 'rebuild', 'improve', 'platform', 'framer'],
   },

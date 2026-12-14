@@ -60,6 +60,9 @@ export async function POST(request: NextRequest) {
     )
   }
 
+  const email = String(body.email ?? '').trim().slice(0, 320)
+  const companyName = String(body.company_name ?? '').trim().slice(0, 160)
+
   try {
     const crawl = await crawlSite(normalized)
     const checks = runChecks(crawl)
@@ -82,8 +85,53 @@ export async function POST(request: NextRequest) {
       checks,
       pagesCrawled: crawl.pages.map((page) => page.url),
       fixList: buildFixList(checks),
+      infrastructure: crawl.infrastructure,
     }
     await saveAudit(report)
+
+    // Hand the scored crawl to the AI-native website audit workflow (n8n) so it
+    // can build and email the full report. Runs after the response, so the
+    // visitor gets the instant score even if the workflow is slow.
+    if (isValidEmail(email)) {
+      after(async () => {
+        const dispatched = await dispatchAudit(
+          {
+            audit_type: 'ai-ready-site',
+            source_page: '/diagnostics/ai-native-website',
+            submitted_at: new Date().toISOString(),
+            company_name: companyName,
+            website_url: crawl.crawledFrom,
+            email,
+            score: report.score,
+            categories: report.categories,
+            infrastructure: report.infrastructure,
+            pages_crawled: report.pagesCrawled.length,
+            checks: {
+              passed: report.checks.filter((check) => check.status === 'pass').length,
+              warnings: report.checks.filter((check) => check.status === 'warning').length,
+              failed: report.checks.filter((check) => check.status === 'fail').length,
+            },
+            top_fixes: report.fixList.slice(0, 5),
+            findings: report.checks
+              .filter((check) => check.status === 'fail' || check.status === 'warning')
+              .slice(0, 8)
+              .map((check) => ({
+                id: check.id,
+                title: check.title,
+                status: check.status,
+                explanation: check.explanation,
+                businessImpact: check.businessImpact,
+                fix: check.fix,
+              })),
+            report_id: report.id,
+            share_url: `/audit/${domain}`,
+          },
+          'website',
+        )
+        if (!dispatched.ok) console.warn('[audit] website n8n dispatch failed:', dispatched.error)
+      })
+    }
+
     return NextResponse.json({ report, shareUrl: `/audit/${domain}` })
   } catch (error) {
     if (error instanceof UnsafeUrlError) {

@@ -11,7 +11,7 @@ import { BRAND, absoluteUrl } from '@/lib/offer'
 import { serializeJsonLd } from '@/lib/site-discovery'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, `Expansive AEO/SEO workflow library. ${WORKFLOWS.length + ICP_WORKFLOW_COUNT} production workflows across 30 verticals, ${GUIDES.length} long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.`, '/workflows')
+export const metadata: Metadata = metadataForPage(`Workflows | ${BRAND.name}`, `Delivery operations workflow library. ${WORKFLOWS.length + ICP_WORKFLOW_COUNT} production workflows across 30 verticals, ${GUIDES.length} long-form guides, Company Brain, Agent Factory & Harness, Agentic Document Processing, JSON-LD, sitemap.`, '/workflows')
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,12 +28,12 @@ export default function WorkflowsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="workflows-h">
         <h1 id="workflows-h" className="mt-3">Production Workflows</h1>
-        <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">Searchable, filterable, statically generated workflows for Company Brain, Agent Factory &amp; Harness, and Agentic Document Processing. Every workflow includes a quick answer, architecture badges, an execution pipeline, a copyable SKILL.md, JSON-LD, and a next step.</p>
+        <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">Delivery operations is the philosophy: every workflow is a unit of work a delivery department can own, run and measure. Search, filter and open statically generated workflows for Company Brain, Agent Factory &amp; Harness, and Agentic Document Processing. Every workflow includes a quick answer, architecture badges, an execution pipeline, a copyable SKILL.md, JSON-LD, and a next step.</p>
       </header>
       <section className="py-12 px-6" aria-labelledby="featured-workflows-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-900 bg-white p-6 shadow-sm md:p-8">
           <span className="section-eyebrow">Featured Launch Workflows</span>
-          <h2 id="featured-workflows-h" className="mt-3">Project Management &amp; Delivery automation, ready to run.</h2>
+          <h2 id="featured-workflows-h" className="mt-3">Delivery operations, ready to run.</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             {WORKFLOWS.filter((w) => ['ai-project-manager-delivery-ops', 'client-onboarding-scope-creep-watchdog'].includes(w.slug)).map((w) => (
               <Link key={w.slug} href={`/workflows/${w.slug}`} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-900">
@@ -50,7 +50,7 @@ export default function WorkflowsPage() {
         <div className="mx-auto max-w-7xl">
           <span className="section-eyebrow font-tech">[ VERTICAL WORKFLOW CATALOG ]</span>
           <h2 id="icp-workflows-h" className="mt-2">{ICP_WORKFLOW_COUNT.toLocaleString()} RECOVER + DELIVER workflows across 30 verticals.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every workflow is composed for one vertical from its harness, documents, agent roles and deterministic checks: 20 workflow archetypes across 12 RECOVER paths and 8 DELIVER paths, each delivered as a two-week Sprint or an operated Desk.</p>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every workflow is composed for one vertical from its harness, documents, agent roles and deterministic checks: 20 workflow archetypes across 12 RECOVER paths and 8 DELIVER paths, each delivered as a two-week Sprint or an operated Desk. The delivery department owns the chain: intake, scope, execution, QA, utilization and billing readiness.</p>
           <div className="mt-6"><IcpWorkflowCatalog /></div>
         </div>
       </section>

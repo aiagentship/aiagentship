@@ -205,6 +205,16 @@ function UnlockGate({ domain, onUnlocked }: { domain: string; onUnlocked: (email
   )
 }
 
+function InfoRow({ label, value }: { label: string; value: string }) {
+  if (!value) return null
+  return (
+    <div>
+      <dt className="text-[12px] font-semibold uppercase tracking-wide text-text-dim">{label}</dt>
+      <dd className="mt-1 break-words text-[14.5px]">{value}</dd>
+    </div>
+  )
+}
+
 export function AuditResults({ report }: { report: AuditReport }) {
   const groups: { key: CheckResult['category']; label: string }[] = [
     { key: 'discovery', label: 'Discovery, can AI crawlers and agents find the site?' },
@@ -275,6 +285,26 @@ export function AuditResults({ report }: { report: AuditReport }) {
           <CategoryBar label="Actionability" value={report.categories.actionability} note="weight 20% · Advanced" />
         </div>
       </section>
+
+      {report.infrastructure && (
+        <section className="glass-panel p-8">
+          <h2 className="!text-2xl">What we found behind your site</h2>
+          <p className="mt-2 text-[15px] text-muted-foreground">
+            Infrastructure fingerprint from public signals: where the site is served from and what it runs on.
+          </p>
+          <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+            <InfoRow label="Hosting / CDN" value={report.infrastructure.hosting.join(', ')} />
+            <InfoRow label="DNS provider" value={report.infrastructure.dns_provider ?? ''} />
+            <InfoRow label="Nameservers" value={report.infrastructure.nameservers.join(', ')} />
+            <InfoRow label="IP addresses" value={report.infrastructure.ip_addresses.join(', ')} />
+            <InfoRow label="TLS certificate" value={report.infrastructure.tls_issuer ?? ''} />
+            <InfoRow label="Server" value={report.infrastructure.server ?? ''} />
+            <InfoRow label="Powered by" value={report.infrastructure.powered_by ?? ''} />
+            <InfoRow label="Detected tech" value={report.infrastructure.detected_tech.join(', ')} />
+            <InfoRow label="Analytics" value={report.infrastructure.analytics.join(', ')} />
+          </dl>
+        </section>
+      )}
 
       {!unlocked && (
         <>
@@ -398,11 +428,11 @@ export function AuditResults({ report }: { report: AuditReport }) {
             <div className="glass-panel glass-strong p-8">
               <h2 className="!text-2xl">Want this fixed for you?</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                The AI-Ready Website Build designs, writes, and builds the fix: premium design for human buyers,
-                structured context for AI assistants, and optional tool access for agents. From $2,500.
+                The AI-Native Website Build designs, writes, and builds the fix: the agent interface for AI
+                assistants and agents, plus premium design for human buyers. Launch from $2,500, Full $5,000.
               </p>
-              <a href={CTAS.sprint.url} className="glass-button glass-button--primary mt-6 w-full">
-                {CTAS.sprint.label}
+              <a href="/services#ai-native-website" className="glass-button glass-button--primary mt-6 w-full">
+                Explore AI-Native Websites
               </a>
               <p className="mt-4 text-[12px] text-text-dim">
                 We do not guarantee AI citations, rankings, traffic, leads, revenue, or purchases.
@@ -411,13 +441,13 @@ export function AuditResults({ report }: { report: AuditReport }) {
             <div className="glass-panel p-8">
               <h2 className="!text-2xl">Talk through your results</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                Bring your score to a free 15-minute scoping call. We review the fix list together, tell you what
-                is worth doing in-house, and scope the rest, with pricing in writing.
+                Bring your score to a free 15-minute AI-Native Website call. We review the fix list together, tell
+                you what is worth doing in-house, and scope the rest, with pricing in writing.
               </p>
-              <a href={CTAS.booking.url} className="glass-button mt-6 w-full">
-                {CTAS.booking.label}
+              <a href={CTAS.website.url} className="glass-button mt-6 w-full">
+                {CTAS.website.label}
               </a>
-              <p className="mt-4 text-[12px] text-text-dim">No obligation. 15-minute scoping call.</p>
+              <p className="mt-4 text-[12px] text-text-dim">No obligation. 15-minute website call.</p>
             </div>
           </section>
 

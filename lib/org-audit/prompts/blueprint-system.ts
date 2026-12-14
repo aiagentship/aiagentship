@@ -51,8 +51,7 @@ SECTION REQUIREMENTS
    pricing_and_policies, client_history. For each, mark exists / partial / missing
    from the evidence, describe what is actually there, and state what ONLY the
    company can supply. Never claim a collection exists without evidence.
-4. roadmap — three phases covering 14 days: days 1-5, days 6-10, days 11-14. This
-   matches the 14-day Foundation Build. Start with ONE agent and the minimum brain
+4. roadmap — three phases covering 14 days: days 1-5, days 6-10, days 11-14. Start with ONE agent and the minimum brain
    it needs. Each phase: a title, 2-5 goals, the role library agent ids involved, and
    the brain collections that must exist first. Be realistic about how much a small
    team can absorb inside 14 days.

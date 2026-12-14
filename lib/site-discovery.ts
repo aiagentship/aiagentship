@@ -54,7 +54,8 @@ export const SITE_SECTIONS = {
   clientIntakeAudit: { title: 'Client Input & Intake Audit', path: '/diagnostics/client-intake' },
   scopeMarginAudit: { title: 'Scope & Margin Leak Audit', path: '/diagnostics/scope-margin' },
   billingCashAudit: { title: 'Billing & Cash-Velocity Audit', path: '/diagnostics/billing-cash' },
-  aiReadySiteAudit: { title: 'AI-Ready Site Audit', path: '/audit' },
+  aiReadySiteAudit: { title: 'AI-Native Website Audit', path: '/diagnostics/ai-native-website' },
+  aiNativeWebsites: { title: 'AI-Native Websites', path: '/what-we-ship/ai-native-websites' },
   agents: { title: 'Agent access and tools', path: '/agents' },
   services: { title: 'Services', path: '/services' },
   about: { title: 'About', path: '/about' },
@@ -67,7 +68,7 @@ export const SITE_ACTIONS = {
   clientIntakeAudit: { label: 'Client Input & Intake Audit', url: '/diagnostics/client-intake', section: 'clientIntakeAudit', selector: '#main-content a' },
   scopeMarginAudit: { label: 'Scope & Margin Leak Audit', url: '/diagnostics/scope-margin', section: 'scopeMarginAudit', selector: '#main-content a' },
   billingCashAudit: { label: 'Billing & Cash-Velocity Audit', url: '/diagnostics/billing-cash', section: 'billingCashAudit', selector: '#main-content a' },
-  aiReadySiteAudit: { label: 'AI-Ready Site Audit', url: '/audit', section: 'aiReadySiteAudit', selector: '#main-content a' },
+  aiReadySiteAudit: { label: 'AI-Native Website Audit', url: '/diagnostics/ai-native-website', section: 'aiReadySiteAudit', selector: '#main-content a' },
   pricing: { label: 'Pricing', url: '/pricing', section: 'pricing', selector: '#main-content a' },
   agentFactory: { label: 'Agent Factory', url: '/agent-factory', section: 'agentFactory', selector: '#main-content a' },
   aiDepartments: { label: 'AI Departments', url: '/ai-departments', section: 'aiDepartments', selector: '#main-content a' },
@@ -105,6 +106,7 @@ export const structuredData = {
         'Company Harness',
         'Agent Factory',
         'Agentic Document Processing',
+        'AI-Native Websites',
         'Domain-Trained Expert Agents',
         'AI Departments',
         'Governed MCP Tool Mesh',
@@ -129,6 +131,7 @@ export const structuredData = {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Company Brain', url: absoluteUrl('/what-we-ship/company-brain') } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Company Harness & Agent Factory', url: absoluteUrl('/what-we-ship/company-harness') } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Agentic Document Processing', url: absoluteUrl('/what-we-ship/document-processing') } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI-Native Websites', url: absoluteUrl('/what-we-ship/ai-native-websites') } },
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Departments', url: absoluteUrl('/ai-departments') } },
         ],
       },
@@ -168,17 +171,79 @@ export const structuredData = {
         'Agentic Document Processing',
         'Domain-Trained Expert Agent deployment',
         'AI Departments operating model',
+        'AI-Native Website builds',
       ],
       description: BRAND.positioningNote,
       provider: { '@id': absoluteUrl('/#organization') },
       areaServed: 'Worldwide',
-      offers: {
-        '@type': 'Offer',
-        price: '10000',
-        priceCurrency: 'USD',
-        url: absoluteUrl('/pricing'),
-        description: 'Start with a free diagnostic, then RECOVER (Recovery Map $10,000, credited toward a Sprint) or DELIVER (Capacity Map $7,500, credited toward a Pilot), on the $500/mo managed Harness runtime with 100M orchestrated tokens included.',
-      },
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Recovery Map',
+          price: '10000',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: absoluteUrl('/pricing'),
+        },
+        {
+          '@type': 'Offer',
+          name: 'Recovery Sprint',
+          price: '25000',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: absoluteUrl('/pricing'),
+        },
+        {
+          '@type': 'Offer',
+          name: 'Capacity Map',
+          price: '7500',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: absoluteUrl('/pricing'),
+        },
+        {
+          '@type': 'Offer',
+          name: 'Delivery Pilot',
+          price: '30000',
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: absoluteUrl('/pricing'),
+        },
+        {
+          '@type': 'Offer',
+          name: 'Recovery Desk',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '7500',
+            priceCurrency: 'USD',
+            unitCode: 'MON',
+          },
+          url: absoluteUrl('/pricing'),
+        },
+        {
+          '@type': 'Offer',
+          name: 'Delivery Desk',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '10000',
+            priceCurrency: 'USD',
+            unitCode: 'MON',
+          },
+          url: absoluteUrl('/pricing'),
+        },
+        {
+          '@type': 'Offer',
+          name: 'Managed Harness Runtime',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '500',
+            priceCurrency: 'USD',
+            unitCode: 'MON',
+          },
+          url: absoluteUrl('/pricing'),
+        },
+      ],
+      priceRange: '$7500 - $30000',
     },
     {
       '@type': 'FAQPage',
@@ -230,7 +295,7 @@ export const companyMarkdown = () => `# ${BRAND.name}
 
 > ${BRAND.positioningNote}
 
-${agentDefinitionsMarkdown()}
+${agentDefinitionsMarkdown(true)}
 
 **Category:** ${CATEGORY_LANGUAGE.join(' · ')}
 
@@ -264,7 +329,7 @@ Source: ${absoluteUrl('/company.md')}
 Updated: ${SITE_UPDATED}
 `
 
-export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure definitions
+export const agentDefinitionsMarkdown = (companyBrainPackaged = false) => `# Four-pillar infrastructure definitions
 
 **Era:** The AI Workforce Era. Service-as-Software: manual expertise becomes software-speed delivery without linear headcount.
 
@@ -284,7 +349,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 
 **Copy Angle:** Eliminates fragmented silos. Structures SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled memory layer with zero forced migration off existing tools (Drive, Notion, Slack).
 
-**Exact Deliverable Boundaries (Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, delivered in two weeks.
+**Exact Deliverable Boundaries (Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, ${companyBrainPackaged ? 'included inside a Recovery Sprint or Delivery Pilot.\n\nCompany Brain is not sold standalone. It ships as a component of a Recovery Sprint, Delivery Pilot, or RECOVER/DELIVER Desk engagement.' : 'delivered in two weeks.'}
 
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
 
@@ -305,6 +370,19 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 **Copy Angle:** Most agent workflows fail because raw LLMs choke on real-world PDFs and messy tables. Our ADP layer gives agents human-level visual document comprehension with clickable PDF bounding-box citations and deterministic tie-outs.
 
 - Page: ${absoluteUrl('/what-we-ship/document-processing')}
+
+
+## 4. AI-Native Websites (The Agent Interface)
+
+**Core Concept:** The website itself, built to be discovered, understood and acted on by AI agents: agent discovery files (llms.txt, agents.txt / agents.json, robots.txt, sitemaps), structured semantic content and schema, and bounded WebMCP actions on the conversion path with human approval for anything sensitive.
+
+**Copy Angle:** Your buyers increasingly send an agent first. If that agent cannot find what you do, understand your pages or take the next step, the visit ends before a human sees it. We audit what agents see, then implement the discovery, structure and action layer on top of the existing site.
+
+**Scopes:** Launch $2,500 (discovery files, structured content, one WebMCP action); Full $5,000 (multi-page pass, full action set, agents.json capability map, AI-native intake, 90-day re-audit); GTM Agent Workforce (custom, scoped on the call).
+
+- Page: ${absoluteUrl('/what-we-ship/ai-native-websites')}
+- Audit: ${absoluteUrl('/diagnostics/ai-native-website')}
+- Call: https://cal.com/rajivbhusalapp/ai-native-website-development
 
 
 ## Precision RAG & Fine-Tuning (Capability across all three pillars)
@@ -328,7 +406,7 @@ export const agentDefinitionsMarkdown = () => `# Three-pillar infrastructure def
 - **First engagements:** RECOVER (Recovery Map $10,000 credited → Recovery Sprint from $25,000 → Recovery Desk from $7,500/mo) or DELIVER (Capacity Map $7,500 credited → Delivery Pilot from $30,000 → Delivery Desk from $10,000/mo per department), plus $500/mo runtime (100M tokens included). Two to four weeks. Zero migration.
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
-- **60s diagnostics:** Revenue Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Billing & Cash-Velocity (${absoluteUrl('/diagnostics/billing-cash')}), AI-Ready Site (${absoluteUrl('/audit')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
+- **60s diagnostics:** Revenue Leak (${absoluteUrl('/diagnostics/billable-hour-leak')}), Client Input (${absoluteUrl('/diagnostics/client-intake')}), Scope & Margin (${absoluteUrl('/diagnostics/scope-margin')}), Billing & Cash-Velocity (${absoluteUrl('/diagnostics/billing-cash')}), AI-Native Website Audit (${absoluteUrl('/diagnostics/ai-native-website')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
 - **Recovery plan call:** https://cal.com/rajivbhusalapp/ai-recovery-plan-call. A 30-minute Cal Video session that turns a diagnostic score into a two weeks deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
 - **8 focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **ICP:** Professional Services Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
@@ -344,7 +422,7 @@ Service firms sell expertise, judgment, and deliverables. The commercial chain i
 - [Client Input Diagnostic](${absoluteUrl('/diagnostics/client-intake')}): why client work stalls before it starts.
 - [Scope & Margin Leak Diagnostic](${absoluteUrl('/diagnostics/scope-margin')}): how much out-of-scope work is done for free.
 - [Billing & Cash-Velocity Diagnostic](${absoluteUrl('/diagnostics/billing-cash')}): why invoices go out late, wrong, or unpaid.
-- [All diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics.
+- [All diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics plus the AI-Native Website Audit.
 
 ## Flagship entry use case
 
@@ -359,7 +437,7 @@ While our Company Brain and 8-Layer Harness power 25 departments across 24 verti
 
 export const servicesMarkdown = () => `# Services
 
-${agentDefinitionsMarkdown()}
+${agentDefinitionsMarkdown(true)}
 
 ${SERVICES.body}
 
@@ -370,6 +448,7 @@ While our Company Brain and 8-Layer Harness power 25 departments across 24 verti
 ## Offers
 
 - RECOVER: Recovery Map $10,000 (credited) → Recovery Sprint from $25,000 → Recovery Desk from $7,500/mo. DELIVER: Capacity Map $7,500 (credited) → Delivery Pilot from $30,000 → Delivery Desk from $10,000/mo per department. Plus $500/mo runtime (100M tokens included).
+- AI-Native Websites: Launch $2,500 → Full $5,000 → GTM Agent Workforce (custom). Start with the free audit: ${absoluteUrl('/diagnostics/ai-native-website')}.
 - Company Harness & Agent Factory: Custom Scope. One to two weeks.
 - Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
 - Precision RAG & Fine-Tuning: Precision RAG included in every Company Brain; targeted fine-tuning where metrics justify it.
@@ -388,13 +467,14 @@ Updated: ${SITE_UPDATED}
 
 export const pricingMarkdown = () => `# Pricing
 
-${agentDefinitionsMarkdown()}
+${agentDefinitionsMarkdown(true)}
 
 ## Deployment (one-time, client-owned infrastructure)
 
 - **RECOVER // Revenue Leakage:** Recovery Map $10,000 (credited 100% toward a Sprint), Recovery Sprint from $25,000 with an optional success share on recovered cash, Recovery Desk from $7,500/mo plus an 8–12% capped success share. Live in 2 to 4 weeks.
 - **DELIVER // Agent-Led Departments:** Capacity Map $7,500 (credited toward a Pilot), Delivery Pilot from $30,000, Delivery Desk from $10,000/mo per department. Live in 6 to 10 weeks.
 - **Client-to-Cash OS & Agent Factory:** Custom scope, quoted after the free diagnostic.
+- **AI-Native Websites (one-time):** Launch $2,500, Full $5,000, GTM Agent Workforce custom. The free audit tells you which scope you need: ${absoluteUrl('/diagnostics/ai-native-website')}.
 
 ## Managed Harness Runtime (optional, ongoing)
 
@@ -448,7 +528,7 @@ ${CONTACT_MD_BODY}
 - Client Input Diagnostic: ${absoluteUrl('/diagnostics/client-intake')}
 - Scope & Margin Diagnostic: ${absoluteUrl('/diagnostics/scope-margin')}
 - Billing & Cash-Velocity Diagnostic: ${absoluteUrl('/diagnostics/billing-cash')}
-- AI-Ready Site Audit: ${absoluteUrl('/audit')}
+- AI-Native Website Audit: ${absoluteUrl('/diagnostics/ai-native-website')}
 - Scoping call: https://cal.com/rajivbhusalapp/scopingcall
 - Email: chat@aiagentship.com
 
@@ -485,6 +565,7 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 - RECOVER: Recovery Map $10,000 (credited) → Recovery Sprint from $25,000 → Recovery Desk from $7,500/mo. DELIVER: Capacity Map $7,500 (credited) → Delivery Pilot from $30,000 → Delivery Desk from $10,000/mo per department. Plus $500/mo runtime (100M tokens included).
 - Company Harness & Agent Factory: Custom Scope. One to two weeks.
 - Agentic Document Processing: Custom Volume / Pipeline Scope. One to two weeks.
+- AI-Native Websites: Launch $2,500, Full $5,000, GTM Agent Workforce custom. Free audit: ${absoluteUrl('/diagnostics/ai-native-website')}.
 - Details: ${absoluteUrl('/pricing')}
 
 ${agentDefinitionsMarkdown()}
@@ -512,12 +593,13 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 - [RECOVER & DELIVER](${absoluteUrl('/pricing')}): Recovery Map $10,000 (credited) or Capacity Map $7,500 (credited), then Sprints and Desks from $25,000 / $30,000 and $7,500/mo / $10,000/mo per department. Plus $500/mo runtime (100M tokens included). Two to four weeks.
 - [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): included in every Recovery Sprint and Delivery Pilot; enterprise Agent Factory scoped custom. One to two weeks.
 - [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): Custom Volume / Pipeline Scope, quoted per document volume. One to two weeks.
+- [AI-Native Websites](${absoluteUrl('/what-we-ship/ai-native-websites')}): Launch $2,500, Full $5,000, GTM Agent Workforce custom. Start with the free audit at ${absoluteUrl('/diagnostics/ai-native-website')}.
 - [Pricing](${absoluteUrl('/pricing')})
 
 ## Key facts
 
 ${KNOWLEDGE_BASE
-  .filter((entry) => !/AI-Native Org (Build|Foundation)|Foundation Build|Agent Workforce Kit|\$350|14[ -]days?|AI-Ready Website Build/i.test(`${entry.question} ${entry.answer}`))
+  .filter((entry) => !/14[ -]days?|AI-Ready Website Build/i.test(`${entry.question} ${entry.answer}`))
   .map((entry) => `- **${entry.question}** ${entry.answer}`)
   .join('\n')}
 
@@ -528,7 +610,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 ## Public resources
 
 - [Workflows library](${absoluteUrl('/workflows')}): production workflow blueprints and long-form guides across Company Brain, Agent Factory & Harness, and Agentic Document Processing.
-- [Diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics. Full text for agents at ${absoluteUrl('/diagnostics.md')}.
+- [Diagnostics](${absoluteUrl('/diagnostics')}): the four revenue leak diagnostics plus the AI-Native Website Audit. Full text for agents at ${absoluteUrl('/diagnostics.md')}.
 - [Insights](${absoluteUrl('/workflows/insights')}): field notes on billable hour recovery, client input, scope, and delivery. Full text for agents at ${absoluteUrl('/workflows/insights.md')}.
 - [Glossary](${absoluteUrl('/glossary')}): plain definitions of the entities and terms used across the site.
 - [Agent Factory](${absoluteUrl('/agent-factory')}): 100 departmental use cases across 25 departments.
@@ -551,7 +633,7 @@ ${GUARDRAILS.neverClaim.map((item) => `- No claim of: ${item.toLowerCase()}`).jo
 - [Agent usage guide](${absoluteUrl('/agents.txt')}): ${absoluteUrl('/agents.txt')}
 - [MCP tool manifest](${absoluteUrl('/.well-known/mcp.json')}): ${absoluteUrl('/.well-known/mcp.json')}
 - [AI content index](${absoluteUrl('/ai-index.json')}): ${absoluteUrl('/ai-index.json')}
-- [Free AI-readiness audit](${absoluteUrl('/audit')}): ${absoluteUrl('/audit')}
+- [Free AI-Native Website Audit](${absoluteUrl('/diagnostics/ai-native-website')}): ${absoluteUrl('/diagnostics/ai-native-website')}
 
 Source: ${absoluteUrl()}
 Updated: ${SITE_UPDATED}
@@ -588,12 +670,13 @@ ${DEMO.webmcpTools.map((tool) => `- ${tool}`).join('\n')}
 - Client Input Diagnostic: ${absoluteUrl('/diagnostics/client-intake')}
 - Scope & Margin Diagnostic: ${absoluteUrl('/diagnostics/scope-margin')}
 - Billing & Cash-Velocity Diagnostic: ${absoluteUrl('/diagnostics/billing-cash')}
-- AI-Ready Site Audit: ${absoluteUrl('/audit')}
+- AI-Native Website Audit: ${absoluteUrl('/diagnostics/ai-native-website')}
 
 ## Content agents can read
 
 - Workflows library: ${absoluteUrl('/workflows')}
 - Agent Factory: ${absoluteUrl('/agent-factory')} (100 use cases, 25 departments)
+- AI-Native Websites: ${absoluteUrl('/what-we-ship/ai-native-websites')}
 - AI Departments: ${absoluteUrl('/ai-departments')}
 - Who We Serve: ${absoluteUrl('/who-we-serve')} (${INDUSTRIES.length} industries)
 - Pricing: ${absoluteUrl('/pricing')}
@@ -632,7 +715,7 @@ export const articleMarkdown = (slug: string): string | undefined => {
 export const PUBLIC_PAGES = [
   { path: '/', title: `${BRAND.headline} | ${BRAND.name}`, description: BRAND.metaDescription },
   { path: '/services', title: `Services | ${BRAND.name}`, description: SERVICES.body },
-  { path: '/audit', title: `Free AI-Ready Site Audit | ${BRAND.name}`, description: 'Get a free online assessment of how clearly your website serves buyers, AI assistants, and agents.' },
+  { path: '/audit', title: `Free AI-Native Website Audit | ${BRAND.name}`, description: 'Score your website the way AI agents see it: discovery, data quality and actionability, plus your hosting fingerprint and priority fixes.' },
   { path: '/agent-skills', title: `Free Agent Skill Generator | ${BRAND.name}`, description: 'Describe an agent you want and get a complete, copy-paste-ready SKILL.md for Claude Code, OpenCode, Cursor and similar harnesses. Free, no sign-up.' },
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
@@ -643,7 +726,9 @@ export const PUBLIC_PAGES = [
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },
   { path: '/what-we-ship/fine-tuning', title: `Precision RAG & Fine-Tuning | ${BRAND.name}`, description: 'Hybrid RAG on live Company Brain truth, paired with custom model fine-tuning when industry terminology, edge cases, and house style demand it. Most clients start with RAG and layer in fine-tuning only where metrics prove it.' },
   { path: '/what-we-ship/document-processing', title: `Agentic Document Processing | ${BRAND.name}`, description: 'Human-grade visual document parsing with structured extraction, deterministic tie-outs, and clickable PDF bounding-box citations.' },
-  { path: '/diagnostics', title: `Diagnostics | ${BRAND.name}`, description: 'Money-linked diagnostics for service firms: Billable-Hour Leak, Client Input, Scope & Margin, and Delivery & Deadline Risk, plus the AI-Ready Site diagnostic.' },
+  { path: '/what-we-ship/ai-native-websites', title: `AI-Native Websites | ${BRAND.name}`, description: 'Agent-ready websites: discovery files, structured content, WebMCP actions and AI-native intake, so agents can find, understand and act on your site.' },
+  { path: '/diagnostics', title: `Diagnostics | ${BRAND.name}`, description: 'Money-linked diagnostics for service firms: Billable-Hour Leak, Client Input, Scope & Margin, and Delivery & Deadline Risk, plus the AI-Native Website Audit.' },
+  { path: '/diagnostics/ai-native-website', title: `AI-Native Website Audit | ${BRAND.name}`, description: 'Free AI-native website audit: instant score for discovery, data quality and actionability, infrastructure fingerprint, and the full report by email.' },
   ...REVENUE_AUDITS.map((audit) => ({ path: `/diagnostics/${audit.slug}`, title: `${audit.name} | ${BRAND.name}`, description: audit.subheadline })),
   { path: '/workflows', title: `Production Workflows | ${BRAND.name}`, description: 'AEO/SEO workflow library: production blueprints, long-form guides, and daily insights across Company Brain, Agent Factory & Harness, and Agentic Document Processing.' },
   { path: '/workflows/insights', title: `Insights | ${BRAND.name}`, description: 'Field notes on billable hour recovery, client input, scope control, delivery, Company Brain, and the Agent Factory. Written for people and published as Markdown for agents.' },
@@ -703,7 +788,7 @@ export const markdownForPath = (path: string): string | undefined => {
   if (normalized === '/faq') return faqMarkdown()
   if (normalized === '/security') return securityMarkdown()
   if (normalized === '/agents') return agentsGuide()
-  if (normalized === '/audit') return `# Free AI-Ready Site Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\n`
+  if (normalized === '/audit') return `# Free AI-Native Website Audit\n\n${AUDIT_SECTION.body}\n\n- Input: ${AUDIT_SECTION.inputLabel}\n- ${AUDIT_SECTION.microcopy}\n- The score covers Discovery (40%), Data Quality (40%), and Actionability (20%, Advanced).\n- The score does not predict AI citations, rankings, traffic, leads, or revenue.\n\nRun it here: ${absoluteUrl('/audit')}\nDedicated page: ${absoluteUrl('/diagnostics/ai-native-website')}\n`
   if (normalized === '/framework') return `# AI-Native Org Framework\n\n${FRAMEWORK.body}\n\n${FRAMEWORK.includes.map((item) => '- ' + item).join('\n')}\n\n${FRAMEWORK.disclaimer}\n\nSource: ${absoluteUrl('/framework')}\n`
   if (normalized === '/guides') return guidesIndexMarkdown()
   if (normalized === '/agent-skills') return `# Free Agent Skill Generator\n\nDescribe an agent you want and get a complete, copy-paste-ready SKILL.md for Claude Code, OpenCode, Cursor and similar harnesses. Free, no sign-up.\n\nSource: ${absoluteUrl('/agent-skills')}\n`
@@ -742,6 +827,7 @@ export const aiIndex = () => ({
     tools: absoluteUrl('/.well-known/mcp.json'),
     markdown: DEMO.markdownFiles.map((file) => absoluteUrl(file)),
     audit: absoluteUrl('/audit'),
+    websiteAudit: absoluteUrl('/diagnostics/ai-native-website'),
     guides: absoluteUrl('/guides'),
     rss: absoluteUrl('/rss.xml'),
   },

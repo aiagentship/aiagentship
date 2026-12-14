@@ -10,6 +10,8 @@ import Link from 'next/link'
 function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
   const searchParams = useSearchParams()
   const [url, setUrl] = useState('')
+  const [email, setEmail] = useState('')
+  const [company, setCompany] = useState('')
   const [state, setState] = useState<'idle' | 'running' | 'done' | 'error'>('idle')
   const [report, setReport] = useState<AuditReport | null>(null)
   const [error, setError] = useState('')
@@ -23,7 +25,7 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
       const response = await fetch('/api/audit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: normalized }),
+        body: JSON.stringify({ url: normalized, email: email.trim(), company_name: company.trim() }),
       })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(body.error || 'The audit could not run. Please try again.')
@@ -65,7 +67,7 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
             <label htmlFor="audit-url" className="block text-sm font-semibold">
               {AUDIT_SECTION.inputLabel}
             </label>
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <input
                 id="audit-url"
                 type="text"
@@ -74,13 +76,30 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
                 onChange={(event) => setUrl(event.target.value)}
                 placeholder={AUDIT_SECTION.placeholder}
                 required
-                className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px] w-full"
+                className="glass-input min-w-0 px-4 py-3 text-[15px] w-full sm:col-span-2"
               />
-              <button type="submit" disabled={state === 'running'} className="glass-button glass-button--primary whitespace-nowrap w-full sm:w-auto">
+              <input
+                id="audit-email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="Work email for the full report"
+                required
+                className="glass-input min-w-0 px-4 py-3 text-[15px] w-full"
+              />
+              <input
+                id="audit-company"
+                type="text"
+                value={company}
+                onChange={(event) => setCompany(event.target.value)}
+                placeholder="Firm name (optional)"
+                className="glass-input min-w-0 px-4 py-3 text-[15px] w-full"
+              />
+              <button type="submit" disabled={state === 'running'} className="glass-button glass-button--primary whitespace-nowrap w-full sm:col-span-2">
                 {state === 'running' ? 'Auditing…' : AUDIT_SECTION.button}
               </button>
             </div>
-            <p className="mt-3 text-[13px] text-text-dim">{AUDIT_SECTION.microcopy}</p>
+            <p className="mt-3 text-[13px] text-text-dim">We crawl your public pages, score them, and email the full report. {AUDIT_SECTION.microcopy}</p>
           </form>
 
           {state === 'running' && (
@@ -105,6 +124,10 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
         <section className="!py-10">
           <AuditResults report={report} />
         </section>
+      )}
+
+      {state === 'done' && email && (
+        <p className="mt-4 text-center text-[13px] text-text-dim">Full report requested for {email}.</p>
       )}
 
       {!report && state !== 'running' && (
@@ -137,8 +160,8 @@ function AuditPageInner({ autoUrl }: { autoUrl?: string }) {
               labeled Advanced because MCP/WebMCP adoption is still early.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={CTAS.booking.url} className="glass-button">
-                {CTAS.booking.label}
+              <Link href={CTAS.website.url} className="glass-button">
+                {CTAS.website.label}
               </Link>
               <Link href="/services" className="glass-button">
                 See what a build includes

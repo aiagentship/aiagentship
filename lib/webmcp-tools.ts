@@ -130,7 +130,7 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what the company brain and agent workforce offer is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the AI-Ready Site Audit, and the AI-Native Org Build.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit and the AI-Native Website Audit.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'List the free 60-second audits and their URLs. Does not start an audit.'),
@@ -144,11 +144,11 @@ export const TOOL_DESCRIPTORS = [
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what the company brain and agent workforce offer is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit, the AI-Ready Site Audit, and the AI-Native Org Build.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit and the AI-Native Website Audit.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
-    'Open the free AI-Ready Site Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
+    'Open the free AI-Native Website Audit flow for a website URL. Requires explicit human approval before anything is submitted.',
     {
       type: 'object',
       properties: {
@@ -302,7 +302,7 @@ export function auditAvailability() {
       { id: 'client-intake', label: 'Client Input & Intake Audit', url: absoluteUrl('/diagnostics/client-intake'), note: 'Why client work stalls before it starts.' },
       { id: 'scope-margin', label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), note: 'How much out-of-scope work is done for free.' },
       { id: 'billing-cash', label: 'Billing & Cash-Velocity Audit', url: absoluteUrl('/diagnostics/billing-cash'), note: 'Why invoices go out late, wrong, or unpaid.' },
-      { id: 'ai-ready-site', label: 'AI-Ready Site Audit', url: absoluteUrl('/audit'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
+      { id: 'ai-ready-site', label: 'AI-Native Website Audit', url: absoluteUrl('/diagnostics/ai-native-website'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
     price: 'Free',
     note: 'These tools never submit an audit on the human behalf. They open the audit page; the human confirms before anything is submitted.',
@@ -451,7 +451,7 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       // Human-in-the-loop: never submit an audit on behalf of the user.
       return result({
         status: 'approval_required',
-        requestedAction: 'Start a free AI-Ready Site Audit',
+        requestedAction: 'Start a free AI-Native Website Audit',
         dataAccessed: ['The website URL the user provided in this tool call.'],
         url: absoluteUrl('/audit?url=' + encodeURIComponent(String(url ?? ''))),
         note: 'The human must confirm on the audit page before anything is crawled or stored. No data has been submitted.',
@@ -580,7 +580,7 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
     delivery_risk: 'billing-cash',
   }
   const auditRoutes: Record<string, { path: string; label: string }> = {
-    start_audit_request: { path: '/audit', label: 'Start the AI-Ready Site Audit' },
+    start_audit_request: { path: '/diagnostics/ai-native-website', label: 'Start the AI-Native Website Audit' },
     start_billable_hour_audit: { path: '/diagnostics/billable-hour-leak', label: 'Start the Billable-Hour Leak Audit' },
   }
 

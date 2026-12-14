@@ -62,7 +62,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak). It maps the brain your agents need, designs a starter team, and recommends the first workflow. Prefer to see how machines read your public site first? Use the free [AI-Ready Site Audit](/audit). When you are ready to build, the [Foundation Build](/services) ships the brain plus one production agent in two weeks.',
+          'Run the free [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak). It maps the brain your agents need, designs a starter team, and recommends the first workflow. Prefer to see how machines read your public site first? Use the free [AI-Ready Site Audit](/audit). When you are ready to build, the [our delivery engagements](/pricing) ships the brain plus one production agent in two weeks.',
         ],
       },
     ],
@@ -77,7 +77,7 @@ export const BATCH_6: Article[] = [
       },
       {
         q: 'How many agents should we start with?',
-        a: 'One production agent on a high-ROI workflow: proposals, lead enrichment, onboarding, or reporting. Expansion follows proof. The audit and Foundation Build both include a prioritized roadmap for the next agents.',
+        a: 'One production agent on a high-ROI workflow: proposals, lead enrichment, onboarding, or reporting. Expansion follows proof. The audit and delivery engagement both include a prioritized roadmap for the next agents.',
       },
     ],
     related: ['company-brain-explained', 'how-to-build-an-agent-workforce', 'ai-native-org-readiness-checklist'],
@@ -145,7 +145,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'From brain to agent team',
         paragraphs: [
-          'The brain is necessary, not sufficient. Agents still need jobs, tool access, and review gates. That is the agent workforce half of an [AI-native organization](/guides/what-is-an-ai-native-organization). The [Foundation Build](/services) ships both: a version-controlled brain and one production agent wired into your tools.',
+          'The brain is necessary, not sufficient. Agents still need jobs, tool access, and review gates. That is the agent workforce half of an [AI-native organization](/guides/what-is-an-ai-native-organization). The [our delivery engagements](/pricing) ships both: a version-controlled brain and one production agent wired into your tools.',
         ],
       },
     ],
@@ -160,7 +160,7 @@ export const BATCH_6: Article[] = [
       },
       {
         q: 'How long does it take to build the first version?',
-        a: 'A public-surface draft can be mapped in the free audit in minutes. A confirmed first version for one workflow usually takes days of owner input, not months. The Foundation Build packages extraction, structure, and handoff in two weeks.',
+        a: 'A public-surface draft can be mapped in the free audit in minutes. A confirmed first version for one workflow usually takes days of owner input, not months. The delivery engagement packages extraction, structure, and handoff in two weeks.',
       },
     ],
     related: ['what-is-an-ai-native-organization', 'how-to-build-an-agent-workforce', 'ai-native-org-readiness-checklist'],
@@ -224,7 +224,7 @@ export const BATCH_6: Article[] = [
       {
         h2: 'Expand in roadmap order',
         paragraphs: [
-          'After the first agent is boringly reliable, add the next one that shares the same brain slice: proposal writer → onboarding coordinator → reporting analyst. Shared context compounds; twenty isolated agents do not. The Foundation Build includes a five-agent roadmap with tool dependencies and build order.',
+          'After the first agent is boringly reliable, add the next one that shares the same brain slice: proposal writer → onboarding coordinator → reporting analyst. Shared context compounds; twenty isolated agents do not. The delivery engagement includes a five-agent roadmap with tool dependencies and build order.',
         ],
       },
     ],
@@ -322,7 +322,7 @@ export const BATCH_6: Article[] = [
         h2: 'What to do with your score',
         paragraphs: [
           'Strong on knowledge, weak on agents: you are ready to ship the first workflow. Strong on agents, weak on governance: stop expanding until approval gates and logs exist. Weak everywhere: start with the free [Billable-Hour Leak Audit](/diagnostics/billable-hour-leak) for a blueprint, or the [AI-Ready Site Audit](/audit) if the public site is the bottleneck.',
-          'When you want the system built for you, the [Foundation Build](/services) covers brain, first agent, roadmap, and handoff in two weeks.',
+          'When you want the system built for you, the [our delivery engagements](/pricing) covers brain, first agent, roadmap, and handoff in two weeks.',
         ],
       },
     ],

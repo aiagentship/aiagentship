@@ -22,7 +22,7 @@ export type ResultPayload = {
   resultUrl: string
   team: unknown
   brainPreview: unknown[]
-  upgrade: { kitUrl: string; bookingUrl: string; orgBuildUrl: string }
+  upgrade: { bookingUrl: string }
   visitorAnswers: { key: string; value: string }[]
   automationRecipes: unknown[]
 }
@@ -68,9 +68,7 @@ export async function resultPayload(id: string): Promise<ResultPayload | null> {
       .map((a: any) => ({ key: a.key, value: String(a.value) })),
     automationRecipes: (blueprint as any).automationRecipes ?? [],
     upgrade: {
-      kitUrl: process.env.WHOP_URL?.trim() || 'https://whop.com/ai-agentship-com/agent-workforce-kit/',
       bookingUrl: process.env.BOOKING_URL?.trim() || 'https://cal.com/rajivbhusalapp/scopingcall',
-      orgBuildUrl: process.env.ORG_BUILD_URL?.trim() || 'https://whop.com/ai-agentship-com/ai-native-org-build/',
     },
   }
 }

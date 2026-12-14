@@ -15,13 +15,14 @@ export type BookableAuditType =
   | 'billing_cash'
 
 export const RECOVERY_PLAN_URL = 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call'
+export const AI_NATIVE_WEBSITE_URL = 'https://cal.com/rajivbhusalapp/ai-native-website-development'
 
 /**
  * One unified Cal.com link for every bookable diagnostic.
- * Resolved server-side only; the AI-Ready Site audit has no booking step.
+ * Resolved server-side only.
  */
 export function bookingUrlFor(auditType: string): string {
-  if (auditType === 'ai-ready-site') return ''
+  if (auditType === 'ai-ready-site') return AI_NATIVE_WEBSITE_URL
   return process.env.CAL_BOOKING_RECOVERY_PLAN?.trim() || RECOVERY_PLAN_URL
 }
 

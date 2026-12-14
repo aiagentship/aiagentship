@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { EngineeringWindow } from '@/components/engineering-window'
 import { AgentWorkforceShowcase } from '@/components/agent-workforce-showcase'
 import { ArchitectureSpotlight } from '@/components/architecture-spotlight'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { LifecycleLayers } from '@/components/lifecycle-layers'
+import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
@@ -80,33 +80,30 @@ export function HomepageOrg() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
               <span className="layer-dot" />
-              <span className="font-tech">[ 01 // CLIENT-TO-CASH OPERATING SYSTEM ]</span>
-              <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE</span>
+              <span className="font-tech">[ 01 // AI-NATIVE DELIVERY OPERATIONS ]</span>
+              <span className="ml-1 hidden sm:inline">FOR SERVICE FIRMS</span>
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
-              Stop losing <span className="font-tech text-[#0D4A36]">revenue</span> in the gaps between client requests, delivery, and invoicing.
+              Run your delivery department at <span className="font-tech text-[#0D4A36]">software speed</span>, without adding headcount.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              Professional services firms lose an average of 4.5% of earned revenue to unbilled scope, stalled client inputs, and billing errors (SPI Research, 2025). We deploy AI-native operating systems over your existing stack to protect scope, accelerate delivery, and prepare audit-ready billing evidence - so you bill for the work you already did and get paid faster.
+              We install AI-native delivery operations inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
-                Get My Revenue Recovery Plan (60s) →
-              </Link>
-              <Link href="/audits" className="glass-button">
-                Find where your firm is leaking revenue
+              <Link href="/diagnostics/agent-led-delivery" className="glass-button glass-button--primary">
+                Get My Delivery Scan (60s) →
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                '4.5% avg. revenue lost to leakage (SPI)',
-                '4.0% EBITDA margin gap',
-                'Live in 1 to 2 weeks',
+                'Delivery Scan in 60 seconds',
+                'Maps in 2 weeks · Pilots in 6 to 8',
                 'Human approval on every high-stakes action',
+                'Client-owned stack, zero migration',
               ].map((pill) => (
                 <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
                   {pill}
@@ -115,20 +112,8 @@ export function HomepageOrg() {
             </div>
           </div>
 
-          <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24">
-            <DiagnosticsConsole initialType="billable_leak" compact />
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[
-                { question: 'Work stalled by missing client documents or approvals?', name: 'Client Input & Intake Audit', href: '/diagnostics/client-intake' },
-                { question: 'Absorbing out of scope requests and revision loops for free?', name: 'Scope & Change-Order Audit', href: '/diagnostics/scope-margin' },
-                { question: 'Missed milestones, billing errors, and slow invoice approvals?', name: 'Billing & Cash-Velocity Audit', href: '/diagnostics/billing-cash' },
-              ].map((path) => (
-                <Link key={path.href} href={path.href} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3 shadow-sm transition-colors hover:border-slate-900">
-                  <p className="flex-1 text-[12px] leading-snug text-slate-600">{path.question}</p>
-                  <p className="mt-1 text-[12.5px] font-semibold text-slate-900">{path.name} →</p>
-                </Link>
-              ))}
-            </div>
+          <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24 px-3 sm:px-0">
+            <DiagnosticsConsole initialType="delivery_risk" compact />
           </div>
 
           <div className="mx-auto mt-10 w-full">
@@ -154,10 +139,10 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">[ 02 // THE REVENUE LEAKAGE PROBLEM ]</span>
-          <h2 id="problem-h" className="mt-3">Your firm is not short on talent. It is leaking earned revenue between delivery and invoicing.</h2>
+          <span className="section-eyebrow font-tech">[ 02 // THE DELIVERY BOTTLENECK ]</span>
+          <h2 id="problem-h" className="mt-3">Your firm is not short on talent. Delivery is capped by coordination, not capability.</h2>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Usage and hours go unrecorded. Invoices go out late or incomplete, costing firms up to 4 points in EBITDA margin.
+            Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Handoffs wait on missing inputs. Utilization is guessed, rework is discovered late, and invoices go out incomplete.
           </p>
           <p className="mt-4 max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-[11.5px] whitespace-nowrap text-slate-600">
             MISSING_INPUTS → UNBILLED_SCOPE → DELAYED_DELIVERY → BILLING_ERRORS → SLOW_CASH → MARGIN_EROSION
@@ -184,11 +169,11 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">THE CLIENT-TO-CASH SOLUTION</span>
-          <h2 id="solution-h" className="mt-3">The Solution: An AI-native client-to-cash system.</h2>
-          <h3 className="mt-3 text-lg font-semibold">Agents that do real operational work inside that system.</h3>
+          <span className="section-eyebrow font-tech">THE AI-NATIVE DELIVERY DEPARTMENT</span>
+          <h2 id="solution-h" className="mt-3">The Solution: one delivery department, run at software speed.</h2>
+          <h3 className="mt-3 text-lg font-semibold">Agents that run intake, scope, delivery, QA, and billing readiness.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            We build a structured knowledge base of your services, clients, processes, templates, pricing, and delivery rules. Then we deploy agents that capture requests, collect missing inputs, protect scope, track deadlines, prepare billing evidence, and follow up on receivables. Humans stay in control of client communication, pricing, legal judgment, and high-risk decisions.
+            We map one department, build its Company Brain from your services, clients, processes, templates, pricing, and delivery rules, then deploy agents that capture requests, collect missing inputs, protect scope, track deadlines, check quality, prepare billing evidence, and follow up on receivables. Your people stay in control of client communication, pricing, legal judgment, and high-risk decisions.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
@@ -262,7 +247,7 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed in two weeks)</span>
+          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed as part of a Sprint)</span>
           <h2 id="harness-layers-h" className="mt-3">Eight layers between a raw document and an approved action.</h2>
           <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each layer removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -282,10 +267,10 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="closing-h">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one high-value workflow. Scale to a company-wide knowledge workforce.</h2>
+          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one delivery department. Expand when the numbers prove it.</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Find where your firm is losing billable hours →</Link>
+            <Link href="/diagnostics/agent-led-delivery" className="glass-button glass-button--primary">Score my delivery operations →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>

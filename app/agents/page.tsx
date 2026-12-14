@@ -198,7 +198,7 @@ export default function AgentsPage() {
             </li>
             <li>
               <strong className="text-foreground">60s Diagnostics</strong>: free. Billable-Hour Leak, Client Input,
-              Scope &amp; Margin, Delivery Risk, and AI-Ready Site.
+              Scope &amp; Margin, Delivery Risk, and AI-Native Website.
             </li>
             <li>
               <strong className="text-foreground">Recovery plan call</strong>: https://cal.com/rajivbhusalapp/ai-recovery-plan-call.

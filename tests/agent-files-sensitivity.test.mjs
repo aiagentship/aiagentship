@@ -61,10 +61,9 @@ test('agent-facing surfaces contain no sensitive or vendor terms', () => {
   }
 })
 
-test('llms.txt lists the Agent Workforce Kit exactly once', () => {
+test('llms.txt does not list the retired Agent Workforce Kit', () => {
   const text = llmsSummary()
-  const count = (text.match(/Agent Workforce Kit/g) || []).length
-  assert.ok(count <= 1, `expected at most one "Agent Workforce Kit" mention, got ${count}`)
+  assert.ok(!/Agent Workforce Kit/.test(text), 'retired Agent Workforce Kit leaked into agent files')
 })
 
 test('agent-facing surfaces use current AI-Native Org positioning', () => {
