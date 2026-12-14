@@ -393,6 +393,7 @@ export const THREE_AUDIENCES = [
 export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
 export const CTAS = {
   primary: { label: 'Get My Revenue Recovery Plan (60s) →', url: '/diagnostics/billable-hour-leak' },
+  delivery: { label: 'Get My Delivery Scan (60s) →', url: '/diagnostics/agent-led-delivery' },
   secondary: { label: 'Explore the File System', url: '/workflows' },
   auditRun: { label: 'Get My Revenue Recovery Plan →', url: '/diagnostics/billable-hour-leak' },
   agentReadyAudit: { label: 'Revenue Leak Diagnostic', url: '/diagnostics/billable-hour-leak' },

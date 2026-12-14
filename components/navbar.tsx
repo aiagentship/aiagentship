@@ -62,8 +62,8 @@ export function Navbar() {
             })}
           </nav>
           <div className="flex items-center gap-2">
-            <Link href={CTAS.primary.url} data-cta="primary" className="glass-button glass-button--primary nav-cta" onClick={() => track('cta_click', { location: 'navbar', label: CTAS.primary.label })}>
-              <span className="nav-cta__label">{CTAS.primary.label}</span>
+            <Link href={CTAS.delivery.url} data-cta="primary" className="glass-button glass-button--primary nav-cta" onClick={() => track('cta_click', { location: 'navbar', label: CTAS.delivery.label })}>
+              <span className="nav-cta__label">{CTAS.delivery.label}</span>
               <ArrowUpRight size={15} aria-hidden="true" className="nav-cta__arrow hidden sm:inline" />
             </Link>
             <button ref={toggleRef} type="button" className="glass-button lg:hidden !p-2 !min-h-11 w-11" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="mobile-navigation">
@@ -84,8 +84,8 @@ export function Navbar() {
                 </div>
               )
             })}
-            <Link href={CTAS.primary.url} className="glass-button glass-button--primary mt-2" onClick={() => { goTop(); track('cta_click', { location: 'navbar_mobile', label: CTAS.primary.label }); setMobileOpen(false) }}>
-              {CTAS.primary.label}
+            <Link href={CTAS.delivery.url} className="glass-button glass-button--primary mt-2" onClick={() => { goTop(); track('cta_click', { location: 'navbar_mobile', label: CTAS.delivery.label }); setMobileOpen(false) }}>
+              {CTAS.delivery.label}
             </Link>
           </nav>
         )}
