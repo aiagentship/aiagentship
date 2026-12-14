@@ -546,11 +546,11 @@ ${BRAND.subheadline}
 
 ${BRAND.proofLine}
 
-## The problem
+## The delivery bottleneck
 
-Your website was built for humans and Google. The next buyer may be an agent. If your positioning, docs, pricing, integrations, and FAQs are unclear, AI systems may summarize your company incorrectly, or overlook it entirely.
+Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Handoffs wait on missing inputs. Utilization is guessed, rework is discovered late, and invoices go out incomplete.
 
-## The solution: build a company brain
+## The solution: an AI-native delivery department
 
 ${SOLUTION.body}
 

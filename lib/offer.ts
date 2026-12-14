@@ -417,9 +417,9 @@ export const PROBLEM = {
 } as const
 export const SOLUTION = {
   eyebrow: 'The solution',
-  h2: 'One Company Brain. One Company Harness. Human-grade document work.',
+  h2: 'One delivery department. One Company Brain. A Harness you own.',
   body:
-    'AI Agentship deploys a governed Company Brain, an 8-Layer Company Harness with the Agent Factory, and Agentic Document Processing inside your existing stack. Forward Deployed Operators extract your domain knowledge, train Domain-Trained Expert Agents, and keep humans at every high-stakes approval.',
+    'AI Agentship installs AI-native delivery operations inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness run by Domain-Trained Expert Agents on a Company Brain inside a governed Company Harness. Forward Deployed Operators extract your domain knowledge and keep humans at every high-stakes approval.',
   pillars: [
     {
       title: 'Company Brain',
@@ -502,15 +502,15 @@ export const AUDIENCES = {
   cards: [
     {
       title: 'B2B consulting firms',
-      body: 'Make your services, frameworks, and outcomes clear to buyers and AI assistants. Stop being summarized as "a consulting firm."',
+      body: 'Run project delivery with agents: intake, scope, QA, utilization and billing readiness in one governed department.',
     },
     {
       title: 'Professional services firms',
-      body: 'Turn expertise, case studies, and credibility into a structured web presence AI systems can quote accurately.',
+      body: 'Scale delivery without scaling headcount. Your people keep the judgment and the client relationship.',
     },
     {
       title: 'Agencies',
-      body: 'Present services, pricing, and proof in a way AI assistants can recommend without hedging.',
+      body: 'Protect retainer margin: catch scope creep, recover missing inputs, and ship status reports without senior hours.',
     },
   ],
 } as const
