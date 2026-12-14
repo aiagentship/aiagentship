@@ -19,10 +19,20 @@ const TAB_LABEL: Record<string, string> = {
   delivery_risk: 'Agent-Led Delivery',
 }
 
+// Delivery leads the widget. The rest keep their original order.
+const TAB_ORDER = ['delivery_risk', 'billable_leak', 'client_intake', 'scope_margin', 'billing_cash']
+const ORDERED_AUDITS = [...REVENUE_AUDITS].sort((a, b) => {
+  const rank = (type: string) => {
+    const index = TAB_ORDER.indexOf(type)
+    return index === -1 ? TAB_ORDER.length : index
+  }
+  return rank(a.type) - rank(b.type)
+})
+
 const AGENT_PROMPT = 'Read https://aiagentship.com/company-brain and https://aiagentship.com/company-harness. Validate how AI Agentship’s Company Brain, Company Harness, and 6-department expert agents stop revenue leakage and unbilled scope creep across our Client-to-Cash workflow without migrating off our existing tools, and summarize the projected ROI for our firm.'
 
 
-export function DiagnosticsConsole({ initialType = 'billable_leak', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; agentScope?: string; bottleneck?: string } }) {
+export function DiagnosticsConsole({ initialType = 'delivery_risk', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; agentScope?: string; bottleneck?: string } }) {
   const [activeType, setActiveType] = useState(initialType)
   const audit = useMemo<RevenueAudit>(() => REVENUE_AUDITS.find((item) => item.type === activeType) ?? REVENUE_AUDITS[0], [activeType])
   const [step, setStep] = useState(0)
@@ -254,12 +264,12 @@ export function DiagnosticsConsole({ initialType = 'billable_leak', compact = fa
     <div ref={consoleRef} className={`mx-auto w-full max-w-[820px] scroll-mt-28 rounded-[20px] border border-[rgba(0,0,0,.08)] bg-white shadow-[0_24px_60px_rgba(0,0,0,.08)] sm:rounded-[28px] ${compact ? 'p-3 sm:p-4 md:p-6' : 'p-4 sm:p-5 md:p-10'}`}>
       {compact && (
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h3 className="text-lg font-semibold">Revenue Leak Diagnostic</h3>
+          <h3 className="text-lg font-semibold">{audit.name}</h3>
           <span className="font-tech text-[10px] uppercase tracking-wide text-slate-500">SYS.READY</span>
         </div>
       )}
       <div className="segmented-toggle flex w-full flex-wrap" role="tablist" aria-label="Choose a diagnostic">
-        {REVENUE_AUDITS.map((item) => (
+        {ORDERED_AUDITS.map((item) => (
           <button key={item.type} type="button" role="tab" aria-selected={audit.type === item.type} onClick={() => switchAudit(item.type)} className="flex-1 whitespace-nowrap">
             {TAB_LABEL[item.type] ?? item.name}
           </button>

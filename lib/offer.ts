@@ -859,7 +859,8 @@ export const NAV_LINKS = [
     label: 'Diagnostics',
     url: '/diagnostics',
     children: [
-      { label: 'Revenue Leak Diagnostic', tag: 'START HERE · 60s', url: '/diagnostics/billable-hour-leak' },
+      { label: 'Agent-Led Delivery Diagnostic', tag: 'START HERE · 60s', url: '/diagnostics/agent-led-delivery' },
+      { label: 'Revenue Leak Diagnostic', tag: '60s', url: '/diagnostics/billable-hour-leak' },
       { label: 'Client Input Diagnostic', tag: '60s', url: '/diagnostics/client-intake' },
       { label: 'Scope & Change-Order Diagnostic', tag: '60s', url: '/diagnostics/scope-margin' },
       { label: 'Billing & Cash Diagnostic', tag: '60s', url: '/diagnostics/billing-cash' },
