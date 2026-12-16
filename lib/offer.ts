@@ -194,7 +194,7 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Run your AI-Native Delivery Department at software speed, with an AI agent factory.',
+  headline: 'Run your AI-Native Delivery Department at software speed - for professional services firms.',
   headlineVariations: [
     'Run your delivery department at software speed, without adding headcount.',
     'Scale project delivery without scaling headcount.',

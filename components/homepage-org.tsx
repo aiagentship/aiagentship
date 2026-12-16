@@ -75,7 +75,7 @@ export function HomepageOrg() {
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
-              Run your <span className="font-tech text-[#0D4A36]">AI-Native Delivery Department</span> at software speed, with an AI agent factory.
+              Run your <span className="font-tech text-[#0D4A36]">AI-Native Delivery Department</span> at software speed - for professional services firms.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
