@@ -194,14 +194,14 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Run your delivery department at software speed, without adding headcount.',
+  headline: 'Run your AI-Native Delivery Department at software speed, with an AI agent factory.',
   headlineVariations: [
     'Run your delivery department at software speed, without adding headcount.',
     'Scale project delivery without scaling headcount.',
     'AI-NATIVE DELIVERY OPERATIONS',
   ],
   subheadline:
-    'We install the AI-Native Delivery Department inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.',
+    'We install your AI-Native Delivery Department and its Agent Factory: intake, scope, project delivery, QA, utilization, and billing readiness, run by governed agents on a Company Brain you own. Your people keep the judgment and the client. Agents do the volume.',
   corePromise: 'Deliver at software speed. Keep the judgment. Own the stack.',
   heroEyebrow: 'AI-NATIVE DELIVERY OPERATIONS',
   fddNote:

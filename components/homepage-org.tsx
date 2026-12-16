@@ -75,11 +75,11 @@ export function HomepageOrg() {
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
-              Run your delivery department at <span className="font-tech text-[#0D4A36]">software speed</span>, without adding headcount.
+              Run your <span className="font-tech text-[#0D4A36]">AI-Native Delivery Department</span> at software speed, with an AI agent factory.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We install the AI-Native Delivery Department inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.
+              We install your AI-Native Delivery Department and its Agent Factory: intake, scope, project delivery, QA, utilization, and billing readiness, run by governed agents on a Company Brain you own. Your people keep the judgment and the client. Agents do the volume.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
