@@ -70,69 +70,6 @@ export const HIGH_VELOCITY_VERTICALS = [
 export const COMPANY_HARNESS_PRICING = {
   h2: 'Two ways to put agents to work. One platform you own.',
   body: 'Start with a free diagnostic. Then choose RECOVER to get back the billable revenue you already earned, or DELIVER to run a department at software speed. Both run on the same Company Brain and governed Harness, and you own the stack.',
-  tiers: [
-    {
-      name: '01 // Recovery Map',
-      badge: 'FASTEST ROI · START HERE · 2 WEEKS',
-      price: '$10,000',
-      meta: 'Credited 100% toward your Sprint',
-      body: 'We read your time, billing, WIP, AR, and documents, then rank every leak in dollars. You get a baseline, a client-level leak list, and a 90-day recovery plan you can run with or without us.',
-      bestFor: 'Firms that feel the leak but cannot see it, or need a board-ready number before committing.',
-      monthly: 'No retainer. Credited 100% toward a Sprint started within 30 days. You keep the plan either way.',
-      popular: false,
-      includes: [
-        'Twelve-month baseline on realization, WIP, write-offs, DSO, and lockup',
-        'Ranked leak list by client, matter, and partner',
-        'Estimated annual dollars at risk and recoverable',
-        'Recommended first workflow with an expected range',
-        '90-day recovery plan and KPI targets',
-        'Read-only data access, NDA, and deletion on request',
-      ],
-      cta: 'Start with the Free Leak Scan →',
-      href: '/diagnostics/billable-hour-leak',
-    },
-    {
-      name: '02 // Recovery Sprint',
-      badge: 'CORE OFFER · LIVE IN 2–4 WEEKS',
-      price: 'From $25,000',
-      meta: 'One leak, one workflow, measured',
-      body: 'We deploy one recovery workflow (scope-guard, client-input recovery, or billing readiness) on your existing stack, with a dashboard and a weekly recovery review. Live in 2 to 4 weeks.',
-      bestFor: 'Firms with a visible leak and a partner who can sponsor a 30-day project.',
-      monthly: 'Optional success share on recovered cash. 50% deposit to start. If the Map does not show at least 3× the Sprint fee in recoverable dollars, we tell you not to buy.',
-      popular: true,
-      includes: [
-        'One recovery workflow from the RECOVER line',
-        'Company Brain setup on your existing Drive, Notion, or Slack',
-        'Connectors to your time, billing, and document systems',
-        'Slack or Telegram approval cards with citations',
-        'Baseline, dashboard, and weekly recovery review',
-        'Thirty-day hypercare and SKILL.md retraining',
-        'Full repo and infrastructure ownership',
-      ],
-      cta: 'Book the Recovery Plan call →',
-      href: 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call',
-    },
-    {
-      name: '03 // Recovery Desk',
-      badge: 'ONGOING · 12-MONTH TERM',
-      price: 'From $7,500/mo',
-      meta: 'Plus a capped success share',
-      body: 'We run two to four recovery agents across intake, scope, billing, and collections, review the recovered dollars monthly, and keep retraining from your approvals.',
-      bestFor: 'Firms that want the leak managed for them, not another tool to run.',
-      monthly: 'Success share of 8–12% of recovered cash, capped. Harness Runtime included.',
-      popular: false,
-      includes: [
-        'Two to four recovery workflows operated for you',
-        'Monthly recovery review with your CFO or COO',
-        'Continuous SKILL.md and eval retraining',
-        'Connector and runtime monitoring',
-        'Quarterly baseline re-measurement',
-        'HITL approval gates on every high-stakes action',
-      ],
-      cta: 'Book the Recovery Plan call →',
-      href: 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call',
-    },
-  ],
   runtime: {
     name: 'Managed Harness Runtime & Telemetry',
     price: '$500/month',
@@ -165,81 +102,13 @@ export const COMPANY_HARNESS_PRICING = {
     anchor: 'The $500/month runtime is less than 2 to 3 billable hours a month. The recovery workflows target 10 to 30+ leaked hours across intake, scope creep, and invoicing.',
   },
   faqs: [
-    { q: 'What is free?', a: 'The 60-second diagnostics are free: Billable-Hour Leak, Client Input & Intake, Scope & Margin, and Billing & Cash. They return a leak score, an estimated dollars-at-risk range, and a first workflow recommendation. The Recovery Map and every engagement after it are paid.' },
+    { q: 'What is free?', a: 'The 60-second diagnostics are free: Revenue Leak, Client Input & Intake, Scope & Margin, Billing & Cash, and Agent-Led Delivery. They return a leak score, an estimated dollars-at-risk range, and a first workflow recommendation. The Delivery Desk and every engagement after it are paid.' },
     { q: 'How does the success share work?', a: 'We agree on a baseline from your own twelve months of time, billing, and collections data before the Sprint starts. Recovered dollars are incremental revenue that is both billed and collected, measured against that baseline, excluding rate increases, new clients, and pre-existing WIP that would have been collected anyway. The share is capped, reconciled monthly with your finance lead, and auditable by both sides.' },
-    { q: 'Why is there a Recovery Map fee?', a: 'The Map is real work: data access, reconciliation, client-level analysis, and a ranked dollar list. It takes two weeks, and the fee is credited 100% toward a Sprint started within 30 days. Firms that are not ready get a useful plan and stop there with no retainer.' },
+    { q: 'Why is there a Delivery Desk fee?', a: 'The Desk is real work: file cleanup, Company Brain setup, data access, reconciliation and a ranked dollar list. It takes two weeks, and the fee is credited 100% toward the Delivery OS when you start within 30 days. Firms that are not ready get a useful plan and stop there with no retainer.' },
     { q: 'What counts as an orchestrated token?', a: 'The meter tracks total tokens routed through the Company Harness governance layer, including cached context reads, inputs, and outputs. Slack alerts fire at 80% of the monthly budget, and a hard cap is optional, so there are no surprise bills.' },
     { q: 'Do we own the system if we cancel the monthly retainer?', a: 'Yes. 100% of the Company Brain, SKILL.md playbooks, and integration code live in your infrastructure with zero vendor lock-in. The managed runtime is optional, and Desk clients can buy out the stack at any time.' },
     { q: 'Do you price by human headcount or seats?', a: 'No. Agents are the users. We scope by agent architecture, departments operated, and orchestrated token throughput, so a solo principal running 500 agents and a 500 person firm running one high stakes billing agent are priced on what the agents actually do.' },
     { q: 'Which firms leak the most, and what does it look like?', a: `The four highest-velocity verticals: ${HIGH_VELOCITY_VERTICALS.map((vertical) => `${vertical.name} (${vertical.example})`).join('; ')}.` },
-  ],
-} as const
-
-export const DELIVERY_PRICING = {
-  h2: 'DELIVER · From people-led to agent-led delivery.',
-  body: 'Run one department at software speed. We map the work, deploy two to three domain-trained agents, and charge per department per month, not per seat.',
-  tiers: [
-    {
-      name: '01 // Capacity Map',
-      badge: 'START HERE · 1–2 WEEKS',
-      price: '$7,500',
-      meta: 'Credited toward your Pilot',
-      body: 'We map one department: roles, handoffs, documents, tools, cost per task, and the tasks an agent can own. You get a business case, not a brochure.',
-      bestFor: 'COOs and department heads who know the team is buried but cannot prove where.',
-      monthly: 'No retainer. Credited if you start a Pilot within 30 days.',
-      popular: false,
-      includes: [
-        'Role and task inventory for one department',
-        'Cost per completed task and cycle time',
-        'Agent candidates ranked by payback',
-        'Risk, approval, and data-access map',
-        'Pilot success metrics and baseline',
-        'One-page business case for the partner group',
-      ],
-      cta: 'Start with a Free Diagnostic →',
-      href: '/diagnostics',
-    },
-    {
-      name: '02 // Delivery Pilot',
-      badge: 'CORE OFFER · 6–8 WEEKS',
-      price: 'From $30,000',
-      meta: '2–3 agents in one department',
-      body: 'We deploy two to three agents for one department, such as project delivery, accounting, HR ops, or document processing, on your Company Brain with eval sets and human approval gates.',
-      bestFor: 'Firms ready to prove agent-led delivery in one department before a firm-wide rollout.',
-      monthly: 'Managed runtime included. Delivery Desk optional after the pilot.',
-      popular: true,
-      includes: [
-        'Two to three domain-trained agents',
-        'Department Company Brain and SKILL.md playbooks',
-        'Golden evaluation set and HITL feedback loop',
-        'Connectors to your existing tools',
-        'Slack or Telegram approval cards',
-        'Baseline, dashboard, and weekly review',
-        'Full repo and infrastructure ownership',
-      ],
-      cta: 'Book a Delivery Plan call →',
-      href: 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call',
-    },
-    {
-      name: '03 // Delivery Desk',
-      badge: 'ONGOING · PER DEPARTMENT',
-      price: 'From $10,000/mo',
-      meta: 'Per department, not per seat',
-      body: 'We operate an agent-run department with a monthly capacity commitment, an SLA, continuous retraining, and human approval on high-stakes work.',
-      bestFor: 'Firms that want the department managed as a service, not another software license.',
-      monthly: 'Twelve-month term. Includes runtime and a monthly task volume.',
-      popular: false,
-      includes: [
-        'Agent-operated department with an SLA',
-        'Monthly capacity commitment',
-        'Continuous SKILL.md and eval retraining',
-        'Human approval gates on high-stakes actions',
-        'Monthly outcome report and cost per task',
-        'Option to buy the stack at any time',
-      ],
-      cta: 'Book a Delivery Plan call →',
-      href: 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call',
-    },
   ],
 } as const
 
@@ -319,7 +188,7 @@ export const ADP_PRICING = {
 
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-12-13'
+export const SITE_UPDATED = '2026-12-15'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
@@ -332,7 +201,7 @@ export const BRAND = {
     'AI-NATIVE DELIVERY OPERATIONS',
   ],
   subheadline:
-    'We install AI-native delivery operations inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.',
+    'We install the AI-Native Delivery Department inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.',
   corePromise: 'Deliver at software speed. Keep the judgment. Own the stack.',
   heroEyebrow: 'AI-NATIVE DELIVERY OPERATIONS',
   fddNote:
@@ -812,7 +681,7 @@ export const PRICING = {
 export const FAQS = [
   {
     q: 'How do we know which offer fits our firm?',
-    a: 'Start with the free Revenue Leak Diagnostic. Then choose RECOVER (Recovery Map $10,000, credited toward a Sprint from $25,000, or a Desk from $7,500/mo plus a capped success share) or DELIVER (Capacity Map $7,500, credited toward a Pilot from $30,000, or a Desk from $10,000/mo per department). The managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
+    a: 'Start with the free Agent-Led Delivery Diagnostic. Then choose the Delivery Desk at $5,000 (credited toward the Delivery OS), the Delivery OS at $20,000, or the Delivery Agency from $15,000/mo per department. The managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
   },
   {
     q: 'What does the Company Brain deployment include?',
@@ -846,13 +715,14 @@ export const FINAL_CTA = {
 export const NAV_LINKS = [
   {
     label: 'What We Ship',
-    url: '/what-we-ship/company-brain',
+    url: '/delivery-os',
     children: [
+      { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Agent-led delivery: onboarding, delivery and handoff on one Company Brain.', url: '/delivery-os' },
       { label: 'Company Brain', tag: 'SHARED CLIENT & DELIVERY MEMORY', description: 'Shared client and delivery memory with hybrid RAG.', url: '/company-brain' },
       { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: 'Approval gates and governed runtime.', url: '/company-harness' },
       { label: 'Agent Factory', tag: 'EXPERT AGENTS & CALIBRATION', description: 'Domain-trained expert agents and calibration.', url: '/agent-factory' },
       { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Client docs and billing evidence parsing.', url: '/adp' },
-      { label: 'AI-Native Websites', tag: 'THE AGENT INTERFACE', description: 'Agent-ready websites with discovery files, WebMCP actions and AI-native intake.', url: '/what-we-ship/ai-native-websites' },
+      { label: 'AI-Native Websites', tag: 'FRONT-DOOR SERVICE', description: 'Agent-ready websites with discovery files, WebMCP actions and AI-native intake. Sold after the delivery conversation.', url: '/what-we-ship/ai-native-websites' },
       { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Role by role operating model.', url: '/ai-departments' },
     ],
   },
@@ -1176,7 +1046,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the AI-Native Website Audit are both free. AI-Native Website builds are $2,500 (Launch) or $5,000 (Full). Recovery and delivery engagements start with a credited Map ($7,500-$10,000), then Sprints and Pilots from $25,000-$30,000, on a $500/mo managed runtime with 100M tokens included. Book a call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
+      'The AI-Native Org Audit and the AI-Native Website Audit are both free. AI-Native Website builds are $2,500 (Launch) or $5,000 (Full). Delivery engagements start with the Delivery Desk at $5,000 (credited toward the Delivery OS), then the Delivery OS at $20,000 or the Delivery Agency from $15,000/mo per department, on a $500/mo managed runtime with 100M tokens included. Book a call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },

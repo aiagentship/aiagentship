@@ -13,37 +13,29 @@ import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 
 const analysts = [
   {
-    title: 'Operations & Project Management Expert',
-    pain: 'Clients ask for one small change, and nobody knows whether it was billed.',
+    title: 'Onboarding',
+    pain: 'Work stalls before it starts because client documents, approvals and credentials are missing.',
+    accent: '#F0B7A6',
+    body: 'Intake, document triage, client request recovery, kickoff brief and billing-line tagging. It turns every new client request into one tracked record with an owner, a deadline and a billing line.',
+    tag: 'module / onboarding.md',
+    badge: 'MODULE 01 · START HERE',
+    uses: 'Company Brain + Harness + ADP',
+  },
+  {
+    title: 'Delivery',
+    pain: 'The partner is the router: scope, status, QA and deadlines all land on one desk.',
     accent: '#8FB8DC',
-    body: 'Reads signed SOWs, kickoff transcripts, and project threads to track milestones, catch scope creep, and draft client status briefs. Measure completion rate, unbilled scope caught, handoff latency, rework, escalation rate, and cost per completed task.',
-    tag: 'skills / pm-operations-expert.md',
-    badge: 'FLAGSHIP LAUNCH WORKFLOW · SERVICE FIRMS',
+    body: 'Scope-Guard, project coordination, status reporting, QA routing, deadline risk and capacity. It keeps the work inside the SOW and the client informed without a partner in the middle.',
+    tag: 'module / delivery.md',
     uses: 'Company Brain + Agent Factory',
   },
   {
-    title: 'HR & Talent Operations Expert',
-    pain: 'Hiring and onboarding files live in five places, and nobody owns the checklist.',
-    accent: '#B7A6E8',
-    body: 'Screens candidates against structured criteria, validates pre-joining documents, runs onboarding checklists, and drafts cited performance summaries. Measure time to hire, onboarding completion, review quality, and escalation accuracy.',
-    tag: 'skills / hr-talent-operations-expert.md',
-    uses: 'Company Brain + Agent Factory',
-  },
-  {
-    title: 'Accounting & Capital Allocation Expert',
+    title: 'Handoff',
     pain: 'Hours are delivered, but the invoice cannot prove them.',
     accent: '#C9A6E8',
-    body: 'Reconciles invoices and expenses with deterministic math checks, links delivery hours to talent cost, and models runway and ROI. Score tie-out accuracy, margin detection, citation quality, and sign-off latency.',
-    tag: 'skills / accounting-capital-expert.md',
-    uses: 'Company Brain + Agent Factory + ADP',
-  },
-  {
-    title: 'Executive & Corporate Intelligence Expert',
-    pain: 'The board pack takes days and still disagrees with finance.',
-    accent: '#8FD9C0',
-    body: 'Synthesizes cross-department KPIs, board metrics, and market intelligence into two-page decision drafts in Slack. Evaluate clarity, correctness, completeness, calibration, citation quality, reviewer time saved, and cost per completed task.',
-    tag: 'company-brain / exec-expert.md',
-    uses: 'Company Brain + Agent Factory',
+    body: 'Time reconciliation, billing evidence, invoice QA, collections follow-up and closeout. It turns delivery records into cash without the write-off.',
+    tag: 'module / handoff.md',
+    uses: 'Company Brain + ADP',
   },
 ]
 
@@ -69,8 +61,6 @@ const layerPains = [
   'external actions happen without a human record',
 ]
 
-const layerColors = ['#8FB8DC', '#9AD9A8', '#8FD9C0', '#C9A6E8', '#B7A6E8', '#F0B7A6', '#8FB8DC', '#0D4A36']
-
 export function HomepageOrg() {
   return (
     <main id="main-content" tabIndex={-1}>
@@ -89,7 +79,7 @@ export function HomepageOrg() {
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We install AI-native delivery operations inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.
+              We install the AI-Native Delivery Department inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness. Your people keep the judgment and the client. Agents do the volume.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -121,6 +111,10 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <AgentWorkforceShowcase />
+
+      <DeliveryModelShift />
 
       <ArchitectureSpotlight />
 
@@ -169,9 +163,9 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">THE AI-NATIVE DELIVERY DEPARTMENT</span>
-          <h2 id="solution-h" className="mt-3">The Solution: one delivery department, run at software speed.</h2>
-          <h3 className="mt-3 text-lg font-semibold">Agents that run intake, scope, delivery, QA, and billing readiness.</h3>
+          <span className="section-eyebrow font-tech">THE SOLUTION</span>
+          <h2 id="solution-h" className="mt-3">The AI-Native Delivery Department.</h2>
+          <h3 className="mt-3 text-lg font-semibold">One department, run at software speed: intake, scope, delivery, QA and billing readiness.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
             We map one department, build its Company Brain from your services, clients, processes, templates, pricing, and delivery rules, then deploy agents that capture requests, collect missing inputs, protect scope, track deadlines, check quality, prepare billing evidence, and follow up on receivables. Your people stay in control of client communication, pricing, legal judgment, and high-risk decisions.
           </p>
@@ -198,19 +192,15 @@ export function HomepageOrg() {
         </div>
       </section>
 
-      <DeliveryModelShift />
-
-      <AgentWorkforceShowcase />
-
       <section className="py-20 px-6" aria-labelledby="departments-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">One Company Harness. Every Department Equipped</span>
-          <h2 id="departments-h" className="mt-3">Four departments. Four experts. One shared brain.</h2>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">AI Departments, not AI Employees. Start with the department leaking the most time or margin, then expand without rebuilding the brain, permissions, or approval model.</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <span className="section-eyebrow">Three modules. One delivery department.</span>
+          <h2 id="departments-h" className="mt-3">Onboarding, Delivery and Handoff. One shared brain.</h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Start with the module leaking the most time or margin, then expand without rebuilding the brain, permissions, or approval model.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {analysts.map((a) => (
-              <article key={a.title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-900" style={{ borderTopColor: a.accent, borderTopWidth: 3, backgroundColor: `${a.accent}0D` }}>
-                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full" style={{ background: a.accent }} /><span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-600">{a.tag}</span></span>
+              <article key={a.title} className="group rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-[0_18px_40px_rgba(0,0,0,.06)]">
+                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-slate-300 transition-colors group-hover:bg-[#0D4A36]" /><span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 font-mono text-[11px] text-slate-600">{a.tag}</span></span>
                 {'badge' in a && a.badge ? <span className="mt-3 block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-center text-[10px] font-semibold text-white">{a.badge}</span> : null}
                 <span className="mt-3 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Uses: {a.uses}</span>
                 <span className="mt-2 inline-block rounded-full border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-500">Eval: HITL Feedback Loop &amp; Edge-Case Accuracy</span>
@@ -221,24 +211,46 @@ export function HomepageOrg() {
               </article>
             ))}
           </div>
-          <Link href="/agent-factory" className="mt-6 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Browse the full Agent Factory catalog →</Link>
+          <Link href="/delivery-os" className="mt-6 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore the Client Delivery OS →</Link>
         </div>
       </section>
 
       <section className="py-20 px-6" aria-labelledby="pm-before-after-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">FLAGSHIP LAUNCH WORKFLOW · SERVICE FIRMS</span>
-          <h2 id="pm-before-after-h" className="mt-3">Before vs. After: Project Management Expert Agent</h2>
+          <span className="section-eyebrow">INSIDE THE DELIVERY MODULE</span>
+          <h2 id="pm-before-after-h" className="mt-3">Before vs. After: the project manager becomes a delivery agent.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Before · Manual Service Delivery</span>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Senior PMs spend 10+ hrs/week chasing Slack threads, missing subtle scope creep in client calls, and manually writing Friday status updates.</p>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Before · Partner as router</span>
+              <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-muted-foreground">
+                <li>• Senior PMs spend 10+ hours a week chasing Slack threads.</li>
+                <li>• Scope creep is noticed in a client call, if at all.</li>
+                <li>• Friday status updates are written from memory.</li>
+                <li>• The partner approves everything because nobody else has context.</li>
+              </ul>
             </article>
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">After · Domain-Trained PM Expert Agent</span>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Connected to your Company Brain (signed SOW + pricing guardrails + call transcripts). Automatically detects a client’s unbilled feature request in Slack, cites Clause 4.2 of the SOW, drafts a polite change-order memo, and sends an Approve · Edit · Reject card to Slack or Telegram.</p>
+              <span className="inline-block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">After · Delivery Agent</span>
+              <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-muted-foreground">
+                <li>• Reads the SOW, the kickoff and the project threads.</li>
+                <li>• Catches an unbilled feature request in Slack and cites Clause 4.2.</li>
+                <li>• Drafts the change order and the client status brief.</li>
+                <li>• Routes an Approve · Edit · Reject card to the right human.</li>
+              </ul>
               <div aria-hidden="true" className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] leading-relaxed text-slate-500">Slack / Telegram card<br />Scope-creep alert · SOW Clause 4.2<br />Change-order memo attached<br />[ Approve ] [ Edit ] [ Reject ]</div>
             </article>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {[
+              ['Partner hours', 'Routing time moves back to judgment.'],
+              ['Cycle time', 'Days from kickoff to deliverable.'],
+              ['Unbilled scope', 'Caught before the invoice, not after.'],
+            ].map(([title, body]) => (
+              <article key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{title}</p>
+                <p className="mt-1 text-[13.5px] font-semibold text-slate-800">{body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -247,13 +259,17 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness (Installed as part of a Sprint)</span>
+          <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness</span>
           <h2 id="harness-layers-h" className="mt-3">Eight layers between a raw document and an approved action.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each layer removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every Delivery OS module runs on these eight layers. Each one removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {harnessLayers.map(([title, body, outcome], index) => (
-              <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm" style={{ borderTopColor: layerColors[index % layerColors.length], borderTopWidth: 3, backgroundColor: `${layerColors[index % layerColors.length]}0D` }}>
-                <h3 className="text-base font-semibold">{title}</h3>
+              <article key={title} className="group rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-[0_18px_40px_rgba(0,0,0,.06)]">
+                <div className="flex items-center justify-between">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">Layer 0{index + 1}</p>
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-300 transition-colors group-hover:bg-[#0D4A36]" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold">{title}</h3>
                 <p className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[12px] font-semibold leading-relaxed text-slate-600">Without it: {layerPains[index]}.</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p>
                 <p className="mt-3 text-[13px] font-semibold leading-relaxed text-slate-700"><span className="mb-1 block text-[10px] uppercase tracking-wide text-slate-500">Outcome</span>{outcome}</p>
@@ -271,7 +287,8 @@ export function HomepageOrg() {
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/diagnostics/agent-led-delivery" className="glass-button glass-button--primary">Score my delivery operations →</Link>
-            <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
+            <Link href="/delivery-os" className="glass-button">Explore the Delivery OS →</Link>
+            <Link href="/workflows" className="glass-button">Production Workflows</Link>
           </div>
         </div>
       </section>
