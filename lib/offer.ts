@@ -648,7 +648,7 @@ export const NAV_LINKS = [
       { label: 'Diagnostics Hub', tag: 'ALL', url: '/diagnostics' },
     ],
   },
-  { label: 'Workflows', url: '/workflows' },
+  { label: 'Throughput Workflows', url: '/workflows' },
   { label: 'Who We Serve', url: '/who-we-serve' },
   { label: 'Pricing', url: '/pricing' },
 ] as const
