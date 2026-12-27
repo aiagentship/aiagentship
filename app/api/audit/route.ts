@@ -6,9 +6,7 @@ import { AuditReport } from '@/lib/audit/types'
 import { auditPayload, isAuditType, isValidEmail, normalizeWebsiteUrl } from '@/lib/audit-payload'
 import { dispatchAudit } from '@/lib/audit-dispatch'
 import { bookingUrlFor, withBookingContact } from '@/lib/booking-links'
-import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
-import { buildDiagnosticEmail } from '@/lib/diagnostic-email'
-import { put } from '@vercel/blob'
+import { trackPlunkEvent } from '@/lib/plunk'
 
 const AUDIT_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
@@ -17,7 +15,7 @@ const AUDIT_LABEL: Record<string, string> = {
   delivery_risk: 'Delivery & Deadline Risk',
   billing_cash: 'Billing & Cash-Velocity',
   agent_workforce: 'Agent Workforce',
-  ai_native_readiness: 'AI-Native Ops Diagnostics',
+  ai_native_readiness: 'Throughput & Bottleneck Diagnostic',
 }
 
 export const runtime = 'nodejs'
@@ -190,38 +188,14 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       answers,
     }
     const resolvedBooking = withBookingContact(bookingUrlFor(payload.audit_type), firstName, email)
-    const auditLabel = AUDIT_LABEL[payload.audit_type] ?? 'AI-Native Ops Diagnostics'
+    const auditLabel = AUDIT_LABEL[payload.audit_type] ?? 'Throughput & Bottleneck Diagnostic'
     const readiness = (payload.readiness ?? null) as { overallScore?: number; internalScore?: number; externalScore?: number; weakerHalf?: 'internal' | 'external' | 'both'; severity?: string } | null
 
-    // Respond immediately, then deliver the webhook and the Plunk confirmation
-    // after the response so a slow n8n workflow never blocks the visitor.
+    // Respond immediately, then deliver the webhook to n8n which handles
+    // PDF generation and email sending.
     after(async () => {
       const dispatched = await dispatchAudit(payload)
       if (!dispatched.ok) console.warn('[audit] n8n dispatch failed:', dispatched.error)
-
-      // Generate the PDF server-side and upload to Vercel Blob so it can be
-      // attached to the confirmation email.
-      let pdfUrl: string | undefined
-      try {
-        const pdfRes = await fetch(`${request.nextUrl.origin}/api/diagnostics-pdf`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ url: payload.company_url, model: payload }),
-        })
-        if (pdfRes.ok) {
-          const pdfBytes = await pdfRes.arrayBuffer()
-          const blob = await put(
-            `diagnostics/${email.replace(/[^a-zA-Z0-9]/g, '_')}/${Date.now()}.pdf`,
-            pdfBytes,
-            { access: 'public', contentType: 'application/pdf' },
-          )
-          pdfUrl = blob.url
-        } else {
-          console.warn('[audit] PDF generation failed:', pdfRes.status)
-        }
-      } catch (err) {
-        console.warn('[audit] PDF generation error:', err)
-      }
 
       try {
         await trackPlunkEvent({
@@ -229,28 +203,8 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
           event: 'ai_native_ops_diagnostic_submitted',
           data: { audit_type: payload.audit_type, overall_score: readiness?.overallScore ?? 100 - payload.leak_score, internal_score: readiness?.internalScore, external_score: readiness?.externalScore, weaker_half: readiness?.weakerHalf, severity: payload.severity_tier },
         })
-        await sendPlunkEmail({
-          to: email,
-          subject: `Your ${auditLabel} result: ${readiness?.overallScore ?? 100 - payload.leak_score}/100 readiness`,
-          body: buildDiagnosticEmail({
-            firstName,
-            companyName,
-            auditName: auditLabel,
-            readiness: readiness ? {
-              overallScore: readiness.overallScore,
-              internalScore: readiness.internalScore,
-              externalScore: readiness.externalScore,
-              weakerHalf: readiness.weakerHalf,
-              severity: readiness.severity ?? payload.severity_tier,
-            } : undefined,
-            score: 100 - payload.leak_score,
-            severity: payload.severity_tier,
-            bookingUrl: resolvedBooking,
-            pdfUrl,
-          }),
-        })
       } catch {
-        // A confirmation email failure must not affect the visitor.
+        // A tracking failure must not affect the visitor.
       }
     })
 

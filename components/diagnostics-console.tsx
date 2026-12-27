@@ -10,16 +10,32 @@ const FIRM_TYPES = [
   'Accounting, Tax & Bookkeeping Firms',
   'Law Firms & Legal Operations',
   'Marketing, Creative & Growth Agencies',
-  'IT Services & Managed Service Providers (MSPs)',
   'Regulatory Compliance & Advisory Firms',
-  'BPOs & Back Office Operations Firms',
   'Recruitment & Executive Search Firms',
   'M&A, PE & Due Diligence Advisory',
 ] as const
 
 const TEAM_SIZES = ['1–10 people', '11–50 people', '51–200 people', '200+ people'] as const
-const BILLING_MODELS = ['Fixed-Fee SOWs', 'Monthly Retainers', 'Hourly / Time & Materials', 'RFP / Tender-Driven'] as const
-const REALIZATION_RATES = ['90%+ (strong realization)', '80–90% (some leakage)', '70–80% (significant leakage)', 'Below 70% (heavy discounting/write-offs)'] as const
+
+const PRICING_AND_REALIZATION = [
+  'Fixed-Fee SOWs — 90%+ realization (tight)',
+  'Fixed-Fee SOWs — 80–90% (mild leakage)',
+  'Fixed-Fee SOWs — 70–80% (heavy write-downs)',
+  'Fixed-Fee SOWs — Under 70% / Not tracked',
+  'Monthly Retainers — 90%+ realization (tight)',
+  'Monthly Retainers — 80–90% (mild leakage)',
+  'Monthly Retainers — 70–80% (heavy write-downs)',
+  'Monthly Retainers — Under 70% / Not tracked',
+  'Time & Materials — 90%+ realization (tight)',
+  'Time & Materials — 80–90% (mild leakage)',
+  'Time & Materials — 70–80% (heavy write-downs)',
+  'Time & Materials — Under 70% / Not tracked',
+  'RFP / Tender-Driven — 90%+ realization (tight)',
+  'RFP / Tender-Driven — 80–90% (mild leakage)',
+  'RFP / Tender-Driven — 70–80% (heavy write-downs)',
+  'RFP / Tender-Driven — Under 70% / Not tracked',
+] as const
+
 const APPROVAL_CHANNELS = ['Slack', 'Microsoft Teams', 'Telegram', 'Email'] as const
 
 const STEP_LABELS = [
@@ -31,6 +47,33 @@ const STEP_LABELS = [
 
 const AGENT_PROMPT = 'Read https://aiagentship.com/what-we-ship/company-brain and https://aiagentship.com/what-we-ship/company-harness. Assess how AI-native our firm is on both sides: the internal systems that run our company and our external, client-facing operation. On the external side, ask how our clients interact with us today (agents, agent-produced work, an agent product they use, or a product their own agents can call), whether client agents can use us directly, and how our website, intake and documents support that. Use AI Agentship’s Company Brain, Company Harness, Agent Factory and Agentic Document Processing criteria, and summarize the throughput gap and the first AI-Native App we should build.'
 
+const APPROVE_EDIT_REJECT_PREVIEW = (channel: string, firmType: string) => {
+  const channelLabels: Record<string, string> = {
+    Slack: 'Slack',
+    'Microsoft Teams': 'Microsoft Teams',
+    Telegram: 'Telegram',
+    Email: 'Email',
+  }
+  return `AI Agentship — Approve · Edit · Reject Card (${channelLabels[channel] || channel})
+Firm: ${firmType}
+
+┌─────────────────────────────────────────────────────────┐
+│  Client Input Recovery Agent — Action Required          │
+│  ─────────────────────────────────────────────────────  │
+│  Client: Acme Manufacturing                             │
+│  Missing: Signed SOW, PO number, data room access       │
+│  Deadline: 2026-01-15 (3 days remaining)                │
+│                                                         │
+│  Evidence:                                              │
+│  • Email thread: client-request-#442                    │
+│  • Data room: /deals/acme-2026-q1 (3 docs uncited)      │
+│                                                         │
+│  [ Approve ]   [ Edit scope ]   [ Reject & reassign ]   │
+│                                                         │
+│  Your edit feeds back into SKILL.md → next run sharper  │
+└─────────────────────────────────────────────────────────┘`
+}
+
 const EMPTY_AUDIT: RevenueAudit = REVENUE_AUDITS[0]
 
 export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compact = false, prefill }: { initialType?: string; compact?: boolean; prefill?: { firmType?: string; agentScope?: string; bottleneck?: string } }) {
@@ -38,8 +81,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
   const [step, setStep] = useState(0)
   const [firmType, setFirmType] = useState(prefill?.firmType ?? '')
   const [teamSize, setTeamSize] = useState('')
-  const [billingModel, setBillingModel] = useState('')
-  const [realizationRate, setRealizationRate] = useState('')
+  const [pricingAndRealization, setPricingAndRealization] = useState('')
   const [throughputBottleneck, setThroughputBottleneck] = useState(prefill?.bottleneck ?? '')
   const [partnerRoutingLoad, setPartnerRoutingLoad] = useState('')
   const [workpaperQuality, setWorkpaperQuality] = useState('')
@@ -74,8 +116,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
   const answers = useMemo(() => ({
     firm_type: firmType,
     team_size: teamSize,
-    billing_model: billingModel,
-    realization_rate: realizationRate,
+    pricing_and_realization: pricingAndRealization,
     throughput_bottleneck: throughputBottleneck,
     partner_routing_load: partnerRoutingLoad,
     workpaper_quality: workpaperQuality,
@@ -84,20 +125,17 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     approval_channel: approvalChannel,
     ai_agent_readiness: aiAgentReadiness,
     external_client_interaction: externalClientInteraction,
-  }), [firmType, teamSize, billingModel, realizationRate, throughputBottleneck, partnerRoutingLoad, workpaperQuality, clientIntakeQuality, biggestBlocker, approvalChannel, aiAgentReadiness, externalClientInteraction])
+  }), [firmType, teamSize, pricingAndRealization, throughputBottleneck, partnerRoutingLoad, workpaperQuality, clientIntakeQuality, biggestBlocker, approvalChannel, aiAgentReadiness, externalClientInteraction])
 
   useEffect(() => {
     setPreview(readinessFor(audit, answers))
   }, [audit, answers])
 
-  const toggleTruth = (item: string) => setClientIntakeQuality((current: string) => current === item ? '' : item)
-
   const setFieldValue = (id: string, value: string) => {
     switch (id) {
       case 'firm_type': setFirmType(value); break
       case 'team_size': setTeamSize(value); break
-      case 'billing_model': setBillingModel(value); break
-      case 'realization_rate': setRealizationRate(value); break
+      case 'pricing_and_realization': setPricingAndRealization(value); break
       case 'throughput_bottleneck': setThroughputBottleneck(value); break
       case 'partner_routing_load': setPartnerRoutingLoad(value); break
       case 'workpaper_quality': setWorkpaperQuality(value); break
@@ -111,8 +149,18 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
 
   const fieldAnswered = (id: string) => {
     switch (id) {
-      case 'client_intake_quality': return clientIntakeQuality.length > 0
-      default: return Boolean(answers[id as keyof typeof answers])
+      case 'firm_type': return Boolean(firmType)
+      case 'team_size': return Boolean(teamSize)
+      case 'pricing_and_realization': return Boolean(pricingAndRealization)
+      case 'throughput_bottleneck': return Boolean(throughputBottleneck)
+      case 'partner_routing_load': return Boolean(partnerRoutingLoad)
+      case 'workpaper_quality': return Boolean(workpaperQuality)
+      case 'client_intake_quality': return Boolean(clientIntakeQuality)
+      case 'biggest_blocker': return Boolean(biggestBlocker)
+      case 'approval_channel': return Boolean(approvalChannel)
+      case 'ai_agent_readiness': return Boolean(aiAgentReadiness)
+      case 'external_client_interaction': return Boolean(externalClientInteraction)
+      default: return false
     }
   }
 
@@ -120,8 +168,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     if (current === 0) {
       if (!firmType) return 'Select your firm type.'
       if (!teamSize) return 'Select your team size.'
-      if (!billingModel) return 'Select your billing model.'
-      if (!realizationRate) return 'Select your realization rate.'
+      if (!pricingAndRealization) return 'Select your billing model and realization rate.'
     }
     if (current === 1) {
       if (!throughputBottleneck) return 'Select your primary delivery bottleneck.'
@@ -230,10 +277,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
                 type={isMulti ? 'checkbox' : 'radio'}
                 name={label}
                 checked={selected}
-                onChange={() => {
-                  if (isMulti) toggleTruth(option)
-                  else onChange(option)
-                }}
+                onChange={() => onChange(option)}
                 className="h-4 w-4 shrink-0 accent-[#0D4A36]"
               />
               <span>{option}</span>
@@ -253,8 +297,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       {fieldset('Firm type', FIRM_TYPES, firmType, (v) => setFirmType(v as string))}
       <div className="grid gap-3 sm:grid-cols-2 mt-4">
         {fieldset('Team size', TEAM_SIZES, teamSize, (v) => setTeamSize(v as string))}
-        {fieldset('Primary billing model', BILLING_MODELS, billingModel, (v) => setBillingModel(v as string))}
-        {fieldset('Realization rate', REALIZATION_RATES, realizationRate, (v) => setRealizationRate(v as string))}
+        {fieldset('Pricing model & realization rate', PRICING_AND_REALIZATION, pricingAndRealization, (v) => setPricingAndRealization(v as string))}
       </div>
     </>
   )

@@ -62,22 +62,10 @@ export type ReadinessEstimate = {
 
 // ── Throughput capacity estimates from Q4 (partner routing load) ──
 const PARTNER_CAPACITY_MAP: Record<string, { label: string; dollars: number }> = {
-  'Under 5 hrs/week (Est. $35k/yr trapped capacity)': {
-    label: 'Under 5 hrs/week',
-    dollars: 35000,
-  },
-  '5–15 hrs/week (Est. $110k/yr trapped capacity)': {
-    label: '5–15 hrs/week',
-    dollars: 110000,
-  },
-  '15–25 hrs/week (Est. $220k/yr trapped capacity)': {
-    label: '15–25 hrs/week',
-    dollars: 220000,
-  },
-  '25+ hrs/week (Est. $325k+/yr trapped capacity)': {
-    label: '25+ hrs/week',
-    dollars: 325000,
-  },
+  'Under 5 hrs/wk': { label: 'Under 5 hrs/wk', dollars: 35000 },
+  '5–12 hrs/wk': { label: '5–12 hrs/wk', dollars: 110000 },
+  '12–20 hrs/wk': { label: '12–20 hrs/wk', dollars: 220000 },
+  '20+ hrs/wk': { label: '20+ hrs/wk', dollars: 325000 },
 }
 
 // ── Throughput bottleneck → prescribed Agent Job MCP ──
@@ -85,30 +73,25 @@ const BOTTLENECK_TO_AGENT_JOB: Record<
   string,
   { label: string; mcpTools: string[]; why: string }
 > = {
-  'Partner review queue: everything waits for senior sign-off': {
+  'Partner bandwidth — Senior leaders cannot review drafts or scope new deals any faster.': {
     label: 'Scope-Guard & Delivery Agent',
     mcpTools: ['classify_scope_change', 'draft_change_order', 'flag_margin_risk'],
     why: 'Classifies incoming requests against the approved SOW or retainer, drafts change-order responses, logs approved changes, and flags margin risk — before partners spend hours reviewing.',
   },
-  'Missing client inputs: documents, approvals, credentials stall kickoffs': {
+  'Intake & onboarding — Projects stall waiting on client files, access, and missing answers.': {
     label: 'Client Input Recovery Agent',
     mcpTools: ['get_client_documents', 'check_approval_status', 'route_to_owner'],
     why: 'Captures every client request, identifies missing documents/approvals/credentials, chases the right person, and routes complete work to the right owner — so work starts immediately.',
   },
-  'Scope creep: unbilled work absorbs delivery capacity': {
-    label: 'Scope-Guard & Delivery Agent',
-    mcpTools: ['classify_scope_change', 'draft_change_order', 'flag_margin_risk'],
-    why: 'Catches unbilled scope expansion with clause citations and drafts deliverables — protecting margin on every engagement.',
+  'Bid & proposal capacity — We have to pass on RFPs/tenders because assembling responses takes too long.': {
+    label: 'Tender & Bid / Document Reader MCP',
+    mcpTools: ['extract_tender_requirements', 'cross_reference_compliance_matrix', 'flag_deadline_risks'],
+    why: 'Reads 100+ page RFPs, tenders, contracts, and data rooms with bounding-box citations, cross-references compliance matrices, and flags deadline risks.',
   },
-  'Rework: junior drafts come back from partners with heavy edits': {
+  'Junior rework & QA — Associates spend days fixing formatting, citations, and math errors.': {
     label: 'Client Input Recovery Agent',
     mcpTools: ['get_client_documents', 'check_approval_status', 'route_to_owner'],
     why: 'Codifies partner feedback into SKILL.md playbooks so junior drafts hit the mark the first time, reducing partner review time.',
-  },
-  'Unbilled delivery: hours worked but not invoiced': {
-    label: 'Billing Readiness Officer',
-    mcpTools: ['reconcile_hours_to_scope', 'assemble_invoice_evidence', 'flag_write_downs'],
-    why: 'Consolidates time, approved changes, expenses, and deliverables into invoice-ready packets — turning worked hours into collected cash.',
   },
 }
 
@@ -117,8 +100,11 @@ const CONNECTOR_LABELS: Record<string, string> = {
   google_drive: 'Google Drive / SharePoint',
   notion_confluence: 'Notion / Confluence',
   slack_teams: 'Slack / Microsoft Teams',
-  crm_erp_project: 'CRM / ERP / Project Tools',
-  tribal_knowledge: "Senior partners' heads & email threads",
+  crm_erp_project: 'CRM / ERP / Data Rooms',
+  slack: 'Slack',
+  msteams: 'Microsoft Teams',
+  telegram: 'Telegram',
+  email: 'Email',
 }
 
 const DIMENSIONS: Record<ReadinessDimensionKey, { label: string; half: 'internal' | 'external' }> = {
@@ -138,122 +124,101 @@ type RubricEntry = {
   gap: Record<string, number>
 }
 
-// Gap weights: 0 = strong, 1 = weak. Every question is scored on the same edges.
-// Questions mapped to dimensions based on professional services research:
-// - Partner review queue → delivery (partner time is the constraint)
-// - Workpaper quality → documents (upstream quality drives review speed)
-// - Realization rate → data (pricing/billing data integrity)
-// - Client intake → client_interface (how work enters the firm)
-// - Approval gates → decisions (governance layer)
+// Gap weights: 0 = strong, 1 = weak. Every question maps to a rubric entry.
+// Question → rubric field mapping:
+//   firm_type → data (context, not scored)
+//   team_size → data (context, not scored)
+//   pricing_and_realization → data (realization rate)
+//   throughput_bottleneck → delivery (primary bottleneck)
+//   partner_routing_load → delivery (partner time)
+//   workpaper_quality → documents (rework rate)
+//   client_intake_quality → client_interface (intake quality)
+//   biggest_blocker → decisions (approval gates)
+//   approval_channel → client_interface (not scored, used for PDF)
+//   ai_agent_readiness → delivery (AI usage)
+//   external_client_interaction → client_interface (external readiness)
 const RUBRIC: RubricEntry[] = [
   {
-    id: 'company_brain',
-    label: 'Where the firm’s know-how lives',
+    id: 'realization_rate',
+    label: 'Fee realization rate',
     dimension: 'data',
     weight: 2,
-    gap: { 'In partners’ heads': 1, 'Scattered docs and drives': 0.8, 'Shared drive or Notion, partly structured': 0.5, 'Structured Company Brain or SOPs': 0.2 },
+    gap: { '90%+ (strong realization)': 0.1, '80–90% (mild leakage)': 0.4, '70–80% (heavy write-downs)': 0.7, 'Under 70% / Not tracked': 1 },
   },
   {
-    id: 'data_access',
-    label: 'Can agents read documents, tools and approvals',
-    dimension: 'data',
-    weight: 1,
-    gap: { 'Yes, easily': 0.2, 'With a security review': 0.5, Hard: 0.8, No: 1 },
-  },
-  {
-    id: 'document_workflow',
-    label: 'How client documents are processed',
-    dimension: 'documents',
-    weight: 2,
+    id: 'throughput_bottleneck',
+    label: 'Primary delivery bottleneck',
+    dimension: 'delivery',
+    weight: 3,
     gap: {
-      'Agents extract, verify and file documents with citations': 0.2,
-      'Partly automated, humans check every document': 0.45,
-      'Mostly manual: download, read, re-key': 0.8,
-      'No structured document process': 1,
+      'Partner bandwidth — Senior leaders cannot review drafts or scope new deals any faster.': 1,
+      'Intake & onboarding — Projects stall waiting on client files, access, and missing answers.': 0.8,
+      'Bid & proposal capacity — We have to pass on RFPs/tenders because assembling responses takes too long.': 0.6,
+      'Junior rework & QA — Associates spend days fixing formatting, citations, and math errors.': 0.5,
     },
   },
   {
-    id: 'document_volume',
-    label: 'Client documents processed per month',
-    dimension: 'documents',
-    weight: 1,
-    gap: { 'Under 50': 0.2, '50–200': 0.5, '200–1000': 0.8, '1000+': 1 },
-  },
-  {
-    id: 'approval_process',
-    label: 'How AI outputs are approved before they reach a client',
-    dimension: 'decisions',
-    weight: 2,
-    gap: { 'Clear approval gates': 0.2, 'Ad hoc approval': 0.6, 'Nobody approves': 1 },
-  },
-  {
-    id: 'delivery_model',
-    label: 'How is delivery run today',
-    dimension: 'delivery',
-    weight: 2,
-    gap: { 'Mostly human, tools assist': 1, 'Humans plus some automation': 0.7, 'Agents in production for a few tasks': 0.4, 'Agent-led with human approval': 0.15 },
-  },
-  {
-    id: 'ai_use_level',
-    label: 'How the team uses AI today',
-    dimension: 'delivery',
-    weight: 1,
-    gap: { 'Mostly chat tools': 1, 'Coding agents (Claude Code, Codex, Cursor)': 0.7, 'Agents in production for some tasks': 0.4, 'Agent workforce with approvals': 0.15 },
-  },
-  {
     id: 'partner_routing_load',
-    label: 'What share of senior partner time goes to review and rework?',
+    label: 'Senior partner routing load (hrs/week)',
     dimension: 'delivery',
     weight: 3,
-    gap: { 'Under 10% of partner time': 0.15, '10–25% of partner time': 0.4, '25–50% of partner time': 0.7, 'Over 50% of partner time': 1 },
-  },
-  {
-    id: 'realization_rate',
-    label: 'What % of standard billing rate is actually collected?',
-    dimension: 'data',
-    weight: 2,
-    gap: { '90%+ (strong realization)': 0.1, '80–90% (some leakage)': 0.4, '70–80% (significant leakage)': 0.7, 'Below 70% (heavy discounting/write-offs)': 1 },
+    gap: { 'Under 5 hrs/wk': 0.15, '5–12 hrs/wk': 0.4, '12–20 hrs/wk': 0.7, '20+ hrs/wk': 1 },
   },
   {
     id: 'workpaper_quality',
-    label: 'What % of prepared client work comes back for revision?',
+    label: 'Workpaper quality (% coming back for revision)',
     dimension: 'documents',
     weight: 2,
     gap: { 'Under 10% (clean work)': 0.15, '10–25% (minor edits)': 0.45, '25–50% (significant rework)': 0.75, 'Over 50% (frequent rework)': 1 },
   },
   {
     id: 'client_intake_quality',
-    label: 'How client requests and documents arrive',
+    label: 'Client intake quality',
     dimension: 'client_interface',
+    weight: 2,
+    gap: { 'Structured intake portal (organized, complete)': 0.2, 'Email + shared drive (scattered but trackable)': 0.5, 'Email inbox + chasing (disorganized, missing inputs)': 0.8, 'Calls + Slack + email (no system at all)': 1 },
+  },
+  {
+    id: 'biggest_blocker',
+    label: 'Biggest blocker to AI execution',
+    dimension: 'decisions',
+    weight: 2,
+    gap: { 'Fear of hallucinations or unverified math on client deliverables': 0.7, 'Client confidentiality, compliance, or data residency rules': 0.5, 'No control over what AI sends externally to clients': 0.8, 'Agents forget our rules and repeat the same mistakes': 0.9 },
+  },
+  {
+    id: 'approval_process',
+    label: 'Approval gate configuration',
+    dimension: 'decisions',
+    weight: 2,
+    gap: { 'Clear approval gates in Slack/Teams/Telegram/Email': 0.2, 'Ad hoc approvals': 0.6, 'No approval gates': 1 },
+  },
+  {
+    id: 'ai_use_level',
+    label: 'AI & agent readiness',
+    dimension: 'delivery',
     weight: 1,
-    gap: { 'Structured intake portal (organized, complete)': 0.2, 'Email + shared drive (scattered but trackable)': 0.5, 'Email inbox and chasing (disorganized, missing inputs)': 0.8, 'Calls + Slack + email (no system at all)': 1 },
+    gap: { 'Team uses Claude, ChatGPT, or Copilot manually (lots of copy-pasting)': 1, 'We built basic zaps/scripts, but they break on messy documents': 0.7, 'No formal AI workflows deployed yet': 1 },
   },
   {
     id: 'client_agent_interface',
-    label: 'How clients interact with the firm',
+    label: 'Client interaction model',
     dimension: 'client_interface',
     weight: 2,
-    gap: { 'Agent to agent: our agents serve our clients’ agents': 0.1, 'Our agent product, used directly by clients': 0.3, 'Agents produce the work, people deliver it': 0.6, 'People do everything, no agent in the loop': 1 },
+    gap: { 'Unstructured: emails, calls, messy PDFs, no system': 1, 'Structured intake portal, but manual triage still bottlenecks delivery': 0.6, 'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available': 0.1 },
   },
   {
     id: 'agent_product',
-    label: 'Whether an agent product exists',
+    label: 'Agent product existence',
     dimension: 'client_interface',
     weight: 1,
-    gap: { 'Yes: agents are our product': 0.1, 'Partly: agents run internally, clients see the output': 0.5, 'No: we use AI tools but sell human work': 0.8, 'No agents in production': 1 },
+    gap: { 'Agent to agent: our agents serve our clients’ agents': 0.1, 'Our agent product, used directly by clients': 0.3, 'Agents produce the work, people deliver it': 0.6, 'People do everything, no agent in the loop': 1 },
   },
   {
     id: 'client_agent_access',
-    label: 'Whether clients’ agents can use the firm directly',
+    label: 'Client agent access',
     dimension: 'client_access',
     weight: 2,
-    gap: {
-      'Yes: API or MCP our clients’ agents can call': 0.1,
-      'Yes: agent-ready website with real actions': 0.3,
-      'Readable only: docs and pages, no actions': 0.6,
-      'No: human-only interface': 0.9,
-      'Not sure': 1,
-    },
+    gap: { 'Yes: API or MCP our clients’ agents can call': 0.1, 'Yes: agent-ready website with real actions': 0.3, 'Readable only: docs and pages, no actions': 0.6, 'No: human-only interface': 0.9, 'Not sure': 1 },
   },
 ]
 
@@ -310,38 +275,32 @@ const FIRST_APPS: Record<string, { type: ReadinessEstimate['firstApp']['type']; 
 const severityFor = (gap: number): ReadinessSeverity => (gap >= 75 ? 'Critical' : gap >= 55 ? 'High' : gap >= 35 ? 'Moderate' : 'Low')
 const ratingFor = (score: number): ReadinessRating => (score >= 75 ? 'Strong' : score >= 50 ? 'Developing' : 'Weak')
 
-// ── Throughput scoring helpers ──
 function internalOpsScore(answers: Record<string, string | string[]>): number {
-  // Based on Q4 (partner_routing_load), Q5 (firm_truth_location), Q8 (ai_agent_readiness), Q7 (workpaper_quality)
   const partnerRouting = answers['partner_routing_load'] as string
   const firmTruth = answers['firm_truth_location'] as string[]
   const aiReadiness = answers['ai_agent_readiness'] as string
   const workpaper = answers['workpaper_quality'] as string
 
-  // Partner routing: under 5 hrs = strong (25+ hrs = weak)
   const routingScore = partnerRouting.startsWith('Under 5')
     ? 90
-    : partnerRouting.startsWith('5–15')
+    : partnerRouting.startsWith('5–12')
       ? 65
-      : partnerRouting.startsWith('15–25')
+      : partnerRouting.startsWith('12–20')
         ? 40
         : 20
 
-  // Firm truth: structured connectors = strong, tribal heads = weak
   const truthScore = Array.isArray(firmTruth) && firmTruth.includes("Mostly in senior partners’ heads & email threads")
     ? 30
     : Array.isArray(firmTruth) && firmTruth.length >= 3
       ? 75
       : 50
 
-  // AI readiness: no workflows = weak, agent workforce = strong
   const aiScore = aiReadiness === 'No formal AI workflows deployed yet'
     ? 35
     : aiReadiness === 'We built basic zaps/scripts, but they break on messy documents'
       ? 55
       : 80
 
-  // Workpaper quality: frequent rework = weak, clean work = strong
   const wpScore = workpaper === 'Under 10% (clean work)'
     ? 90
     : workpaper === '10–25% (minor edits)'
@@ -354,27 +313,24 @@ function internalOpsScore(answers: Record<string, string | string[]>): number {
 }
 
 function externalLegibilityScore(answers: Record<string, string | string[]>): number {
-  // Based on Q2 (billing_model) and Q9 (external_client_interaction)
-  const billing = answers['billing_model'] as string
+  const billing = answers['pricing_and_realization'] as string
   const friction = answers['external_client_interaction'] as string
 
-  // Billing model: fixed-fee and retainer are more legible than hourly
   const billingScore =
-    billing === 'Fixed-Fee SOWs' || billing === 'Monthly Retainers'
+    billing === 'Fixed-Fee SOWs — 90%+ realization (tight)' || billing === 'Monthly Retainers — 90%+ realization (tight)'
       ? 75
-      : billing === 'RFP / Tender-Driven'
+      : billing?.includes('80–90%')
         ? 60
-        : 40
+        : billing?.includes('70–80%')
+          ? 40
+          : 30
 
-  // External friction: agent-ready = strong, unstructured = weak
   const frictionScore =
     friction === 'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available'
       ? 90
       : friction === 'Structured intake portal, but manual triage still bottlenecks delivery'
         ? 65
-        : friction === 'Unstructured: emails, calls, messy PDFs, no system'
-          ? 30
-          : 50
+        : 30
 
   return Math.round((billingScore + frictionScore) / 2)
 }
@@ -389,7 +345,7 @@ function prescribedFirstDeployment(answers: Record<string, string | string[]>): 
   const approvalChannel = answers['approval_channel'] as string
 
   const job = BOTTLENECK_TO_AGENT_JOB[bottleneck] ?? BOTTLENECK_TO_AGENT_JOB[
-    'Partner review queue: everything waits for senior sign-off'
+    'Partner bandwidth — Senior leaders cannot review drafts or scope new deals any faster.'
   ]
 
   const connectors = Array.isArray(firmTruth)
@@ -487,8 +443,8 @@ export function readinessFor(audit: RevenueAudit, answers: Record<string, string
     formula: 'gap = round(100 × weighted gap points / max points); score = 100 − gap; internal and external halves are weighted separately; overall is the weighted average of both',
     trappedPartnerCapacity: capacityInfo.label,
     trappedPartnerCapacityDollars: capacityInfo.dollars,
-    internalOpsScore: internalOpsScore(answers),
-    externalLegibilityScore: externalLegibilityScore(answers),
+    internalOpsScore: internalOps,
+    externalLegibilityScore: externalLegibility,
     prescribedFirstDeployment: deployment,
     approvalChannel: typeof answers.approval_channel === 'string' ? answers.approval_channel : 'Slack',
   }
