@@ -8,6 +8,7 @@ import { dispatchAudit } from '@/lib/audit-dispatch'
 import { bookingUrlFor, withBookingContact } from '@/lib/booking-links'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
 import { buildDiagnosticEmail } from '@/lib/diagnostic-email'
+import { put } from '@vercel/blob'
 
 const AUDIT_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
@@ -197,6 +198,31 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
     after(async () => {
       const dispatched = await dispatchAudit(payload)
       if (!dispatched.ok) console.warn('[audit] n8n dispatch failed:', dispatched.error)
+
+      // Generate the PDF server-side and upload to Vercel Blob so it can be
+      // attached to the confirmation email.
+      let pdfUrl: string | undefined
+      try {
+        const pdfRes = await fetch(`${request.nextUrl.origin}/api/diagnostics-pdf`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: payload.company_url, model: payload }),
+        })
+        if (pdfRes.ok) {
+          const pdfBytes = await pdfRes.arrayBuffer()
+          const blob = await put(
+            `diagnostics/${email.replace(/[^a-zA-Z0-9]/g, '_')}/${Date.now()}.pdf`,
+            pdfBytes,
+            { access: 'public', contentType: 'application/pdf' },
+          )
+          pdfUrl = blob.url
+        } else {
+          console.warn('[audit] PDF generation failed:', pdfRes.status)
+        }
+      } catch (err) {
+        console.warn('[audit] PDF generation error:', err)
+      }
+
       try {
         await trackPlunkEvent({
           email,
@@ -220,6 +246,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
             score: 100 - payload.leak_score,
             severity: payload.severity_tier,
             bookingUrl: resolvedBooking,
+            pdfUrl,
           }),
         })
       } catch {
