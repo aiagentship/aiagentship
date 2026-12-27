@@ -116,6 +116,20 @@ const RUBRIC: RubricEntry[] = [
     gap: { 'Mostly chat tools': 1, 'Coding agents (Claude Code, Codex, Cursor)': 0.7, 'Agents in production for some tasks': 0.4, 'Agent workforce with approvals': 0.15 },
   },
   {
+    id: 'partner_review_time',
+    label: 'What share of senior partner time goes to review and rework?',
+    dimension: 'delivery',
+    weight: 3,
+    gap: { 'Under 10% of partner time': 0.15, '10–25% of partner time': 0.4, '25–50% of partner time': 0.7, 'Over 50% of partner time': 1 },
+  },
+  {
+    id: 'revenue_per_partner',
+    label: 'What is your approximate revenue per partner per year?',
+    dimension: 'data',
+    weight: 1,
+    gap: { 'Under $500K': 0.8, '$500K–$1M': 0.6, '$1M–$2M': 0.3, 'Over $2M': 0.1 },
+  },
+  {
     id: 'client_agent_interface',
     label: 'How clients interact with the firm',
     dimension: 'client_interface',

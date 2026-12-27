@@ -11,9 +11,9 @@ const FIRM_SIZES = ['1–10 people', '11–50 people', '51–200 people', '200+ 
 const STACK = ['Google Workspace / Drive', 'Microsoft 365 / SharePoint', 'Slack / Teams', 'Notion / ClickUp / Asana', 'HubSpot / CRM', 'Xero / QuickBooks', 'Other'] as const
 const PRIORITIES = ['Build the internal agent workspace', 'Launch the client-facing agent interface', 'Ship an agent-native app (MCP/WebMCP)', 'Get the decision foundation right first'] as const
 
-const STEP_LABELS = ['About your firm', 'Internal readiness', 'External readiness', 'Your readiness plan']
+const STEP_LABELS = ['About your firm', 'Throughput bottleneck', 'Client-facing layer', 'Your readiness plan']
 
-const AGENT_PROMPT = 'Read https://aiagentship.com/what-we-ship/company-brain and https://aiagentship.com/what-we-ship/company-harness. Assess how AI-native our firm is on both sides: the internal systems that run our company and our external, client-facing operation. On the external side, ask how our clients interact with us today (agents, agent-produced work, an agent product they use, or a product their own agents can call), whether client agents can use us directly, and how our website, intake and documents support that. Use AI Agentship’s Company Brain, Company Harness, Agent Factory and Agentic Document Processing criteria, and summarize the readiness gap and the first AI-Native App we should build.'
+const AGENT_PROMPT = 'Read https://aiagentship.com/what-we-ship/company-brain and https://aiagentship.com/what-we-ship/company-harness. Assess how AI-native our firm is on both sides: the internal systems that run our company and our external, client-facing operation. On the external side, ask how our clients interact with us today (agents, agent-produced work, an agent product they use, or a product their own agents can call), whether client agents can use us directly, and how our website, intake and documents support that. Use AI Agentship’s Company Brain, Company Harness, Agent Factory and Agentic Document Processing criteria, and summarize the throughput gap and the first AI-Native App we should build.'
 
 const EMPTY_AUDIT: RevenueAudit = REVENUE_AUDITS[0]
 
@@ -229,8 +229,8 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       <div key={step} className="diagnostic-step mt-5 space-y-5">
         {step === 0 && <>
           <div>
-            <h3 className="text-xl font-semibold tracking-tight">Let’s place your company on the AI-Native Ops map.</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Two quick facts, then we score the internal systems that run your firm and the external, client-facing layer your clients and their agents touch.</p>
+            <h3 className="text-xl font-semibold tracking-tight">Let’s find your throughput bottleneck.</h3>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Two quick facts, then we score where capacity is capped: the internal systems that run your firm and the external, client-facing layer your clients and their agents touch.</p>
           </div>
           {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType, 'firm_type')}
           {fieldset('Firm size', FIRM_SIZES, firmSize, setFirmSize, 'firm_size')}
@@ -238,8 +238,8 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
 
         {step === 1 && <>
           <div>
-            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Part 1 of 2 · Internal readiness</p>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">The systems behind your work: documents, data, decisions and delivery. Answer as your firm runs today, not as you plan to run it.</p>
+            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Part 1 of 2 · Throughput bottleneck & internal systems</p>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Where capacity is capped: partner review time, missing client inputs, scope creep, unbilled delivery. Then the systems behind your work: documents, data, decisions and delivery. Answer as your firm runs today, not as you plan to run it.</p>
           </div>
           {fieldset(audit.bottleneck.label, audit.bottleneck.options, bottleneck, (value) => setBottleneck(value), audit.bottleneck.id)}
           {audit.step2.map(renderField)}
@@ -247,8 +247,8 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
 
         {step === 2 && <>
           <div>
-            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Part 2 of 2 · External readiness</p>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">The client-facing layer: your AI-native UI, the agent interface your clients meet, and whether their agents can call you directly. Select your current stack too.</p>
+            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Part 2 of 2 · Client-facing layer</p>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">The external half your clients and their agents touch: your AI-native UI, the agent interface, how requests arrive, and whether client agents can call you directly. Select your current stack too.</p>
           </div>
           {audit.step3.map(renderField)}
           <fieldset className="diagnostic-field">
@@ -304,7 +304,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
                 )
               })}
             </div>
-            <p className="mt-3 text-[11.5px] leading-relaxed text-slate-500">Scored from your answers only, no external benchmark. Readiness = 100 − weighted gap. The full PDF covers documents, data, decisions, delivery, your client-facing AI-native UI and agent access.</p>
+            <p className="mt-3 text-[11.5px] leading-relaxed text-slate-500">Scored from your answers only, no external benchmark. Readiness = 100 − weighted gap. The full PDF covers throughput bottleneck, documents, data, decisions, delivery, your client-facing AI-native UI and agent access.</p>
             <div className="mt-3 rounded-xl border border-[#0D4A36]/20 bg-white p-3">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Recommended first app</p>
               <p className="mt-1 text-[13.5px] font-semibold text-slate-900">{preview.firstApp.type}: {preview.firstApp.name}</p>
