@@ -147,7 +147,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const externalLegibilityScore = r.externalLegibilityScore ?? pct(r.externalScore)
   const trappedCapacity = r.trappedPartnerCapacity ?? 'Not answered'
   const trappedCapacityDollars = r.trappedPartnerCapacityDollars ?? 0
-  const bottleneck = clean(answers.bottleneck || 'Not answered')
+  const bottleneck = clean(answers.throughput_bottleneck || 'Not answered')
   const approvalChannel = r.approvalChannel ?? 'Slack'
   const deployment = r.prescribedFirstDeployment || {
     step1: 'Install Permissioned Company Brain connecting your client systems.',
@@ -309,7 +309,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   page.drawText('PARTNER REVIEW TIME', { x: 60, y: cy - 20, size: 7, font: bold, color: MUTED })
   page.drawText(bottleneck.length > 40 ? bottleneck.slice(0, 37) + '…' : bottleneck, { x: 60, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   page.drawText('REVENUE PER PARTNER', { x: 56 + tpBoxW, y: cy - 20, size: 7, font: bold, color: MUTED })
-  page.drawText(clean(answers.revenue_per_partner || 'Not answered'), { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  page.drawText(clean(answers.partner_routing_load || 'Not answered'), { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   cy -= 46
 
   const coverBody2 = 'Inside: the diagnosis, the six readiness dimensions, your agent-interface position, the prescribed Company Brain + Agent Job MCP deployment, and a 30-day plan to first live Agent Job.'
@@ -354,7 +354,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   divider()
   text('THROUGHPUT CONTEXT', { size: 8, bold: true, color: GREEN, gap: 4 })
   rich('Senior partner time in review/rework:', bottleneck, { gap: 3 })
-  rich('Revenue per partner per year:', clean(answers.revenue_per_partner || 'Not answered'), { gap: 3 })
+  rich('Partner routing load per week:', clean(answers.partner_routing_load || 'Not answered'), { gap: 3 })
   rich('Top reported constraint:', bottleneck, { gap: 6 })
   text('Throughput Engineering frames value as organizational throughput, revenue capacity per partner, and payroll leverage — not "saving hours on tasks." The first Agent Job should clear the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
 
@@ -362,7 +362,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   text('THE SHORTEST PATH FORWARD', { size: 8, bold: true, color: GREEN, gap: 4 })
   rich('Weakest dimension:', `${weakest.label} (${weakest.score}/100)`, { gap: 3 })
   rich('Strongest dimension:', `${strongest.label} (${strongest.score}/100)`, { gap: 3 })
-  rich('Biggest reported gap:', labelOf(r.bottleneck, 'not answered'), { gap: 3 })
+  rich('Biggest reported gap:', clean(answers.throughput_bottleneck || 'Not answered'), { gap: 3 })
   rich('First AI-Native App:', `${labelOf(firstApp.type)} — ${labelOf(firstApp.name)}. ${labelOf(firstApp.why)}`, { gap: 6 })
   text('Readiness = 100 - weighted gap. Every question is scored on the same rubric; the scores are deterministic from your answers. Narrative and market context are interpretation only; they never recalculate a score. This report is not a guarantee.', { size: 8, color: MUTED, gap: 0 })
 

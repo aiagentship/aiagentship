@@ -26,39 +26,10 @@ const STEP_LABELS = [
   'Firm Profile & Commercial Model',
   'Throughput Bottleneck & Capacity Leak',
   'Governance, Stack & Approval Gates',
-  'External Legibility & Blueprint',
+  'External Legibility & Blueprint Unlock',
 ]
 
 const AGENT_PROMPT = 'Read https://aiagentship.com/what-we-ship/company-brain and https://aiagentship.com/what-we-ship/company-harness. Assess how AI-native our firm is on both sides: the internal systems that run our company and our external, client-facing operation. On the external side, ask how our clients interact with us today (agents, agent-produced work, an agent product they use, or a product their own agents can call), whether client agents can use us directly, and how our website, intake and documents support that. Use AI Agentship’s Company Brain, Company Harness, Agent Factory and Agentic Document Processing criteria, and summarize the throughput gap and the first AI-Native App we should build.'
-
-const APPROVE_EDIT_REJECT_PREVIEW = (channel: string, firmType: string) => {
-  const channelLabels: Record<string, string> = {
-    Slack: 'Slack',
-    'Microsoft Teams': 'Microsoft Teams',
-    Telegram: 'Telegram',
-    Email: 'Email',
-  }
-  return `
-AI Agentship — Approve · Edit · Reject Card (${channelLabels[channel] || channel})
-Firm: ${firmType}
-
-┌─────────────────────────────────────────────────────────┐
-│  Client Input Recovery Agent — Action Required          │
-│  ─────────────────────────────────────────────────────  │
-│  Client: Acme Manufacturing                             │
-│  Missing: Signed SOW, PO number, data room access       │
-│  Deadline: 2026-01-15 (3 days remaining)                │
-│                                                         │
-│  Evidence:                                              │
-│  • Email thread: client-request-#442                    │
-│  • Data room: /deals/acme-2026-q1 (3 docs uncited)      │
-│                                                         │
-│  [ Approve ]   [ Edit scope ]   [ Reject & reassign ]   │
-│                                                         │
-│  Your edit feeds back into SKILL.md → next run sharper  │
-└─────────────────────────────────────────────────────────┘
-`
-}
 
 const EMPTY_AUDIT: RevenueAudit = REVENUE_AUDITS[0]
 
@@ -117,26 +88,31 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
 
   const toggleTruth = (item: string) => setFirmTruth((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item])
 
-  const setFieldValue = (id: string, value: string) => {
-    switch (id) {
-      case 'firm_type': setFirmType(value); break
-      case 'team_size': setTeamSize(value); break
-      case 'billing_model': setBillingModel(value); break
-      case 'throughput_bottleneck': setThroughputBottleneck(value); break
-      case 'partner_routing_load': setPartnerRoutingLoad(value); break
-      case 'biggest_blocker': setBiggestBlocker(value); break
-      case 'approval_channel': setApprovalChannel(value); break
-      case 'ai_agent_readiness': setAiAgentReadiness(value); break
-      case 'external_client_friction': setExternalClientFriction(value); break
-    }
-  }
-
-  const fieldAnswered = (id: string) => {
-    switch (id) {
-      case 'firm_truth_location': return firmTruth.length > 0
-      default: return Boolean(answers[id as keyof typeof answers])
-    }
-  }
+  const fieldset = (label: string, options: readonly string[], value: string | string[], onChange: (value: string | string[]) => void, isMulti = false) => (
+    <fieldset className="diagnostic-field">
+      <legend className="text-[13px] font-semibold">{label}</legend>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {options.map((option) => {
+          const selected = isMulti ? Array.isArray(value) && value.includes(option) : value === option
+          return (
+            <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${selected ? 'border-[#0D4A36] bg-[#F1F7F3]' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
+              <input
+                type={isMulti ? 'checkbox' : 'radio'}
+                name={label}
+                checked={selected}
+                onChange={() => {
+                  if (isMulti) toggleTruth(option)
+                  else onChange(option)
+                }}
+                className="h-4 w-4 shrink-0 accent-[#0D4A36]"
+              />
+              <span>{option}</span>
+            </label>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
 
   function validationError(current: number): string {
     if (current === 0) {
@@ -199,6 +175,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       readiness: preview,
       leak_score: preview?.overallGap,
       severity_tier: preview?.severity,
+      recovery_stack: audit.recoveryStack,
       audit_name: audit.name,
       audit_slug: audit.slug,
       source_page: sourcePage,
@@ -237,31 +214,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     }
   }
 
-  const fieldset = (label: string, options: readonly string[], value: string | string[], onChange: (value: string | string[]) => void, isMulti = false) => (
-    <fieldset className="diagnostic-field">
-      <legend className="text-[13px] font-semibold">{label}</legend>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {options.map((option) => {
-          const selected = isMulti ? firmTruth.includes(option) : answers[label as keyof typeof answers] === option
-          return (
-            <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${selected ? 'border-[#0D4A36] bg-[#F1F7F3]' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
-              <input
-                type={isMulti ? 'checkbox' : 'radio'}
-                name={label}
-                checked={selected}
-                onChange={() => {
-                  if (isMulti) toggleTruth(option)
-                  else onChange(option)
-                }}
-                className="h-4 w-4 shrink-0 accent-[#0D4A36]"
-              />
-              <span>{option}</span>
-            </label>
-          )
-        })}
-      </div>
-    </fieldset>
-  )
+  const dimensionOrder = ['documents', 'data', 'decisions', 'delivery', 'client_interface', 'client_access'] as const
 
   const renderStep0 = () => (
     <>
@@ -327,15 +280,15 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       <div className="mt-6 rounded-2xl border border-slate-200 bg-[#F7FAF8] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Lead capture</p>
-            <h3 className="mt-1 text-2xl font-semibold tracking-tight">Get your blueprint</h3>
-            <p className="mt-1 text-[13px] text-slate-600">We’ll email your Throughput & Agent Job Blueprint PDF and book the 15-minute review.</p>
+            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Send your blueprint</p>
+            <h3 className="mt-1 text-2xl font-semibold tracking-tight">Get your Throughput & Agent Job Blueprint</h3>
+            <p className="mt-1 text-[13px] text-slate-600">Enter your work email and company website. We’ll compile your blueprint and email it to you.</p>
           </div>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
-            <label htmlFor="dx-first" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label>
-            <input id="dx-first" name="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" />
+            <label htmlFor="dx-email" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label>
+            <input id="dx-email" name="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" />
           </div>
           <div>
             <label htmlFor="dx-url" className="block text-[13px] font-semibold">Company website / domain <span className="text-red-600">*</span></label>
@@ -349,6 +302,33 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       </div>
     </>
   )
+
+  const aerCardPreview = (channel: string, firm: string) => {
+    const channelLabels: Record<string, string> = {
+      Slack: 'Slack',
+      'Microsoft Teams': 'Microsoft Teams',
+      Telegram: 'Telegram',
+      Email: 'Email',
+    }
+    return `AI Agentship — Approve · Edit · Reject Card (${channelLabels[channel] || channel})
+Firm: ${firm}
+
+┌─────────────────────────────────────────────────────────┐
+│  Client Input Recovery Agent — Action Required          │
+│  ─────────────────────────────────────────────────────  │
+│  Client: Acme Manufacturing                             │
+│  Missing: Signed SOW, PO number, data room access       │
+│  Deadline: 2026-01-15 (3 days remaining)                │
+│                                                         │
+│  Evidence:                                              │
+│  • Email thread: client-request-#442                    │
+│  • Data room: /deals/acme-2026-q1 (3 docs uncited)      │
+│                                                         │
+│  [ Approve ]   [ Edit scope ]   [ Reject & reassign ]   │
+│                                                         │
+│  Your edit feeds back into SKILL.md → next run sharper  │
+└─────────────────────────────────────────────────────────┘`
+  }
 
   const renderResults = () => {
     if (!preview) return null
@@ -417,34 +397,15 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
 
           {/* Interactive AER card preview */}
           <div className="mt-6 rounded-xl border border-[#0D4A36]/20 bg-white p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-3">Human-in-the-Loop Preview — ${approvalChannel} Approval Gate</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-3">Human-in-the-Loop Preview — {approvalChannel} Approval Gate</p>
             <div className="font-mono text-xs text-slate-700 bg-[#F8FAFC] p-4 rounded-lg border border-slate-100 overflow-x-auto whitespace-pre-wrap">
-              {APPROVE_EDIT_REJECT_PREVIEW(approvalChannel, firmType)}
+              {aerCardPreview(approvalChannel, firmType)}
             </div>
           </div>
         </div>
 
-        {/* Lead capture */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div>
-            <label htmlFor="dx-first" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label>
-            <input id="dx-first" name="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" />
-          </div>
-          <div>
-            <label htmlFor="dx-url" className="block text-[13px] font-semibold">Company website / domain <span className="text-red-600">*</span></label>
-            <input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" value={companyUrl} onChange={(e) => setCompanyUrl(e.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" />
-          </div>
-          <div className="sm:col-span-2">
-            <label htmlFor="dx-company" className="block text-[13px] font-semibold">Firm name (optional)</label>
-            <input id="dx-company" name="company_name" autoComplete="organization" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" />
-          </div>
-        </div>
         <div className="mt-4">
-          <button type="button" onClick={submit} disabled={status !== 'idle'} className="glass-button glass-button--primary w-full sm:w-auto" aria-busy={status === 'submitting'}>
-            {status === 'submitting' && <span className="diagnostic-spinner" aria-hidden="true" />}
-            {status === 'sent' ? 'Blueprint sent ✓' : 'Generate My Agent Job Blueprint →'}
-          </button>
-          <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto mt-2">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
+          <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
         </div>
         {error && <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
         {status === 'sent' && (
@@ -456,8 +417,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
                 <p className="mt-1 text-[13px] leading-relaxed text-slate-600">We are compiling your Throughput & Agent Job Blueprint PDF and emailing it to <strong>{email.trim()}</strong>, usually within two minutes.</p>
               </div>
             </div>
-            <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary mt-4 w-full sm:w-auto">Book 15-Min Blueprint Review →</a>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">With a Forward-Deployed Architect. You leave with the first Agent Job scoped and the 30-day plan agreed.</p>
+            <p className="mt-3 text-[12.5px] leading-relaxed text-slate-600">Bring this blueprint to your scoping call with a Forward-Deployed Architect.</p>
           </div>
         )}
       </div>
