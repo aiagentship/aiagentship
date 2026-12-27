@@ -5,7 +5,6 @@ export type AuditField = {
   options: string[]
   scored?: boolean
   reverse?: boolean
-  // For multi-select: which options map to Company Brain connectors
   connectorMap?: Record<string, string>
 }
 
@@ -38,6 +37,14 @@ export type RevenueAudit = {
 // AI-Native Systems Design Firm. Every question maps directly to quantifying
 // trapped partner capacity and prescribing a specific Company Brain +
 // Agent Job MCP deployment.
+//
+// Research basis for question design:
+// - Partner review queue is the #1 throughput constraint ("everything waits for the partner")
+// - Workpaper quality determines review speed (upstream quality → review time)
+// - Realization rate = billed hours / standard rate (discounting, write-offs leak margin)
+// - Scope creep / fee leakage mid-engagement
+// - Client intake quality (missing inputs, unclear scope)
+// - Staff leverage ratio (partners to staff)
 export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'ai-native-ops',
@@ -102,28 +109,36 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
         type: 'single',
         options: ['Fixed-Fee SOWs', 'Monthly Retainers', 'Hourly / Time & Materials', 'RFP / Tender-Driven'],
       },
+      {
+        id: 'realization_rate',
+        label: 'What % of your standard billing rate do you actually collect (realization rate)?',
+        type: 'single',
+        options: ['90%+ (strong realization)', '80–90% (some leakage)', '70–80% (significant leakage)', 'Below 70% (heavy discounting/write-offs)'],
+      },
     ],
     step2: [
       {
         id: 'throughput_bottleneck',
-        label: 'Primary delivery bottleneck',
+        label: 'Primary delivery bottleneck — where does work stall?',
         type: 'single',
         options: [
-          'Missing client documents, approvals, or credentials stall project kickoffs',
-          'Scope creep in Slack/email and partners rewriting junior drafts',
-          'Reading 100+ page RFPs, tenders, contracts, or data rooms takes too long',
-          'Reconciling hours, scope changes, and deliverables delays invoicing',
+          'Partner review queue: everything waits for senior sign-off',
+          'Missing client inputs: documents, approvals, credentials stall kickoffs',
+          'Scope creep: unbilled work absorbs delivery capacity',
+          'Rework: junior drafts come back from partners with heavy edits',
+          'Unbilled delivery: hours worked but not invoiced',
         ],
         connectorMap: {
-          'Missing client documents, approvals, or credentials stall project kickoffs': 'Client Input Recovery Agent MCP',
-          'Scope creep in Slack/email and partners rewriting junior drafts': 'Scope-Guard & Delivery Agent MCP',
-          'Reading 100+ page RFPs, tenders, contracts, or data rooms takes too long': 'Tender & Bid / Document Reader MCP',
-          'Reconciling hours, scope changes, and deliverables delays invoicing': 'Billing Readiness Agent MCP',
+          'Partner review queue: everything waits for senior sign-off': 'Scope-Guard & Delivery Agent MCP',
+          'Missing client inputs: documents, approvals, credentials stall kickoffs': 'Client Input Recovery Agent MCP',
+          'Scope creep: unbilled work absorbs delivery capacity': 'Scope-Guard & Delivery Agent MCP',
+          'Rework: junior drafts come back from partners with heavy edits': 'Client Input Recovery Agent MCP',
+          'Unbilled delivery: hours worked but not invoiced': 'Billing Readiness Officer MCP',
         },
       },
       {
         id: 'partner_routing_load',
-        label: 'Roughly how many hours per week do senior partners spend acting as “routers” (chasing inputs, policing scope, or reviewing routine drafts)?',
+        label: 'Roughly how many hours per week do senior partners spend acting as “routers” (chasing inputs, policing scope, reviewing routine drafts)?',
         type: 'single',
         options: [
           'Under 5 hrs/week (Est. $35k/yr trapped capacity)',
@@ -133,23 +148,16 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
         ],
       },
       {
-        id: 'firm_truth_location',
-        label: 'Where does firm truth live today?',
-        type: 'multi',
-        options: [
-          'Google Drive / SharePoint',
-          'Notion / Confluence',
-          'Slack / Microsoft Teams',
-          'CRM / ERP / Project Tools',
-          'Mostly in senior partners’ heads & email threads',
-        ],
-        connectorMap: {
-          'Google Drive / SharePoint': 'google_drive',
-          'Notion / Confluence': 'notion_confluence',
-          'Slack / Microsoft Teams': 'slack_teams',
-          'CRM / ERP / Project Tools': 'crm_erp_project',
-          'Mostly in senior partners’ heads & email threads': 'tribal_knowledge',
-        },
+        id: 'workpaper_quality',
+        label: 'What % of prepared client work comes back from partners for revision?',
+        type: 'single',
+        options: ['Under 10% (clean work)', '10–25% (minor edits)', '25–50% (significant rework)', 'Over 50% (frequent rework)'],
+      },
+      {
+        id: 'client_intake_quality',
+        label: 'How do client requests and documents typically arrive?',
+        type: 'single',
+        options: ['Structured intake portal (organized, complete)', 'Email + shared drive (scattered but trackable)', 'Email inbox + chasing (disorganized, missing inputs)', 'Calls + Slack + email (no system at all)'],
       },
     ],
     step3: [
@@ -183,13 +191,13 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     ],
     step4: [
       {
-        id: 'external_client_friction',
-        label: 'External client & bid friction',
+        id: 'external_client_interaction',
+        label: 'How do clients and prospects interact with your firm?',
         type: 'single',
         options: [
-          'Prospects/clients send unstructured emails, calls, and messy PDFs',
-          'We respond to formal RFPs/tenders with strict compliance matrices',
-          'We use structured intake portals, but manual triage still bottlenecks delivery',
+          'Unstructured: emails, calls, messy PDFs, no system',
+          'Structured intake portal, but manual triage still bottlenecks delivery',
+          'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available',
         ],
       },
     ],

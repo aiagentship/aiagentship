@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   }
 
-  // Unified 60s audit submission: standardized JSON to the n8n audit webhook.
+  // Unified audit submission: standardized JSON to the n8n audit webhook.
   if (body.audit_type !== undefined) {
     return submitAudit(body, request)
   }

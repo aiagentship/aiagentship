@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { REVENUE_AUDITS, type AuditField, type RevenueAudit } from '@/content/revenue-audits'
 import { readinessFor } from '@/lib/diagnostics'
-import { FEATURED_VERTICALS } from '@/lib/industries/featured'
 import { BOOKING_URL } from '@/lib/offer'
 
 const FIRM_TYPES = [
@@ -20,6 +19,7 @@ const FIRM_TYPES = [
 
 const TEAM_SIZES = ['1–10 people', '11–50 people', '51–200 people', '200+ people'] as const
 const BILLING_MODELS = ['Fixed-Fee SOWs', 'Monthly Retainers', 'Hourly / Time & Materials', 'RFP / Tender-Driven'] as const
+const REALIZATION_RATES = ['90%+ (strong realization)', '80–90% (some leakage)', '70–80% (significant leakage)', 'Below 70% (heavy discounting/write-offs)'] as const
 const APPROVAL_CHANNELS = ['Slack', 'Microsoft Teams', 'Telegram', 'Email'] as const
 
 const STEP_LABELS = [
@@ -39,13 +39,15 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
   const [firmType, setFirmType] = useState(prefill?.firmType ?? '')
   const [teamSize, setTeamSize] = useState('')
   const [billingModel, setBillingModel] = useState('')
+  const [realizationRate, setRealizationRate] = useState('')
   const [throughputBottleneck, setThroughputBottleneck] = useState(prefill?.bottleneck ?? '')
   const [partnerRoutingLoad, setPartnerRoutingLoad] = useState('')
-  const [firmTruth, setFirmTruth] = useState<string[]>([])
+  const [workpaperQuality, setWorkpaperQuality] = useState('')
+  const [clientIntakeQuality, setClientIntakeQuality] = useState('')
   const [biggestBlocker, setBiggestBlocker] = useState('')
   const [approvalChannel, setApprovalChannel] = useState('')
   const [aiAgentReadiness, setAiAgentReadiness] = useState('')
-  const [externalClientFriction, setExternalClientFriction] = useState('')
+  const [externalClientInteraction, setExternalClientInteraction] = useState('')
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [companyName, setCompanyName] = useState('')
@@ -73,57 +75,59 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     firm_type: firmType,
     team_size: teamSize,
     billing_model: billingModel,
+    realization_rate: realizationRate,
     throughput_bottleneck: throughputBottleneck,
     partner_routing_load: partnerRoutingLoad,
-    firm_truth_location: firmTruth,
+    workpaper_quality: workpaperQuality,
+    client_intake_quality: clientIntakeQuality,
     biggest_blocker: biggestBlocker,
     approval_channel: approvalChannel,
     ai_agent_readiness: aiAgentReadiness,
-    external_client_friction: externalClientFriction,
-  }), [firmType, teamSize, billingModel, throughputBottleneck, partnerRoutingLoad, firmTruth, biggestBlocker, approvalChannel, aiAgentReadiness, externalClientFriction])
+    external_client_interaction: externalClientInteraction,
+  }), [firmType, teamSize, billingModel, realizationRate, throughputBottleneck, partnerRoutingLoad, workpaperQuality, clientIntakeQuality, biggestBlocker, approvalChannel, aiAgentReadiness, externalClientInteraction])
 
   useEffect(() => {
     setPreview(readinessFor(audit, answers))
   }, [audit, answers])
 
-  const toggleTruth = (item: string) => setFirmTruth((current) => current.includes(item) ? current.filter((value) => value !== item) : [...current, item])
+  const toggleTruth = (item: string) => setClientIntakeQuality((current: string) => current === item ? '' : item)
 
-  const fieldset = (label: string, options: readonly string[], value: string | string[], onChange: (value: string | string[]) => void, isMulti = false) => (
-    <fieldset className="diagnostic-field">
-      <legend className="text-[13px] font-semibold">{label}</legend>
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {options.map((option) => {
-          const selected = isMulti ? Array.isArray(value) && value.includes(option) : value === option
-          return (
-            <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${selected ? 'border-[#0D4A36] bg-[#F1F7F3]' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
-              <input
-                type={isMulti ? 'checkbox' : 'radio'}
-                name={label}
-                checked={selected}
-                onChange={() => {
-                  if (isMulti) toggleTruth(option)
-                  else onChange(option)
-                }}
-                className="h-4 w-4 shrink-0 accent-[#0D4A36]"
-              />
-              <span>{option}</span>
-            </label>
-          )
-        })}
-      </div>
-    </fieldset>
-  )
+  const setFieldValue = (id: string, value: string) => {
+    switch (id) {
+      case 'firm_type': setFirmType(value); break
+      case 'team_size': setTeamSize(value); break
+      case 'billing_model': setBillingModel(value); break
+      case 'realization_rate': setRealizationRate(value); break
+      case 'throughput_bottleneck': setThroughputBottleneck(value); break
+      case 'partner_routing_load': setPartnerRoutingLoad(value); break
+      case 'workpaper_quality': setWorkpaperQuality(value); break
+      case 'client_intake_quality': setClientIntakeQuality(value); break
+      case 'biggest_blocker': setBiggestBlocker(value); break
+      case 'approval_channel': setApprovalChannel(value); break
+      case 'ai_agent_readiness': setAiAgentReadiness(value); break
+      case 'external_client_interaction': setExternalClientInteraction(value); break
+    }
+  }
+
+  const fieldAnswered = (id: string) => {
+    switch (id) {
+      case 'client_intake_quality': return clientIntakeQuality.length > 0
+      default: return Boolean(answers[id as keyof typeof answers])
+    }
+  }
 
   function validationError(current: number): string {
     if (current === 0) {
       if (!firmType) return 'Select your firm type.'
       if (!teamSize) return 'Select your team size.'
       if (!billingModel) return 'Select your billing model.'
+      if (!realizationRate) return 'Select your realization rate.'
     }
     if (current === 1) {
       if (!throughputBottleneck) return 'Select your primary delivery bottleneck.'
       if (!partnerRoutingLoad) return 'Select partner routing load.'
-      if (firmTruth.length === 0) return 'Select at least one firm truth location.'
+      if (!workpaperQuality) return 'Select workpaper quality.'
+      if (!clientIntakeQuality) return 'Select client intake quality.'
     }
     if (current === 2) {
       if (!biggestBlocker) return 'Select biggest blocker to AI execution.'
@@ -131,7 +135,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       if (!aiAgentReadiness) return 'Select current AI & agent readiness.'
     }
     if (current === 3) {
-      if (!externalClientFriction) return 'Select external client & bid friction.'
+      if (!externalClientInteraction) return 'Select external client interaction.'
       if (!firstName.trim()) return 'Enter your first name.'
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
       if (!companyUrl.trim()) return 'Enter your website URL.'
@@ -214,7 +218,31 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     }
   }
 
-  const dimensionOrder = ['documents', 'data', 'decisions', 'delivery', 'client_interface', 'client_access'] as const
+  const fieldset = (label: string, options: readonly string[], value: string | string[], onChange: (value: string | string[]) => void, isMulti = false) => (
+    <fieldset className="diagnostic-field">
+      <legend className="text-[13px] font-semibold">{label}</legend>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {options.map((option) => {
+          const selected = isMulti ? Array.isArray(value) && value.includes(option) : value === option
+          return (
+            <label key={option} className={`flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-[13px] font-semibold text-slate-900 transition-colors sm:w-auto ${selected ? 'border-[#0D4A36] bg-[#F1F7F3]' : 'border-slate-200 bg-white hover:border-slate-900'}`}>
+              <input
+                type={isMulti ? 'checkbox' : 'radio'}
+                name={label}
+                checked={selected}
+                onChange={() => {
+                  if (isMulti) toggleTruth(option)
+                  else onChange(option)
+                }}
+                className="h-4 w-4 shrink-0 accent-[#0D4A36]"
+              />
+              <span>{option}</span>
+            </label>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
 
   const renderStep0 = () => (
     <>
@@ -226,6 +254,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       <div className="grid gap-3 sm:grid-cols-2 mt-4">
         {fieldset('Team size', TEAM_SIZES, teamSize, (v) => setTeamSize(v as string))}
         {fieldset('Primary billing model', BILLING_MODELS, billingModel, (v) => setBillingModel(v as string))}
+        {fieldset('Realization rate', REALIZATION_RATES, realizationRate, (v) => setRealizationRate(v as string))}
       </div>
     </>
   )
@@ -238,23 +267,8 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       </div>
       {fieldset('Primary delivery bottleneck', audit.step2[0].options, throughputBottleneck, (v) => setThroughputBottleneck(v as string))}
       {fieldset('Partner routing load', audit.step2[1].options, partnerRoutingLoad, (v) => setPartnerRoutingLoad(v as string))}
-      <div className="mt-4">
-        <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Where does firm truth live?</p>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {audit.step2[2].options.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => toggleTruth(option)}
-              aria-pressed={firmTruth.includes(option)}
-              className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-[15px] font-semibold transition-colors ${firmTruth.includes(option) ? 'border-[#0D4A36] bg-[#E7F0EB] text-[#0D4A36]' : 'border-slate-300 bg-white text-slate-900 hover:border-slate-900'}`}
-            >
-              <span>{option}</span>
-              <span aria-hidden="true" className="text-base">{firmTruth.includes(option) ? '✓' : '+'}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+      {fieldset('Workpaper quality (partner rework)', audit.step2[2].options, workpaperQuality, (v) => setWorkpaperQuality(v as string))}
+      {fieldset('Client intake quality', audit.step2[3].options, clientIntakeQuality, (v) => setClientIntakeQuality(v as string))}
     </>
   )
 
@@ -276,7 +290,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
         <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Step 4 of 4 · External Legibility & Blueprint Unlock</p>
         <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">One final question on how clients meet you, then your blueprint is generated.</p>
       </div>
-      {fieldset('External client & bid friction', audit.step4[0].options, externalClientFriction, (v) => setExternalClientFriction(v as string))}
+      {fieldset('External client interaction', audit.step4[0].options, externalClientInteraction, (v) => setExternalClientInteraction(v as string))}
       <div className="mt-6 rounded-2xl border border-slate-200 bg-[#F7FAF8] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -302,33 +316,6 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       </div>
     </>
   )
-
-  const aerCardPreview = (channel: string, firm: string) => {
-    const channelLabels: Record<string, string> = {
-      Slack: 'Slack',
-      'Microsoft Teams': 'Microsoft Teams',
-      Telegram: 'Telegram',
-      Email: 'Email',
-    }
-    return `AI Agentship — Approve · Edit · Reject Card (${channelLabels[channel] || channel})
-Firm: ${firm}
-
-┌─────────────────────────────────────────────────────────┐
-│  Client Input Recovery Agent — Action Required          │
-│  ─────────────────────────────────────────────────────  │
-│  Client: Acme Manufacturing                             │
-│  Missing: Signed SOW, PO number, data room access       │
-│  Deadline: 2026-01-15 (3 days remaining)                │
-│                                                         │
-│  Evidence:                                              │
-│  • Email thread: client-request-#442                    │
-│  • Data room: /deals/acme-2026-q1 (3 docs uncited)      │
-│                                                         │
-│  [ Approve ]   [ Edit scope ]   [ Reject & reassign ]   │
-│                                                         │
-│  Your edit feeds back into SKILL.md → next run sharper  │
-└─────────────────────────────────────────────────────────┘`
-  }
 
   const renderResults = () => {
     if (!preview) return null
@@ -404,8 +391,27 @@ Firm: ${firm}
           </div>
         </div>
 
+        {/* Email capture */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label htmlFor="dx-email" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label>
+            <input id="dx-email" name="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" />
+          </div>
+          <div>
+            <label htmlFor="dx-url" className="block text-[13px] font-semibold">Company website / domain <span className="text-red-600">*</span></label>
+            <input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" value={companyUrl} onChange={(e) => setCompanyUrl(e.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="dx-company" className="block text-[13px] font-semibold">Firm name (optional)</label>
+            <input id="dx-company" name="company_name" autoComplete="organization" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" />
+          </div>
+        </div>
         <div className="mt-4">
-          <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
+          <button type="button" onClick={submit} disabled={status !== 'idle'} className="glass-button glass-button--primary w-full sm:w-auto" aria-busy={status === 'submitting'}>
+            {status === 'submitting' && <span className="diagnostic-spinner" aria-hidden="true" />}
+            {status === 'sent' ? 'Blueprint sent ✓' : 'Generate My Agent Job Blueprint →'}
+          </button>
+          <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto mt-2">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
         </div>
         {error && <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
         {status === 'sent' && (
@@ -422,6 +428,33 @@ Firm: ${firm}
         )}
       </div>
     )
+  }
+
+  const aerCardPreview = (channel: string, firm: string) => {
+    const channelLabels: Record<string, string> = {
+      Slack: 'Slack',
+      'Microsoft Teams': 'Microsoft Teams',
+      Telegram: 'Telegram',
+      Email: 'Email',
+    }
+    return `AI Agentship — Approve · Edit · Reject Card (${channelLabels[channel] || channel})
+Firm: ${firm}
+
+┌─────────────────────────────────────────────────────────┐
+│  Client Input Recovery Agent — Action Required          │
+│  ─────────────────────────────────────────────────────  │
+│  Client: Acme Manufacturing                             │
+│  Missing: Signed SOW, PO number, data room access       │
+│  Deadline: 2026-01-15 (3 days remaining)                │
+│                                                         │
+│  Evidence:                                              │
+│  • Email thread: client-request-#442                    │
+│  • Data room: /deals/acme-2026-q1 (3 docs uncited)      │
+│                                                         │
+│  [ Approve ]   [ Edit scope ]   [ Reject & reassign ]   │
+│                                                         │
+│  Your edit feeds back into SKILL.md → next run sharper  │
+└─────────────────────────────────────────────────────────┘`
   }
 
   return (
