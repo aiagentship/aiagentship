@@ -13,41 +13,40 @@ import { AlertTriangle, ClipboardList, Search } from 'lucide-react'
 
 const analysts = [
   {
-    title: 'Onboarding',
+    title: 'Bottleneck 01: Stalled Intake',
     pain: 'Work stalls before it starts because client documents, approvals and credentials are missing.',
     accent: '#F0B7A6',
-    body: 'Intake, document triage, client request recovery, kickoff brief and billing-line tagging. It turns every new client request into one tracked record with an owner, a deadline and a billing line.',
-    tag: 'module / onboarding.md',
-    badge: 'MODULE 01 · START HERE',
+    body: 'Every new client request becomes one tracked record with an owner, a deadline and a billing line. Missing documents, approvals and credentials are chased automatically so work starts immediately.',
+    tag: 'module / input-recovery.md',
+    badge: 'AGENT JOB · INPUT RECOVERY ANALYST',
     uses: 'Company Brain + Harness + ADP',
   },
   {
-    title: 'Delivery',
+    title: 'Bottleneck 02: Partner Routing & Scope Drift',
     pain: 'The partner is the router: scope, status, QA and deadlines all land on one desk.',
     accent: '#8FB8DC',
-    body: 'Scope-Guard, project coordination, status reporting, QA routing, deadline risk and capacity. It keeps the work inside the SOW and the client informed without a partner in the middle.',
-    tag: 'module / delivery.md',
+    body: 'Scope-Guard catches unbilled SOW drift with clause citations, drafts change-order responses, and keeps delivery inside the SOW without a partner in the middle.',
+    tag: 'module / scope-guard.md',
+    badge: 'AGENT JOB · SCOPE-GUARD ASSOCIATE',
     uses: 'Company Brain + Agent Factory',
   },
   {
-    title: 'Handoff',
+    title: 'Bottleneck 03: Unbilled Work & Slow Cash',
     pain: 'Hours are delivered, but the invoice cannot prove them.',
     accent: '#C9A6E8',
-    body: 'Time reconciliation, billing evidence, invoice QA, collections follow-up and closeout. It turns delivery records into cash without the write-off.',
-    tag: 'module / handoff.md',
+    body: 'Time is reconciled against delivered artifacts, invoice evidence is assembled with citations, invoices are checked before they go out, and collections follow up. Turns delivery records into cash without the write-off.',
+    tag: 'module / billing-readiness.md',
+    badge: 'AGENT JOB · BILLING READINESS OFFICER',
     uses: 'Company Brain + ADP',
   },
 ]
 
 const harnessLayers = [
-  ['01. Company Brain (Shared Knowledge Layer)', 'Permissioned, version-controlled Markdown and graph memory synced from Drive, Notion, and transcripts.', 'Zero context repetition; every agent operates from verified firm truth.'],
-  ['02. Model Router, Precision RAG & Fine-Tuning', 'Combines governed hybrid retrieval over your live Company Brain with task-level routing across frontier models and domain-tuned open-weight models, using fine-tuning only where edge-case accuracy or unit economics justify it.', 'Grounded answers from live company truth, with specialist accuracy only where evaluation proves it pays.'],
-  ['03. Sandboxed Agent Computer (Long-Running Runtime)', 'Isolated, client-owned Linux compute environments for multi-hour background research, code execution, and browser tasks.', 'Agents finish heavy analytical work without touching your local machines.'],
-  ['04. The Agent Factory (Model + Brain Calibration Engine)', 'Meta-system that mints Domain-Trained Expert Agents by pairing domain-tuned models with industry-specific Company Brain schemas, SKILL.md playbooks, and HITL feedback loops.', 'Every approval or edit in Slack & Telegram sharpens both your Company Brain and your underlying model.'],
-  ['05. Departmental Skills Packs (SKILL.md Playbooks)', 'Modular role instructions, pricing boundaries, escalation rules, and domain rubrics stored as plain text.', 'Predictable, repeatable outputs that follow your exact house style every time.'],
-  ['06. Governed MCP Tool Mesh (Zero-Migration Connectors)', 'Read/write Model Context Protocol bridges into Slack & Telegram, Drive, CRM, ERP, and internal databases with full audit logs.', 'Agents work inside your existing stack with zero rip-and-replace migration.'],
-  ['07. Deterministic Verification & FinOps Guardrails', 'Automated math checks, citation validators, rate limits, and per-task cost tracking.', 'Eliminates silent hallucinations and prevents runaway API bills.'],
-  ['08. Slack & Telegram Approval Gates (Human-in-the-Loop)', 'One-click Approve, Edit, or Reject cards with clickable citations. Every human edit or rejection feeds directly back into the agent training loop.', 'Humans stay in command of every external email, SOW, or financial sign-off, and corrections make the next run sharper.'],
+  ['01. Company Brain (Permissioned Firm Memory)', 'Markdown and graph memory we structure over your Drive, Notion, Slack, and transcripts—zero migration. The shared domain memory every Agent Job reads from.', 'Zero context repetition; every Agent Job operates from verified firm truth.'],
+  ['02. Company Harness & Agent Factory', 'The governed runtime we install in your environment: sandboxed compute, Model Router, Precision RAG, deterministic verification, FinOps guardrails, and Slack/Telegram approval gates. Mints, evaluates, and retrains Agent Jobs from human edits.', 'The role minting engine behind every governed Agent Job.'],
+  ['03. Agent Jobs (Domain-Trained Digital Roles)', 'Purpose-built roles minted at your bottleneck—Input Recovery Analyst, Scope-Guard Associate, Due Diligence Reader, Billing Readiness Officer. Each has explicit inputs, outputs, quality bars, permissions, and a human feedback loop.', 'Deployed directly at your firm’s throughput constraint.'],
+  ['04. Agentic Document Processing', 'Human-grade visual parsing of messy PDFs, tables, contracts, invoices, and data rooms with bounding-box citations and deterministic tie-outs.', 'Every document field traced to a source page with clickable citations.'],
+  ['05. Slack & Telegram Approval Gates', 'One-click Approve, Edit, or Reject cards with clickable citations. Every human edit or rejection feeds directly back into SKILL.md and the training loop.', 'Humans stay in command of every external email, SOW, or financial sign-off.'],
 ]
 
 const layerPains = [
@@ -70,7 +69,7 @@ export function HomepageOrg() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
               <span className="layer-dot" />
-              <span className="font-tech">[ 01 // AI-NATIVE OPERATIONS · DECISION INTELLIGENCE ]</span>
+              <span className="font-tech">[ 01 // FORWARD-DEPLOYED AI-NATIVE SYSTEMS DESIGN FIRM · THROUGHPUT ENGINEERING ]</span>
               <span className="ml-1 hidden sm:inline">INTERNAL + EXTERNAL · YOUR INFRASTRUCTURE</span>
             </span>
 
@@ -79,20 +78,20 @@ export function HomepageOrg() {
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We deploy AI-Native Operations into your internal and external operations: agent-led document operations and file management on a Company Brain and Company Harness you own. Decision intelligence turns live data and documents into verified decisions, and agents carry the work through human approval gates.
+              As a Forward-Deployed AI-Native Systems Design Firm, we map the operational constraint capping your firm’s capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs. We build the AI systems that run your internal and external document operations—turning live data and files into verified decisions that agents execute through human approval gates.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
-                Run AI-Native Ops Diagnostics (3 min) →
+                Find Your Throughput Bottleneck (3 min) →
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                'AI-Native Ops in 3 minutes',
+                'Throughput Engineering in 3 minutes',
                 'Internal + external operations',
-                'Agent-led documents and file management',
+                'Company Brain, Company Harness, Agent Factory',
                 'Human approval on every high-stakes action',
                 'Deployed in your own infrastructure',
               ].map((pill) => (

@@ -66,7 +66,7 @@ export default function AboutPage() {
         href="/diagnostics/ai-native-ops"
         cta="Run AI-Native Ops Diagnostics →"
       >
-        We are Forward Deployed Operators, not a product catalog. If you want to know where a deployment would start for your firm, the AI-Native Ops Diagnostics is the fastest honest answer.
+        We are a Forward-Deployed AI-Native Systems Design Firm, not a product catalog. If you want to know where a Throughput Engineering deployment would start for your firm, the AI-Native Ops Diagnostics is the fastest honest answer.
       </GuidedByAgent>
     </ContentShell>
   )

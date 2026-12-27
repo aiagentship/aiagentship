@@ -152,27 +152,27 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
   name: 'AI Agentship',
-  founderRole: 'Founder',
+  founderRole: 'Forward-Deployed Architect',
   headline: 'AI-Native Operations for document-heavy firms, deployed in your own infrastructure.',
   headlineVariations: [
     'AI-Native Operations for document-heavy firms, deployed in your own infrastructure.',
-    'Agent-led document operations and file management, internal and external.',
-    'AI-Native Operations: documents, files and decisions, run by agents you own.',
+    'Throughput Engineering: install a Company Brain, Company Harness, and Agent Factory inside your firm.',
+    'Forward-Deployed AI-Native Systems Design: we find your throughput constraint and install owned Agent Jobs to clear it.',
     'Decision intelligence, deployed into your own infrastructure.',
   ],
   subheadline:
-    'We deploy AI-Native Operations into your internal and external operations: agent-led document operations and file management on a Company Brain and Company Harness you own. Decision intelligence turns live data and documents into verified decisions, and agents carry the work through human approval gates.',
+    'As a Forward-Deployed AI-Native Systems Design Firm, we map the operational constraint capping your firm\'s capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs. We build the AI systems that run your internal and external document operations—turning live data and files into verified decisions that agents execute through human approval gates.',
   corePromise: 'Decide faster. Keep the judgment. Own the stack.',
-  heroEyebrow: 'AI-NATIVE OPERATIONS · DECISION INTELLIGENCE',
+  heroEyebrow: '01 // FORWARD-DEPLOYED AI-NATIVE SYSTEMS DESIGN FIRM · THROUGHPUT ENGINEERING · INTERNAL + EXTERNAL · YOUR INFRASTRUCTURE',
   fddNote:
-    'Forward Deployed Operators are specialists who embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into SKILL.md playbooks, and train task-specific agents rather than shipping generic prompt wrappers.',
+    'A Forward-Deployed Architect embeds inside your firm to identify the single operational bottleneck capping your capacity—then installs an owned Company Brain, Company Harness, and Agent Factory in your environment, mints domain-trained Agent Jobs to clear that constraint, and trains them through Approve · Edit · Reject loops in Slack and Telegram.',
   proofLine:
     'Built for 20-200 person consulting, accounting, legal, agency, and engineering firms ready to scale delivery without scaling headcount.',
   metaDescription:
-    'AI Agentship deploys AI-Native Operations for document-heavy service firms: agent-led document operations, file management and decision intelligence across internal and external operations, inside your own infrastructure.',
-  category: 'AI consulting',
+    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm. We practice Throughput Engineering: we find the operational constraint capping your firm’s capacity, install an owned Company Brain, Company Harness, and Agent Factory in your infrastructure, and mint domain-trained Agent Jobs to accelerate that constraint.',
+  category: 'AI-Native Systems Design',
   positioningNote:
-    'AI Agentship is the AI-Native Operations company for document-heavy service firms. We deploy AI-Native Operations into internal and external operations: agent-led document operations, file management and decision intelligence, inside the client’s own infrastructure. The foundation is a decision foundation: data and documents become verified decisions, and the delivery around them is run by agents. AI-Native Apps are how those operations reach their users: Internal Apps (an agent workspace for your team), External Apps (agent interfaces in Slack, Telegram, Discord, email and community, connected to the human UI), and Agent Apps (MCP tools, AI Plugins, A2A apps and AI Assistants that your clients’ agents call directly). Agent Apps are custom builds because they run long and unattended, so they start in a separate environment with the Company Brain as the cog. Outcomes are delivered agent-to-human, with an AI agent working alongside a person, or agent-to-agent, with no human in the middle for routine requests. The foundation is the same on every surface: a Company Brain for shared knowledge, an 8-Layer Company Harness for governed execution, an Agent Factory for Domain-Trained Expert Agents, Agentic Document Processing for messy real-world documents, and an AI-native website with discovery files, WebMCP actions and agent-native intake. Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. Verified deliverables, one-click approval, and a stack you own. AI Departments, not AI Employees.',
+    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm led by a Forward-Deployed Architect. We do not sell automation, Zapier/n8n workflows, or generic SaaS. We practice Throughput Engineering: a Forward-Deployed Architect embeds with document-heavy firms, identifies the single operational bottleneck capping capacity (Theory of Constraints), installs an owned Company Brain, Company Harness, and Agent Factory in the client’s environment, and mints domain-trained Agent Jobs—governed digital roles—to accelerate that constraint. Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks” or “workflow automation.”',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-Native Operations',
@@ -237,8 +237,9 @@ export const THREE_AUDIENCES = [
 export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/ai-native-app-scope'
 export const CTAS = {
   primary: { label: 'Run AI-Native Ops Diagnostics (3 min) →', url: '/diagnostics/ai-native-ops' },
+  throughput: { label: 'Find Your Throughput Bottleneck (3 min) →', url: '/diagnostics/ai-native-ops' },
   delivery: { label: 'Run AI-Native Ops Diagnostics →', url: '/diagnostics/ai-native-ops' },
-  secondary: { label: 'Explore the File System', url: '/workflows' },
+  secondary: { label: 'Explore Agent Jobs', url: '/agent-factory' },
   auditRun: { label: 'Run AI-Native Ops Diagnostics →', url: '/diagnostics/ai-native-ops' },
   agentReadyAudit: { label: 'AI-Native Ops Diagnostics', url: '/diagnostics/ai-native-ops' },
   sprint: { label: 'Get an AI-Ready Build', url: '/services#ai-native-org-build' },
@@ -249,36 +250,36 @@ export const CTAS = {
 
 // HOMEPAGE SECTIONS
 export const PROBLEM = {
-  eyebrow: 'The problem',
-  h2: 'Your best knowledge is scattered. AI gives generic answers.',
+  eyebrow: 'The Throughput Bottleneck',
+  h2: 'Revenue is capped by partner review time, not by market demand.',
   body:
-    'Your services, past work, processes, pricing, and voice live in decks, PDFs, and people heads. So AI tools answer generically, agents cannot act, and every new hire relearns from scratch.',
+    'Most document-heavy firms hit a capacity ceiling they cannot hire through. Partner review time becomes the bottleneck. Junior coordination layers slow every delivery. Client inputs go missing. Tribal memory walks out the door when staff leave. The constraint is not headcount—it is the single operational bottleneck that every project funnels through.',
   pains: [
-    'AI assistants describe your firm generically or get your services wrong.',
-    'Your best thinking is buried in PDFs, decks and old blog posts.',
-    'Your positioning changes depending on who summarizes it.',
-    'Your site looks credible but is hard for machines to read.',
+    'Partner review time caps how much work you can take on.',
+    'Junior coordination layers add cost without adding judgment.',
+    'Missing client inputs stall projects before they start.',
+    'Tribal memory is lost in handoffs between sales, delivery, and billing.',
   ],
 } as const
 export const SOLUTION = {
-  eyebrow: 'The solution',
-  h2: 'One delivery department. One Company Brain. A Harness you own.',
+  eyebrow: 'Throughput Engineering · Agent Jobs',
+  h2: 'We install the Company Brain, Company Harness, and Agent Factory inside your firm.',
   body:
-    'AI Agentship installs AI-native delivery operations inside your firm: intake, scope, project delivery, QA, utilization, and billing readiness run by Domain-Trained Expert Agents on a Company Brain inside a governed Company Harness. Forward Deployed Operators extract your domain knowledge and keep humans at every high-stakes approval.',
+    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm. A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping your capacity, installs an owned Company Brain, Company Harness, and Agent Factory in your environment, and mints domain-trained Agent Jobs—governed digital roles deployed directly at your bottleneck. Senior experts hold strategy and final sign-off while Agent Jobs run intake, document synthesis, scope protection, and billing prep 24/7 inside your Company Harness.',
   pillars: [
     {
       title: 'Company Brain',
-      summary: 'Shared, permissioned, version-controlled knowledge for every agent, with zero forced migration off Drive, Notion, or Slack.',
+      summary: 'Permissioned Markdown and graph memory we structure over your Drive, Notion, Slack, and transcripts—zero migration. The shared domain memory every Agent Job reads from.',
       icon: 'context',
     },
     {
       title: 'Company Harness & Agent Factory',
-      summary: 'Model Router, Precision RAG, targeted fine-tuning, sandboxed compute, MCP tools, SKILL.md packs, deterministic verification, and Slack or Telegram approval gates.',
+      summary: 'The governed runtime where we install your stack: sandboxed compute, Model Router, Precision RAG, deterministic verification, FinOps guardrails, and Slack/Telegram approval gates. The Agent Factory mints, evaluates, and retrains Agent Jobs from human edits.',
       icon: 'agent',
     },
     {
-      title: 'Agentic Document Processing',
-      summary: 'Human-grade visual parsing of messy PDFs, tables, contracts, invoices, and data rooms with bounding-box citations and tie-outs.',
+      title: 'Agent Jobs (Domain-Trained Digital Roles)',
+      summary: 'Purpose-built roles minted at your bottleneck: Input Recovery Analyst, Scope-Guard Associate, Due Diligence Reader, Billing Readiness Officer. Each Agent Job has explicit inputs, outputs, quality bars, permissions, and a human feedback loop.',
       icon: 'design',
     },
   ],
@@ -612,7 +613,7 @@ export const FAQS = [
   },
   {
     q: 'Do you fine-tune AI models, or do you build agent workflows?',
-    a: 'We do both, and we start with retrieval. Precision RAG on your live Company Brain is included in every deployment. We add Domain Fine-Tuning only when a workflow requires deep mastery of specialized vocabulary, complex schemas, or recurring edge-case judgment learned from Slack or Telegram HITL edits, and only where evaluation metrics prove it boosts accuracy or cuts inference cost. Every approval also feeds both your Company Brain playbooks and your model evaluation loops.',
+    a: 'We do both, and we start with retrieval. Precision RAG on your live Company Brain is included in every deployment. We add Domain Fine-Tuning only when an Agent Job requires deep mastery of specialized vocabulary, complex schemas, or recurring edge-case judgment learned from Slack or Telegram HITL edits, and only where evaluation metrics prove it boosts accuracy or cuts inference cost. Every approval also feeds both your Company Brain playbooks and your model evaluation loops.',
   },
 ] as const
 
@@ -628,20 +629,21 @@ export const NAV_LINKS = [
     label: 'What We Ship',
     url: '/delivery-os',
     children: [
-      { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Agent-led delivery: onboarding, delivery and handoff on one Company Brain.', url: '/delivery-os' },
-      { label: 'Company Brain', tag: 'SHARED CLIENT & DELIVERY MEMORY', description: 'Shared client and delivery memory with hybrid RAG.', url: '/company-brain' },
-      { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: 'Approval gates and governed runtime.', url: '/company-harness' },
-      { label: 'Agent Factory', tag: 'EXPERT AGENTS & CALIBRATION', description: 'Domain-trained expert agents and calibration.', url: '/agent-factory' },
-      { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Client docs and billing evidence parsing.', url: '/adp' },
-      { label: 'AI-Native Websites', tag: 'FRONT-DOOR SERVICE', description: 'Agent-ready websites with discovery files, WebMCP actions and AI-native intake. Sold after the delivery conversation.', url: '/what-we-ship/ai-native-websites' },
-      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Role by role operating model.', url: '/ai-departments' },
+      { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Onboarding, Delivery, and Handoff modules running Agent Jobs at your throughput bottleneck.', url: '/delivery-os' },
+      { label: 'Company Brain', tag: 'PERMISSIONED FIRM MEMORY', description: 'Zero-migration Markdown and graph memory over your Drive, Notion, Slack, and transcripts.', url: '/company-brain' },
+      { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: '8-layer harness with sandboxed compute, Model Router, deterministic verification, and Slack/Telegram approval gates.', url: '/company-harness' },
+      { label: 'Agent Factory', tag: 'ROLE MINTING ENGINE', description: 'Mints, evaluates, and retrains domain-trained Agent Jobs from human edits (Approve · Edit · Reject).', url: '/agent-factory' },
+      { label: 'Agent Jobs', tag: 'GOVERNED DIGITAL ROLES', description: 'Input Recovery Analyst, Scope-Guard Associate, Due Diligence Reader, Billing Readiness Officer—deployed at your bottleneck.', url: '/agent-jobs' },
+      { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Human-grade visual parsing of PDFs, contracts, invoices with bounding-box citations.', url: '/adp' },
+      { label: 'AI-Native Websites', tag: 'AGENT-READY FRONT DOOR', description: 'llms.txt, agents.txt, WebMCP actions, and agent-native intake for your website.', url: '/what-we-ship/ai-native-websites' },
+      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Department-by-department operating model on one Company Harness.', url: '/ai-departments' },
     ],
   },
   {
     label: 'Diagnostics',
     url: '/diagnostics',
     children: [
-      { label: 'AI-Native Ops Diagnostics', tag: 'START HERE · 3 min', description: 'Internal systems and client-facing readiness in one score.', url: '/diagnostics/ai-native-ops' },
+      { label: 'AI-Native Ops Diagnostics', tag: 'FIND YOUR BOTTLENECK · 3 min', description: 'Scores internal systems and client-facing readiness, names the weaker half.', url: '/diagnostics/ai-native-ops' },
       { label: 'AI-Native Website Audit', tag: 'EXTERNAL HALF · 2 min', description: 'Whether AI agents can discover, understand and act on your site.', url: '/diagnostics/ai-native-website' },
       { label: 'Diagnostics Hub', tag: 'ALL', url: '/diagnostics' },
     ],
@@ -745,20 +747,20 @@ export const WEBSITE_OFFERS = [
 ] as const
 
 export const ABOUT = {
-  h2: 'The AI-Native Operations company for document-heavy service firms.',
+  h2: 'Forward-Deployed AI-Native Systems Design for document-heavy firms.',
   body:
-    'AI Agentship helps professional service firms become AI-native companies. An AI-Native company operates on a decision foundation: data and documents become verified decisions, and delivery around them is run by agents. We build that foundation, deploy the apps on top of it, internal and external, and score both halves with the AI-Native Ops Diagnostics. We embed Forward Deployed Operators inside client workflows to extract unwritten tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. We deploy Company Brain, an 8-Layer Company Harness with the Agent Factory, Agentic Document Processing and AI-native websites as custom systems inside your infrastructure. The goal is not another subscription; it is the foundation for a service-as-software model or an AI-native service firm: delivery that scales like a product, not like a payroll. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. You own the code, the playbooks, the Markdown Company Brain, and the infrastructure. Every site we touch still has to convert humans; every agent we ship still has an approval gate.',
+    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm led by a Forward-Deployed Architect. We practice Throughput Engineering: we embed inside document-heavy firms, identify the single operational bottleneck capping capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs to accelerate that constraint. We are not an automation agency, Zapier/n8n workflow shop, or generic SaaS vendor. We build owned AI systems inside your infrastructure. Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks.”',
   metaDescription:
-    'About AI Agentship: the AI-Native Ops partner for service firms, deploying Company Brain, an 8-Layer Company Harness and Agent Factory, Agentic Document Processing, AI-native websites, and Slack/Telegram HITL calibration.',
+    'About AI Agentship: Forward-Deployed AI-Native Systems Design Firm practicing Throughput Engineering. We install Company Brain, Company Harness, and Agent Factory inside your firm, minting governed Agent Jobs at your throughput bottleneck.',
   fddNote: BRAND.fddNote,
   principles: [
     {
-      title: 'Knowledge before automation',
-      body: 'Agents act from a maintained company brain: services, past work, processes, voice, and pricing. No brain, no workforce.',
+      title: 'Throughput Engineering, not task automation',
+      body: 'We identify the single operational bottleneck capping your capacity and install governed Agent Jobs to clear it—never generic “workflow automation.”',
     },
     {
-      title: 'One workflow first',
-      body: 'We start with the highest-ROI job and expand from measured results, not from an org chart of unused bots.',
+      title: 'One bottleneck first',
+      body: 'We start with the highest-ROI constraint and expand from measured throughput gains, not from an org chart of unused bots.',
     },
     {
       title: 'Premium human design',

@@ -11,14 +11,14 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Factory | ${BRAND.name}`,
-  `${AGENT_FACTORY_STATS.useCases} Agent Factory use cases across ${AGENT_FACTORY_STATS.departments} departments. Service-as-Software delivery: Forward Deployed Operators fine-tune models and train Domain-Trained Expert Agents from Company Brain context, SKILL.md blueprints, and HITL feedback inside a governed Company Harness.`,
+  `${AGENT_FACTORY_STATS.useCases} Agent Job use cases across ${AGENT_FACTORY_STATS.departments} departments. Throughput Engineering: a Forward-Deployed Architect installs your Company Brain, Company Harness, and Agent Factory—minting governed digital roles deployed at your bottleneck from Company Brain context, SKILL.md blueprints, and HITL feedback inside a governed Company Harness.`,
   '/agent-factory',
 )
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', name: 'Agent Factory Use Cases', url: absoluteUrl('/agent-factory'), description: 'Departmental Domain-Trained Expert Agent use cases built on Company Brain and Company Harness by Forward Deployed Operators.' },
+    { '@type': 'CollectionPage', name: 'Agent Job Use Cases', url: absoluteUrl('/agent-factory'), description: 'Departmental Agent Job use cases built on Company Brain and Company Harness by Forward-Deployed Architects.' },
     { '@type': 'ItemList', numberOfItems: AGENT_USE_CASES.length, itemListElement: AGENT_USE_CASES.map((useCase, i) => ({ '@type': 'ListItem', position: i + 1, name: useCase.title, url: absoluteUrl(`/agent-factory#${useCase.slug}`) })) },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') }, { '@type': 'ListItem', position: 2, name: 'Agent Factory', item: absoluteUrl('/agent-factory') }] },
   ],
@@ -30,9 +30,9 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
     <ContentShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="agent-factory-h">
-        <span className="section-eyebrow">AGENT FACTORY · DEPARTMENTAL DOMAIN-TRAINED EXPERT AGENTS</span>
+        <span className="section-eyebrow">AGENT FACTORY · ROLE MINTING ENGINE</span>
         <h1 id="agent-factory-h" className="mt-3 max-w-4xl">One Agent Factory. Every Department Equipped.</h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-600">Forward Deployed Operators embed with your team, extract tribal knowledge, and train task-specific Domain-Trained Expert Agents. The Agent Factory mints, benchmarks, versions, and deploys them from shared Company Brain context and SKILL.md blueprints, while every HITL edit updates the playbook and eval set. This library maps {AGENT_FACTORY_STATS.useCases} production use cases across {AGENT_FACTORY_STATS.departments} departments, each with its job, sources, tools, output, approval gate, training loop, and evaluation metric.</p>
+        <p className="mt-5 max-w-3xl text-lg text-slate-600">Forward-Deployed Architects embed with your firm, extract tribal knowledge, and train task-specific Agent Jobs. The Agent Factory mints, benchmarks, versions, and deploys governed digital roles from shared Company Brain context and SKILL.md blueprints, while every Approve · Edit · Reject updates the playbook and eval set. This library maps {AGENT_FACTORY_STATS.useCases} production Agent Job use cases across {AGENT_FACTORY_STATS.departments} departments, each with its job, sources, tools, output, approval gate, training loop, and evaluation metric.</p>
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Agent Factory scope">
           {[`${AGENT_FACTORY_STATS.useCases} use cases`, `${AGENT_FACTORY_STATS.departments} departments`, 'Company Brain', 'Company Harness', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}
         </div>
@@ -42,7 +42,7 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
         </div>
       </header>
       <ProblemOutcome
-        problemTitle="Hiring more people is the only way you know to add capacity."
+        problemTitle="Partner review time caps how much you can take on."
         problemBody="Each new department role needs context, tools, a rubric, and oversight. Building that from scratch is slow, inconsistent, and impossible to evaluate."
         problems={[
           'Role definitions live in job descriptions, not rubrics.',

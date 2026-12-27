@@ -15,30 +15,30 @@ export const metadata: Metadata = metadataForPage(
 
 const modules = [
   {
-    name: 'Onboarding',
-    tag: 'CAPTURE + COMPLETE',
-    body: 'Every new client request becomes one tracked record with an owner, a deadline and a billing line. Missing documents, approvals and credentials are chased automatically.',
-    agents: ['Intake', 'Document Triage', 'Client Request', 'Kickoff Brief', 'Billing-Line Tagger'],
+    name: 'Bottleneck 01: Stalled Intake',
+    tag: 'AGENT JOB · INPUT RECOVERY ANALYST',
+    body: 'Every new client request becomes one tracked record with an owner, a deadline and a billing line. Missing documents, approvals and credentials are chased automatically so work starts immediately.',
+    agents: ['Input Recovery Analyst', 'Document Triage', 'Client Request Recovery', 'Kickoff Brief', 'Billing-Line Tagger'],
   },
   {
-    name: 'Delivery',
-    tag: 'RUN + PROTECT',
+    name: 'Bottleneck 02: Partner Routing & Scope Drift',
+    tag: 'AGENT JOB · SCOPE-GUARD ASSOCIATE',
     body: 'Scope is checked against the signed SOW, milestones and dependencies are tracked, status briefs write themselves, and quality routes to the right reviewer.',
-    agents: ['Scope-Guard', 'Project Coordinator', 'Status Reporter', 'QA Router', 'Deadline Risk', 'Capacity'],
+    agents: ['Scope-Guard Associate', 'Project Coordinator', 'Status Reporter', 'QA Router', 'Deadline Risk', 'Capacity'],
   },
   {
-    name: 'Handoff',
-    tag: 'BILL + COLLECT',
+    name: 'Bottleneck 03: Unbilled Work & Slow Cash',
+    tag: 'AGENT JOB · BILLING READINESS OFFICER',
     body: 'Time is reconciled against delivered artifacts, invoice evidence is assembled with citations, invoices are checked before they go out, and collections follow up.',
-    agents: ['Time Reconciliation', 'Billing Evidence', 'Invoice QA', 'Collections', 'Closeout'],
+    agents: ['Billing Readiness Officer', 'Time Reconciliation', 'Billing Evidence', 'Invoice QA', 'Collections', 'Closeout'],
   },
 ]
 
 const steps = [
-  ['Diagnose', 'Run the free AI-Native Ops Diagnostics. It scores the internal systems and the client-facing side, names the weaker half, and points to the first module to install.'],
-  ['Map', 'We agree on the baseline: where work stalls, what repeats, what it costs, and which module fixes it first.'],
-  ['Install', 'We deploy the module on your Company Brain inside your existing tools, with approval gates on every high-stakes action.'],
-  ['Operate', 'You run it yourself, or we run your delivery as your agency - fulfillment, client management and client service - with an SLA and a monthly capacity commitment.'],
+  ['Diagnose', 'Run the free AI-Native Ops Diagnostics. It scores your internal systems and client-facing operation, names the weaker half, and points to the first Agent Job to deploy.'],
+  ['Map', 'We agree on the baseline: where work stalls, what repeats, what it costs, and which Agent Job fixes it first.'],
+  ['Install', 'We deploy the Company Brain and Agent Factory in your environment and mint the first Agent Job at your bottleneck, with approval gates on every high-stakes action.'],
+  ['Operate', 'You run it yourself, or we run your delivery as your Forward-Deployed Systems Design Firm—with an SLA and monthly capacity commitment.'],
 ]
 
 const metrics = [
@@ -58,12 +58,12 @@ const offers = [
 ]
 
 const faqs = [
-  { q: 'What is the Client Delivery OS?', a: 'An operating system for a professional services delivery department. It runs three modules - Onboarding, Delivery and Handoff - with domain-trained agents on one Company Brain, inside the tools the firm already uses.' },
-  { q: 'Is it custom software?', a: 'No. It is one template configured to your firm: connectors, fields, approval rules, tone and SKILL.md. That is why it ships in weeks instead of quarters.' },
-  { q: 'Do you replace our PSA, CRM or time system?', a: 'No. The OS reads and writes through governed connectors to your existing stack. You keep your systems of record.' },
-  { q: 'What does a human approve?', a: 'Anything external or high-stakes: sending a client email, issuing an invoice, changing a commitment. Agents draft, check and route; people approve, edit or reject.' },
+  { q: 'What is Throughput Engineering?', a: 'Throughput Engineering identifies the single operational bottleneck capping your firm’s capacity, then installs an owned Company Brain, Company Harness, and Agent Factory with governed Agent Jobs to accelerate that constraint.' },
+  { q: 'Is it custom software?', a: 'No. It is one owned stack configured to your firm: Company Brain, Company Harness, Agent Factory, and SKILL.md playbooks. That is why it ships in weeks instead of quarters.' },
+  { q: 'Do you replace our PSA, CRM or time system?', a: 'No. The stack reads and writes through governed MCP connectors to your existing stack. You keep your systems of record.' },
+  { q: 'What does a human approve?', a: 'Anything external or high-stakes: sending a client email, issuing an invoice, changing a commitment. Agent Jobs draft, check and route; people approve, edit or reject in Slack or Telegram.' },
   { q: 'Who owns it?', a: 'You do. The Company Brain, SKILL.md playbooks and integration code live in your infrastructure. The managed runtime is optional.' },
-  { q: 'What does fulfillment mean here?', a: 'Delivery is fulfillment: fulfilling the engagement you sold, profitably. Firms often call it fulfillment or service delivery. We mean the same work - intake to handoff - and we measure it in capacity, margin and cash.' },
+  { q: 'What is an Agent Job?', a: 'A governed digital role minted by the Agent Factory—such as Input Recovery Analyst, Scope-Guard Associate, or Billing Readiness Officer—deployed directly at your throughput bottleneck.' },
 ]
 
 const jsonLd = {

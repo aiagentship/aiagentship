@@ -1,33 +1,33 @@
 const COMPARISON_ROWS = [
   {
-    "aspect": "Company knowledge",
-    "others": "Context pasted into each conversation",
-    "us": "Approved sources, research methods, definitions, and prior work"
+    "aspect": "Capacity model",
+    "others": "Linear headcount scaling—more clients means more junior staff.",
+    "us": "Throughput Engineering—owned Company Brain, Company Harness, and Agent Factory scale capacity without linear payroll."
   },
   {
-    "aspect": "Research",
-    "others": "Search and assembly repeated for each brief",
-    "us": "Repeatable source finding, evidence extraction, and brief drafting"
+    "aspect": "Bottleneck",
+    "others": "Partner review time caps revenue; every project funnels through senior review.",
+    "us": "Agent Jobs run at your bottleneck—intake, scope protection, billing prep—24/7 inside your Company Harness."
   },
   {
-    "aspect": "Reports and dashboards",
-    "others": "Manual updates assembled across tools",
-    "us": "Briefs, reports, and dashboards grounded in your data and definitions"
+    "aspect": "Institutional memory",
+    "others": "Tribal memory lost in handoffs; every new hire relearns from scratch.",
+    "us": "Every human edit in Slack/Telegram updates SKILL.md and eval sets—context compounds, never resets."
   },
   {
-    "aspect": "Tool access",
-    "others": "Permissions considered separately from the task",
-    "us": "Per-agent permissions and approved MCP/API tool access"
+    "aspect": "Value anchor",
+    "others": "\"Saving hours on tasks\" and generic workflow automation.",
+    "us": "Organizational throughput, revenue capacity per partner, and payroll leverage."
   },
   {
-    "aspect": "Review",
-    "others": "An output that the user must check without a defined path",
-    "us": "Claim-level source context, visible gaps, and a named expert reviewer"
+    "aspect": "Ownership",
+    "others": "Platform lock-in; you rent the automation.",
+    "us": "You own the Company Brain, Agent Factory, and all Agent Jobs—zero lock-in."
   },
   {
-    "aspect": "Client work",
-    "others": "Client context handled manually across projects",
-    "us": "Data boundaries and activity records specified for the agreed implementation"
+    "aspect": "Human control",
+    "others": "Agents act autonomously with no clear review path.",
+    "us": "Approve · Edit · Reject in Slack/Telegram on every high-stakes action."
   }
 ]
 
@@ -40,10 +40,10 @@ export function DifferentiationSection() {
             What makes the difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Sourced research people can inspect and reuse.
+            Throughput Engineering, Not Task Automation.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-            Approved sources, clear methods, focused agent tasks, and visible evidence help teams check each brief and improve the workflow.
+            A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping your capacity, and installs governed Agent Jobs to clear it. Value is anchored to throughput, payroll leverage, and revenue capacity per partner.
           </p>
         </div>
 

@@ -4,70 +4,75 @@ import { Brain, MessagesSquare, Workflow, TrendingUp } from "lucide-react"
 const MODULES = [
   {
     icon: Brain,
-    name: "Brain",
-    os: "Knowledge OS",
-    tagline: "Agents read from structured knowledge before they act",
-    points: ["agent rules & business rules", "Decision trees & logic", "Grounding layer"],
+    name: "Company Brain",
+    os: "Permissioned Firm Memory",
+    tagline: "Markdown and graph memory over your Drive, Notion, Slack, and transcripts",
+    points: ["Zero migration", "Permissioned, version-controlled", "Shared by every Agent Job"],
   },
   {
     icon: MessagesSquare,
-    name: "Portal",
-    os: "Visibility Layer",
-    tagline: "Full visibility into what agents know and do",
-    points: ["Agent decision logs", "Audit trails & compliance", "Real-time monitoring"],
+    name: "Company Harness",
+    os: "Governed Runtime",
+    tagline: "8-layer harness where Agent Jobs run with approval gates",
+    points: ["Sandboxed compute", "Deterministic verification", "Slack & Telegram gates"],
   },
   {
     icon: Workflow,
-    name: "Flow",
-    os: "AgentOps Integration",
-    tagline: "Orchestrate agents reliably across tools",
-    points: ["Tool integration", "Workflow automation", "Grounded execution"],
+    name: "Agent Factory",
+    os: "Role Minting Engine",
+    tagline: "Mints, evaluates, and retrains domain-trained Agent Jobs",
+    points: ["SKILL.md playbooks", "Golden eval sets", "HITL feedback loops"],
   },
   {
     icon: TrendingUp,
-    name: "Rev",
-    os: "Specialized Systems",
-    tagline: "Custom knowledge systems for complex operations",
-    points: ["Domain-specific schemas", "Advanced retrieval", "Multi-agent coordination"],
+    name: "Agent Jobs",
+    os: "Governed Digital Roles",
+    tagline: "Deployed at your throughput bottleneck",
+    points: ["Input Recovery Analyst", "Scope-Guard Associate", "Billing Readiness Officer"],
   },
 ]
 
 const STEPS = [
   {
     step: "01",
-    title: "Audit & Structure",
-    description: "We map your operations and rules  -  then structure them into a Knowledge System that governs how your agents operate reliably.",
+    title: "Diagnose the Bottleneck",
+    description: "Run the free AI-Native Ops Diagnostics. It scores your internal systems and client-facing operation, names the weaker half, and points to the first Agent Job to deploy.",
   },
   {
     step: "02",
-    title: "Build & Connect",
-    description: "We deploy the Knowledge System into your agent infrastructure  -  wired into your tools with production-grade grounding and governance.",
+    title: "Map the Constraint",
+    description: "We agree on the baseline: where work stalls, what repeats, what it costs, and which Agent Job fixes it first.",
   },
   {
     step: "03",
-    title: "Operate & Optimize",
-    description: "Your agents run on the Knowledge System. We continuously optimize coverage, expand tool access, and evolve the system as you scale.",
+    title: "Install & Mint",
+    description: "We deploy the Company Brain and Agent Factory in your environment and mint the first Agent Job at your bottleneck, with approval gates on every high-stakes action.",
+  },
+  {
+    step: "04",
+    title: "Operate & Scale",
+    description: "You run it yourself, or we run your delivery as your Forward-Deployed Systems Design Firm—with an SLA and monthly capacity commitment.",
   },
 ]
 
 const WORKFLOW_TIERS = [
   {
-    name: "Knowledge Layer",
-    description: "agent rules and business rules grounding your agents",
-    details: "Structured Knowledge Architecture, Decision Trees, Business Rules, and Organizational Memory that agents read before acting",
-    outcome: "Grounded, rule-based agent operations",
+    name: "Company Brain",
+    description: "Permissioned firm memory every Agent Job reads from",
+    details: "Structured Markdown and graph memory synced from Drive, Notion, Slack, and transcripts—zero forced migration.",
+    outcome: "Every Agent Job operates from verified firm truth.",
   },
   {
-    name: "AgentOps Integration Layer",
-    description: "The layer between agents and your tools",
-    details: "Governance layer managing what agents can access and do, with audit trails and compliance logging across all integrations",
-    outcome: "Controlled, auditable agent execution",
+    name: "Company Harness",
+    description: "Governed runtime where Agent Jobs execute",
+    details: "8-layer harness with sandboxed compute, Model Router, Precision RAG, deterministic verification, and FinOps guardrails.",
+    outcome: "Controlled, auditable Agent Job execution.",
   },
   {
-    name: "Custom Systems",
-    description: "Specialized knowledge infrastructure for your domain",
-    details: "Proprietary schemas, advanced retrieval, multi-agent coordination, and white-label customization built for your operations",
-    outcome: "Autonomous operations at machine scale",
+    name: "Agent Factory",
+    description: "Role minting engine for governed digital roles",
+    details: "Mints, benchmarks, versions, and deploys Agent Jobs from shared Company Brain context and SKILL.md blueprints.",
+    outcome: "Domain-trained Agent Jobs at your bottleneck.",
   },
 ]
 
@@ -78,13 +83,13 @@ export function ShipOsSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
           <p className="text-sm font-mono tracking-widest uppercase text-accent font-semibold">
-            The agentic research system foundation
+            Throughput Engineering · Agent Jobs
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
-            Designing Human-Agent Operating Systems
+            We Install the Company Brain, Company Harness, and Agent Factory Inside Your Firm
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed text-pretty">
-            We build agentic research systems around your company knowledge, data, and tools. Research workspaces and reports use that foundation, with supporting infrastructure for context, permissions, and review.
+            A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping your capacity, and installs an owned Company Brain, Company Harness, and Agent Factory—minting domain-trained Agent Jobs to clear that constraint.
           </p>
         </div>
 
@@ -124,10 +129,10 @@ export function ShipOsSection() {
           <div className="max-w-2xl">
             <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-3">How it works</p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              From operational chaos to a system that ships itself
+              From capacity ceiling to owned throughput system
             </h3>
           </div>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-4 gap-4">
             {STEPS.map((s) => (
               <div key={s.step} className="glass-panel glass-interactive p-6 flex flex-col gap-3">
                 <span className="text-3xl font-mono font-semibold text-foreground/20 tabular-nums">{s.step}</span>
@@ -141,9 +146,9 @@ export function ShipOsSection() {
         {/* Service access tiers - Workflow */}
         <div className="flex flex-col gap-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-3">How clients access our services</p>
+            <p className="text-sm font-mono tracking-widest uppercase text-muted-foreground mb-3">The stack we install</p>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground text-balance">
-              Productized Business Model
+              Three-Layer Agent Infrastructure
             </h3>
           </div>
           
@@ -166,7 +171,7 @@ export function ShipOsSection() {
           {/* Footer description */}
           <div className="border-t border-hairline pt-6">
             <p className="text-sm text-muted-foreground leading-relaxed">
-              These layers work as one agentic business system. Your knowledge, workspaces, tools, workflows, and people are coordinated through a shared orchestration layer built for the way your company delivers client work.
+              The Agent Factory mints Agent Jobs from human edits (Approve · Edit · Reject in Slack/Telegram → SKILL.md + golden eval sets). Every correction trains the next run. Accuracy compounds.
             </p>
           </div>
         </div>
@@ -174,9 +179,9 @@ export function ShipOsSection() {
         {/* CTA */}
         <div className="glass-panel glass-interactive flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border border-hairline   p-8">
           <div className="max-w-xl">
-                <h3 className="text-xl font-semibold text-foreground">Ready to build your agentic business system?</h3>
+                <h3 className="text-xl font-semibold text-foreground">Ready to clear your throughput bottleneck?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-              Talk to our AI agent about which modules your agency needs first.
+              Book a Throughput Engineering scoping call. We diagnose, map, and install your first Agent Job in two weeks.
             </p>
           </div>
           <a
@@ -185,7 +190,7 @@ export function ShipOsSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Research System Starter
+Book a Scoping Call
           </a>
         </div>
       </div>

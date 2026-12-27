@@ -1,15 +1,15 @@
-const peopleLed = [
-  { title: 'Linear Headcount Scaling', body: 'Doubling client volume requires hiring, training, and managing double the junior associates and PMs.' },
-  { title: 'Context Lost in Handoffs', body: 'Decisions and context vanish in manual handoffs between sales, junior staff, Slack threads, and billing.' },
-  { title: 'Fragile Tribal Memory', body: 'When junior staff leave or switch projects, institutional context resets and output quality fluctuates.' },
-  { title: 'Partner Time Spent on Rework', body: 'Senior partners spend half their week reviewing sloppy first drafts and chasing missing client inputs.' },
+const legacy = [
+  { title: 'Partner Review Time Caps Revenue', body: 'Every project funnels through partner review. You cannot take on more clients because senior review time is the bottleneck.' },
+  { title: 'Junior Coordination Layer', body: 'Intake, coordination, status reporting, and QA land on junior staff who lack judgment, creating rework and delays.' },
+  { title: 'Missing Client Inputs Stall Projects', body: 'Documents, approvals, and credentials go missing. Work stalls before it starts, and milestone billing slips.' },
+  { title: 'Tribal Memory Walks Out the Door', body: 'When staff leave or switch projects, institutional context resets. Output quality fluctuates and every new hire relearns from scratch.' },
 ]
 
-const agentLed = [
-  { title: 'Elastic Capacity', body: 'Serve more clients on the same Company Brain and Harness without adding linear payroll.' },
-  { title: 'Verified Decisions, Client to Cash', body: 'Scope Guard, Input Recovery, and Billing agents turn every SOW change and unbilled deliverable into a verified decision before it is lost.' },
-  { title: 'Compounding Institutional Memory', body: 'Every human edit in Slack or Telegram updates SKILL.md and eval sets, making the next run sharper.' },
-  { title: 'Margin That Compounds', body: 'Senior talent wakes up to verified drafts and one-click Approve · Edit · Reject cards instead of admin bottlenecks.' },
+const forwardDeployed = [
+  { title: 'Throughput Engineering', body: 'A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping capacity, and installs an owned Company Brain, Company Harness, and Agent Factory in your environment.' },
+  { title: 'Agent Jobs at Your Bottleneck', body: 'Governed digital roles—Input Recovery Analyst, Scope-Guard Associate, Billing Readiness Officer—deployed directly at your constraint to run intake, scope protection, and billing prep 24/7.' },
+  { title: 'Compounding Institutional Memory', body: 'Every human edit in Slack or Telegram updates SKILL.md and golden eval sets, making the next run sharper. Context compounds instead of resetting.' },
+  { title: 'Payroll Leverage', body: 'Senior experts hold strategy and final sign-off while Agent Jobs handle routine execution. Revenue capacity per partner increases without linear headcount.' },
 ]
 
 export function DeliveryModelShift() {
@@ -18,21 +18,21 @@ export function DeliveryModelShift() {
       <div className="mx-auto max-w-7xl">
         <div className="max-w-4xl">
           <span className="section-eyebrow font-tech">[ THE OPERATING MODEL SHIFT ]</span>
-          <h2 id="delivery-shift-h" className="mt-3">From People-Led Delivery to Agent-Led Delivery.</h2>
+          <h2 id="delivery-shift-h" className="mt-3">From People-Led Bottlenecks to Forward-Deployed Throughput.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Traditional firms rely on senior experts guiding strategy while junior headcount handles research, coordination, and routine execution. We replace the fragile junior coordination layer with a governed Agentic Workforce, so your senior talent focuses on high judgment client work while agents run intake, execution, scope protection, and billing prep.
+            Traditional firms rely on senior experts guiding strategy while junior headcount handles research, coordination, and routine execution. The result: partner review time caps revenue. We replace the fragile junior coordination layer with an owned Company Brain, Company Harness, and Agent Factory—minting governed Agent Jobs that clear your throughput constraint. Your senior talent focuses on high judgment client work while Agent Jobs run intake, document synthesis, scope protection, and billing prep inside your Company Harness.
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <article className="rounded-2xl border border-slate-200 bg-[#F5F5F7] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">PEOPLE-LED DELIVERY // LEGACY PYRAMID</p>
+              <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">PEOPLE-LED BOTTLENECKS // LEGACY MODEL</p>
               <span className="font-tech rounded-full border border-slate-300 bg-white px-2 py-1 text-[9px] text-slate-500">LEGACY</span>
             </div>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">Senior experts guide strategy and quality while junior staff handle research, intake, coordination, and routine execution.</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">Senior experts guide strategy while junior staff handle research, intake, coordination, and routine execution. Revenue is capped by partner review time.</p>
             <ul className="mt-5 space-y-3">
-              {peopleLed.map((item) => (
+              {legacy.map((item) => (
                 <li key={item.title} className="flex gap-3">
                   <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-[12px] font-bold text-slate-400">!</span>
                   <span>
@@ -46,12 +46,12 @@ export function DeliveryModelShift() {
 
           <article className="rounded-2xl border-2 border-[#0D4A36] bg-white p-6 shadow-[0_16px_40px_rgba(13,74,54,.10)] md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-tech text-[11px] uppercase tracking-wide text-[#0D4A36]">AGENT-LED DELIVERY // SERVICE-AS-SOFTWARE</p>
+              <p className="font-tech text-[11px] uppercase tracking-wide text-[#0D4A36]">FORWARD-DEPLOYED THROUGHPUT // AGENT FACTORY MODEL</p>
               <span className="font-tech rounded-full border border-[#0D4A36]/30 bg-[#F7FAF8] px-2 py-1 text-[9px] text-[#0D4A36]">RECOMMENDED ARCHITECTURE</span>
             </div>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">Senior experts guide strategy and final sign off while domain trained AI agents handle intake, research, execution, and billing evidence.</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">A Forward-Deployed Architect installs your Company Brain, Company Harness, and Agent Factory—minting Agent Jobs that run at your bottleneck with human approval gates.</p>
             <ul className="mt-5 space-y-3">
-              {agentLed.map((item) => (
+              {forwardDeployed.map((item) => (
                 <li key={item.title} className="flex gap-3">
                   <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#0D4A36] text-[12px] font-bold text-white">✓</span>
                   <span>
@@ -65,8 +65,8 @@ export function DeliveryModelShift() {
         </div>
 
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center">
-          <p className="max-w-4xl text-[15px] leading-relaxed text-slate-700">Whether you are a solo founder scaling without hires or a 50-person firm protecting EBITDA margins, your expertise stays human, while execution becomes software.</p>
-          <a href="#agentic-workforce" className="glass-button shrink-0">See the Domain-Trained Agents ↓</a>
+          <p className="max-w-4xl text-[15px] leading-relaxed text-slate-700">Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks.”</p>
+          <a href="/diagnostics/ai-native-ops" className="glass-button shrink-0">Find Your Throughput Bottleneck →</a>
         </div>
       </div>
     </section>

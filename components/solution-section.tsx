@@ -1,30 +1,26 @@
 import Link from 'next/link'
 import { SITE_CTA_URL, SITE_SOLUTION } from '@/lib/site-content'
-const INTEGRATIONS = [
-  "AI models", "Company sources", "Approved tools", "Research methods",
-  "Source links", "Brief formats", "Access rules", "Quality checks",
-]
 
 const CAPABILITIES = [
   {
-    "title": "Questions",
-    "description": "Define the scope, owner, and decision."
+    "title": "Bottleneck Diagnosis",
+    "description": "Identify the single operational constraint capping your firm’s capacity."
   },
   {
-    "title": "Sources",
-    "description": "Establish approved information and freshness requirements."
+    "title": "Stack Installation",
+    "description": "Deploy Company Brain, Company Harness, and Agent Factory in your environment."
   },
   {
-    "title": "Methods",
-    "description": "Document how evidence is collected and assessed."
+    "title": "Agent Job Minting",
+    "description": "Create governed digital roles deployed directly at your bottleneck."
   },
   {
-    "title": "Agents",
-    "description": "Configure bounded tasks, tool access, and stopping conditions."
+    "title": "HITL Training",
+    "description": "Approve · Edit · Reject in Slack/Telegram feeds back into SKILL.md and eval sets."
   },
   {
-    "title": "Review",
-    "description": "Check material claims, uncertainty, and conclusions."
+    "title": "Throughput Scaling",
+    "description": "Add Agent Jobs as capacity gains materialize, without linear headcount."
   }
 ]
 
@@ -37,13 +33,13 @@ export function SolutionSection() {
           <div className="flex flex-col gap-8">
             <div>
               <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-                The research system
+                Throughput Engineering · Agent Jobs
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
                 {SITE_SOLUTION.headline}
               </h2>
               <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-                {SITE_SOLUTION.description} <Link href="/guides/agentic-research-system" className="text-accent underline underline-offset-4">See how the system is built.</Link>
+                {SITE_SOLUTION.description} <Link href="/diagnostics/ai-native-ops" className="text-accent underline underline-offset-4">Run the bottleneck diagnostic.</Link>
               </p>
             </div>
 
@@ -70,7 +66,7 @@ export function SolutionSection() {
               href={SITE_CTA_URL} data-cta="primary"
               className="glass-button glass-button--primary"
             >
-              Get Research System Starter
+              Book a Scoping Call
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -81,7 +77,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Agentic Research Systems</span>
+                <span className="text-xs font-mono text-muted-foreground">Throughput Engineering Stack</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
@@ -92,20 +88,25 @@ export function SolutionSection() {
               {/* Center node */}
               <div className="p-6 flex flex-col items-center gap-6">
                 <div className="border-2 border-accent rounded-2xl px-6 py-3 text-sm font-semibold text-accent bg-accent/5 text-center">
-                  Agentic Research System
-                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Sources · Method · Agents · Briefs · Review</div>
+                  Agent Factory · Role Minting Engine
+                  <div className="text-xs font-mono font-normal text-muted-foreground mt-1">Company Brain · Company Harness · Agent Jobs</div>
                 </div>
 
                 {/* Connector lines */}
                 <div className="flex items-center gap-3">
                   <div className="h-px flex-1 bg-hairline" />
-                  <span className="text-xs font-mono text-muted-foreground">integrates with</span>
+                  <span className="text-xs font-mono text-muted-foreground">feeds into</span>
                   <div className="h-px flex-1 bg-hairline" />
                 </div>
 
                 {/* Existing tools */}
                 <div className="grid grid-cols-4 gap-2 w-full">
-                  {INTEGRATIONS.map((tool) => (
+                  {[
+                "Google Drive",
+                "Notion",
+                "Slack",
+                "Telegram",
+              ].map((tool) => (
                     <div
                       key={tool}
                       className="glass-inset border border-hairline  px-2 py-1.5 text-xs font-mono text-muted-foreground text-center  hover:border-foreground/30 hover:text-foreground transition-colors"
@@ -118,17 +119,17 @@ export function SolutionSection() {
                 {/* Output row */}
                 <div className="flex items-center gap-3 w-full">
                   <div className="h-px flex-1 bg-hairline" />
-                  <span className="text-xs font-mono text-muted-foreground">enables</span>
+                  <span className="text-xs font-mono text-muted-foreground">produces</span>
                   <div className="h-px flex-1 bg-hairline" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 w-full">
                   {[
-                    "Sourced briefs",
-                    "Reusable methods",
-                    "Evidence trails",
-                    "Expert review",
-                  ].map((output) => (
+                "Governed Agent Jobs",
+                "SKILL.md Playbooks",
+                "Golden Eval Sets",
+                "Throughput Gains",
+              ].map((output) => (
                     <div
                       key={output}
                       className="border border-accent/20 rounded-xl px-3 py-2 text-xs text-accent/70 text-center bg-accent/5"
@@ -141,7 +142,7 @@ export function SolutionSection() {
             </div>
 
             <p className="text-sm text-muted-foreground text-center font-mono">
-              One recurring question. One documented method your team can run again.
+              One bottleneck. One owned stack. Measured throughput gains.
             </p>
           </div>
         </div>
