@@ -33,10 +33,9 @@ export type RevenueAudit = {
   recoveryStack: string[]
 }
 
-// Throughput & Bottleneck Diagnostic — built for a Forward-Deployed
-// AI-Native Systems Design Firm. Every question maps directly to quantifying
-// trapped partner capacity and prescribing a specific Company Brain +
-// Agent Job MCP deployment.
+// Throughput & Bottleneck Diagnostic for AI Agentship, a Forward-Deployed
+// AI-Native Systems Design Firm. Questions map to trapped partner capacity
+// and a prescribed Company Brain + Agent Job MCP deployment.
 export const REVENUE_AUDITS: RevenueAudit[] = [
   {
     slug: 'ai-native-ops',
@@ -48,7 +47,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
       'Ten questions across four steps quantify trapped partner capacity, identify your primary delivery bottleneck, and prescribe the first governed Agent Job to deploy via MCP.',
     cta: 'Generate My Agent Job Blueprint',
     who:
-      'Professional service firms — consulting, accounting, tax & bookkeeping, legal & legal ops, marketing/creative agencies, regulatory/compliance advisory, recruitment/executive search, M&A/PE due diligence.',
+      'Professional service firms: consulting, accounting, tax & bookkeeping, legal & legal ops, marketing and creative agencies, regulatory and compliance advisory, recruitment and executive search, M&A and PE due diligence.',
     diagnoses: [
       'Throughput bottleneck: where partner capacity is trapped',
       'Internal Ops Score: documents, data, decisions, delivery',
@@ -72,7 +71,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
     firstWorkflow:
       'Ten questions quantify trapped partner capacity and prescribe the first Company Brain + Agent Job MCP deployment.',
     paidNextStep: 'Delivery OS',
-    // ── Step 1: Commercial Economics & Capacity Ceiling (3 Questions) ──
+    // ── Step 1: Firm Profile & Commercial Model ──
     step1: [
       {
         id: 'firm_type',
@@ -95,117 +94,88 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
         options: ['1–10 people', '11–50 people', '51–200 people', '200+ people'],
       },
       {
-        id: 'pricing_and_realization',
-        label: 'How do you price work, and what is your current fee realization rate?',
+        id: 'billing_model',
+        label: 'Primary billing model',
         type: 'single',
-        options: [
-          'Fixed-Fee SOWs — 90%+ realization (tight)',
-          'Fixed-Fee SOWs — 80–90% (mild leakage)',
-          'Fixed-Fee SOWs — 70–80% (heavy write-downs)',
-          'Fixed-Fee SOWs — Under 70% / Not tracked',
-          'Monthly Retainers — 90%+ realization (tight)',
-          'Monthly Retainers — 80–90% (mild leakage)',
-          'Monthly Retainers — 70–80% (heavy write-downs)',
-          'Monthly Retainers — Under 70% / Not tracked',
-          'Time & Materials — 90%+ realization (tight)',
-          'Time & Materials — 80–90% (mild leakage)',
-          'Time & Materials — 70–80% (heavy write-downs)',
-          'Time & Materials — Under 70% / Not tracked',
-          'RFP / Tender-Driven — 90%+ realization (tight)',
-          'RFP / Tender-Driven — 80–90% (mild leakage)',
-          'RFP / Tender-Driven — 70–80% (heavy write-downs)',
-          'RFP / Tender-Driven — Under 70% / Not tracked',
-        ],
+        options: ['Fixed-Fee SOWs', 'Monthly Retainers', 'Hourly / Time & Materials', 'RFP / Tender-Driven'],
       },
     ],
-    // ── Step 2: Document & Evidence Friction (3 Questions) ──
+    // ── Step 2: Throughput Bottleneck & Capacity Leak ──
     step2: [
       {
-        id: 'delivery_bottleneck',
+        id: 'throughput_bottleneck',
         label: 'If you signed 3 new flagship clients tomorrow, what breaks first?',
         type: 'single',
         options: [
-          'Partner bandwidth — Senior leaders cannot review drafts or scope new deals any faster.',
-          'Intake & onboarding — Projects stall waiting on client files, access, and missing answers.',
-          'Bid & proposal capacity — We have to pass on RFPs/tenders because assembling responses takes too long.',
-          'Junior rework & QA — Associates spend days fixing formatting, citations, and math errors.',
+          'Partner bandwidth: senior leaders cannot review drafts or scope new deals any faster.',
+          'Intake & onboarding: projects stall waiting on client files, access, and missing answers.',
+          'Bid & proposal capacity: we pass on RFPs/tenders because assembling responses takes too long.',
+          'Junior rework & QA: associates spend days fixing formatting, citations, and math errors.',
         ],
         connectorMap: {
-          'Partner bandwidth — Senior leaders cannot review drafts or scope new deals any faster.': 'Scope-Guard & Delivery Agent MCP',
-          'Intake & onboarding — Projects stall waiting on client files, access, and missing answers.': 'Client Input Recovery Agent MCP',
-          'Bid & proposal capacity — We have to pass on RFPs/tenders because assembling responses takes too long.': 'Tender & Bid / Document Reader MCP',
-          'Junior rework & QA — Associates spend days fixing formatting, citations, and math errors.': 'Client Input Recovery Agent MCP',
+          'Partner bandwidth: senior leaders cannot review drafts or scope new deals any faster.': 'Scope-Guard & Delivery Agent MCP',
+          'Intake & onboarding: projects stall waiting on client files, access, and missing answers.': 'Client Input Recovery Agent MCP',
+          'Bid & proposal capacity: we pass on RFPs/tenders because assembling responses takes too long.': 'Tender & Bid / Document Reader MCP',
+          'Junior rework & QA: associates spend days fixing formatting, citations, and math errors.': 'Client Input Recovery Agent MCP',
         },
       },
       {
-        id: 'missing_docs_days',
-        label: 'How many days does a typical engagement sit idle waiting on missing client documents, credentials, or approvals?',
+        id: 'partner_routing_load',
+        label: 'How many hours per week do senior leaders spend as human routers (chasing status, verifying sources, approving routine work)?',
         type: 'single',
-        options: ['0–2 days', '3–7 days', '8–14 days', '15+ days (chronic stalling)'],
-      },
-      {
-        id: 'scope_creep_drift',
-        label: 'When a client asks for "one quick addition" in Slack, email, or a call, how often does it get delivered without a signed change order?',
-        type: 'single',
-        options: ['Rarely (<5%)', 'Occasionally (10–20%)', 'Frequently (25–40%)', 'Almost always (40%+ unbilled drift)'],
+        options: ['Under 5 hrs/wk', '5–12 hrs/wk', '12–20 hrs/wk', '20+ hrs/wk'],
       },
       {
         id: 'workpaper_quality',
         label: 'When a senior partner spots a mistake in a draft, where does that correction go?',
         type: 'single',
-        options: ['Fixed in the doc, forgotten next week (Zero compounding memory)', 'Mentioned in Slack/email, rarely added to SOPs', 'Captured into versioned playbooks and QA checklists'],
+        options: [
+          'Fixed in the doc, forgotten next week (zero compounding memory)',
+          'Mentioned in Slack/email, rarely added to SOPs',
+          'Captured into versioned playbooks and QA checklists',
+        ],
       },
     ],
-    // ── Step 3: Verification, Auditability & Risk (2 Questions) ──
+    // ── Step 3: Governance, Stack & Approval Gates ──
     step3: [
       {
-        id: 'deliverable_risk',
-        label: 'What happens if a deliverable goes out with an unverified number, missed contract clause, or wrong citation?',
+        id: 'biggest_blocker',
+        label: 'Biggest blocker to AI execution',
         type: 'single',
-        options: ['Client annoyance / minor rework', 'Fee write-downs or delayed invoice sign-off', 'Regulatory penalties, audit failure, or malpractice liability'],
+        options: [
+          'Fear of hallucinations or unverified math on client deliverables',
+          'Client confidentiality, compliance, or data residency rules',
+          'No control over what AI sends externally to clients',
+          'Agents forget our rules and repeat the same mistakes',
+        ],
       },
       {
-        id: 'partner_routing_load',
-        label: 'How many hours per week do senior leaders spend acting as human routers (chasing status, verifying sources, or approving routine work)?',
+        id: 'approval_channel',
+        label: 'Primary approval channel',
         type: 'single',
-        options: ['Under 5 hrs/wk', '5–12 hrs/wk', '12–20 hrs/wk', '20+ hrs/wk'],
+        options: ['Slack', 'Microsoft Teams', 'Telegram', 'Email'],
+      },
+      {
+        id: 'ai_agent_readiness',
+        label: 'Current AI & agent readiness',
+        type: 'single',
+        options: [
+          'Team uses Claude, ChatGPT, or Copilot manually (lots of copy-pasting)',
+          'We built basic zaps/scripts, but they break on messy documents',
+          'No formal AI workflows deployed yet',
+        ],
       },
     ],
-    // ── Step 4: Stack, Governance & Blueprint Delivery (2 Questions) ──
+    // ── Step 4: External Legibility & Blueprint Unlock ──
     step4: [
       {
-        id: 'firm_truth_and_approval_channel',
-        label: 'Where do your source documents live, and where should agents pause for human sign-off?',
-        type: 'multi',
-        options: [
-          'Google Drive / SharePoint',
-          'Notion / Confluence',
-          'Slack / Microsoft Teams',
-          'CRM / ERP / Data Rooms',
-          'Approval gate: Slack',
-          'Approval gate: Microsoft Teams',
-          'Approval gate: Telegram',
-          'Approval gate: Email',
-        ],
-        connectorMap: {
-          'Google Drive / SharePoint': 'google_drive',
-          'Notion / Confluence': 'notion_confluence',
-          'Slack / Microsoft Teams': 'slack_teams',
-          'CRM / ERP / Data Rooms': 'crm_erp_data',
-          'Approval gate: Slack': 'slack',
-          'Approval gate: Microsoft Teams': 'msteams',
-          'Approval gate: Telegram': 'telegram',
-          'Approval gate: Email': 'email',
-        },
-      },
-      {
-        id: 'ai_interaction_today',
-        label: 'How does your team interact with AI today?',
+        id: 'external_client_interaction',
+        label: 'How do clients and prospects interact with your firm?',
         type: 'single',
         options: [
-          'Ad-hoc copy-pasting into ChatGPT / Claude / Copilot (Prescribes plugging your Agent Job MCP straight into their existing client)',
-          'Fragile automations (Zapier/Make/n8n) that break on messy PDFs (Prescribes Agentic Document Processing + Governed Harness)',
-          'Locked down due to client confidentiality / data residency (Prescribes Self-Hosted / Own-Infrastructure Deployment)',
+          'Unstructured: emails, calls, messy PDFs, no system',
+          'Structured intake portal, but manual triage still bottlenecks delivery',
+          'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available',
         ],
       },
     ],

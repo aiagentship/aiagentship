@@ -68,36 +68,23 @@ const DIM_META: Record<string, { title: string; sub: string; good: string; move:
 }
 
 const DIM_IDS: Record<string, string[]> = {
-  documents: ['document_workflow', 'workpaper_quality'],
-  data: ['company_brain', 'data_access', 'realization_rate'],
-  decisions: ['approval_process', 'biggest_blocker'],
-  delivery: ['delivery_model', 'ai_use_level', 'partner_routing_load'],
-  client_interface: ['client_agent_interface', 'agent_product', 'client_intake_quality'],
-  client_access: ['client_agent_access', 'external_client_interaction'],
+  documents: ['workpaper_quality'],
+  data: ['billing_model'],
+  decisions: ['biggest_blocker'],
+  delivery: ['throughput_bottleneck', 'partner_routing_load', 'ai_agent_readiness'],
+  client_interface: ['external_client_interaction'],
+  client_access: ['external_client_interaction'],
 }
 
 const LABELS: Record<string, string> = {
-  company_brain: 'Where firm know-how lives',
-  data_access: 'Can agents read documents, tools and approvals',
-  document_workflow: 'How client documents are processed',
-  document_volume: 'Documents processed per month',
-  approval_process: 'How AI outputs are approved before reaching client',
-  delivery_model: 'How delivery is run today',
-  ai_use_level: 'How the team uses AI today',
-  client_agent_interface: 'How clients interact with the firm',
-  agent_product: 'Whether an agent product exists',
-  client_intake: 'How client requests and documents arrive',
-  website_readiness: 'Whether AI agents can discover and act on website',
-  client_agent_access: 'Whether clients’ agents can use the firm directly',
-  pricing_and_realization: 'Realization rate (% of billed vs standard)',
-  throughput_bottleneck: 'Primary delivery bottleneck',
+  billing_model: 'Primary billing model',
+  throughput_bottleneck: 'What breaks first with 3 new clients',
   partner_routing_load: 'Partner routing load (hrs/week)',
-  workpaper_quality: 'Workpaper revision rate',
-  client_intake_quality: 'Client intake quality',
+  workpaper_quality: 'Where partner corrections go',
   biggest_blocker: 'Biggest AI execution blocker',
   approval_channel: 'Approval channel',
   ai_agent_readiness: 'AI & agent readiness',
-  external_client_interaction: 'External client interaction',
+  external_client_interaction: 'How clients interact with the firm',
 }
 
 const LADDER = [
@@ -158,7 +145,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const trappedCapacityDollars = r.trappedPartnerCapacityDollars ?? 0
   const bottleneck = clean(answers.throughput_bottleneck || 'Not answered')
   const routingLoad = clean(answers.partner_routing_load || 'Not answered')
-  const realizationRate = clean(answers.pricing_and_realization || 'Not answered')
+  const billingModel = clean(answers.billing_model || 'Not answered')
   const approvalChannel = r.approvalChannel ?? 'Slack'
   const deployment = r.prescribedFirstDeployment || {
     step1: 'Install Permissioned Company Brain connecting your systems.',
@@ -319,7 +306,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   page.drawText('PARTNER ROUTING LOAD', { x: 60, y: cy - 20, size: 7, font: bold, color: MUTED })
   page.drawText(routingLoad.length > 40 ? routingLoad.slice(0, 37) + '…' : routingLoad, { x: 60, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   page.drawText('REALIZATION RATE', { x: 56 + tpBoxW, y: cy - 20, size: 7, font: bold, color: MUTED })
-  page.drawText(realizationRate.length > 40 ? realizationRate.slice(0, 37) + '…' : realizationRate, { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  page.drawText(billingModel.length > 40 ? billingModel.slice(0, 37) + '…' : billingModel, { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   cy -= 46
 
   const coverBody2 = 'Inside: the diagnosis, six readiness dimensions, agent-interface position, prescribed Company Brain + Agent Job MCP deployment, and a 30-day plan to first live Agent Job.'
@@ -364,7 +351,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   divider()
   text('THROUGHPUT CONTEXT', { size: 8, bold: true, color: GREEN, gap: 4 })
   rich('Senior partner time in review/rework:', routingLoad, { gap: 3 })
-  rich('Realization rate:', realizationRate, { gap: 3 })
+  rich('Billing model:', billingModel, { gap: 3 })
   rich('Top reported constraint:', bottleneck, { gap: 6 })
   text('Throughput Engineering frames value as organizational throughput, revenue capacity per partner, and payroll leverage — not "saving hours on tasks." The first Agent Job clears the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
 
