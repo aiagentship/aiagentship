@@ -141,9 +141,20 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const weaker = r.weakerHalf === 'both' ? 'balanced' : clean(r.weakerHalf || 'to be confirmed')
   const pct = (n: unknown) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)))
   const dt = clean(String(model.generated_at || '').slice(0, 10))
-  const partnerReview = clean(answers.partner_review_time || 'Not answered')
-  const revenuePerPartner = clean(answers.revenue_per_partner || 'Not answered')
+
+  // Throughput-specific fields
+  const internalOpsScore = r.internalOpsScore ?? pct(r.internalScore)
+  const externalLegibilityScore = r.externalLegibilityScore ?? pct(r.externalScore)
+  const trappedCapacity = r.trappedPartnerCapacity ?? 'Not answered'
+  const trappedCapacityDollars = r.trappedPartnerCapacityDollars ?? 0
   const bottleneck = clean(answers.bottleneck || 'Not answered')
+  const approvalChannel = r.approvalChannel ?? 'Slack'
+  const deployment = r.prescribedFirstDeployment || {
+    step1: 'Install Permissioned Company Brain connecting your client systems.',
+    step2: 'Deploy Agent Job via MCP Server.',
+    step3: 'Wire Slack approval gate.',
+  }
+
   const analysis = model.analysis || {}
   const execSummary = clean(analysis.executive_summary || '')
   const rootCause = clean(analysis.root_cause || '')
@@ -167,7 +178,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   let page: PDFPage = doc.addPage([W, H])
   let y = H - M
   let pageNumber = 0
-  let footer = 'AI Agentship · AI-Native Ops Diagnostics'
+  let footer = 'AI Agentship · Throughput Engineering Diagnostic'
 
   const wrap = (text: string, font: PDFFont, size: number, width: number): string[] => {
     const value = clean(text)
@@ -269,9 +280,9 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     page.drawText(clean(value), { x: x + 10, y: top - h + 16, size: opts.dark ? 17 : 19, font: bold, color: opts.dark ? WHITE : GREEN, maxWidth: w - 20 })
   }
 
-  // Cover
+  // ── Cover ──────────────────────────────────────────────────────────────
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: GREEN })
-  page.drawText('AI AGENTSHIP // THROUGHPUT ENGINEERING DIAGNOSTICS', { x: 48, y: H - 70, size: 8, font: bold, color: rgb(0.81, 0.89, 0.85) })
+  page.drawText('AI AGENTSHIP // THROUGHPUT ENGINEERING DIAGNOSTIC', { x: 48, y: H - 70, size: 8, font: bold, color: rgb(0.81, 0.89, 0.85) })
   page.drawText('Throughput Readiness', { x: 48, y: H - 122, size: 34, font: bold, color: WHITE })
   page.drawText('Plan', { x: 48, y: H - 162, size: 34, font: bold, color: WHITE })
   page.drawText(company, { x: 48, y: H - 198, size: 15, font: regular, color: rgb(0.9, 0.94, 0.92) })
@@ -279,49 +290,47 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
 
   const coverTop = H - 310
   const boxW = (W - 96 - 24) / 4
-  scoreBox(48, coverTop, boxW, 78, 'Overall readiness', `${pct(r.overallScore)}/100`, { dark: true })
-  scoreBox(48 + boxW + 8, coverTop, boxW, 78, 'Internal', `${pct(r.internalScore)}/100`, { dark: true })
-  scoreBox(48 + (boxW + 8) * 2, coverTop, boxW, 78, 'External', `${pct(r.externalScore)}/100`, { dark: true })
-  scoreBox(48 + (boxW + 8) * 3, coverTop, boxW, 78, 'Weaker half', weaker, { dark: true })
+  scoreBox(48, coverTop, boxW, 78, 'Internal Ops Score', `${pct(internalOpsScore)}/100`, { dark: true })
+  scoreBox(48 + boxW + 8, coverTop, boxW, 78, 'External Legibility', `${pct(externalLegibilityScore)}/100`, { dark: true })
+  scoreBox(48 + (boxW + 8) * 2, coverTop, boxW, 78, 'Trapped Capacity/yr', `$${trappedCapacityDollars.toLocaleString()}`, { dark: true })
+  scoreBox(48 + (boxW + 8) * 3, coverTop, boxW, 78, 'Weaker Half', weaker, { dark: true })
 
-  const coverBody = 'This plan scores your company on the two halves that make an AI-native operation: the internal systems that run the firm, and the external, client-facing layer your clients and their agents touch. It is built only from your answers.'
+  const coverBody = 'This plan scores your firm on throughput: where partner capacity is trapped, what work stalls, and which governed Agent Job MCP deployment clears the constraint first. It is built only from your answers.'
   let cy = coverTop - 118
   for (const line of wrap(coverBody, regular, 10.5, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10.5, font: regular, color: rgb(0.86, 0.93, 0.9) }); cy -= 17 }
   cy -= 8
 
-  // Throughput metrics strip
+  // Throughput snapshot strip
   ensure(80)
   page.drawText('THROUGHPUT SNAPSHOT FROM YOUR ANSWERS', { x: 48, y: cy - 8, size: 7, font: bold, color: GREEN })
   const tpBoxW = (W - 96 - 24) / 2
   page.drawRectangle({ x: 48, y: cy - 34, width: tpBoxW, height: 56, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
   page.drawRectangle({ x: 48 + tpBoxW + 8, y: cy - 34, width: tpBoxW, height: 56, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
   page.drawText('PARTNER REVIEW TIME', { x: 60, y: cy - 20, size: 7, font: bold, color: MUTED })
-  page.drawText(partnerReview, { x: 60, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  page.drawText(bottleneck.length > 40 ? bottleneck.slice(0, 37) + '…' : bottleneck, { x: 60, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   page.drawText('REVENUE PER PARTNER', { x: 56 + tpBoxW, y: cy - 20, size: 7, font: bold, color: MUTED })
-  page.drawText(revenuePerPartner, { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
-  const bottleneckText = bottleneck.length > 40 ? bottleneck.slice(0, 37) + '…' : bottleneck
-  page.drawText('BOTTLENECK: ' + bottleneckText, { x: 48, y: cy - 50, size: 8.5, font: bold, color: INK, maxWidth: W - 96 })
+  page.drawText(clean(answers.revenue_per_partner || 'Not answered'), { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   cy -= 46
 
-  const coverBody2 = 'Inside: the diagnosis, the six readiness dimensions, your agent-interface position, the AI-Native operation across documents, data, decisions and delivery, and a 30-day plan for your first AI-Native App.'
+  const coverBody2 = 'Inside: the diagnosis, the six readiness dimensions, your agent-interface position, the prescribed Company Brain + Agent Job MCP deployment, and a 30-day plan to first live Agent Job.'
   for (const line of wrap(coverBody2, regular, 10, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10, font: regular, color: rgb(0.78, 0.88, 0.83) }); cy -= 16 }
   page.drawText('AI Agentship · aiagentship.com', { x: 48, y: 38, size: 8, font: regular, color: rgb(0.75, 0.86, 0.81) })
   page.drawText(`Confidential, prepared for ${company}`, { x: W - 48 - 190, y: 38, size: 8, font: regular, color: rgb(0.75, 0.86, 0.81) })
 
-  // Page 2: Diagnosis
-  addPage('AI Agentship · AI-Native Ops Diagnostics · Diagnosis')
-  heading('01 // Diagnosis', 'Where your throughput is capped', execSummary || `${company} scores ${pct(r.overallScore)}/100 on throughput readiness. Internal readiness is ${pct(r.internalScore)}/100 and external readiness is ${pct(r.externalScore)}/100, which makes ${weaker} the weaker half.`)
+  // ── Page 2: Diagnosis ─────────────────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Diagnosis')
+  heading('01 // Diagnosis', 'Where your throughput is capped', execSummary || `${company} scores ${pct(internalOpsScore)}/100 on throughput readiness. Internal Ops is ${pct(internalOpsScore)}/100 and External Legibility is ${pct(externalLegibilityScore)}/100, which makes ${weaker} the weaker half.`)
 
   ensure(170)
   const cardW = (CW - 16) / 2
   const cardTop = y
   page.drawRectangle({ x: M, y: cardTop - 124, width: cardW, height: 124, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
   page.drawRectangle({ x: M + cardW + 16, y: cardTop - 124, width: cardW, height: 124, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText(`INTERNAL ${pct(r.internalScore)}/100`, { x: M + 12, y: cardTop - 22, size: 8, font: bold, color: GREEN })
+  page.drawText(`INTERNAL OPS ${pct(internalOpsScore)}/100`, { x: M + 12, y: cardTop - 22, size: 8, font: bold, color: GREEN })
   let ty = cardTop - 44
   for (const line of wrap('Documents, data, decisions, delivery. How the firm turns incoming work into decisions and delivery through a Company Brain, governed agents and approval gates.', regular, 9, cardW - 24)) { page.drawText(line, { x: M + 12, y: ty, size: 9, font: regular, color: INK }); ty -= 12.5 }
   page.drawText(`${pct(r.internalGap)} gap points across four dimensions`, { x: M + 12, y: cardTop - 108, size: 8, font: regular, color: MUTED })
-  page.drawText(`EXTERNAL ${pct(r.externalScore)}/100`, { x: M + cardW + 28, y: cardTop - 22, size: 8, font: bold, color: GREEN })
+  page.drawText(`EXTERNAL LEGIBILITY ${pct(externalLegibilityScore)}/100`, { x: M + cardW + 28, y: cardTop - 22, size: 8, font: bold, color: GREEN })
   ty = cardTop - 44
   for (const line of wrap('Client-facing AI-native UI and agent access. How clients and their agents meet the firm: the interface, the agent product, the website and the actions a client agent can call.', regular, 9, cardW - 24)) { page.drawText(line, { x: M + cardW + 28, y: ty, size: 9, font: regular, color: INK }); ty -= 12.5 }
   page.drawText(`Agent interface: ${labelOf(ladder.label)}`, { x: M + cardW + 28, y: cardTop - 108, size: 8, font: regular, color: MUTED })
@@ -343,6 +352,13 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     y -= 4
   }
   divider()
+  text('THROUGHPUT CONTEXT', { size: 8, bold: true, color: GREEN, gap: 4 })
+  rich('Senior partner time in review/rework:', bottleneck, { gap: 3 })
+  rich('Revenue per partner per year:', clean(answers.revenue_per_partner || 'Not answered'), { gap: 3 })
+  rich('Top reported constraint:', bottleneck, { gap: 6 })
+  text('Throughput Engineering frames value as organizational throughput, revenue capacity per partner, and payroll leverage — not "saving hours on tasks." The first Agent Job should clear the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
+
+  divider()
   text('THE SHORTEST PATH FORWARD', { size: 8, bold: true, color: GREEN, gap: 4 })
   rich('Weakest dimension:', `${weakest.label} (${weakest.score}/100)`, { gap: 3 })
   rich('Strongest dimension:', `${strongest.label} (${strongest.score}/100)`, { gap: 3 })
@@ -350,16 +366,9 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   rich('First AI-Native App:', `${labelOf(firstApp.type)} — ${labelOf(firstApp.name)}. ${labelOf(firstApp.why)}`, { gap: 6 })
   text('Readiness = 100 - weighted gap. Every question is scored on the same rubric; the scores are deterministic from your answers. Narrative and market context are interpretation only; they never recalculate a score. This report is not a guarantee.', { size: 8, color: MUTED, gap: 0 })
 
-  divider()
-  text('THROUGHPUT CONTEXT', { size: 8, bold: true, color: GREEN, gap: 4 })
-  rich('Senior partner time in review/rework:', partnerReview, { gap: 3 })
-  rich('Revenue per partner per year:', revenuePerPartner, { gap: 3 })
-  rich('Top reported constraint:', bottleneck, { gap: 6 })
-  text('Throughput Engineering frames value as organizational throughput, revenue capacity per partner, and payroll leverage—not "saving hours on tasks." The first Agent Job should clear the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
-
-  // Page 3+: Internal
-  addPage('AI Agentship · AI-Native Ops Diagnostics · Internal readiness')
-  heading(`02 // Internal readiness · ${pct(r.internalScore)}/100`, 'The systems behind the work', 'Internal readiness covers four dimensions: documents, data, decisions and delivery. Each one is scored from your answers and paired with what good looks like and the first move.')
+  // ── Page 3+: Internal ─────────────────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Internal readiness')
+  heading(`02 // Internal readiness · ${pct(internalOpsScore)}/100`, 'The systems behind the work', 'Internal readiness covers four dimensions: documents, data, decisions and delivery. Each one is scored from your answers and paired with what good looks like and the first move.')
 
   const dimBlock = (key: string) => {
     const d = dims[key] || {}
@@ -384,9 +393,9 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   }
   for (const key of ['documents', 'data', 'decisions', 'delivery']) dimBlock(key)
 
-  // Page 4+: External
-  addPage('AI Agentship · AI-Native Ops Diagnostics · External readiness')
-  heading(`03 // External readiness · ${pct(r.externalScore)}/100`, 'The layer your clients and their agents touch', 'External readiness covers the client-facing AI-native UI and agent-native access. It asks how clients meet you today, and how easily their agents can use the firm directly.')
+  // ── Page 4+: External ─────────────────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · External readiness')
+  heading(`03 // External readiness · ${pct(externalLegibilityScore)}/100`, 'The layer your clients and their agents touch', 'External readiness covers the client-facing AI-native UI and agent-native access. It asks how clients meet you today, and how easily their agents can use the firm directly.')
   dimBlock('client_interface')
   dimBlock('client_access')
 
@@ -404,9 +413,23 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   y -= 6
   rich('Your next step:', labelOf(ladder.next, 'Answer the client interface question to place the firm on the ladder.'), { size: 9, gap: 0 })
 
-  // Page 5: stack
-  addPage('AI Agentship · AI-Native Ops Diagnostics · The AI-Native operation')
-  heading('04 // The AI-Native operation', 'Documents, data, decisions, delivery', 'These are the four building blocks we install. Each one turns a different part of your firm into an operating system that agents can run and people can trust.')
+  // ── Page 5: Prescribed deployment ─────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Prescribed Deployment')
+  heading('04 // Prescribed First Deployment', 'Company Brain + Agent Job MCP', 'The prescribed deployment based on your bottleneck, firm truth locations, and approval channel.')
+
+  ensure(120)
+  text(deployment.step1, { size: 9.5, color: INK, gap: 4 })
+  text(deployment.step2, { size: 9.5, color: INK, gap: 4 })
+  text(deployment.step3, { size: 9.5, color: INK, gap: 8 })
+
+  ensure(120)
+  text('APPROVAL CHANNEL PREVIEW', { size: 8, bold: true, color: GREEN, gap: 4 })
+  text(`Channel: ${approvalChannel}`, { size: 9, color: INK, gap: 2 })
+  text('Every external action runs through an Approve · Edit · Reject card in your chosen channel. Your edit feeds back into SKILL.md — the next run is sharper.', { size: 9, color: MUTED, gap: 6 })
+
+  // ── Page 6: stack ─────────────────────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · The AI-Native operation')
+  heading('05 // The AI-Native operation', 'Documents, data, decisions, delivery', 'These are the four building blocks we install. Each one turns a different part of your firm into an operating system that agents can run and people can trust.')
   const pillars: Array<[string, string, string, string]> = [
     ['01 // DOCUMENTS', 'Agentic Document Processing', 'Agentic Document Processing turns PDFs, contracts, statements and forms into structured, cited data. Every extracted field has a source page. Extraction schemas, page-level citations, cross-document tie-outs, an exception queue and verified output synced to your systems.', textOf('document_workflow')],
     ['02 // DATA', 'Company Brain', 'The Company Brain is the shared memory every app reads: seven collections, permissioned, versioned and owned by your firm. Seven collections, permissions, versioning, connectors and an owner for every collection.', textOf('company_brain')],
@@ -423,9 +446,9 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   }
   text('We do not bolt a chatbot onto a messy process. A model needs a decision foundation: documents the agents can read, data they can trust, decisions a person can approve, and delivery work they can carry. That is the order of this plan.', { size: 9, color: MUTED, gap: 0 })
 
-  // Page 6: apps + plan
-  addPage('AI Agentship · AI-Native Ops Diagnostics · Your first app and 30-day plan')
-  heading('05 // Your first AI-Native App', 'Three app families, one foundation', 'Every AI-Native App serves one user: your team, your clients, or your clients agents. Same Company Brain and Company Harness underneath; the interface and the risk decide the build.')
+  // ── Page 6: apps + plan ──────────────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Your first app and 30-day plan')
+  heading('06 // Your first AI-Native App', 'Three app families, one foundation', 'Every AI-Native App serves one user: your team, your clients, or your clients agents. Same Company Brain and Company Harness underneath; the interface and the risk decide the build.')
   ensure(90)
   page.drawText('App family', { x: M, y: y - 10, size: 8, font: bold, color: MUTED })
   page.drawText('User', { x: M + 110, y: y - 10, size: 8, font: bold, color: MUTED })
@@ -460,14 +483,14 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const nextApp = firstApp.type === 'Internal App' ? 'External App' : firstApp.type === 'External App' ? 'Agent App' : firstApp.type === 'Agent App' ? 'External App' : 'Internal App'
   rich(`What comes next (${nextApp}):`, `once the first app is live and passing review, expand on the same foundation. An ${nextApp} reuses the Company Brain, approval gates and connectors you already own, so it is faster and cheaper than the first build.`, { size: 8.8, gap: 6 })
 
-  // Page 7: 30-day plan + next
-  addPage('AI Agentship · AI-Native Ops Diagnostics · 30-day plan')
+  // ── Page 7: 30-day plan ───────────────────────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · 30-day plan')
   heading('06 // Your 30-day plan', 'From throughput gap to a running Agent Job', 'Four weeks, one foundation, one Agent Job live. Every week ends in a gate: no gate, no next week.')
   const weeks: Array<[string, string]> = [
     ['Week 1 · Decision foundation', 'Stand up the Company Brain collections, connect the first two systems, write the approval matrix and capture a baseline with five real examples.'],
     [`Week 2 · Build your first app: ${labelOf(firstApp.type)} — ${labelOf(firstApp.name)}`, 'Ship one real workflow on the foundation, with an approval gate on every external action. Run UAT on five examples and record the eval set.'],
     ['Week 3 · Client-facing layer', 'Open the client interface: structured intake, answers and status in the channel your clients already use, with a human approval card before anything external is sent. Publish llms.txt and agents.txt if the website is behind.'],
-    ['Week 4 · Agent-native action and re-score', 'Expose one capability as an MCP or WebMCP action (or an AI Assistant), re-run AI-Native Ops Diagnostics, and decide the retainer or the next department.'],
+    ['Week 4 · Agent-native action and re-score', 'Expose one capability as an MCP or WebMCP action (or an AI Assistant), re-run Throughput Engineering Diagnostic, and decide the retainer or the next department.'],
   ]
   for (const [title, body] of weeks) {
     ensure(54)
@@ -493,7 +516,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   for (const g of guardrails) text(`- ${g}`, { size: 8.8, gap: 2 })
 
   // Market context
-  addPage('AI Agentship · AI-Native Ops Diagnostics · Market context')
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Market context')
   heading('07 // Market context', 'What public research adds', 'These signals come from public web research run at the time of your diagnostic. They are context, not scores; every finding cites its source.')
   if (signals.length) {
     for (const signal of signals.slice(0, 5)) {
@@ -521,8 +544,8 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   text('Research is collected to add market context only. If research was unavailable, it is not simulated and nothing is cited. No external statistic overrides a readiness score.', { size: 8, color: MUTED, gap: 0 })
 
   // Final step
-  addPage('AI Agentship · AI-Native Ops Diagnostics · Next step')
-  heading('08 // Next step', 'Turn this plan into your first Agent Job', `${company} has a ${pct(r.overallScore)}/100 throughput readiness score, with ${weaker} as the weaker half. The next step is a 30-minute scoping call to confirm the first Agent Job and the 30-day plan.`)
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Next step')
+  heading('08 // Next step', 'Turn this plan into your first Agent Job', `${company} has a ${pct(internalOpsScore)}/100 throughput readiness score, with ${weaker} as the weaker half. The next step is a 30-minute scoping call to confirm the first Agent Job and the 30-day plan.`)
   ensure(110)
   const bookingUrl = clean(labelOf(model.booking_url, 'https://cal.com/rajivbhusalapp/ai-native-app-scope'))
   const stepCardTop = y
@@ -550,9 +573,9 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
 
   drawFooter()
 
-  doc.setTitle('AI-Native Ops Readiness Plan')
+  doc.setTitle('Throughput Readiness Plan')
   doc.setAuthor('AI Agentship')
-  doc.setSubject(`AI-Native Ops Diagnostics for ${company}`)
+  doc.setSubject(`Throughput Engineering Diagnostic for ${company}`)
   doc.setCreator('AI Agentship')
   return doc.save()
 }

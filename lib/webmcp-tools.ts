@@ -522,7 +522,7 @@ export function toolExecutors(): Record<string, ToolExecutor> {
             severity_tier: readiness.severity,
             recovery_stack: audit.recoveryStack,
             answers: {
-              bottleneck_question: audit.bottleneck.label,
+              bottleneck_question: audit.step2[0].label,
               bottleneck: String(input.bottleneck ?? ''),
               current_stack: Array.isArray(input.current_stack) ? input.current_stack : [],
               recovery_stack: audit.recoveryStack,
