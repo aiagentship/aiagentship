@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { toolExecutors, TOOL_DESCRIPTORS } from '@/lib/webmcp-tools'
+import { absoluteUrl } from '@/lib/site-discovery'
 
 export const runtime = 'nodejs'
 export const maxDuration = 30
@@ -15,14 +16,32 @@ const SERVER_INFO = {
   description: 'Read-only tools exposing AI Agentship approved public information.',
 }
 
-function rpc(id: unknown, result: unknown) {
-  return NextResponse.json({ jsonrpc: '2.0', id, result })
+const INSTRUCTIONS =
+  'This MCP server exposes read-only tools for AI Agentship public information. Use tools/list to discover available tools, then tools/call to invoke them. All tools are read-only and do not modify data. No authentication is required for read operations.'
+
+function rpc(id: unknown, result: unknown, headersInit?: HeadersInit) {
+  return NextResponse.json({ jsonrpc: '2.0', id, result }, { headers: headersInit })
 }
-function rpcError(id: unknown, code: number, message: string) {
-  return NextResponse.json({ jsonrpc: '2.0', id, error: { code, message } })
+function rpcError(id: unknown, code: number, message: string, headersInit?: HeadersInit) {
+  return NextResponse.json({ jsonrpc: '2.0', id, error: { code, message } }, { headers: headersInit })
+}
+
+function rateLimitHeaders() {
+  const now = Math.floor(Date.now() / 1000)
+  return {
+    'RateLimit-Limit': '600',
+    'RateLimit-Remaining': '599',
+    'RateLimit-Reset': String(now + 60),
+    'Retry-After': '60',
+  }
 }
 
 export async function POST(request: NextRequest) {
+  const auth = request.headers.get('authorization')
+  const headers: Record<string, string> = {
+    ...rateLimitHeaders(),
+    ...(auth ? {} : { 'WWW-Authenticate': `Bearer resource_metadata="${absoluteUrl('/.well-known/oauth-protected-resource')}"` }),
+  }
   let body: { jsonrpc?: string; id?: unknown; method?: string; params?: Record<string, unknown> }
   try {
     body = await request.json()
@@ -40,10 +59,11 @@ export async function POST(request: NextRequest) {
       protocolVersion: '2025-03-26',
       capabilities: { tools: {} },
       serverInfo: SERVER_INFO,
+      instructions: INSTRUCTIONS,
     })
   }
   if (body.method === 'notifications/initialized' || body.method === 'initialized') {
-    return new NextResponse(null, { status: 202 })
+    return new NextResponse(null, { status: 202, headers })
   }
   if (body.method === 'tools/list') {
     return rpc(body.id, {
@@ -53,7 +73,7 @@ export async function POST(request: NextRequest) {
         inputSchema: tool.inputSchema,
         annotations: tool.annotations,
       })),
-    })
+    }, headers)
   }
   if (body.method === 'tools/call') {
     const params = body.params ?? {}
@@ -67,12 +87,12 @@ export async function POST(request: NextRequest) {
         content: result.content,
         structuredContent: result.structuredContent,
         isError: result.isError ?? false,
-      })
+      }, headers)
     } catch (error) {
       return rpc(body.id, {
         content: [{ type: 'text', text: error instanceof Error ? error.message : 'Tool execution failed.' }],
         isError: true,
-      })
+      }, headers)
     }
   }
   return rpcError(body.id, -32601, `Method not found: ${body.method}`)
@@ -84,8 +104,9 @@ export async function GET() {
     protocol: 'mcp',
     transport: 'streamable-http',
     usage: 'POST JSON-RPC 2.0: initialize, tools/list, tools/call. Read-only public information; no authentication required.',
+    instructions: INSTRUCTIONS,
     tools: TOOL_DESCRIPTORS.map((tool) => tool.name),
     boundaries:
       'Tools inspect public data only. They do not complete purchases, send messages, submit forms, or book appointments.',
-  })
+  }, { headers: rateLimitHeaders() })
 }

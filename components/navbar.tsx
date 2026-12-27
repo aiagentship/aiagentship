@@ -35,7 +35,7 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-3 h-[72px] px-5 sm:px-6">
           <Link href="/" aria-label="AI Agentship home" className="flex items-center gap-3 shrink-0">
             <img src="/logo.png" alt="" width={30} height={30} className="rounded-full" />
-            <span className="text-sm sm:text-base font-semibold tracking-tight">AI Agentship</span>
+            <span className="text-base sm:text-lg font-semibold tracking-tight">AI Agentship</span>
           </Link>
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {NAV_LINKS.map((link) => {
@@ -46,7 +46,7 @@ export function Navbar() {
                     <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded="false">{link.label} ▾</button>
                     <div className="invisible absolute left-0 top-full z-50 min-w-56 max-w-[min(22rem,calc(100vw-32px))] rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-[visibility,opacity] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       {children.map((child) => (
-                        <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[13px] font-semibold text-[#111111] hover:bg-[#F8FAFC]" onClick={() => { goTop(); track('nav_link_click', { label: child.label, url: child.url }) }}>
+                        <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#111111] hover:bg-[#F8FAFC]" onClick={() => { goTop(); track('nav_link_click', { label: child.label, url: child.url }) }}>
                           {child.label}
                         </Link>
                       ))}

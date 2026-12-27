@@ -28,9 +28,9 @@ export function LifecycleLayers() {
   return (
     <section className="py-20 px-6" aria-labelledby="lifecycle-h">
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-        <span className="section-eyebrow font-tech">[ 04 // SERVICE AS SOFTWARE ]</span>
-        <h2 id="lifecycle-h" className="mt-3">Two lifecycles, one operating system.</h2>
-        <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">The client lifecycle and the delivery lifecycle meet in revenue. Agents sit at each handoff so work does not wait, scope does not leak, and billing does not lag. That is how a service firm becomes a Service-as-Software business: expertise delivered like software, without linear headcount.</p>
+        <span className="section-eyebrow font-tech">[ SERVICE AS SOFTWARE ]</span>
+        <h2 id="lifecycle-h" className="mt-3">Three lifecycles, one operating system.</h2>
+        <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">The client lifecycle, the delivery lifecycle and the revenue lifecycle meet in one operating system. Agents sit at each handoff so work does not wait, scope does not slip, and billing does not lag. That is how a service firm becomes a Service-as-Software business: expertise delivered like software, without linear headcount.</p>
         <div className="mt-8 space-y-3">
           {lifecycles.map((lifecycle) => (
             <article key={lifecycle.name} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" style={{ '--lifecycle-color': lifecycle.color } as CSSProperties}>

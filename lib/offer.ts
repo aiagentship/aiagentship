@@ -43,80 +43,39 @@ export const SERVICE_PRICING = {
     'Pricing is per workflow, not per seat. Add workflows as demand grows. Setup is one time. Workflows are month to month.',
 } as const
 
-// Top four high-velocity verticals: where leakage shows up first.
+// Top four document-heavy verticals: where document operations break first.
 export const HIGH_VELOCITY_VERTICALS = [
   {
     name: 'Fractional Service Firms',
-    example: 'unbilled advisory scope, stalled client financial/ops document intake, retainer overages and WIP write-offs',
+    example: 'client financial document intake, statement and ops files, workpaper versions and document requests',
     href: '/who-we-serve/accounting-tax-audit',
   },
   {
-    name: 'Boutique Life-Sciences, Regulatory & Clinical Consultancies',
-    example: 'FDA/EMA dossier revision loops, 500-page document processing, audit-ready citations',
-    href: '/who-we-serve/biotech-healthcare',
+    name: 'Law Firms & Legal Operations',
+    example: 'matter intake, conflict checks, contract versions, correspondence files and retention',
+    href: '/who-we-serve/legal-compliance',
   },
   {
-    name: 'Engineering, Architecture & Environmental Consultancies',
-    example: 'unbilled change orders, delayed milestone approvals',
-    href: '/who-we-serve/architecture-engineering-infrastructure',
+    name: 'Regulatory & Compliance Consultancies',
+    example: 'obligations, evidence files, filing calendars and exam binders',
+    href: '/who-we-serve/regulatory-compliance-advisory',
   },
   {
     name: 'GTM, Growth and RevOps Agencies',
-    example: 'Slack scope creep against signed SOWs, unbilled campaign/stack iterations',
+    example: 'campaign briefs, SOW and change-order files, creative versions and client approvals',
     href: '/who-we-serve/digital-creative-agencies',
   },
 ] as const
 
 export const COMPANY_HARNESS_PRICING = {
-  h2: 'Two ways to put agents to work. One platform you own.',
-  body: 'Start with a free diagnostic. Then choose RECOVER to get back the billable revenue you already earned, or DELIVER to run a department at software speed. Both run on the same Company Brain and governed Harness, and you own the stack.',
-  runtime: {
-    name: 'Managed Harness Runtime & Telemetry',
-    price: '$500/month',
-    included: 'Includes up to 100M orchestrated tokens per month. Covers continuous SKILL.md retraining from Slack or Telegram HITL edits, MCP connector uptime, deterministic verification, FinOps caching and routing optimization, and 80% spend alerts.',
-    overage: [
-      { range: '0 to 100M tokens', price: 'Included in $500/mo' },
-      { range: '100M to 500M tokens', price: '$5.00 per 1M tokens' },
-      { range: '500M to 2B tokens', price: '$2.50 per 1M tokens' },
-      { range: '2B+ tokens', price: '$1.00 per 1M tokens' },
-    ],
-    includes: [
-      'Continuous SKILL.md and golden eval retraining whenever your team clicks Approve, Edit, or Reject in Slack or Telegram',
-      'FinOps optimization: prompt caching, model routing, and context pruning to minimize your direct LLM provider bill',
-      '24/7 connector, MCP, and sandboxed runtime health monitoring',
-      'FinOps spend alerts: automatic Slack or Telegram warning at 80% of budget, with an optional hard cap',
-      'Agents are the users, so billing follows agent scope and token throughput, not human seats',
-    ],
-    selfHosted: 'Because you own 100% of the code, the .md Company Brain, and the infrastructure, the managed runtime retainer is optional. Self-host and tune it internally with the documentation and handoff we provide.',
-  },
-  financialFootnote: 'Zero LLM Provider Markup. Transparent Harness Metering. You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw rates directly. The $500/month Managed Runtime covers the governance layer: deterministic verification, audit logging, MCP connector uptime, and continuous SKILL.md retraining from your team edits.',
-  roi: {
-    h2: 'In-house AI engineer vs. AI Agentship',
-    body: 'Own your agent workforce infrastructure in two weeks without hiring and managing full time engineering headcount.',
-    rows: [
-      { label: 'Year 1 cost', inHouse: '~$150,000 to $210,000+ (recruiting, salary, benefits)', agentship: '$25,000 to $60,000+ (Sprint + runtime); Desk from $90,000/yr' },
-      { label: 'Time to production', inHouse: '3 to 5 months', agentship: 'Live in 2 to 4 weeks for the first recovery workflow' },
-      { label: 'Ownership', inHouse: 'Depends on the employment agreement', agentship: '100% client-owned Markdown and code stack' },
-      { label: 'Scaling', inHouse: 'Add headcount', agentship: 'Add agent scope and departments' },
-    ],
-    anchor: 'The $500/month runtime is less than 2 to 3 billable hours a month. The recovery workflows target 10 to 30+ leaked hours across intake, scope creep, and invoicing.',
-  },
-  faqs: [
-    { q: 'What is free?', a: 'The 60-second diagnostics are free: Revenue Leak, Client Input & Intake, Scope & Margin, Billing & Cash, and Agent-Led Delivery. They return a leak score, an estimated dollars-at-risk range, and a first workflow recommendation. The Delivery Desk and every engagement after it are paid.' },
-    { q: 'How does the success share work?', a: 'We agree on a baseline from your own twelve months of time, billing, and collections data before the Sprint starts. Recovered dollars are incremental revenue that is both billed and collected, measured against that baseline, excluding rate increases, new clients, and pre-existing WIP that would have been collected anyway. The share is capped, reconciled monthly with your finance lead, and auditable by both sides.' },
-    { q: 'Why is there a Delivery Desk fee?', a: 'The Desk is real work: file cleanup, Company Brain setup, data access, reconciliation and a ranked dollar list. It takes two weeks, and the fee is credited 100% toward the Delivery OS when you start within 30 days. Firms that are not ready get a useful plan and stop there with no retainer.' },
-    { q: 'What counts as an orchestrated token?', a: 'The meter tracks total tokens routed through the Company Harness governance layer, including cached context reads, inputs, and outputs. Slack alerts fire at 80% of the monthly budget, and a hard cap is optional, so there are no surprise bills.' },
-    { q: 'Do we own the system if we cancel the monthly retainer?', a: 'Yes. 100% of the Company Brain, SKILL.md playbooks, and integration code live in your infrastructure with zero vendor lock-in. The managed runtime is optional, and Desk clients can buy out the stack at any time.' },
-    { q: 'Do you price by human headcount or seats?', a: 'No. Agents are the users. We scope by agent architecture, departments operated, and orchestrated token throughput, so a solo principal running 500 agents and a 500 person firm running one high stakes billing agent are priced on what the agents actually do.' },
-    { q: 'Which firms leak the most, and what does it look like?', a: `The four highest-velocity verticals: ${HIGH_VELOCITY_VERTICALS.map((vertical) => `${vertical.name} (${vertical.example})`).join('; ')}.` },
-  ],
+  h2: 'Two ways to buy. One is the company, one is the app.',
+  body: 'Start with the free AI-Native Ops Diagnostics. Build the AI-Native Company itself, internal and external, for $10,000 with a 2-payment plan, or build an AI-Native App as an AI product, custom. Retainers are optional and you own the stack.',
+  financialFootnote: 'Zero LLM provider markup. You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw rates directly. Retainers are optional, and every scope is quoted in writing.',
 } as const
 
 export const FREE_DIAGNOSTICS = [
-  { name: 'Billable-Hour Leak Scan', href: '/diagnostics/billable-hour-leak', body: 'Unlogged time, unbilled scope, slow invoicing.' },
-  { name: 'Client Input & Intake Scan', href: '/diagnostics/client-intake', body: 'Work stalled by missing documents and approvals.' },
-  { name: 'Scope & Margin Scan', href: '/diagnostics/scope-margin', body: 'Absorbed revisions and invisible change orders.' },
-  { name: 'Billing & Cash Scan', href: '/diagnostics/billing-cash', body: 'Late, incomplete, or disputed invoices.' },
+  { name: 'AI-Native Ops Diagnostics', href: '/diagnostics/ai-native-ops', body: 'How ready your internal systems and client-facing operation are for AI-native work.' },
+  { name: 'AI-Native Website Audit', href: '/diagnostics/ai-native-website', body: 'Whether AI agents can discover, understand and act on your website.' },
 ] as const
 
 export const BUILD_PRICE = '$10,000'
@@ -130,10 +89,10 @@ export const ADP_PRICING = {
     'We turn recurring document bottlenecks into auditable, machine-speed delivery systems inside your existing stack, with zero monthly vendor lock-in.',
   tiers: [
     {
-      name: 'Company Brain Deployment',
-      badge: 'FOUNDATION LAYER',
+      name: 'ADP Internal App',
+      badge: 'INTERNAL APP · FOUNDATION ADD-ON',
       bestFor: 'Growing agencies, consulting practices, and service teams (5-25 staff) whose SOPs, schemas, and pricing rules are scattered across docs and need a structured foundation before workflow automation.',
-      upfront: '$2,500 one-time',
+      upfront: '$5,000 one-time',
       monthly: '+ $500/month maintenance & knowledge updates',
       popular: false,
       includes: [
@@ -169,7 +128,7 @@ export const ADP_PRICING = {
       name: 'Enterprise & Private VPC Harness',
       badge: 'REGULATED & MULTI-WORKFLOW',
       bestFor: 'Biotech & Healthcare, Defense Tech & Contractors, Manufacturing, Automotive supply chains, Agritech exporters, Natural Resources & Mining, Energy & Utilities, Clinical Research Organizations (CROs) & Pharma, and multi-fund M&A teams requiring Private VPC security.',
-      upfront: '$20,000 to $50,000',
+      upfront: 'From $50,000',
       monthly: 'Custom SLA & forward-deployed engineering retainer',
       popular: false,
       includes: [
@@ -194,27 +153,43 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Founder',
-  headline: 'Run your AI-Native Delivery Department at software speed - for professional services firms.',
+  headline: 'AI-Native Operations for document-heavy firms, deployed in your own infrastructure.',
   headlineVariations: [
-    'Run your delivery department at software speed, without adding headcount.',
-    'Scale project delivery without scaling headcount.',
-    'AI-NATIVE DELIVERY OPERATIONS',
+    'AI-Native Operations for document-heavy firms, deployed in your own infrastructure.',
+    'Agent-led document operations and file management, internal and external.',
+    'AI-Native Operations: documents, files and decisions, run by agents you own.',
+    'Decision intelligence, deployed into your own infrastructure.',
   ],
   subheadline:
-    'We install your AI-Native Delivery Department and its Agent Factory: intake, scope, project delivery, QA, utilization, and billing readiness, run by governed agents on a Company Brain you own. Your people keep the judgment and the client. Agents do the volume.',
-  corePromise: 'Deliver at software speed. Keep the judgment. Own the stack.',
-  heroEyebrow: 'AI-NATIVE DELIVERY OPERATIONS',
+    'We deploy AI-Native Operations into your internal and external operations: agent-led document operations and file management on a Company Brain and Company Harness you own. Decision intelligence turns live data and documents into verified decisions, and agents carry the work through human approval gates.',
+  corePromise: 'Decide faster. Keep the judgment. Own the stack.',
+  heroEyebrow: 'AI-NATIVE OPERATIONS · DECISION INTELLIGENCE',
   fddNote:
     'Forward Deployed Operators are specialists who embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into SKILL.md playbooks, and train task-specific agents rather than shipping generic prompt wrappers.',
   proofLine:
     'Built for 20-200 person consulting, accounting, legal, agency, and engineering firms ready to scale delivery without scaling headcount.',
   metaDescription:
-    'AI Agentship installs AI-native delivery operations for service firms: intake, scope, project delivery, QA, utilization, and billing readiness run by governed agents on your own stack. Your people keep the judgment and the client.',
+    'AI Agentship deploys AI-Native Operations for document-heavy service firms: agent-led document operations, file management and decision intelligence across internal and external operations, inside your own infrastructure.',
   category: 'AI consulting',
   positioningNote:
-    'AI Agentship builds AI-native operating systems for service firms that bill for expertise. We recover billable revenue lost between client requests, delivery, and invoicing, and we turn people-led delivery into agent-led delivery: client intake, documents, scope, project delivery, billing, and reporting run by Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory. Forward Deployed Operators extract tribal knowledge, Agentic Document Processing handles messy real-world documents, and Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. AI Departments, not AI Employees. We also make the website itself agent-native: discovery files, structured content, and WebMCP actions with human approval.',
+    'AI Agentship is the AI-Native Operations company for document-heavy service firms. We deploy AI-Native Operations into internal and external operations: agent-led document operations, file management and decision intelligence, inside the client’s own infrastructure. The foundation is a decision foundation: data and documents become verified decisions, and the delivery around them is run by agents. AI-Native Apps are how those operations reach their users: Internal Apps (an agent workspace for your team), External Apps (agent interfaces in Slack, Telegram, Discord, email and community, connected to the human UI), and Agent Apps (MCP tools, AI Plugins, A2A apps and AI Assistants that your clients’ agents call directly). Agent Apps are custom builds because they run long and unattended, so they start in a separate environment with the Company Brain as the cog. Outcomes are delivered agent-to-human, with an AI agent working alongside a person, or agent-to-agent, with no human in the middle for routine requests. The foundation is the same on every surface: a Company Brain for shared knowledge, an 8-Layer Company Harness for governed execution, an Agent Factory for Domain-Trained Expert Agents, Agentic Document Processing for messy real-world documents, and an AI-native website with discovery files, WebMCP actions and agent-native intake. Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. Verified deliverables, one-click approval, and a stack you own. AI Departments, not AI Employees.',
 } as const
 export const CATEGORY_LANGUAGE = [
+  'AI-Native Operations',
+  'agent-led document operations',
+  'document-heavy operations',
+  'file management',
+  'AI-Native Apps',
+  'AI-Native App development',
+  'AI systems deployment',
+  'agent-native apps',
+  'agent-to-agent delivery',
+  'agent-to-human delivery',
+  'decision foundation',
+  'agent-led delivery',
+  'AI-Native Ops',
+  'AI-native companies',
+  'AI-native service firms',
   'AI-native organization',
   'company brain',
   'company harness',
@@ -259,16 +234,16 @@ export const THREE_AUDIENCES = [
 ] as const
 
 // The one booking link used by every 15-minute scoping-call button on the site.
-export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/scopingcall'
+export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/ai-native-app-scope'
 export const CTAS = {
-  primary: { label: 'Get My Revenue Recovery Plan (60s) →', url: '/diagnostics/billable-hour-leak' },
-  delivery: { label: 'Get My Delivery Scan (60s) →', url: '/diagnostics/agent-led-delivery' },
+  primary: { label: 'Run AI-Native Ops Diagnostics (3 min) →', url: '/diagnostics/ai-native-ops' },
+  delivery: { label: 'Run AI-Native Ops Diagnostics →', url: '/diagnostics/ai-native-ops' },
   secondary: { label: 'Explore the File System', url: '/workflows' },
-  auditRun: { label: 'Get My Revenue Recovery Plan →', url: '/diagnostics/billable-hour-leak' },
-  agentReadyAudit: { label: 'Revenue Leak Diagnostic', url: '/diagnostics/billable-hour-leak' },
+  auditRun: { label: 'Run AI-Native Ops Diagnostics →', url: '/diagnostics/ai-native-ops' },
+  agentReadyAudit: { label: 'AI-Native Ops Diagnostics', url: '/diagnostics/ai-native-ops' },
   sprint: { label: 'Get an AI-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
-  website: { label: 'Book the AI-Native Website call', url: 'https://cal.com/rajivbhusalapp/ai-native-website-development' },
+  website: { label: 'Book the AI-Native Website call', url: BOOKING_URL },
 } as const
 
 
@@ -329,7 +304,7 @@ export const BEFORE_AFTER = {
 } as const
 
 export const SPRINT_DELIVERABLES = {
-  h2: "What’s included in an AI-Ready Website Build.",
+  h2: "What’s included in an AI-Native Website.",
   items: [
     'AI-Native Website Audit of your current website',
     'Conversion-focused website redesign or new landing page',
@@ -454,7 +429,7 @@ export const DEMO = {
   askAiQuestions: [
     'What does AI Agentship do?',
     'Who is AI Agentship for?',
-    'What is the AI-Native Org Audit?',
+    'What is the AI-Native Ops Diagnostics?',
     'How much does AI Agentship cost?',
     'Does AI Agentship guarantee AI citations?',
     'What is the difference between MCP and WebMCP?',
@@ -510,130 +485,66 @@ export const AUDIT_SECTION = {
 export const OFFERS: Offer[] = [
   {
     id: 'audit',
-    name: 'AI-Native Website Audit',
-    price: 'Free online score',
-    pricingLogic: 'Free · results in ~30 seconds',
-    bestFor: 'Companies unsure where to start',
-    purpose:
-      'Find out whether your website works for humans, AI assistants, developers, and agents, and exactly what to fix first.',
-    includes: [
-      'Agent-readiness score across Discovery, Data Quality, and Actionability',
-      'Structured-data and content gap analysis',
-      'Crawl and AI-crawler access issues (GPTBot, ClaudeBot, Google-Extended, PerplexityBot)',
-      'Schema and FAQ coverage review',
-      'Entity clarity: can AI systems understand who you are?',
-      'Conversion blocker review',
-      'Prioritized fix list with copy-ready code examples, full report unlocked with name and email',
-    ],
-    cta: CTAS.auditRun.label,
-    ctaUrl: CTAS.auditRun.url,
-  },
-  {
-    id: 'org-audit',
-    name: 'AI-Native Org Audit',
+    name: 'AI-Native Ops Diagnostics',
     price: 'Free',
-    pricingLogic: 'Free · plan delivered by email',
-    bestFor: 'Firms that want a plan for a company brain and an agent workforce',
+    pricingLogic: 'Free · score in about 3 minutes',
+    bestFor: 'Firms that want to know where to start',
     purpose:
-      'Enter your website and get a plan for the company brain and agent workforce your business needs, and where to start. We email you the blueprint.',
+      'Score the internal systems that run your firm and the external, client-facing layer, then name the first system to deploy.',
     includes: [
-      'Readiness scores across knowledge, workflows, tools, team and governance',
-      'Workflow map with automation potential and estimated hours saved',
-      'Company Brain map: seven collections, what exists and what only you can supply',
-      'A department map: which departments apply and which agents stem from them',
-      'A designed agent team with owners, review gates, skills and suggested tools',
-      'A two-week start-here roadmap for your first production agent',
+      'Readiness score, split internal vs external',
+      'Severity tier and the biggest readiness gap',
+      'Estimated hours and margin unlocked',
+      'Your agent-interface posture: agent to agent, agent product, agent-produced work, or human-only',
+      'The first system to deploy',
+      'A two-week plan for the first agent',
     ],
     cta: CTAS.primary.label,
     ctaUrl: CTAS.primary.url,
   },
   {
-    id: 'build',
-    name: 'AI-Ready Website Build or Retrofit',
-    price: 'From $2,500',
-    pricingLogic: 'Project fee · 2 weeks',
-    bestFor: 'B2B consulting and professional services firms',
+    id: 'company',
+    name: 'AI-Native Company',
+    price: 'See pricing',
+    pricingLogic: 'One-off build · 2-payment plan',
+    bestFor: 'Firms ready to operate as an AI-native company',
     purpose:
-      'A conversion-focused site, messaging, schema, llms.txt and the Company Brain content pack. Delivered in 2 weeks.',
+      'Internal and external AI-Native Apps for one department, on one Company Brain and Harness. Retainers are optional.',
     includes: [
-      'Conversion-focused design (new build or retrofit of your existing site)',
-      'Structured content and schema across key pages',
-      'Clean information architecture',
-      'Machine-readable service pages',
-      'Agent-friendly docs, FAQs, and tracking set up',
-      'Messaging and positioning rewrite',
-      'llms.txt, Company Brain content pack, and markdown resource hub',
-      'MCP/WebMCP is an optional add-on',
-      '30-day post-launch AI visibility review',
+      'Company Brain: structured, permissioned, version-controlled',
+      'Governed Company Harness with deterministic verification',
+      'Internal Apps: agent workspace for your team',
+      'External Apps: agent interfaces in Slack, Telegram, Discord, email and community',
+      'Approval gates with citations',
+      'Connectors: email, Drive, Slack, CRM, time and billing',
+      '30-day hypercare and full ownership of the stack',
     ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
-    external: true,
+    cta: 'See pricing',
+    ctaUrl: '/pricing',
   },
   {
-    id: 'full-build',
-    name: 'Full Agentic Funnel Build',
-    price: '$15,000-25,000',
-    pricingLogic: 'Project fee · multi-page',
-    bestFor: 'Multi-page sites needing depth and agent integration',
+    id: 'apps',
+    name: 'AI-Native Apps',
+    price: 'Custom',
+    pricingLogic: 'Build plus subscription',
+    bestFor: 'Firms turning one repeatable capability into an AI product',
     purpose:
-      'The complete build: a multi-page agent-ready website with the Company Brain pack and MCP integration, scoped end to end.',
+      'An MCP tool, AI Plugin, A2A app or AI Assistant that runs long and unattended, with the Company Brain as the cog.',
     includes: [
-      'Everything in the AI-Ready Website Build',
-      'Multi-page site architecture and conversion paths',
-      'Company Brain pack: product facts, use cases, objections, integrations, FAQs',
-      'Server-side MCP endpoint wired to approved business data',
-      'Content migration and messaging workshop',
-      '30-day post-launch review plus 60-day check-in',
+      'MCP tool, AI Plugin, A2A app or AI Assistant',
+      'Separate long-running environment, not a local app',
+      'Company Brain as the cog of the product',
+      'Machine contracts, scoped permissions, rate limits, idempotency',
+      'Audit trail for every automated call',
+      'Optional retainer for evals, updates and support',
     ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
-    external: true,
+    cta: 'See pricing',
+    ctaUrl: '/pricing',
   },
-  {
-    id: 'funnel',
-    name: 'Agentic Funnel',
-    price: 'From $5,000 setup',
-    pricingLogic: 'Setup fee + $3,000-7,500/mo retainer',
-    bestFor: 'Firms with a repeatable sales or research workflow',
-    purpose:
-      'An agent-assisted demand system: qualification, research-enriched outreach, intake, booking, and follow-up, with humans approving every sensitive action.',
-    includes: [
-      'Agent-assisted lead qualification',
-      'Research-enriched outreach',
-      'Intake workflow',
-      'Booking automation routed to your calendar',
-      'Follow-up sequences',
-      'review and approval on every sensitive step',
-    ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
-    external: true,
-  },
-  {
-    id: 'managed',
-    name: 'Managed Agentic Growth System',
-    price: 'From $7,500/mo',
-    pricingLogic: 'Premium monthly retainer',
-    bestFor: 'Established firms wanting ongoing outcomes',
-    purpose:
-      'Website + funnel + recurring agent workflows run as one system, with reporting, iteration, and governance included.',
-    includes: [
-      'Website + Agentic Funnel operating together',
-      'Recurring agent workflow execution and monitoring',
-      'Reporting and analysis',
-      'Continuous iteration',
-      'Governance: approval gates, data boundaries, and audit trails',
-    ],
-    cta: CTAS.booking.label,
-    ctaUrl: CTAS.booking.url,
-    external: true,
-  },
-
 ] as const
 
 export type Offer = {
-  id: 'audit' | 'org-audit' | 'org-build' | 'org-build-full' | 'enterprise' | 'kit' | 'build' | 'full-build' | 'funnel' | 'managed'
+  id: 'audit' | 'company' | 'apps'
   name: string
   price: string
   pricingLogic: string
@@ -647,19 +558,19 @@ export type Offer = {
 
 // Kept as an alias so existing consumers (markdown layer, MCP tools) stay simple.
 export const ORG_AUDIT_SECTION = {
-  eyebrow: 'Free AI-Native Org Audit',
-  h2: 'See what your AI-native organization would look like.',
-  body: 'Enter your website. We read your public pages and send you a plan for the company brain and agent workforce your business needs, and where to start.',
+  eyebrow: 'Free AI-Native Ops Diagnostics',
+  h2: 'See where your AI-Native Apps stand.',
+  body: 'Enter your website. We read your public pages and score the internal systems that run your firm and the external, client-facing layer, then point to the first system to deploy.',
   inputLabel: 'Enter your website URL',
   placeholder: 'yourcompany.com',
-  button: 'Get my AI-Native Org Audit',
-  heroMicrocopy: 'Live AI Agent Audit · Free · Blueprint ready in ~2 minutes (no call required).',
+  button: 'Run AI-Native Ops Diagnostics',
+  heroMicrocopy: 'Free · Readiness plan preview in about 3 minutes (no call required).',
   microcopy: 'Free. We email you the results. No account needed.',
 } as const
 
 export const PRICING = {
-  h2: 'Start with a free audit. Build the Org Build in about two weeks.',
-  plans: (['enterprise', 'org-build', 'kit'] as const)
+  h2: 'Start with a free diagnostic. Then build the company or the app.',
+  plans: (['audit', 'company', 'apps'] as const)
     .map((id) => OFFERS.find((offer) => offer.id === id))
     .filter((offer): offer is (typeof OFFERS)[number] => Boolean(offer))
     .map((offer) => ({
@@ -675,21 +586,21 @@ export const PRICING = {
       external: offer.external ?? false,
     })),
   footnote:
-    'Free AI-Native Website Audit. See how AI assistants read your site and what to fix first. AI-Native Website builds are $2,500 (Launch) or $5,000 (Full). Rolling out across every team? Recovery and delivery engagements start at a credited Map, with Sprints and Pilots from $25,000.',
+    'Free AI-Native Ops Diagnostics and AI-Native Website Audit. Current pricing for the AI-Native Company build, AI-Native Apps, optional retainers, and Enterprise/Private VPC is on the Pricing page.',
 } as const
 
 export const FAQS = [
   {
     q: 'How do we know which offer fits our firm?',
-    a: 'Start with the free Agent-Led Delivery Diagnostic. Then choose the Delivery Desk at $5,000 (credited toward the Delivery OS), the Delivery OS at $20,000, or the Delivery Agency from $15,000/mo per department. The managed Harness runtime is $500/mo including 100M orchestrated tokens, with graduated volume tiers beyond that. You own the code, the Markdown Company Brain, and the infrastructure either way.',
+    a: 'Start with the free AI-Native Ops Diagnostics. It scores the internal systems and the client-facing side, then points to the first system to deploy. From there we scope the Delivery OS, the Company Harness runtime, or a department-level engagement, and you own the code, the Markdown Company Brain and the infrastructure either way.',
   },
   {
     q: 'What does the Company Brain deployment include?',
-    a: 'Full ingestion and structuring of SOPs, call transcripts, pricing rules, and deal archives into a client-owned Company Brain, permissioned access controls, continuous sync from Drive, Notion, Slack & Telegram, and live MCP integration. The $500/mo retainer covers monitoring, FinOps optimization, schema updates, and quarterly knowledge pruning.',
+    a: 'Full ingestion and structuring of SOPs, call transcripts, pricing rules, and deal archives into a client-owned Company Brain, permissioned access controls, continuous sync from Drive, Notion, Slack & Telegram, and live MCP integration. Optional retainers cover monitoring, FinOps optimization, schema updates, and quarterly knowledge pruning. Current pricing is on the Pricing page.',
   },
   {
-    q: 'Is the $500/month FinOps retainer required?',
-    a: 'The retainer is optional for teams with an internal engineer who can maintain sync, prompts, integration credentials, and model routing. You own 100% of the code, workflows, SKILL.md files, Markdown Company Brain, and infrastructure with zero lock-in either way.',
+    q: 'Is a retainer required?',
+    a: 'No. The retainer is optional for teams with an internal engineer who can maintain sync, prompts, integration credentials, and model routing. You own 100% of the code, workflows, SKILL.md files, Markdown Company Brain, and infrastructure with zero lock-in either way. Current pricing is on the Pricing page.',
   },
   {
     q: 'Where does our sensitive data live?',
@@ -706,9 +617,9 @@ export const FAQS = [
 ] as const
 
 export const FINAL_CTA = {
-  h2: 'Find the leak. Recover the revenue. Own the system.',
+  h2: 'Score your readiness. Close the gap. Own the stack.',
   subheadline:
-    'Start with the free 60-second Revenue Leak Diagnostic. We rank every leak in dollars, then deploy the recovery workflow with Slack or Telegram approval on every high-stakes action.',
+    'Start with the free AI-Native Ops Diagnostics. It scores your internal systems and your client-facing operation, names the weaker half, and points to the first system to deploy, with Slack or Telegram approval on every high-stakes action.',
 } as const
 
 // NAVIGATION
@@ -730,12 +641,8 @@ export const NAV_LINKS = [
     label: 'Diagnostics',
     url: '/diagnostics',
     children: [
-      { label: 'Agent-Led Delivery Diagnostic', tag: 'START HERE · 60s', url: '/diagnostics/agent-led-delivery' },
-      { label: 'Revenue Leak Diagnostic', tag: '60s', url: '/diagnostics/billable-hour-leak' },
-      { label: 'Client Input Diagnostic', tag: '60s', url: '/diagnostics/client-intake' },
-      { label: 'Scope & Change-Order Diagnostic', tag: '60s', url: '/diagnostics/scope-margin' },
-      { label: 'Billing & Cash Diagnostic', tag: '60s', url: '/diagnostics/billing-cash' },
-      { label: 'AI-Native Website Audit', tag: 'NEW · 2 min', url: '/diagnostics/ai-native-website' },
+      { label: 'AI-Native Ops Diagnostics', tag: 'START HERE · 3 min', description: 'Internal systems and client-facing readiness in one score.', url: '/diagnostics/ai-native-ops' },
+      { label: 'AI-Native Website Audit', tag: 'EXTERNAL HALF · 2 min', description: 'Whether AI agents can discover, understand and act on your site.', url: '/diagnostics/ai-native-website' },
       { label: 'Diagnostics Hub', tag: 'ALL', url: '/diagnostics' },
     ],
   },
@@ -764,7 +671,7 @@ export const GUARDRAILS = {
 // SERVICES PAGE CONTENT
 export const SERVICES = {
   h2: 'What we build',
-  body: 'Three pillars, deployed inside your infrastructure: Company Brain (shared knowledge), Company Harness with the Agent Factory (execution and role minting), and Agentic Document Processing (human-grade document work). Built for service-as-software and AI-Native service companies.',
+  body: 'AI-Native Apps on a decision foundation: Internal Apps for your team, External Apps for your clients, and Agent Apps for your clients’ agents, delivered agent-to-human or agent-to-agent. Under them: Company Brain (shared knowledge), Company Harness with the Agent Factory (execution and role minting), Agentic Document Processing (human-grade document work), and AI-Native Websites (the agent-ready front door). Built for service-as-software and AI-native service companies.',
   items: [] as Array<{
     slug: string
     title: string
@@ -783,8 +690,8 @@ export const WEBSITE_OFFERS = [
   {
     slug: 'ai-native-website-launch',
     name: 'AI-Native Website Launch',
-    price: '$2,500',
-    meta: 'one time · 1-2 weeks',
+    price: 'Custom',
+    meta: 'quoted in writing after the audit',
     summary: 'The agent interface on your main funnel: discovery files, structured content and one real agent action.',
     includes: [
       'Agent discovery files: llms.txt, agents.txt / agents.json, clean robots.txt',
@@ -801,8 +708,8 @@ export const WEBSITE_OFFERS = [
   {
     slug: 'ai-native-website-full',
     name: 'AI-Native Website Full',
-    price: '$5,000',
-    meta: 'one time · 2-3 weeks',
+    price: 'Custom',
+    meta: 'quoted in writing after the audit',
     summary: 'The whole site, not just the front door: every page legible, every conversion path agent-callable.',
     includes: [
       'Everything in Launch',
@@ -831,18 +738,18 @@ export const WEBSITE_OFFERS = [
       'Runs on your Company Brain, Harness and Agent Factory',
     ],
     cta: 'Book the AI-Native Website call',
-    ctaUrl: 'https://cal.com/rajivbhusalapp/ai-native-website-development',
+    ctaUrl: BOOKING_URL,
     external: true,
     featured: false,
   },
 ] as const
 
 export const ABOUT = {
-  h2: 'Forward Deployed Operators building Domain-Trained Expert Agents.',
+  h2: 'The AI-Native Operations company for document-heavy service firms.',
   body:
-    'AI Agentship embeds Forward Deployed Operators inside client workflows to extract unwritten tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. We deploy Company Brain, an 8-Layer Company Harness with the Agent Factory, and Agentic Document Processing as custom systems inside your infrastructure. The goal is not another subscription; it is the foundation for a service-as-software model or an AI-Native service company: delivery that scales like a product, not like a payroll. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. You own the code, the playbooks, the Markdown Company Brain, and the infrastructure. Every site we touch still has to convert humans; every agent we ship still has an approval gate.',
+    'AI Agentship helps professional service firms become AI-native companies. An AI-Native company operates on a decision foundation: data and documents become verified decisions, and delivery around them is run by agents. We build that foundation, deploy the apps on top of it, internal and external, and score both halves with the AI-Native Ops Diagnostics. We embed Forward Deployed Operators inside client workflows to extract unwritten tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. We deploy Company Brain, an 8-Layer Company Harness with the Agent Factory, Agentic Document Processing and AI-native websites as custom systems inside your infrastructure. The goal is not another subscription; it is the foundation for a service-as-software model or an AI-native service firm: delivery that scales like a product, not like a payroll. Task-and-workflow training loops plus Slack and Telegram Human-in-the-Loop calibration make every agent sharper with each run. You own the code, the playbooks, the Markdown Company Brain, and the infrastructure. Every site we touch still has to convert humans; every agent we ship still has an approval gate.',
   metaDescription:
-    'About AI Agentship: Forward Deployed Operators building Domain-Trained Expert Agents with Company Brain, an 8-Layer Company Harness and Agent Factory, Agentic Document Processing, and Slack/Telegram HITL calibration.',
+    'About AI Agentship: the AI-Native Ops partner for service firms, deploying Company Brain, an 8-Layer Company Harness and Agent Factory, Agentic Document Processing, AI-native websites, and Slack/Telegram HITL calibration.',
   fddNote: BRAND.fddNote,
   principles: [
     {
@@ -876,7 +783,7 @@ export const ABOUT = {
 export const CONTACT = {
   h2: 'Start with the 60-second audit, or open a scoping call.',
   body:
-    'Map your Company Brain with the 60s audit, or open a scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
+    'Map your Company Brain with the 60s audit, or open a scoping call at https://cal.com/rajivbhusalapp/ai-native-app-scope to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -983,7 +890,7 @@ export const FRAMEWORK = {
       title: 'The seven-collection company brain',
       body:
         'Services, past work and cases, processes and SOPs, ICP and objections, brand voice, pricing and policies, client history. Seven canonical collections give agents confirmed facts to read instead of marketing copy, and make gaps visible as missing files rather than silent hallucination.',
-      source: 'The collection model our AI-Native Org Audit scores against',
+      source: 'The collection model our AI-Native Ops Diagnostics scores against',
     },
     {
       title: 'Agent-ready site layer (Discovery, Data Quality, Actionability)',
@@ -1022,7 +929,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'what-we-do',
     question: 'What does AI Agentship do?',
     answer:
-      'AI Agentship builds AI-native organizations for service firms: a company brain (a structured, maintained knowledge layer of your company), an agent workforce that works from it, and an AI-native website agents can act on. Start with the free AI-Native Org Audit or the free AI-Native Website Audit. Paid work runs through RECOVER (recovery of billable revenue) and DELIVER (agent-led departments), plus AI-Native Website builds from $2,500.',
+      'AI Agentship builds AI-Native Apps for service firms: internal apps for your team, external apps for your clients, and agent apps that your clients’ agents can call. The foundation is a decision foundation: data and documents become verified decisions, and delivery around them is run by agents. Start with the free AI-Native Ops Diagnostics or the free AI-Native Website Audit. Current pricing for the AI-Native Company build, AI-Native Apps, and optional retainers is on the Pricing page.',
     source: '/company.md',
     keywords: ['what', 'does', 'ai', 'agentship', 'do', 'about', 'company', 'who', 'we', 'offer', 'build'],
   },
@@ -1030,7 +937,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'who-for',
     question: 'Who is AI Agentship for?',
     answer:
-      'AI startups, developer-tool companies, API companies, AI consulting firms, professional service firms, technical B2B SaaS companies, high-ticket B2B product and service companies, and premium e-commerce brands with complex, configurable, or high-value products.',
+      'Service firms that sell expertise, from 20 to 200 people: consulting, accounting, legal, agencies, regulatory and compliance, IT services and MSPs, BPOs, recruitment and other professional services firms building an agent workforce.',
     source: '/services.md',
     keywords: ['who', 'for', 'audience', 'customer', 'client', 'startup', 'saas', 'ecommerce', 'b2b'],
   },
@@ -1046,7 +953,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'pricing',
     question: 'How much does AI Agentship cost?',
     answer:
-      'The AI-Native Org Audit and the AI-Native Website Audit are both free. AI-Native Website builds are $2,500 (Launch) or $5,000 (Full). Delivery engagements start with the Delivery Desk at $5,000 (credited toward the Delivery OS), then the Delivery OS at $20,000 or the Delivery Agency from $15,000/mo per department, on a $500/mo managed runtime with 100M tokens included. Book a call at https://cal.com/rajivbhusalapp/scopingcall to scope any engagement.',
+      'The AI-Native Ops Diagnostics and the AI-Native Website Audit are both free. Paid work comes in two shapes: the AI-Native Company build, internal and external, and AI-Native Apps as an AI product. Optional retainers cover support and partnership, and Enterprise or Private VPC programs are quoted separately. The full breakdown is at aiagentship.com/pricing, and you can book a scoping call at https://cal.com/rajivbhusalapp/ai-native-app-scope to scope any engagement.',
     source: '/pricing.md',
     keywords: ['cost', 'price', 'pricing', 'much', 'how', 'expensive', 'budget', 'fee', 'rate', 'retainer', 'thousand'],
   },
@@ -1078,7 +985,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'llms-txt',
     question: 'What is llms.txt?',
     answer:
-      'llms.txt is a markdown file, published at /llms.txt, that helps AI systems discover and understand the important pages on a website. AI Agentship generates and maintains it as part of every AI-Ready Website Build.',
+      'llms.txt is a markdown file, published at /llms.txt, that helps AI systems discover and understand the important pages on a website. AI Agentship generates and maintains it as part of every AI-Native Website build.',
     source: '/faq.md',
     keywords: ['llms', 'txt', 'llms.txt', 'file', 'markdown', 'what', 'is'],
   },
@@ -1110,7 +1017,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'after-launch',
     question: 'What happens after launch?',
     answer:
-      'After launch, we review how AI assistants comprehend your site, monitor issues, and recommend improvements. Every AI-Ready Website Build includes a 30-day post-launch AI visibility review; managed systems include continuous reporting and iteration.',
+      'After launch, we review how AI assistants comprehend your site, monitor issues, and recommend improvements. Every AI-Native Website build includes a 30-day post-launch AI visibility review; managed systems include continuous reporting and iteration.',
     source: '/faq.md',
     keywords: ['after', 'launch', 'post', 'support', 'review', 'monitor', 'maintenance'],
   },
@@ -1118,7 +1025,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'contact',
     question: 'How do I get started?',
     answer:
-      'Start with the free Billable-Hour Leak Audit at aiagentship.com/diagnostics/billable-hour-leak. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall to scope a deployment, or use the contact page.',
+      'Start with the free AI-Native Ops Diagnostics at aiagentship.com/diagnostics/ai-native-ops. Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/ai-native-app-scope to scope a deployment, or use the contact page.',
     source: '/contact.md',
     keywords: ['start', 'get', 'started', 'contact', 'book', 'call', 'hire', 'talk', 'reach'],
   },
@@ -1149,7 +1056,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'book-call',
     question: 'How do I book 15-minute scoping call?',
     answer:
-      'Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/scopingcall. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
+      'Book a 15-minute scoping call at https://cal.com/rajivbhusalapp/ai-native-app-scope. We review your audit results, confirm which engagement fits, and send a written scope with pricing.',
     source: '/contact.md',
     keywords: ['book', 'call', 'strategy', 'meeting', 'scoping-call', 'calendar', 'schedule', 'talk', 'consultation'],
   },
@@ -1157,7 +1064,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     id: 'industries',
     question: 'Which industries does AI Agentship work with?',
     answer:
-      'AI startups, developer-tool and API companies, AI consultancies, agencies, professional service firms, technical B2B teams, and premium B2B and e-commerce brands, particularly firms with complex products and high-value decisions where being understood correctly matters.',
+      'Professional service firms that sell expertise: consulting, accounting, legal, agencies, regulatory and compliance, IT services and MSPs, BPOs, recruitment, and other firms with complex documents and high-value decisions where being understood correctly matters.',
     source: '/services.md',
     keywords: ['industries', 'sector', 'vertical', 'niche', 'agency', 'agencies', 'consulting', 'professional', 'ecommerce', 'saas'],
   },

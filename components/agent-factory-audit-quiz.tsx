@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import { BOOKING_URL } from '@/lib/offer'
 
 const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
 const ORGANIZATION_STAGES = ['Startup / Boutique', 'Growth Business', 'Enterprise'] as const
@@ -28,7 +29,7 @@ export function AgentFactoryAuditQuiz() {
   const [bottleneck, setBottleneck] = useState('')
   const [gate, setGate] = useState('')
   const [email, setEmail] = useState('')
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
+  const [bookingUrl, setBookingUrl] = useState(BOOKING_URL)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -65,7 +66,7 @@ export function AgentFactoryAuditQuiz() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             audit_type: 'agent-factory',
-            source_page: typeof window !== 'undefined' ? window.location.pathname : '/audits/agent-factory',
+            source_page: typeof window !== 'undefined' ? window.location.pathname : '/agent-factory',
             company_name: companyName.trim(),
             website_url: url.trim(),
             email: email.trim(),
@@ -80,7 +81,7 @@ export function AgentFactoryAuditQuiz() {
         })
         const data = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
-        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall')
+        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : BOOKING_URL)
         setStatus('idle')
         setStep(3)
       } catch (err) {

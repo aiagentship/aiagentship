@@ -3,18 +3,19 @@
 import { useMemo, useState } from 'react'
 import {
   CATALOG_MODES,
-  CATALOG_PATHS,
+  CATALOG_MODULES,
   CATALOG_PILLARS,
   ICP_WORKFLOWS,
   ICP_WORKFLOW_ICPS,
 } from '@/content/workflows/icp-catalog'
 
 const PAGE = 48
+const modeLabel = (mode: string) => (mode === 'Onboarding' ? 'Build · two-week' : 'Operated · monthly')
 
 export function IcpWorkflowCatalog() {
   const [query, setQuery] = useState('')
   const [icp, setIcp] = useState('All')
-  const [path, setPath] = useState('All')
+  const [module, setModule] = useState('All')
   const [mode, setMode] = useState('All')
   const [pillar, setPillar] = useState('All')
   const [limit, setLimit] = useState(PAGE)
@@ -23,22 +24,22 @@ export function IcpWorkflowCatalog() {
     const q = query.trim().toLowerCase()
     return ICP_WORKFLOWS.filter((workflow) => {
       const haystack =
-        `${workflow.title} ${workflow.icpName} ${workflow.outcome} ${workflow.agents.join(' ')} ${workflow.documents.join(' ')} ${workflow.pillar}`.toLowerCase()
+        `${workflow.title} ${workflow.icpName} ${workflow.outcome} ${workflow.agents.join(' ')} ${workflow.documents.join(' ')} ${workflow.pillar} ${workflow.module}`.toLowerCase()
       return (
         (!q || haystack.includes(q)) &&
         (icp === 'All' || workflow.icp === icp) &&
-        (path === 'All' || workflow.path === path) &&
+        (module === 'All' || workflow.module === module) &&
         (mode === 'All' || workflow.mode === mode) &&
         (pillar === 'All' || workflow.pillar === pillar)
       )
     })
-  }, [query, icp, path, mode, pillar])
+  }, [query, icp, module, mode, pillar])
 
   const shown = filtered.slice(0, limit)
   const reset = () => {
     setQuery('')
     setIcp('All')
-    setPath('All')
+    setModule('All')
     setMode('All')
     setPillar('All')
     setLimit(PAGE)
@@ -48,7 +49,7 @@ export function IcpWorkflowCatalog() {
     <div>
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-5">
         <label htmlFor="icp-workflow-search" className="block text-sm font-semibold">
-          Search {ICP_WORKFLOWS.length.toLocaleString()} vertical workflows
+          Search {ICP_WORKFLOWS.length.toLocaleString()} document operations workflows
         </label>
         <input
           id="icp-workflow-search"
@@ -59,13 +60,13 @@ export function IcpWorkflowCatalog() {
             setQuery(event.target.value)
             setLimit(PAGE)
           }}
-          placeholder="Scope creep, K-1 intake, PPAP, eTMF, collections…"
+          placeholder="Document intake, file naming, version control, tie-out, conflict check, K-1, eTMF…"
           className="glass-input mt-2 w-full px-4 py-3"
           autoComplete="off"
         />
         <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           <label className="text-sm font-semibold" htmlFor="icp-filter">
-            Vertical
+            Industry
             <select
               id="icp-filter"
               value={icp}
@@ -75,7 +76,7 @@ export function IcpWorkflowCatalog() {
               }}
               className="glass-input mt-2 w-full px-3 py-3"
             >
-              <option value="All">All 30 verticals</option>
+              <option value="All">All {ICP_WORKFLOW_ICPS.length} industries</option>
               {ICP_WORKFLOW_ICPS.map((item) => (
                 <option key={item.slug} value={item.slug}>
                   {item.name} ({item.count})
@@ -83,19 +84,19 @@ export function IcpWorkflowCatalog() {
               ))}
             </select>
           </label>
-          <label className="text-sm font-semibold" htmlFor="path-filter">
-            Path
+          <label className="text-sm font-semibold" htmlFor="module-filter">
+            Stage
             <select
-              id="path-filter"
-              value={path}
+              id="module-filter"
+              value={module}
               onChange={(event) => {
-                setPath(event.target.value)
+                setModule(event.target.value)
                 setLimit(PAGE)
               }}
               className="glass-input mt-2 w-full px-3 py-3"
             >
-              <option value="All">RECOVER + DELIVER</option>
-              {CATALOG_PATHS.map((item) => (
+              <option value="All">All stages</option>
+              {CATALOG_MODULES.map((item) => (
                 <option key={item} value={item}>
                   {item}
                 </option>
@@ -103,7 +104,7 @@ export function IcpWorkflowCatalog() {
             </select>
           </label>
           <label className="text-sm font-semibold" htmlFor="mode-filter">
-            Delivery
+            Mode
             <select
               id="mode-filter"
               value={mode}
@@ -113,16 +114,16 @@ export function IcpWorkflowCatalog() {
               }}
               className="glass-input mt-2 w-full px-3 py-3"
             >
-              <option value="All">Sprint + Desk</option>
+              <option value="All">Build + Operated</option>
               {CATALOG_MODES.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {modeLabel(item)}
                 </option>
               ))}
             </select>
           </label>
           <label className="text-sm font-semibold" htmlFor="pillar-filter">
-            Pillar
+            Layer
             <select
               id="pillar-filter"
               value={pillar}
@@ -132,7 +133,7 @@ export function IcpWorkflowCatalog() {
               }}
               className="glass-input mt-2 w-full px-3 py-3"
             >
-              <option value="All">All pillars</option>
+              <option value="All">All layers</option>
               {CATALOG_PILLARS.map((item) => (
                 <option key={item} value={item}>
                   {item}
@@ -156,16 +157,18 @@ export function IcpWorkflowCatalog() {
           >
             <div className="flex flex-wrap gap-1.5">
               <span
-                className={`rounded-full px-2 py-1 text-[10px] font-semibold ${
-                  workflow.path === 'RECOVER'
-                    ? 'bg-[#0D4A36] text-white'
-                    : 'bg-slate-900 text-white'
+                className={`rounded-full px-2 py-1 text-[10px] font-semibold text-white ${
+                  workflow.module === 'Onboarding'
+                    ? 'bg-[#0D4A36]'
+                    : workflow.module === 'Handoff'
+                      ? 'bg-slate-700'
+                      : 'bg-slate-900'
                 }`}
               >
-                {workflow.path}
+                {workflow.module}
               </span>
               <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold text-slate-600">
-                {workflow.mode}
+                {modeLabel(workflow.mode)}
               </span>
               <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold text-slate-600">
                 {workflow.pillar}

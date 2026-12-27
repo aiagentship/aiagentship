@@ -84,5 +84,7 @@ Sitemap: ${absoluteUrl('/sitemap.xml')}
 # Agent guide: ${absoluteUrl('/agents.txt')}
 # MCP tools: ${absoluteUrl('/.well-known/mcp.json')}
 # Markdown layer: ${absoluteUrl('/company.md')} ${absoluteUrl('/services.md')} ${absoluteUrl('/pricing.md')} ${absoluteUrl('/faq.md')} ${absoluteUrl('/security.md')} ${absoluteUrl('/contact.md')}
+# Schema map: ${absoluteUrl('/.well-known/ai-catalog.json')}
+schemamap: ${absoluteUrl('/.well-known/ai-catalog.json')}
 `)
 }

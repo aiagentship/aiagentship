@@ -20,7 +20,7 @@ export const BATCH_2: Article[] = [
       'Adoption is roughly 10% of sites and there is no measured citation or ranking impact, treat it as preparedness, not an SEO lever.',
       'Structure it as one H1, a two-sentence blockquote, then sections linking to company, services, pricing, FAQ, security, and contact.',
       'A stale file teaches clients the wrong things about you, publish it only if someone will maintain it.',
-      'The [AI-Ready Site Audit](/audit) checks this layer along with roughly 40 others.',
+      'The [AI-Native Website Audit](/diagnostics/ai-native-website) checks this layer along with roughly 40 others.',
     ],
     sections: [
       {
@@ -86,7 +86,7 @@ export const BATCH_2: Article[] = [
         h2: 'Where it fits in an agent-ready site',
         paragraphs: [
           'llms.txt is the top layer of an agent-ready site, not the foundation. What matters more is underneath: semantic HTML that carries the real content, JSON-LD that names your entities (see [schema markup for AI discovery](/guides/schema-markup-for-ai-discovery)), an accessible robots.txt, and pages deep enough to summarize. A map to a city that does not exist helps no one.',
-          "The [AI-Ready Site Audit](/audit) checks exactly this stack, Discovery, Data Quality, and Actionability across roughly 40 checks, and returns a prioritized fix list with copy-ready code, including whether an llms.txt exists and whether its links still resolve. If that list is longer than your team's bandwidth, the [AI-Ready Website Build](/services#agent-ready-build) is scoped on the [pricing page](/pricing) and ships the whole layer; full multi-page builds run $15,000-$25,000, see [pricing](/pricing) for the range.",
+          "The [AI-Native Website Audit](/diagnostics/ai-native-website) checks exactly this stack, Discovery, Data Quality, and Actionability across roughly 40 checks, and returns a prioritized fix list with copy-ready code, including whether an llms.txt exists and whether its links still resolve. If that list is longer than your team's bandwidth, the [AI-Native Website](/services#agent-ready-build) is scoped on the [pricing page](/pricing) and ships the whole layer; full multi-page builds run $15,000-$25,000, see [pricing](/pricing) for the range.",
           'One honest limit: none of this guarantees a citation, a ranking, or a visitor. It removes the mechanical friction between your content and the systems that read it, which is the only part you control.',
         ],
       },

@@ -8,7 +8,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Insights | ${BRAND.name}`,
-  'Field notes on billable hour recovery, client input, scope control, delivery, Company Brain, and the Agent Factory. New posts regularly, written for people and readable by agents.',
+  'Field notes on the decision foundation, client input, scope control, agent-led delivery, Company Brain, and the Agent Factory. New posts regularly, written for people and readable by agents.',
   '/workflows/insights',
 )
 
@@ -20,7 +20,7 @@ export default function InsightsIndexPage() {
     '@type': 'Blog',
     name: 'AI Agentship Insights',
     url: absoluteUrl('/workflows/insights'),
-    description: 'Field notes on billable hour recovery, client input, scope control, and delivery.',
+    description: 'Field notes on the decision foundation, client input, scope control, and agent-led delivery.',
     publisher: { '@id': absoluteUrl('/#organization') },
     blogPost: insights.map((insight) => ({
       '@type': 'BlogPosting',
@@ -37,7 +37,7 @@ export default function InsightsIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="insights-h">
         <span className="section-eyebrow font-tech">INSIGHTS // FIELD NOTES</span>
-        <h1 id="insights-h" className="mt-3">What we learn while recovering billable hours.</h1>
+        <h1 id="insights-h" className="mt-3">What we learn while building decision foundations.</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">Short, practical posts on client input, scope, delivery, billing, and the agent systems that connect them. Written for people. Published as Markdown so agents can read them too.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {categories.map((category) => <span key={category} className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold">{category}</span>)}

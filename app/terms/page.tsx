@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { LegalPage, type LegalSection } from '@/components/legal-page'
-import { BRAND } from '@/lib/offer'
+import { BOOKING_URL, BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Terms & Conditions | ${BRAND.name}`,
-  'Terms for using aiagentship.com, the 60-second audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing. Human approval, ownership, acceptable use, and liability.',
+  'Terms for using aiagentship.com, the free diagnostics, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing. Human approval, ownership, acceptable use, and liability.',
   '/terms',
 )
 
@@ -36,7 +36,7 @@ const sections: LegalSection[] = [
     id: 'fees',
     title: 'Fees and payment',
     body: <>
-      <p>Current prices are shown on the Pricing page. The commercial model has two parts. The first engagement is either a Recovery Map at $10,000 (credited toward a Sprint) or a Capacity Map at $7,500 (credited toward a Pilot). Recovery Sprints start at $25,000, Delivery Pilots at $30,000, the Recovery Desk at $7,500 per month plus a capped success share, and the Delivery Desk at $10,000 per month per department. Free 60-second diagnostics come first. The optional Managed Harness Runtime is $500 per month including 100M orchestrated tokens, with overage at $5 per 1M tokens from 100M, $2.50 from 500M, and $1 above 2B. You connect your own Anthropic, OpenAI, or Google keys and pay raw provider rates with zero LLM provider markup. 60-second diagnostics are free unless a page says otherwise. A recovery plan call can be booked at https://cal.com/rajivbhusalapp/ai-recovery-plan-call.</p>
+      <p>Current prices are shown on the Pricing page at https://www.aiagentship.com/pricing. The commercial model has two parts. The first is the AI-Native Company build, a one-time fee paid in two installments, or an AI-Native App, a custom build with an optional subscription. Optional retainers cover support and partnership, and Enterprise or Private VPC programs are quoted separately. Free diagnostics come first. You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw provider rates with zero LLM provider markup. Diagnostics are free unless a page says otherwise. A scoping call can be booked at {BOOKING_URL}.</p>
       <p>Unless a quote says otherwise, one-time fees are due at kickoff, retainers are billed monthly in advance, and third-party API or compute usage is passed through at cost or billed as stated in the scope. Late amounts may pause work. Taxes are your responsibility except for taxes on our income. Prices may change for new scopes, not for an already signed scope.</p>
     </>,
   },

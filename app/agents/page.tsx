@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { TOOL_DESCRIPTORS, WEBMCP_TOOL_DESCRIPTORS } from '@/lib/webmcp-tools'
-import { BRAND, DEMO, GUARDRAILS, CTAS } from '@/lib/offer'
+import { BOOKING_URL, BRAND, DEMO, GUARDRAILS, CTAS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site-discovery'
+import { AGENT_USE_CASES } from '@/content/agent-factory'
+import { AI_DEPARTMENTS } from '@/content/departments'
+import { VERTICAL_INDEX } from '@/content/workflows/icp-catalog'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Access & MCP Tools | ${BRAND.name}`,
@@ -64,7 +67,7 @@ export default function AgentsPage() {
         </div>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           {GUARDRAILS.webmcpNote} Registered on <code style={{ fontFamily: 'var(--font-geist-mono)' }}>document.modelContext</code>{' '}
-          in compatible browsers (Chrome 149+ origin-trial where applicable). Support is detected at runtime and
+          in compatible browsers (experimental where applicable). Support is detected at runtime and
           the site degrades gracefully without it, core functionality never depends on WebMCP.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -144,11 +147,11 @@ export default function AgentsPage() {
               ['/sitemap.xml', 'URL discovery for crawlers, including workflows and guides.'],
               ['/robots.txt', 'Crawler policy, including explicit AI crawler allowances.'],
               ['/workflows', 'Production workflow blueprints and long-form AEO guides.'],
-              ['/agent-factory', '100 departmental Agent Factory use cases across 25 departments.'],
+              ['/agent-factory', `${AGENT_USE_CASES.length} departmental Agent Factory use cases across ${AI_DEPARTMENTS.length} departments.`],
               ['/what-we-ship/fine-tuning', 'Domain fine-tuning paired with Company Brain and Harness tuning.'],
-              ['/ai-departments', 'The 25-department operating model on one Company Harness.'],
-              ['/who-we-serve', '24 industry deployments with matching workflow blueprints.'],
-              ['/pricing', 'Current offers: Company Brain, Company Harness, and Agentic Document Processing.'],
+              ['/ai-departments', `The ${AI_DEPARTMENTS.length}-department operating model on one Company Harness.`],
+              ['/who-we-serve', `${VERTICAL_INDEX.length} vertical deployments with matching workflow blueprints.`],
+              ['/pricing', 'Current offers for the AI-Native Company build, AI-Native Apps, and optional retainers.'],
               ['/pricing.md', 'Pricing and inclusions as markdown.'],
               ['/services.md', 'Service descriptions as markdown.'],
               ['/faq.md', 'FAQ as markdown.'],
@@ -182,26 +185,23 @@ export default function AgentsPage() {
         <div className="glass-panel mt-6 p-8">
           <ul className="grid gap-3 text-[15px] leading-relaxed text-muted-foreground">
             <li>
-              <strong className="text-foreground">RECOVER · Recovery Map → Sprint → Desk</strong>: Map $10,000
-              (credited), Sprint from $25,000, Desk from $7,500/mo plus a capped success share. One leak, one
-              workflow, measured in recovered dollars. Live in 2 to 4 weeks.
+              <strong className="text-foreground">AI-Native Company</strong>: internal and external AI-Native Apps
+              for one department on one Company Brain and Harness. <Link href="/pricing" className="underline underline-offset-4">See pricing</Link>.
             </li>
             <li>
-              <strong className="text-foreground">DELIVER · Capacity Map → Pilot → Desk</strong>: Map $7,500
-              (credited), Pilot from $30,000, Desk from $10,000/mo per department. Agent-operated departments on
-              the same Company Brain.
+              <strong className="text-foreground">AI-Native Apps</strong>: MCP tools, AI Plugins, A2A apps and AI
+              Assistants, custom. <Link href="/pricing" className="underline underline-offset-4">See pricing</Link>.
             </li>
             <li>
-              <strong className="text-foreground">Managed Harness Runtime</strong>: $500/mo including 100M
-              orchestrated tokens, then $5 per 1M from 100M, $2.50 from 500M, and $1 above 2B. Zero LLM provider
-              markup.
+              <strong className="text-foreground">Optional retainers</strong>: support and the AI-Native
+              Partnership. <Link href="/pricing" className="underline underline-offset-4">See pricing</Link>.
             </li>
             <li>
-              <strong className="text-foreground">60s Diagnostics</strong>: free. Billable-Hour Leak, Client Input,
-              Scope &amp; Margin, Delivery Risk, and AI-Native Website.
+              <strong className="text-foreground">Diagnostics</strong>: free. AI-Native Ops Diagnostics and the
+              AI-Native Website Audit.
             </li>
             <li>
-              <strong className="text-foreground">Recovery plan call</strong>: https://cal.com/rajivbhusalapp/ai-recovery-plan-call.
+              <strong className="text-foreground">Scoping call</strong>: {BOOKING_URL}.
             </li>
           </ul>
         </div>

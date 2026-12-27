@@ -99,7 +99,7 @@ export default function FrameworkPage() {
             <div key={pillar.name} className="glass-panel p-6">
               <h3 className="text-lg font-semibold">{pillar.name}</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{pillar.body}</p>
-              <p className="mt-3 text-[12.5px] font-semibold" style={{ color: 'var(--accent-ink)' }}>$750/mo per workflow</p>
+              <Link href="/pricing" className="mt-3 inline-flex text-[12.5px] font-semibold underline underline-offset-4" style={{ color: 'var(--accent-ink)' }}>See pricing</Link>
             </div>
           ))}
         </div>

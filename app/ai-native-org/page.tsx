@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { OrgLibrary } from '@/components/ai-native-org/org-library'
 import { ORG_DEMOS, ORG_INDUSTRY_LABELS, ORG_INDUSTRIES } from '@/lib/ai-native-org'
+import { VERTICAL_INDEX } from '@/content/workflows/icp-catalog'
 import { BRAND, CTAS } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
@@ -67,10 +68,10 @@ export default function AiNativeOrgPage() {
           <h2 className="!text-xl">Who we serve</h2>
           <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
             The same firms that need agentic document processing: consulting, agencies, accounting, legal, and the rest of
-            our ICP list. See all ten verticals.
+            our industry list. See all {VERTICAL_INDEX.length} verticals.
           </p>
           <div className="mt-4">
-            <Link href="/industries" className="glass-button">Who We Serve</Link>
+            <Link href="/who-we-serve" className="glass-button">Who We Serve</Link>
           </div>
         </div>
       </section>
@@ -79,8 +80,8 @@ export default function AiNativeOrgPage() {
         <div className="glass-panel glass-strong p-8 text-center md:p-12">
           <h2 className="mx-auto max-w-2xl">Want this shape for your own company?</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
-            Start with the free AI-Native Org Audit. We read your public pages and send back a plan for the company brain and
-            agent workforce your business needs.
+            Start with the free AI-Native Ops Diagnostics. It scores the internal systems that run your firm and the
+            external, client-facing layer, then names the first system to deploy.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link href={CTAS.primary.url} className="glass-button glass-button--primary">

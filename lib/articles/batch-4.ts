@@ -96,8 +96,8 @@ export const BATCH_4: Article[] = [
       {
         h2: 'Or run all 27 checks in 30 seconds',
         paragraphs: [
-          'You can walk this list by hand, or run the [free AI-Ready Site Audit](/audit): about **40 checks in roughly 30 seconds**, a score across Discovery, Data Quality, and Actionability, and a prioritized fix list with copy-ready code you can paste straight in. Every run produces a shareable report URL, and the full report unlocks with a name and email.',
-          'Fix the priority-1 items yourself, most are an afternoon: robots.txt rules, missing schema, buried pricing. If you would rather hand it over, the [AI-Ready Website Build](/services) is scoped on [pricing](/pricing) and ships design, copy, schema, and `llms.txt` in one pass, with the full build running $15,000-$25,000 for larger sites. Either way, re-run the checklist after you publish, these checks drift quietly.',
+          'You can walk this list by hand, or run the [free AI-Native Website Audit](/audit): about **40 checks in roughly 30 seconds**, a score across Discovery, Data Quality, and Actionability, and a prioritized fix list with copy-ready code you can paste straight in. Every run produces a shareable report URL, and the full report unlocks with a name and email.',
+          'Fix the priority-1 items yourself, most are an afternoon: robots.txt rules, missing schema, buried pricing. If you would rather hand it over, the [AI-Native Website](/services) is scoped on [pricing](/pricing) and ships design, copy, schema, and `llms.txt` in one pass, with the full build running $15,000-$25,000 for larger sites. Either way, re-run the checklist after you publish, these checks drift quietly.',
         ],
       },
     ],
@@ -388,7 +388,7 @@ export const BATCH_4: Article[] = [
         h2: 'Where to start',
         paragraphs: [
           'Run the [free audit](/audit) to see where your site stands on Discovery, Data Quality, and Actionability, about 30 seconds, with a prioritized fix list and copy-ready code. Work the list in the readiness order above, starting with pricing and structure; those two unlock most of the rest.',
-          'If you want the build done for you, the [AI-Ready Website Build](/services) is scoped on [pricing](/pricing). The [agentic funnel guide](/guides/what-is-an-agentic-funnel) is the conceptual map, and the [FAQ](/faq) covers approvals, security, and what we will and will not claim.',
+          'If you want the build done for you, the [AI-Native Website](/services) is scoped on [pricing](/pricing). The [agentic funnel guide](/guides/what-is-an-agentic-funnel) is the conceptual map, and the [FAQ](/faq) covers approvals, security, and what we will and will not claim.',
         ],
       },
     ],

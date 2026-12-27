@@ -51,13 +51,13 @@ export const BATCH_1: Article[] = [
         h2: 'What an agentic funnel is not',
         paragraphs: [
           'It is not a guarantee of AI citations, rankings, traffic, or leads, no honest vendor can promise those, and [we never claim them](/faq). It is not a conversational agent bolted onto a homepage, and it does not require giving agents the keys to your business. Payments, emails, and record changes always require explicit human approval, authentication, and scoped permissions.',
-          'It is also not a rebuild-for-rebuild\'s-sake. Most companies start by auditing what they have: the [free AI-Ready Site Audit](/audit) scores your site on Discovery, Data Quality, and Actionability, then hands you a prioritized fix list. Many fixes are a day of work, robots.txt allowances, missing schema, buried pricing, not a new site.',
+          'It is also not a rebuild-for-rebuild\'s-sake. Most companies start by auditing what they have: the [free AI-Native Website Audit](/audit) scores your site on Discovery, Data Quality, and Actionability, then hands you a prioritized fix list. Many fixes are a day of work, robots.txt allowances, missing schema, buried pricing, not a new site.',
         ],
       },
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the free audit to get a baseline score. Fix the priority-1 items yourself using the copy-ready snippets, or have us do it, the [AI-Ready Website Build](/services#agent-ready-build) is scoped on the [pricing page](/pricing) and ships the full layer: design, copy, schema, llms.txt, Company Brain pack, and a 30-day review. Firms with a repeatable sales workflow then add the [agentic funnel itself](/services#agentic-funnel): qualification, booking, and follow-up with approval gates. If you would rather talk it through first, [book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
+          'Run the free audit to get a baseline score. Fix the priority-1 items yourself using the copy-ready snippets, or have us do it, the [AI-Native Website](/services#agent-ready-build) is scoped on the [pricing page](/pricing) and ships the full layer: design, copy, schema, llms.txt, Company Brain pack, and a 30-day review. Firms with a repeatable sales workflow then add the [agentic funnel itself](/services#agentic-funnel): qualification, booking, and follow-up with approval gates. If you would rather talk it through first, [book 15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],
@@ -72,7 +72,7 @@ export const BATCH_1: Article[] = [
       },
       {
         q: 'What does it cost to build an agentic funnel?',
-        a: 'The free audit gives you a baseline. An AI-Ready Website Build is scoped on the [pricing page](/pricing) as a project fee; a full multi-page build runs $15,000-$25,000; funnel setup plus a monthly retainer and managed systems are scoped on a design tour session. See the full [pricing page](/pricing).',
+        a: 'The free audit gives you a baseline. An AI-Native Website is scoped on the [pricing page](/pricing) as a project fee; a full multi-page build runs $15,000-$25,000; funnel setup plus a monthly retainer and managed systems are scoped on a design tour session. See the full [pricing page](/pricing).',
       },
     ],
     related: ['agent-ready-website-checklist', 'aeo-vs-seo', 'agentic-funnel-vs-traditional-funnel'],

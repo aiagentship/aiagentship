@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const audit = getRevenueAudit(slug)
   if (!audit) return {}
-  return metadataForPage(`${audit.name} | ${BRAND.name}`, `${audit.subheadline} Free 60-second diagnostic with an instant recovery plan preview, then book the AI Systems Recovery Plan call.`, `/diagnostics/${audit.slug}`)
+  return metadataForPage(`${audit.name} | ${BRAND.name}`, `${audit.subheadline} Free diagnostic with an instant readiness plan preview, then book the AI-Native Ops call.`, `/diagnostics/${audit.slug}`)
 }
 
 export default async function RevenueAuditRoute({ params, searchParams }: Props) {

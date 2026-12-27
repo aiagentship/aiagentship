@@ -8,7 +8,7 @@ import { useEffect } from 'react'
 const ACCENTS: Array<[RegExp, string]> = [
   [/^\/who-we-serve/, '#9AD9A8'],
   [/^\/services/, '#8FB8DC'],
-  [/^\/org-audit/, '#B7A6E8'],
+  [/^\/diagnostics/, '#B7A6E8'],
   [/^\/audit/, '#C9A6E8'],
   [/^\/guides/, '#8FD9C0'],
   [/^\/about/, '#F0B7A6'],

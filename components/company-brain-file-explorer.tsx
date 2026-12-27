@@ -9,9 +9,9 @@ const files = {
 - Discount ceiling requires approval.
 - Do not invent totals; reconcile against source.
 - Every proposal cites past winning scope.`,
-  'icp-qualification.md': `# ICP Qualification
+  'fit-qualification.md': `# Client Fit Qualification
 
-- Ideal customer profile and anti-ICP.
+- Right-fit client profile and poor-fit signals.
 - Buying signals, stage, owners, confidentiality.
 - Required evidence before proposal.
 - Escalate exceptions to human approval.`,

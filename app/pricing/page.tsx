@@ -6,12 +6,12 @@ import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
-export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Free diagnostics, then two offer lines: RECOVER revenue leakage (Recovery Map, Sprint, Desk) or DELIVER agent-led departments (Capacity Map, Pilot, Desk). Harness Runtime $500/mo including 100M orchestrated tokens. Zero LLM provider markup.', '/pricing')
+export const metadata: Metadata = metadataForPage(`Pricing | ${BRAND.name}`, 'Two ways to build: AI-Native Operations for one department, internal and external, $10,000 with a 2-payment plan, or an AI-Native App as an AI product, custom. Optional retainers. Start with the free AI-Native Ops Diagnostics.', '/pricing')
 
 export default function PricingPage() {
   return (
     <ContentShell>
-      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Recover what you earned. Deliver more without hiring.</h1><p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">Two ways to put agents to work: RECOVER your billable-hour leakage, or DELIVER a department at software speed. Every engagement starts with a free 60-second diagnostic, runs on one governed Company Brain, and leaves you owning the stack.</p></header>
+      <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="pricing-h"><span className="section-eyebrow">Pricing</span><h1 id="pricing-h" className="mt-3">Two ways to build. One is the operation, one is the app.</h1><p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">Build the AI-Native Operations for one department, internal and external, for $10,000 with a 2-payment plan. Or build an AI-Native App as an AI product, custom. Retainers are optional and you own the stack.</p></header>
       <CompanyHarnessPricing />
       <CompanyHarnessFaq />
       <FinalCta />

@@ -121,7 +121,7 @@ export default function AdpPage() {
         </div>
       </section>
 
-      <section className="!py-12">
+      <section className="!py-12" id="document-workflow-audit">
         <h2>Run the audit on your firm</h2>
         <AdpQuoteWidget />
       </section>
@@ -130,11 +130,11 @@ export default function AdpPage() {
         <div className="glass-panel glass-strong p-10 text-center">
           <h2>Want this pipeline running on your real files?</h2>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            Send us 1 sample batch and get a verified deliverable. Or scope the full pipeline with the 60s Document Workflow Audit.
+            Send us 1 sample batch and get a verified deliverable. Or scope the full pipeline with the document workflow audit below.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="#document-workflow-audit" className="glass-button glass-button--primary">Run the document workflow audit →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
           </div>
         </div>
       </section>

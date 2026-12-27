@@ -70,30 +70,31 @@ export function HomepageOrg() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
               <span className="layer-dot" />
-              <span className="font-tech">[ 01 // AI-NATIVE DELIVERY OPERATIONS ]</span>
-              <span className="ml-1 hidden sm:inline">FOR SERVICE FIRMS</span>
+              <span className="font-tech">[ 01 // AI-NATIVE OPERATIONS · DECISION INTELLIGENCE ]</span>
+              <span className="ml-1 hidden sm:inline">INTERNAL + EXTERNAL · YOUR INFRASTRUCTURE</span>
             </span>
 
-            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[32ch] font-semibold">
-              Run your <span className="font-tech text-[#0D4A36]">AI-Native Delivery Department</span> at software speed - for professional services firms.
+            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[34ch] font-semibold">
+              <span className="font-tech text-[#0D4A36]">AI-Native Operations</span> for document-heavy firms, deployed in your own infrastructure.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We install your AI-Native Delivery Department and its Agent Factory: intake, scope, project delivery, QA, utilization, and billing readiness, run by governed agents on a Company Brain you own. Your people keep the judgment and the client. Agents do the volume.
+              We deploy AI-Native Operations into your internal and external operations: agent-led document operations and file management on a Company Brain and Company Harness you own. Decision intelligence turns live data and documents into verified decisions, and agents carry the work through human approval gates.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/diagnostics/agent-led-delivery" className="glass-button glass-button--primary">
-                Get My Delivery Scan (60s) →
+              <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
+                Run AI-Native Ops Diagnostics (3 min) →
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                'Delivery Scan in 60 seconds',
-                'Maps in 2 weeks · Pilots in 6 to 8',
+                'AI-Native Ops in 3 minutes',
+                'Internal + external operations',
+                'Agent-led documents and file management',
                 'Human approval on every high-stakes action',
-                'Client-owned stack, zero migration',
+                'Deployed in your own infrastructure',
               ].map((pill) => (
                 <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
                   {pill}
@@ -103,11 +104,64 @@ export function HomepageOrg() {
           </div>
 
           <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24 px-3 sm:px-0">
-            <DiagnosticsConsole initialType="delivery_risk" compact />
+            <DiagnosticsConsole initialType="ai_native_readiness" compact />
           </div>
 
           <div className="mx-auto mt-10 w-full">
             <EngineeringWindow />
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-6" aria-labelledby="framework-h">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="section-eyebrow font-tech">[ 02 // THE FRAMEWORK ]</span>
+            <h2 id="framework-h" className="mt-3">Data. Documents. Decisions. Delivery.</h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Decision intelligence is a chain, not a dashboard. AI-Native Apps are how that chain runs inside your company and out to your clients. We install each link, with the evidence to prove it.</p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['Data', 'Live market, regulatory and internal signals - scraped, licensed or connected.', 'Sources: filings, ad libraries, job posts, CRM, ERP, data rooms'],
+              ['Documents', 'Messy PDFs, statements, contracts and dossiers read with bounding-box citations.', 'Evidence: every field traced to a source page'],
+              ['Decisions', 'Agents reconcile, draft and rank the options; your people approve in one click.', 'Approval: Slack or Telegram card with the numbers'],
+              ['Delivery', 'The approved decision becomes tracked work with an owner, deadline and billing line.', 'Outcome: cycle time, cost per task, margin'],
+            ].map(([title, body, detail]) => (
+              <article key={title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="font-tech text-[10px] uppercase tracking-[0.18em] text-slate-400">{title}</p>
+                <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+                <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">{body}</p>
+                <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11.5px] leading-relaxed text-slate-600">{detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 px-6" aria-labelledby="three-users-h">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="section-eyebrow font-tech">THREE USERS // ONE FOUNDATION</span>
+            <h2 id="three-users-h" className="mt-3">Every AI-Native App serves one of three users.</h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">The same Company Brain and Harness behind all three. What changes is who is on the other side of the interface.</p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              ['Internal Apps', 'Your agent team', 'Agent workspace and internal tools to collaborate, and to produce work for the business and clients.', 'User: your team'],
+              ['External Apps', 'Your clients, in their tools', 'Agent interfaces in Slack, Telegram, Discord, email and community, connected to the human UI.', 'User: your clients'],
+              ['Agent Apps', 'Your clients’ agents', 'MCP tools, AI Plugins, A2A apps and AI Assistants. Custom builds that run long, with the Company Brain as the cog.', 'User: an agent'],
+            ].map(([title, user, body, tag]) => (
+              <article key={title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="font-tech text-[10px] uppercase tracking-[0.18em] text-slate-400">{tag}</p>
+                <h3 className="mt-2 text-lg font-semibold">{title}</h3>
+                <p className="mt-1 text-[13px] font-semibold text-[#0D4A36]">{user}</p>
+                <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">{body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mx-auto mt-6 max-w-4xl rounded-2xl border border-slate-900 bg-white p-6 text-center shadow-sm">
+            <p className="text-[15px] font-semibold">Two ways to deliver the outcome</p>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-800">Agent to human:</span> an AI agent works with your client to get it done. <span className="ml-2 font-semibold text-slate-800">Agent to agent:</span> the capability is an action their agent calls directly, no human in the middle for routine requests.</p>
           </div>
         </div>
       </section>
@@ -133,8 +187,8 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">[ 02 // THE DELIVERY BOTTLENECK ]</span>
-          <h2 id="problem-h" className="mt-3">Your firm is not short on talent. Delivery is capped by coordination, not capability.</h2>
+          <span className="section-eyebrow font-tech">[ 04 // THE DECISION BOTTLENECK ]</span>
+          <h2 id="problem-h" className="mt-3">Your company is not short on intelligence. Decisions are capped by evidence, not models.</h2>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
             Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Handoffs wait on missing inputs. Utilization is guessed, rework is discovered late, and invoices go out incomplete.
           </p>
@@ -155,7 +209,7 @@ export function HomepageOrg() {
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><ClipboardList size={18} aria-hidden="true" /></span>
               <h3 className="mt-4 text-lg font-semibold">Billing Errors &amp; Slow Cash</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Disconnected delivery and finance records cause invoice rework (1.8% industry avg.), write downs, and late collections.</p>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Disconnected delivery and finance records cause invoice rework, write downs, and late collections.</p>
             </article>
           </div>
         </div>
@@ -164,10 +218,10 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">THE SOLUTION</span>
-          <h2 id="solution-h" className="mt-3">The AI-Native Delivery Department.</h2>
-          <h3 className="mt-3 text-lg font-semibold">One department, run at software speed: intake, scope, delivery, QA and billing readiness.</h3>
+          <h2 id="solution-h" className="mt-3">AI-Native Apps, installed.</h2>
+          <h3 className="mt-3 text-lg font-semibold">One layer for the whole chain: data, documents, decisions, evidence, approval and delivery.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            We map one department, build its Company Brain from your services, clients, processes, templates, pricing, and delivery rules, then deploy agents that capture requests, collect missing inputs, protect scope, track deadlines, check quality, prepare billing evidence, and follow up on receivables. Your people stay in control of client communication, pricing, legal judgment, and high-risk decisions.
+            We connect your live data and documents, build a Company Brain from your services, clients, processes, templates and pricing rules, then run it on a governed Company Harness with an Agent Factory that mints domain-trained expert agents. Agentic Document Processing reads the messy documents, and an AI-native website makes the firm legible and actionable to agents. Agents source signals, read documents with citations, draft and rank decisions, verify every number, route approvals, and turn the approved decision into tracked work. Your people stay in control of client communication, pricing, legal judgment, and high-risk decisions.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
@@ -196,7 +250,7 @@ export function HomepageOrg() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Three modules. One delivery department.</span>
           <h2 id="departments-h" className="mt-3">Onboarding, Delivery and Handoff. One shared brain.</h2>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Start with the module leaking the most time or margin, then expand without rebuilding the brain, permissions, or approval model.</p>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Start with the module where decisions stall most, then expand without rebuilding the brain, permissions, or approval model.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {analysts.map((a) => (
               <article key={a.title} className="group rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-[0_18px_40px_rgba(0,0,0,.06)]">
@@ -223,7 +277,7 @@ export function HomepageOrg() {
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Before · Partner as router</span>
               <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-muted-foreground">
-                <li>• Senior PMs spend 10+ hours a week chasing Slack threads.</li>
+                <li>• Senior PMs spend hours a week chasing Slack threads.</li>
                 <li>• Scope creep is noticed in a client call, if at all.</li>
                 <li>• Friday status updates are written from memory.</li>
                 <li>• The partner approves everything because nobody else has context.</li>
@@ -283,10 +337,10 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="closing-h">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Start with one delivery department. Expand when the numbers prove it.</h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">Forward Deployed Operators. One Company Brain. A Harness you own.</p>
+          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Build the decision foundation. Run agent-led delivery. Own the stack.</h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">One AI-native operating stack: the Delivery OS, the Company Brain, the Company Harness, the Agent Factory, Agentic Document Processing and the AI-native website, all owned by you.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/diagnostics/agent-led-delivery" className="glass-button glass-button--primary">Score my delivery operations →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Score my AI-Native Ops →</Link>
             <Link href="/delivery-os" className="glass-button">Explore the Delivery OS →</Link>
             <Link href="/workflows" className="glass-button">Production Workflows</Link>
           </div>

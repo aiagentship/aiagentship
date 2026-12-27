@@ -10,13 +10,14 @@ import {
   DEMO,
   GUARDRAILS,
   answerFromKnowledgeBase,
+  BOOKING_URL,
 } from './offer'
 import { SITE_SECTIONS, SITE_ACTIONS, absoluteUrl } from './site-discovery'
 import { INFRASTRUCTURE_PILLARS, PRECISION_RAG_FINE_TUNING, CURRENT_OFFERS, OWNERSHIP_NOTE } from './infrastructure.ts'
 import { WORKFLOWS } from '@/content/workflows'
 import { AGENT_USE_CASES } from '@/content/agent-factory'
 import { REVENUE_AUDITS } from '@/content/revenue-audits'
-import { recoveryFor } from './diagnostics'
+import { readinessFor } from './diagnostics'
 import { AI_DEPARTMENTS } from '@/content/departments'
 
 type Input = Record<string, unknown>
@@ -59,7 +60,7 @@ const serviceSchema = {
 const planSchema = {
   type: 'object',
   properties: {
-    plan: { type: 'string', enum: ['audit', 'org-audit', 'brain', 'build', 'full-build', 'funnel', 'managed'], description: 'Which offer to describe.' },
+    plan: { type: 'string', enum: ['ai-native-company', 'ai-native-apps'], description: 'Which offer to describe.' },
   },
   additionalProperties: false,
 }
@@ -82,7 +83,7 @@ const auditActionSchema = {
   additionalProperties: false,
 }
 
-const DIAGNOSTIC_TYPES = ['billable_leak', 'client_intake', 'scope_margin', 'billing_cash', 'delivery_risk'] as const
+const DIAGNOSTIC_TYPES = ['ai_native_readiness'] as const
 const diagnosticOpenSchema = {
   type: 'object',
   properties: {
@@ -97,16 +98,17 @@ const diagnosticOpenSchema = {
 const diagnosticSubmitSchema = {
   type: 'object',
   properties: {
-    audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES] },
-    firm_type: { type: 'string', maxLength: 80 },
-    agent_scope: { type: 'string', maxLength: 60 },
-    avg_hourly_rate: { type: 'string', maxLength: 60 },
-    bottleneck: { type: 'string', maxLength: 160 },
-    current_stack: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10 },
-    first_name: { type: 'string', maxLength: 80 },
-    email: { type: 'string', maxLength: 320 },
-    company_name: { type: 'string', maxLength: 160 },
-    company_url: { type: 'string', maxLength: 300 },
+    audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES], description: 'Which diagnostic to submit.' },
+    firm_type: { type: 'string', maxLength: 80, description: 'The type of firm being audited.' },
+    agent_scope: { type: 'string', maxLength: 60, description: 'Optional target agent workforce scope.' },
+    avg_hourly_rate: { type: 'string', maxLength: 60, description: 'Optional average hourly rate for the firm.' },
+    bottleneck: { type: 'string', maxLength: 160, description: 'The main bottleneck to address.' },
+    current_stack: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10, description: 'Optional current tools and platforms used.' },
+    team_size: { type: 'string', maxLength: 40, description: 'Optional team size of the firm.' },
+    first_name: { type: 'string', maxLength: 80, description: 'First name of the submitter.' },
+    email: { type: 'string', maxLength: 320, description: 'Email address of the submitter.' },
+    company_name: { type: 'string', maxLength: 160, description: 'Name of the company.' },
+    company_url: { type: 'string', maxLength: 300, description: 'Optional company website URL.' },
   },
   required: ['audit_type', 'firm_type', 'team_size', 'bottleneck', 'first_name', 'email', 'company_name'],
   additionalProperties: false,
@@ -130,7 +132,7 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what the company brain and agent workforce offer is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit and the AI-Native Website Audit.', planSchema),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Company build, AI-Native Apps and the free diagnostics.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'List the free 60-second audits and their URLs. Does not start an audit.'),
@@ -144,7 +146,7 @@ export const TOOL_DESCRIPTORS = [
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what the company brain and agent workforce offer is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Org Audit and the AI-Native Website Audit.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Company build, AI-Native Apps and the free diagnostics.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
@@ -165,9 +167,34 @@ export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('list_agent_factory_use_cases', 'List department-level Agent Factory use cases with job, sources, output, approval, and metric.', factorySchema, 'webmcp'),
   descriptor('list_ai_departments', 'List AI Departments and what each owns inside the Company Harness.', optionalQuery, 'webmcp'),
   descriptor('request_scoping_call', 'Return the scoping-call link. Does not book a call.', empty, 'webmcp', false),
-  descriptor('start_billable_hour_audit', 'Open the Billable-Hour Leak Audit. The human must confirm on the page before anything is submitted.', auditActionSchema, 'webmcp', false),
+  descriptor('start_agent_workforce_audit', 'Open the Agent Workforce Diagnostic. The human must confirm on the page before anything is submitted.', auditActionSchema, 'webmcp', false),
   descriptor('open_diagnostic', 'Open a revenue-leak diagnostic with optional prefill. The human completes and submits it.', diagnosticOpenSchema, 'webmcp', false),
-  descriptor('submit_diagnostic', 'Submit a completed diagnostic and return the leak score, severity, estimate, and booking URL. Invoke only on explicit human intent.', diagnosticSubmitSchema, 'webmcp', false),
+  descriptor('submit_diagnostic', 'Submit a completed diagnostic and return the readiness gap score, severity, estimate, and booking URL. Invoke only on explicit human intent.', diagnosticSubmitSchema, 'webmcp', false),
+  descriptor('list_site_pages', 'List the site pages an agent can read or open: home, delivery OS, pricing, workflows, diagnostics, departments, who we serve, services.', empty, 'webmcp'),
+  descriptor('get_site_page', 'Read one site page entry (title, path, URL) by page key or path.', {
+    type: 'object',
+    properties: { page: { type: 'string', maxLength: 160, description: 'A page key from list_site_pages, or an internal path such as /pricing.' } },
+    required: ['page'],
+    additionalProperties: false,
+  }, 'webmcp'),
+  descriptor('open_site_page', 'Open one site page in the browser for the human. Navigation only: submits nothing, books nothing, takes no payment.', {
+    type: 'object',
+    properties: { page: { type: 'string', maxLength: 160, description: 'A page key from list_site_pages, or an internal path such as /delivery-os.' } },
+    required: ['page'],
+    additionalProperties: false,
+  }, 'webmcp', false),
+  descriptor('get_workflow', 'Read one production workflow blueprint by slug: title, pillar, industries, answer and URL.', {
+    type: 'object',
+    properties: { slug: { type: 'string', maxLength: 160, description: 'Workflow slug from search_workflows.' } },
+    required: ['slug'],
+    additionalProperties: false,
+  }, 'webmcp'),
+  descriptor('open_workflow', 'Open one workflow blueprint page for the human. Navigation only.', {
+    type: 'object',
+    properties: { slug: { type: 'string', maxLength: 160, description: 'Workflow slug from search_workflows.' } },
+    required: ['slug'],
+    additionalProperties: false,
+  }, 'webmcp', false),
 ]
 
 export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIPTORS]
@@ -175,7 +202,7 @@ export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIP
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
 const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).strict()
-const planInput = z.object({ plan: z.enum(['audit', 'org-audit', 'brain', 'build', 'full-build', 'funnel', 'managed']).optional() }).strict()
+const planInput = z.object({ plan: z.enum(['ai-native-company', 'ai-native-apps']).optional() }).strict()
 const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
 const factoryInput = z.object({ department: z.string().trim().max(80).optional(), industry: z.string().trim().max(80).optional(), query: z.string().trim().max(160).optional() }).strict()
@@ -198,6 +225,8 @@ const diagnosticSubmitInput = z.object({
   company_name: z.string().trim().max(160),
   company_url: z.string().trim().max(300).optional(),
 }).strict()
+const pageInput = z.object({ page: z.string().trim().min(1).max(160) }).strict()
+const workflowInput = z.object({ slug: z.string().trim().min(1).max(160) }).strict()
 
 const validators: Record<string, z.ZodTypeAny> = {
   get_company_overview: noInput,
@@ -213,9 +242,14 @@ const validators: Record<string, z.ZodTypeAny> = {
   list_agent_factory_use_cases: factoryInput,
   list_ai_departments: queryInput,
   request_scoping_call: noInput,
-  start_billable_hour_audit: auditActionInput,
+  start_agent_workforce_audit: auditActionInput,
   open_diagnostic: diagnosticOpenInput,
   submit_diagnostic: diagnosticSubmitInput,
+  list_site_pages: noInput,
+  get_site_page: pageInput,
+  open_site_page: pageInput,
+  get_workflow: workflowInput,
+  open_workflow: workflowInput,
 }
 
 const matches = (text: string, query = '') =>
@@ -251,7 +285,7 @@ export function pricingDetails(plan?: string) {
   return {
     offers: matched.length > 0 ? matched : CURRENT_OFFERS,
     ownership: OWNERSHIP_NOTE,
-    note: 'Company Brain is $2,500 one-time with optional $500/mo FinOps Care. Company Harness & Agent Factory and Agentic Document Processing are scoped separately.',
+    note: 'The two ways to buy, optional retainers, Enterprise/Private VPC and the self-serve Agentship Intel MCP are all published at /pricing. AI-Native Apps are quoted in writing after the diagnostic.',
     disclaimer: 'Published prices describe current offers. Confirm scope before purchasing.',
     source: absoluteUrl('/pricing'),
   }
@@ -283,9 +317,8 @@ export function contactOptions() {
   return {
     options: [
       { label: CTAS.primary.label, url: absoluteUrl(CTAS.primary.url), type: 'audit' },
-      { label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), type: 'audit' },
-      { label: 'Billing & Cash-Velocity Audit', url: absoluteUrl('/diagnostics/billing-cash'), type: 'audit' },
-      { label: 'Scoping call', url: 'https://cal.com/rajivbhusalapp/scopingcall', type: 'booking' },
+      { label: 'AI-Native Ops Diagnostics', url: absoluteUrl('/diagnostics/ai-native-ops'), type: 'audit' },
+      { label: 'Scoping call', url: BOOKING_URL, type: 'booking' },
       { label: 'Email AI Agentship', url: 'mailto:chat@aiagentship.com', type: 'email' },
       { label: 'Agent access guide', url: absoluteUrl('/agents'), type: 'agent' },
     ],
@@ -298,10 +331,7 @@ export function auditAvailability() {
   return {
     available: true,
     audits: [
-      { id: 'billable-hour-leak', label: 'Billable-Hour Leak Audit', url: absoluteUrl('/diagnostics/billable-hour-leak'), note: 'Default entry diagnostic. Where revenue leaks between work delivered and cash collected.' },
-      { id: 'client-intake', label: 'Client Input & Intake Audit', url: absoluteUrl('/diagnostics/client-intake'), note: 'Why client work stalls before it starts.' },
-      { id: 'scope-margin', label: 'Scope & Margin Leak Audit', url: absoluteUrl('/diagnostics/scope-margin'), note: 'How much out-of-scope work is done for free.' },
-      { id: 'billing-cash', label: 'Billing & Cash-Velocity Audit', url: absoluteUrl('/diagnostics/billing-cash'), note: 'Why invoices go out late, wrong, or unpaid.' },
+      { id: 'ai-native-ops', label: 'AI-Native Ops Diagnostics', url: absoluteUrl('/diagnostics/ai-native-ops'), note: 'Scores internal systems and the client-facing operation, then names the first system to deploy.' },
       { id: 'ai-ready-site', label: 'AI-Native Website Audit', url: absoluteUrl('/diagnostics/ai-native-website'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
     price: 'Free',
@@ -422,7 +452,7 @@ export function scopingCall() {
   return {
     status: 'approval_required',
     requestedAction: 'Open a 15-minute scoping call',
-    url: 'https://cal.com/rajivbhusalapp/scopingcall',
+    url: BOOKING_URL,
     note: 'No call is booked by this tool. The human chooses a time on the booking page.',
   }
 }
@@ -471,11 +501,9 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       if (typeof window === 'undefined') return errorResult('This tool runs in the browser.')
       const audit = REVENUE_AUDITS.find((item) => item.type === String(input.audit_type ?? ''))
       if (!audit) return errorResult('Unknown diagnostic.')
-      const recovery = recoveryFor(audit, {
-        agentScope: String(input.agent_scope ?? ''),
+      const readiness = readinessFor(audit, {
         bottleneck: String(input.bottleneck ?? ''),
-        rate: String(input.avg_hourly_rate ?? ''),
-        answers: {},
+        current_stack: Array.isArray(input.current_stack) ? input.current_stack.map(String) : [],
       })
       try {
         const response = await fetch('/api/audit', {
@@ -488,18 +516,15 @@ export function toolExecutors(): Record<string, ToolExecutor> {
             company_name: String(input.company_name ?? ''),
             company_url: String(input.company_url ?? ''),
             firm_type: String(input.firm_type ?? ''),
-            agent_workforce_scope: String(input.agent_scope ?? ''),
-            avg_hourly_rate: String(input.avg_hourly_rate ?? ''),
-            leak_score: recovery.leakScore,
-            severity_tier: recovery.severity,
-            estimated_monthly_leak_usd: recovery.monthlyUsd,
-            calculation: recovery.calculation,
+            firm_size: String((input as Record<string, unknown>).team_size ?? ''),
+            readiness,
+            leak_score: readiness.overallGap,
+            severity_tier: readiness.severity,
+            recovery_stack: audit.recoveryStack,
             answers: {
               bottleneck_question: audit.bottleneck.label,
               bottleneck: String(input.bottleneck ?? ''),
               current_stack: Array.isArray(input.current_stack) ? input.current_stack : [],
-              monthly_billable_hours_recovered: recovery.monthlyHours,
-              annual_margin_reclaimed: recovery.annualMargin,
               recovery_stack: audit.recoveryStack,
             },
           }),
@@ -509,16 +534,32 @@ export function toolExecutors(): Record<string, ToolExecutor> {
         return result({
           ok: true,
           audit_type: audit.type,
-          leak_score: recovery.leakScore,
-          severity_tier: recovery.severity,
-          estimated_monthly_leak_usd: Math.round(recovery.annualMargin / 12),
-          monthly_billable_hours_recovered: recovery.monthlyHours,
+          readiness: { overall_score: readiness.overallScore, internal_score: readiness.internalScore, external_score: readiness.externalScore, weaker_half: readiness.weakerHalf, severity: readiness.severity },
           booking_url: data.booking_url,
           note: 'Confirmation email is sent by the site. No external client message is sent.',
         })
       } catch (error) {
         return errorResult(error instanceof Error ? error.message : 'Diagnostic submission failed.')
       }
+    },
+    list_site_pages: () => result({
+      pages: Object.entries(SITE_SECTIONS as Record<string, { title: string; path: string }>).map(([key, value]) => ({ key, title: value.title, path: value.path, url: absoluteUrl(value.path) })),
+      source: absoluteUrl('/sitemap.xml'),
+    }),
+    get_site_page: ({ page }) => {
+      const wanted = String(page ?? '').toLowerCase()
+      const entry = Object.entries(SITE_SECTIONS as Record<string, { title: string; path: string }>).find(([key, value]) =>
+        key.toLowerCase() === wanted || value.path.toLowerCase() === wanted || value.path.toLowerCase().includes(wanted),
+      )
+      return entry
+        ? result({ page: entry[0], title: entry[1].title, path: entry[1].path, url: absoluteUrl(entry[1].path) })
+        : errorResult('Unknown page.')
+    },
+    get_workflow: ({ slug }) => {
+      const workflow = WORKFLOWS.find((item) => item.slug === String(slug ?? ''))
+      return workflow
+        ? result({ slug: workflow.slug, title: workflow.title, pillar: workflow.pillar, industries: workflow.industries, answer: workflow.answer, url: absoluteUrl(`/workflows/${workflow.slug}`) })
+        : errorResult('Unknown workflow.')
     },
     'search-site': ({ query }) => result(searchPublicContent(String(query ?? ''))),
     'find-site-section': ({ section }) => {
@@ -573,15 +614,11 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
   }
 
   const diagnosticSlugs: Record<string, string> = {
-    billable_leak: 'billable-hour-leak',
-    client_intake: 'client-intake',
-    scope_margin: 'scope-margin',
-    billing_cash: 'billing-cash',
-    delivery_risk: 'billing-cash',
+    ai_native_readiness: 'ai-native-ops',
   }
   const auditRoutes: Record<string, { path: string; label: string }> = {
     start_audit_request: { path: '/diagnostics/ai-native-website', label: 'Start the AI-Native Website Audit' },
-    start_billable_hour_audit: { path: '/diagnostics/billable-hour-leak', label: 'Start the Billable-Hour Leak Audit' },
+    start_agent_workforce_audit: { path: '/diagnostics/ai-native-ops', label: 'Start the AI-Native Ops Diagnostics' },
   }
 
   const executors = toolExecutors()
@@ -607,6 +644,20 @@ export function createSiteTools(navigate: (path: string) => void): SiteTool[] {
           url: absoluteUrl(destination),
           note: 'The diagnostic is open. The human completes and submits it.',
         })
+      }
+      if (tool.name === 'open_site_page') {
+        const key = String((parsed as Input).page ?? '')
+        const destination = (SITE_SECTIONS as Record<string, { title: string; path: string }>)[key]
+        const path = destination ? destination.path : key.startsWith('/') && !key.startsWith('//') ? key : ''
+        if (!path) return errorResult('Unknown page.')
+        navigate(path)
+        return result({ status: 'navigation_requested', url: absoluteUrl(path), note: 'The page was opened. Nothing was submitted.' })
+      }
+      if (tool.name === 'open_workflow') {
+        const slug = String((parsed as Input).slug ?? '')
+        if (!WORKFLOWS.some((workflow) => workflow.slug === slug)) return errorResult('Unknown workflow.')
+        navigate(`/workflows/${slug}`)
+        return result({ status: 'navigation_requested', url: absoluteUrl(`/workflows/${slug}`), note: 'The workflow page was opened. Nothing was submitted.' })
       }
       const audit = auditRoutes[tool.name]
       if (audit) {

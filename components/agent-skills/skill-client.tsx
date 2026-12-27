@@ -198,8 +198,8 @@ export function AgentSkillClient() {
               A skill file is the spec. Turning it into a working agent with the right brain, tools and review gates is what we build. If this skill maps to a real workflow in your firm, book 15-minute scoping call and we will scope it.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
-                Run the Billable-Hour Leak Audit
+              <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
+                Run AI-Native Ops Diagnostics
               </Link>
               <Link href="/services" className="glass-button">
                 See what a build includes

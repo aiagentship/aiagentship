@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
   // Unified audit webhook (best effort): standardized payload for every 60s audit.
   await dispatchAudit(auditPayload({
     audit_type: 'document-workflow',
-    source_page: sourcePage || '/audits/document-workflow',
+    source_page: sourcePage || '/adp',
     company_name: companyName || domain || 'Document workflow client',
     website_url: websiteUrl,
     email: workEmail,

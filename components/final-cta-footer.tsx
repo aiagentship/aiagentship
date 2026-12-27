@@ -4,6 +4,7 @@ import { TrackLink } from '@/components/track-link'
 
 const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
   Offer: [
+    { label: 'Delivery OS', href: '/delivery-os' },
     { label: 'Company Brain', href: '/what-we-ship/company-brain' },
     { label: 'Company Harness', href: '/what-we-ship/company-harness' },
     { label: 'Precision RAG & Fine-Tuning', href: '/what-we-ship/fine-tuning' },
@@ -16,10 +17,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Pricing', href: '/pricing' },
   ],
   Explore: [
-    { label: 'Revenue Leak Diagnostic', href: '/diagnostics/billable-hour-leak' },
-    { label: 'Client Input Diagnostic', href: '/diagnostics/client-intake' },
-    { label: 'Scope & Margin Diagnostic', href: '/diagnostics/scope-margin' },
-    { label: 'Billing & Cash Diagnostic', href: '/diagnostics/billing-cash' },
+    { label: 'AI-Native Ops Diagnostics', href: '/diagnostics/ai-native-ops' },
     { label: 'AI-Native Website Audit', href: '/diagnostics/ai-native-website' },
     { label: 'All Diagnostics', href: '/diagnostics' },
     { label: 'How it works', href: '/how-it-works' },
@@ -38,6 +36,8 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Agent access & MCP tools', href: '/agents' },
   ],
   'For agents': [
+    { label: 'API Documentation', href: '/api/mcp' },
+    { label: 'Developer Docs', href: '/agents' },
     { label: 'agents.txt', href: '/agents.txt' },
     { label: 'llms.txt', href: '/llms.txt' },
     { label: 'llms-full.txt', href: '/llms-full.txt' },
@@ -63,7 +63,7 @@ export function Footer() {
       <p className="max-w-4xl font-tech text-[15px] leading-relaxed text-slate-600">
         <span className="text-slate-900">Professional Services Firms Building an Agent Workforce</span>
         <span aria-hidden="true"> · </span>
-        Law, Accounting, Agencies, Consulting, and Engineering practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
+        Law, Accounting, Agencies, Consulting, and Regulatory &amp; Compliance practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
       </p>
       <Link href="/who-we-serve" className="mt-3 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore who we serve →</Link>
     </div>
@@ -74,8 +74,8 @@ export function Footer() {
               <span className="text-sm font-semibold">AI Agentship</span>
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">
-              Find My Revenue Leaks
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
+              Score My AI-Native Ops
             </Link>
           </div>
           {Object.entries(FOOTER_NAV).map(([section, links]) => (

@@ -138,8 +138,8 @@ export default async function OrgDemoPage({ params }: Props) {
         <div className="glass-panel glass-strong p-8 text-center md:p-12">
           <h2 className="mx-auto max-w-2xl">See the plan for your own company.</h2>
           <p className="mx-auto mt-4 max-w-xl text-[15.5px] leading-relaxed text-muted-foreground">
-            The free AI-Native Org Audit reads your public pages and sends back the company brain and agent workforce your
-            business needs, with a start-here roadmap.
+            The free AI-Native Ops Diagnostics reads your public pages and scores the internal systems that run your firm
+            and the external, client-facing layer, with a start-here roadmap.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link href={CTAS.primary.url} className="glass-button glass-button--primary">

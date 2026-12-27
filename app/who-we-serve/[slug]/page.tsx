@@ -20,9 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const v = getIndustry(slug)
   if (!v) return {}
   return metadataForPage(
-    `${v.name}: ${harnessNameFor(v.slug)
-} | ${BRAND.name}`,
-    `${v.heroSub} See the Domain-Trained Expert Agent role, end-to-end workflow, cross-document checks, evaluation rubric, numeric outputs, and deployment options.`,
+    `${v.name}: AI-Native Operations | ${BRAND.name}`,
+    `AI-Native Operations for ${v.name}: agent-led document operations, file management and decision intelligence, deployed inside your own infrastructure. See the document operations workflow, cross-document checks, approval gates and deployment scope.`,
     `/who-we-serve/${v.slug}`,
   )
 }
@@ -50,10 +49,10 @@ export default async function WhoWeServePage({ params }: Props) {
       </nav>
 
       <header className="page-hero !px-0 !pt-6">
-        <span className="glass-chip glass-chip--accent">{v.name} · Domain-Tuned Model + Industry Company Brain &amp; Harness</span>
-        <h1 className="mt-4">Run {v.name} With a Domain-Trained Expert Agent Inside Your Company Harness.</h1>
+        <span className="glass-chip glass-chip--accent">{v.name} · AI-Native Operations · Document Operations &amp; File Management</span>
+        <h1 className="mt-4">AI-Native Operations for {v.name}.</h1>
         <p className="mt-3 max-w-3xl text-lg" style={{ color: 'var(--accent-ink)' }}>
-          {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
+          We deploy agent-led document operations, file management and decision intelligence into your internal and external operations, inside your own infrastructure. {(v.harnessName ?? harnessNameFor(v.slug))}. {v.heroSub}
         </p>
       </header>
 
@@ -75,27 +74,27 @@ export default async function WhoWeServePage({ params }: Props) {
 
       <section className="!py-8" aria-labelledby="analyst-h">
         <div className="glass-panel glass-strong p-8">
-          <span className="section-eyebrow">Domain-Trained Expert Agent</span>
-          <h2 id="analyst-h" className="mt-3">A Domain-Trained Expert Agent, evaluated on the job.</h2>
+          <span className="section-eyebrow">AI-Native Operations · Internal + External</span>
+          <h2 id="analyst-h" className="mt-3">Agent-led document operations, evaluated on the job.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">
-            Forward Deployed Operators train the agent on your domain. It retrieves cited evidence from the Company Brain, applies your firm&rsquo;s frameworks, reconciles the numbers, and produces a draft for one-click approval. It is not a vague AI employee; it has explicit inputs, outputs, quality bars, permissions, escalation rules, a cost target, and a HITL feedback loop that sharpens it with every edit.
+            Forward Deployed Operators configure the Company Brain and Company Harness around your firm&rsquo;s documents, file conventions and approval rules. Agents read cited evidence from the Company Brain, extract and reconcile from the source files, and prepare work for one-click approval. Every agent role has explicit inputs, outputs, quality bars, permissions, escalation rules, a cost target, and a human feedback loop that sharpens it with every edit.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5">
               <h3 className="text-base font-semibold">The job</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Own one high-value workflow end to end, prepare verified work, and hand off with owners, dates, and citations.</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Own one document-heavy workflow end to end: intake, file organization, extraction, reconciliation, review or delivery.</p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5">
               <h3 className="text-base font-semibold">The evidence</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Cite sources, show assumptions, reconcile totals, flag exceptions, and state calibration. Numbers in deliverables are checked, not invented.</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Cite the source page for every extracted field, show assumptions, reconcile totals, flag exceptions, and keep an audit trail. Numbers are checked, not invented.</p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5">
               <h3 className="text-base font-semibold">The evaluation</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Score completion, numeric accuracy, citation quality, rework, reviewer time, approval latency, escalation rate, customer outcomes, and cost per completed task.</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">Score documents processed, citation accuracy, exception rate, rework, reviewer time, approval latency and cost per document.</p>
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/agent-factory" className="glass-button">Agent Factory use cases →</Link>
+            <Link href="/workflows" className="glass-button">Document operations workflows →</Link>
             <Link href="/ai-departments" className="glass-button">All AI Departments →</Link>
           </div>
         </div>
@@ -103,40 +102,40 @@ export default async function WhoWeServePage({ params }: Props) {
 
       <section className="!py-8" aria-labelledby="domain-training-h">
         <div className="glass-panel glass-strong p-8">
-          <span className="section-eyebrow">Domain Training &amp; HITL Calibration</span>
-          <h2 id="domain-training-h" className="mt-3">How we train your {v.name} Expert Agent</h2>
-          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Forward Deployed Operators extract the unwritten rules, codify them into SKILL.md, and calibrate the agent with your team on real work.</p>
+          <span className="section-eyebrow">Document Operations &amp; Human Approval</span>
+          <h2 id="domain-training-h" className="mt-3">How we deploy AI-Native Operations for {v.name}</h2>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Forward Deployed Operators map your document operations, set the file conventions and approval rules, and configure the Company Brain and Company Harness on real examples from your firm.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <article className="rounded-xl border border-slate-200 bg-white p-5">
-              <h3 className="text-base font-semibold">Unwritten Tribal Knowledge &amp; Failure Mode</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.tribal ?? `Generic models miss the firm-specific rules and edge cases behind ${v.name} work.`}</p>
+              <h3 className="text-base font-semibold">Where document operations break first</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.tribal ?? `Generic models miss the firm-specific rules and document edge cases behind ${v.name} work.`}</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-5">
-              <h3 className="text-base font-semibold">Pre-Built Domain Training Corpus</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.corpus ?? `Firm SOPs, prior work, schemas, approval rules, and existing documents in ${v.name}.`}</p>
+              <h3 className="text-base font-semibold">Company Brain &amp; document registry</h3>
+              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.corpus ?? `Firm SOPs, prior work, schemas, document types, naming rules, approval rules and existing ${v.name} files.`}</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-5">
-              <h3 className="text-base font-semibold">Flagship Task &amp; Workflow</h3>
+              <h3 className="text-base font-semibold">First AI-Native App</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.flagship ?? `${v.workflow.input} to ${v.workflow.output}.`}</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-5">
-              <h3 className="text-base font-semibold">HITL Checkpoint &amp; Feedback Loop</h3>
+              <h3 className="text-base font-semibold">Human approval gate</h3>
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{training?.hitl ?? 'A qualified human approves at the Slack or Telegram gate; edits feed back into SKILL.md and the evaluation set.'}</p>
             </article>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
             <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>
           </div>
         </div>
       </section>
 
       <section className="!py-8" aria-labelledby="business-h">
-        <h2 id="business-h">Business Model &amp; Key Document Activity</h2>
-        <p className="mt-2 text-[14px] text-text-dim">Where revenue gets trapped between file arrival and final sign-off.</p>
+        <h2 id="business-h">Document Operations &amp; Key Document Activity</h2>
+        <p className="mt-2 text-[14px] text-text-dim">Where the document operations chain breaks between file arrival and final sign-off.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="glass-panel p-6">
-            <h3 className="text-base font-semibold">The Revenue Engine</h3>
+            <h3 className="text-base font-semibold">How the firm creates value</h3>
             <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">{v.revenueEngine}</p>
           </div>
           <div className="glass-panel p-6">
@@ -193,7 +192,7 @@ export default async function WhoWeServePage({ params }: Props) {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
           </div>
         </div>
       </section>
@@ -218,8 +217,8 @@ export default async function WhoWeServePage({ params }: Props) {
         role={guide.role}
         image={guide.image}
         accent={guide.accent}
-        href="/diagnostics/billable-hour-leak"
-        cta="Get My Billable-Hour Leak Audit →"
+        href="/diagnostics/ai-native-ops"
+        cta="Run AI-Native Ops Diagnostics →"
       >
         For {v.name}, we start with one high-value workflow, prove it against your real documents, and expand from evidence. This page is a map of the work, not a promise of a specific business outcome.
       </GuidedByAgent>
@@ -231,8 +230,8 @@ export default async function WhoWeServePage({ params }: Props) {
             Start with one high-value workflow. We map your Company Brain, scope the document pipeline, and show you exactly what runs first. No rip-and-replace.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/pricing" className="glass-button">See pricing</Link>
           </div>
         </div>
       </section>

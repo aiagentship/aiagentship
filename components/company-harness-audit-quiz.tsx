@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import { BOOKING_URL } from '@/lib/offer'
 
 const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
 const ORGANIZATION_STAGES = ['Startup / Boutique', 'Growth Business', 'Enterprise'] as const
@@ -59,7 +60,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle')
   const [error, setError] = useState('')
   const [blueprint, setBlueprint] = useState<Blueprint | null>(null)
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
+  const [bookingUrl, setBookingUrl] = useState(BOOKING_URL)
 
   const toggle = (list: string[], setList: (v: string[]) => void, val: string) =>
     setList(list.includes(val) ? list.filter((x) => x !== val) : [...list, val])
@@ -117,7 +118,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Submission failed. Please try again.')
       setBlueprint(data.blueprint ?? {})
-      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall')
+      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : BOOKING_URL)
       setStatus('done')
     } catch (err) {
       setStatus('error')
@@ -226,8 +227,8 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
         {step === 3 && (
           <>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-[13.5px] text-muted-foreground">
-              <p className="font-semibold">Your fixed two weeks deployment investment</p>
-              <p className="mt-1">{(teamSize === '21–50' || teamSize === '50+') ? 'From $25,000 Recovery Sprint' : '$10,000 Recovery Map (credited toward your Sprint)'} for {teamSize || 'your team'}.</p>
+              <p className="font-semibold">Your deployment investment</p>
+              <p className="mt-1">Scoped for {teamSize || 'your team'} in writing after this audit. <Link href="/pricing" className="underline underline-offset-4">See pricing</Link>.</p>
             </div>
             <div>
               <label htmlFor="cha-name" className="block text-sm font-semibold">Full Name <Required /></label>

@@ -1,8 +1,9 @@
 import { INDUSTRIES } from '@/lib/industries'
 import { harnessNameFor } from '@/lib/industries/types'
 
-export type WorkflowPath = 'RECOVER' | 'DELIVER'
-export type WorkflowMode = 'Sprint' | 'Desk'
+export type WorkflowPath = 'Internal App' | 'External App'
+export type DeliveryModule = 'Onboarding' | 'Delivery' | 'Handoff'
+export type WorkflowMode = 'Onboarding' | 'Delivery'
 export type CatalogPillar =
   | 'Company Brain'
   | 'Agent Factory & Harness'
@@ -14,6 +15,7 @@ export type IcpWorkflow = {
   icp: string
   icpName: string
   path: WorkflowPath
+  module: DeliveryModule
   mode: WorkflowMode
   pillar: CatalogPillar
   harness: string
@@ -61,34 +63,6 @@ const EXTRA_VERTICALS: CatalogVertical[] = [
     ],
   },
   {
-    slug: 'boutique-life-sciences',
-    name: 'Boutique Life-Sciences, Regulatory & Clinical Consultancies',
-    href: '/who-we-serve/biotech-healthcare',
-    harnessName: 'The Regulatory Dossier Harness',
-    workflowInput:
-      'Dossiers, protocols, consent forms, regulatory submissions, site binders, 500-page source documents',
-    checks: [
-      'Every dossier change must cite the source section and version.',
-      'Consent dates must precede every study procedure.',
-      'Submission section lists must match the required structure.',
-      'Credential and training records must be current at the visit date.',
-    ],
-  },
-  {
-    slug: 'engineering-architecture-environmental',
-    name: 'Engineering, Architecture & Environmental Consultancies',
-    href: '/who-we-serve/architecture-engineering-infrastructure',
-    harnessName: 'The Project Delivery Harness',
-    workflowInput:
-      'Drawings, specifications, RFIs, submittals, permits, change orders, milestone schedules',
-    checks: [
-      'Every sheet in an issue set must be the latest revision.',
-      'Every RFI response must cite the drawing, spec or code clause.',
-      'Every change order must have an approval before billing.',
-      'Permit conditions must have an owner and a due date.',
-    ],
-  },
-  {
     slug: 'gtm-growth-revops-agencies',
     name: 'GTM, Growth and RevOps Agencies',
     href: '/who-we-serve/digital-creative-agencies',
@@ -107,36 +81,19 @@ const EXTRA_VERTICALS: CatalogVertical[] = [
 export const VERTICALS: CatalogVertical[] = [...CORE_VERTICALS, ...EXTRA_VERTICALS]
 
 const FOCUS: Record<string, string> = {
-  'accounting-tax-audit': 'unbilled advisory scope, stalled K-1 and client-document intake, WIP write-offs',
-  'pe-vc-deal-teams': 'revenue and ownership discrepancies buried in the data room',
-  'ma-corporate-dev': 'change-of-control, assignment and IP clauses missed before signing',
-  'commercial-insurance': 'coverage gaps and deductible mismatches before renewal',
-  'logistics-freight': 'weight, value and HS-code mismatches that cause port holds',
-  'consulting-advisory': 'RFP requirements missed and stale rates in the SOW',
-  'b2b-sales-revops': 'contradictory RFP answers and unsupported security claims',
-  'digital-creative-agencies': 'Slack scope creep against signed SOWs',
-  'construction-real-estate': 'unleveled bids, unapproved change orders, missed lease escalations',
-  'biotech-healthcare': 'protocol deviations, consent gaps and dossier revision loops',
-  manufacturing: 'BOM revision mismatches and missing supplier certificates',
-  'automotive-supply-chain': 'PPAP gaps, stale certificates and capability shortfalls',
-  'defense-tech': 'missed certifications and non-compliant FAR/DFARS clauses',
-  agritech: 'certificate, origin and quantity mismatches before shipment',
-  'natural-resources-mining': 'estimate inconsistencies, expired permits and conflicting claims',
-  'legal-compliance': 'obligations lost after signature and deadlines tracked by hand',
-  'recruitment-talent-networks': 'duplicate candidates, unverified credentials and slow dossiers',
-  'energy-utilities': 'PPA term conflicts and interconnection deadlines buried in studies',
-  'wealth-management-family-offices': 'K-1 breaks, capital-call deadlines and trust-deed obligations',
-  'mortgage-lenders-title-companies': 'income-calculation rework, missing title endorsements and CD errors',
-  'clinical-research-organizations': 'eTMF gaps and expiring site credentials',
-  'architecture-engineering-infrastructure': 'stale sheets, RFI backlog and unbilled change orders',
-  'export-import-customs-trade-compliance': 'origin, quantity and endorsement mismatches before filing',
-  'government-contractors-grant-funded-research': 'unallowable costs and missed grant conditions',
-  'it-services-msps': 'requests outside the PSA, late SLA discovery and unbilled changes',
-  'bpo-back-office-operations': 'rework, thin QA sampling and unbilled scope changes',
-  'fractional-service-firms': 'unbilled advisory scope, stalled client financial/ops document intake, retainer overages and WIP write-offs',
-  'boutique-life-sciences': 'FDA/EMA dossier revision loops, 500-page document processing, audit-ready citations',
-  'engineering-architecture-environmental': 'unbilled change orders, delayed milestone approvals',
-  'gtm-growth-revops-agencies': 'Slack scope creep against signed SOWs, unbilled campaign/stack iterations',
+  'accounting-tax-audit': 'client document collection, K-1 and statement intake, workpaper filing, tie-outs and version control',
+  'consulting-advisory': 'RFP and proposal documents, SOW versions, client intake files and scoping evidence',
+  'digital-creative-agencies': 'creative briefs, SOW and change-order files, asset folders, revision versions and approvals',
+  manufacturing: 'BOM revisions, supplier certificates, quality documents and spec versions',
+  agritech: 'origin certificates, inspection files, shipment documents and batch records',
+  'legal-compliance': 'matter intake, conflict checks, contract versions, correspondence files and retention',
+  'recruitment-talent-networks': 'candidate CVs, credential files, right-to-work documents and placement packs',
+  'it-services-msps': 'client asset documents, onboarding files, SOP versions and ticket evidence',
+  'bpo-back-office-operations': 'client document batches, QA samples, exception logs and SLA evidence',
+  'fractional-service-firms': 'client financial document intake, statement and ops files, engagement document versions',
+  'boutique-life-sciences': 'regulatory dossier versions, 500-page submission files and audit-ready citations',
+  'engineering-architecture-environmental': 'RFIs, submittals, drawing revisions, change-order files and project evidence',
+  'gtm-growth-revops-agencies': 'campaign briefs, SOW and change-order files, creative versions and client approval records',
 }
 
 type Archetype = {
@@ -154,31 +111,31 @@ type Archetype = {
 const ARCHETYPES: Archetype[] = [
   {
     key: 'request-to-tracked-work',
-    path: 'RECOVER',
-    title: 'Client Request to Tracked Work',
+    path: 'Internal App',
+    title: 'Client Request & Document Intake',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
-      `Capture every client request at ${firm} into one tracked item with an owner, a deadline and a billing line, so nothing starts in a side channel and ${focus} stops compounding.`,
+      `Capture every client request and inbound file at ${firm} into one tracked item with an owner, a deadline, a client folder and a document checklist, so nothing starts in a side channel and ${focus} stops compounding.`,
     trigger: 'A client email, Slack message, call note or portal upload arrives.',
-    agents: ['Intake agent', 'Task router', 'Billing-line tagger'],
-    brain: ['Engagement letters', 'Client contacts and aliases', 'Service catalog and rate card'],
-    docHints: ['Inbound client messages', 'Call transcripts'],
+    agents: ['Intake agent', 'Document triage agent', 'Task router'],
+    brain: ['Engagement letters', 'Client contacts and aliases', 'File conventions and service catalog'],
+    docHints: ['Inbound client messages and files', 'Call transcripts'],
   },
   {
     key: 'missing-input-recovery',
-    path: 'RECOVER',
-    title: 'Missing Client Input Recovery',
+    path: 'Internal App',
+    title: 'Missing Client Document Recovery',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
-      `Chase the documents, approvals and credentials that stall work at ${firm}, using ${harness} to keep one missing-item list per engagement and an escalation ladder that addresses ${focus}.`,
-    trigger: 'An engagement is waiting on client inputs or internal approvals.',
+      `Chase the documents, approvals and credentials that stall client work at ${firm}, using ${harness} to keep one missing-item list per engagement, draft the follow-ups and escalate, unblocking ${focus}.`,
+    trigger: 'An engagement is waiting on client documents or internal approvals.',
     agents: ['Client-input recovery agent', 'Document triage agent', 'Escalation agent'],
-    brain: ['Work-type checklists', 'Client profiles', 'Prior request threads'],
-    docHints: ['Missing-document threads', 'Approval records'],
+    brain: ['Work-type document checklists', 'Client profiles', 'Prior request threads'],
+    docHints: ['Missing-document threads', 'Approval records', 'Intake checklists'],
   },
   {
     key: 'scope-change-capture',
-    path: 'RECOVER',
+    path: 'Internal App',
     title: 'Scope Change Detection & Change Order',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -189,20 +146,20 @@ const ARCHETYPES: Archetype[] = [
     docHints: ['SOWs and amendments', 'Revision requests'],
   },
   {
-    key: 'unlogged-hours-recovery',
-    path: 'RECOVER',
-    title: 'Unlogged & Unapproved Hours Recovery',
+    key: 'document-version-control',
+    path: 'Internal App',
+    title: 'Document Version Control & Approval',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
-      `Find work that was done but never logged or approved at ${firm}, using ${harness} to reconcile time entries against delivered artifacts and recover the hours behind ${focus}.`,
-    trigger: 'Weekly time reconciliation or month-end close.',
-    agents: ['Time-recovery agent', 'Approval agent', 'Realization analyst'],
-    brain: ['Time and billing exports', 'Deliverable records', 'Approval policy'],
-    docHints: ['Timesheets', 'Delivered files'],
+      `Keep one current version of every client document at ${firm} with an owner, a change summary and an approval trail inside ${harness}, so no one works from a stale file or recycles an old clause while addressing ${focus}.`,
+    trigger: 'A document is edited, shared with a client or sent for review.',
+    agents: ['Version-control agent', 'Change summarizer', 'Approval router'],
+    brain: ['Document registry', 'Approval matrix', 'Template versions and clauses'],
+    docHints: ['Drafts and final documents', 'Redlines and comments', 'Client approvals'],
   },
   {
     key: 'billing-evidence',
-    path: 'RECOVER',
+    path: 'Internal App',
     title: 'Billing Evidence Assembly',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -213,20 +170,20 @@ const ARCHETYPES: Archetype[] = [
     docHints: ['Delivery records', 'Invoices and statements'],
   },
   {
-    key: 'invoice-error-recovery',
-    path: 'RECOVER',
-    title: 'Invoice Error & Rework Recovery',
+    key: 'document-intake-triage',
+    path: 'Internal App',
+    title: 'Document Intake Triage & Indexing',
     pillar: 'Agentic Document Processing',
     outcome: (firm, harness, focus) =>
-      `Catch invoice errors at ${firm} before the client rejects them: line-item math, rate checks, period overlap and missing support, all verified with source-page proof inside ${harness}.`,
-    trigger: 'An invoice draft is ready or a client disputes an invoice.',
-    agents: ['Invoice checker', 'Exception reviewer', 'Credit-note drafter'],
-    brain: ['Billing rules', 'Rate card', 'Prior invoices'],
-    docHints: ['Invoice drafts', 'Client remittances'],
+      `Every inbound client document at ${firm} is classified, named to your file convention, tagged by client and matter and routed to the right folder and owner, so ${focus} never waits in an inbox or a downloads folder.`,
+    trigger: 'A client document arrives by email, portal, shared drive or chat.',
+    agents: ['Intake triage agent', 'File-naming agent', 'Document router'],
+    brain: ['File naming and folder conventions', 'Client and matter index', 'Document type schemas'],
+    docHints: ['Inbound PDFs, scans and attachments', 'Client emails', 'Portal uploads'],
   },
   {
     key: 'cash-velocity',
-    path: 'RECOVER',
+    path: 'Internal App',
     title: 'Cash Velocity & Collections',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -237,32 +194,32 @@ const ARCHETYPES: Archetype[] = [
     docHints: ['AR aging', 'Invoice evidence packs'],
   },
   {
-    key: 'wip-writeoff',
-    path: 'RECOVER',
-    title: 'WIP & Write-Off Recovery',
-    pillar: 'Agent Factory & Harness',
+    key: 'document-retrieval-dossier',
+    path: 'Internal App',
+    title: 'Client Document Request & Retrieval',
+    pillar: 'Agentic Document Processing',
     outcome: (firm, harness, focus) =>
-      `Surface WIP at ${firm} that is heading for a write-off, explain why, and route the decision early, attacking ${focus} before the month closes.`,
-    trigger: 'Weekly WIP review or month-end.',
-    agents: ['WIP analyst', 'Margin-risk agent', 'Partner escalation agent'],
-    brain: ['Fee budgets', 'Realized vs booked hours', 'Write-off policy'],
-    docHints: ['WIP reports', 'Engagement budgets'],
+      `Answer client, auditor and colleague document requests at ${firm} by retrieving the right files and cited fields from one document registry inside ${harness}, and assembling a client-ready dossier instead of searching shared drives for ${focus}.`,
+    trigger: 'A client, auditor or colleague asks for documents, evidence or status.',
+    agents: ['Retrieval agent', 'Citation checker', 'Dossier assembler'],
+    brain: ['Document registry', 'Client history', 'Access permissions and retention rules'],
+    docHints: ['Document requests', 'Document index', 'Prior dossiers and evidence packs'],
   },
   {
-    key: 'rate-drift',
-    path: 'RECOVER',
-    title: 'Rate Card Drift & Discount Approval',
+    key: 'file-organization',
+    path: 'Internal App',
+    title: 'Matter & Client File Organization',
     pillar: 'Company Brain',
     outcome: (firm, harness, focus) =>
-      `Catch stale rates and unapproved discounts at ${firm} against one live rate card, with the approval trail ${harness} requires, so pricing stays consistent.`,
-    trigger: 'A quote, SOW or invoice is priced.',
-    agents: ['Rate-card guardian', 'Discount approver', 'Billing agent'],
-    brain: ['Current rate card', 'Approved discount matrix', 'Client pricing terms'],
-    docHints: ['Quotes', 'SOWs', 'Invoices'],
+      `Organize files at ${firm} into a consistent client-and-matter folder structure with naming rules, versions and permissions, and keep a document registry agents can retrieve from, fixing ${focus} at the source.`,
+    trigger: 'A new client or matter opens, or a shared drive audit runs.',
+    agents: ['File organization agent', 'Naming convention checker', 'Permission auditor'],
+    brain: ['Folder taxonomy', 'Naming conventions', 'Retention and permission rules'],
+    docHints: ['Shared drive folders', 'Matter files', 'DMS exports'],
   },
   {
     key: 'document-tieout',
-    path: 'RECOVER',
+    path: 'Internal App',
     title: 'Document Tie-Out & Exception Detection',
     pillar: 'Agentic Document Processing',
     outcome: (firm, harness, focus) =>
@@ -274,7 +231,7 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'approval-bottleneck',
-    path: 'RECOVER',
+    path: 'Internal App',
     title: 'Approval Bottleneck Recovery',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -286,7 +243,7 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'deadline-risk',
-    path: 'RECOVER',
+    path: 'Internal App',
     title: 'Deadline Risk Detection',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -298,19 +255,19 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'intake-department',
-    path: 'DELIVER',
-    title: 'Intake Department as a Service',
+    path: 'External App',
+    title: 'Document Intake Department as a Service',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
-      `Operate intake for ${firm}: classify requests, open records, collect missing inputs and hand complete work to delivery, all on one governed Company Brain.`,
-    trigger: 'Always-on department operation.',
-    agents: ['Intake agent', 'Document triage agent', 'Client request agent'],
-    brain: ['Engagement terms', 'Intake checklists', 'Client profiles'],
-    docHints: ['Inbound requests', 'Client files'],
+      `Operate document intake for ${firm}: classify requests and files, open records, name and file documents, collect missing inputs and hand complete work to delivery, all on one governed Company Brain.`,
+    trigger: 'Always-on document intake operation.',
+    agents: ['Intake agent', 'Document triage agent', 'File-naming agent'],
+    brain: ['Engagement terms', 'Intake and document checklists', 'Client profiles and file conventions'],
+    docHints: ['Inbound requests', 'Client files and uploads'],
   },
   {
     key: 'delivery-department',
-    path: 'DELIVER',
+    path: 'External App',
     title: 'Delivery Department as a Service',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -322,7 +279,7 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'quality-department',
-    path: 'DELIVER',
+    path: 'External App',
     title: 'Quality & Review Department',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -334,7 +291,7 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'finance-department',
-    path: 'DELIVER',
+    path: 'External App',
     title: 'Finance Department: Billing & Collections',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -346,19 +303,19 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'knowledge-department',
-    path: 'DELIVER',
-    title: 'Company Brain Department',
+    path: 'External App',
+    title: 'Company Brain & Document Registry Department',
     pillar: 'Company Brain',
     outcome: (firm, harness, focus) =>
-      `Keep ${firm}'s Company Brain current: ingest new SOPs and transcripts, version every change, enforce department permissions, and retire stale knowledge.`,
-    trigger: 'Weekly knowledge review.',
-    agents: ['Knowledge keeper', 'SOP updater', 'Permission auditor'],
+      `Keep ${firm}'s Company Brain and document registry current: ingest new SOPs, transcripts and templates, version every change, enforce permissions and retire stale files.`,
+    trigger: 'Weekly knowledge and document registry review.',
+    agents: ['Knowledge keeper', 'Document registry updater', 'Permission auditor'],
     brain: ['Company Brain itself', 'Document registry', 'Permission matrix'],
-    docHints: ['SOPs', 'Transcripts', 'Templates'],
+    docHints: ['SOPs', 'Transcripts', 'Templates', 'Document registry exports'],
   },
   {
     key: 'client-success',
-    path: 'DELIVER',
+    path: 'External App',
     title: 'Client Success & Renewals',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -370,7 +327,7 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'document-processing',
-    path: 'DELIVER',
+    path: 'External App',
     title: 'Agentic Document Processing Department',
     pillar: 'Agentic Document Processing',
     outcome: (firm, harness, focus) =>
@@ -382,7 +339,7 @@ const ARCHETYPES: Archetype[] = [
   },
   {
     key: 'reporting-department',
-    path: 'DELIVER',
+    path: 'External App',
     title: 'Monthly Client Reporting',
     pillar: 'Agent Factory & Harness',
     outcome: (firm, harness, focus) =>
@@ -395,9 +352,32 @@ const ARCHETYPES: Archetype[] = [
 ]
 
 const MODES: { mode: WorkflowMode; note: string }[] = [
-  { mode: 'Sprint', note: 'Deployed as a two-week sprint inside the firm.' },
-  { mode: 'Desk', note: 'Operated monthly by the AI Agentship Desk.' },
+  { mode: 'Onboarding', note: 'Delivered as a two-week onboarding and build inside the firm.' },
+  { mode: 'Delivery', note: 'Operated monthly by the AI Agentship delivery team.' },
 ]
+
+const MODULE_BY_ARCHETYPE: Record<string, DeliveryModule> = {
+  'request-to-tracked-work': 'Onboarding',
+  'missing-input-recovery': 'Onboarding',
+  'intake-department': 'Onboarding',
+  'scope-change-capture': 'Delivery',
+  'document-version-control': 'Delivery',
+  'approval-bottleneck': 'Delivery',
+  'deadline-risk': 'Delivery',
+  'document-tieout': 'Delivery',
+  'delivery-department': 'Delivery',
+  'quality-department': 'Delivery',
+  'knowledge-department': 'Delivery',
+  'client-success': 'Delivery',
+  'document-processing': 'Delivery',
+  'reporting-department': 'Delivery',
+  'billing-evidence': 'Handoff',
+  'document-intake-triage': 'Onboarding',
+  'cash-velocity': 'Handoff',
+  'document-retrieval-dossier': 'Handoff',
+  'file-organization': 'Onboarding',
+  'finance-department': 'Handoff',
+}
 
 const splitInputs = (input: string): string[] =>
   input
@@ -408,13 +388,14 @@ const splitInputs = (input: string): string[] =>
 
 const build = (vertical: CatalogVertical, archetype: Archetype, mode: WorkflowMode): IcpWorkflow => {
   const harness = vertical.harnessName
-  const focus = FOCUS[vertical.slug] ?? 'work delivered but never billed'
+  const focus = FOCUS[vertical.slug] ?? 'client documents, files and approvals that stall or get lost'
   return {
     slug: `${vertical.slug}-${archetype.key}-${mode.toLowerCase()}`,
     title: archetype.title,
     icp: vertical.slug,
     icpName: vertical.name,
     path: archetype.path,
+    module: MODULE_BY_ARCHETYPE[archetype.key] ?? 'Delivery',
     mode,
     pillar: archetype.pillar,
     harness,
@@ -424,11 +405,11 @@ const build = (vertical: CatalogVertical, archetype: Archetype, mode: WorkflowMo
     agents: archetype.agents,
     documents: [...new Set([...archetype.docHints, ...splitInputs(vertical.workflowInput)])].slice(0, 6),
     checks: vertical.checks,
-    approval: 'Slack or Telegram Approve / Edit / Reject before anything leaves the firm.',
+    approval: 'Slack or Telegram Approve / Edit / Reject before a document leaves the firm or changes a client file.',
     kpi:
-      archetype.path === 'RECOVER'
-        ? 'Recovered dollars, days to invoice, DSO, write-off percentage, cost per completed task'
-        : 'Cost per completed task, cycle time, rework, approval latency, margin per client',
+      archetype.path === 'Internal App'
+        ? 'Documents processed, citation accuracy, time to filed, approval latency, cost per document'
+        : 'Cycle time, exception rate, approval latency, client response time, cost per document',
   }
 }
 
@@ -444,8 +425,9 @@ export const ICP_WORKFLOW_ICPS = [...new Set(ICP_WORKFLOWS.map((workflow) => wor
     count: ICP_WORKFLOWS.filter((workflow) => workflow.icp === slug).length,
   }),
 )
-export const CATALOG_PATHS: WorkflowPath[] = ['RECOVER', 'DELIVER']
-export const CATALOG_MODES: WorkflowMode[] = ['Sprint', 'Desk']
+export const CATALOG_PATHS: WorkflowPath[] = ['Internal App', 'External App']
+export const CATALOG_MODULES: DeliveryModule[] = ['Onboarding', 'Delivery', 'Handoff']
+export const CATALOG_MODES: WorkflowMode[] = ['Onboarding', 'Delivery']
 export const CATALOG_PILLARS: CatalogPillar[] = [
   'Company Brain',
   'Agent Factory & Harness',
@@ -456,6 +438,7 @@ export const VERTICAL_INDEX = VERTICALS.map(({ slug, name, href }) => ({ slug, n
 export const ARCHETYPE_INDEX = ARCHETYPES.map(({ key, path, title, pillar }) => ({
   key,
   path,
+  module: MODULE_BY_ARCHETYPE[key] ?? 'Delivery',
   title,
   pillar,
 }))

@@ -6,11 +6,17 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `AI Agent Glossary | ${BRAND.name}`,
-  'Plain definitions of Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, Agentic Document Processing, Forward Deployed Operator, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak.',
+  'Plain definitions of AI-Native App, Internal, External and Agent Apps, agent-to-agent delivery, the decision foundation, Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, Agentic Document Processing, Forward Deployed Operator, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak as a historical term.',
   '/glossary',
 )
 
 const TERMS = [
+  { slug: 'ai-native-app', term: 'AI-Native App', definition: 'An app whose users are agents as much as people, built on a decision foundation: data and documents become verified decisions, and the delivery around them is run by agents. There are three families: Internal Apps, External Apps, and Agent Apps.' },
+  { slug: 'internal-apps', term: 'Internal Apps', definition: 'The AI-Native App family for your own team: an agent workspace for intake, research, delivery, QA and billing readiness, with approval gates in Slack or Telegram.' },
+  { slug: 'external-apps', term: 'External Apps', definition: 'The AI-Native App family for your clients: agent interfaces in Slack, Telegram, Discord, email or community, connected to the human UI, so clients talk to the work while your people keep the judgment.' },
+  { slug: 'agent-apps', term: 'Agent Apps', definition: 'The AI-Native App family for your clients’ agents: MCP tools, AI Plugins, A2A apps and AI Assistants. They are custom builds because they run long and unattended in a separate environment, with the Company Brain as the cog.' },
+  { slug: 'agent-to-agent', term: 'Agent-to-agent delivery', definition: 'One of the two delivery modes: a client’s agent calls your Agent App through machine contracts, scoped permissions and rate limits, with no human in the middle for routine requests and an audit trail for every automated call. The other mode is agent-to-human.' },
+  { slug: 'decision-foundation', term: 'Decision foundation', definition: 'The base every AI-Native App runs on: your data and documents become verified decisions through the Company Brain and the Company Harness, and delivery is agent-led. It is decision intelligence in practice, not another chat tool.' },
   { slug: 'company-brain', term: 'Company Brain', definition: 'The shared, governed knowledge layer that every agent and operator reads before acting. It holds your SOPs, client rules, pricing guardrails, transcripts, past work, and evidence as permissioned, versioned Markdown and graph memory, without forcing you to migrate off Drive, Notion, or Slack.' },
   { slug: 'company-harness', term: 'Company Harness', definition: 'The execution runtime around the Company Brain. It supplies the model router, Precision RAG, sandboxed compute, governed MCP tools, deterministic checks, cost guardrails, and the Slack or Telegram approval gate.' },
   { slug: 'agent-factory', term: 'Agent Factory', definition: 'The system inside the Company Harness that mints, benchmarks, versions, and deploys role-specific agents from Company Brain context and SKILL.md blueprints. It turns one shared brain into many departmental experts.' },
@@ -24,7 +30,7 @@ const TERMS = [
   { slug: 'skill-md', term: 'SKILL.md', definition: 'A plain-text playbook that defines an agent role: job, inputs, outputs, tools, guardrails, approval thresholds, handoffs, examples, and evaluation rubric. It is portable, readable, and version-controllable.' },
   { slug: 'mcp', term: 'Model Context Protocol (MCP)', definition: 'An open standard for connecting models and agents to tools and data. Our governed MCP mesh scopes what an agent can read or write, logs the access, and keeps credentials server-side.' },
   { slug: 'client-to-cash', term: 'Client-to-Cash', definition: 'The operational chain from a client request through input recovery, delivery, scope protection, billing, and cash collection. Most billable-hour leakage happens in the gaps between those stages.' },
-  { slug: 'billable-hour-leak', term: 'Billable-Hour Leak', definition: 'Revenue lost when work is performed but not captured, billed, or collected. Common causes are late time entry, unbilled scope changes, missing expenses, delayed invoicing, and inconsistent collections follow-up.' },
+  { slug: 'billable-hour-leak', term: 'Billable-Hour Leak (historical term)', definition: 'A historical way we described revenue lost when work is performed but not captured, billed, or collected. We now frame the same problem as a decision gap: the work happened, but the decision to record, bill or collect it was never verified. Kept here for older links and documents.' },
 ]
 
 const jsonLd = {

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import { BOOKING_URL } from '@/lib/offer'
 
 const TEAM_SIZES = ['1–5', '6–20', '21–50', '50+'] as const
 const ORGANIZATION_STAGES = ['Startup / Boutique', 'Growth Business', 'Enterprise'] as const
@@ -30,7 +31,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
   const [permission, setPermission] = useState('')
   const [primaryInterface, setPrimaryInterface] = useState('')
   const [email, setEmail] = useState('')
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
+  const [bookingUrl, setBookingUrl] = useState(BOOKING_URL)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'error'>('idle')
   const [error, setError] = useState('')
 
@@ -66,7 +67,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             audit_type: 'company-brain',
-            source_page: typeof window !== 'undefined' ? window.location.pathname : '/audits/company-brain',
+            source_page: typeof window !== 'undefined' ? window.location.pathname : '/diagnostics/ai-native-ops',
             company_name: companyName.trim(),
             website_url: url.trim(),
             email: email.trim(),
@@ -82,7 +83,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
         })
         const data = await response.json().catch(() => ({}))
         if (!response.ok) throw new Error(data.error || 'Submission failed. Please try again.')
-        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall')
+        setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : BOOKING_URL)
         setStatus('idle')
         setStep(3)
       } catch (err) {
@@ -124,7 +125,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Vault &amp; Permission Schema</p><p className="mt-1 text-[13px] text-slate-700">company-brain/ + {permission || 'permission model'} + {primaryInterface || 'primary interface'}</p></div>
           <div className="flex flex-wrap gap-2">
             <Link href={bookingUrl} className="glass-button glass-button--primary">Book Your Company Brain Scoping Call →</Link>
-            <Link href={organizationStage ? `/audits/company-harness?stage=${encodeURIComponent(organizationStage)}` : '/audits/company-harness'} className="glass-button">Generate Full Scope &amp; Quote →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>}

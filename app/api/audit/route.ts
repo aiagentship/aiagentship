@@ -15,6 +15,8 @@ const AUDIT_LABEL: Record<string, string> = {
   scope_margin: 'Scope & Margin Leak',
   delivery_risk: 'Delivery & Deadline Risk',
   billing_cash: 'Billing & Cash-Velocity',
+  agent_workforce: 'Agent Workforce',
+  ai_native_readiness: 'AI-Native Ops Diagnostics',
 }
 
 export const runtime = 'nodejs'
@@ -151,7 +153,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
   }
 
   // Commercial revenue-leak audits use the shared 4-step payload.
-  if (['billable_leak', 'client_intake', 'scope_margin', 'delivery_risk'].includes(body.audit_type)) {
+  if (['billable_leak', 'client_intake', 'scope_margin', 'delivery_risk', 'agent_workforce', 'ai_native_readiness'].includes(body.audit_type)) {
     const firstName = String(body.first_name ?? '').trim().slice(0, 80)
     const email = String(body.email ?? '').trim().slice(0, 320)
     const companyName = String(body.company_name ?? '').trim().slice(0, 160)
@@ -167,8 +169,10 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       company_name: companyName,
       company_url: companyUrl,
       firm_type: String(body.firm_type ?? '').slice(0, 80),
+      firm_size: String(body.firm_size ?? '').slice(0, 60),
       agent_workforce_scope: String(body.agent_workforce_scope ?? '').slice(0, 60),
       avg_hourly_rate: String(body.avg_hourly_rate ?? '').slice(0, 60),
+      readiness: body.readiness && typeof body.readiness === 'object' && !Array.isArray(body.readiness) ? body.readiness : null,
       leak_score: Number(body.leak_score) || 0,
       severity_tier: String(body.severity_tier ?? '').slice(0, 20),
       estimated_monthly_leak_usd: Number(body.estimated_monthly_leak_usd) || 0,
@@ -185,7 +189,8 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       answers,
     }
     const resolvedBooking = withBookingContact(bookingUrlFor(payload.audit_type), firstName, email)
-    const auditLabel = AUDIT_LABEL[payload.audit_type] ?? 'Revenue Leak'
+    const auditLabel = AUDIT_LABEL[payload.audit_type] ?? 'AI-Native Ops Diagnostics'
+    const readiness = (payload.readiness ?? null) as { overallScore?: number; internalScore?: number; externalScore?: number; weakerHalf?: 'internal' | 'external' | 'both'; severity?: string } | null
 
     // Respond immediately, then deliver the webhook and the Plunk confirmation
     // after the response so a slow n8n workflow never blocks the visitor.
@@ -195,19 +200,25 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       try {
         await trackPlunkEvent({
           email,
-          event: 'revenue_audit_submitted',
-          data: { audit_type: payload.audit_type, leak_score: payload.leak_score, severity_tier: payload.severity_tier, estimated_monthly_leak_usd: payload.estimated_monthly_leak_usd },
+          event: 'ai_native_ops_diagnostic_submitted',
+          data: { audit_type: payload.audit_type, overall_score: readiness?.overallScore ?? 100 - payload.leak_score, internal_score: readiness?.internalScore, external_score: readiness?.externalScore, weaker_half: readiness?.weakerHalf, severity: payload.severity_tier },
         })
         await sendPlunkEmail({
           to: email,
-          subject: `Your ${auditLabel} Score: ${payload.leak_score}/100`,
+          subject: `Your ${auditLabel} result: ${readiness?.overallScore ?? 100 - payload.leak_score}/100 readiness`,
           body: buildDiagnosticEmail({
             firstName,
             companyName,
             auditName: auditLabel,
-            score: payload.leak_score,
+            readiness: readiness ? {
+              overallScore: readiness.overallScore,
+              internalScore: readiness.internalScore,
+              externalScore: readiness.externalScore,
+              weakerHalf: readiness.weakerHalf,
+              severity: readiness.severity ?? payload.severity_tier,
+            } : undefined,
+            score: 100 - payload.leak_score,
             severity: payload.severity_tier,
-            monthlyLeak: payload.estimated_monthly_leak_usd,
             bookingUrl: resolvedBooking,
           }),
         })
@@ -221,9 +232,9 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
       status: 'processing',
       audit_type: payload.audit_type,
       booking_url: resolvedBooking,
+      readiness: payload.readiness,
       leak_score: payload.leak_score,
       severity_tier: payload.severity_tier,
-      estimated_monthly_leak_usd: payload.estimated_monthly_leak_usd,
     })
   }
 

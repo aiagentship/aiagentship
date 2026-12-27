@@ -63,10 +63,10 @@ export default function AboutPage() {
         role="SALES_OPS // CLIENT BRIEFS"
         image="/agents/sales.png"
         accent="#F0B7A6"
-        href="/diagnostics/billable-hour-leak"
-        cta="Get My Billable-Hour Leak Audit →"
+        href="/diagnostics/ai-native-ops"
+        cta="Run AI-Native Ops Diagnostics →"
       >
-        We are Forward Deployed Operators, not a product catalog. If you want to know where a deployment would start for your firm, the 60-second Company Brain Audit is the fastest honest answer.
+        We are Forward Deployed Operators, not a product catalog. If you want to know where a deployment would start for your firm, the AI-Native Ops Diagnostics is the fastest honest answer.
       </GuidedByAgent>
     </ContentShell>
   )

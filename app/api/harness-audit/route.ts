@@ -10,7 +10,7 @@ const WEEKS_PER_YEAR = 48
 const AUTOMATION_RATE = 0.75
 const HOURLY_RATE_USD = 75
 const HARNESS_CORE_PRICE = '$10,000'
-const HARNESS_MULTI_DEPARTMENT_PRICE = 'From $25,000'
+const HARNESS_MULTI_DEPARTMENT_PRICE = 'Custom'
 const DELIVERY_DAYS = 14
 
 const MCP_MAP: Record<string, string[]> = {
@@ -90,8 +90,8 @@ export async function POST(request: NextRequest) {
     ? { spec: '4 vCPU / 8GB RAM', monthlyComputeEstimate: '~$140/mo compute', monthlyComputeUsd: 140 }
     : { spec: '2 vCPU / 4GB RAM', monthlyComputeEstimate: '~$65/mo compute', monthlyComputeUsd: 65 }
   const fixedDeploymentQuote = multiDepartment
-    ? { price: HARNESS_MULTI_DEPARTMENT_PRICE, label: 'Recovery Sprint', deliveryDays: DELIVERY_DAYS }
-    : { price: HARNESS_CORE_PRICE, label: 'Recovery Map (credited toward your Sprint)', deliveryDays: DELIVERY_DAYS }
+    ? { price: HARNESS_MULTI_DEPARTMENT_PRICE, label: 'multi-department program, quoted in writing', deliveryDays: DELIVERY_DAYS }
+    : { price: HARNESS_CORE_PRICE, label: 'AI-Native Company build', deliveryDays: DELIVERY_DAYS }
 
   const score = Math.max(0, Math.min(100, Math.round(
     35 +
@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
 
   await dispatchAudit(auditPayload({
     audit_type: 'company-harness',
-    source_page: source || '/audits/company-harness',
+    source_page: source || '/diagnostics/ai-native-ops',
     company_name: companyName,
     website_url: websiteUrl,
     email: workEmail,
@@ -174,7 +174,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Recommended MCP connectors:</strong> ${recommendedMcpConnectors.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Skills Packs:</strong> ${customSkillsPacks.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
     </table>
-    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://www.aiagentship.com/audits/company-brain">Map Your Company Brain (60s)</a> · <a href="https://www.aiagentship.com/audits/company-harness">Scope Your Company Harness (60s)</a> · <a href="https://www.aiagentship.com/audits/document-workflow">Audit Your Document Workflow (60s)</a></p>
+    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://www.aiagentship.com/diagnostics/ai-native-ops">Run AI-Native Ops Diagnostics (3 min)</a> · <a href="https://www.aiagentship.com/diagnostics/ai-native-website">Run the AI-Native Website Audit (2 min)</a></p>
     <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
     <p style="font-size:12px;color:#71717a;"><strong>AI Agentship · Company Harness Infrastructure Deployment</strong><br/>www.aiagentship.com | chat@aiagentship.com</p>
   </div>`

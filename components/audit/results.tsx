@@ -428,8 +428,8 @@ export function AuditResults({ report }: { report: AuditReport }) {
             <div className="glass-panel glass-strong p-8">
               <h2 className="!text-2xl">Want this fixed for you?</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-                The AI-Native Website Build designs, writes, and builds the fix: the agent interface for AI
-                assistants and agents, plus premium design for human buyers. Launch from $2,500, Full $5,000.
+                The AI-Native Website designs, writes, and builds the fix: the agent interface for AI
+                assistants and agents, plus premium design for human buyers. Scopes are quoted in writing, and pricing is on the Pricing page.
               </p>
               <a href="/services#ai-native-website" className="glass-button glass-button--primary mt-6 w-full">
                 Explore AI-Native Websites

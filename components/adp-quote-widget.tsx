@@ -3,7 +3,7 @@
 import { useMemo, useState, useRef } from 'react'
 import { upload } from '@vercel/blob/client'
 import Link from 'next/link'
-import { BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
+import { BOOKING_URL, BUILD_PRICE, BUILD_TIER_LABEL, DELIVERY_DAYS } from '@/lib/offer'
 import { INDUSTRIES, harnessNameFor } from '@/lib/industries'
 import {
   calculateQuote,
@@ -82,7 +82,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
   const [file, setFile] = useState<File | null>(null)
   const [fileUrl, setFileUrl] = useState('')
   const [status, setStatus] = useState<'idle' | 'uploading' | 'submitting' | 'done' | 'error'>('idle')
-  const [bookingUrl, setBookingUrl] = useState('https://cal.com/rajivbhusalapp/scopingcall')
+  const [bookingUrl, setBookingUrl] = useState(BOOKING_URL)
   const [error, setError] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -159,7 +159,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Submission failed. Please try again.')
-      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : 'https://cal.com/rajivbhusalapp/scopingcall')
+      setBookingUrl(typeof data.booking_url === 'string' && data.booking_url ? data.booking_url : BOOKING_URL)
       setStatus('done')
     } catch (err) { setStatus('error'); setError(err instanceof Error ? err.message : 'Submission failed. Please try again.') }
   }

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schema/plugin.json",
+  "name": "aiagentship-agent-plugin",
+  "version": "4.0.0",
+  "description": "AI Agentship agent plugin: Company Brain, Company Harness, Agent Factory, and Agentic Document Processing capabilities for AI agents.",
+  "author": "AI Agentship",
+  "homepage": "https://www.aiagentship.com",
+  "mcp_servers": [
+    {
+      "name": "com.aiagentship/mcp",
+      "url": "https://www.aiagentship.com/api/mcp",
+      "transport": "streamable-http",
+      "description": "Read-only MCP tools for company overview, services, pricing, FAQ, contact, and audit availability."
+    }
+  ],
+  "skills": [
+    "revenue-leak-audits",
+    "agent-factory-use-case-library",
+    "ai-departments-model",
+    "production-workflow-library",
+    "ai-agentship-discovery"
+  ],
+  "agent_card": "https://www.aiagentship.com/.well-known/agent-card.json",
+  "auth": {
+    "oauth_protected_resource": "https://www.aiagentship.com/.well-known/oauth-protected-resource",
+    "oauth_authorization_server": "https://www.aiagentship.com/.well-known/oauth-authorization-server"
+  }
+}

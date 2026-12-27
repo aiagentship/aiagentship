@@ -16,18 +16,18 @@ const sections: LegalSection[] = [
     body: <>
       <p>We want the commercial terms to be as clear as the work. This page summarizes our standard refund practice. Your signed scope or order form controls if it differs. Nothing here reduces a right you have under local consumer law.</p>
       <ul className="list-disc space-y-1 pl-5">
-        <li>60-second diagnostics: free, so there is nothing to refund.</li>
+        <li>Diagnostics: free, so there is nothing to refund.</li>
         <li>One-time deployment and build: refundable before kickoff, partial after kickoff, not after handoff.</li>
-        <li>Managed Harness Runtime: month to month, no refund for tokens already consumed.</li>
+        <li>Optional retainers and runtime: month to month, no refund for usage already consumed.</li>
         <li>Custom Company Harness or ADP work: governed by the signed scope and milestones.</li>
       </ul>
     </>,
   },
   {
     id: 'audits',
-    title: 'Free 60-second diagnostics',
+    title: 'Free diagnostics',
     body: <>
-      <p>The Billable-Hour Leak, Client Input, Scope &amp; Margin, Delivery Risk, and AI-Ready Site diagnostics are free. No payment is collected, so no refund applies. If a diagnostic leads to a paid scope, that scope has its own terms.</p>
+      <p>The AI-Native Ops Diagnostics and the AI-Native Website Audit are free. No payment is collected, so no refund applies. If a diagnostic leads to a paid scope, that scope has its own terms.</p>
     </>,
   },
   {
@@ -57,9 +57,9 @@ const sections: LegalSection[] = [
   },
   {
     id: 'runtime',
-    title: 'Managed Harness Runtime ($500/mo, 100M tokens included)',
+    title: 'Optional retainers and runtime',
     body: <>
-      <p>The managed runtime is optional and month to month. The $500 base includes 100M orchestrated tokens, with overage at $5 per 1M from 100M, $2.50 from 500M, and $1 above 2B. Cancel with 30 days’ notice. We do not refund token fees already consumed or the month already served, and we do not charge a cancellation fee. Model API usage is paid by you to your provider and is not refundable by us. Because you own the code, the Markdown Company Brain, and the infrastructure, you can also cancel and self-host. This is not a long-term lock-in.</p>
+      <p>Retainers and runtime are optional and month to month. Current prices are on the Pricing page at https://www.aiagentship.com/pricing. Cancel with 30 days’ notice. We do not refund usage already consumed or the month already served, and we do not charge a cancellation fee. Model API usage is paid by you to your provider and is not refundable by us. Because you own the code, the Markdown Company Brain, and the infrastructure, you can also cancel and self-host. This is not a long-term lock-in.</p>
     </>,
   },
   {

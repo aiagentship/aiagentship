@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'AI Agentship, AI-native organizations for B2B service firms: company brain and agent workforce.'
+export const alt = 'AI Agentship, AI-Native Apps for service firms: internal, external and agent apps on a decision foundation.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -40,15 +40,15 @@ export default async function Image() {
           <span style={{ fontWeight: 700 }}>AI Agentship</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div style={{ display: 'flex', fontSize: 68, fontWeight: 700, lineHeight: 1.1, maxWidth: 1020 }}>
-            See what your AI-native organization would look like.
+          <div style={{ display: 'flex', fontSize: 64, fontWeight: 700, lineHeight: 1.1, maxWidth: 1020 }}>
+            AI-Native Operations for document-heavy firms.
           </div>
-          <div style={{ display: 'flex', fontSize: 32, lineHeight: 1.4, color: '#55665F' }}>
-            AI-native company brains and agent workforces for B2B service firms.
+          <div style={{ display: 'flex', fontSize: 30, lineHeight: 1.4, color: '#55665F' }}>
+            Agent-led document operations, file management and decision intelligence, in your own infrastructure.
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 26, color: '#0F3D3E' }}>
-          Free AI-Native Org Audit · aiagentship.com
+          Free AI-Native Ops Diagnostics · aiagentship.com
         </div>
       </div>
     ),

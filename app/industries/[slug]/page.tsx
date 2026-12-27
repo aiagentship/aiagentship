@@ -48,7 +48,7 @@ export default async function IndustryPage({ params }: Props) {
 
       <section className="!py-8" aria-labelledby="business-h">
         <h2 id="business-h">Business Model &amp; Key Document Activity</h2>
-        <p className="mt-2 text-[14px] text-text-dim">Where revenue gets trapped between file arrival and final sign-off.</p>
+        <p className="mt-2 text-[14px] text-text-dim">Where the decision chain breaks between file arrival and final sign-off.</p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="glass-panel p-6">
             <h3 className="text-base font-semibold">The Revenue Engine</h3>
@@ -139,7 +139,7 @@ export default async function IndustryPage({ params }: Props) {
             Send us 1 sample batch and get a verified deliverable in two weeks. Or book 15-minute scoping call to scope the full build.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/sample-run" className="glass-button glass-button--primary">Run a Live Sample PDF →</Link>
+            <Link href="/adp#document-workflow-audit" className="glass-button glass-button--primary">Run the document workflow audit →</Link>
             <Link href={CTAS.booking.url} className="glass-button">Book 15-minute scoping call</Link>
           </div>
           <p className="mt-4 text-[12.5px] text-text-dim">

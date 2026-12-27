@@ -79,7 +79,7 @@ export function ArchitectureSpotlight() {
   return (
     <section className="dark-spotlight" aria-labelledby="architecture-spotlight-h" data-no-reveal>
       <div className="mx-auto max-w-7xl">
-        <span className="section-eyebrow font-tech">[ 02 // AUDITABLE HARNESSES ]</span>
+        <span className="section-eyebrow font-tech">[ AUDITABLE HARNESSES ]</span>
         <h2 id="architecture-spotlight-h" className="mt-3 text-3xl font-semibold tracking-[-.03em] md:text-4xl">From unstructured documents to auditable execution.</h2>
         <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-white/65">The Harness does not replace your stack. It reads it, structures it, and executes inside it, with a human at every high-stakes gate. Inspect the file system, the playbook, and the audit output.</p>
 

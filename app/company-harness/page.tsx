@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { ContentShell } from '@/components/content-shell'
 import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
+import { AI_DEPARTMENTS } from '@/content/departments'
+import { AGENT_USE_CASES } from '@/content/agent-factory'
 
 export const metadata: Metadata = metadataForPage(
   `Company Harness | ${BRAND.name}`,
@@ -57,8 +59,8 @@ export default function CompanyHarnessPage() {
           One shared Company Brain, a Model Router across frontier and private open models, sandboxed compute, an Agent Factory that mints and evaluates departmental analysts, governed MCP tools, deterministic verification, and Slack or Telegram approval gates. Agentic Document Processing stays a separate pillar.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
-          <Link href="/what-we-ship/company-harness" className="glass-button">Explore the Agent Factory →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+          <Link href="/what-we-ship/company-harness" className="glass-button">Explore the Company Harness →</Link>
         </div>
       </header>
 
@@ -70,8 +72,8 @@ export default function CompanyHarnessPage() {
             AI Departments, not AI Employees. One shared harness can run multiple role-specific analysts with different job descriptions, evidence standards, tool permissions, numeric checks, approval thresholds, and cost targets. Owned infrastructure, no lock-in.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/ai-departments" className="glass-button">Explore all 25 AI Departments →</Link>
-            <Link href="/agent-factory" className="glass-button">Browse 100 Agent Factory Use Cases →</Link>
+            <Link href="/ai-departments" className="glass-button">Explore all {AI_DEPARTMENTS.length} AI Departments →</Link>
+            <Link href="/agent-factory" className="glass-button">Browse {AGENT_USE_CASES.length} Agent Factory Use Cases →</Link>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {analysts.map((a) => (
@@ -109,13 +111,13 @@ export default function CompanyHarnessPage() {
           <span className="section-eyebrow">Expansion Path</span>
           <h2 id="expansion-h" className="mt-3">Workflow 1 → Company-Wide Workforce → Phase 2 ADP</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <Step n="Week 1" title="Deploy your first high-value Domain-Trained Expert Agent" body="From $25,000. One workflow, cited outputs, approvals, evaluation rubric, and working harness. Measure cost per completed task and quality before expanding." />
-            <Step n="Month 1" title="Expand across every department" body="$10,000. Reuse Company Brain and governed tools; add role-specific skills, agents, evaluations, and metrics. Compare output quality, latency, rework, and cost per completed task." />
+            <Step n="Week 1" title="Deploy your first high-value Domain-Trained Expert Agent" body="One workflow, cited outputs, approvals, evaluation rubric, and working harness. Pricing is on the Pricing page. Measure cost per completed task and quality before expanding." />
+            <Step n="Month 1" title="Expand across every department" body="Reuse Company Brain and governed tools; add role-specific skills, agents, evaluations, and metrics. Compare output quality, latency, rework, and cost per completed task." />
             <Step n="Phase 2" title="Add high-volume PDF & financial tie-out harnesses" body="ADP Document Harness. Add /adp for bounding box proof, PDF reconciliation, and financial evidence." />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/adp" className="glass-button glass-button--primary">Explore ADP</Link>
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
           </div>
         </div>
       </section>

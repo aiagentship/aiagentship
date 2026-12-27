@@ -2,58 +2,58 @@ import type { CSSProperties } from 'react'
 
 const agents = [
   {
-    id: 'AGENT_01 // PROJECT_OPS',
-    name: 'Project Management Agent',
-    image: '/agents/project-management.png',
-    accent: '#8FB8DC',
-    summary: 'Tracks deliverables, scopes, timelines, and project documentation.',
-    file: 'scope-harness.md',
-    tags: ['Scope tracking', 'Status briefs'],
-  },
-  {
-    id: 'AGENT_02 // ACCOUNTING',
-    name: 'Accounting Agent',
-    image: '/agents/accounting.png',
-    accent: '#C9A6E8',
-    summary: 'Processes invoices, reconciliations, expense logs, and financial records.',
-    file: 'ledger-reconcile.md',
-    tags: ['Tie-outs', 'Margin alerts'],
-  },
-  {
-    id: 'AGENT_03 // PEOPLE_OPS',
-    name: 'HR Agent',
-    image: '/agents/hr.png',
-    accent: '#B7A6E8',
-    summary: 'Manages onboarding files, SOPs, compliance docs, and candidate screening.',
-    file: 'onboarding-sop.md',
-    tags: ['Onboarding', 'Screening'],
-  },
-  {
-    id: 'AGENT_04 // OPERATIONS',
-    name: 'Operations Agent',
-    image: '/agents/operations.png',
-    accent: '#9AD9A8',
-    summary: 'Coordinates internal workflows, vendor documentation, and process execution.',
-    file: 'workflow-triage.md',
-    tags: ['SOPs', 'Vendor ops'],
-  },
-  {
-    id: 'AGENT_05 // MARKETING',
-    name: 'Marketing Agent',
-    image: '/agents/marketing.png',
-    accent: '#8FD9C0',
-    summary: 'Synthesizes brand knowledge, campaign briefs, and content assets from the company file system.',
-    file: 'brand-brain.md',
-    tags: ['Brand voice', 'Campaigns'],
-  },
-  {
-    id: 'AGENT_06 // SALES_OPS',
-    name: 'Sales Agent',
+    id: 'AGENT_01 // DATA',
+    name: 'Data Scout',
     image: '/agents/sales.png',
     accent: '#F0B7A6',
-    summary: 'Prepares proposals, RFP responses, pipeline follow-ups, and client briefs.',
-    file: 'rfp-proposal.md',
-    tags: ['RFPs', 'Proposals'],
+    summary: 'Collects live market, regulatory and internal signals - filings, ad libraries, job posts, CRM, ERP, data rooms - and keeps provenance on every row.',
+    file: 'data-sources.md',
+    tags: ['Signals', 'Connectors'],
+  },
+  {
+    id: 'AGENT_02 // DOCUMENTS',
+    name: 'Document Reader',
+    image: '/agents/accounting.png',
+    accent: '#C9A6E8',
+    summary: 'Reads messy PDFs, statements, contracts and dossiers, extracts every field with a bounding-box citation, and reconciles totals across documents.',
+    file: 'document-layer.md',
+    tags: ['ADP', 'Citations'],
+  },
+  {
+    id: 'AGENT_03 // DECISIONS',
+    name: 'Decision Drafter',
+    image: '/agents/project-management.png',
+    accent: '#8FB8DC',
+    summary: 'Reconciles the evidence, frames the options, prices the trade-offs and drafts the decision brief with the numbers attached.',
+    file: 'decision-brief.md',
+    tags: ['Options', 'Briefs'],
+  },
+  {
+    id: 'AGENT_04 // EVIDENCE',
+    name: 'Evidence Checker',
+    image: '/agents/operations.png',
+    accent: '#9AD9A8',
+    summary: 'Verifies every number, citation and source before anything ships, and scores the run against the golden set.',
+    file: 'verification-rubric.md',
+    tags: ['Tie-outs', 'Source checks'],
+  },
+  {
+    id: 'AGENT_05 // APPROVAL',
+    name: 'Approval Router',
+    image: '/agents/hr.png',
+    accent: '#B7A6E8',
+    summary: 'Sends the cited card to the right human, records the Approve / Edit / Reject, and turns the edit into training data.',
+    file: 'approval-policy.md',
+    tags: ['HITL', 'Audit trail'],
+  },
+  {
+    id: 'AGENT_06 // DELIVERY',
+    name: 'Delivery Tracker',
+    image: '/agents/marketing.png',
+    accent: '#8FD9C0',
+    summary: 'Turns an approved decision into tracked work with an owner, a deadline and a billing line - then follows the cash.',
+    file: 'delivery-ledger.md',
+    tags: ['Ownership', 'Billing'],
   },
 ]
 
@@ -62,9 +62,9 @@ export function AgentWorkforceShowcase() {
     <section id="agentic-workforce" className="agent-showcase-section scroll-mt-28 py-20 px-6" aria-labelledby="agent-workforce-h">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-eyebrow font-tech">[ 01 // AGENTIC WORKFORCE ]</span>
-          <h2 id="agent-workforce-h" className="mt-3 text-3xl font-semibold tracking-[-.03em] md:text-4xl">Meet Your Agentic Workforce.</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">Six domain-trained expert roles, one Company Brain, one governed Harness. Each agent reads from the same file system and pauses for human approval in Slack or Telegram.</p>
+          <span className="section-eyebrow font-tech">[ THE DECISION INTELLIGENCE TEAM ]</span>
+          <h2 id="agent-workforce-h" className="mt-3 text-3xl font-semibold tracking-[-.03em] md:text-4xl">Meet your decision intelligence team.</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{agents.length} roles, one Company Brain, one governed Harness. Every role reads the same evidence, cites its sources, and pauses for human approval in Slack or Telegram.</p>
         </div>
         <div className="agent-grid mt-12">
           {agents.map((agent) => (

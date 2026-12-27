@@ -61,8 +61,8 @@ export function ServicePricing() {
             <Link href={CTAS.booking.url} className="glass-button glass-button--primary">
               Book 15-minute scoping call
             </Link>
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button">
-              Get my Billable-Hour Leak Audit
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">
+              Run AI-Native Ops Diagnostics
             </Link>
           </div>
         </div>

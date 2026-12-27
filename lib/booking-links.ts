@@ -1,3 +1,5 @@
+import { BOOKING_URL } from './offer.ts'
+
 export type BookableAuditType =
   | 'company-brain'
   | 'company-harness'
@@ -13,17 +15,20 @@ export type BookableAuditType =
   | 'scope_margin'
   | 'delivery_risk'
   | 'billing_cash'
+  | 'agent_workforce'
+  | 'ai_native_readiness'
 
-export const RECOVERY_PLAN_URL = 'https://cal.com/rajivbhusalapp/ai-recovery-plan-call'
-export const AI_NATIVE_WEBSITE_URL = 'https://cal.com/rajivbhusalapp/ai-native-website-development'
+// One primary booking link for the whole site, defined in lib/offer.ts.
+export const RECOVERY_PLAN_URL = BOOKING_URL
+export const AI_NATIVE_WEBSITE_URL = BOOKING_URL
+export const DELIVERY_OPERATIONS_URL = BOOKING_URL
 
 /**
  * One unified Cal.com link for every bookable diagnostic.
  * Resolved server-side only.
  */
-export function bookingUrlFor(auditType: string): string {
-  if (auditType === 'ai-ready-site') return AI_NATIVE_WEBSITE_URL
-  return process.env.CAL_BOOKING_RECOVERY_PLAN?.trim() || RECOVERY_PLAN_URL
+export function bookingUrlFor(_auditType: string): string {
+  return BOOKING_URL
 }
 
 /** Prefill the Cal.com booking form from the submitted diagnostic. */

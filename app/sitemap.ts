@@ -5,34 +5,11 @@ import { ORG_DEMOS } from '@/lib/ai-native-org'
 import { INDUSTRIES } from '@/lib/industries'
 import { WORKFLOWS } from '@/content/workflows'
 import { GUIDES } from '@/content/guides'
-import { REVENUE_AUDITS } from '@/content/revenue-audits'
 import { getAllInsights } from '@/lib/insights'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const extraPages = [
-    '/what-we-ship/company-brain',
-    '/what-we-ship/company-harness',
-    '/what-we-ship/fine-tuning',
-    '/what-we-ship/document-processing',
-    '/what-we-ship/ai-native-websites',
-    '/audits/company-brain',
-    '/audits/company-harness',
-    '/audits/agent-factory',
-    '/audits/document-workflow',
-    '/diagnostics/ai-native-website',
-    '/workflows',
-    '/workflows/guides',
-    '/workflows/insights',
-    '/how-it-works',
-    '/agent-factory',
-    '/ai-departments',
-    '/diagnostics',
-    ...REVENUE_AUDITS.map((audit) => `/audits/${audit.slug}`),
-    '/glossary',
-    '/privacy',
-    '/terms',
-    '/refund-policy',
-  ]
+  // Pages that are not in PUBLIC_PAGES. Redirected URLs never belong here.
+  const extraPages = ['/delivery-os', '/workflows/guides']
   return [
     ...extraPages.map((path) => ({ url: absoluteUrl(path), lastModified: SITE_UPDATED, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...PUBLIC_PAGES.map((page) => ({
@@ -54,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     ...INDUSTRIES.map((v) => ({
-      url: absoluteUrl(`/industries/${v.slug}`),
+      url: absoluteUrl(`/who-we-serve/${v.slug}`),
       lastModified: SITE_UPDATED,
       changeFrequency: 'monthly' as const,
       priority: 0.7,

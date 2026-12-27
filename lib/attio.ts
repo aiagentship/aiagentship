@@ -1,4 +1,4 @@
-// Attio CRM push for AI-Native Org Audit leads.
+// Attio CRM push for AI-Native Ops Diagnostics leads.
 // Server-side only. Never expose the key to the browser or logs.
 //
 // Uses Attio's REST API v2 upsert endpoints, which create OR update:

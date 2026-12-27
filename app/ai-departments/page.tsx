@@ -13,11 +13,15 @@ export const metadata: Metadata = metadataForPage(
   '/ai-departments',
 )
 
+const DELIVERY_FIRST = ['project-management', 'operations', 'finance-and-capital', 'accounting', 'revenue', 'sales', 'customer-support', 'hr-and-talent', 'knowledge', 'legal', 'quality-assurance', 'compliance', 'data-analytics', 'strategy', 'executive', 'leadership']
+const ORDER_INDEX = new Map(DELIVERY_FIRST.map((slug, i) => [slug, i]))
+const ORDERED_DEPARTMENTS = [...AI_DEPARTMENTS].sort((a, b) => (ORDER_INDEX.get(a.slug) ?? 999) - (ORDER_INDEX.get(b.slug) ?? 999))
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'CollectionPage', name: 'AI Departments', url: absoluteUrl('/ai-departments') },
-    { '@type': 'ItemList', numberOfItems: AI_DEPARTMENTS.length, itemListElement: AI_DEPARTMENTS.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: absoluteUrl(`/ai-departments#${d.slug}`) })) },
+    { '@type': 'ItemList', numberOfItems: AI_DEPARTMENTS.length, itemListElement: ORDERED_DEPARTMENTS.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: absoluteUrl(`/ai-departments#${d.slug}`) })) },
   ],
 }
 
@@ -39,9 +43,20 @@ export default function AiDepartmentsPage() {
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Scope">{[`${AI_DEPARTMENTS.length} departments`, 'Company Brain', 'Agent Factory', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}</div>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/agent-factory" className="glass-button glass-button--primary">Browse Agent Factory Use Cases →</Link>
-          <Link href="/diagnostics/billable-hour-leak" className="glass-button">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
         </div>
       </header>
+      <section className="py-6 px-6" aria-labelledby="anchor-h">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-[#0D4A36]/25 bg-[#F7FAF8] p-6 md:p-8">
+          <span className="section-eyebrow font-tech">[ ANCHOR DEPARTMENT ]</span>
+          <h2 id="anchor-h" className="mt-2">Delivery is the department every firm has.</h2>
+          <p className="mt-2 max-w-3xl text-[14.5px] leading-relaxed text-slate-700">The Client Delivery OS runs it in three modules: Onboarding, Delivery and Handoff. Every other department below reuses the same Company Brain, Harness and approval model.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/delivery-os" className="glass-button glass-button--primary">Explore the Delivery OS →</Link>
+            <Link href="/pricing" className="glass-button">See pricing</Link>
+          </div>
+        </div>
+      </section>
       <section className="py-12 px-6" aria-labelledby="flow-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">How a Department Runs on the Harness</span>
@@ -53,12 +68,12 @@ export default function AiDepartmentsPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">[ VERTICAL + WORKFLOW COVERAGE ]</span>
           <h2 id="departments-coverage-h" className="mt-3">{AI_DEPARTMENTS.length} departments, {VERTICAL_INDEX.length} verticals, {ICP_WORKFLOW_COUNT.toLocaleString()} workflows.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each department role below is exercised by the RECOVER + DELIVER workflow catalog. A workflow is one department job, for one vertical, delivered as a Sprint or operated as a Desk.</p>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each department role below is exercised by the Internal + External App workflow catalog. A workflow is one department job, for one vertical, delivered as a two-week onboarding and build or operated as an ongoing delivery service.</p>
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Verticals">{VERTICAL_INDEX.map((vertical) => <Link key={vertical.slug} href={vertical.href} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-600 hover:border-slate-900">{vertical.name}</Link>)}</div>
           <div className="mt-8 grid gap-3 md:grid-cols-2">
             {ARCHETYPE_INDEX.map((archetype) => (
               <Link key={archetype.key} href="/workflows" className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-slate-900">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{archetype.path} · {archetype.pillar}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{archetype.module} · {archetype.pillar}</p>
                 <p className="mt-1 text-[14px] font-semibold">{archetype.title}</p>
               </Link>
             ))}
@@ -70,10 +85,10 @@ export default function AiDepartmentsPage() {
         <div className="mx-auto max-w-7xl">
           <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <h2 id="departments-h" className="text-sm font-semibold">Department index</h2>
-            <div className="mt-2 flex flex-wrap gap-1.5">{AI_DEPARTMENTS.map((d) => <a key={d.slug} href={`#${d.slug}`} className="glass-chip rounded-full px-2.5 py-1 text-[11px] font-semibold hover:border-slate-900">{d.name}</a>)}</div>
+            <div className="mt-2 flex flex-wrap gap-1.5">{ORDERED_DEPARTMENTS.map((d) => <a key={d.slug} href={`#${d.slug}`} className="glass-chip rounded-full px-2.5 py-1 text-[11px] font-semibold hover:border-slate-900">{d.name}</a>)}</div>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {AI_DEPARTMENTS.map((d) => (
+            {ORDERED_DEPARTMENTS.map((d) => (
               <article key={d.slug} id={d.slug} className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="font-mono text-[10px] uppercase tracking-wide text-slate-500">department / {d.slug}.md</p>
                 <h3 className="mt-2 text-lg font-semibold">{d.name}</h3>

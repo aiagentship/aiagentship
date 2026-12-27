@@ -8,7 +8,7 @@ export function GET() {
   const posts = getAllInsights()
   const body = `# AI Agentship Insights
 
-> Field notes on billable hour recovery, client input, scope control, delivery, Company Brain, and the Agent Factory. Every post is written for people and published as Markdown for agents.
+> Field notes on the decision foundation, client input, scope control, agent-led delivery, Company Brain, and the Agent Factory. Every post is written for people and published as Markdown for agents.
 
 ${posts.map((post) => `## ${post.title}
 

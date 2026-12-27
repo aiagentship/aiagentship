@@ -8,7 +8,7 @@ import { BRAND } from '@/lib/offer'
 import { metadataForPage } from '@/lib/seo'
 
 const baseMetadata = metadataForPage(
-  `AI-native delivery operations for service firms | ${BRAND.name}`,
+  `AI-Native Operations for document-heavy firms | ${BRAND.name}`,
   BRAND.metaDescription,
 )
 
@@ -16,7 +16,7 @@ const baseMetadata = metadataForPage(
 // alternates stay exactly as metadataForPage produced them.
 export const metadata: Metadata = {
   ...baseMetadata,
-  description: 'Scale project delivery without scaling headcount. AI-native delivery operations, installed inside your firm in weeks.',
+  description: 'AI-Native Operations for document-heavy service firms: agent-led document operations, file management and decision intelligence across internal and external operations, deployed in your own infrastructure.',
 }
 
 export default function Home() {

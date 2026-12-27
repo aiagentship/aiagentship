@@ -10,20 +10,13 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo) => {
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Turn your scattered')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('a working AI agent team.')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('AI-Native Apps')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('your clients’ agents.')
   const ctas = page.locator('a[data-cta="primary"], button[data-cta="primary"]')
   expect(await ctas.count()).toBeGreaterThan(0)
-  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveAttribute('href', '/ai-native-org-audit')
-  // Inline audit form
-  await expect(page.locator('#hero-audit-url')).toHaveAttribute('placeholder', 'yourcompany.com')
-  await expect(page.getByRole('button', { name: 'Get my AI-Native Org Audit' })).toBeVisible()
-  const showVisual = (testInfo.project.use.viewport?.width ?? 0) >= 1024
-  if (showVisual) {
-    await expect(page.locator('.hero-visual')).toBeVisible()
-  } else {
-    await expect(page.locator('.hero-visual')).toBeHidden()
-  }
+  for (const link of await page.locator('a[data-cta="primary"]').all()) await expect(link).toHaveAttribute('href', '/diagnostics/ai-native-ops')
+  // Inline diagnostic console
+  await expect(page.locator('#harness-audit')).toBeVisible()
   const llms = await page.request.get('/llms.txt')
   expect((await llms.text()).length).toBeGreaterThan(100)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true)
@@ -37,22 +30,21 @@ test('hero, CTA destinations and responsive surfaces', async ({ page }, testInfo
   await page.screenshot({ path: testInfo.outputPath('hero.png'), animations: 'disabled' })
 })
 
-test('homepage renders the new positioning sections', async ({ page }) => {
-  await expect(page.getByText('AI-Native Organization Builders').first()).toBeVisible()
-  await expect(page.getByText('What you get')).toBeVisible()
-  await expect(page.getByText('How it works').first()).toBeVisible()
-  await expect(page.getByText('Why a company brain')).toBeVisible()
-  await expect(page.getByText('What we build')).toBeVisible()
-  await expect(page.getByText('Start free')).toBeVisible()
+test('homepage renders the positioning sections', async ({ page }) => {
+  await expect(page.getByText('Every AI-Native App serves one of three users.').first()).toBeVisible()
+  await expect(page.getByText('Data. Documents. Decisions. Delivery.').first()).toBeVisible()
+  await expect(page.getByText('Onboarding, Delivery and Handoff. One shared brain.').first()).toBeVisible()
+  await expect(page.getByText('Eight layers between a raw document and an approved action.').first()).toBeVisible()
+  await expect(page.getByText('Three lifecycles, one operating system.').first()).toBeVisible()
 })
 
 test('FAQ answers are present and claims discipline holds', async ({ page }) => {
   const items = page.locator('#faq details')
-  expect(await items.count()).toBe(5)
-  const guaranteesItem = items.filter({ hasText: 'Do you guarantee results?' }).first()
-  await guaranteesItem.locator('summary').click()
-  await expect(guaranteesItem).toHaveAttribute('open', '')
-  await expect(guaranteesItem.getByText('Delivered in 14 days with full team handoff')).toBeVisible()
+  expect(await items.count()).toBe(4)
+  const mistakeItem = items.filter({ hasText: 'What happens if the AI makes a mistake?' }).first()
+  await mistakeItem.locator('summary').click()
+  await expect(mistakeItem).toHaveAttribute('open', '')
+  await expect(mistakeItem.getByText('Human-in-the-Loop Approval Gate')).toBeVisible()
 })
 
 test('Jotform AI agent widget is embedded on the services page', async ({ page }) => {
@@ -71,8 +63,7 @@ test('WebMCP is labeled as an agentic web standard and degrades gracefully', asy
   expect([undefined, 'ready', 'unavailable']).toContain(state)
 })
 
-test('audit form routes to the audit tool', async ({ page }) => {
-  await page.locator('#hero-audit-url').fill('example.com')
-  await page.getByRole('button', { name: 'Get my AI-Native Org Audit' }).click()
-  await expect(page).toHaveURL(/\/ai-native-org-audit\?url=/)
+test('primary CTA routes to the AI-Native Ops Diagnostics', async ({ page }) => {
+  await page.locator('a[data-cta="primary"]').first().click()
+  await expect(page).toHaveURL(/\/diagnostics\/ai-native-ops/)
 })

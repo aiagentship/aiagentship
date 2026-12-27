@@ -71,7 +71,7 @@ export const BATCH_5: Article[] = [
       {
         h2: 'How to start',
         paragraphs: [
-          'Run the [free AI-Ready Site Audit](/audit) to score your site on Discovery, Data Quality, and Actionability, the same three factors that gate retrieval. Fix the priority-1 items with the copy-ready snippets, or hand the list to us: the [AI-Ready Website Build](/services#ai-native-org-build) is scoped on [pricing](/pricing) and ships design, copy, schema, llms.txt, and the Company Brain pack in one pass. Firms that want the whole system, site, context, and agent tools, scope a [full build](/pricing) on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
+          'Run the [free AI-Native Website Audit](/audit) to score your site on Discovery, Data Quality, and Actionability, the same three factors that gate retrieval. Fix the priority-1 items with the copy-ready snippets, or hand the list to us: the [AI-Native Website](/services#ai-native-org-build) is scoped on [pricing](/pricing) and ships design, copy, schema, llms.txt, and the Company Brain pack in one pass. Firms that want the whole system, site, context, and agent tools, scope a [full build](/pricing) on a [15-minute scoping call](https://cal.com/rajivbhusalapp/scopingcall).',
         ],
       },
     ],

@@ -78,9 +78,9 @@ export default async function InsightPage({ params }: Props) {
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-[13px] font-semibold">Find your leak</p>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">Run the free 60 second diagnostic and get a recovery plan preview.</p>
-            <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary mt-3 w-full">Billable Hour Leak Diagnostic →</Link>
+            <p className="text-[13px] font-semibold">Start with a free diagnostic</p>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">Run the free 3 minute AI-Native Ops Diagnostics and get a readiness plan preview.</p>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary mt-3 w-full">AI-Native Ops Diagnostics →</Link>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="text-[13px] font-semibold">For agents</p>

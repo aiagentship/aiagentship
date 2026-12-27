@@ -7,7 +7,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `How It Works | ${BRAND.name}`,
-  'Forward Deployed Operators embed in your stack, codify domain expertise, and train Domain-Trained Expert Agents in two weeks. Task-and-workflow training loops with Slack & Telegram HITL calibration. Zero rip-and-replace.',
+  'AI-Native App development and AI systems deployment: Forward Deployed Operators embed in your stack, build the decision foundation, and ship internal, client-facing and agent-native apps in two weeks. Slack & Telegram HITL calibration. Zero rip-and-replace.',
   '/how-it-works',
 )
 
@@ -27,11 +27,11 @@ export default function HowItWorksPage() {
   return (
     <ContentShell>
       <header className="page-hero !px-0 !pt-0" aria-labelledby="how-h">
-        <span className="section-eyebrow">FORWARD DEPLOYED OPERATORS · Two weeks DELIVERY</span>
-        <h1 id="how-h" className="mt-3">We embed, codify your domain, and train the agents inside your stack.</h1>
-        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward Deployed Operators are specialists who work inside your workflows, not from a distance. We extract tribal knowledge, codify edge cases into SKILL.md playbooks, and train task-specific Domain-Trained Expert Agents. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
+        <span className="section-eyebrow">AI-NATIVE APP DEVELOPMENT · AI SYSTEMS DEPLOYMENT</span>
+        <h1 id="how-h" className="mt-3">We embed, codify your domain, and ship AI-Native Apps inside your stack.</h1>
+        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward Deployed Operators work inside your workflows, not from a distance. We build the decision foundation from your data and documents, then ship the apps on top: internal for your team, client-facing for your customers, and agent-native as MCP/WebMCP actions their agents can call. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
           <Link href="/agent-factory" className="glass-button">Browse Expert Agent Use Cases →</Link>
         </div>
       </header>

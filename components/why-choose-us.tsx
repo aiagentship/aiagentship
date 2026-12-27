@@ -21,7 +21,7 @@ export function WhyChooseUs() {
     <section className="why-choose-section py-20 px-6" aria-labelledby="why-choose-h">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <span className="section-eyebrow font-tech">[ 03 // WHY AI AGENTSHIP ]</span>
+          <span className="section-eyebrow font-tech">[ WHY AI AGENTSHIP ]</span>
           <h2 id="why-choose-h" className="mt-3 text-3xl font-semibold tracking-[-.03em] md:text-4xl">Why document-heavy businesses choose us.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">Expertise is the product. The Harness makes it repeatable without making it generic.</p>
         </div>

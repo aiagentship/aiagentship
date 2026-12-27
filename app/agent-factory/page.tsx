@@ -37,7 +37,7 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
           {[`${AGENT_FACTORY_STATS.useCases} use cases`, `${AGENT_FACTORY_STATS.departments} departments`, 'Company Brain', 'Company Harness', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}
         </div>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/diagnostics/billable-hour-leak" className="glass-button glass-button--primary">Get My Billable-Hour Leak Audit →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
           <Link href="/ai-departments" className="glass-button">Explore AI Departments →</Link>
         </div>
       </header>
@@ -50,7 +50,7 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
           'Quality is judged by vibes instead of edge-case accuracy.',
           'Expansion means another hire, another ramp, another silo.',
         ]}
-        outcomeTitle="100 department use cases, minted from one shared brain."
+        outcomeTitle={`${AGENT_USE_CASES.length} department use cases, minted from one shared brain.`}
         outcomeBody="The Agent Factory pairs domain-tuned models with Company Brain schemas, SKILL.md playbooks, and HITL feedback loops. Each role is a governed job, not a prompt."
         outcomes={[
           'Each role has a job, sources, tools, output, gate, and metric.',
@@ -63,11 +63,11 @@ export default async function AgentFactoryPage({ searchParams }: { searchParams:
       <section className="py-12 px-6" aria-labelledby="factory-workflows-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
           <span className="section-eyebrow font-tech">[ WORKFLOW COVERAGE ]</span>
-          <h2 id="factory-workflows-h" className="mt-2">Every use case maps to a RECOVER or DELIVER workflow.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">{ARCHETYPE_INDEX.length} workflow archetypes across {VERTICAL_INDEX.length} verticals, in Sprint and Desk modes, produce the {ICP_WORKFLOW_COUNT.toLocaleString()}-workflow production catalog. The use cases below are the department-level roles those workflows run on.</p>
+          <h2 id="factory-workflows-h" className="mt-2">Every use case maps to an Internal or External App workflow.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">{ARCHETYPE_INDEX.length} workflow archetypes across {VERTICAL_INDEX.length} verticals, in onboarding and ongoing delivery modes, produce the {ICP_WORKFLOW_COUNT.toLocaleString()}-workflow production catalog. The use cases below are the department-level roles those workflows run on.</p>
           <div className="mt-5 flex flex-wrap gap-2">{ARCHETYPE_INDEX.map((archetype) => <Link key={archetype.key} href="/workflows" className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-600 hover:border-slate-900">{archetype.title}</Link>)}</div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">{VERTICAL_INDEX.map((vertical) => <Link key={vertical.slug} href={vertical.href} className="text-[12px] text-slate-500 hover:text-slate-900 hover:underline">{vertical.name}</Link>)}</div>
-          <Link href="/workflows" className="mt-5 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore {ICP_WORKFLOW_COUNT.toLocaleString()} RECOVER + DELIVER workflows →</Link>
+          <Link href="/workflows" className="mt-5 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore {ICP_WORKFLOW_COUNT.toLocaleString()} Internal + External App workflows →</Link>
         </div>
       </section>
 
