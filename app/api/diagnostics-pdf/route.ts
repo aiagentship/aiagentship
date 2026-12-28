@@ -573,7 +573,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const buttonH = 30
   const buttonY = stepCardTop - 58 - 14 - buttonH
   page.drawRectangle({ x: buttonX, y: buttonY, width: buttonW, height: buttonH, color: GREEN })
-  page.drawText('Book a scoping call →', { x: buttonX + 14, y: buttonY + 10.5, size: 10.5, font: bold, color: WHITE })
+  page.drawText('Book a scoping call', { x: buttonX + 14, y: buttonY + 10.5, size: 10.5, font: bold, color: WHITE })
   const linkAnnotation = doc.context.obj({
     Type: 'Annot',
     Subtype: 'Link',
