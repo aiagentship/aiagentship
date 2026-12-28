@@ -297,19 +297,20 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   for (const line of wrap(coverBody, regular, 10.5, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10.5, font: regular, color: rgb(0.86, 0.93, 0.9) }); cy -= 17 }
   cy -= 8
 
-  // Throughput snapshot strip
+  // Throughput snapshot strip (kept below its label so nothing overlaps)
   ensure(80)
   page.drawText('THROUGHPUT SNAPSHOT FROM YOUR ANSWERS', { x: 48, y: cy - 8, size: 7, font: bold, color: GREEN })
+  cy -= 20
   const tpBoxW = (W - 96 - 24) / 2
-  page.drawRectangle({ x: 48, y: cy - 34, width: tpBoxW, height: 56, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawRectangle({ x: 48 + tpBoxW + 8, y: cy - 34, width: tpBoxW, height: 56, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('PARTNER ROUTING LOAD', { x: 60, y: cy - 20, size: 7, font: bold, color: MUTED })
-  page.drawText(routingLoad.length > 40 ? routingLoad.slice(0, 37) + '…' : routingLoad, { x: 60, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
-  page.drawText('REALIZATION RATE', { x: 56 + tpBoxW, y: cy - 20, size: 7, font: bold, color: MUTED })
-  page.drawText(billingModel.length > 40 ? billingModel.slice(0, 37) + '…' : billingModel, { x: 56 + tpBoxW, y: cy - 34, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
-  cy -= 46
+  page.drawRectangle({ x: 48, y: cy - 44, width: tpBoxW, height: 44, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
+  page.drawRectangle({ x: 48 + tpBoxW + 8, y: cy - 44, width: tpBoxW, height: 44, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
+  page.drawText('PARTNER ROUTING LOAD', { x: 60, y: cy - 14, size: 7, font: bold, color: MUTED })
+  page.drawText(routingLoad.length > 40 ? routingLoad.slice(0, 37) + '…' : routingLoad, { x: 60, y: cy - 32, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  page.drawText('BILLING MODEL', { x: 56 + tpBoxW, y: cy - 14, size: 7, font: bold, color: MUTED })
+  page.drawText(billingModel.length > 40 ? billingModel.slice(0, 37) + '…' : billingModel, { x: 56 + tpBoxW, y: cy - 32, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  cy -= 60
 
-  const coverBody2 = 'Inside: the diagnosis, six readiness dimensions, agent-interface position, prescribed Company Brain + Agent Job MCP deployment, and a 30-day plan to first live Agent Job.'
+  const coverBody2 = 'Inside: the diagnosis, six capacity dimensions, agent-interface position, prescribed Company Brain + Agent Job MCP deployment, and a 30-day plan to first live Agent Job.'
   for (const line of wrap(coverBody2, regular, 10, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10, font: regular, color: rgb(0.78, 0.88, 0.83) }); cy -= 16 }
   page.drawText('AI Agentship · aiagentship.com', { x: 48, y: 38, size: 8, font: regular, color: rgb(0.75, 0.86, 0.81) })
   page.drawText(`Confidential, prepared for ${company}`, { x: W - 48 - 190, y: 38, size: 8, font: regular, color: rgb(0.75, 0.86, 0.81) })
