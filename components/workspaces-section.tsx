@@ -39,7 +39,7 @@ export function WorkspacesSection() {
               Keep sources, tasks, evidence, and briefs together.
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
-              Research System Starter is a free Notion workspace with a sample workflow and templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.
+              Throughput Engineering Starter is a free Notion workspace with a sample workflow and templates for research questions, approved sources, evidence records, briefs, and review. Live source and agent connections require configuration.
             </p>
           </div>
 
@@ -129,7 +129,7 @@ export function WorkspacesSection() {
               rel="noopener noreferrer"
               className="glass-button glass-button--primary"
             >
-              Get Research System Starter
+              Get Throughput Engineering Starter
             </a>
           </div>
         </div>

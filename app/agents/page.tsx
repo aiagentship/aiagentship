@@ -11,7 +11,7 @@ import { VERTICAL_INDEX } from '@/content/workflows/icp-catalog'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Access & MCP Tools | ${BRAND.name}`,
-  'MCP and WebMCP access for AI Agentship: read the three-pillar definitions, current pricing, workflows, Agent Factory use cases, AI Departments, FAQ, and open the 60s audits with human confirmation.',
+  'MCP and WebMCP access for AI Agentship: read the three-pillar definitions, current pricing, workflows, Agent Factory use cases, AI Departments, FAQ, and open the throughput diagnostics with human confirmation.',
   '/agents',
 )
 

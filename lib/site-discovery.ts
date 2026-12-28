@@ -238,7 +238,7 @@ export const pricingStructuredData = () => ({
         provider: { '@id': absoluteUrl('/#organization') },
         offers: price
           ? { '@type': 'Offer', price, priceCurrency: 'USD', url: absoluteUrl('/pricing') }
-          : { '@type': 'Offer', priceCurrency: 'USD', url: absoluteUrl('/pricing'), description: 'Custom scope, quoted after the 60s audit.' },
+          : { '@type': 'Offer', priceCurrency: 'USD', url: absoluteUrl('/pricing'), description: 'Custom scope, quoted after the throughput diagnostic.' },
       },
     }
   }),

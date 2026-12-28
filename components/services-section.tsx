@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Research System Starter
+Get Throughput Engineering Starter
           </a>
         </div>
 

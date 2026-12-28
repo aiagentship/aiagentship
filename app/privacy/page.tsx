@@ -14,7 +14,7 @@ const sections: LegalSection[] = [
     id: 'scope',
     title: 'Who we are and what this policy covers',
     body: <>
-      <p>AI Agentship ({BRAND.name}, we, us) provides Company Brain, Company Harness and Agent Factory, Agentic Document Processing, and 60-second audit services through aiagentship.com. This policy explains what we collect, why, where it goes, how long we keep it, and the choices you have.</p>
+      <p>AI Agentship ({BRAND.name}, we, us) provides Company Brain, Company Harness and Agent Factory, Agentic Document Processing, and throughput diagnostic services through aiagentship.com. This policy explains what we collect, why, where it goes, how long we keep it, and the choices you have.</p>
       <p>It covers the website, the audits, the workflows and agent tools, document submissions, lead and contact forms, and the machine-readable endpoints we publish for agents. It does not cover third-party websites or services we link to. Where a signed agreement or data processing agreement (DPA) applies, that agreement controls if it conflicts with this page.</p>
     </>,
   },

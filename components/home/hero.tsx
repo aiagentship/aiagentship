@@ -85,7 +85,7 @@ function AssistantLayerPreview() {
         <div className="agent-line">
           <span className="t-key" style={{ color: '#5F706A' }}>assistant</span>
           <span className="t-val" style={{ color: '#16211F' }}>
-            &quot;AI Agentship builds Agentic Funnels, premium sites for humans with structured context for AI.&quot;
+            &quot;AI Agentship installs Agent Jobs and throughput systems, premium sites for humans with structured context for AI.&quot;
           </span>
         </div>
         <div className="agent-line mt-2">

@@ -135,7 +135,7 @@ export const TOOL_DESCRIPTORS = [
   descriptor('get_pricing', 'Read pricing and inclusions for the AI-Native Company build, AI-Native Apps and the free diagnostics.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
-  descriptor('check_audit_availability', 'List the free 60-second audits and their URLs. Does not start an audit.'),
+  descriptor('check_audit_availability', 'List the free throughput diagnostics and their URLs. Does not start an audit.'),
   descriptor('get_infrastructure_definitions', 'Read the three-pillar definitions: Company Brain, Company Harness & Agent Factory, and Agentic Document Processing.'),
   descriptor('search_workflows', 'Search production workflow blueprints by words, pillar, or industry.', optionalQuery),
   descriptor('list_agent_factory_use_cases', 'List department-level Agent Factory use cases with job, sources, output, approval, and metric.', factorySchema),

@@ -36,14 +36,14 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
   },
   {
     slug: 'forward-deployed-operator-vs-engineer',
-    title: 'Forward-Deployed Operator vs Engineer: FDO and FDE compared',
-    description: 'Compare FDO and FDE responsibilities, technical depth, operating ownership, and Time-to-Value. Choose the capabilities your AI implementation needs.',
+    title: 'Forward-Deployed Architect vs Engineer: FDA and FDE compared',
+    description: 'Compare FDA and FDE responsibilities, technical depth, operating ownership, and Time-to-Value. Choose the capabilities your AI implementation needs.',
     publishedAt: '2026-10-18', updatedAt: '2026-10-18',
-    answer: 'Forward-Deployed Engineers usually emphasize building technical solutions inside a customer environment. At AI Agentship, Forward-Deployed Operators emphasize connecting the business workflow, systems, people, and adoption around a verified outcome. The roles overlap, titles vary, and complex implementations may need both engineering depth and operating ownership.',
+    answer: 'Forward-Deployed Engineers usually emphasize building technical solutions inside a customer environment. At AI Agentship, Forward-Deployed Architects emphasize connecting the business workflow, systems, people, and adoption around a verified outcome. The roles overlap, titles vary, and complex implementations may need both engineering depth and operating ownership.',
     sections: [
       { id: 'responsibilities', title: 'What does each role own?', paragraphs: [
         'An FDE may build production software, integrations, data pipelines, and the architecture required for a deployment. A useful evaluation asks whether the person can implement, test, and maintain the technical system the engagement requires. Customer collaboration and business outcomes are part of forward-deployed engineering too.',
-        'An FDO maps how the work actually happens, agrees the first valuable result, coordinates knowledge and tool access, configures the workflow, and helps the team use it. The FDO can write code, use low-code tools, or partner with engineers. Operating judgment does not remove the need for technical depth where the system demands it.'
+        'An FDA maps how the work actually happens, agrees the first valuable result, coordinates knowledge and tool access, configures the workflow, and helps the team use it. The FDA can write code, use low-code tools, or partner with engineers. Operating judgment does not remove the need for technical depth where the system demands it.'
       ] },
       { id: 'ttv', title: 'Why Time-to-Value matters to both roles', paragraphs: [
         'Code deployed is not the same as a business outcome accepted. Track the path from the agreed kickoff to the first verified result, including the time spent resolving unclear requirements, access, review, and adoption. Engineering and operating work can each remove different blockers on that path.',
@@ -55,7 +55,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
       ] },
       { id: 'evaluation', title: 'What should you ask before an engagement?', paragraphs: [
         'Ask for the scope, required access, acceptance tests, first-value milestone, and handover responsibilities. Ask how missing data, rejected outputs, and unavailable tools are handled. A prototype can demonstrate an approach, but it does not prove the reliability or economics of your live workflow.',
-        'The FDO title is emerging rather than a universal professional standard. Judge the actual responsibilities and evidence. AI Agentship uses the term for the person connecting business understanding, hands-on implementation, and operational ownership; the agreed engagement determines how much ongoing operation is included.'
+        'The FDA title is emerging rather than a universal professional standard. Judge the actual responsibilities and evidence. AI Agentship uses the term for the person connecting business understanding, hands-on implementation, and operational ownership; the agreed engagement determines how much ongoing operation is included.'
       ] },
     ],
     checklist: ['Define the outcome and technical constraints.', 'Assign engineering and operating responsibilities.', 'Name the reviewer and adoption owner.', 'Agree first-value evidence and total cost boundaries.', 'Document support, handover, and ongoing ownership.'],
@@ -83,7 +83,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
       ] },
       { id: 'value-gate', title: '4. Verify value with the responsible team', paragraphs: [
         'The exit gate is an agreed result used in a real workflow, with evidence that its acceptance and benefit conditions are met. Record the acceptance timestamp, reviewer, output, source versions, total effort, and usage cost. Compare similar work rather than a simple task with a complex baseline.',
-        'An FDO helps connect the technical build to this operating gate. If the output is unusable or review costs erase the benefit, the project has learned something but has not met the value milestone. Revise the workflow, scope, or approach rather than counting deployment itself as success.'
+        'An FDA helps connect the technical build to this operating gate. If the output is unusable or review costs erase the benefit, the project has learned something but has not met the value milestone. Revise the workflow, scope, or approach rather than counting deployment itself as success.'
       ] },
       { id: 'handover', title: '5. Hand over, observe, and decide whether to expand', paragraphs: [
         'A handover package should explain how to start and stop the workflow, inspect sources, approve an output, handle an exception, and recover from a failed connection. Name the maintainer and reviewer, record the supported scope, and make access removal part of the operating procedure.',
@@ -171,7 +171,7 @@ export const IMPLEMENTATION_GUIDES: SiteGuide[] = [
       ] },
       { id: 'evaluate', title: 'Evaluate the company brain against accepted work', paragraphs: [
         'Create a small, representative question set with expected sources and reviewer notes. Include an answerable question, an ambiguous question, a missing answer, a stale source, and a prohibited cross-client request. Record source relevance, unsupported claims, correct refusal or escalation, and review effort.',
-        'Connect the knowledge base to one useful workflow before expanding. An FDO organizes the knowledge, access, instructions, and review around its first valuable result. Measure Time-to-Value to that verified event, then check whether knowledge maintenance and repeated use remain sustainable.'
+        'Connect the knowledge base to one useful workflow before expanding. An FDA organizes the knowledge, access, instructions, and review around its first valuable result. Measure Time-to-Value to that verified event, then check whether knowledge maintenance and repeated use remain sustainable.'
       ] },
     ],
     checklist: ['Name the workflow and its knowledge questions.', 'Record source ownership, dates, and approved use.', 'Configure access outside the prompt.', 'Return evidence with the answer.', 'Test stale, missing, and prohibited information.', 'Measure a verified workflow result and ongoing maintenance effort.'],

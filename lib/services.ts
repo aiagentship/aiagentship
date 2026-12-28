@@ -1,6 +1,6 @@
 export const SERVICES = [
   {
-    title: 'Agentic Research System Design',
+    title: 'Throughput Engineering',
     description: 'Define one recurring research question, approved sources, evidence requirements, output format, and named reviewer with your team.',
     outcomes: ['Scoped research question', 'Source and review standards', 'Acceptance criteria'],
     category: 'Research',

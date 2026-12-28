@@ -93,7 +93,7 @@ export function ProcessSection() {
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Research System Starter
+Get Throughput Engineering Starter
           </a>
         </div>
       </div>

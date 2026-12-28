@@ -110,7 +110,7 @@ export function BeforeAfter() {
             ))}
           </div>
           <div className="glass-panel glass-strong ba-col ba-col--after">
-            <h3>After, Agentic Funnel</h3>
+            <h3>After, Throughput Engineering</h3>
             {BEFORE_AFTER.after.map((item) => (
               <div key={item} className="ba-item">
                 <span aria-hidden="true" style={{ color: 'var(--success)', marginTop: 2 }}>✓</span>

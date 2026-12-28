@@ -35,15 +35,15 @@ export const SITE_GUIDES: SiteGuide[] = [
     sections: [
       { id: 'choose-question', title: 'Choose a question worth answering repeatedly', paragraphs: [
         'Start with work the firm already does: a market landscape, client opportunity brief, diligence question, or recurring performance explanation. Name the expert who will use the answer. Collect a few real examples, the current turnaround and review effort, and what an accepted result must contain. A single valued workflow creates a useful first milestone and keeps implementation scope visible.',
-        'The FDO sits with the team to learn the decisions behind the work: which sources are trusted, how conflicting figures are resolved, which claims need direct evidence, and when a reviewer must step in. Those choices become the research method. They cannot be inferred reliably from a folder of documents alone.'
+        'The FDA sits with the team to learn the decisions behind the work: which sources are trusted, how conflicting figures are resolved, which claims need direct evidence, and when a reviewer must step in. Those choices become the research method. They cannot be inferred reliably from a folder of documents alone.'
       ] },
       { id: 'design-sources', title: 'Design source access and an evidence trail', paragraphs: [
         'Inventory internal documents, structured data, and external sources for the first question. Record owners, freshness, permissions, and client boundaries. Connect only what the workflow needs, often with read-only access at first. The system should preserve a link or document reference, date, and relevant excerpt for material findings so a reviewer can follow the evidence.',
-        'Set rules for missing, stale, and contradictory sources. An agent should mark an unresolved point and ask for review instead of filling the gap with a plausible statement. The FDO tests these exceptions early because research credibility depends on how the system behaves when evidence is thin.'
+        'Set rules for missing, stale, and contradictory sources. An agent should mark an unresolved point and ask for review instead of filling the gap with a plausible statement. The FDA tests these exceptions early because research credibility depends on how the system behaves when evidence is thin.'
       ] },
       { id: 'configure-agents', title: 'Give agents focused research jobs', paragraphs: [
         'Define the input question, source boundaries, expected evidence record, brief format, and stopping conditions. An agent can search approved sources, extract relevant facts, compare competing evidence, and draft a brief. A human remains responsible for interpreting the evidence and approving consequential conclusions.',
-        'Use the simplest architecture that works. Predictable questions may need a repeatable sequence of retrieval, extraction, drafting, and review. Open-ended questions spanning independent source sets may benefit from a lead researcher coordinating focused search agents. Multi-agent research can improve breadth, but it increases cost and coordination work; the FDO chooses it only when the task justifies that complexity.'
+        'Use the simplest architecture that works. Predictable questions may need a repeatable sequence of retrieval, extraction, drafting, and review. Open-ended questions spanning independent source sets may benefit from a lead researcher coordinating focused search agents. Multi-agent research can improve breadth, but it increases cost and coordination work; the FDA chooses it only when the task justifies that complexity.'
       ] },
       { id: 'review-evaluate', title: 'Test the brief with the experts who will use it', paragraphs: [
         'Run representative questions, including hard cases with missing data or conflicting sources. Check whether each material claim has suitable evidence, whether the brief answers the question, what uncertainty remains, and how much expert correction it needs. Save the failures and corrections as evaluation cases before changing instructions or tools.',
@@ -51,7 +51,7 @@ export const SITE_GUIDES: SiteGuide[] = [
       ] },
       { id: 'handover', title: 'Make the system usable after the first brief', paragraphs: [
         'Document the source list, research steps, agent permissions, review rules, and exception path. Train the people who will request, review, and maintain research. Decide who updates sources and methods when the firm changes how it works.',
-        'Expand to new questions only after the first workflow works repeatedly. Reuse the evidence and review structure while adjusting the source set, method, and acceptance checks for each new topic. The FDO helps the team own the system; any continuing operator role is agreed separately.'
+        'Expand to new questions only after the first workflow works repeatedly. Reuse the evidence and review structure while adjusting the source set, method, and acceptance checks for each new topic. The FDA helps the team own the system; any continuing operator role is agreed separately.'
       ] },
     ],
     checklist: ['Pick one recurring question and name its expert owner.', 'Capture current turnaround, review effort, and acceptance standard.', 'List approved sources, owners, freshness, and access limits.', 'Define agent tasks, evidence records, brief format, and exception rules.', 'Test real questions and hard cases with expert reviewers.', 'Measure kickoff to reviewer acceptance, then track actual use separately.', 'Document operation, train the team, and retest changes before expansion.'],
@@ -61,13 +61,13 @@ export const SITE_GUIDES: SiteGuide[] = [
     slug: 'forward-deployed-operator',
     updatedAt: '2026-10-27',
     sources: [{"title": "TSIA: forward-deployed roles and operating outcomes", "url": "https://www.tsia.com/blog/forward-deployed-engineering-ai-era"}, {"title": "Gainsight: defining Time-to-Value", "url": "https://www.gainsight.com/glossary/entry/customer-onboarding-metrics/"}],
-    title: 'What is a Forward-Deployed Operator?',
-    description: 'Understand the FDO role: define a first valuable result, remove blockers, build AI workflows, verify value, and help the team repeat it.',
+    title: 'What is a Forward-Deployed Architect?',
+    description: 'Understand the FDA role: define a first valuable result, remove blockers, build AI workflows, verify value, and help the team repeat it.',
     answer: 'At AI Agentship, the operator works alongside your team to connect approved sources, research methods, agent tasks, and review around recurring research. This is our approach; responsibilities and ongoing operation are agreed for each engagement.',
     sections: [
       { id: 'start-with-work', title: 'Start with the work and its owner', paragraphs: [
         'Choose one recurring business task. A useful first task has an identifiable input, a named owner, and an output someone already needs. A weekly client report, an onboarding brief, or a research update makes the scope easier to inspect than a goal such as automate the company.',
-        'Map the current process before configuring an agent. Record where information comes from, what judgment is involved, who can approve an action, and what happens when information is missing. The FDO works with the operational team to make those responsibilities explicit.'
+        'Map the current process before configuring an agent. Record where information comes from, what judgment is involved, who can approve an action, and what happens when information is missing. The FDA works with the operational team to make those responsibilities explicit.'
       ] },
       { id: 'build-agent-system', title: 'Build the system the agent works in', paragraphs: [
         'Prepare approved business documents, definitions, examples, and task instructions. Put the inputs, expected output, tool access, and review requirements in a consistent structure. This gives an agent usable context rather than a collection of disconnected prompts.',

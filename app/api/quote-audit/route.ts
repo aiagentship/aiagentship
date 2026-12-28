@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     current_stack: currentStack,
   })
 
-  // Unified audit webhook (best effort): standardized payload for every 60s audit.
+  // Unified audit webhook (best effort): standardized payload for every throughput diagnostic.
   await dispatchAudit(auditPayload({
     audit_type: 'document-workflow',
     source_page: sourcePage || '/adp',

@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
         <li>Company Brain: a governed, permissioned, version-controlled knowledge layer built from your existing documents, transcripts, and tools.</li>
         <li>Company Harness &amp; Agent Factory: a runtime that mints, evaluates, versions, and deploys Domain-Trained Expert Agents with a Model Router, Precision RAG, targeted fine-tuning, sandboxed compute, MCP connectors, deterministic verification, and Slack or Telegram approval gates.</li>
         <li>Agentic Document Processing: visual document parsing, structured extraction, cross-document checks, deterministic tie-outs, and bounding-box citations.</li>
-        <li>60-second audits, the Workflows library, the Agent Factory library, and AI Departments content.</li>
+        <li>throughput diagnostics, the Workflows library, the Agent Factory library, and AI Departments content.</li>
       </ul>
       <p>We may improve, change, or retire a feature. Audit results and blueprints are planning estimates from the answers you give, not guarantees of savings, revenue, or accuracy.</p>
     </>,

@@ -19,7 +19,7 @@ export type Workflow = {
   output: string
   skillMd: string
   faqs: { q: string; a: string }[]
-  cta: '60s Company Brain Audit' | '60s Company Harness & Agent Factory Audit' | '60s Document Workflow Audit'
+  cta: 'free Company Brain diagnostic' | '60s Company Harness & Agent Factory Audit' | '60s Document Workflow Audit'
 }
 
 const faq = (q: string, a: string) => ({ q, a })
@@ -83,7 +83,7 @@ export const WORKFLOWS: Workflow[] = [
     output: 'Version-controlled SOP markdown, source links, permissions, owner, next review date.',
     skillMd: `---\nname: sop-builder\ndescription: Convert calls and Slack threads into governed SOPs\n---\n\n# SOP Builder\n\n- Preserve source links.\n- Separate facts from inference.\n- Define owners, exceptions, approvals.\n- Require human approval before publishing.`,
     faqs: [faq('What happens to original sources?', 'They remain in place; derived markdown links back to immutable sources.'), faq('Can it ingest Slack?', 'With governed Slack MCP and permissions.')],
-    cta: '60s Company Brain Audit',
+    cta: 'free Company Brain diagnostic',
   },
   {
     slug: 'discovery-call-to-priced-sow-generator',
@@ -223,7 +223,7 @@ export const WORKFLOWS: Workflow[] = [
     output: 'Two-page board brief, KPI table, anomalies, actions, citations.',
     skillMd: `---\nname: executive-kpi-brief\ndescription: Cross-department KPI two-page board brief\n---\n\n# Executive KPI Brief\n\n- Verify source definitions.\n- Reconcile totals.\n- Cite sources.\n- Require executive approval.`,
     faqs: [faq('Can it read across tools?', 'With governed MCP connectors and permissions.'), faq('Does it invent KPIs?', 'No. Missing metrics are flagged.')],
-    cta: '60s Company Brain Audit',
+    cta: 'free Company Brain diagnostic',
   },
   {
     slug: 'board-packet-kpi-reconciler',
@@ -243,7 +243,7 @@ export const WORKFLOWS: Workflow[] = [
     output: 'Reconciled KPI table with sources, variance bridge, and narrative.',
     skillMd: `---\nname: board-kpi-reconciler\ndescription: Reconcile board metrics and draft the narrative\n---\n\n# Board KPI Reconciler\n\n- Recompute every figure.\n- Cite source system and period.\n- Flag definition changes.\n- Require CEO/CFO approval.`,
     faqs: [faq('Does it replace the finance review?', 'No. It prepares reconciled numbers; finance and executives approve.'), faq('What if a metric is undefined?', 'It is flagged as a gap, not guessed.')],
-    cta: '60s Company Brain Audit',
+    cta: 'free Company Brain diagnostic',
   },
   {
     slug: 'vendor-security-questionnaire-responder',
@@ -323,7 +323,7 @@ export const WORKFLOWS: Workflow[] = [
     output: 'Scorecard, interview loop, question bank, and scoring rubric.',
     skillMd: `---\nname: hiring-scorecard\ndescription: Build a structured interview kit from role outcomes\n---\n\n# Hiring Scorecard\n\n- Start from outcomes.\n- One competency per interviewer.\n- Write anchored ratings.\n- Require hiring-manager approval.`,
     faqs: [faq('Does it make hiring decisions?', 'No. Interviewers and hiring managers decide.'), { q: 'Does it avoid bias?', a: 'It structures evidence and criteria, but humans still run calibration and adverse-impact review.' }],
-    cta: '60s Company Brain Audit',
+    cta: 'free Company Brain diagnostic',
   },
   {
     slug: 'client-status-report-from-transcripts',

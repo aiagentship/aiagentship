@@ -782,9 +782,9 @@ export const ABOUT = {
 
 // CONTACT
 export const CONTACT = {
-  h2: 'Start with the 60-second audit, or open a scoping call.',
+  h2: 'Start with the throughput diagnostic, or open a scoping call.',
   body:
-    'Map your Company Brain with the 60s audit, or open a scoping call at https://cal.com/rajivbhusalapp/ai-native-app-scope to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
+    'Map your Company Brain with the throughput diagnostic, or open a scoping call at https://cal.com/rajivbhusalapp/ai-native-app-scope to scope a Company Brain, Company Harness, or Agentic Document Processing deployment. You can also tell us about your firm and what you are trying to improve, and we will reply with next steps.',
   fields: [
     { name: 'name', label: 'Name', type: 'text', required: true },
     { name: 'email', label: 'Work email', type: 'email', required: true },
@@ -944,9 +944,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'agentic-funnel',
-    question: 'What is an Agentic Funnel?',
+    question: 'What is Throughput Engineering?',
     answer:
-      'An Agentic Funnel is a demand system designed for the agentic era: an agent-ready website converts human buyers while agents assist lead qualification, research-enriched outreach, intake, booking, and follow-up, with humans approving every sensitive action.',
+      'Throughput Engineering is AI Agentship’s method: a Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping capacity (Theory of Constraints), installs an owned Company Brain, Company Harness, and Agent Factory in your environment, and mints domain-trained Agent Jobs to accelerate that constraint.',
     source: '/services.md',
     keywords: ['agentic', 'funnel', 'what', 'is', 'definition', 'mean'],
   },

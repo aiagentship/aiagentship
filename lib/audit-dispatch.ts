@@ -6,7 +6,7 @@ export type DispatchTarget = 'audit' | 'website'
 
 /**
  * Where a payload goes.
- * - audit: the shared 60s audit webhook (revenue diagnostics, blueprints).
+ * - audit: the shared throughput diagnostic webhook (revenue diagnostics, blueprints).
  * - website: the dedicated AI-native website audit workflow (N8N_WEBSITE_WEBHOOK_URL).
  */
 function webhookFor(target: DispatchTarget): string | undefined {
