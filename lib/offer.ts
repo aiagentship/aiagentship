@@ -193,6 +193,7 @@ export const CATEGORY_LANGUAGE = [
   'AI-native organization',
   'company brain',
   'company harness',
+  'domain-specific harness',
   'agent factory',
   'domain-trained expert agents',
   'forward deployed operators',
@@ -274,7 +275,7 @@ export const SOLUTION = {
     },
     {
       title: 'Company Harness & Agent Factory',
-      summary: 'The governed runtime where we install your stack: sandboxed compute, Model Router, Precision RAG, deterministic verification, FinOps guardrails, and Slack/Telegram approval gates. The Agent Factory mints, evaluates, and retrains Agent Jobs from human edits.',
+      summary: 'The domain-specific harness that is the cog of your AI infrastructure: sandboxed compute, Model Router, Precision RAG, deterministic verification, FinOps guardrails, and Slack/Telegram approval gates, installed in your environment. The Agent Factory mints, evaluates, and retrains Agent Jobs from human edits.',
       icon: 'agent',
     },
     {

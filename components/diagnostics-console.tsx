@@ -284,7 +284,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
         <div className="mb-4 flex items-center justify-between gap-2">
           <div>
             <h3 className="text-lg font-semibold">{audit.name}</h3>
-            <p className="text-[12px] text-slate-500">Private AI knowledge workers + document harness, installed inside your firm · about 3 minutes</p>
+            <p className="text-[12px] text-slate-500">Private AI knowledge workers + domain-specific harness, installed inside your firm · about 3 minutes</p>
           </div>
           <span className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">LIVE DIAGNOSTIC</span>
         </div>
@@ -302,7 +302,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
         {step === 0 && <>
           <div>
             <h3 className="text-xl font-semibold tracking-tight">Let’s find your throughput bottleneck.</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We install private AI knowledge workers and document harnesses inside your firm’s infrastructure. Two quick facts, then we score where capacity is capped and prescribe your first Agent Job.</p>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We install private AI knowledge workers and domain-specific harnesses inside your firm’s infrastructure. Two quick facts, then we score where capacity is capped and prescribe your first Agent Job.</p>
           </div>
           {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType)}
           <div className="grid gap-3 sm:grid-cols-2 mt-4">

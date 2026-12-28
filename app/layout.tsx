@@ -51,6 +51,7 @@ export const metadata: Metadata = {
     'Agent Factory',
     'Company Brain',
     'Company Harness',
+    'domain-specific harness',
     'Agentic Document Processing',
     'AI-Native Operations',
     'governed digital roles',

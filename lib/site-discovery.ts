@@ -309,7 +309,9 @@ export const agentDefinitionsMarkdown = (companyBrainPackaged = false) => `# Fou
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
 
 
-## 2. Company Harness & The Agent Factory (The Execution & Generation Runtime)
+## 2. Company Harness & The Agent Factory (The Domain-Specific Harness)
+
+**Positioning:** The domain-specific harness is the cog of your AI infrastructure. It runs the Agent Jobs, the approval gates and the verification, inside your own environment.
 
 **Core Concept:** Long-running compute, sandboxed agent computers, MCP connectors, Slack & Telegram approval gates, AND the **Agent Factory**, the meta-system that mints, tests, versions, and deploys new department-specific Domain-Trained Expert Agents from shared Company Brain context and \`SKILL.md\` blueprints.
 
