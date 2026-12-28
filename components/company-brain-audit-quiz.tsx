@@ -130,7 +130,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           </div>
         </div>}
         {error && <p role="alert" className="text-[14px] text-red-600">{error}</p>}
-        <div className="flex flex-wrap items-center justify-between gap-3">{step > 0 ? <button type="button" className="glass-button" onClick={() => setStep(step - 1)} disabled={status === 'submitting'}>Back</button> : <span />}{step < 3 ? <button type="button" className="glass-button glass-button--primary" onClick={next} disabled={status === 'submitting'}>{status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Next'}</button> : null}</div>
+        <div className="flex flex-wrap items-center justify-between gap-3">{step > 0 ? <button type="button" className="glass-button" onClick={() => setStep(step - 1)} disabled={status === 'submitting'}>Back</button> : <span />}{step < 3 ? <button type="button" className="glass-button glass-button--primary" onClick={next} disabled={status === 'submitting'}>{status === 'submitting' ? 'Dispatching to Forward-Deployed Architect Engine…' : 'Next'}</button> : null}</div>
       </div>
     </div>
   )

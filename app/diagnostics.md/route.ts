@@ -8,7 +8,7 @@ export const dynamic = 'force-static'
 export function GET() {
   const body = `# Diagnostics
 
-> The AI-Native Ops Diagnostics for service firms. It scores two halves of the company, internal systems and external client-facing operations, and returns a readiness plan preview. The AI-Native Website Audit is the technical deep-dive on the external website layer.
+> The AI-Native Ops Diagnostics for service firms. It scores two halves of the company, internal systems and external client-facing operations, and returns a throughput blueprint preview. The AI-Native Website Audit is the technical deep-dive on the external website layer.
 
 Internal: Company Brain -> Company Harness -> Agent Factory -> Delivery.
 External: Documents -> Client experience -> Website.

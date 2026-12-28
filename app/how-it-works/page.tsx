@@ -7,7 +7,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `How It Works | ${BRAND.name}`,
-  'AI-Native App development and AI systems deployment: Forward Deployed Operators embed in your stack, build the decision foundation, and ship internal, client-facing and agent-native apps in two weeks. Slack & Telegram HITL calibration. Zero rip-and-replace.',
+  'AI-Native Systems Design and deployment: Forward-Deployed Architects embed in your firm, install an owned Company Brain, Company Harness, and Agent Factory, and mint governed Agent Jobs in two weeks. Slack & Telegram HITL calibration. Zero rip-and-replace.',
   '/how-it-works',
 )
 
@@ -20,7 +20,7 @@ const phases = [
 const contrasts = [
   ['Traditional agency', 'Strategy deck and a project plan. You still have to implement it.'],
   ['Generic SaaS', 'Another seat, another dashboard, and your context stays fragmented.'],
-  ['Forward Deployed Operators at AI Agentship', 'Embedded specialists who build the Company Brain, mint the Expert Agents, wire the HITL loop, and leave you owning the infrastructure.'],
+  ['Forward-Deployed Architects at AI Agentship', 'Embedded specialists who identify your throughput bottleneck, build the Company Brain, mint Agent Jobs, wire the HITL loop, and leave you owning the infrastructure.'],
 ]
 
 export default function HowItWorksPage() {
@@ -29,7 +29,7 @@ export default function HowItWorksPage() {
       <header className="page-hero !px-0 !pt-0" aria-labelledby="how-h">
         <span className="section-eyebrow">AI-NATIVE APP DEVELOPMENT · AI SYSTEMS DEPLOYMENT</span>
         <h1 id="how-h" className="mt-3">We embed, codify your domain, and ship AI-Native Apps inside your stack.</h1>
-        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward Deployed Operators work inside your workflows, not from a distance. We build the decision foundation from your data and documents, then ship the apps on top: internal for your team, client-facing for your customers, and agent-native as MCP/WebMCP actions their agents can call. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
+        <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward-Deployed Architects work inside your firm, not from a distance. We practice Throughput Engineering: we find the operational constraint capping your capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint governed Agent Jobs to clear it. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
           <Link href="/agent-factory" className="glass-button">Browse Expert Agent Use Cases →</Link>

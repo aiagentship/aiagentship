@@ -630,10 +630,9 @@ export const NAV_LINKS = [
     url: '/delivery-os',
     children: [
       { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Onboarding, Delivery, and Handoff modules running Agent Jobs at your throughput bottleneck.', url: '/delivery-os' },
-      { label: 'Company Brain', tag: 'PERMISSIONED FIRM MEMORY', description: 'Zero-migration Markdown and graph memory over your Drive, Notion, Slack, and transcripts.', url: '/company-brain' },
+      { label: 'Company Brain', tag: 'PERMISSIONED FIRM MEMORY', description: 'Zero-migration Markdown and graph memory over your Drive, Notion, Slack, and transcripts.', url: '/what-we-ship/company-brain' },
       { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: '8-layer harness with sandboxed compute, Model Router, deterministic verification, and Slack/Telegram approval gates.', url: '/company-harness' },
-      { label: 'Agent Factory', tag: 'ROLE MINTING ENGINE', description: 'Mints, evaluates, and retrains domain-trained Agent Jobs from human edits (Approve · Edit · Reject).', url: '/agent-factory' },
-      { label: 'Agent Jobs', tag: 'GOVERNED DIGITAL ROLES', description: 'Input Recovery Analyst, Scope-Guard Associate, Due Diligence Reader, Billing Readiness Officer—deployed at your bottleneck.', url: '/agent-jobs' },
+      { label: 'Agent Factory & Agent Jobs', tag: 'ROLE MINTING ENGINE', description: 'Mints, evaluates, and retrains governed Agent Jobs (Input Recovery Analyst, Scope-Guard Associate, Billing Readiness Officer) from human edits.', url: '/agent-factory' },
       { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Human-grade visual parsing of PDFs, contracts, invoices with bounding-box citations.', url: '/adp' },
       { label: 'AI-Native Websites', tag: 'AGENT-READY FRONT DOOR', description: 'llms.txt, agents.txt, WebMCP actions, and agent-native intake for your website.', url: '/what-we-ship/ai-native-websites' },
       { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Department-by-department operating model on one Company Harness.', url: '/ai-departments' },
@@ -1033,7 +1032,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'fdo',
-    question: 'What is a Forward-Deployed Operator?',
+    question: 'What is a Forward-Deployed Architect?',
     answer: BRAND.fddNote,
     source: '/faq.md',
     keywords: ['forward', 'deployed', 'designer', 'fdd', 'embedded', 'independent', 'practitioner'],

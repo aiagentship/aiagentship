@@ -6,7 +6,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `AI Agent Glossary | ${BRAND.name}`,
-  'Plain definitions of AI-Native App, Internal, External and Agent Apps, agent-to-agent delivery, the decision foundation, Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, Agentic Document Processing, Forward Deployed Operator, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak as a historical term.',
+  'Plain definitions of AI-Native App, Internal, External and Agent Apps, agent-to-agent delivery, the decision foundation, Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, Agentic Document Processing, Forward-Deployed Architect, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak as a historical term.',
   '/glossary',
 )
 
@@ -24,7 +24,7 @@ const TERMS = [
   { slug: 'precision-rag', term: 'Precision RAG', definition: 'Hybrid retrieval over live Company Brain truth with source-linked grounding. It handles facts that change, such as pricing, active deals, and recent transcripts, so documents do not need to be retrained into a model to stay current.' },
   { slug: 'domain-fine-tuning', term: 'Domain Fine-Tuning', definition: 'Targeted model calibration on your industry terminology, schemas, and recurring edge cases. We use it only when evaluation shows it improves accuracy or reduces inference cost, and we pair it with the live Company Brain rather than replacing it.' },
   { slug: 'agentic-document-processing', term: 'Agentic Document Processing (ADP)', definition: 'The document perception layer where agents read pages visually, reconstruct tables, extract structured fields, reconcile numbers, and attach clickable PDF bounding-box citations. It exists so downstream workflows do not break on real-world documents.' },
-  { slug: 'forward-deployed-operator', term: 'Forward Deployed Operator', definition: 'A specialist who embeds inside the client workflow to extract unwritten knowledge, codify edge cases into SKILL.md playbooks, train task-specific agents, and hand over owned infrastructure. The model is delivery inside the client environment, not advice from a distance.' },
+  { slug: 'forward-deployed-architect', term: 'Forward-Deployed Architect', definition: 'A specialist who embeds inside the client workflow to extract unwritten knowledge, codify edge cases into SKILL.md playbooks, train task-specific agents, and hand over owned infrastructure. The model is delivery inside the client environment, not advice from a distance.' },
   { slug: 'service-as-software', term: 'Service-as-Software', definition: 'A delivery model where expert services run like software: repeatable workflows, verified outputs, measurable cost per completed task, and capacity that does not grow linearly with headcount. It is the commercial goal of the Company Harness.' },
   { slug: 'human-in-the-loop', term: 'Human-in-the-Loop (HITL)', definition: 'A control pattern where high-stakes actions pause for a person to approve, edit, or reject them. Every decision is recorded, and every correction feeds the agent evaluation set and the Company Brain.' },
   { slug: 'skill-md', term: 'SKILL.md', definition: 'A plain-text playbook that defines an agent role: job, inputs, outputs, tools, guardrails, approval thresholds, handoffs, examples, and evaluation rubric. It is portable, readable, and version-controllable.' },

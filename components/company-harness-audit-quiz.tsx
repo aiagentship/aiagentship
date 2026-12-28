@@ -249,7 +249,7 @@ export function CompanyHarnessAuditQuiz({ compact = false, initialCompanyName = 
             <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
-              {status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Generate My Company Harness Blueprint →'}
+              {status === 'submitting' ? 'Dispatching to Forward-Deployed Architect Engine…' : 'Generate My Company Harness Blueprint →'}
             </button>
           )}
         </div>

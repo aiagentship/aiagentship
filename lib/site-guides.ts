@@ -82,7 +82,7 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Record when the team actually uses the accepted output as a separate measure. Keep access delays, scope changes, and unfinished engagements visible. Track total cost, quality, and review effort alongside elapsed time. Acceptance does not prove business impact, and no fixed delivery time or improvement is guaranteed.'
       ] },
       { id: 'ways-to-start', title: 'Choose a practical starting point', paragraphs: [
-        'Research Intelligence Starter is a $349 one-time toolkit for building one research workflow. The Managed Research Intelligence System is built and operated with your team.',
+        'Start with the free AI-Native Ops Diagnostics. From there, the AI-Native Company build installs a Company Brain, Company Harness and Agent Factory with your first Agent Job, and optional retainers keep it running.',
         'You do not need engineering experience to inspect the sample workspace. Connecting live tools can require API configuration, coding, or technical assistance. Pick the support level around the actual workflow and the implementation skills your team has.'
       ] },
     ],
@@ -135,9 +135,9 @@ export const SITE_GUIDES: SiteGuide[] = [
         'Keep the draft, supporting sources, unresolved questions, and action record together. Give reviewers a clear way to approve, request a correction, or mark the result incomplete. For research, reports, and dashboards, evidence and definitions should travel with the output.',
         'Record failures as well as successful runs. Missing inputs, permission errors, unavailable tools, and conflicting sources are useful operating signals. An agent-ready system should make exceptions visible so a person can decide what happens next.'
       ] },
-      { id: 'free-workspace', title: 'Access the research system resources', paragraphs: [
-        'Research Intelligence Starter is a $349 one-time toolkit for one research workflow. You configure and test the implementation; live integrations and ongoing operation are not included.',
-        'Research Intelligence Starter includes templates and assets for self-implementation. Managed Research Intelligence System includes build, operation, and ongoing improvement; technical configuration, third-party subscriptions, and model usage are scoped or billed separately.'
+      { id: 'free-workspace', title: 'Access the system resources', paragraphs: [
+        'The free AI-Native Ops Diagnostics scores your internal systems and client-facing layer and names the first Agent Job to deploy. The AI-Native Company build installs the Company Brain, Company Harness and Agent Factory in your environment.',
+        'Technical configuration, third-party subscriptions, and model usage are scoped or billed separately. You own the stack at handoff; retainers are optional.'
       ] },
     ],
     checklist: ['Define stable knowledge, task, and output structures.', 'Write instructions with clear input and output requirements.', 'Configure tools and permissions explicitly.', 'Keep sources and exceptions beside each output.', 'Assign a human owner for review and maintenance.'],

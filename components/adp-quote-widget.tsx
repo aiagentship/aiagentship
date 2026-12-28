@@ -351,7 +351,7 @@ export function AdpQuoteWidget({ compact = false }: { compact?: boolean }) {
             <button type="button" onClick={goNext} className="glass-button glass-button--primary">Next</button>
           ) : (
             <button type="submit" disabled={status === 'submitting'} className="glass-button glass-button--primary">
-              {status === 'submitting' ? 'Dispatching to Forward Deployed Operator Engine…' : 'Send my blueprint + quote'}
+              {status === 'submitting' ? 'Dispatching to Forward-Deployed Architect Engine…' : 'Send my blueprint + quote'}
             </button>
           )}
         </div>

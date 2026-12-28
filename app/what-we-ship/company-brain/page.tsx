@@ -8,7 +8,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Company Brain | ${BRAND.name}`,
-  'One Company Brain. Shared domain memory for every Domain-Trained Expert Agent. Forward Deployed Operators connect existing sources with zero migration, structure permissioned markdown, expose governed MCP, and calibrate with Slack & Telegram HITL. 60s Company Brain Audit.',
+  'One Company Brain. Shared domain memory for every Agent Job. Forward-Deployed Architects connect existing sources with zero migration, structure permissioned markdown, expose governed MCP, and calibrate with Slack & Telegram HITL. Run the free Company Brain audit.',
   '/what-we-ship/company-brain',
 )
 
@@ -24,7 +24,7 @@ export default function CompanyBrainPage() {
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="company-brain-h">
         <span className="section-eyebrow">PILLAR 01 · SHARED MEMORY</span>
         <h1 id="company-brain-h" className="mt-3 max-w-4xl">One Company Brain. Shared Knowledge for Every Agent You Deploy.</h1>
-        <p className="mt-5 max-w-3xl text-lg text-slate-600">The shared domain memory used by every Domain-Trained Expert Agent in your firm. Forward Deployed Operators extract unwritten tribal knowledge and structure SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled layer with zero forced migration off existing tools. Every Slack or Telegram edit feeds back into it. Precision RAG keeps answers grounded in current truth, while Domain Fine-Tuning teaches a model your terminology and edge cases when the metrics justify it.</p>
+        <p className="mt-5 max-w-3xl text-lg text-slate-600">The shared domain memory used by every Agent Job in your firm. Forward-Deployed Architects extract unwritten tribal knowledge and structure SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled layer with zero forced migration off existing tools. Every Slack or Telegram edit feeds back into it. Precision RAG keeps answers grounded in current truth, while Domain Fine-Tuning teaches a model your terminology and edge cases when the metrics justify it.</p>
       </header>
       <ProblemOutcome
         problemTitle="Your firm’s knowledge lives in people, inboxes, and five tools that do not agree."
@@ -36,7 +36,7 @@ export default function CompanyBrainPage() {
           'A departing specialist takes context no document ever captured.',
         ]}
         outcomeTitle="One governed memory every agent reads before it acts."
-        outcomeBody="Forward Deployed Operators structure your domain into a permissioned Company Brain with source links, owners, and version control, then keep it current through Slack and Telegram HITL edits."
+        outcomeBody="Forward-Deployed Architects structure your domain into a permissioned Company Brain with source links, owners, and version control, then keep it current through Slack and Telegram HITL edits."
         outcomes={[
           'New agents start with firm truth, not a blank prompt.',
           'Answers cite the source path and the current version.',

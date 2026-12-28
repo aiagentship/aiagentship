@@ -120,7 +120,7 @@ export default function FineTuningPage() {
         </div>
       </section>
 
-      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Start with the knowledge, then decide on fine-tuning.</h2><p className="mt-3 text-muted-foreground">Forward Deployed Operators map what your experts know, what the documents prove, and whether the task needs retrieval alone or targeted calibration.</p><Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary mt-6">Run AI-Native Ops Diagnostics →</Link></div></section>
+      <section className="py-16 px-6"><div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"><h2>Start with the knowledge, then decide on fine-tuning.</h2><p className="mt-3 text-muted-foreground">Forward-Deployed Architects map what your experts know, what the documents prove, and whether the task needs retrieval alone or targeted calibration.</p><Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary mt-6">Run AI-Native Ops Diagnostics →</Link></div></section>
     </ContentShell>
   )
 }

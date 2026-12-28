@@ -88,7 +88,7 @@ const STARTING_PILLAR: Record<string, 'Company Brain' | 'Agentic Document Proces
 }
 
 const DOMAIN_EXPERT_AGENT_LAYER =
-  'Start with one high-value workflow. Scale to a company-wide knowledge workforce. Forward Deployed Operators train Domain-Trained Expert Agents that sit on top of the Company Harness with explicit jobs, cited evidence standards, numeric checks, approval thresholds, handoffs, and evaluation. Every Slack or Telegram approval, edit, or rejection feeds back into SKILL.md and the evaluation set. We score completion, accuracy, citation quality, edge-case accuracy, rework, reviewer time, escalation rate, customer outcomes, and cost per completed task, not just text volume. ADP Document Harnesses remain the document-reconciliation module for high-volume evidence and tie-outs.'
+  'Start with one high-value workflow. Scale to a company-wide knowledge workforce. Forward-Deployed Architects train Domain-Trained Expert Agents that sit on top of the Company Harness with explicit jobs, cited evidence standards, numeric checks, approval thresholds, handoffs, and evaluation. Every Slack or Telegram approval, edit, or rejection feeds back into SKILL.md and the evaluation set. We score completion, accuracy, citation quality, edge-case accuracy, rework, reviewer time, escalation rate, customer outcomes, and cost per completed task, not just text volume. ADP Document Harnesses remain the document-reconciliation module for high-volume evidence and tie-outs.'
 
 export function nicheCopyFor(slug: string, fallbackTitle: string, fallbackHarness: string): NicheCopy {
   const base = NICHE_COPY[slug] ?? {

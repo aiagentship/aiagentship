@@ -8,7 +8,7 @@ import { AGENT_USE_CASES } from '@/content/agent-factory'
 
 export const metadata: Metadata = metadataForPage(
   `Company Harness | ${BRAND.name}`,
-  'AI Agentship builds Service-as-Software delivery: Forward Deployed Operators fine-tune models and deploy Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory, with Model Router, sandboxed compute, governed MCP, ADP, and Slack & Telegram HITL calibration.',
+  'AI Agentship builds Service-as-Software delivery: Forward-Deployed Architects fine-tune models and deploy Domain-Trained Expert Agents on an owned Company Brain inside an 8-Layer Company Harness and Agent Factory, with Model Router, sandboxed compute, governed MCP, ADP, and Slack & Telegram HITL calibration.',
   '/company-harness',
 )
 

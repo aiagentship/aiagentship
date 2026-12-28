@@ -56,7 +56,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
       'Estimated trapped partner capacity per year',
     ],
     receive: [
-      'Dual readiness score: Internal Ops + External Legibility (0–100 each)',
+      'Dual score: Internal Ops + External Legibility (0–100 each)',
       'Estimated trapped partner capacity (annual $ value)',
       'Prescribed first deployment with explicit MCP tools',
       'Company Brain connector list (zero migration)',

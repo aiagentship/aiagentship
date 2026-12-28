@@ -77,7 +77,7 @@ export default async function WhoWeServePage({ params }: Props) {
           <span className="section-eyebrow">AI-Native Operations · Internal + External</span>
           <h2 id="analyst-h" className="mt-3">Agent-led document operations, evaluated on the job.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">
-            Forward Deployed Operators configure the Company Brain and Company Harness around your firm&rsquo;s documents, file conventions and approval rules. Agents read cited evidence from the Company Brain, extract and reconcile from the source files, and prepare work for one-click approval. Every agent role has explicit inputs, outputs, quality bars, permissions, escalation rules, a cost target, and a human feedback loop that sharpens it with every edit.
+            Forward-Deployed Architects configure the Company Brain and Company Harness around your firm&rsquo;s documents, file conventions and approval rules. Agents read cited evidence from the Company Brain, extract and reconcile from the source files, and prepare work for one-click approval. Every agent role has explicit inputs, outputs, quality bars, permissions, escalation rules, a cost target, and a human feedback loop that sharpens it with every edit.
           </p>
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -104,7 +104,7 @@ export default async function WhoWeServePage({ params }: Props) {
         <div className="glass-panel glass-strong p-8">
           <span className="section-eyebrow">Document Operations &amp; Human Approval</span>
           <h2 id="domain-training-h" className="mt-3">How we deploy AI-Native Operations for {v.name}</h2>
-          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Forward Deployed Operators map your document operations, set the file conventions and approval rules, and configure the Company Brain and Company Harness on real examples from your firm.</p>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Forward-Deployed Architects map your document operations, set the file conventions and approval rules, and configure the Company Brain and Company Harness on real examples from your firm.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <article className="rounded-xl border border-slate-200 bg-white p-5">
               <h3 className="text-base font-semibold">Where document operations break first</h3>

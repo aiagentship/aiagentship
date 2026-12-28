@@ -288,7 +288,7 @@ export const agentDefinitionsMarkdown = (companyBrainPackaged = false) => `# Fou
 
 **Era:** The AI Workforce Era. Service-as-Software: manual expertise becomes software-speed delivery without linear headcount.
 
-**Identity:** Forward Deployed Operators building Domain-Trained Expert Agents.
+**Identity:** Forward-Deployed Architects building Domain-Trained Expert Agents.
 
 **Delivery model:** Specialists embed directly in client workflows to extract unwritten tribal knowledge, codify domain edge cases into \`SKILL.md\` playbooks, and train task-specific agents rather than shipping generic prompt wrappers.
 
@@ -675,7 +675,7 @@ export const PUBLIC_PAGES = [
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: 'Departmental Domain-Trained Expert Agent use cases across every department, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
   { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'two weeks delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
-  { path: '/glossary', title: `AI Agent Glossary | ${BRAND.name}`, description: 'Plain definitions of AI-Native App, Internal, External and Agent Apps, agent-to-agent delivery, the decision foundation, Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, ADP, Forward Deployed Operator, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak as a historical term.' },
+  { path: '/glossary', title: `AI Agent Glossary | ${BRAND.name}`, description: 'Plain definitions of AI-Native App, Internal, External and Agent Apps, agent-to-agent delivery, the decision foundation, Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, ADP, Forward-Deployed Architect, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak as a historical term.' },
   { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect diagnostic, document, agent, and analytics data. We do not sell personal information.' },
   { path: '/terms', title: `Terms & Conditions | ${BRAND.name}`, description: 'Terms for the site, audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing.' },
   { path: '/refund-policy', title: `Refund Policy | ${BRAND.name}`, description: 'Standard refund and cancellation practice for audits, deployments, custom scopes, and the optional FinOps Care retainer.' },
