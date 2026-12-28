@@ -99,18 +99,22 @@ const diagnosticSubmitSchema = {
   type: 'object',
   properties: {
     audit_type: { type: 'string', enum: [...DIAGNOSTIC_TYPES], description: 'Which diagnostic to submit.' },
-    firm_type: { type: 'string', maxLength: 80, description: 'The type of firm being audited.' },
-    agent_scope: { type: 'string', maxLength: 60, description: 'Optional target agent workforce scope.' },
-    avg_hourly_rate: { type: 'string', maxLength: 60, description: 'Optional average hourly rate for the firm.' },
-    bottleneck: { type: 'string', maxLength: 160, description: 'The main bottleneck to address.' },
-    current_stack: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10, description: 'Optional current tools and platforms used.' },
-    team_size: { type: 'string', maxLength: 40, description: 'Optional team size of the firm.' },
+    firm_type: { type: 'string', maxLength: 80, description: 'Professional services firm type (consulting, accounting, legal, agency, compliance, recruitment, M&A).' },
+    team_size: { type: 'string', maxLength: 40, description: 'Team size: 1–10, 11–50, 51–200, or 200+ people.' },
+    billing_model: { type: 'string', maxLength: 80, description: 'Primary billing model: Fixed-Fee SOWs, Monthly Retainers, Hourly / Time & Materials, or RFP / Tender-Driven.' },
+    throughput_bottleneck: { type: 'string', maxLength: 300, description: 'What breaks first if the firm signed 3 new flagship clients: partner bandwidth, intake & onboarding, bid & proposal capacity, or junior rework & QA.' },
+    partner_routing_load: { type: 'string', maxLength: 40, description: 'Senior partner hours per week as routers: Under 5, 5–12, 12–20, or 20+ hrs/wk.' },
+    workpaper_quality: { type: 'string', maxLength: 160, description: 'Where partner corrections go: fixed and forgotten, mentioned in Slack/email, or captured into versioned playbooks.' },
+    biggest_blocker: { type: 'string', maxLength: 160, description: 'Biggest blocker to AI execution: hallucination fear, confidentiality/residency, no external-send control, or agents forgetting rules.' },
+    approval_channel: { type: 'string', maxLength: 40, description: 'Primary approval channel: Slack, Microsoft Teams, Telegram, or Email.' },
+    ai_agent_readiness: { type: 'string', maxLength: 160, description: 'Current AI & agent readiness: manual chat tools, fragile scripts, or no formal AI workflows.' },
+    external_client_interaction: { type: 'string', maxLength: 200, description: 'How clients interact with the firm: unstructured, structured intake portal, or agent-ready with MCP/WebMCP.' },
     first_name: { type: 'string', maxLength: 80, description: 'First name of the submitter.' },
     email: { type: 'string', maxLength: 320, description: 'Email address of the submitter.' },
-    company_name: { type: 'string', maxLength: 160, description: 'Name of the company.' },
-    company_url: { type: 'string', maxLength: 300, description: 'Optional company website URL.' },
+    company_name: { type: 'string', maxLength: 160, description: 'Name of the company (optional; defaults to the website).' },
+    company_url: { type: 'string', maxLength: 300, description: 'Company website URL.' },
   },
-  required: ['audit_type', 'firm_type', 'team_size', 'bottleneck', 'first_name', 'email', 'company_name'],
+  required: ['audit_type', 'first_name', 'email', 'company_url'],
   additionalProperties: false,
 }
 
@@ -170,6 +174,7 @@ export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('start_agent_workforce_audit', 'Open the Agent Workforce Diagnostic. The human must confirm on the page before anything is submitted.', auditActionSchema, 'webmcp', false),
   descriptor('open_diagnostic', 'Open a revenue-leak diagnostic with optional prefill. The human completes and submits it.', diagnosticOpenSchema, 'webmcp', false),
   descriptor('submit_diagnostic', 'Submit a completed diagnostic and return the readiness gap score, severity, estimate, and booking URL. Invoke only on explicit human intent.', diagnosticSubmitSchema, 'webmcp', false),
+  descriptor('get_throughput_diagnostic', 'Read the Throughput & Bottleneck Diagnostic questions and answer options so an agent can fill it accurately before calling submit_diagnostic.', empty, 'webmcp'),
   descriptor('list_site_pages', 'List the site pages an agent can read or open: home, delivery OS, pricing, workflows, diagnostics, departments, who we serve, services.', empty, 'webmcp'),
   descriptor('get_site_page', 'Read one site page entry (title, path, URL) by page key or path.', {
     type: 'object',
@@ -215,15 +220,20 @@ const diagnosticOpenInput = z.object({
 }).strict()
 const diagnosticSubmitInput = z.object({
   audit_type: z.enum(DIAGNOSTIC_TYPES),
-  firm_type: z.string().trim().max(80),
-  agent_scope: z.string().trim().max(60),
-  avg_hourly_rate: z.string().trim().max(60).optional(),
-  bottleneck: z.string().trim().max(160),
-  current_stack: z.array(z.string().trim().max(80)).max(10).optional(),
+  firm_type: z.string().trim().max(80).optional(),
+  team_size: z.string().trim().max(40).optional(),
+  billing_model: z.string().trim().max(80).optional(),
+  throughput_bottleneck: z.string().trim().max(300).optional(),
+  partner_routing_load: z.string().trim().max(40).optional(),
+  workpaper_quality: z.string().trim().max(160).optional(),
+  biggest_blocker: z.string().trim().max(160).optional(),
+  approval_channel: z.string().trim().max(40).optional(),
+  ai_agent_readiness: z.string().trim().max(160).optional(),
+  external_client_interaction: z.string().trim().max(200).optional(),
   first_name: z.string().trim().max(80),
   email: z.string().trim().max(320),
-  company_name: z.string().trim().max(160),
-  company_url: z.string().trim().max(300).optional(),
+  company_name: z.string().trim().max(160).optional(),
+  company_url: z.string().trim().max(300),
 }).strict()
 const pageInput = z.object({ page: z.string().trim().min(1).max(160) }).strict()
 const workflowInput = z.object({ slug: z.string().trim().min(1).max(160) }).strict()
@@ -242,6 +252,7 @@ const validators: Record<string, z.ZodTypeAny> = {
   list_agent_factory_use_cases: factoryInput,
   list_ai_departments: queryInput,
   request_scoping_call: noInput,
+  get_throughput_diagnostic: noInput,
   start_agent_workforce_audit: auditActionInput,
   open_diagnostic: diagnosticOpenInput,
   submit_diagnostic: diagnosticSubmitInput,
@@ -497,36 +508,59 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       })),
     list_ai_departments: ({ query }) => result(aiDepartments(String(query ?? ''))),
     request_scoping_call: () => result(scopingCall()),
+    get_throughput_diagnostic: () => {
+      const audit = REVENUE_AUDITS.find((item) => item.type === 'ai_native_readiness') ?? REVENUE_AUDITS[0]
+      return result({
+        name: audit.name,
+        headline: audit.headline,
+        subheadline: audit.subheadline,
+        minutes: audit.minutes,
+        steps: [
+          { step: 1, label: 'Firm Profile & Commercial Model', fields: audit.step1 },
+          { step: 2, label: 'Throughput Bottleneck & Capacity Leak', fields: audit.step2 },
+          { step: 3, label: 'Governance, Stack & Approval Gates', fields: audit.step3 },
+          { step: 4, label: 'External Legibility & Blueprint', fields: audit.step4 },
+        ],
+        contactFields: ['first_name', 'email', 'company_name (optional)', 'company_url'],
+        submitWith: 'submit_diagnostic',
+      })
+    },
     submit_diagnostic: async (input) => {
       if (typeof window === 'undefined') return errorResult('This tool runs in the browser.')
       const audit = REVENUE_AUDITS.find((item) => item.type === String(input.audit_type ?? ''))
       if (!audit) return errorResult('Unknown diagnostic.')
-      const readiness = readinessFor(audit, {
-        bottleneck: String(input.bottleneck ?? ''),
-        current_stack: Array.isArray(input.current_stack) ? input.current_stack.map(String) : [],
-      })
+      const anyInput = input as Record<string, unknown>
+      const answers = {
+        firm_type: String(anyInput.firm_type ?? ''),
+        firm_size: String(anyInput.team_size ?? ''),
+        billing_model: String(anyInput.billing_model ?? ''),
+        throughput_bottleneck: String(anyInput.throughput_bottleneck ?? ''),
+        partner_routing_load: String(anyInput.partner_routing_load ?? ''),
+        workpaper_quality: String(anyInput.workpaper_quality ?? ''),
+        biggest_blocker: String(anyInput.biggest_blocker ?? ''),
+        approval_channel: String(anyInput.approval_channel ?? ''),
+        ai_agent_readiness: String(anyInput.ai_agent_readiness ?? ''),
+        external_client_interaction: String(anyInput.external_client_interaction ?? ''),
+      }
+      const readiness = readinessFor(audit, answers)
+      const companyName = String(anyInput.company_name ?? '') || String(anyInput.company_url ?? '')
       try {
         const response = await fetch('/api/audit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             audit_type: audit.type,
-            first_name: String(input.first_name ?? ''),
-            email: String(input.email ?? ''),
-            company_name: String(input.company_name ?? ''),
-            company_url: String(input.company_url ?? ''),
-            firm_type: String(input.firm_type ?? ''),
-            firm_size: String((input as Record<string, unknown>).team_size ?? ''),
+            first_name: String(anyInput.first_name ?? ''),
+            email: String(anyInput.email ?? ''),
+            company_name: companyName,
+            company_url: String(anyInput.company_url ?? ''),
+            firm_type: String(anyInput.firm_type ?? ''),
+            firm_size: String(anyInput.team_size ?? ''),
             readiness,
             leak_score: readiness.overallGap,
             severity_tier: readiness.severity,
             recovery_stack: audit.recoveryStack,
-            answers: {
-              bottleneck_question: audit.step2[0].label,
-              bottleneck: String(input.bottleneck ?? ''),
-              current_stack: Array.isArray(input.current_stack) ? input.current_stack : [],
-              recovery_stack: audit.recoveryStack,
-            },
+            answers,
           }),
         })
         const data = await response.json().catch(() => ({}))
@@ -534,7 +568,7 @@ export function toolExecutors(): Record<string, ToolExecutor> {
         return result({
           ok: true,
           audit_type: audit.type,
-          readiness: { overall_score: readiness.overallScore, internal_score: readiness.internalScore, external_score: readiness.externalScore, weaker_half: readiness.weakerHalf, severity: readiness.severity },
+          readiness: { internal_ops_score: readiness.internalOpsScore, external_legibility_score: readiness.externalLegibilityScore, trapped_partner_capacity_usd_per_year: readiness.trappedPartnerCapacityDollars, prescribed_first_deployment: readiness.prescribedFirstDeployment },
           booking_url: data.booking_url,
           note: 'Confirmation email is sent by the site. No external client message is sent.',
         })
