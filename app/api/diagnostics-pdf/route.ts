@@ -413,17 +413,56 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
 
   // ── Page 5: Prescribed deployment ─────────────────────────────────────
   addPage('AI Agentship · Throughput Engineering Diagnostic · Prescribed Deployment')
-  heading('04 // Prescribed First Deployment', 'Company Brain + Agent Job MCP', 'Prescribed deployment based on your bottleneck, firm truth locations, and approval channel.')
+  heading('04 // Prescribed First Deployment', 'Company Brain + Agent Job MCP', 'The wedge: one Company Brain, one Agent Job, one approval gate. Based on your bottleneck, firm truth locations and approval channel.')
 
-  ensure(120)
-  text(deployment.step1, { size: 9.5, color: INK, gap: 4 })
-  text(deployment.step2, { size: 9.5, color: INK, gap: 4 })
-  text(deployment.step3, { size: 9.5, color: INK, gap: 8 })
+  const numberedStep = (num: string, title: string, body: string) => {
+    ensure(46)
+    page.drawRectangle({ x: M, y: y - 20, width: 18, height: 18, color: GREEN })
+    page.drawText(num, { x: M + 6, y: y - 15, size: 9, font: bold, color: WHITE })
+    page.drawText(title, { x: M + 28, y: y - 15, size: 10.5, font: bold, color: INK })
+    y -= 24
+    text(body, { size: 9.2, color: INK, indent: 28, gap: 8 })
+  }
+  numberedStep('1', 'Install Permissioned Company Brain', deployment.step1)
+  numberedStep('2', 'Deploy Agent Job via MCP Server', deployment.step2)
+  numberedStep('3', 'Wire Approval Gate', deployment.step3)
 
-  ensure(120)
+  ensure(80)
+  page.drawRectangle({ x: M, y: y - 64, width: CW, height: 64, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
+  page.drawText('ESTIMATED TRAPPED PARTNER CAPACITY', { x: M + 12, y: y - 16, size: 7.5, font: bold, color: MUTED })
+  page.drawText(`$${trappedCapacityDollars.toLocaleString()}/yr`, { x: M + 12, y: y - 34, size: 16, font: bold, color: GREEN })
+  page.drawText(`Partner routing load: ${routingLoad} · Approval gate: ${approvalChannel}`, { x: M + 12, y: y - 50, size: 8.4, font: regular, color: INK })
+  y -= 78
+
+  ensure(150)
   text('APPROVAL CHANNEL PREVIEW', { size: 8, bold: true, color: GREEN, gap: 4 })
-  text(`Channel: ${approvalChannel}`, { size: 9, color: INK, gap: 2 })
-  text('Every external action runs through Approve · Edit · Reject card in chosen channel. Your edit feeds back into SKILL.md — next run sharper.', { size: 9, color: MUTED, gap: 6 })
+  text(`Every external action runs through an Approve · Edit · Reject card in ${approvalChannel}. Your edit feeds back into SKILL.md, so the next run is sharper.`, { size: 9, color: INK, gap: 8 })
+
+  const preview = [
+    `AI Agentship - Approve / Edit / Reject Card (${approvalChannel})`,
+    '',
+    '+-----------------------------------------------------------+',
+    '|  Client Input Recovery Agent - Action Required             |',
+    '|  ---------------------------------------------------------|',
+    '|  Client: Acme Manufacturing                                |',
+    '|  Missing: Signed SOW, PO number, data room access           |',
+    '|  Deadline: 2026-01-15 (3 days remaining)                    |',
+    '|                                                            |',
+    '|  Evidence:                                                 |',
+    '|  - Email thread: client-request-#442                        |',
+    '|  - Data room: /deals/acme-2026-q1 (3 docs uncited)          |',
+    '|                                                            |',
+    '|  [ Approve ]    [ Edit scope ]    [ Reject & reassign ]     |',
+    '|                                                            |',
+    '|  Your edit feeds back into SKILL.md -> next run sharper     |',
+    '+-----------------------------------------------------------+',
+  ].join('\n')
+  ensure(160)
+  for (const line of preview.split('\n')) {
+    ensure(10)
+    page.drawText(clean(line), { x: M, y: y - 8, size: 7.4, font: regular, color: INK })
+    y -= 10
+  }
 
   // ── Page 6: stack ─────────────────────────────────────────────────────
   addPage('AI Agentship · Throughput Engineering Diagnostic · The AI-Native operation')
@@ -526,15 +565,15 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const bookingUrl = clean(labelOf(model.booking_url ?? 'https://cal.com/rajivbhusalapp/ai-native-app-scope', 'https://cal.com/rajivbhusalapp/ai-native-app-scope'))
   const stepCardTop = y
   page.drawRectangle({ x: M, y: stepCardTop - 58, width: CW, height: 58, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('Book AI-Native App Scoping Call', { x: M + 12, y: stepCardTop - 19, size: 12, font: bold, color: GREEN })
-  page.drawText(bookingUrl, { x: M + 12, y: stepCardTop - 36, size: 9, font: regular, color: INK, maxWidth: CW - 24 })
-  page.drawText('Leave with first app scoped, 30-day plan agreed and next app chosen.', { x: M + 12, y: stepCardTop - 50, size: 8.4, font: regular, color: MUTED })
+  page.drawText('Book your scoping call', { x: M + 12, y: stepCardTop - 19, size: 12, font: bold, color: GREEN })
+  page.drawText('30 minutes with a Forward-Deployed Architect.', { x: M + 12, y: stepCardTop - 35, size: 9, font: regular, color: INK, maxWidth: CW - 24 })
+  page.drawText('Leave with the first Agent Job scoped and the 30-day plan agreed.', { x: M + 12, y: stepCardTop - 49, size: 8.4, font: regular, color: MUTED })
   const buttonX = M + 12
-  const buttonW = 268
+  const buttonW = 220
   const buttonH = 30
   const buttonY = stepCardTop - 58 - 14 - buttonH
   page.drawRectangle({ x: buttonX, y: buttonY, width: buttonW, height: buttonH, color: GREEN })
-  page.drawText('Book AI-Native App Scoping Call', { x: buttonX + 14, y: buttonY + 10.5, size: 10.5, font: bold, color: WHITE })
+  page.drawText('Book a scoping call →', { x: buttonX + 14, y: buttonY + 10.5, size: 10.5, font: bold, color: WHITE })
   const linkAnnotation = doc.context.obj({
     Type: 'Annot',
     Subtype: 'Link',
