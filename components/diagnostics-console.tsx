@@ -231,6 +231,25 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     </fieldset>
   )
 
+  const liveCalc = () => {
+    if (!partnerRoutingLoad) return null
+    return (
+      <div className="rounded-2xl border border-[#0D4A36]/25 bg-[#F7FAF8] p-4" aria-live="polite">
+        <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Live throughput estimate</p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase text-slate-500">Trapped partner capacity</p>
+            <p className="text-xl font-bold text-slate-900">${preview.trappedPartnerCapacityDollars.toLocaleString()}<span className="text-xs font-medium text-slate-500">/yr</span></p>
+          </div>
+          <div>
+            <p className="text-[11px] font-semibold uppercase text-slate-500">Prescribed Agent Job</p>
+            <p className="text-sm font-semibold text-[#0D4A36]">{preview.firstApp.name}</p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   const summaryCard = (
     <div className="rounded-2xl border border-slate-200 bg-[#F7FAF8] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -265,7 +284,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
         <div className="mb-4 flex items-center justify-between gap-2">
           <div>
             <h3 className="text-lg font-semibold">{audit.name}</h3>
-            <p className="text-[12px] text-slate-500">Throughput & Bottleneck Diagnostic · about 3 minutes</p>
+            <p className="text-[12px] text-slate-500">Private AI knowledge workers + document harness, installed inside your firm · about 3 minutes</p>
           </div>
           <span className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">LIVE DIAGNOSTIC</span>
         </div>
@@ -282,8 +301,8 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       <div key={step} className="diagnostic-step mt-5 space-y-5">
         {step === 0 && <>
           <div>
-            <h3 className="text-xl font-semibold tracking-tight">Let’s place your firm on the AI-Native Ops map.</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Two quick facts about your firm and how you bill, then we score where capacity is capped.</p>
+            <h3 className="text-xl font-semibold tracking-tight">Let’s find your throughput bottleneck.</h3>
+            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We install private AI knowledge workers and document harnesses inside your firm’s infrastructure. Two quick facts, then we score where capacity is capped and prescribe your first Agent Job.</p>
           </div>
           {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType)}
           <div className="grid gap-3 sm:grid-cols-2 mt-4">
@@ -299,6 +318,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
           </div>
           {fieldset('If you signed 3 new flagship clients tomorrow, what breaks first?', BOTTLENECK_OPTIONS, throughputBottleneck, setThroughputBottleneck)}
           {fieldset('Partner routing load (hours/week)', ROUTING_OPTIONS, partnerRoutingLoad, setPartnerRoutingLoad)}
+          {liveCalc()}
           {fieldset('When a partner spots a mistake in a draft, where does that correction go?', WORKPAPER_OPTIONS, workpaperQuality, setWorkpaperQuality)}
         </>}
 

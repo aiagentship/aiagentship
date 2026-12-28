@@ -280,8 +280,8 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   // ── Cover ──────────────────────────────────────────────────────────────
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: GREEN })
   page.drawText('AI AGENTSHIP // THROUGHPUT ENGINEERING DIAGNOSTIC', { x: 48, y: H - 70, size: 8, font: bold, color: rgb(0.81, 0.89, 0.85) })
-  page.drawText('Throughput Readiness', { x: 48, y: H - 122, size: 34, font: bold, color: WHITE })
-  page.drawText('Plan', { x: 48, y: H - 162, size: 34, font: bold, color: WHITE })
+  page.drawText('Throughput Engineering', { x: 48, y: H - 122, size: 30, font: bold, color: WHITE })
+  page.drawText('Plan', { x: 48, y: H - 160, size: 30, font: bold, color: WHITE })
   page.drawText(company, { x: 48, y: H - 198, size: 15, font: regular, color: rgb(0.9, 0.94, 0.92) })
   page.drawText(clean(`Prepared for ${labelOf(firm.first_name)}${firm.firm_size ? ' · ' + firm.firm_size : ''}${firm.firm_type ? ' · ' + firm.firm_type : ''} · ${dt}`), { x: 48, y: H - 218, size: 8.5, font: regular, color: rgb(0.78, 0.88, 0.83) })
 
@@ -443,49 +443,27 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   }
   text('We do not bolt chatbot onto messy process. Model needs decision foundation: documents agents can read, data they can trust, decisions person can approve, delivery work they can carry. That is order of this plan.', { size: 9, color: MUTED, gap: 0 })
 
-  // ── Page 6: apps + plan ──────────────────────────────────────────────
-  addPage('AI Agentship · Throughput Engineering Diagnostic · Your first app and 30-day plan')
-  heading('06 // Your first AI-Native App', 'Three app families, one foundation', 'Every AI-Native App serves one user: your team, your clients, or your clients’ agents. Same Company Brain and Company Harness underneath; interface and risk decide build.')
-  ensure(90)
-  page.drawText('App family', { x: M, y: y - 10, size: 8, font: bold, color: MUTED })
-  page.drawText('User', { x: M + 110, y: y - 10, size: 8, font: bold, color: MUTED })
-  page.drawText('What it does', { x: M + 230, y: y - 10, size: 8, font: bold, color: MUTED })
-  y -= 16
-  const appRows: Array<[string, string, string]> = [
-    ['Internal App', 'Your agent team', 'Agent workspace for documents, data, decisions and delivery. Team collaborates with agents and produces work for business and clients.'],
-    ['External App', 'Your clients, in their tools', 'Client-facing agent interfaces in Slack, Telegram, Discord, email, community or website, connected to human UI.'],
-    ['Agent App', 'Your clients’ agents', 'MCP tools, AI Plugins, A2A apps and AI Assistants. Custom builds that run long and unattended, with Company Brain as cog.'],
-  ]
-  for (const [fam, user, desc] of appRows) {
-    const descLines = wrap(desc, regular, 8.4, CW - 246)
-    const rowH = Math.max(18, descLines.length * 11 + 6)
-    ensure(rowH + 4)
-    page.drawText(fam, { x: M, y: y - 10, size: 9, font: bold, color: GREEN })
-    page.drawText(user, { x: M + 110, y: y - 10, size: 8.4, font: regular, color: INK })
-    let ly = y - 10
-    for (const l of descLines) { page.drawText(l, { x: M + 230, y: ly, size: 8.4, font: regular, color: MUTED }); ly -= 11 }
-    y -= rowH
-    page.drawLine({ start: { x: M, y: y }, end: { x: W - M, y: y }, thickness: 0.5, color: LINE })
-    y -= 4
-  }
-  y -= 8
+  // ── Page 6: prescribed Agent Job + plan ─────────────────────────────
+  addPage('AI Agentship · Throughput Engineering Diagnostic · Prescribed Agent Job and 30-day plan')
+  heading('06 // Prescribed Agent Job', 'The governed digital role we mint first', 'The Agent Factory mints one Agent Job at your bottleneck. It has explicit inputs, outputs, quality bars, permissions and a human feedback loop.')
   ensure(90)
   page.drawRectangle({ x: M, y: y - 84, width: CW, height: 84, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('RECOMMENDED FIRST APP', { x: M + 12, y: y - 18, size: 7.5, font: bold, color: GREEN })
-  page.drawText(`${labelOf(firstApp.type)} — ${labelOf(firstApp.name)}`, { x: M + 12, y: y - 34, size: 13, font: bold, color: INK, maxWidth: CW - 24 })
+  page.drawText('FIRST AGENT JOB', { x: M + 12, y: y - 18, size: 7.5, font: bold, color: GREEN })
+  page.drawText(`${labelOf(firstApp.name)}`, { x: M + 12, y: y - 34, size: 13, font: bold, color: INK, maxWidth: CW - 24 })
   let fy = y - 46
-  for (const line of wrap(labelOf(firstApp.why), regular, 8.6, CW - 24)) { page.drawText(line, { x: M + 12, y: fy, size: 8.6, font: regular, color: INK }); fy -= 11.5 }
+  for (const line of wrap(labelOf(firstApp.why), regular, 8.6, CW - 24).slice(0, 3)) { page.drawText(line, { x: M + 12, y: fy, size: 8.6, font: regular, color: INK }); fy -= 11.5 }
   y -= 100
-  rich('Why this one first:', `the weaker half of company is ${weaker}, first priority is ${labelOf(r.firstPriority, 'not set')}. First app should lift weaker half before adding surface area elsewhere.`, { size: 8.8, gap: 6 })
-  const nextApp = firstApp.type === 'Internal App' ? 'External App' : firstApp.type === 'External App' ? 'Agent App' : firstApp.type === 'Agent App' ? 'External App' : 'Internal App'
-  rich(`What comes next (${nextApp}):`, `once first app live and passing review, expand on same foundation. ${nextApp} reuses Company Brain, approval gates and connectors already owned, faster and cheaper than first build.`, { size: 8.8, gap: 6 })
+  const tools = Array.isArray(firstApp.mcpTools) ? firstApp.mcpTools : []
+  rich('MCP tools included in this Agent Job:', tools.length ? tools.join(', ') : 'Scoped with the deployment.', { size: 8.8, gap: 6 })
+  rich('Trapped partner capacity:', `${trappedCapacity} ($${trappedCapacityDollars.toLocaleString()}/yr)`, { size: 8.8, gap: 6 })
+  rich('Approval gate channel:', `${approvalChannel}. Every external action runs through Approve · Edit · Reject with clickable citations.`, { size: 8.8, gap: 6 })
 
   // ── Page 7: 30-day plan ───────────────────────────────────────────────
   addPage('AI Agentship · Throughput Engineering Diagnostic · 30-day plan')
   heading('07 // Your 30-day plan', 'From throughput gap to running Agent Job', 'Four weeks, one foundation, one Agent Job live. Every week ends in gate: no gate, no next week.')
   const weeks: Array<[string, string]> = [
     ['Week 1 · Decision foundation', 'Stand up Company Brain collections, connect first two systems, write approval matrix and capture baseline with five real examples.'],
-    [`Week 2 · Build first app: ${labelOf(firstApp.type)} — ${labelOf(firstApp.name)}`, 'Ship one real workflow on foundation, with approval gate on every external action. Run UAT on five examples and record eval set.'],
+    [`Week 2 · Mint first Agent Job: ${labelOf(firstApp.name)}`, 'Install the Agent Job on your Company Harness, with approval gate on every external action. Run UAT on five examples and record the golden eval set.'],
     ['Week 3 · Client-facing layer', 'Open client interface: structured intake, answers and status in channel clients already use, with human approval card before anything external sent. Publish llms.txt and agents.txt if website behind.'],
     ['Week 4 · Agent-native action and re-score', 'Expose one capability as MCP or WebMCP action (or AI Assistant), re-run Throughput Engineering Diagnostic, decide retainer or next department.'],
   ]
@@ -570,7 +548,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
 
   drawFooter()
 
-  doc.setTitle('Throughput Readiness Plan')
+  doc.setTitle('Throughput Engineering Plan')
   doc.setAuthor('AI Agentship')
   doc.setSubject(`Throughput Engineering Diagnostic for ${company}`)
   doc.setCreator('AI Agentship')
