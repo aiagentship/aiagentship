@@ -51,10 +51,10 @@ export function buildContactAckEmail(input: {
           <tr><td style="padding:16px 32px 0 32px;">
             <table role="presentation" cellspacing="0" cellpadding="0"><tr>
               <td style="background:#18181b;border-radius:10px;">
-                <a href="${escapeHtml(input.auditUrl)}" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Run the free audit</a>
+                <a href="${escapeHtml(input.auditUrl)}" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">Run the throughput diagnostic</a>
               </td>
               <td style="padding-left:10px;">
-                <a href="${escapeHtml(input.bookingUrl)}" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#18181b;text-decoration:none;border-radius:10px;border:1px solid #e4e4e7;">Book 15-minute scoping call</a>
+                <a href="${escapeHtml(input.bookingUrl)}" style="display:inline-block;padding:13px 22px;font-size:15px;font-weight:700;color:#18181b;text-decoration:none;border-radius:10px;border:1px solid #e4e4e7;">Book a scoping call</a>
               </td>
             </tr></table>
           </td></tr>
