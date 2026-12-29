@@ -41,7 +41,7 @@ export function metadataForPage(
           url: absoluteUrl('/opengraph-image'),
           width: 1200,
           height: 630,
-          alt: 'AI Agentship: Forward-Deployed AI-Native Systems Design Firm practicing Throughput Engineering. Company Brain, Company Harness, Agent Factory, and governed Agent Jobs deployed inside your infrastructure.',
+          alt: 'AI Agentship: Forward-Deployed AI-Native Systems Design Firm practicing Service-as-Software. Company Brain, Company Harness, Agent Factory, and governed Agent Jobs deployed inside your infrastructure.',
         },
       ],
     },

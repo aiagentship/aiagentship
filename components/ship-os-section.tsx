@@ -83,7 +83,7 @@ export function ShipOsSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 max-w-2xl">
           <p className="text-sm font-mono tracking-widest uppercase text-accent font-semibold">
-            Throughput Engineering · Agent Jobs
+            Service-as-Software · Service Apps
           </p>
           <h2 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05] text-balance text-foreground">
             We Install the Company Brain, Company Harness, and Agent Factory Inside Your Firm
@@ -181,7 +181,7 @@ export function ShipOsSection() {
           <div className="max-w-xl">
                 <h3 className="text-xl font-semibold text-foreground">Ready to clear your throughput bottleneck?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-              Book a Throughput Engineering scoping call. We diagnose, map, and install your first Agent Job in two weeks.
+              Book a Service-as-Software scoping call. We diagnose, map, and install your first Agent Job in two weeks.
             </p>
           </div>
           <a

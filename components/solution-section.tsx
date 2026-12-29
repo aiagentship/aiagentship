@@ -33,7 +33,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-8">
             <div>
               <p className="text-sm font-mono tracking-widest uppercase text-accent mb-4 font-semibold">
-                Throughput Engineering · Agent Jobs
+                Service-as-Software · Service Apps
               </p>
               <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
                 {SITE_SOLUTION.headline}
@@ -77,7 +77,7 @@ export function SolutionSection() {
           <div className="flex flex-col gap-4">
             <div className="glass-panel glass-interactive border border-hairline   overflow-hidden">
               <div className="px-4 py-3 border-b border-hairline flex items-center justify-between">
-                <span className="text-xs font-mono text-muted-foreground">Throughput Engineering Stack</span>
+                <span className="text-xs font-mono text-muted-foreground">Service-as-Software Stack</span>
                 <div className="flex gap-1">
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />
                   <div className="w-2 h-2 rounded-full bg-foreground/10" />

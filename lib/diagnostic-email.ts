@@ -48,11 +48,11 @@ export function buildDiagnosticEmail(input: {
   const severity = escapeHtml(input.readiness?.severity ?? input.severity ?? '')
   const severityGap = severity ? ', with a <strong>' + severity + '</strong> capacity gap' : ''
   const capacity = input.trappedCapacityDollars
-    ? '<p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#3F3F46;">Estimated <strong>trapped partner capacity: $' + Number(input.trappedCapacityDollars).toLocaleString('en-US') + '/yr</strong>' + (input.trappedCapacity ? ' (' + escapeHtml(input.trappedCapacity) + ' of partner routing)' : '') + '.</p>'
+    ? '<p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#3F3F46;">Estimated <strong>recurring revenue capacity: $' + Number(input.trappedCapacityDollars).toLocaleString('en-US') + '/yr</strong>' + (input.trappedCapacity ? ' (' + escapeHtml(input.trappedCapacity) + ' of partner routing)' : '') + '.</p>'
     : ''
 
   const pdfSection = input.pdfUrl
-    ? '<div style="background:#F7FAF8;border:1px solid rgba(13,74,54,.2);border-radius:14px;padding:18px;margin:0 0 18px;"><p style="margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#0D4A36;font-weight:700;">Your Throughput Engineering Plan PDF</p><table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;"><tr><td style="border-radius:12px;background:#0D4A36;"><a href="' + pdf + '" style="display:inline-block;padding:13px 20px;font-size:14px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:12px;border:1px solid rgba(255,255,255,.12);">Download Blueprint PDF &rarr;</a></td></tr></table><p style="margin:0;font-size:12.5px;line-height:1.6;color:#6E6E73;">Your full throughput plan with the prescribed Agent Job MCP deployment, trapped partner capacity analysis, and 30-day rollout.</p></div>'
+    ? '<div style="background:#F7FAF8;border:1px solid rgba(13,74,54,.2);border-radius:14px;padding:18px;margin:0 0 18px;"><p style="margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#0D4A36;font-weight:700;">Your Service-as-Software Blueprint PDF</p><table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;"><tr><td style="border-radius:12px;background:#0D4A36;"><a href="' + pdf + '" style="display:inline-block;padding:13px 20px;font-size:14px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:12px;border:1px solid rgba(255,255,255,.12);">Download Blueprint PDF &rarr;</a></td></tr></table><p style="margin:0;font-size:12.5px;line-height:1.6;color:#6E6E73;">Your full throughput plan with the prescribed Agent Job MCP deployment, recurring revenue capacity analysis, and 30-day rollout.</p></div>'
     : ''
 
   const cell = (label: string, value: string) =>
@@ -64,7 +64,7 @@ export function buildDiagnosticEmail(input: {
     '<div style="max-width:640px;margin:0 auto;padding:28px 16px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#1D1D1F;">' +
     '<div style="background:#0D4A36;border-radius:18px 18px 0 0;padding:22px 26px;">' +
     '<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);">AI Agentship</p>' +
-    '<h1 style="margin:6px 0 0;font-size:23px;line-height:1.25;color:#FFFFFF;">Your Throughput Engineering Plan</h1>' +
+    '<h1 style="margin:6px 0 0;font-size:23px;line-height:1.25;color:#FFFFFF;">Your Service-as-Software Blueprint</h1>' +
     '</div>' +
     '<div style="background:#FFFFFF;padding:26px;border-radius:0 0 18px 18px;border:1px solid #E5E5EA;border-top:0;">' +
     '<p style="margin:0 0 8px;font-size:15px;line-height:1.6;">Hi ' + name + ',</p>' +

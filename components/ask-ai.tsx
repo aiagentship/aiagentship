@@ -26,7 +26,7 @@ export function AskAI() {
       next.push({
         role: 'bot',
         refused: true,
-        text: 'That question is outside the approved AI Agentship knowledge base. I can only answer from our public content: what we do, who it is for, Throughput Engineering, Agent Jobs, pricing, MCP/WebMCP, and how to get started. Try one of the suggested questions.',
+        text: 'That question is outside the approved AI Agentship knowledge base. I can only answer from our public content: what we do, who it is for, Service-as-Software, Agent Jobs, pricing, MCP/WebMCP, and how to get started. Try one of the suggested questions.',
       })
     }
     setMessages((prev) => [...prev, ...next])
@@ -82,7 +82,7 @@ export function AskAI() {
           id="ask-ai-input"
           value={input}
           onChange={(event) => setInput(event.target.value)}
-          placeholder="What is Throughput Engineering?"
+          placeholder="What is Service-as-Software?"
           className="glass-input min-w-0 flex-1 px-4 py-3 text-[15px]"
         />
         <button type="submit" className="glass-button glass-button--primary">

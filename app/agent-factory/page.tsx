@@ -11,7 +11,7 @@ import { metadataForPage } from '@/lib/seo'
 
 export const metadata: Metadata = metadataForPage(
   `Agent Factory | ${BRAND.name}`,
-  `${AGENT_FACTORY_STATS.useCases} Agent Job use cases across ${AGENT_FACTORY_STATS.departments} departments. Throughput Engineering: a Forward-Deployed Architect installs your Company Brain, Company Harness, and Agent Factory—minting governed digital roles deployed at your bottleneck from Company Brain context, SKILL.md blueprints, and HITL feedback inside a governed Company Harness.`,
+  `${AGENT_FACTORY_STATS.useCases} Agent Job use cases across ${AGENT_FACTORY_STATS.departments} departments. Service-as-Software: a Forward-Deployed Architect installs your Company Brain, Company Harness, and Agent Factory—minting governed digital roles deployed at your bottleneck from Company Brain context, SKILL.md blueprints, and HITL feedback inside a governed Company Harness.`,
   '/agent-factory',
 )
 

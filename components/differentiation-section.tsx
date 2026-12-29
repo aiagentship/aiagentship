@@ -2,7 +2,7 @@ const COMPARISON_ROWS = [
   {
     "aspect": "Capacity model",
     "others": "Linear headcount scaling—more clients means more junior staff.",
-    "us": "Throughput Engineering—owned Company Brain, Company Harness, and Agent Factory scale capacity without linear payroll."
+    "us": "Service-as-Software—owned Company Brain, Company Harness, and Agent Factory scale capacity without linear payroll."
   },
   {
     "aspect": "Bottleneck",
@@ -40,7 +40,7 @@ export function DifferentiationSection() {
             What makes the difference
           </p>
           <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance text-foreground">
-            Throughput Engineering, Not Task Automation.
+            Service-as-Software, Not Task Automation.
           </h2>
           <p className="mt-4 text-base text-muted-foreground leading-relaxed text-pretty">
             A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping your capacity, and installs governed Agent Jobs to clear it. Value is anchored to throughput, payroll leverage, and revenue capacity per partner.

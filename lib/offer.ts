@@ -752,13 +752,13 @@ export const WEBSITE_OFFERS = [
 export const ABOUT = {
   h2: 'Forward-Deployed AI-Native Systems Design for document-heavy firms.',
   body:
-    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm led by a Forward-Deployed Architect. We practice Throughput Engineering: we embed inside document-heavy firms, identify the single operational bottleneck capping capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs to accelerate that constraint. We are not an automation agency, Zapier/n8n workflow shop, or generic SaaS vendor. We build owned AI systems inside your infrastructure. Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks.”',
+    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm led by a Forward-Deployed Architect. We practice Service-as-Software: we embed inside document-heavy firms, identify the single operational bottleneck capping capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs to accelerate that constraint. We are not an automation agency, Zapier/n8n workflow shop, or generic SaaS vendor. We build owned AI systems inside your infrastructure. Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks.”',
   metaDescription:
-    'About AI Agentship: Forward-Deployed AI-Native Systems Design Firm practicing Throughput Engineering. We install Company Brain, Company Harness, and Agent Factory inside your firm, minting governed Agent Jobs at your throughput bottleneck.',
+    'About AI Agentship: Forward-Deployed AI-Native Systems Design Firm practicing Service-as-Software. We install Company Brain, Company Harness, and Agent Factory inside your firm, minting governed Agent Jobs at your throughput bottleneck.',
   fddNote: BRAND.fddNote,
   principles: [
     {
-      title: 'Throughput Engineering, not task automation',
+      title: 'Service-as-Software, not task automation',
       body: 'We identify the single operational bottleneck capping your capacity and install governed Agent Jobs to clear it—never generic “workflow automation.”',
     },
     {
@@ -948,9 +948,9 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
   {
     id: 'agentic-funnel',
-    question: 'What is Throughput Engineering?',
+    question: 'What is Service-as-Software?',
     answer:
-      'Throughput Engineering is AI Agentship’s method: a Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping capacity (Theory of Constraints), installs an owned Company Brain, Company Harness, and Agent Factory in your environment, and mints domain-trained Agent Jobs to accelerate that constraint.',
+      'Service-as-Software is AI Agentship’s model: we package your firm’s expertise into Service Apps, callable software your clients’ AI agents subscribe to, with partner sign-off gates on every release and a Company Brain that keeps the rules grounded.',
     source: '/services.md',
     keywords: ['agentic', 'funnel', 'what', 'is', 'definition', 'mean'],
   },

@@ -22,7 +22,7 @@ What We Build
             rel="noopener noreferrer"
             className="glass-button glass-button--primary"
           >
-Get Throughput Engineering Starter
+Get Service-as-Software Starter
           </a>
         </div>
 

@@ -58,7 +58,7 @@ const offers = [
 ]
 
 const faqs = [
-  { q: 'What is Throughput Engineering?', a: 'Throughput Engineering identifies the single operational bottleneck capping your firm’s capacity, then installs an owned Company Brain, Company Harness, and Agent Factory with governed Agent Jobs to accelerate that constraint.' },
+  { q: 'What is Service-as-Software?', a: 'Service-as-Software identifies the single operational bottleneck capping your firm’s capacity, then installs an owned Company Brain, Company Harness, and Agent Factory with governed Agent Jobs to accelerate that constraint.' },
   { q: 'Is it custom software?', a: 'No. It is one owned stack configured to your firm: Company Brain, Company Harness, Agent Factory, and SKILL.md playbooks. That is why it ships in weeks instead of quarters.' },
   { q: 'Do you replace our PSA, CRM or time system?', a: 'No. The stack reads and writes through governed MCP connectors to your existing stack. You keep your systems of record.' },
   { q: 'What does a human approve?', a: 'Anything external or high-stakes: sending a client email, issuing an invoice, changing a commitment. Agent Jobs draft, check and route; people approve, edit or reject in Slack or Telegram.' },

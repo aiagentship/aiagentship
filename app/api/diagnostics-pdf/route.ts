@@ -176,7 +176,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   let page: PDFPage = doc.addPage([W, H])
   let y = H - M
   let pageNumber = 0
-  let footer = 'AI Agentship · Throughput Engineering Diagnostic'
+  let footer = 'AI Agentship · Service-as-Software Blueprint'
 
   const wrap = (text: string, font: PDFFont, size: number, width: number): string[] => {
     const value = clean(text)
@@ -280,8 +280,8 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   // ── Cover ──────────────────────────────────────────────────────────────
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: GREEN })
   page.drawText('AI AGENTSHIP // SERVICE-AS-SOFTWARE BLUEPRINT', { x: 48, y: H - 70, size: 8, font: bold, color: rgb(0.81, 0.89, 0.85) })
-  page.drawText('Throughput Engineering', { x: 48, y: H - 122, size: 30, font: bold, color: WHITE })
-  page.drawText('Plan', { x: 48, y: H - 160, size: 30, font: bold, color: WHITE })
+  page.drawText('Service-as-Software', { x: 48, y: H - 122, size: 30, font: bold, color: WHITE })
+  page.drawText('Blueprint', { x: 48, y: H - 160, size: 30, font: bold, color: WHITE })
   page.drawText(company, { x: 48, y: H - 198, size: 15, font: regular, color: rgb(0.9, 0.94, 0.92) })
   page.drawText(clean(`Prepared for ${labelOf(firm.first_name)}${firm.firm_size ? ' · ' + firm.firm_size : ''}${firm.firm_type ? ' · ' + firm.firm_type : ''} · ${dt}`), { x: 48, y: H - 218, size: 8.5, font: regular, color: rgb(0.78, 0.88, 0.83) })
 
@@ -354,7 +354,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   rich('Senior partner time in review/rework:', routingLoad, { gap: 3 })
   rich('Billing model:', billingModel, { gap: 3 })
   rich('Top reported constraint:', bottleneck, { gap: 6 })
-  text('Throughput Engineering frames value as organizational throughput, revenue capacity per partner, and payroll leverage — not "saving hours on tasks." The first Agent Job clears the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
+  text('Service-as-Software frames value as organizational throughput, revenue capacity per partner, and payroll leverage — not "saving hours on tasks." The first Agent Job clears the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
 
   divider()
   text('THE SHORTEST PATH FORWARD', { size: 8, bold: true, color: GREEN, gap: 4 })
@@ -508,7 +508,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     ['Week 1 · Decision foundation', 'Stand up Company Brain collections, connect first two systems, write approval matrix and capture baseline with five real examples.'],
     [`Week 2 · Mint first Agent Job: ${labelOf(firstApp.name)}`, 'Install the Agent Job on your Company Harness, with approval gate on every external action. Run UAT on five examples and record the golden eval set.'],
     ['Week 3 · Client-facing layer', 'Open client interface: structured intake, answers and status in channel clients already use, with human approval card before anything external sent. Publish llms.txt and agents.txt if website behind.'],
-    ['Week 4 · Agent-native action and re-score', 'Expose one capability as MCP or WebMCP action (or AI Assistant), re-run Throughput Engineering Diagnostic, decide retainer or next department.'],
+    ['Week 4 · Agent-native action and re-score', 'Expose one capability as MCP or WebMCP action (or AI Assistant), re-run Service-as-Software Blueprint, decide retainer or next department.'],
   ]
   for (const [title, body] of weeks) {
     ensure(54)
@@ -593,7 +593,7 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
 
   doc.setTitle('Service-as-Software Blueprint')
   doc.setAuthor('AI Agentship')
-  doc.setSubject(`Throughput Engineering Diagnostic for ${company}`)
+  doc.setSubject(`Service-as-Software Blueprint for ${company}`)
   doc.setCreator('AI Agentship')
   return doc.save()
 }

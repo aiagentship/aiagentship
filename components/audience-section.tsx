@@ -45,7 +45,7 @@ export function AudienceSection() {
             <h3 className="text-xl font-semibold">Start with account research.</h3>
             <p className="text-sm text-muted-foreground mt-2">We turn a lead list into sourced, reviewed account briefs your team can use before outreach, discovery calls, and proposals.</p>
           </div>
-          <a href="#managed-enquiry" className="glass-button glass-button--primary shrink-0">Book a Throughput Engineering Scoping Call</a>
+          <a href="#managed-enquiry" className="glass-button glass-button--primary shrink-0">Book a Service-as-Software Scoping Call</a>
         </div>
       </div>
     </section>

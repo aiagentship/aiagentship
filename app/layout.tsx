@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     'Forward-Deployed AI-Native Systems Design',
-    'Throughput Engineering',
+    'Service-as-Software',
     'Forward-Deployed Architect',
     'Agent Jobs',
     'Agent Factory',
