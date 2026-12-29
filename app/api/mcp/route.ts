@@ -32,15 +32,39 @@ function rpcError(id: unknown, code: number, message: string, headersInit?: Head
 function rateLimitHeaders() {
   const now = Math.floor(Date.now() / 1000)
   return {
-    'RateLimit-Limit': '600',
-    'RateLimit-Remaining': '599',
-    'RateLimit-Reset': String(now + 60),
-    'Retry-After': '60',
+    'RateLimit-Limit': '120',
+    'RateLimit-Remaining': '119',
+    'RateLimit-Reset': String(now + 900),
+    'Retry-After': '900',
   }
+}
+
+// Per-instance in-memory limiter: best effort across serverless instances.
+const mcpBuckets = new Map<string, number[]>()
+const MCP_WINDOW_MS = 15 * 60 * 1000
+const MCP_LIMIT = 120
+const CRAWL_LIMIT = 10
+function overLimit(key: string, limit: number): boolean {
+  const now = Date.now()
+  const list = (mcpBuckets.get(key) ?? []).filter((t) => now - t < MCP_WINDOW_MS)
+  if (list.length >= limit) {
+    mcpBuckets.set(key, list)
+    return true
+  }
+  list.push(now)
+  mcpBuckets.set(key, list)
+  return false
 }
 
 export async function POST(request: NextRequest) {
   const auth = request.headers.get('authorization')
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
+  if (overLimit(`mcp:${ip}`, MCP_LIMIT)) {
+    return NextResponse.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Rate limit exceeded. Try again later.' } },
+      { status: 429, headers: rateLimitHeaders() },
+    )
+  }
   const headers: Record<string, string> = {
     ...rateLimitHeaders(),
     ...(auth ? {} : { 'WWW-Authenticate': `Bearer resource_metadata="${absoluteUrl('/.well-known/oauth-protected-resource')}"` }),
@@ -163,6 +187,9 @@ export async function POST(request: NextRequest) {
       return rpc(body.id, { content: [{ type: 'text', text: JSON.stringify(plan) }], structuredContent: plan, isError: false }, headers)
     }
     if (name === 'audit_website') {
+      if (overLimit(`crawl:${ip}`, CRAWL_LIMIT)) {
+        return rpc(body.id, { content: [{ type: 'text', text: 'Crawl rate limit reached (10 per 15 minutes). Try again later.' }], isError: true }, headers)
+      }
       const raw = String(args.url ?? '').trim()
       if (!raw) return rpcError(body.id, -32602, 'url is required')
       const target = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`

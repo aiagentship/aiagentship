@@ -153,6 +153,16 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
     return NextResponse.json({ error: 'Unknown audit_type.' }, { status: 400 })
   }
 
+  // Rate limit submissions per IP: this path can send email, so it must not be
+  // usable as an open relay.
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
+  if (rateLimit(ip, 'ip')) {
+    return NextResponse.json(
+      { error: 'Too many submissions from this connection. Please try again in a few minutes.' },
+      { status: 429 },
+    )
+  }
+
   // Commercial revenue-leak audits use the shared 4-step payload.
   if (['billable_leak', 'client_intake', 'scope_margin', 'delivery_risk', 'agent_workforce', 'ai_native_readiness'].includes(body.audit_type)) {
     const firstName = String(body.first_name ?? '').trim().slice(0, 80)
