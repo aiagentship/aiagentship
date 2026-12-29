@@ -495,11 +495,11 @@ ${BRAND.subheadline}
 
 ${BRAND.proofLine}
 
-## The delivery bottleneck
+## The billable-hours trap
 
-Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Handoffs wait on missing inputs. Utilization is guessed, rework is discovered late, and invoices go out incomplete.
+Every client question, review and quick clarification runs through a partner or senior associate. Revenue scales only with headcount. Most expert answers are never billed, your best knowledge walks out the door when people leave, and your clients already ask AI first.
 
-## The solution: an AI-native delivery department
+## The solution: Service Apps your clients’ AI agents subscribe to
 
 ${SOLUTION.body}
 
