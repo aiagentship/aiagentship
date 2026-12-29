@@ -6,7 +6,8 @@ import { AuditReport } from '@/lib/audit/types'
 import { auditPayload, isAuditType, isValidEmail, normalizeWebsiteUrl } from '@/lib/audit-payload'
 import { dispatchAudit } from '@/lib/audit-dispatch'
 import { bookingUrlFor, withBookingContact } from '@/lib/booking-links'
-import { trackPlunkEvent } from '@/lib/plunk'
+import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
+import { buildDiagnosticAckEmail } from '@/lib/diagnostic-email'
 
 const AUDIT_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
@@ -194,9 +195,23 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
     // Respond immediately, then deliver the webhook to n8n which handles
     // PDF generation and email sending.
     after(async () => {
+      // 1. Instant acknowledgement from the website itself, so the prospect hears
+      // back even when the n8n task runner is down.
+      try {
+        await sendPlunkEmail({
+          to: email,
+          subject: `We received your diagnostic - ${auditLabel} blueprint coming`,
+          body: buildDiagnosticAckEmail({ firstName, companyName, bookingUrl: resolvedBooking }),
+        })
+      } catch {
+        // An ack failure must not affect the visitor.
+      }
+
+      // 2. Hand the full payload to n8n for the PDF + detailed email.
       const dispatched = await dispatchAudit(payload)
       if (!dispatched.ok) console.warn('[audit] n8n dispatch failed:', dispatched.error)
 
+      // 3. Record the conversion event.
       try {
         await trackPlunkEvent({
           email,

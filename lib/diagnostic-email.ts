@@ -1,5 +1,29 @@
 const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Instant acknowledgement, sent from the website itself (does not depend on n8n). */
+export function buildDiagnosticAckEmail(input: { firstName: string; companyName: string; bookingUrl: string }): string {
+  const name = escapeHtml(input.firstName)
+  const company = escapeHtml(input.companyName)
+  const booking = escapeHtml(input.bookingUrl)
+  return '<div style="margin:0;padding:0;background:#F5F5F7;">' +
+    '<div style="max-width:640px;margin:0 auto;padding:28px 16px;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#1D1D1F;">' +
+    '<div style="background:#0D4A36;border-radius:18px 18px 0 0;padding:22px 26px;">' +
+    '<p style="margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);">AI Agentship</p>' +
+    '<h1 style="margin:6px 0 0;font-size:23px;line-height:1.25;color:#FFFFFF;">Your Service-as-Software Blueprint is being built</h1>' +
+    '</div>' +
+    '<div style="background:#FFFFFF;padding:26px;border-radius:0 0 18px 18px;border:1px solid #E5E5EA;border-top:0;">' +
+    '<p style="margin:0 0 8px;font-size:15px;line-height:1.6;">Hi ' + name + ',</p>' +
+    '<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#3F3F46;">We received your diagnostic for <strong>' + company + '</strong>. Your Service-as-Software Blueprint is being compiled now.</p>' +
+    '<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#3F3F46;">In the next few minutes a second email arrives with your PDF: your first Service App candidate, recommended monetization model, studio track and recurring revenue capacity.</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;"><tr><td style="border-radius:12px;background:#0D4A36;">' +
+    '<a href="' + booking + '" style="display:inline-block;padding:13px 20px;font-size:14px;font-weight:700;color:#FFFFFF;text-decoration:none;border-radius:12px;">Book a scoping call</a>' +
+    '</td></tr></table>' +
+    '<p style="margin:0;font-size:12.5px;line-height:1.6;color:#6E6E73;">With a Forward-Deployed Architect.</p>' +
+    '<hr style="border:none;border-top:1px solid #E5E5EA;margin:18px 0 14px;" />' +
+    '<p style="margin:0;font-size:11.5px;line-height:1.6;color:#86868B;">AI Agentship &middot; aiagentship.com &middot; chat@aiagentship.com<br />You received this because you submitted a diagnostic on aiagentship.com. We do not sell your data.</p>' +
+    '</div></div>'
+}
+
 export function buildDiagnosticEmail(input: {
   firstName: string
   companyName: string
