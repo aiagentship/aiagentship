@@ -651,6 +651,7 @@ export const NAV_LINKS = [
     ],
   },
   { label: 'Service-as-Software Audit', url: '/diagnostics/ai-native-ops' },
+  { label: 'Skills', url: '/skills' },
   { label: 'Workflows', url: '/workflows' },
   { label: 'Who We Serve', url: '/who-we-serve' },
   { label: 'Pricing', url: '/pricing' },

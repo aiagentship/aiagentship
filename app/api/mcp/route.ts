@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { toolExecutors, TOOL_DESCRIPTORS } from '@/lib/webmcp-tools'
 import { absoluteUrl } from '@/lib/site-discovery'
+import { crawlSite } from '@/lib/audit/crawler'
+import { runChecks, categoryScore, totalScore, buildFixList } from '@/lib/audit/engine'
 
 export const runtime = 'nodejs'
 export const maxDuration = 30
@@ -68,18 +70,57 @@ export async function POST(request: NextRequest) {
   }
   if (body.method === 'tools/list') {
     return rpc(body.id, {
-      tools: TOOL_DESCRIPTORS.map((tool) => ({
-        name: tool.name,
-        description: tool.description,
-        inputSchema: tool.inputSchema,
-        annotations: tool.annotations,
-      })),
+      tools: [
+        ...TOOL_DESCRIPTORS.map((tool) => ({
+          name: tool.name,
+          description: tool.description,
+          inputSchema: tool.inputSchema,
+          annotations: tool.annotations,
+        })),
+        {
+          name: 'audit_website',
+          description: 'Free AI-agent readiness audit of any website: scores discovery, data quality and actionability (0-100) and returns the top fixes. Read-only; crawls public pages only.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              url: { type: 'string', maxLength: 300, description: 'Website URL to audit, for example acme.com.' },
+            },
+            required: ['url'],
+            additionalProperties: false,
+          },
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+        },
+      ],
     }, headers)
   }
   if (body.method === 'tools/call') {
     const params = body.params ?? {}
     const name = String(params.name ?? '')
     const args = (params.arguments ?? {}) as Record<string, unknown>
+    if (name === 'audit_website') {
+      const raw = String(args.url ?? '').trim()
+      if (!raw) return rpcError(body.id, -32602, 'url is required')
+      const target = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+      try {
+        const crawl = await crawlSite(target)
+        const checks = runChecks(crawl)
+        const summary = {
+          url: crawl.crawledFrom,
+          score: totalScore(checks),
+          categories: {
+            discovery: categoryScore(checks, 'discovery'),
+            'data-quality': categoryScore(checks, 'data-quality'),
+            actionability: categoryScore(checks, 'actionability'),
+          },
+          pages_crawled: crawl.pages.length,
+          top_fixes: buildFixList(checks).slice(0, 5),
+          note: 'Free audit from AI Agentship MCP. The score does not predict AI citations, rankings, traffic, leads or revenue.',
+        }
+        return rpc(body.id, { content: [{ type: 'text', text: JSON.stringify(summary) }], structuredContent: summary, isError: false }, headers)
+      } catch (error) {
+        return rpc(body.id, { content: [{ type: 'text', text: error instanceof Error ? error.message : 'Audit failed.' }], isError: true }, headers)
+      }
+    }
     const executor = executors[name]
     if (!executor) return rpcError(body.id, -32602, `Unknown tool: ${name}`)
     try {
