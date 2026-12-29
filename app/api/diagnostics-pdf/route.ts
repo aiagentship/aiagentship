@@ -15,8 +15,6 @@ const MUTED = rgb(0.42, 0.43, 0.45)
 const LINE = rgb(0.9, 0.9, 0.92)
 const SOFT = rgb(0.965, 0.975, 0.97)
 const WHITE = rgb(1, 1, 1)
-const AMBER = rgb(0.72, 0.47, 0.12)
-const RED = rgb(0.71, 0.14, 0.1)
 
 type AnyRecord = Record<string, any>
 
@@ -27,72 +25,6 @@ const clean = (value: unknown): string => String(value === undefined || value ==
   .replace(/\u2026/g, '...')
   .replace(/\u00a0/g, ' ')
   .replace(/[^\x00-\xFF]/g, '')
-
-const DIM_META: Record<string, { title: string; sub: string; good: string; move: string }> = {
-  documents: {
-    title: 'Documents & ADP',
-    sub: 'Agentic Document Processing',
-    good: 'Agents read incoming client documents, extract fields with page-level citations, reconcile figures and file results.',
-    move: 'Pick the three documents the team touches weekly. Turn each into an extraction schema with page-level citations.',
-  },
-  data: {
-    title: 'Data & Company Brain',
-    sub: 'Company Brain',
-    good: 'One permissioned, versioned Company Brain holds services, past work, processes, pricing rules, ICP and brand voice.',
-    move: 'Structure seven collections: services, past work, processes, ICP & objections, brand voice, pricing, client history.',
-  },
-  decisions: {
-    title: 'Decisions & Governance',
-    sub: 'Decision intelligence + approval gates',
-    good: 'Every external action runs through an approval gate. Agents draft, check and route; a person approves, edits or rejects with audit trail.',
-    move: 'Write the approval matrix: read, draft, external send, payment, record change.',
-  },
-  delivery: {
-    title: 'Delivery & Agent Use',
-    sub: 'Agent-led delivery + Agent Factory',
-    good: 'Agents carry repeatable delivery work: intake, research, drafting, QA and status. Domain-trained agent roles own outcomes.',
-    move: 'Choose one high-volume delivery workflow. Ship one agent role on it with five real examples and a human gate.',
-  },
-  client_interface: {
-    title: 'Client-facing AI-Native UI',
-    sub: 'External Apps in Slack, Telegram, Discord, email and web',
-    good: 'Clients meet agents in tools they already use: intake, status, documents, approvals and answers.',
-    move: 'Pick one client channel. Move one request flow into structured intake with agent + human approval card.',
-  },
-  client_access: {
-    title: 'Agent-native Access',
-    sub: 'Agent Apps: MCP tools, WebMCP actions, A2A apps, AI Assistants',
-    good: 'Capabilities exposed as scoped MCP or WebMCP actions, AI Plugins, A2A endpoints or AI Assistant.',
-    move: 'Publish llms.txt and agents.txt. Expose one high-value agent-callable action. Start read-only, add one write action with approval.',
-  },
-}
-
-const DIM_IDS: Record<string, string[]> = {
-  documents: ['workpaper_quality'],
-  data: ['billing_model'],
-  decisions: ['biggest_blocker'],
-  delivery: ['throughput_bottleneck', 'partner_routing_load', 'ai_agent_readiness'],
-  client_interface: ['external_client_interaction'],
-  client_access: ['external_client_interaction'],
-}
-
-const LABELS: Record<string, string> = {
-  billing_model: 'Primary billing model',
-  throughput_bottleneck: 'What breaks first with 3 new clients',
-  partner_routing_load: 'Partner routing load (hrs/week)',
-  workpaper_quality: 'Where partner corrections go',
-  biggest_blocker: 'Biggest AI execution blocker',
-  approval_channel: 'Approval channel',
-  ai_agent_readiness: 'AI & agent readiness',
-  external_client_interaction: 'How clients interact with the firm',
-}
-
-const LADDER = [
-  { level: 0, label: 'Human-only', desc: 'People do everything; no agent is in the loop.' },
-  { level: 1, label: 'Agent-produced work', desc: 'Agents produce work; people deliver it.' },
-  { level: 2, label: 'Agent product', desc: 'Clients use your agent product directly.' },
-  { level: 3, label: 'Agent to agent', desc: 'Your agents serve your clients’ agents.' },
-]
 
 export async function POST(request: NextRequest) {
   let payload: AnyRecord
@@ -107,12 +39,12 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const bytes = await renderReadinessPdf(model)
+    const bytes = await renderBlueprintPdf(model)
     return new NextResponse(Buffer.from(bytes), {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `inline; filename="${clean(model.firm?.company_name || 'Throughput-Readiness-Plan').replace(/[^a-zA-Z0-9-]+/g, '-')}.pdf"`,
+        'Content-Disposition': `inline; filename="${clean(model.firm?.company_name || 'Service-as-Software-Blueprint').replace(/[^a-zA-Z0-9-]+/g, '-')}.pdf"`,
         'Cache-Control': 'no-store',
       },
     })
@@ -122,7 +54,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
+async function renderBlueprintPdf(model: AnyRecord): Promise<Uint8Array> {
   const doc = await PDFDocument.create()
   const regular: PDFFont = await doc.embedFont(StandardFonts.Helvetica)
   const bold: PDFFont = await doc.embedFont(StandardFonts.HelveticaBold)
@@ -130,48 +62,27 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   const firm = model.firm || {}
   const r = model.readiness || {}
   const answers = model.answers || {}
-  const dims = r.dimensions || {}
-  const firstApp = r.firstApp || { type: 'Internal App', name: 'Internal Agent Workspace', why: 'One place where agents read Company Brain, produce work and route approvals.' }
-  const ladder = r.agentLadder || { level: -1, label: 'Not answered', next: 'Answer client interface question to place firm on ladder.' }
+  const firstApp = r.firstApp || { type: 'Service App', name: 'Contract Review Service App', why: 'Package your expertise as callable service software.', mcpTools: [] }
+  const deployment = r.presetDeployment || r.prescribedFirstDeployment || { step1: '', step2: '', step3: '' }
+  const monetization = clean(r.monetizationModel || 'Workspace subscription or metered calls')
+  const studioTrack = clean(r.studioTrack || 'Track 1: Service App')
+  const capacityLabel = clean(r.trappedPartnerCapacity || '')
+  const capacityUsd = Number(r.trappedPartnerCapacityDollars) || 0
+  const packaging = Math.max(0, Math.min(100, Math.round(Number(r.internalOpsScore ?? r.internalScore) || 0)))
+  const clientAi = Math.max(0, Math.min(100, Math.round(Number(r.externalLegibilityScore ?? r.externalScore) || 0)))
+  const channel = clean(r.approvalChannel || answers.approval_channel || 'Slack')
+  const signoff = clean(answers.partner_signoff_required || '')
+  const repeatable = clean(answers.repeatable_deliverable || '')
+  const unbilled = clean(answers.unbilled_quick_questions || '')
+  const stalled = clean(answers.missing_docs_days || '')
+  const clientsAi = clean(answers.clients_use_ai || '')
+  const whoBuys = clean(answers.who_buys || '')
+  const firmType = clean(firm.firm_type || '')
+  const firmSize = clean(firm.firm_size || '')
   const company = clean(firm.company_name || 'Your firm')
-  const weaker = r.weakerHalf === 'both' ? 'balanced' : clean(r.weakerHalf || 'to be confirmed')
-  const pct = (n: unknown) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)))
+  const firstName = clean(firm.first_name || 'there')
   const dt = clean(String(model.generated_at || '').slice(0, 10))
-
-  // Throughput-specific fields
-  const internalOpsScore = r.internalOpsScore ?? pct(r.internalScore)
-  const externalLegibilityScore = r.externalLegibilityScore ?? pct(r.externalScore)
-  const trappedCapacity = r.trappedPartnerCapacity ?? 'Not answered'
-  const trappedCapacityDollars = r.trappedPartnerCapacityDollars ?? 0
-  const bottleneck = clean(answers.throughput_bottleneck || 'Not answered')
-  const routingLoad = clean(answers.partner_routing_load || 'Not answered')
-  const billingModel = clean(answers.billing_model || 'Not answered')
-  const approvalChannel = r.approvalChannel ?? 'Slack'
-  const deployment = r.prescribedFirstDeployment || {
-    step1: 'Install Permissioned Company Brain connecting your systems.',
-    step2: 'Deploy Agent Job via MCP Server.',
-    step3: 'Wire approval gate in your channel.',
-  }
-
-  const analysis = model.analysis || {}
-  const execSummary = clean(analysis.executive_summary || '')
-  const rootCause = clean(analysis.root_cause || '')
-  const drivers: AnyRecord[] = Array.isArray(analysis.drivers) ? analysis.drivers : []
-  const signals: AnyRecord[] = Array.isArray(analysis.signals) ? analysis.signals : []
-  const sources: AnyRecord[] = Array.isArray(analysis.sources) ? analysis.sources : []
-  const dimKeys = ['documents', 'data', 'decisions', 'delivery', 'client_interface', 'client_access']
-  const allDims = dimKeys.map((key) => {
-    const d = dims[key] || {}
-    return { key, label: clean(d.label || (DIM_META[key] && DIM_META[key].title) || key), score: pct(d.score), gap: pct(d.gap), rating: clean(d.rating || '') }
-  })
-  const sortedDims = allDims.slice().sort((a, b) => a.score - b.score)
-  const weakest = sortedDims[0]
-  const strongest = sortedDims[sortedDims.length - 1]
-  const textOf = (id: string) => {
-    const v = answers[id]
-    return clean(Array.isArray(v) ? v.join(', ') : String(v === undefined || v === null || v === '' ? 'Not answered' : v))
-  }
-  const labelOf = (v: unknown, fallback = 'Not provided') => clean(v === undefined || v === null || String(v).trim() === '' ? fallback : v)
+  const bookingUrl = clean(model.booking_url || 'https://cal.com/rajivbhusalapp/ai-native-app-scope')
 
   let page: PDFPage = doc.addPage([W, H])
   let y = H - M
@@ -223,35 +134,17 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     if (y - space < M + 24) addPage()
   }
 
-  const text = (value: unknown, opts: { size?: number; bold?: boolean; color?: typeof INK; x?: number; width?: number; gap?: number; indent?: number; lineHeight?: number } = {}) => {
+  const text = (value: unknown, opts: { size?: number; bold?: boolean; color?: typeof INK; gap?: number; indent?: number; lineHeight?: number } = {}) => {
     const size = opts.size ?? 9.5
     const font = opts.bold ? bold : regular
-    const width = opts.width ?? CW - (opts.indent ?? 0)
     const lineHeight = opts.lineHeight ?? 1.38
-    const lines = wrap(clean(value), font, size, width)
+    const lines = wrap(String(value ?? ''), font, size, CW - (opts.indent ?? 0))
     for (const line of lines) {
       ensure(size * lineHeight)
-      page.drawText(line, { x: M + (opts.x ?? 0) + (opts.indent ?? 0), y: y - size, size, font, color: opts.color ?? INK })
+      page.drawText(line, { x: M + (opts.indent ?? 0), y: y - size, size, font, color: opts.color ?? INK })
       y -= size * lineHeight
     }
     if (opts.gap) y -= opts.gap
-  }
-
-  const rich = (label: string, value: string, opts: { size?: number; color?: typeof INK; gap?: number } = {}) => {
-    const size = opts.size ?? 9
-    const labelWidth = CW
-    const labelLines = wrap(clean(label), bold, size, labelWidth)
-    const valueLines = wrap(clean(value), regular, size, labelWidth)
-    ensure((labelLines.length + valueLines.length) * size * 1.35 + (opts.gap ?? 4))
-    for (const l of labelLines) {
-      page.drawText(l, { x: M, y: y - size, size, font: bold, color: GREEN })
-      y -= size * 1.35
-    }
-    for (const l of valueLines) {
-      page.drawText(l, { x: M, y: y - size, size, font: regular, color: opts.color ?? INK })
-      y -= size * 1.35
-    }
-    y -= opts.gap ?? 4
   }
 
   const heading = (kicker: string, title: string, lead?: string) => {
@@ -266,156 +159,112 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     y -= 12
   }
 
-  const scoreBox = (x: number, top: number, w: number, h: number, label: string, value: string, opts: { dark?: boolean } = {}) => {
-    page.drawRectangle({
-      x, y: top - h, width: w, height: h,
-      color: opts.dark ? rgb(0.07, 0.31, 0.23) : SOFT,
-      borderColor: opts.dark ? rgb(0.3, 0.45, 0.39) : LINE,
-      borderWidth: 0.8,
-    })
-    page.drawText(clean(label).toUpperCase(), { x: x + 10, y: top - 14 - 6, size: 7, font: bold, color: opts.dark ? rgb(0.8, 0.9, 0.85) : MUTED, maxWidth: w - 20 })
-    page.drawText(clean(value), { x: x + 10, y: top - h + 16, size: opts.dark ? 17 : 19, font: bold, color: opts.dark ? WHITE : GREEN, maxWidth: w - 20 })
+  const labelValue = (label: string, value: string, opts: { gap?: number } = {}) => {
+    text(label, { size: 8, bold: true, color: GREEN, gap: 1 })
+    text(value || 'Not answered', { size: 9.4, color: INK, gap: opts.gap ?? 6 })
+  }
+
+  const scoreBox = (x: number, top: number, w: number, h: number, label: string, value: string) => {
+    page.drawRectangle({ x, y: top - h, width: w, height: h, color: rgb(0.07, 0.31, 0.23), borderColor: rgb(0.3, 0.45, 0.39), borderWidth: 0.8 })
+    page.drawText(clean(label).toUpperCase(), { x: x + 10, y: top - 20, size: 7, font: bold, color: rgb(0.8, 0.9, 0.85), maxWidth: w - 20 })
+    page.drawText(clean(value), { x: x + 10, y: top - h + 16, size: 16, font: bold, color: WHITE, maxWidth: w - 20 })
   }
 
   // ── Cover ──────────────────────────────────────────────────────────────
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: GREEN })
-  page.drawText('AI AGENTSHIP // SERVICE-AS-SOFTWARE BLUEPRINT', { x: 48, y: H - 70, size: 8, font: bold, color: rgb(0.81, 0.89, 0.85) })
-  page.drawText('Service-as-Software', { x: 48, y: H - 122, size: 30, font: bold, color: WHITE })
-  page.drawText('Blueprint', { x: 48, y: H - 160, size: 30, font: bold, color: WHITE })
+  page.drawText('AI AGENTSHIP // FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO', { x: 48, y: H - 70, size: 8, font: bold, color: rgb(0.81, 0.89, 0.85) })
+  page.drawText('Service-as-Software', { x: 48, y: H - 122, size: 31, font: bold, color: WHITE })
+  page.drawText('Blueprint', { x: 48, y: H - 160, size: 31, font: bold, color: WHITE })
   page.drawText(company, { x: 48, y: H - 198, size: 15, font: regular, color: rgb(0.9, 0.94, 0.92) })
-  page.drawText(clean(`Prepared for ${labelOf(firm.first_name)}${firm.firm_size ? ' · ' + firm.firm_size : ''}${firm.firm_type ? ' · ' + firm.firm_type : ''} · ${dt}`), { x: 48, y: H - 218, size: 8.5, font: regular, color: rgb(0.78, 0.88, 0.83) })
+  page.drawText(clean(`Prepared for ${firstName}${firmSize ? ' | ' + firmSize : ''}${firmType ? ' | ' + firmType : ''} | ${dt}`), { x: 48, y: H - 218, size: 8.5, font: regular, color: rgb(0.78, 0.88, 0.83) })
 
   const coverTop = H - 310
   const boxW = (W - 96 - 24) / 4
-  scoreBox(48, coverTop, boxW, 78, 'Internal Ops Score', `${pct(internalOpsScore)}/100`, { dark: true })
-  scoreBox(48 + boxW + 8, coverTop, boxW, 78, 'External Legibility', `${pct(externalLegibilityScore)}/100`, { dark: true })
-  scoreBox(48 + (boxW + 8) * 2, coverTop, boxW, 78, 'Recurring Capacity/yr', `$${trappedCapacityDollars.toLocaleString()}`, { dark: true })
-  scoreBox(48 + (boxW + 8) * 3, coverTop, boxW, 78, 'Weaker Half', weaker, { dark: true })
+  scoreBox(48, coverTop, boxW, 78, 'Packaging readiness', `${packaging}/100`)
+  scoreBox(48 + boxW + 8, coverTop, boxW, 78, 'Client AI adoption', `${clientAi}/100`)
+  scoreBox(48 + (boxW + 8) * 2, coverTop, boxW, 78, 'Recurring capacity/yr', `$${capacityUsd.toLocaleString()}`)
+  scoreBox(48 + (boxW + 8) * 3, coverTop, boxW, 78, 'Studio track', studioTrack.startsWith('Track 2') ? 'Track 2' : 'Track 1')
 
-  const coverBody = 'This plan scores your firm on throughput: where partner capacity is trapped, what work stalls, and which governed Agent Job MCP deployment clears the constraint first. It is built only from your answers.'
   let cy = coverTop - 118
+  const coverBody = 'This blueprint turns your expertise into software: a Service App your clients\' AI agents subscribe to. It names the practice area to launch first, how to monetize it, and which studio track fits.'
   for (const line of wrap(coverBody, regular, 10.5, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10.5, font: regular, color: rgb(0.86, 0.93, 0.9) }); cy -= 17 }
-  cy -= 8
+  cy -= 10
 
-  // Throughput snapshot strip (kept below its label so nothing overlaps)
-  ensure(80)
-  page.drawText('THROUGHPUT SNAPSHOT FROM YOUR ANSWERS', { x: 48, y: cy - 8, size: 7, font: bold, color: GREEN })
+  page.drawText('YOUR ANSWERS AT A GLANCE', { x: 48, y: cy - 8, size: 7, font: bold, color: rgb(0.8, 0.9, 0.85) })
   cy -= 20
   const tpBoxW = (W - 96 - 24) / 2
   page.drawRectangle({ x: 48, y: cy - 44, width: tpBoxW, height: 44, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
   page.drawRectangle({ x: 48 + tpBoxW + 8, y: cy - 44, width: tpBoxW, height: 44, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('PARTNER ROUTING LOAD', { x: 60, y: cy - 14, size: 7, font: bold, color: MUTED })
-  page.drawText(routingLoad.length > 40 ? routingLoad.slice(0, 37) + '…' : routingLoad, { x: 60, y: cy - 32, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
-  page.drawText('BILLING MODEL', { x: 56 + tpBoxW, y: cy - 14, size: 7, font: bold, color: MUTED })
-  page.drawText(billingModel.length > 40 ? billingModel.slice(0, 37) + '…' : billingModel, { x: 56 + tpBoxW, y: cy - 32, size: 11, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  page.drawText('REPEATABLE DELIVERABLE', { x: 60, y: cy - 14, size: 7, font: bold, color: MUTED })
+  page.drawText(repeatable.length > 42 ? repeatable.slice(0, 39) + '...' : repeatable, { x: 60, y: cy - 32, size: 10, font: bold, color: INK, maxWidth: tpBoxW - 20 })
+  page.drawText('RECOMMENDED MONETIZATION', { x: 56 + tpBoxW, y: cy - 14, size: 7, font: bold, color: MUTED })
+  page.drawText(monetization.length > 42 ? monetization.slice(0, 39) + '...' : monetization, { x: 56 + tpBoxW, y: cy - 32, size: 10, font: bold, color: INK, maxWidth: tpBoxW - 20 })
   cy -= 60
 
-  const coverBody2 = 'Inside: the diagnosis, six capacity dimensions, agent-interface position, prescribed Company Brain + Service App MCP deployment, and a 30-day plan to first live Agent Job.'
+  const coverBody2 = 'Inside: the thesis, your prescription (Service App, monetization, studio track), the first deployment, the two studio tracks, and a 30-day launch plan.'
   for (const line of wrap(coverBody2, regular, 10, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10, font: regular, color: rgb(0.78, 0.88, 0.83) }); cy -= 16 }
   page.drawText('AI Agentship · aiagentship.com', { x: 48, y: 38, size: 8, font: regular, color: rgb(0.75, 0.86, 0.81) })
   page.drawText(`Confidential, prepared for ${company}`, { x: W - 48 - 190, y: 38, size: 8, font: regular, color: rgb(0.75, 0.86, 0.81) })
 
-  // ── Page 2: Diagnosis ─────────────────────────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · Diagnosis')
-  heading('01 // Diagnosis', 'Where your throughput is capped', execSummary || `${company} scores ${pct(internalOpsScore)}/100 on throughput readiness. Internal Ops is ${pct(internalOpsScore)}/100 and External Legibility is ${pct(externalLegibilityScore)}/100, which makes ${weaker} the weaker half.`)
-
-  ensure(170)
-  const cardW = (CW - 16) / 2
-  const cardTop = y
-  page.drawRectangle({ x: M, y: cardTop - 124, width: cardW, height: 124, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawRectangle({ x: M + cardW + 16, y: cardTop - 124, width: cardW, height: 124, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText(`INTERNAL OPS ${pct(internalOpsScore)}/100`, { x: M + 12, y: cardTop - 22, size: 8, font: bold, color: GREEN })
-  let ty = cardTop - 44
-  for (const line of wrap('Documents, data, decisions, delivery. How the firm turns incoming work into decisions and delivery through Company Brain, governed agents and approval gates.', regular, 9, cardW - 24)) { page.drawText(line, { x: M + 12, y: ty, size: 9, font: regular, color: INK }); ty -= 12.5 }
-  page.drawText(`${pct(r.internalGap)} gap points across four dimensions`, { x: M + 12, y: cardTop - 108, size: 8, font: regular, color: MUTED })
-  page.drawText(`EXTERNAL LEGIBILITY ${pct(externalLegibilityScore)}/100`, { x: M + cardW + 28, y: cardTop - 22, size: 8, font: bold, color: GREEN })
-  ty = cardTop - 44
-  for (const line of wrap('Client-facing AI-native UI and agent access. How clients and their agents meet the firm: interface, agent product, website and actions a client agent can call.', regular, 9, cardW - 24)) { page.drawText(line, { x: M + cardW + 28, y: ty, size: 9, font: regular, color: INK }); ty -= 12.5 }
-  page.drawText(`Agent interface: ${labelOf(ladder.label)}`, { x: M + cardW + 28, y: cardTop - 108, size: 8, font: regular, color: MUTED })
-  y = cardTop - 142
-
+  // ── 01 Thesis ─────────────────────────────────────────────────────────
+  addPage('AI Agentship · Service-as-Software Blueprint · Thesis')
+  heading('01 // The thesis', 'From billable hours to agent subscriptions', 'The unit of professional services is changing: clients no longer only buy human time, they send AI agents to do first-pass work. Firms that package their expertise as callable software become the subscription those agents pay for.')
+  text('Every client question, review and quick clarification currently runs through a partner or senior associate. Revenue scales with headcount, partner time caps the firm, and most of your best answers are never billed at all.', { size: 9.6, gap: 6 })
+  text('Service-as-Software changes the unit: your proprietary rules and precedents become a Service App - MCP service software with named tools - that your clients\' AI agents subscribe to and call. Partners move from answering every question to approving what leaves the firm. The firm earns recurring revenue per call and per workspace, not per hour.', { size: 9.6, gap: 10 })
   divider()
-  if (rootCause) {
-    text('ROOT CAUSE', { size: 8, bold: true, color: GREEN, gap: 4 })
-    text(rootCause, { size: 9.4, color: INK, gap: 10 })
-  }
-  if (drivers.length) {
-    text('READINESS DRIVERS', { size: 8, bold: true, color: GREEN, gap: 4 })
-    for (const driver of drivers.slice(0, 3)) {
-      ensure(30)
-      const ev = Array.isArray(driver.evidence) ? driver.evidence.join('; ') : ''
-      text(`${labelOf(driver.severity, 'Moderate')}: ${labelOf(driver.driver)}`, { size: 9.2, bold: true, color: INK, gap: 1 })
-      if (ev) text(ev, { size: 8.4, color: MUTED, gap: 5 })
-    }
-    y -= 4
-  }
-  divider()
-  text('THROUGHPUT CONTEXT', { size: 8, bold: true, color: GREEN, gap: 4 })
-  rich('Senior partner time in review/rework:', routingLoad, { gap: 3 })
-  rich('Billing model:', billingModel, { gap: 3 })
-  rich('Top reported constraint:', bottleneck, { gap: 6 })
-  text('Service-as-Software frames value as organizational throughput, revenue capacity per partner, and payroll leverage — not "saving hours on tasks." The first Agent Job clears the constraint above before adding surface area elsewhere.', { size: 8, color: MUTED, gap: 0 })
-
-  divider()
-  text('THE SHORTEST PATH FORWARD', { size: 8, bold: true, color: GREEN, gap: 4 })
-  rich('Weakest dimension:', `${weakest.label} (${weakest.score}/100)`, { gap: 3 })
-  rich('Strongest dimension:', `${strongest.label} (${strongest.score}/100)`, { gap: 3 })
-  rich('Biggest reported gap:', clean(answers.throughput_bottleneck || 'Not answered'), { gap: 3 })
-  rich('First AI-Native App:', `${labelOf(firstApp.type)} — ${labelOf(firstApp.name)}. ${labelOf(firstApp.why)}`, { gap: 6 })
-  text('Readiness = 100 − weighted gap. Every question scored on same rubric; scores deterministic from answers. Narrative and market context are interpretation only; never recalculate score. This report is not a guarantee.', { size: 8, color: MUTED, gap: 0 })
-
-  // ── Page 3+: Internal ─────────────────────────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · Internal readiness')
-  heading(`02 // Internal readiness · ${pct(internalOpsScore)}/100`, 'The systems behind the work', 'Internal readiness covers four dimensions: documents, data, decisions and delivery. Each scored from answers and paired with what good looks like and first move.')
-
-  const dimBlock = (key: string) => {
-    const d = dims[key] || {}
-    const meta = DIM_META[key]
-    ensure(120)
-    const score = pct(d.score)
-    page.drawText(meta.title, { x: M, y: y - 12, size: 12, font: bold, color: INK })
-    page.drawText(`${score}/100`, { x: W - M - 48, y: y - 12, size: 12, font: bold, color: GREEN })
-    y -= 16
-    page.drawText(meta.sub, { x: M, y: y - 8, size: 8, font: regular, color: MUTED })
-    y -= 16
-    page.drawRectangle({ x: M, y: y - 6, width: CW, height: 6, color: rgb(0.93, 0.93, 0.95) })
-    if (score > 0) page.drawRectangle({ x: M, y: y - 6, width: (CW * score) / 100, height: 6, color: score >= 75 ? GREEN : score >= 50 ? AMBER : RED })
-    y -= 16
-    text(`${labelOf(d.rating, 'Not rated')} · gap ${pct(d.gap)}/100`, { size: 8, color: MUTED, gap: 5 })
-    for (const id of DIM_IDS[key] || []) {
-      rich(`${LABELS[id] || id}:`, textOf(id), { size: 8.6, gap: 2 })
-    }
-    rich('What good looks like:', meta.good, { size: 8.6, gap: 2 })
-    rich('First move:', meta.move, { size: 8.6, gap: 8 })
-    divider()
-  }
-  for (const key of ['documents', 'data', 'decisions', 'delivery']) dimBlock(key)
-
-  // ── Page 4+: External ─────────────────────────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · External readiness')
-  heading(`03 // External readiness · ${pct(externalLegibilityScore)}/100`, 'The layer your clients and their agents touch', 'External readiness covers client-facing AI-native UI and agent-native access. Asks how clients meet you today, and how easily their agents can use the firm directly.')
-  dimBlock('client_interface')
-  dimBlock('client_access')
-
-  ensure(150)
-  text('YOUR POSITION ON THE AGENT INTERFACE LADDER', { size: 8, bold: true, color: GREEN, gap: 6 })
-  for (const l of LADDER) {
-    ensure(24)
-    const current = Number(ladder.level) === l.level
-    if (current) page.drawRectangle({ x: M - 4, y: y - 18, width: CW + 8, height: 23, color: SOFT })
-    page.drawText(`${l.level}. ${l.label}`, { x: M, y: y - 12, size: 9.2, font: bold, color: current ? GREEN : INK })
-    page.drawText(l.desc, { x: M + 170, y: y - 12, size: 8.6, font: regular, color: current ? INK : MUTED })
-    if (current) page.drawText('You are here', { x: W - M - 58, y: y - 12, size: 8, font: bold, color: GREEN })
-    y -= 23
+  text('WHAT CHANGES FOR YOUR FIRM', { size: 8, bold: true, color: GREEN, gap: 4 })
+  const shifts: Array<[string, string]> = [
+    ['Unit of sale', 'Billable hour -> metered agent call + workspace subscription'],
+    ['Partner role', 'Router of every question -> approver of what leaves the firm'],
+    ['Knowledge', 'In people\'s heads -> versioned Company Brain rules your agents read'],
+    ['Scaling', 'Linear headcount -> recurring software revenue'],
+  ]
+  for (const [k, v] of shifts) {
+    ensure(20)
+    page.drawText(k, { x: M, y: y - 10, size: 9, font: bold, color: INK })
+    page.drawText(v, { x: M + 150, y: y - 10, size: 9, font: regular, color: MUTED })
+    y -= 18
   }
   y -= 6
-  rich('Your next step:', labelOf(ladder.next, 'Answer client interface question to place firm on ladder.'), { size: 9, gap: 0 })
+  labelValue('Your repeatable deliverable:', repeatable)
+  labelValue('Your clients\' AI posture:', clientsAi)
 
-  // ── Page 5: Prescribed deployment ─────────────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · Prescribed Deployment')
-  heading('04 // Prescribed First Deployment', 'Company Brain + Service App MCP', 'The wedge: one Company Brain, one Agent Job, one approval gate. Based on your bottleneck, firm truth locations and approval channel.')
+  // ── 02 Prescription ──────────────────────────────────────────────────
+  addPage('AI Agentship · Service-as-Software Blueprint · Prescription')
+  heading('02 // Your prescription', 'Three decisions that start your subscription', 'Everything below is derived from your answers. Each card is one decision: what to sell, how to charge, and how to build it.')
 
-  const numberedStep = (num: string, title: string, body: string) => {
+  const prescription = (n: string, label: string, value: string, detail: string) => {
+    ensure(96)
+    page.drawRectangle({ x: M, y: y - 92, width: CW, height: 92, color: WHITE, borderColor: LINE, borderWidth: 0.8 })
+    page.drawRectangle({ x: M, y: y - 92, width: 4, height: 92, color: GREEN })
+    page.drawText(`${n} // ${label.toUpperCase()}`, { x: M + 16, y: y - 18, size: 7.5, font: bold, color: MUTED })
+    page.drawText(clean(value), { x: M + 16, y: y - 36, size: 13, font: bold, color: GREEN, maxWidth: CW - 32 })
+    let ly = y - 52
+    for (const line of wrap(detail, regular, 8.6, CW - 36).slice(0, 3)) {
+      page.drawText(line, { x: M + 16, y: ly, size: 8.6, font: regular, color: INK })
+      ly -= 11.5
+    }
+    y -= 104
+  }
+
+  prescription('1', 'Top Service App candidate', firstApp.name, firstApp.why + (Array.isArray(firstApp.mcpTools) && firstApp.mcpTools.length ? ' MCP tools: ' + firstApp.mcpTools.join(', ') + '.' : ''))
+  prescription('2', 'Recommended monetization model', monetization, 'Priced per call and per workspace, with a tier that includes partner sign-off. You set the price; the retainer tunes the rules.')
+  prescription('3', 'Recommended studio track', studioTrack, studioTrack.startsWith('Track 2')
+    ? 'Your risk gate and client adoption justify the full product: internal workspace, external interfaces and agent-native apps on one foundation.'
+    : 'Start with one Service App: fastest path to a live subscription, then expand on the same foundation.')
+
+  ensure(70)
+  page.drawRectangle({ x: M, y: y - 58, width: CW, height: 58, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
+  page.drawText('ESTIMATED RECURRING REVENUE CAPACITY', { x: M + 12, y: y - 16, size: 7.5, font: bold, color: MUTED })
+  page.drawText(`$${capacityUsd.toLocaleString()}/yr`, { x: M + 12, y: y - 38, size: 18, font: bold, color: GREEN })
+  page.drawText(clean(`Unbilled question frequency: ${unbilled || 'not answered'} | Sign-off requirement: ${signoff || 'not answered'}`), { x: M + 12, y: y - 51, size: 8, font: regular, color: INK })
+  y -= 70
+
+  // ── 03 First deployment ──────────────────────────────────────────────
+  addPage('AI Agentship · Service-as-Software Blueprint · First deployment')
+  heading('03 // Prescribed first deployment', 'One Company Brain + one Service App MCP', 'The wedge: one brain, one app, one approval gate. Ship this before anything else.')
+
+  const step = (num: string, title: string, body: string) => {
     ensure(46)
     page.drawRectangle({ x: M, y: y - 20, width: 18, height: 18, color: GREEN })
     page.drawText(num, { x: M + 6, y: y - 15, size: 9, font: bold, color: WHITE })
@@ -423,92 +272,67 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     y -= 24
     text(body, { size: 9.2, color: INK, indent: 28, gap: 8 })
   }
-  numberedStep('1', 'Install Permissioned Company Brain', deployment.step1)
-  numberedStep('2', 'Deploy Service App via MCP Server', deployment.step2)
-  numberedStep('3', 'Wire Approval Gate', deployment.step3)
+  step('1', 'Install Permissioned Company Brain', deployment.step1)
+  step('2', 'Deploy Service App via MCP Server', deployment.step2)
+  step('3', 'Wire Approval Gate', deployment.step3)
 
-  ensure(80)
+  ensure(90)
   page.drawRectangle({ x: M, y: y - 64, width: CW, height: 64, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('ESTIMATED RECURRING REVENUE CAPACITY', { x: M + 12, y: y - 16, size: 7.5, font: bold, color: MUTED })
-  page.drawText(`$${trappedCapacityDollars.toLocaleString()}/yr`, { x: M + 12, y: y - 34, size: 16, font: bold, color: GREEN })
-  page.drawText(`Unbilled-question frequency: ${routingLoad} · Approval gate: ${approvalChannel}`, { x: M + 12, y: y - 50, size: 8.4, font: regular, color: INK })
+  page.drawText('HUMAN-IN-THE-LOOP BY DEFAULT', { x: M + 12, y: y - 16, size: 7.5, font: bold, color: MUTED })
+  page.drawText(`Every release pauses in ${channel}.`, { x: M + 12, y: y - 34, size: 13, font: bold, color: GREEN })
+  page.drawText(clean(`Approve, Edit or Reject. ${signoff ? 'Sign-off required for: ' + signoff + '. ' : ''}Your edit feeds back into SKILL.md, so the next call is sharper.`), { x: M + 12, y: y - 50, size: 8.6, font: regular, color: INK })
   y -= 78
 
-  rich('Recommended monetization model:', String(r.monetizationModel || 'Workspace subscription or metered calls, decided with the partner.'), { size: 9, gap: 5 })
-  rich('Recommended studio track:', String(r.studioTrack || 'Track 1: Service App first, then expand.'), { size: 9, gap: 8 })
-
   ensure(150)
-  text('APPROVAL CHANNEL PREVIEW', { size: 8, bold: true, color: GREEN, gap: 4 })
-  text(`Every external action runs through an Approve · Edit · Reject card in ${approvalChannel}. Your edit feeds back into SKILL.md, so the next run is sharper.`, { size: 9, color: INK, gap: 8 })
-
-  const preview = [
-    `AI Agentship - Approve / Edit / Reject Card (${approvalChannel})`,
+  text('APPROVAL CARD PREVIEW', { size: 8, bold: true, color: GREEN, gap: 4 })
+  const cardLines = [
+    `AI Agentship - Approve / Edit / Reject (${channel})`,
     '',
     '+-----------------------------------------------------------+',
-    '|  Client Input Recovery Agent - Action Required             |',
+    '|  Service App - Action Required                            |',
     '|  ---------------------------------------------------------|',
-    '|  Client: Acme Manufacturing                                |',
-    '|  Missing: Signed SOW, PO number, data room access           |',
-    '|  Deadline: 2026-01-15 (3 days remaining)                    |',
-    '|                                                            |',
-    '|  Evidence:                                                 |',
-    '|  - Email thread: client-request-#442                        |',
-    '|  - Data room: /deals/acme-2026-q1 (3 docs uncited)          |',
-    '|                                                            |',
-    '|  [ Approve ]    [ Edit scope ]    [ Reject & reassign ]     |',
-    '|                                                            |',
-    '|  Your edit feeds back into SKILL.md -> next run sharper     |',
+    '|  Client agent requested: Contract review, 12 pages        |',
+    '|  Draft ready: 7 redlines, 3 precedent citations           |',
+    '|  Fee: metered call (1 credit)                              |',
+    '|                                                           |',
+    '|  [ Approve & release ]  [ Edit redlines ]  [ Reject ]     |',
+    '|                                                           |',
+    '|  Your edit feeds SKILL.md -> next call sharper            |',
     '+-----------------------------------------------------------+',
-  ].join('\n')
-  ensure(160)
-  for (const line of preview.split('\n')) {
+  ]
+  for (const line of cardLines) {
     ensure(10)
     page.drawText(clean(line), { x: M, y: y - 8, size: 7.4, font: regular, color: INK })
     y -= 10
   }
 
-  // ── Page 6: stack ─────────────────────────────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · The AI-Native operation')
-  heading('05 // The AI-Native operation', 'Documents, data, decisions, delivery', 'Four building blocks we install. Each turns a different part of firm into operating system agents can run and people trust.')
-  const pillars: Array<[string, string, string, string]> = [
-    ['01 // DOCUMENTS', 'Agentic Document Processing', 'Agentic Document Processing turns PDFs, contracts, statements and forms into structured, cited data. Every extracted field has source page. Extraction schemas, page-level citations, cross-document tie-outs, exception queue, verified output synced to systems.', textOf('document_workflow')],
-    ['02 // DATA', 'Company Brain', 'Company Brain is shared memory every agent reads: seven collections, permissioned, versioned, owned by your firm.', textOf('company_brain')],
-    ['03 // DECISIONS', 'Decision intelligence', 'Decision intelligence turns live data and documents into verified decisions. Agents draft and rank; person approves in one click. Company Harness brings model routing, deterministic verification, approval gates in Slack/Telegram and audit trail.', textOf('approval_process')],
-    ['04 // DELIVERY', 'Agent-led delivery', 'Agent-led delivery turns approved decision into tracked work with owner, deadline and review gate, on Harness you own. Agent Factory gives agent roles owner, threshold, first AI-Native App and re-score at handoff.', textOf('delivery_model')],
-  ]
-  for (const [kicker, title, body, answer] of pillars) {
-    ensure(110)
-    text(kicker, { size: 8, bold: true, color: GREEN, gap: 2 })
-    text(title, { size: 12, bold: true, color: INK, gap: 3 })
-    text(body, { size: 9, color: INK, gap: 3 })
-    rich('Your answer:', answer, { size: 8.6, color: MUTED, gap: 10 })
-    divider()
+  // ── 04 Tracks ────────────────────────────────────────────────────────
+  addPage('AI Agentship · Service-as-Software Blueprint · Studio tracks')
+  heading('04 // Two studio tracks', 'Start with the subscription or build the whole product', 'Same studio, same rules engine, different scope.')
+  const track = (label: string, title: string, body: string, points: string[], recommended: boolean) => {
+    ensure(150)
+    page.drawRectangle({ x: M, y: y - 146, width: CW, height: 146, color: WHITE, borderColor: recommended ? GREEN : LINE, borderWidth: recommended ? 2 : 0.8 })
+    if (recommended) page.drawRectangle({ x: M, y: y - 20, width: CW, height: 20, color: GREEN })
+    page.drawText(label.toUpperCase(), { x: M + 14, y: y - 14, size: 7.5, font: bold, color: recommended ? WHITE : MUTED })
+    page.drawText(title, { x: M + 14, y: y - 38, size: 12.5, font: bold, color: INK })
+    let ly = y - 52
+    for (const line of wrap(body, regular, 8.6, CW - 28).slice(0, 2)) { page.drawText(line, { x: M + 14, y: ly, size: 8.6, font: regular, color: INK }); ly -= 11.5 }
+    ly -= 4
+    for (const p of points) { page.drawText(clean('- ' + p), { x: M + 14, y: ly, size: 8.4, font: regular, color: MUTED }); ly -= 10.5 }
+    y -= 158
   }
-  text('We do not bolt chatbot onto messy process. Model needs decision foundation: documents agents can read, data they can trust, decisions person can approve, delivery work they can carry. That is order of this plan.', { size: 9, color: MUTED, gap: 0 })
+  const isTrack2 = studioTrack.startsWith('Track 2')
+  track('Track 1', 'Service Apps for AI Agents', 'One practice area as callable service software: your clients\' agents subscribe, call, and pay. Fast to launch.', ['MCP service endpoints with named tools', 'Subscription or metered-call monetization', 'Partner sign-off gates in Slack, Teams or Telegram', 'Weeks, not quarters, to first live subscription'], !isTrack2)
+  track('Track 2', 'Full AI-Native Apps', 'The complete product: internal workspace, client interfaces and agent-native apps on one foundation.', ['Internal agent workspace for your team', 'Client-facing interfaces and Agent Apps', 'Company Brain + domain-specific Company Harness', 'Full lifecycle from architecture to retainer'], isTrack2)
 
-  // ── Page 6: prescribed Agent Job + plan ─────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · Prescribed Agent Job and 30-day plan')
-  heading('06 // Prescribed Agent Job', 'The governed digital role we mint first', 'The Agent Factory mints one Agent Job at your bottleneck. It has explicit inputs, outputs, quality bars, permissions and a human feedback loop.')
-  ensure(90)
-  page.drawRectangle({ x: M, y: y - 84, width: CW, height: 84, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('FIRST AGENT JOB', { x: M + 12, y: y - 18, size: 7.5, font: bold, color: GREEN })
-  page.drawText(`${labelOf(firstApp.name)}`, { x: M + 12, y: y - 34, size: 13, font: bold, color: INK, maxWidth: CW - 24 })
-  let fy = y - 46
-  for (const line of wrap(labelOf(firstApp.why), regular, 8.6, CW - 24).slice(0, 3)) { page.drawText(line, { x: M + 12, y: fy, size: 8.6, font: regular, color: INK }); fy -= 11.5 }
-  y -= 100
-  const tools = Array.isArray(firstApp.mcpTools) ? firstApp.mcpTools : []
-  rich('MCP tools included in this Agent Job:', tools.length ? tools.join(', ') : 'Scoped with the deployment.', { size: 8.8, gap: 6 })
-  rich('Recurring revenue capacity:', `${trappedCapacity} ($${trappedCapacityDollars.toLocaleString()}/yr)`, { size: 8.8, gap: 6 })
-  rich('Approval gate channel:', `${approvalChannel}. Every external action runs through Approve · Edit · Reject with clickable citations.`, { size: 8.8, gap: 6 })
-
-  // ── Page 7: 30-day plan ───────────────────────────────────────────────
-  addPage('AI Agentship · Service-as-Software Blueprint · 30-day plan')
-  heading('07 // Your 30-day plan', 'From throughput gap to running Agent Job', 'Four weeks, one foundation, one Agent Job live. Every week ends in gate: no gate, no next week.')
+  // ── 05 Launch plan ───────────────────────────────────────────────────
+  addPage('AI Agentship · Service-as-Software Blueprint · 30-day launch plan')
+  heading('05 // Your 30-day launch plan', 'From repeatable deliverable to live subscription', 'Four weeks, one Service App live. Every week ends in a gate: no gate, no next week.')
   const weeks: Array<[string, string]> = [
-    ['Week 1 · Decision foundation', 'Stand up Company Brain collections, connect first two systems, write approval matrix and capture baseline with five real examples.'],
-    [`Week 2 · Mint first Agent Job: ${labelOf(firstApp.name)}`, 'Install the Agent Job on your Company Harness, with approval gate on every external action. Run UAT on five examples and record the golden eval set.'],
-    ['Week 3 · Client-facing layer', 'Open client interface: structured intake, answers and status in channel clients already use, with human approval card before anything external sent. Publish llms.txt and agents.txt if website behind.'],
-    ['Week 4 · Agent-native action and re-score', 'Expose one capability as MCP or WebMCP action (or AI Assistant), re-run Service-as-Software Blueprint, decide retainer or next department.'],
+    ['Week 1 · Rules extraction', `Codify the rules behind ${repeatable || 'your first deliverable'}: inputs, exceptions, edge cases, house style. Build the golden eval set with five real examples.`],
+    ['Week 2 · Company Brain + MCP app', `Connect your document and communication systems with zero migration. Ship ${firstApp.name} with its first tools and a partner approval gate.`],
+    ['Week 3 · First client agent + pricing', `Wire ${channel} Approve / Edit / Reject cards. Set the meter: price per call and the workspace tier that includes partner sign-off. Onboard one client agent.`],
+    ['Week 4 · Measure and expand', 'Track calls, approvals, edits and recurring revenue. Add the next tool or the next practice area only when the first passes review.'],
   ]
   for (const [title, body] of weeks) {
     ensure(54)
@@ -518,63 +342,29 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
     for (const l of wrap(body, regular, 8.8, CW - 16).slice(0, 3)) { page.drawText(l, { x: M + 12, y: wy, size: 8.8, font: regular, color: MUTED }); wy -= 11.5 }
     y -= 58
   }
-  const quickWins: string[] = []
-  if (pct((dims.documents || {}).score) < 60) quickWins.push('Turn three most frequent client documents into extraction templates, each field tied to page citation.')
-  if (pct((dims.data || {}).score) < 60) quickWins.push('Create seven Company Brain collections and put owner on each before adding another agent.')
-  if (pct((dims.decisions || {}).score) < 60) quickWins.push('Write approval matrix and put every external send, payment and record change behind human approval card.')
-  if (pct((dims.client_interface || {}).score) < 60) quickWins.push('Move one client request flow into structured intake and answer it in channel clients already use.')
-  if (pct((dims.client_access || {}).score) < 60) quickWins.push('Publish llms.txt and agents.txt, then expose one high-value action agent can call.')
-  if (!quickWins.length) quickWins.push('Run one live workflow with agent and human approval gate; record five real examples as eval baseline.')
   ensure(70)
-  text('QUICK WINS TO START NOW', { size: 8, bold: true, color: GREEN, gap: 4 })
-  for (const win of quickWins) text(`- ${win}`, { size: 8.8, gap: 2 })
-  y -= 6
-  text('GUARDRAILS WE INSTALL FROM DAY ONE', { size: 8, bold: true, color: GREEN, gap: 4 })
-  const guardrails = ['Humans approve external sends, payments and record changes; agent never approves own action.', 'Every extracted field cites source page; every automated call leaves audit trail.', 'Permissions scoped per agent and per collection; credentials stay in your name.', 'First automation measured against five real examples before expands.']
-  for (const g of guardrails) text(`- ${g}`, { size: 8.8, gap: 2 })
+  text('GUARDRAILS FROM DAY ONE', { size: 8, bold: true, color: GREEN, gap: 4 })
+  for (const g of [
+    'A partner approves every release; an agent never approves its own action.',
+    'Answers are scoped to approved precedents in your Company Brain, with an audit trail per call.',
+    'Every extracted field cites its source page.',
+    'The first Service App is measured against five real examples before it expands.',
+  ]) text(`- ${g}`, { size: 8.8, gap: 2 })
 
-  // Market context
-  addPage('AI Agentship · Service-as-Software Blueprint · Market context')
-  heading('08 // Market context', 'What public research adds', 'These signals come from public web research run at time of diagnostic. Context, not scores; every finding cites source.')
-  if (signals.length) {
-    for (const signal of signals.slice(0, 5)) {
-      ensure(54)
-      page.drawText(labelOf(signal.title, 'Public signal'), { x: M, y: y - 10, size: 10, font: bold, color: INK, maxWidth: CW })
-      y -= 17
-      let sy = y
-      for (const l of wrap(labelOf(signal.finding, ''), regular, 8.8, CW).slice(0, 4)) { page.drawText(l, { x: M, y: sy - 9, size: 8.8, font: regular, color: INK }); sy -= 12 }
-      y = sy - 2
-      const urlLines = wrap(labelOf(signal.url, ''), regular, 7.8, CW)
-      for (const l of urlLines.slice(0, 2)) { page.drawText(l, { x: M, y: y - 8, size: 7.8, font: regular, color: GREEN }); y -= 10.5 }
-      y -= 10
-      page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.5, color: LINE })
-      y -= 8
-    }
-  } else {
-    rich('No public research signals returned for this firm:', 'report built from diagnostic answers only. Narrative interprets deterministic readiness scores and does not assume external benchmarks.', { size: 9, gap: 10 })
-  }
-  if (sources.length) {
-    text('SOURCES', { size: 8, bold: true, color: GREEN, gap: 4 })
-    for (const src of sources.slice(0, 6)) {
-      text(`- ${labelOf(src.title, labelOf(src.url))} (${labelOf(src.url)})`, { size: 8, color: MUTED, gap: 1 })
-    }
-  }
-  text('Research collected to add market context only. If research unavailable, not simulated and nothing cited. No external statistic overrides readiness score.', { size: 8, color: MUTED, gap: 0 })
-
-  // Final step
+  // ── 06 Next step ────────────────────────────────────────────────────
   addPage('AI Agentship · Service-as-Software Blueprint · Next step')
-  heading('09 // Next step', 'Turn this plan into first Agent Job', `${company} has ${pct(internalOpsScore)}/100 throughput readiness score, with ${weaker} weaker half. Next step is 30-minute scoping call to confirm first Agent Job and 30-day plan.`)
+  heading('06 // Next step', 'Turn this blueprint into your first live Service App', `${company} is positioned for ${studioTrack.startsWith('Track 2') ? 'the full AI-Native App' : 'a first Service App'}, with an estimated $${capacityUsd.toLocaleString()}/yr in recurring revenue capacity. Book a 30-minute scoping call to confirm the first app and the launch plan.`)
+
   ensure(110)
-  const bookingUrl = clean(labelOf(model.booking_url ?? 'https://cal.com/rajivbhusalapp/ai-native-app-scope', 'https://cal.com/rajivbhusalapp/ai-native-app-scope'))
-  const stepCardTop = y
-  page.drawRectangle({ x: M, y: stepCardTop - 58, width: CW, height: 58, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
-  page.drawText('Book your scoping call', { x: M + 12, y: stepCardTop - 19, size: 12, font: bold, color: GREEN })
-  page.drawText('30 minutes with a Forward-Deployed Architect.', { x: M + 12, y: stepCardTop - 35, size: 9, font: regular, color: INK, maxWidth: CW - 24 })
-  page.drawText('Leave with the first Agent Job scoped and the 30-day plan agreed.', { x: M + 12, y: stepCardTop - 49, size: 8.4, font: regular, color: MUTED })
+  const cardTop = y
+  page.drawRectangle({ x: M, y: cardTop - 58, width: CW, height: 58, color: SOFT, borderColor: LINE, borderWidth: 0.8 })
+  page.drawText('Book your scoping call', { x: M + 12, y: cardTop - 19, size: 12, font: bold, color: GREEN })
+  page.drawText('30 minutes with a Forward-Deployed Architect.', { x: M + 12, y: cardTop - 35, size: 9, font: regular, color: INK, maxWidth: CW - 24 })
+  page.drawText('You leave with the first Service App scoped and the 30-day plan agreed.', { x: M + 12, y: cardTop - 49, size: 8.4, font: regular, color: MUTED })
   const buttonX = M + 12
   const buttonW = 220
   const buttonH = 30
-  const buttonY = stepCardTop - 58 - 14 - buttonH
+  const buttonY = cardTop - 58 - 14 - buttonH
   page.drawRectangle({ x: buttonX, y: buttonY, width: buttonW, height: buttonH, color: GREEN })
   page.drawText('Book a scoping call', { x: buttonX + 14, y: buttonY + 10.5, size: 10.5, font: bold, color: WHITE })
   const linkAnnotation = doc.context.obj({
@@ -586,8 +376,8 @@ async function renderReadinessPdf(model: AnyRecord): Promise<Uint8Array> {
   })
   page.node.addAnnot(doc.context.register(linkAnnotation))
   y = buttonY - 18
-  rich('What you own:', 'Company Brain, Company Harness configuration, app code, SKILL.md playbooks and infrastructure live in your accounts. Managed runtime and Partnership optional.', { size: 9, gap: 6 })
-  rich('About this report:', 'planning document built from diagnostic answers, with public research used only as cited market context. Not guarantee of outcomes. Scores use one rubric applied to every answer and never change because of narrative or research; no external benchmarks, financial estimates or expected savings assumed.', { size: 9, gap: 0 })
+  labelValue('What you own:', 'The Company Brain, the Service App code, the SKILL.md playbooks and the infrastructure live in your accounts.', { gap: 6 })
+  labelValue('About this report:', 'A planning document built from your diagnostic answers. Scores are deterministic from your answers; this is not a guarantee of outcomes.', { gap: 0 })
 
   drawFooter()
 
