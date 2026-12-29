@@ -347,16 +347,16 @@ export const AUDIENCES = {
   h2: 'Built for firms that sell expertise.',
   cards: [
     {
-      title: 'B2B consulting firms',
-      body: 'Run project delivery with agents: intake, scope, QA, utilization and billing readiness in one governed department.',
+      title: 'Consulting firms',
+      body: 'Turn a repeatable advisory deliverable into a Service App your clients’ AI agents subscribe to.',
     },
     {
-      title: 'Professional services firms',
-      body: 'Scale delivery without scaling headcount. Your people keep the judgment and the client relationship.',
+      title: 'Accounting, legal & advisory firms',
+      body: 'Sell your expertise as software: metered calls and workspace subscriptions, with partner sign-off gates.',
     },
     {
       title: 'Agencies',
-      body: 'Protect retainer margin: catch scope creep, recover missing inputs, and ship status reports without senior hours.',
+      body: 'Protect retainer margin: package your methods once, then serve every client agent from the same Service App.',
     },
   ],
 } as const

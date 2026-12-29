@@ -141,15 +141,15 @@ export function HomepageOrg() {
       <section className="py-16 px-6" aria-labelledby="three-users-h">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="section-eyebrow font-tech">THREE USERS // ONE FOUNDATION</span>
-            <h2 id="three-users-h" className="mt-3">Every AI-Native App serves one of three users.</h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">The same Company Brain and Harness behind all three. What changes is who is on the other side of the interface.</p>
+            <span className="section-eyebrow font-tech">THREE USERS // THE AGENT COMES FIRST</span>
+            <h2 id="three-users-h" className="mt-3">Every app serves one of three users. We start with the agent.</h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-muted-foreground">Selling expertise to your clients’ AI agents is the primary story. The same Company Brain and Harness sit behind all three.</p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              ['Internal Apps', 'Your agent team', 'Agent workspace and internal tools to collaborate, and to produce work for the business and clients.', 'User: your team'],
+              ['Agent Apps', 'Your clients’ agents', 'MCP tools, AI Plugins, A2A apps and AI Assistants. Service Apps that run long, with the Company Brain as the cog. This is where your expertise becomes a subscription.', 'User: an agent'],
               ['External Apps', 'Your clients, in their tools', 'Agent interfaces in Slack, Telegram, Discord, email and community, connected to the human UI.', 'User: your clients'],
-              ['Agent Apps', 'Your clients’ agents', 'MCP tools, AI Plugins, A2A apps and AI Assistants. Custom builds that run long, with the Company Brain as the cog.', 'User: an agent'],
+              ['Internal Apps', 'Your agent team', 'Agent workspace and internal tools to collaborate, and to produce work for the business and clients.', 'User: your team'],
             ].map(([title, user, body, tag]) => (
               <article key={title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <p className="font-tech text-[10px] uppercase tracking-[0.18em] text-slate-400">{tag}</p>
@@ -189,29 +189,29 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="problem-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">[ 04 // THE DECISION BOTTLENECK ]</span>
-          <h2 id="problem-h" className="mt-3">Your company is not short on intelligence. Decisions are capped by evidence, not models.</h2>
+          <span className="section-eyebrow font-tech">[ 04 // THE BILLABLE-HOURS TRAP ]</span>
+          <h2 id="problem-h" className="mt-3">Your expertise is capped by partner time.</h2>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            Client requests arrive in Slack, email, and calls. SOW terms sit in PDFs. Scope expands quietly. Handoffs wait on missing inputs. Utilization is guessed, rework is discovered late, and invoices go out incomplete.
+            Every client question, review and quick clarification runs through a partner or senior associate. Revenue scales only with headcount. Most expert answers are never billed, and your best knowledge walks out the door when people leave. Meanwhile your clients already ask AI first.
           </p>
           <p className="mt-4 max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 font-mono text-[11.5px] whitespace-nowrap text-slate-600">
-            MISSING_INPUTS → UNBILLED_SCOPE → DELAYED_DELIVERY → BILLING_ERRORS → SLOW_CASH → MARGIN_EROSION
+            PARTNER_REVIEW_QUEUE → DELAYED_DELIVERY → UNBILLED_EXPERTISE → SLOW_CASH → CAPPED_REVENUE
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><Search size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Stalled Client Inputs</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Missing documents, approvals, and credentials delay project milestones and delay milestone billing.</p>
+              <h3 className="mt-4 text-lg font-semibold">Partner Review Queue</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Every draft, question and decision waits for a partner. One reviewer is one reviewer’s worth of throughput, no matter how many people you employ.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><AlertTriangle size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Unbilled Scope &amp; Usage</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Extra requests, revision loops, and overages are absorbed without change orders or updated billing terms.</p>
+              <h3 className="mt-4 text-lg font-semibold">Unbilled Quick Questions</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Clients ask in Slack, email and calls. Most answers are never metered, so your best expertise is given away for free.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700"><ClipboardList size={18} aria-hidden="true" /></span>
-              <h3 className="mt-4 text-lg font-semibold">Billing Errors &amp; Slow Cash</h3>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Disconnected delivery and finance records cause invoice rework, write downs, and late collections.</p>
+              <h3 className="mt-4 text-lg font-semibold">Knowledge Walks Out the Door</h3>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">Proprietary rules and precedents live in people’s heads. When they leave, the firm relearns from scratch instead of compounding.</p>
             </article>
           </div>
         </div>
@@ -220,10 +220,10 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">THE SOLUTION</span>
-          <h2 id="solution-h" className="mt-3">AI-Native Apps, installed.</h2>
-          <h3 className="mt-3 text-lg font-semibold">One layer for the whole chain: data, documents, decisions, evidence, approval and delivery.</h3>
+          <h2 id="solution-h" className="mt-3">Service Apps, subscribed.</h2>
+          <h3 className="mt-3 text-lg font-semibold">Your expertise packaged as callable software your clients’ agents subscribe to.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
-            We connect your live data and documents, build a Company Brain from your services, clients, processes, templates and pricing rules, then run it on a governed Company Harness with an Agent Factory that mints domain-trained expert agents. Agentic Document Processing reads the messy documents, and an AI-native website makes the firm legible and actionable to agents. Agents source signals, read documents with citations, draft and rank decisions, verify every number, route approvals, and turn the approved decision into tracked work. Your people stay in control of client communication, pricing, legal judgment, and high-risk decisions.
+            We extract the proprietary rules behind your advisory work into an owned Company Brain, then ship a Service App on a domain-specific Company Harness: MCP service software with named tools your clients’ agents call. An Agent Factory mints and retrains the Agent Jobs inside it, Agentic Document Processing reads the messy files, and partner approval gates control every release. You earn per call and per workspace, not per hour, and your people stay in control of client communication, pricing, legal judgment and high-risk decisions.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
@@ -339,7 +339,7 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="closing-h">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Build the decision foundation. Run agent-led delivery. Own the stack.</h2>
+          <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Package the expertise. Subscribe the agents. Own the stack.</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">One AI-native operating stack: the Delivery OS, the Company Brain, the Company Harness, the Agent Factory, Agentic Document Processing and the AI-native website, all owned by you.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Score my AI-Native Ops →</Link>

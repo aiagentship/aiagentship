@@ -381,7 +381,7 @@ Service firms sell expertise, judgment, and deliverables. The commercial chain i
 
 ## Flagship entry use case
 
-While our Company Brain and 8-Layer Harness power departments across many verticals, our fastest two-week deployment wedge for service firms is the **Domain-Trained Project Management & Delivery Expert Agent**, automating SOW tracking, scope-creep detection, and client status reporting with Slack or Telegram approval.
+Our fastest wedge is the **Service App**: one repeatable advisory deliverable (contract review, tax review, diligence reading, tie-outs) packaged as MCP service software your clients’ AI agents subscribe to, with partner sign-off gates in Slack, Teams or Telegram.
 
 ## Production workflows
 
