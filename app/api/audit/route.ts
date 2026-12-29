@@ -7,7 +7,8 @@ import { auditPayload, isAuditType, isValidEmail, normalizeWebsiteUrl } from '@/
 import { dispatchAudit } from '@/lib/audit-dispatch'
 import { bookingUrlFor, withBookingContact } from '@/lib/booking-links'
 import { sendPlunkEmail, trackPlunkEvent } from '@/lib/plunk'
-import { buildDiagnosticAckEmail } from '@/lib/diagnostic-email'
+import { buildDiagnosticAckEmail, buildDiagnosticEmail } from '@/lib/diagnostic-email'
+import { put } from '@vercel/blob'
 
 const AUDIT_LABEL: Record<string, string> = {
   billable_leak: 'Billable-Hour Leak',
@@ -207,11 +208,72 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
         // An ack failure must not affect the visitor.
       }
 
-      // 2. Hand the full payload to n8n for the PDF + detailed email.
+      // 2. Generate the Service-as-Software Blueprint PDF and email it from the
+      // website itself, so the second email does not depend on the n8n runner.
+      try {
+        const pdfRes = await fetch(`${request.nextUrl.origin}/api/diagnostics-pdf`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: {
+              generated_at: new Date().toISOString(),
+              firm: {
+                company_name: companyName,
+                company_url: companyUrl,
+                first_name: firstName,
+                email,
+                firm_type: payload.firm_type,
+                firm_size: payload.firm_size,
+              },
+              readiness: payload.readiness,
+              answers: payload.answers,
+              booking_url: resolvedBooking,
+              analysis: {},
+            },
+          }),
+        })
+        if (pdfRes.ok) {
+          const pdfBytes = await pdfRes.arrayBuffer()
+          const blob = await put(
+            `blueprints/${email.replace(/[^a-zA-Z0-9]/g, '_')}/${Date.now()}.pdf`,
+            pdfBytes,
+            { access: 'public', contentType: 'application/pdf' },
+          )
+          const readinessObj = (payload.readiness ?? {}) as Record<string, unknown>
+          await sendPlunkEmail({
+            to: email,
+            subject: `Your Service-as-Software Blueprint - ${companyName || companyUrl}`,
+            body: buildDiagnosticEmail({
+              firstName,
+              companyName,
+              auditName: auditLabel,
+              readiness: {
+                overallScore: Number(readinessObj.overallScore) || 100 - payload.leak_score,
+                internalScore: Number(readinessObj.internalScore) || 0,
+                externalScore: Number(readinessObj.externalScore) || 0,
+                weakerHalf: String(readinessObj.weakerHalf || 'internal') as 'internal' | 'external' | 'both',
+                severity: payload.severity_tier,
+              },
+              score: 100 - payload.leak_score,
+              severity: payload.severity_tier,
+              bookingUrl: resolvedBooking,
+              pdfUrl: blob.url,
+              trappedCapacity: String(readinessObj.trappedPartnerCapacity || ''),
+              trappedCapacityDollars: Number(readinessObj.trappedPartnerCapacityDollars) || 0,
+            }),
+          })
+        } else {
+          console.warn('[audit] blueprint PDF generation failed:', pdfRes.status)
+        }
+      } catch (err) {
+        console.warn('[audit] blueprint email failed:', err)
+      }
+
+      // 3. Hand the full payload to n8n for your own workflow (CRM, alerts, etc.).
       const dispatched = await dispatchAudit(payload)
       if (!dispatched.ok) console.warn('[audit] n8n dispatch failed:', dispatched.error)
 
-      // 3. Record the conversion event.
+      // 4. Record the conversion event.
       try {
         await trackPlunkEvent({
           email,
