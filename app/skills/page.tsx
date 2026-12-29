@@ -34,6 +34,24 @@ const CONFIG_SNIPPET = `{
   }
 }`
 
+const DEMOS = [
+  {
+    title: 'Audit your firm’s website',
+    body: 'See your site the way an AI agent sees it: discovery, data quality and actionability, with the top fixes.',
+    prompt: 'Use the AI Agentship MCP. Call audit_website on my firm’s website <your-firm.com>. Give me the score, the three categories and the top fixes in plain language.',
+  },
+  {
+    title: 'Score your Service App readiness',
+    body: 'Which of your services can become software your clients’ agents subscribe to?',
+    prompt: 'Use the AI Agentship MCP. Call get_service_app_readiness_audit, ask me each question using its exact option strings, then call score_service_app_readiness with my answers and present my first Service App, monetization model and studio track.',
+  },
+  {
+    title: 'Plan your Service App deployment',
+    body: 'A 30-day plan to ship one Service App inside your own infrastructure.',
+    prompt: 'Use the AI Agentship MCP. Call plan_service_app_deployment with my deliverable <x>, approval channel <y>, sign-off requirement <z>, systems <a, b> and team size <n>. Walk me through the four weeks and the gates.',
+  },
+]
+
 export default function SkillsPage() {
   return (
     <ContentShell>
@@ -74,9 +92,27 @@ export default function SkillsPage() {
         </div>
       </section>
 
+      <section className="py-12 px-6" aria-labelledby="demos-h">
+        <div className="mx-auto max-w-7xl">
+          <span className="section-eyebrow font-tech">02 // RUN IT ON YOUR FIRM</span>
+          <h2 id="demos-h" className="mt-2">Three prompts that produce your outcome, not ours</h2>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Paste one into your own agent once it is connected. Each runs against your firm and returns something you can take to a partner: an audit, a prescription, a deployment plan for your infrastructure.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {DEMOS.map((demo) => (
+              <article key={demo.title} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">PROMPT</p>
+                <h3 className="mt-2 text-lg font-semibold">{demo.title}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{demo.body}</p>
+                <pre className="mt-4 flex-1 overflow-x-auto whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11.5px] leading-relaxed text-slate-700">{demo.prompt}</pre>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-12 px-6" aria-labelledby="skills-h">
         <div className="mx-auto max-w-7xl">
-          <span className="section-eyebrow font-tech">02 // FREE SKILLS</span>
+          <span className="section-eyebrow font-tech">03 // FREE SKILLS</span>
           <h2 id="skills-h" className="mt-2">SKILL.md packs, free to copy</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Each skill teaches an agent a repeatable method. Read the raw SKILL.md at its URL, paste it into your agent, or install it into your skills folder.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -94,7 +130,7 @@ export default function SkillsPage() {
 
       <section className="py-12 px-6" aria-labelledby="why-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">03 // WHY WE GIVE THESE AWAY</span>
+          <span className="section-eyebrow font-tech">04 // WHY WE GIVE THESE AWAY</span>
           <h2 id="why-h" className="mt-2">The proof is the call.</h2>
           <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">
             An agent that calls our MCP, audits a site and returns a score has already experienced the product. When your firm wants its own expertise packaged the same way, that is a Service App - Track 1 of our studio. Start with the free audit; the paid step is the build.

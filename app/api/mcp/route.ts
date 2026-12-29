@@ -90,6 +90,23 @@ export async function POST(request: NextRequest) {
           },
           annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
         },
+        {
+          name: 'plan_service_app_deployment',
+          description: 'Generate a phased Service App deployment plan for a professional services firm, designed to run in the firm’s own infrastructure: Company Brain connectors over their systems, MCP tools, approval gates and a 30-day launch sequence. Compute-only: stores nothing, sends nothing.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              repeatable_deliverable: { type: 'string', maxLength: 120, description: 'The repeatable advisory deliverable, e.g. Contract review & redlining, Tax return prep & review, Due diligence data rooms, Compliance evidence & filings, Financial statement tie-outs, Proposal & RFP responses.' },
+              approval_channel: { type: 'string', maxLength: 40, description: 'Where agents pause for human sign-off: Slack, Microsoft Teams, Telegram or Email.' },
+              partner_signoff_required: { type: 'string', maxLength: 120, description: 'Which outputs require partner sign-off, e.g. All client deliverables, Financial statements & filings, Legal opinions & contracts.' },
+              firm_systems: { type: 'array', items: { type: 'string', maxLength: 80 }, maxItems: 10, description: 'Where source documents live: Google Drive / SharePoint, Notion / Confluence, Slack / Microsoft Teams, CRM / ERP / Data Rooms.' },
+              team_size: { type: 'string', maxLength: 40, description: 'Team size: 1–10, 11–50, 51–200 or 200+ people.' },
+            },
+            required: ['repeatable_deliverable'],
+            additionalProperties: false,
+          },
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+        },
       ],
     }, headers)
   }
@@ -97,6 +114,54 @@ export async function POST(request: NextRequest) {
     const params = body.params ?? {}
     const name = String(params.name ?? '')
     const args = (params.arguments ?? {}) as Record<string, unknown>
+    if (name === 'plan_service_app_deployment') {
+      const deliverable = String(args.repeatable_deliverable ?? '').trim() || 'Contract review & redlining'
+      const channel = String(args.approval_channel ?? '').trim() || 'Slack'
+      const signoff = String(args.partner_signoff_required ?? '').trim() || 'All client deliverables'
+      const systems = Array.isArray(args.firm_systems) ? args.firm_systems.map(String).filter(Boolean) : ['Google Drive / SharePoint', 'Slack / Microsoft Teams']
+      const team = String(args.team_size ?? '').trim() || '11–50 people'
+
+      const toolMap: Record<string, string[]> = {
+        'Contract review & redlining': ['review_contract_clause', 'redline_suggest', 'cite_precedent'],
+        'Tax return prep & review': ['extract_return_fields', 'cross_check_figures', 'flag_positions'],
+        'Due diligence data rooms': ['index_data_room', 'extract_key_terms', 'tie_out_figures'],
+        'Compliance evidence & filings': ['map_obligation', 'check_evidence', 'prepare_filing'],
+        'Financial statement tie-outs': ['parse_statements', 'reconcile_figures', 'cite_source_page'],
+        'Proposal & RFP responses': ['extract_requirements', 'draft_section', 'check_compliance_matrix'],
+        'Recurring advisory memos': ['draft_memo', 'cite_sources', 'route_for_approval'],
+      }
+      const tools = toolMap[deliverable] ?? ['review_document', 'cite_source', 'route_for_approval']
+      const appName = deliverable.replace(/ & /g, ' ').replace(/[^a-zA-Z ]/g, '').trim() + ' Service App'
+
+      const plan = {
+        service_app: appName,
+        model: {
+          deliverable,
+          team_size: team,
+          brain_sources: systems,
+          approval_gate: channel,
+          signoff_required: signoff,
+          deployment: 'Your infrastructure: your cloud, your accounts, your data. AI Agentship installs; you own.',
+        },
+        mcp_tools: tools,
+        phases: [
+          { week: 'Week 1', focus: 'Rules extraction', actions: [`Codify the rules behind ${deliverable.toLowerCase()}: inputs, exceptions, edge cases, house style.`, 'Build a golden eval set from five real completed matters.', 'Name the partner who signs off and the exact outputs that leave the firm.'] },
+          { week: 'Week 2', focus: 'Company Brain + Service App MCP', actions: [`Connect ${systems.join(', ')} with zero migration.`, `Stand up the Service App MCP server with tools: ${tools.join(', ')}.`, 'Permission each source; keep client boundaries explicit.'] },
+          { week: 'Week 3', focus: 'Approval gate + pricing meter', actions: [`Wire ${channel} Approve / Edit / Reject cards for: ${signoff.toLowerCase()}.`, 'Set the meter: price per call and the workspace tier that includes partner sign-off.', 'Add the audit trail on every call.'] },
+          { week: 'Week 4', focus: 'First client agent + measure', actions: ['Onboard one client agent on the Service App.', 'Track calls, approvals, edits and recurring revenue.', 'Decide: next tool, next practice area, or retainer.'] },
+        ],
+        guardrails: [
+          'A partner approves every release; an agent never approves its own action.',
+          'Answers are scoped to approved precedents in the Company Brain.',
+          'Every extracted field cites its source page.',
+          'The first Service App is measured against five real examples before it expands.',
+        ],
+        you_own: ['The Company Brain content', 'The Service App code', 'The SKILL.md playbooks', 'The infrastructure and the client relationships'],
+        next_step: 'Bring this plan to a scoping call: https://cal.com/rajivbhusalapp/ai-native-app-scope',
+        note: 'Compute-only plan. Nothing was stored or sent. Estimates are planning ranges, not guarantees.',
+      }
+      return rpc(body.id, { content: [{ type: 'text', text: JSON.stringify(plan) }], structuredContent: plan, isError: false }, headers)
+    }
     if (name === 'audit_website') {
       const raw = String(args.url ?? '').trim()
       if (!raw) return rpcError(body.id, -32602, 'url is required')
