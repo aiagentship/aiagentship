@@ -26,7 +26,7 @@ const APPROVAL_CHANNELS = ['Slack', 'Microsoft Teams', 'Telegram', 'Email'] as c
 
 const STEP_LABELS = ['Firm & Buyer Profile', 'Repeatable Expertise & Leakage', 'Client AI Adoption & Risk Gate', 'Your Blueprint']
 
-const AGENT_PROMPT = 'Read https://aiagentship.com and https://aiagentship.com/what-we-ship/company-harness. I am a professional services firm that wants to sell expertise as software. Ask me about my repeatable advisory deliverables, how often partners answer unbilled quick questions, whether my clients already use AI for first-pass work, and which outputs require partner sign-off. Prescribe my first Service App, a monetization model (workspace subscription, metered calls, or hybrid with sign-off tier), and whether I should start with a Service App or a Full AI-Native App. Use AI Agentship’s Service-as-Software criteria.'
+const AGENT_PROMPT = 'Read https://aiagentship.com and https://aiagentship.com/what-we-ship/company-harness. I am a professional services firm that wants to sell expertise as software. Ask me about my repeatable advisory deliverables, how often partners answer unbilled quick questions, whether my clients already use AI for first-pass work, and which outputs require partner sign-off. You can also connect to the AI Agentship MCP Service App at https://aiagentship.com/api/mcp and call get_service_app_readiness_audit, then score_service_app_readiness with my exact answers. Prescribe my first Service App, a monetization model (workspace subscription, metered calls, or hybrid with sign-off tier), and whether I should start with a Service App or a Full AI-Native App. Use AI Agentship’s Service-as-Software criteria. Do not submit forms, send email or book a call without my explicit approval.'
 
 const EMPTY_AUDIT: RevenueAudit = REVENUE_AUDITS[0]
 
@@ -50,6 +50,7 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
   const [error, setError] = useState('')
   const [bookingUrl, setBookingUrl] = useState(BOOKING_URL)
   const [copied, setCopied] = useState(false)
+  const [copiedResults, setCopiedResults] = useState(false)
   const [sent, setSent] = useState(false)
   const consoleRef = useRef<HTMLDivElement>(null)
   const firstRender = useRef(true)
@@ -176,6 +177,30 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     }
   }
 
+  const agentInstruction = () =>
+    [
+      'You are my AI agent. I just completed AI Agentship’s Service-as-Software Readiness Audit at https://aiagentship.com/diagnostics/ai-native-ops. Work from my results below.',
+      `Firm: ${firmType} (${teamSize}); who buys from us: ${whoBuys}.`,
+      `Repeatable deliverable: ${repeatable}; unbilled quick questions: ${unbilled}; engagements stall on missing inputs: ${missingDocs}.`,
+      `Clients already use AI for first-pass work: ${clientsAi}; outputs requiring partner sign-off: ${signoff}; approval channel: ${approvalChannel}.`,
+      `Scores: Internal Ops ${preview.internalOpsScore}/100; External Legibility ${preview.externalLegibilityScore}/100; estimated recurring revenue capacity $${preview.trappedPartnerCapacityDollars.toLocaleString()}/yr.`,
+      `First Service App candidate: ${preview.firstApp.name} — ${preview.firstApp.why} MCP tools: ${preview.firstApp.mcpTools.join(', ')}.`,
+      `Monetization model: ${preview.monetizationModel}. Studio track: ${preview.studioTrack}.`,
+      `Prescribed deployment: ${preview.prescribedFirstDeployment.step1} ${preview.prescribedFirstDeployment.step2} ${preview.prescribedFirstDeployment.step3}`,
+      'Next: connect to the AI Agentship MCP Service App at https://aiagentship.com/api/mcp (call get_service_app_readiness_audit and score_service_app_readiness to re-score or iterate, and get_service_app_install for the install contract). Draft my first Service App plan from this blueprint. Do not submit forms, send email or book a call without my explicit approval.',
+      `Booking link from my results: ${bookingUrl}`,
+    ].join('\n')
+
+  async function copyResultsInstruction() {
+    try {
+      await navigator.clipboard.writeText(agentInstruction())
+      setCopiedResults(true)
+      window.setTimeout(() => setCopiedResults(false), 1600)
+    } catch {
+      setCopiedResults(false)
+    }
+  }
+
   const fieldset = (label: string, options: readonly string[], value: string, onChange: (value: string) => void) => (
     <fieldset className="diagnostic-field">
       <legend className="text-[13px] font-semibold">{label}</legend>
@@ -267,6 +292,12 @@ Firm: ${firm}
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Human-in-the-Loop Preview - {approvalChannel}</p>
           <div className="mt-3 font-mono text-xs text-slate-700 bg-[#F8FAFC] p-4 rounded-lg border border-slate-100 overflow-x-auto whitespace-pre-wrap">{aerCardPreview(approvalChannel, firmType)}</div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">4. Give this blueprint to your AI agent</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-slate-600">This diagnostic is also a callable Service App. Copy the instruction below into Claude, Codex or your own agent: it carries your answers and scores, points the agent at the AI Agentship MCP audit tools, and tells it not to submit, email or book without your approval.</p>
+          <div className="mt-3 max-h-56 overflow-y-auto font-mono text-xs leading-relaxed text-slate-700 bg-[#F8FAFC] p-4 rounded-lg border border-slate-100 whitespace-pre-wrap">{agentInstruction()}</div>
+          <button type="button" onClick={copyResultsInstruction} className="glass-button glass-button--primary mt-4 w-full sm:w-auto">{copiedResults ? 'Copied agent instruction ✓' : 'Copy agent instruction for your AI agent'}</button>
         </div>
       </div>
 

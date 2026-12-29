@@ -638,7 +638,7 @@ export const FINAL_CTA = {
 // NAVIGATION
 export const NAV_LINKS = [
   {
-    label: 'What We Build',
+    label: 'What We Ship',
     url: '/services',
     children: [
       { label: 'Service Apps', tag: 'TRACK 1 · FAST SUBSCRIPTION', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/services' },

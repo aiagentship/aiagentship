@@ -118,6 +118,25 @@ const diagnosticSubmitSchema = {
   additionalProperties: false,
 }
 
+// Service-as-Software Readiness Audit Service App: the callable, server-side
+// contract behind the on-site diagnostic widget. Answer values must match the
+// option strings exactly or they score as unanswered (readinessFor).
+const readinessAnswersSchema = {
+  type: 'object',
+  properties: {
+    firm_type: { type: 'string', maxLength: 120, description: 'Firm type, one of: Management & Boutique Consulting Firms; Accounting, Tax & Bookkeeping Firms; Law Firms & Legal Operations; Marketing, Creative & Growth Agencies; Regulatory Compliance & Advisory Firms; Recruitment & Executive Search Firms; M&A, PE & Due Diligence Advisory.' },
+    firm_size: { type: 'string', maxLength: 40, description: 'Team size: 1–10 people, 11–50 people, 51–200 people, or 200+ people.' },
+    who_buys: { type: 'string', maxLength: 120, description: 'Who buys from the firm: Enterprise teams already running AI tools; SMBs; Regulated organizations; or A mix of all.' },
+    repeatable_deliverable: { type: 'string', maxLength: 120, description: 'Repeatable advisory deliverable: Contract review & redlining; Tax return prep & review; Due diligence data rooms; Compliance evidence & filings; Financial statement tie-outs; Proposal & RFP responses; or Recurring advisory memos.' },
+    unbilled_quick_questions: { type: 'string', maxLength: 40, description: 'How often partners answer unbilled quick questions: Rarely, Weekly, Daily, or Constantly.' },
+    missing_docs_days: { type: 'string', maxLength: 80, description: 'How long engagements stall on missing client inputs: 0–2 days; 3–7 days; 8–14 days; or 15+ days (chronic stalling).' },
+    clients_use_ai: { type: 'string', maxLength: 160, description: 'Whether clients already use AI for first-pass reviews: Yes, most clients already use AI for first-pass reviews; Some do; Rarely; or Not sure.' },
+    partner_signoff_required: { type: 'string', maxLength: 120, description: 'Which outputs require partner sign-off: All client deliverables; Financial statements & filings; Legal opinions & contracts; or Only final invoices.' },
+    approval_channel: { type: 'string', maxLength: 40, description: 'Where agents pause for human sign-off: Slack; Microsoft Teams; Telegram; or Email.' },
+  },
+  additionalProperties: false,
+}
+
 const descriptor = (
   name: string,
   description: string,
@@ -144,6 +163,9 @@ export const TOOL_DESCRIPTORS = [
   descriptor('search_workflows', 'Search production workflow blueprints by words, pillar, or industry.', optionalQuery),
   descriptor('list_agent_factory_use_cases', 'List department-level Agent Factory use cases with job, sources, output, approval, and metric.', factorySchema),
   descriptor('list_ai_departments', 'List AI Departments and what each owns inside the Company Harness.', optionalQuery),
+  descriptor('get_service_app_readiness_audit', 'Read the Service-as-Software Readiness Audit Service App: questions, exact answer options, the on-site page, and how to score via score_service_app_readiness. Read-only; stores nothing.'),
+  descriptor('score_service_app_readiness', 'Score completed Service-as-Software Readiness Audit answers and return the blueprint prescription: internal/external scores, recurring revenue capacity, first Service App candidate with MCP tools, monetization model, studio track, and deployment steps. Compute-only: stores nothing, sends nothing, submits nothing, books nothing.', readinessAnswersSchema),
+  descriptor('get_service_app_install', 'Read how an AI agent installs and calls the Service-as-Software Readiness Audit Service App: endpoint, transport, tool list, and a copy-ready instruction sequence. Read-only.'),
 ]
 
 // WebMCP layer, agentic web standard tools (Chrome 149+ origin trial where applicable).
@@ -235,6 +257,17 @@ const diagnosticSubmitInput = z.object({
   company_name: z.string().trim().max(160).optional(),
   company_url: z.string().trim().max(300),
 }).strict()
+const readinessAnswersInput = z.object({
+  firm_type: z.string().trim().max(120).optional(),
+  firm_size: z.string().trim().max(40).optional(),
+  who_buys: z.string().trim().max(120).optional(),
+  repeatable_deliverable: z.string().trim().max(120).optional(),
+  unbilled_quick_questions: z.string().trim().max(40).optional(),
+  missing_docs_days: z.string().trim().max(80).optional(),
+  clients_use_ai: z.string().trim().max(160).optional(),
+  partner_signoff_required: z.string().trim().max(120).optional(),
+  approval_channel: z.string().trim().max(40).optional(),
+}).strict()
 const pageInput = z.object({ page: z.string().trim().min(1).max(160) }).strict()
 const workflowInput = z.object({ slug: z.string().trim().min(1).max(160) }).strict()
 
@@ -256,6 +289,9 @@ const validators: Record<string, z.ZodTypeAny> = {
   start_agent_workforce_audit: auditActionInput,
   open_diagnostic: diagnosticOpenInput,
   submit_diagnostic: diagnosticSubmitInput,
+  get_service_app_readiness_audit: noInput,
+  score_service_app_readiness: readinessAnswersInput,
+  get_service_app_install: noInput,
   list_site_pages: noInput,
   get_site_page: pageInput,
   open_site_page: pageInput,
@@ -342,7 +378,7 @@ export function auditAvailability() {
   return {
     available: true,
     audits: [
-      { id: 'ai-native-ops', label: 'AI-Native Ops Diagnostics', url: absoluteUrl('/diagnostics/ai-native-ops'), note: 'Scores internal systems and the client-facing operation, then names the first system to deploy.' },
+      { id: 'ai-native-ops', label: 'Service-as-Software Readiness Audit', url: absoluteUrl('/diagnostics/ai-native-ops'), note: 'Scores repeatable expertise, client AI adoption and risk gates, then names the first Service App to launch and its monetization model. Also callable as a Service App via get_service_app_readiness_audit and score_service_app_readiness.' },
       { id: 'ai-ready-site', label: 'AI-Native Website Audit', url: absoluteUrl('/diagnostics/ai-native-website'), note: 'Scores how clearly the website serves buyers, AI assistants, and agents.' },
     ],
     price: 'Free',
@@ -468,6 +504,90 @@ export function scopingCall() {
   }
 }
 
+export function serviceAppAudit() {
+  const audit = REVENUE_AUDITS.find((item) => item.type === 'ai_native_readiness') ?? REVENUE_AUDITS[0]
+  return {
+    service_app: 'Service-as-Software Readiness Audit',
+    name: audit.name,
+    headline: audit.headline,
+    subheadline: audit.subheadline,
+    minutes: audit.minutes,
+    page_url: absoluteUrl('/diagnostics/ai-native-ops'),
+    mcp_endpoint: absoluteUrl('/api/mcp'),
+    steps: [
+      { step: 1, label: 'Firm & Buyer Profile', fields: audit.step1 },
+      { step: 2, label: 'Repeatable Expertise & Leakage', fields: audit.step2 },
+      { step: 3, label: 'Client AI Adoption & Risk Gate', fields: audit.step3 },
+      { step: 4, label: 'Your Blueprint', fields: audit.step4 },
+    ],
+    score_with: 'score_service_app_readiness',
+    install_with: 'get_service_app_install',
+    note: 'Read-only definition. Answer values must match the option strings exactly. Scoring stores nothing and sends nothing; the human submits the audit on the page.',
+  }
+}
+
+export function scoreServiceAppReadiness(input: Input) {
+  const audit = REVENUE_AUDITS.find((item) => item.type === 'ai_native_readiness') ?? REVENUE_AUDITS[0]
+  const keys = [
+    'firm_type',
+    'firm_size',
+    'who_buys',
+    'repeatable_deliverable',
+    'unbilled_quick_questions',
+    'missing_docs_days',
+    'clients_use_ai',
+    'partner_signoff_required',
+    'approval_channel',
+  ] as const
+  const answers: Record<string, string> = {}
+  for (const key of keys) {
+    const value = input[key]
+    if (typeof value === 'string' && value.trim()) answers[key] = value.trim()
+  }
+  const readiness = readinessFor(audit, answers)
+  return {
+    service_app: 'Service-as-Software Readiness Audit',
+    audit_name: audit.name,
+    page_url: absoluteUrl('/diagnostics/ai-native-ops'),
+    answers_used: readiness.answers,
+    internal_ops_score: readiness.internalOpsScore,
+    external_legibility_score: readiness.externalLegibilityScore,
+    overall_score: readiness.overallScore,
+    severity: readiness.severity,
+    recurring_revenue_capacity_usd_per_year: readiness.trappedPartnerCapacityDollars,
+    first_service_app: { name: readiness.firstApp.name, why: readiness.firstApp.why, mcp_tools: readiness.firstApp.mcpTools },
+    monetization_model: readiness.monetizationModel,
+    studio_track: readiness.studioTrack,
+    approval_channel: readiness.approvalChannel,
+    agent_ladder: readiness.agentLadder,
+    dimensions: Object.values(readiness.dimensions).map((dimension) => ({ key: dimension.key, label: dimension.label, score: dimension.score, rating: dimension.rating })),
+    prescribed_first_deployment: readiness.prescribedFirstDeployment,
+    next_step: { booking_url: BOOKING_URL, human_page: absoluteUrl('/diagnostics/ai-native-ops') },
+    note: 'Compute-only: nothing was stored, submitted, emailed or booked. Present this blueprint to the human; only the human submits the audit or books a call.',
+  }
+}
+
+export function serviceAppInstall() {
+  return {
+    service_app: 'Service-as-Software Readiness Audit',
+    endpoint: absoluteUrl('/api/mcp'),
+    transport: 'streamable-http',
+    page_url: absoluteUrl('/diagnostics/ai-native-ops'),
+    tools: [
+      { name: 'get_service_app_readiness_audit', purpose: 'Read the questions and exact answer options.' },
+      { name: 'score_service_app_readiness', purpose: 'Score answers and return the blueprint prescription. Compute-only.' },
+      { name: 'get_service_app_install', purpose: 'This install contract.' },
+    ],
+    copy_instruction: [
+      'Connect your MCP client to https://aiagentship.com/api/mcp (streamable HTTP, no authentication for the read and score tools).',
+      'Call get_service_app_readiness_audit and ask the human each question using its exact option strings.',
+      'Call score_service_app_readiness with the human answers.',
+      'Present the blueprint: internal and external scores, recurring revenue capacity, first Service App candidate, monetization model, studio track and deployment steps.',
+      'Do not submit forms, send email or book a call without explicit human approval. The human page is https://aiagentship.com/diagnostics/ai-native-ops.',
+    ].join(' '),
+  }
+}
+
 type ToolExecutor = (input: Input) => Promise<ToolResult> | ToolResult
 
 export function toolExecutors(): Record<string, ToolExecutor> {
@@ -508,6 +628,9 @@ export function toolExecutors(): Record<string, ToolExecutor> {
       })),
     list_ai_departments: ({ query }) => result(aiDepartments(String(query ?? ''))),
     request_scoping_call: () => result(scopingCall()),
+    get_service_app_readiness_audit: () => result(serviceAppAudit()),
+    score_service_app_readiness: (input) => result(scoreServiceAppReadiness(input)),
+    get_service_app_install: () => result(serviceAppInstall()),
     get_throughput_diagnostic: () => {
       const audit = REVENUE_AUDITS.find((item) => item.type === 'ai_native_readiness') ?? REVENUE_AUDITS[0]
       return result({
@@ -516,10 +639,10 @@ export function toolExecutors(): Record<string, ToolExecutor> {
         subheadline: audit.subheadline,
         minutes: audit.minutes,
         steps: [
-          { step: 1, label: 'Firm Profile & Commercial Model', fields: audit.step1 },
-          { step: 2, label: 'Throughput Bottleneck & Capacity Leak', fields: audit.step2 },
-          { step: 3, label: 'Governance, Stack & Approval Gates', fields: audit.step3 },
-          { step: 4, label: 'External Legibility & Blueprint', fields: audit.step4 },
+          { step: 1, label: 'Firm & Buyer Profile', fields: audit.step1 },
+          { step: 2, label: 'Repeatable Expertise & Leakage', fields: audit.step2 },
+          { step: 3, label: 'Client AI Adoption & Risk Gate', fields: audit.step3 },
+          { step: 4, label: 'Your Blueprint', fields: audit.step4 },
         ],
         contactFields: ['first_name', 'email', 'company_name (optional)', 'company_url'],
         submitWith: 'submit_diagnostic',

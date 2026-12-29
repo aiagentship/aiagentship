@@ -12,12 +12,13 @@ export const maxDuration = 30
 
 const SERVER_INFO = {
   name: 'ai-agentship',
-  version: '4.0.0',
-  description: 'Read-only tools exposing AI Agentship approved public information.',
+  version: '4.1.0',
+  description:
+    'Read-only tools exposing AI Agentship approved public information, plus the callable Service-as-Software Readiness Audit Service App: get_service_app_readiness_audit (questions), score_service_app_readiness (compute-only scoring and blueprint prescription; stores nothing, sends nothing, books nothing), and get_service_app_install (how an agent connects and calls the audit).',
 }
 
 const INSTRUCTIONS =
-  'This MCP server exposes read-only tools for AI Agentship public information. Use tools/list to discover available tools, then tools/call to invoke them. All tools are read-only and do not modify data. No authentication is required for read operations.'
+  'This MCP server exposes read-only tools for AI Agentship public information and the Service-as-Software Readiness Audit Service App. Use tools/list to discover available tools, then tools/call to invoke them. Scoring tools are compute-only: they store nothing, send no email, submit no form and book no call. No authentication is required for read operations; a human still submits the audit or books a call on the destination page.'
 
 function rpc(id: unknown, result: unknown, headersInit?: HeadersInit) {
   return NextResponse.json({ jsonrpc: '2.0', id, result }, { headers: headersInit })
