@@ -237,8 +237,9 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
           const blob = await put(
             `blueprints/${email.replace(/[^a-zA-Z0-9]/g, '_')}/${Date.now()}.pdf`,
             pdfBytes,
-            { access: 'public', contentType: 'application/pdf' },
+            { access: 'private', contentType: 'application/pdf', addRandomSuffix: false },
           )
+          const pdfDownloadUrl = `${request.nextUrl.origin}/api/blueprint?path=${encodeURIComponent(blob.pathname)}`
           const readinessObj = (payload.readiness ?? {}) as Record<string, unknown>
           await sendPlunkEmail({
             to: email,
@@ -257,7 +258,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
               score: 100 - payload.leak_score,
               severity: payload.severity_tier,
               bookingUrl: resolvedBooking,
-              pdfUrl: blob.url,
+              pdfUrl: pdfDownloadUrl,
               trappedCapacity: String(readinessObj.trappedPartnerCapacity || ''),
               trappedCapacityDollars: Number(readinessObj.trappedPartnerCapacityDollars) || 0,
             }),
