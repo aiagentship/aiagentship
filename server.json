@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.aiagentship/mcp",
+  "title": "AI Agentship",
+  "description": "Read-only MCP tools for AI Agentship public information, plus the free Service-as-Software Readiness Audit, Service App deployment planner and website agent audit.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.aiagentship.com",
+  "repository": {
+    "url": "https://github.com/aiagentship/aiagentship",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.aiagentship.com/api/mcp"
+    }
+  ]
+}
