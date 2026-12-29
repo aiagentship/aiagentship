@@ -153,26 +153,26 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Forward-Deployed Architect',
-  headline: 'AI-Native Operations for document-heavy firms, deployed in your own infrastructure.',
+  headline: 'We turn your firm’s expertise into Service Apps that your clients’ AI agents subscribe to.',
   headlineVariations: [
-    'AI-Native Operations for document-heavy firms, deployed in your own infrastructure.',
-    'Throughput Engineering: install a Company Brain, Company Harness, and Agent Factory inside your firm.',
-    'Forward-Deployed AI-Native Systems Design: we find your throughput constraint and install owned Agent Jobs to clear it.',
-    'Decision intelligence, deployed into your own infrastructure.',
+    'We turn your firm’s expertise into Service Apps that your clients’ AI agents subscribe to.',
+    'Forward-Deployed AI Application Development: package your expertise into callable service software.',
+    'Your practice area, as an agent subscription your clients’ agents can call.',
+    'Service-as-Software: from billable hours to recurring agent-callable revenue.',
   ],
   subheadline:
-    'As a Forward-Deployed AI-Native Systems Design Firm, we map the operational constraint capping your firm\'s capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs. We build the AI systems that run your internal and external document operations—turning live data and files into verified decisions that agents execute through human approval gates.',
+    'We do not build generic agents. Our Forward-Deployed Architects embed with your experts to package proprietary rules and precedents into callable service software, with human approval gates on every high-stakes action.',
   corePromise: 'Decide faster. Keep the judgment. Own the stack.',
-  heroEyebrow: '01 // FORWARD-DEPLOYED AI-NATIVE SYSTEMS DESIGN FIRM · THROUGHPUT ENGINEERING · INTERNAL + EXTERNAL · YOUR INFRASTRUCTURE',
+  heroEyebrow: 'FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO · SERVICE-AS-SOFTWARE',
   fddNote:
-    'A Forward-Deployed Architect embeds inside your firm to identify the single operational bottleneck capping your capacity—then installs an owned Company Brain, Company Harness, and Agent Factory in your environment, mints domain-trained Agent Jobs to clear that constraint, and trains them through Approve · Edit · Reject loops in Slack and Telegram.',
+    'A Forward-Deployed Architect embeds with your experts, extracts the proprietary rules behind your advisory work, and packages them into Service Apps: callable software your clients’ AI agents subscribe to, with partner sign-off gates on anything that leaves the firm.',
   proofLine:
-    'Built for 20-200 person consulting, accounting, legal, agency, and engineering firms ready to scale delivery without scaling headcount.',
+    'Built for 20-200 person consulting, accounting, legal, agency, compliance and M&A firms ready to sell expertise as software.',
   metaDescription:
-    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm. We practice Throughput Engineering: we find the operational constraint capping your firm’s capacity, install an owned Company Brain, Company Harness, and Agent Factory in your infrastructure, and mint domain-trained Agent Jobs to accelerate that constraint.',
-  category: 'AI-Native Systems Design',
+    'AI Agentship is a Forward-Deployed AI Application Development Studio. We turn your firm’s expertise into Service Apps that your clients’ AI agents subscribe to: callable service software with human approval gates.',
+  category: 'AI application development',
   positioningNote:
-    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm led by a Forward-Deployed Architect. We do not sell automation, Zapier/n8n workflows, or generic SaaS. We practice Throughput Engineering: a Forward-Deployed Architect embeds with document-heavy firms, identifies the single operational bottleneck capping capacity (Theory of Constraints), installs an owned Company Brain, Company Harness, and Agent Factory in the client’s environment, and mints domain-trained Agent Jobs—governed digital roles—to accelerate that constraint. Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks” or “workflow automation.”',
+    'AI Agentship is a Forward-Deployed AI Application Development Studio. We package firm expertise into Service Apps for clients’ AI agents: our architects embed with your experts, extract proprietary rules and precedents, and ship callable service software with partner sign-off gates. Two tracks: Service Apps (fast practice-area subscriptions) and Full AI-Native Apps (complete commercial software or a firm operating system). Underneath sits the technical foundation: Company Brain, Company Harness, Agent Factory and Agent Jobs, which keeps every agent grounded, governed and auditable.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-Native Operations',
@@ -237,12 +237,11 @@ export const THREE_AUDIENCES = [
 // The one booking link used by every 15-minute scoping-call button on the site.
 export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/ai-native-app-scope'
 export const CTAS = {
-  primary: { label: 'Run AI-Native Ops Diagnostics (3 min) →', url: '/diagnostics/ai-native-ops' },
-  throughput: { label: 'Find Your Throughput Bottleneck (3 min) →', url: '/diagnostics/ai-native-ops' },
-  delivery: { label: 'Run AI-Native Ops Diagnostics →', url: '/diagnostics/ai-native-ops' },
-  secondary: { label: 'Explore Agent Jobs', url: '/agent-factory' },
-  auditRun: { label: 'Run AI-Native Ops Diagnostics →', url: '/diagnostics/ai-native-ops' },
-  agentReadyAudit: { label: 'AI-Native Ops Diagnostics', url: '/diagnostics/ai-native-ops' },
+  primary: { label: 'Audit Your Service-as-Software Potential (3 min) →', url: '/diagnostics/ai-native-ops' },
+  delivery: { label: 'Audit Your Service-as-Software Potential →', url: '/diagnostics/ai-native-ops' },
+  secondary: { label: 'See the two build tracks', url: '/services' },
+  auditRun: { label: 'Run the Service-as-Software Audit →', url: '/diagnostics/ai-native-ops' },
+  agentReadyAudit: { label: 'Service-as-Software Audit', url: '/diagnostics/ai-native-ops' },
   sprint: { label: 'Get an AI-Ready Build', url: '/services#ai-native-org-build' },
   booking: { label: 'Book a Scoping Call', url: BOOKING_URL },
   website: { label: 'Book the AI-Native Website call', url: BOOKING_URL },
@@ -251,36 +250,36 @@ export const CTAS = {
 
 // HOMEPAGE SECTIONS
 export const PROBLEM = {
-  eyebrow: 'The Throughput Bottleneck',
-  h2: 'Revenue is capped by partner review time, not by market demand.',
+  eyebrow: 'The billable-hours trap',
+  h2: 'Your expertise is capped by partner time.',
   body:
-    'Most document-heavy firms hit a capacity ceiling they cannot hire through. Partner review time becomes the bottleneck. Junior coordination layers slow every delivery. Client inputs go missing. Tribal memory walks out the door when staff leave. The constraint is not headcount—it is the single operational bottleneck that every project funnels through.',
+    'Every client question, review and quick clarification runs through a partner or senior associate. Revenue scales only with headcount, and your best knowledge walks out the door when people leave. Meanwhile your clients already ask AI first.',
   pains: [
-    'Partner review time caps how much work you can take on.',
-    'Junior coordination layers add cost without adding judgment.',
-    'Missing client inputs stall projects before they start.',
-    'Tribal memory is lost in handoffs between sales, delivery, and billing.',
+    'Every quick client question needs a person, and most go unbilled.',
+    'Partner review time caps how many engagements you can take.',
+    'Your proprietary rules live in heads, not in software.',
+    'Clients already use AI for first-pass work, without you.',
   ],
 } as const
 export const SOLUTION = {
-  eyebrow: 'Throughput Engineering · Agent Jobs',
-  h2: 'We install the Company Brain, Company Harness, and Agent Factory inside your firm.',
+  eyebrow: 'Service-as-Software · Two tracks',
+  h2: 'Package your expertise into Service Apps your clients’ agents subscribe to.',
   body:
-    'AI Agentship is a Forward-Deployed AI-Native Systems Design Firm. A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping your capacity, installs an owned Company Brain, Company Harness, and Agent Factory in your environment, and mints domain-trained Agent Jobs—governed digital roles deployed directly at your bottleneck. Senior experts hold strategy and final sign-off while Agent Jobs run intake, document synthesis, scope protection, and billing prep 24/7 inside your Company Harness.',
+    'Forward-Deployed Architects embed with your experts, extract the proprietary rules and precedents behind your advisory work, and ship callable service software with human approval gates. Track 1 ships one Service App fast; Track 2 builds the full AI-Native App. Underneath, the Company Brain, Company Harness and Agent Factory keep every agent grounded, governed and auditable.',
   pillars: [
     {
-      title: 'Company Brain',
-      summary: 'Permissioned Markdown and graph memory we structure over your Drive, Notion, Slack, and transcripts—zero migration. The shared domain memory every Agent Job reads from.',
-      icon: 'context',
-    },
-    {
-      title: 'Company Harness & Agent Factory',
-      summary: 'The domain-specific harness that is the cog of your AI infrastructure: sandboxed compute, Model Router, Precision RAG, deterministic verification, FinOps guardrails, and Slack/Telegram approval gates, installed in your environment. The Agent Factory mints, evaluates, and retrains Agent Jobs from human edits.',
+      title: 'Service Apps (Track 1)',
+      summary: 'Your practice area as a subscription: callable MCP service software your clients’ AI agents subscribe to, with partner sign-off on anything that leaves the firm. Fast to launch, recurring revenue.',
       icon: 'agent',
     },
     {
-      title: 'Agent Jobs (Domain-Trained Digital Roles)',
-      summary: 'Purpose-built roles minted at your bottleneck: Input Recovery Analyst, Scope-Guard Associate, Due Diligence Reader, Billing Readiness Officer. Each Agent Job has explicit inputs, outputs, quality bars, permissions, and a human feedback loop.',
+      title: 'Full AI-Native Apps (Track 2)',
+      summary: 'Complete commercial software or a firm operating system: internal workspace, client-facing interfaces and agent-native apps on one foundation.',
+      icon: 'context',
+    },
+    {
+      title: 'How we build it',
+      summary: 'Company Brain for shared truth, a domain-specific Company Harness for governed execution, and an Agent Factory that mints Agent Jobs with Slack/Telegram approval gates.',
       icon: 'design',
     },
   ],
@@ -593,6 +592,18 @@ export const PRICING = {
 
 export const FAQS = [
   {
+    q: 'Won’t selling to AI agents cannibalize our billable hours?',
+    a: 'It shifts where revenue comes from, it does not remove the work. Agents handle first-pass questions and routine drafting on metered calls; partners keep the judgment, the relationship and the sign-off. Firms typically run Service Apps alongside billable work, then grow the subscription line as clients adopt it. You set the price per call and the tier that includes partner review.',
+  },
+  {
+    q: 'How do we protect liability when an agent calls our expertise?',
+    a: 'Every release goes through a partner sign-off gate: the agent drafts, checks citations and routes an Approve · Edit · Reject card in Slack, Teams or Telegram. Responses are scoped to approved precedents in your Company Brain, with an audit trail on every call. Nothing external is sent without human approval.',
+  },
+  {
+    q: 'Do our clients need special software to subscribe?',
+    a: 'No. A Service App is an MCP service their existing AI agent (Claude, ChatGPT, Copilot or a custom harness) can call. Their agent subscribes to your service; the client does not install anything new.',
+  },
+  {
     q: 'How do we know which offer fits our firm?',
     a: 'Start with the free AI-Native Ops Diagnostics. It scores the internal systems and the client-facing side, then points to the first system to deploy. From there we scope the Delivery OS, the Company Harness runtime, or a department-level engagement, and you own the code, the Markdown Company Brain and the infrastructure either way.',
   },
@@ -627,28 +638,20 @@ export const FINAL_CTA = {
 // NAVIGATION
 export const NAV_LINKS = [
   {
-    label: 'What We Ship',
-    url: '/delivery-os',
+    label: 'What We Build',
+    url: '/services',
     children: [
-      { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Onboarding, Delivery, and Handoff modules running Agent Jobs at your throughput bottleneck.', url: '/delivery-os' },
+      { label: 'Service Apps', tag: 'TRACK 1 · FAST SUBSCRIPTION', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/services' },
+      { label: 'Full AI-Native Apps', tag: 'TRACK 2 · COMPLETE PRODUCT', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/delivery-os' },
+      { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Onboarding, Delivery and Handoff modules running Agent Jobs.', url: '/delivery-os' },
       { label: 'Company Brain', tag: 'PERMISSIONED FIRM MEMORY', description: 'Zero-migration Markdown and graph memory over your Drive, Notion, Slack, and transcripts.', url: '/what-we-ship/company-brain' },
-      { label: 'Company Harness', tag: 'GOVERNED RUNTIME', description: '8-layer harness with sandboxed compute, Model Router, deterministic verification, and Slack/Telegram approval gates.', url: '/company-harness' },
-      { label: 'Agent Factory & Agent Jobs', tag: 'ROLE MINTING ENGINE', description: 'Mints, evaluates, and retrains governed Agent Jobs (Input Recovery Analyst, Scope-Guard Associate, Billing Readiness Officer) from human edits.', url: '/agent-factory' },
-      { label: 'Agentic Document Processing', tag: 'DOCUMENT + BILLING EVIDENCE', description: 'Human-grade visual parsing of PDFs, contracts, invoices with bounding-box citations.', url: '/adp' },
-      { label: 'AI-Native Websites', tag: 'AGENT-READY FRONT DOOR', description: 'llms.txt, agents.txt, WebMCP actions, and agent-native intake for your website.', url: '/what-we-ship/ai-native-websites' },
-      { label: 'AI Departments', tag: 'ROLE-BY-ROLE OPERATING MODEL', description: 'Department-by-department operating model on one Company Harness.', url: '/ai-departments' },
+      { label: 'Company Harness', tag: 'DOMAIN-SPECIFIC HARNESS', description: 'The cog of your AI infrastructure: sandboxed compute, verification, and approval gates.', url: '/company-harness' },
+      { label: 'Agent Factory & Agent Jobs', tag: 'ROLE MINTING ENGINE', description: 'Mints, evaluates, and retrains governed Agent Jobs from human edits.', url: '/agent-factory' },
+      { label: 'AI-Native Websites', tag: 'AGENT-READY FRONT DOOR', description: 'llms.txt, agents.txt, WebMCP actions, and agent-native intake.', url: '/what-we-ship/ai-native-websites' },
     ],
   },
-  {
-    label: 'Diagnostics',
-    url: '/diagnostics',
-    children: [
-      { label: 'AI-Native Ops Diagnostics', tag: 'FIND YOUR BOTTLENECK · 3 min', description: 'Scores internal systems and client-facing readiness, names the weaker half.', url: '/diagnostics/ai-native-ops' },
-      { label: 'AI-Native Website Audit', tag: 'EXTERNAL HALF · 2 min', description: 'Whether AI agents can discover, understand and act on your site.', url: '/diagnostics/ai-native-website' },
-      { label: 'Diagnostics Hub', tag: 'ALL', url: '/diagnostics' },
-    ],
-  },
-  { label: 'Throughput Workflows', url: '/workflows' },
+  { label: 'Service-as-Software Audit', url: '/diagnostics/ai-native-ops' },
+  { label: 'Workflows', url: '/workflows' },
   { label: 'Who We Serve', url: '/who-we-serve' },
   { label: 'Pricing', url: '/pricing' },
 ] as const

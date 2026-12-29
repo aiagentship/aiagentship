@@ -16,51 +16,17 @@ const FIRM_TYPES = [
 ] as const
 
 const TEAM_SIZES = ['1–10 people', '11–50 people', '51–200 people', '200+ people'] as const
-const BILLING_MODELS = ['Fixed-Fee SOWs', 'Monthly Retainers', 'Hourly / Time & Materials', 'RFP / Tender-Driven'] as const
+const WHO_BUYS = ['Enterprise teams already running AI tools', 'SMBs', 'Regulated organizations', 'A mix of all'] as const
+const REPEATABLE = ['Contract review & redlining', 'Tax return prep & review', 'Due diligence data rooms', 'Compliance evidence & filings', 'Financial statement tie-outs', 'Proposal & RFP responses', 'Recurring advisory memos'] as const
+const UNBILLED = ['Rarely', 'Weekly', 'Daily', 'Constantly'] as const
+const MISSING_DOCS = ['0–2 days', '3–7 days', '8–14 days', '15+ days (chronic stalling)'] as const
+const CLIENTS_AI = ['Yes, most clients already use AI for first-pass reviews', 'Some do', 'Rarely', 'Not sure'] as const
+const SIGNOFF = ['All client deliverables', 'Financial statements & filings', 'Legal opinions & contracts', 'Only final invoices'] as const
 const APPROVAL_CHANNELS = ['Slack', 'Microsoft Teams', 'Telegram', 'Email'] as const
 
-const BOTTLENECK_OPTIONS = [
-  'Partner bandwidth: senior leaders cannot review drafts or scope new deals any faster.',
-  'Intake & onboarding: projects stall waiting on client files, access, and missing answers.',
-  'Bid & proposal capacity: we pass on RFPs/tenders because assembling responses takes too long.',
-  'Junior rework & QA: associates spend days fixing formatting, citations, and math errors.',
-] as const
+const STEP_LABELS = ['Firm & Buyer Profile', 'Repeatable Expertise & Leakage', 'Client AI Adoption & Risk Gate', 'Your Blueprint']
 
-const ROUTING_OPTIONS = ['Under 5 hrs/wk', '5–12 hrs/wk', '12–20 hrs/wk', '20+ hrs/wk'] as const
-
-const WORKPAPER_OPTIONS = [
-  'Fixed in the doc, forgotten next week (zero compounding memory)',
-  'Mentioned in Slack/email, rarely added to SOPs',
-  'Captured into versioned playbooks and QA checklists',
-] as const
-
-const BLOCKER_OPTIONS = [
-  'Fear of hallucinations or unverified math on client deliverables',
-  'Client confidentiality, compliance, or data residency rules',
-  'No control over what AI sends externally to clients',
-  'Agents forget our rules and repeat the same mistakes',
-] as const
-
-const AI_READINESS_OPTIONS = [
-  'Team uses Claude, ChatGPT, or Copilot manually (lots of copy-pasting)',
-  'We built basic zaps/scripts, but they break on messy documents',
-  'No formal AI workflows deployed yet',
-] as const
-
-const INTERACTION_OPTIONS = [
-  'Unstructured: emails, calls, messy PDFs, no system',
-  'Structured intake portal, but manual triage still bottlenecks delivery',
-  'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available',
-] as const
-
-const STEP_LABELS = [
-  'Firm Profile & Commercial Model',
-  'Throughput Bottleneck & Capacity Leak',
-  'Governance, Stack & Approval Gates',
-  'External Legibility & Blueprint',
-]
-
-const AGENT_PROMPT = 'Read https://aiagentship.com/what-we-ship/company-brain and https://aiagentship.com/what-we-ship/company-harness. Assess how AI-native our firm is on both sides: the internal systems that run our company and our external, client-facing operation. On the external side, ask how our clients interact with us today (agents, agent-produced work, an agent product they use, or a product their own agents can call), whether client agents can use us directly, and how our website, intake and documents support that. Use AI Agentship’s Company Brain, Company Harness, Agent Factory and Agentic Document Processing criteria, and summarize the throughput gap and the first Agent Job we should deploy.'
+const AGENT_PROMPT = 'Read https://aiagentship.com and https://aiagentship.com/what-we-ship/company-harness. I am a professional services firm that wants to sell expertise as software. Ask me about my repeatable advisory deliverables, how often partners answer unbilled quick questions, whether my clients already use AI for first-pass work, and which outputs require partner sign-off. Prescribe my first Service App, a monetization model (workspace subscription, metered calls, or hybrid with sign-off tier), and whether I should start with a Service App or a Full AI-Native App. Use AI Agentship’s Service-as-Software criteria.'
 
 const EMPTY_AUDIT: RevenueAudit = REVENUE_AUDITS[0]
 
@@ -69,14 +35,13 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
   const [step, setStep] = useState(0)
   const [firmType, setFirmType] = useState(prefill?.firmType ?? '')
   const [teamSize, setTeamSize] = useState('')
-  const [billingModel, setBillingModel] = useState('')
-  const [throughputBottleneck, setThroughputBottleneck] = useState(prefill?.bottleneck ?? '')
-  const [partnerRoutingLoad, setPartnerRoutingLoad] = useState('')
-  const [workpaperQuality, setWorkpaperQuality] = useState('')
-  const [biggestBlocker, setBiggestBlocker] = useState('')
+  const [whoBuys, setWhoBuys] = useState('')
+  const [repeatable, setRepeatable] = useState(prefill?.bottleneck ?? '')
+  const [unbilled, setUnbilled] = useState('')
+  const [missingDocs, setMissingDocs] = useState('')
+  const [clientsAi, setClientsAi] = useState('')
+  const [signoff, setSignoff] = useState('')
   const [approvalChannel, setApprovalChannel] = useState('')
-  const [aiAgentReadiness, setAiAgentReadiness] = useState('')
-  const [externalClientInteraction, setExternalClientInteraction] = useState('')
   const [firstName, setFirstName] = useState('')
   const [email, setEmail] = useState('')
   const [companyName, setCompanyName] = useState('')
@@ -102,15 +67,14 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
   const answers = useMemo(() => ({
     firm_type: firmType,
     firm_size: teamSize,
-    billing_model: billingModel,
-    throughput_bottleneck: throughputBottleneck,
-    partner_routing_load: partnerRoutingLoad,
-    workpaper_quality: workpaperQuality,
-    biggest_blocker: biggestBlocker,
+    who_buys: whoBuys,
+    repeatable_deliverable: repeatable,
+    unbilled_quick_questions: unbilled,
+    missing_docs_days: missingDocs,
+    clients_use_ai: clientsAi,
+    partner_signoff_required: signoff,
     approval_channel: approvalChannel,
-    ai_agent_readiness: aiAgentReadiness,
-    external_client_interaction: externalClientInteraction,
-  }), [firmType, teamSize, billingModel, throughputBottleneck, partnerRoutingLoad, workpaperQuality, biggestBlocker, approvalChannel, aiAgentReadiness, externalClientInteraction])
+  }), [firmType, teamSize, whoBuys, repeatable, unbilled, missingDocs, clientsAi, signoff, approvalChannel])
 
   const preview = useMemo(() => readinessFor(audit, answers), [audit, answers])
 
@@ -118,20 +82,19 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     if (current === 0) {
       if (!firmType) return 'Select your firm type.'
       if (!teamSize) return 'Select your team size.'
-      if (!billingModel) return 'Select your billing model.'
+      if (!whoBuys) return 'Select who buys from you.'
     }
     if (current === 1) {
-      if (!throughputBottleneck) return 'Select your primary delivery bottleneck.'
-      if (!partnerRoutingLoad) return 'Select partner routing load.'
-      if (!workpaperQuality) return 'Select how corrections are captured.'
+      if (!repeatable) return 'Select your repeatable advisory deliverable.'
+      if (!unbilled) return 'Select how often unbilled quick questions happen.'
+      if (!missingDocs) return 'Select how long engagements stall on missing inputs.'
     }
     if (current === 2) {
-      if (!biggestBlocker) return 'Select the biggest blocker to AI execution.'
-      if (!approvalChannel) return 'Select your primary approval channel.'
-      if (!aiAgentReadiness) return 'Select your current AI & agent readiness.'
+      if (!clientsAi) return 'Select whether clients already use AI.'
+      if (!signoff) return 'Select which outputs require partner sign-off.'
+      if (!approvalChannel) return 'Select where agents should pause for sign-off.'
     }
     if (current === 3) {
-      if (!externalClientInteraction) return 'Select how clients interact with your firm.'
       if (!firstName.trim()) return 'Enter your first name.'
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return 'Enter a valid work email.'
       if (!companyUrl.trim()) return 'Enter your website URL.'
@@ -182,7 +145,6 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
       submitted_at: new Date().toISOString(),
       answers,
     }
-
     try {
       const response = await fetch('/api/audit', {
         method: 'POST',
@@ -231,18 +193,35 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     </fieldset>
   )
 
+  const aerCardPreview = (channel: string, firm: string) => {
+    return `AI Agentship - Approve / Edit / Reject Card (${channel})
+Firm: ${firm}
+
++-----------------------------------------------------------+
+|  Service App - Action Required                            |
+|  ---------------------------------------------------------|
+|  Client agent requested: Contract review, 12 pages        |
+|  Draft ready with 7 redlines and 3 precedent citations    |
+|  Fee: metered call (1 credit)                              |
+|                                                           |
+|  [ Approve & release ]  [ Edit redlines ]  [ Reject ]     |
+|                                                           |
+|  Your edit feeds back into SKILL.md -> next call sharper   |
++-----------------------------------------------------------+`
+  }
+
   const liveCalc = () => {
-    if (!partnerRoutingLoad) return null
+    if (!repeatable && !unbilled) return null
     return (
       <div className="rounded-2xl border border-[#0D4A36]/25 bg-[#F7FAF8] p-4" aria-live="polite">
-        <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Live throughput estimate</p>
+        <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Live estimate</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           <div>
-            <p className="text-[11px] font-semibold uppercase text-slate-500">Trapped partner capacity</p>
+            <p className="text-[11px] font-semibold uppercase text-slate-500">Recurring revenue capacity</p>
             <p className="text-xl font-bold text-slate-900">${preview.trappedPartnerCapacityDollars.toLocaleString()}<span className="text-xs font-medium text-slate-500">/yr</span></p>
           </div>
           <div>
-            <p className="text-[11px] font-semibold uppercase text-slate-500">Prescribed Agent Job</p>
+            <p className="text-[11px] font-semibold uppercase text-slate-500">First Service App candidate</p>
             <p className="text-sm font-semibold text-[#0D4A36]">{preview.firstApp.name}</p>
           </div>
         </div>
@@ -250,31 +229,59 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
     )
   }
 
-  const summaryCard = (
-    <div className="rounded-2xl border border-slate-200 bg-[#F7FAF8] p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Your throughput snapshot</p>
-          <h3 className="mt-1 text-2xl font-semibold tracking-tight">
-            ${preview.trappedPartnerCapacityDollars.toLocaleString()}<span className="text-base text-slate-500">/yr trapped partner capacity</span>
-          </h3>
-          <p className="mt-1 text-[13px] text-slate-600">
-            Internal Ops <strong className="text-slate-900">{preview.internalOpsScore}/100</strong> · External Legibility <strong className="text-slate-900">{preview.externalLegibilityScore}/100</strong> · {preview.severity} gap
-          </p>
+  const renderResults = () => (
+    <div className="rounded-2xl border border-slate-200 bg-[#F7FAF8] p-6 md:p-8">
+      <div className="mb-6">
+        <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Your Service-as-Software Blueprint</p>
+        <h2 className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">Blueprint ready - recurring capacity: ${preview.trappedPartnerCapacityDollars.toLocaleString()}/yr</h2>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 mb-6">
+        <div className="rounded-2xl border border-[#0D4A36]/30 bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Internal Ops Score</p>
+          <p className="mt-2 text-4xl font-bold text-slate-900">{preview.internalOpsScore}<span className="text-base font-medium text-slate-500"> /100</span></p>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#0D4A36]" style={{ width: `${preview.internalOpsScore}%` }} /></div>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">External Legibility Score</p>
+          <p className="mt-2 text-4xl font-bold text-slate-900">{preview.externalLegibilityScore}<span className="text-base font-medium text-slate-500"> /100</span></p>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-[#0D4A36]" style={{ width: `${preview.externalLegibilityScore}%` }} /></div>
         </div>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Prescribed first Agent Job</p>
-          <p className="mt-1 text-[13.5px] font-semibold text-slate-900">{preview.prescribedFirstDeployment.step2.split('.')[0]}</p>
-          <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{preview.prescribedFirstDeployment.step3.split('—')[0]}</p>
+
+      <div className="space-y-4">
+        <div className="rounded-2xl border-2 border-[#0D4A36] bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">1. Top Service App Candidate</p>
+          <p className="mt-1 text-xl font-bold text-slate-900">{preview.firstApp.name}</p>
+          <p className="mt-1 text-[13px] text-slate-600">{preview.firstApp.why}</p>
+          <p className="mt-2 text-[12px] text-slate-500">MCP tools: {preview.firstApp.mcpTools.join(', ')}</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Agent interface</p>
-          <p className="mt-1 text-[13.5px] font-semibold text-slate-900">{preview.agentLadder.label}</p>
-          <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{preview.agentLadder.next}</p>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2. Recommended Monetization Model</p>
+          <p className="mt-1 text-lg font-semibold text-slate-900">{preview.monetizationModel}</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">3. Recommended Studio Track</p>
+          <p className="mt-1 text-lg font-semibold text-slate-900">{preview.studioTrack}</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Human-in-the-Loop Preview - {approvalChannel}</p>
+          <div className="mt-3 font-mono text-xs text-slate-700 bg-[#F8FAFC] p-4 rounded-lg border border-slate-100 overflow-x-auto whitespace-pre-wrap">{aerCardPreview(approvalChannel, firmType)}</div>
         </div>
       </div>
+
+      {sent && (
+        <div className="mt-4 diagnostic-success rounded-2xl border border-[#0D4A36]/25 bg-[#F7FAF8] p-5" aria-live="polite">
+          <div className="flex items-start gap-3">
+            <span className="diagnostic-check" aria-hidden="true">✓</span>
+            <div>
+              <p className="text-[15px] font-semibold text-[#0D4A36]">Your blueprint is on its way.</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-slate-600">We are compiling your Service-as-Software Blueprint PDF and emailing it to <strong>{email.trim()}</strong>, usually within two minutes.</p>
+            </div>
+          </div>
+          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary mt-4 w-full sm:w-auto">Book a scoping call →</a>
+        </div>
+      )}
     </div>
   )
 
@@ -284,99 +291,86 @@ export function DiagnosticsConsole({ initialType = 'ai_native_readiness', compac
         <div className="mb-4 flex items-center justify-between gap-2">
           <div>
             <h3 className="text-lg font-semibold">{audit.name}</h3>
-            <p className="text-[12px] text-slate-500">Private AI knowledge workers + domain-specific harness, installed inside your firm · about 3 minutes</p>
+            <p className="text-[12px] text-slate-500">Service-as-Software Readiness Audit · about 3 minutes</p>
           </div>
           <span className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">LIVE DIAGNOSTIC</span>
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-2">
-        <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">{audit.name} · Step {step + 1} of 4 · {STEP_LABELS[step]}</p>
-        <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"><span className="h-1.5 w-1.5 rounded-full bg-[#0D4A36]" />{step === 3 ? 'Final step' : `${Math.round(((step + 1) / 4) * 100)}%`}</span>
-      </div>
-      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((step + 1) / 4) * 100)} aria-label={`Step ${step + 1} of 4`}>
-        <div className="h-full rounded-full bg-[#0D4A36] transition-all duration-500 ease-out" style={{ width: `${Math.round(((step + 1) / 4) * 100)}%` }}></div>
-      </div>
+      {sent ? renderResults() : (
+        <>
+          <div className="flex items-center justify-between gap-2">
+            <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">{audit.name} · Step {step + 1} of 4 · {STEP_LABELS[step]}</p>
+            <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"><span className="h-1.5 w-1.5 rounded-full bg-[#0D4A36]" />{step === 3 ? 'Final step' : `${Math.round(((step + 1) / 4) * 100)}%`}</span>
+          </div>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(((step + 1) / 4) * 100)} aria-label={`Step ${step + 1} of 4`}>
+            <div className="h-full rounded-full bg-[#0D4A36] transition-all duration-500 ease-out" style={{ width: `${Math.round(((step + 1) / 4) * 100)}%` }}></div>
+          </div>
 
-      <div key={step} className="diagnostic-step mt-5 space-y-5">
-        {step === 0 && <>
-          <div>
-            <h3 className="text-xl font-semibold tracking-tight">Let’s find your throughput bottleneck.</h3>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We install private AI knowledge workers and domain-specific harnesses inside your firm’s infrastructure. Two quick facts, then we score where capacity is capped and prescribe your first Agent Job.</p>
-          </div>
-          {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType)}
-          <div className="grid gap-3 sm:grid-cols-2 mt-4">
-            {fieldset('Team size', TEAM_SIZES, teamSize, setTeamSize)}
-            {fieldset('Primary billing model', BILLING_MODELS, billingModel, setBillingModel)}
-          </div>
-        </>}
-
-        {step === 1 && <>
-          <div>
-            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Part 1 of 2 · Throughput Bottleneck & Capacity Leak</p>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Where is your firm’s throughput capped today? These answers drive your prescribed first Agent Job MCP deployment.</p>
-          </div>
-          {fieldset('If you signed 3 new flagship clients tomorrow, what breaks first?', BOTTLENECK_OPTIONS, throughputBottleneck, setThroughputBottleneck)}
-          {fieldset('Partner routing load (hours/week)', ROUTING_OPTIONS, partnerRoutingLoad, setPartnerRoutingLoad)}
-          {liveCalc()}
-          {fieldset('When a partner spots a mistake in a draft, where does that correction go?', WORKPAPER_OPTIONS, workpaperQuality, setWorkpaperQuality)}
-        </>}
-
-        {step === 2 && <>
-          <div>
-            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Part 2 of 2 · Governance, Stack & Approval Gates</p>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">How does your team approve work and use AI today? These answers configure your HITL card and MCP delivery path.</p>
-          </div>
-          {fieldset('Biggest blocker to AI execution', BLOCKER_OPTIONS, biggestBlocker, setBiggestBlocker)}
-          {fieldset('Primary approval channel', APPROVAL_CHANNELS, approvalChannel, setApprovalChannel)}
-          {fieldset('Current AI & agent readiness', AI_READINESS_OPTIONS, aiAgentReadiness, setAiAgentReadiness)}
-        </>}
-
-        {step === 3 && <>
-          <div>
-            <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Step 4 of 4 · External Legibility & Blueprint</p>
-            <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">One final question on how clients meet you, then your blueprint is ready.</p>
-          </div>
-          {fieldset('How do clients and prospects interact with your firm?', INTERACTION_OPTIONS, externalClientInteraction, setExternalClientInteraction)}
-
-          {summaryCard}
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div><label htmlFor="dx-first" className="block text-[13px] font-semibold">First name <span className="text-red-600">*</span></label><input id="dx-first" name="first_name" autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
-            <div><label htmlFor="dx-email" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label><input id="dx-email" name="email" type="email" autoComplete="email" spellCheck={false} value={email} onChange={(event) => setEmail(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
-            <div><label htmlFor="dx-company" className="block text-[13px] font-semibold">Firm name <span className="text-slate-400">(optional)</span></label><input id="dx-company" name="company_name" autoComplete="organization" value={companyName} onChange={(event) => setCompanyName(event.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
-            <div><label htmlFor="dx-url" className="block text-[13px] font-semibold">Website URL <span className="text-red-600">*</span></label><input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" required value={companyUrl} onChange={(event) => setCompanyUrl(event.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" /></div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={submit} disabled={status !== 'idle'} className="glass-button glass-button--primary diagnostic-submit w-full sm:w-auto" aria-busy={status === 'submitting'}>
-              {status === 'submitting' && <span className="diagnostic-spinner" aria-hidden="true" />}
-              {status === 'submitting' ? 'Building your Agent Job blueprint…' : status === 'sent' ? 'Blueprint sent ✓' : 'Generate My Agent Job Blueprint →'}
-            </button>
-            <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
-          </div>
-          {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
-          {sent && (
-            <div className="diagnostic-success rounded-2xl border border-[#0D4A36]/25 bg-[#F7FAF8] p-5" aria-live="polite">
-              <div className="flex items-start gap-3">
-                <span className="diagnostic-check" aria-hidden="true">✓</span>
-                <div>
-                  <p className="text-[15px] font-semibold text-[#0D4A36]">Your blueprint is on its way.</p>
-                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600">We are compiling your Throughput & Agent Job Blueprint PDF and emailing it to <strong>{email.trim()}</strong>, usually within two minutes.</p>
-                </div>
+          <div key={step} className="diagnostic-step mt-5 space-y-5">
+            {step === 0 && <>
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight">Let’s see which of your services can become software.</h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We package firm expertise into Service Apps your clients’ AI agents subscribe to. Three quick facts first.</p>
               </div>
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary mt-4 w-full sm:w-auto">Book your Agent Job Scoping Call →</a>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-slate-600">30-minute call with a Forward-Deployed Architect. You leave with the first Agent Job scoped and the 30-day plan agreed.</p>
-            </div>
-          )}
-        </>}
-      </div>
+              {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType)}
+              <div className="grid gap-3 sm:grid-cols-2 mt-4">
+                {fieldset('Team size', TEAM_SIZES, teamSize, setTeamSize)}
+                {fieldset('Who buys from you today?', WHO_BUYS, whoBuys, setWhoBuys)}
+              </div>
+            </>}
 
-      {error && step < 3 && <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
+            {step === 1 && <>
+              <div>
+                <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Step 2 of 4 · Repeatable Expertise & Leakage</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Which deliverable follows repeatable rules, and how much expertise leaks for free?</p>
+              </div>
+              {fieldset('Which advisory deliverable follows repeatable rules or precedents?', REPEATABLE, repeatable, setRepeatable)}
+              {fieldset('How often do partners answer unbilled quick questions that could become metered agent calls?', UNBILLED, unbilled, setUnbilled)}
+              {liveCalc()}
+              {fieldset('Days engagements stall on missing client documents, credentials or approvals', MISSING_DOCS, missingDocs, setMissingDocs)}
+            </>}
 
-      <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-        {step > 0 && !sent ? <button type="button" onClick={() => { setError(''); setStep(step - 1) }} className="glass-button w-full sm:w-auto">Back</button> : <span className="hidden sm:block" />}
-        {step < 3 ? <button type="button" onClick={next} className="glass-button glass-button--primary w-full sm:w-auto">Next →</button> : null}
-      </div>
+            {step === 2 && <>
+              <div>
+                <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Step 3 of 4 · Client AI Adoption & Risk Gate</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Do your clients already ask AI first, and what must a partner sign off on?</p>
+              </div>
+              {fieldset('Do your clients already use AI tools for first-pass reviews?', CLIENTS_AI, clientsAi, setClientsAi)}
+              {fieldset('Which outputs strictly require a partner’s formal sign-off before release?', SIGNOFF, signoff, setSignoff)}
+              {fieldset('Where should agents pause for human sign-off?', APPROVAL_CHANNELS, approvalChannel, setApprovalChannel)}
+            </>}
+
+            {step === 3 && <>
+              <div>
+                <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">Step 4 of 4 · Your Blueprint</p>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">Enter your details and we generate your Service-as-Software blueprint.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div><label htmlFor="dx-first" className="block text-[13px] font-semibold">First name <span className="text-red-600">*</span></label><input id="dx-first" name="first_name" autoComplete="given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
+                <div><label htmlFor="dx-email" className="block text-[13px] font-semibold">Work email <span className="text-red-600">*</span></label><input id="dx-email" name="email" type="email" autoComplete="email" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
+                <div><label htmlFor="dx-company" className="block text-[13px] font-semibold">Firm name <span className="text-slate-400">(optional)</span></label><input id="dx-company" name="company_name" autoComplete="organization" value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="glass-input mt-1.5 w-full px-4 py-3" /></div>
+                <div><label htmlFor="dx-url" className="block text-[13px] font-semibold">Website URL <span className="text-red-600">*</span></label><input id="dx-url" name="company_url" type="url" inputMode="url" autoComplete="url" required value={companyUrl} onChange={(e) => setCompanyUrl(e.target.value)} placeholder="https://yourfirm.com" className="glass-input mt-1.5 w-full px-4 py-3" /></div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={submit} disabled={status !== 'idle'} className="glass-button glass-button--primary diagnostic-submit w-full sm:w-auto" aria-busy={status === 'submitting'}>
+                  {status === 'submitting' && <span className="diagnostic-spinner" aria-hidden="true" />}
+                  {status === 'submitting' ? 'Building your blueprint…' : status === 'sent' ? 'Blueprint sent ✓' : 'Generate My Agent Job Blueprint →'}
+                </button>
+                <button type="button" onClick={copyAgentPrompt} className="glass-button w-full sm:w-auto">{copied ? 'Copied agent blueprint' : 'Copy This Diagnostic for Your AI Agent'}</button>
+              </div>
+              {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
+            </>}
+          </div>
+
+          {error && step < 3 && <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-700">{error}</p>}
+
+          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+            {step > 0 && !sent ? <button type="button" onClick={() => { setError(''); setStep(step - 1) }} className="glass-button w-full sm:w-auto">Back</button> : <span className="hidden sm:block" />}
+            {step < 3 ? <button type="button" onClick={next} className="glass-button glass-button--primary w-full sm:w-auto">Next →</button> : null}
+          </div>
+        </>
+      )}
     </div>
   )
 }

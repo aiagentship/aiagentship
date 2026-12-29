@@ -52,48 +52,75 @@ export type ReadinessEstimate = {
   externalLegibilityScore: number
   prescribedFirstDeployment: { step1: string; step2: string; step3: string }
   approvalChannel: string
+  // Service-as-Software prescriptions
+  monetizationModel: string
+  studioTrack: string
 }
 
-// ── Trapped partner capacity by weekly routing hours ──
-const PARTNER_CAPACITY_MAP: Record<string, { label: string; dollars: number }> = {
-  'Under 5 hrs/wk': { label: 'Under 5 hrs/wk', dollars: 35000 },
-  '5–12 hrs/wk': { label: '5–12 hrs/wk', dollars: 110000 },
-  '12–20 hrs/wk': { label: '12–20 hrs/wk', dollars: 220000 },
-  '20+ hrs/wk': { label: '20+ hrs/wk', dollars: 325000 },
+// ── Recurring revenue capacity by unbilled-question frequency ──
+const RECURRING_CAPACITY_MAP: Record<string, { label: string; dollars: number }> = {
+  Rarely: { label: 'Rarely', dollars: 60000 },
+  Weekly: { label: 'Weekly', dollars: 150000 },
+  Daily: { label: 'Daily', dollars: 300000 },
+  Constantly: { label: 'Constantly', dollars: 450000 },
 }
 
-// ── Throughput bottleneck → prescribed Agent Job MCP ──
-const BOTTLENECK_TO_AGENT_JOB: Record<string, { label: string; mcpTools: string[]; why: string }> = {
-  'Partner bandwidth: senior leaders cannot review drafts or scope new deals any faster.': {
-    label: 'Scope-Guard & Delivery Agent',
-    mcpTools: ['classify_scope_change', 'draft_change_order', 'flag_margin_risk'],
-    why: 'Classifies incoming requests against the approved SOW or retainer, drafts change-order responses, logs approved changes, and flags margin risk before partners spend hours reviewing.',
+// ── Repeatable deliverable → Service App candidate ──
+const SERVICE_APP_MAP: Record<string, { label: string; mcpTools: string[]; why: string; ruleBased: number }> = {
+  'Contract review & redlining': {
+    label: 'Contract Review Service App',
+    mcpTools: ['review_contract_clause', 'redline_suggest', 'cite_precedent'],
+    why: 'Clause-by-clause review against your playbook, with redlines and precedent citations your clients’ agents can call.',
+    ruleBased: 0.8,
   },
-  'Intake & onboarding: projects stall waiting on client files, access, and missing answers.': {
-    label: 'Client Input Recovery Agent',
-    mcpTools: ['get_client_documents', 'check_approval_status', 'route_to_owner'],
-    why: 'Captures every client request, identifies missing documents, approvals and credentials, chases the right person, and routes complete work to the right owner so work starts immediately.',
+  'Tax return prep & review': {
+    label: 'Tax Review Service App',
+    mcpTools: ['extract_return_fields', 'cross_check_figures', 'flag_positions'],
+    why: 'Structured extraction, figure cross-checks and position flags on every return, before a partner signs.',
+    ruleBased: 0.85,
   },
-  'Bid & proposal capacity: we pass on RFPs/tenders because assembling responses takes too long.': {
-    label: 'Tender & Bid Document Reader',
-    mcpTools: ['extract_tender_requirements', 'cross_reference_compliance_matrix', 'flag_deadline_risks'],
-    why: 'Reads 100+ page RFPs, tenders, contracts and data rooms with bounding-box citations, cross-references compliance matrices, and flags deadline risks.',
+  'Due diligence data rooms': {
+    label: 'Diligence Reader Service App',
+    mcpTools: ['index_data_room', 'extract_key_terms', 'tie_out_figures'],
+    why: 'Indexes a data room, extracts key terms and ties out figures with bounding-box citations on every document.',
+    ruleBased: 0.7,
   },
-  'Junior rework & QA: associates spend days fixing formatting, citations, and math errors.': {
-    label: 'Scope-Guard & Delivery Agent',
-    mcpTools: ['classify_scope_change', 'draft_change_order', 'flag_margin_risk'],
-    why: 'Codifies partner feedback into SKILL.md playbooks so junior drafts hit the mark the first time, cutting partner review time.',
+  'Compliance evidence & filings': {
+    label: 'Compliance Evidence Service App',
+    mcpTools: ['map_obligation', 'check_evidence', 'prepare_filing'],
+    why: 'Maps each obligation to its evidence, checks completeness and prepares the filing with citations.',
+    ruleBased: 0.75,
+  },
+  'Financial statement tie-outs': {
+    label: 'Tie-Out Verification Service App',
+    mcpTools: ['parse_statements', 'reconcile_figures', 'cite_source_page'],
+    why: 'Parses statements, reconciles every figure and cites the source page for each tie-out.',
+    ruleBased: 0.9,
+  },
+  'Proposal & RFP responses': {
+    label: 'RFP Response Service App',
+    mcpTools: ['extract_requirements', 'draft_section', 'check_compliance_matrix'],
+    why: 'Extracts requirements, drafts sections from your past wins and checks the compliance matrix before submission.',
+    ruleBased: 0.65,
+  },
+  'Recurring advisory memos': {
+    label: 'Advisory Memo Service App',
+    mcpTools: ['draft_memo', 'cite_sources', 'route_for_approval'],
+    why: 'Drafts memos from approved firm knowledge, cites sources and routes to the right partner for approval.',
+    ruleBased: 0.45,
   },
 }
 
 const DIMENSIONS: Record<ReadinessDimensionKey, { label: string }> = {
-  documents: { label: 'Documents' },
-  data: { label: 'Data & Company Brain' },
-  decisions: { label: 'Decisions & Governance' },
-  delivery: { label: 'Delivery & Agent Use' },
-  client_interface: { label: 'Client-facing AI-Native UI' },
+  documents: { label: 'Documents & Evidence' },
+  data: { label: 'Firm Knowledge & Pricing' },
+  decisions: { label: 'Risk & Sign-off Gates' },
+  delivery: { label: 'Repeatable Delivery' },
+  client_interface: { label: 'Client AI Adoption' },
   client_access: { label: 'Agent-native Access' },
 }
+
+const INTERNAL_DIMS: ReadinessDimensionKey[] = ['documents', 'data', 'decisions', 'delivery']
 
 type RubricEntry = {
   id: string
@@ -103,130 +130,110 @@ type RubricEntry = {
   gap: Record<string, number>
 }
 
-// Gap weights: 0 = strong, 1 = weak. Answers not in a map fall back to 0.5.
+// Gap weights: 0 = strong, 1 = weak. Service-as-Software readiness:
+// a repeatable, rule-based deliverable and clients already using AI are strong.
 const RUBRIC: RubricEntry[] = [
   {
-    id: 'billing_model',
-    label: 'Billing model',
-    dimension: 'data',
+    id: 'who_buys',
+    label: 'Who buys from you',
+    dimension: 'client_interface',
     weight: 1,
-    gap: { 'Fixed-Fee SOWs': 0.4, 'Monthly Retainers': 0.4, 'Hourly / Time & Materials': 0.6, 'RFP / Tender-Driven': 0.5 },
+    gap: { 'Enterprise teams already running AI tools': 0.3, SMBs: 0.5, 'Regulated organizations': 0.4, 'A mix of all': 0.5 },
   },
   {
-    id: 'throughput_bottleneck',
-    label: 'Primary delivery bottleneck',
+    id: 'repeatable_deliverable',
+    label: 'Repeatable advisory deliverable',
     dimension: 'delivery',
     weight: 3,
     gap: {
-      'Partner bandwidth: senior leaders cannot review drafts or scope new deals any faster.': 1,
-      'Intake & onboarding: projects stall waiting on client files, access, and missing answers.': 0.8,
-      'Bid & proposal capacity: we pass on RFPs/tenders because assembling responses takes too long.': 0.6,
-      'Junior rework & QA: associates spend days fixing formatting, citations, and math errors.': 0.5,
+      'Contract review & redlining': 0.2,
+      'Tax return prep & review': 0.15,
+      'Due diligence data rooms': 0.3,
+      'Compliance evidence & filings': 0.25,
+      'Financial statement tie-outs': 0.1,
+      'Proposal & RFP responses': 0.35,
+      'Recurring advisory memos': 0.55,
     },
   },
   {
-    id: 'partner_routing_load',
-    label: 'Senior partner routing load',
+    id: 'unbilled_quick_questions',
+    label: 'Unbilled quick questions',
     dimension: 'delivery',
     weight: 3,
-    gap: { 'Under 5 hrs/wk': 0.15, '5–12 hrs/wk': 0.4, '12–20 hrs/wk': 0.7, '20+ hrs/wk': 1 },
+    gap: { Rarely: 0.2, Weekly: 0.5, Daily: 0.8, Constantly: 1 },
   },
   {
-    id: 'workpaper_quality',
-    label: 'Workpaper correction capture',
+    id: 'missing_docs_days',
+    label: 'Days stalled on missing client inputs',
     dimension: 'documents',
     weight: 2,
-    gap: {
-      'Fixed in the doc, forgotten next week (zero compounding memory)': 1,
-      'Mentioned in Slack/email, rarely added to SOPs': 0.7,
-      'Captured into versioned playbooks and QA checklists': 0.2,
-    },
+    gap: { '0–2 days': 0.2, '3–7 days': 0.5, '8–14 days': 0.75, '15+ days (chronic stalling)': 1 },
   },
   {
-    id: 'biggest_blocker',
-    label: 'Biggest AI execution blocker',
-    dimension: 'decisions',
-    weight: 2,
-    gap: {
-      'Fear of hallucinations or unverified math on client deliverables': 0.7,
-      'Client confidentiality, compliance, or data residency rules': 0.5,
-      'No control over what AI sends externally to clients': 0.8,
-      'Agents forget our rules and repeat the same mistakes': 0.9,
-    },
-  },
-  {
-    id: 'ai_agent_readiness',
-    label: 'AI & agent readiness',
-    dimension: 'delivery',
-    weight: 1,
-    gap: {
-      'Team uses Claude, ChatGPT, or Copilot manually (lots of copy-pasting)': 1,
-      'We built basic zaps/scripts, but they break on messy documents': 0.7,
-      'No formal AI workflows deployed yet': 1,
-    },
-  },
-  {
-    id: 'external_client_interaction',
-    label: 'Client interaction model',
+    id: 'clients_use_ai',
+    label: 'Clients already use AI for first-pass reviews',
     dimension: 'client_interface',
     weight: 2,
-    gap: {
-      'Unstructured: emails, calls, messy PDFs, no system': 1,
-      'Structured intake portal, but manual triage still bottlenecks delivery': 0.6,
-      'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available': 0.1,
-    },
+    gap: { 'Yes, most clients already use AI for first-pass reviews': 0.2, 'Some do': 0.4, Rarely: 0.7, 'Not sure': 0.9 },
+  },
+  {
+    id: 'partner_signoff_required',
+    label: 'Which outputs require partner sign-off',
+    dimension: 'decisions',
+    weight: 2,
+    gap: { 'All client deliverables': 0.6, 'Financial statements & filings': 0.3, 'Legal opinions & contracts': 0.4, 'Only final invoices': 0.7 },
+  },
+  {
+    id: 'approval_channel',
+    label: 'Approval channel',
+    dimension: 'decisions',
+    weight: 1,
+    gap: { Slack: 0.2, 'Microsoft Teams': 0.3, Telegram: 0.3, Email: 0.7 },
   },
 ]
-
-const LADDER: Record<string, { level: number; label: string; next: string }> = {
-  'Agent-ready: llms.txt, agents.txt, MCP/WebMCP actions available': {
-    level: 3,
-    label: 'Agent to agent',
-    next: 'Protect the lead: scoped permissions, rate limits, idempotency and an audit trail on every automated call.',
-  },
-  'Structured intake portal, but manual triage still bottlenecks delivery': {
-    level: 2,
-    label: 'Agent product',
-    next: 'Expose the intake as MCP/WebMCP actions so your clients’ agents can call it directly.',
-  },
-  'Unstructured: emails, calls, messy PDFs, no system': {
-    level: 1,
-    label: 'Agent-produced work',
-    next: 'Package the agent as a product your clients use directly, with an approval gate on every external action.',
-  },
-}
 
 const severityFor = (gap: number): ReadinessSeverity => (gap >= 75 ? 'Critical' : gap >= 55 ? 'High' : gap >= 35 ? 'Moderate' : 'Low')
 const ratingFor = (score: number): ReadinessRating => (score >= 75 ? 'Strong' : score >= 50 ? 'Developing' : 'Weak')
 
 function internalOpsScore(answers: Record<string, string | string[]>): number {
-  const routing = String(answers['partner_routing_load'] ?? '')
-  const workpaper = String(answers['workpaper_quality'] ?? '')
-  const ai = String(answers['ai_agent_readiness'] ?? '')
+  const repeatable = String(answers['repeatable_deliverable'] ?? '')
+  const unbilled = String(answers['unbilled_quick_questions'] ?? '')
+  const stalled = String(answers['missing_docs_days'] ?? '')
 
-  const routingScore = routing.startsWith('Under 5') ? 90 : routing.startsWith('5–12') ? 65 : routing.startsWith('12–20') ? 40 : 20
-  const wpScore = workpaper.startsWith('Captured') ? 90 : workpaper.startsWith('Mentioned') ? 60 : 30
-  const aiScore = ai.startsWith('No formal') ? 35 : ai.startsWith('We built') ? 55 : 80
-  return Math.round((routingScore + wpScore + aiScore) / 3)
+  const repeatScore = (SERVICE_APP_MAP[repeatable]?.ruleBased ?? 0.5) * 100
+  const unbilledScore = unbilled === 'Rarely' ? 90 : unbilled === 'Weekly' ? 65 : unbilled === 'Daily' ? 40 : 25
+  const stallScore = stalled.startsWith('0–2') ? 90 : stalled.startsWith('3–7') ? 65 : stalled.startsWith('8–14') ? 45 : 25
+  return Math.round((repeatScore + unbilledScore + stallScore) / 3)
 }
 
 function externalLegibilityScore(answers: Record<string, string | string[]>): number {
-  const billing = String(answers['billing_model'] ?? '')
-  const friction = String(answers['external_client_interaction'] ?? '')
-  const billingScore = billing === 'Fixed-Fee SOWs' || billing === 'Monthly Retainers' ? 75 : billing === 'RFP / Tender-Driven' ? 60 : 45
-  const frictionScore = friction.startsWith('Agent-ready') ? 90 : friction.startsWith('Structured') ? 65 : 30
-  return Math.round((billingScore + frictionScore) / 2)
+  const clientsAi = String(answers['clients_use_ai'] ?? '')
+  const buyers = String(answers['who_buys'] ?? '')
+  const aiScore = clientsAi.startsWith('Yes') ? 90 : clientsAi === 'Some do' ? 70 : clientsAi === 'Rarely' ? 40 : 40
+  const buyerScore = buyers === 'Enterprise teams already running AI tools' ? 80 : buyers === 'Regulated organizations' ? 70 : buyers === 'A mix of all' ? 60 : 50
+  return Math.round((aiScore + buyerScore) / 2)
 }
 
-function prescribedFirstDeployment(answers: Record<string, string | string[]>): { step1: string; step2: string; step3: string } {
-  const bottleneck = String(answers['throughput_bottleneck'] ?? '')
-  const approvalChannel = String(answers['approval_channel'] ?? 'Slack')
-  const job = BOTTLENECK_TO_AGENT_JOB[bottleneck] ?? BOTTLENECK_TO_AGENT_JOB['Partner bandwidth: senior leaders cannot review drafts or scope new deals any faster.']
-  return {
-    step1: 'Install Permissioned Company Brain over your Drive, Notion, Slack and transcripts. Zero migration: we structure what you already have.',
-    step2: `Deploy ${job.label} via MCP Server. Tools: ${job.mcpTools.join(', ')}. ${job.why}`,
-    step3: `Wire ${approvalChannel} approval gate: interactive Approve · Edit · Reject cards with clickable citations on every external action.`,
+function monetizationFor(answers: Record<string, string | string[]>): string {
+  const clientsAi = String(answers['clients_use_ai'] ?? '')
+  const unbilled = String(answers['unbilled_quick_questions'] ?? '')
+  const signoff = String(answers['partner_signoff_required'] ?? '')
+  const base = clientsAi.startsWith('Yes')
+    ? 'Hybrid: workspace subscription + metered calls'
+    : unbilled === 'Daily' || unbilled === 'Constantly'
+      ? 'Metered calls (per agent question)'
+      : 'Workspace subscription'
+  return signoff === 'All client deliverables' ? `${base}, with partner sign-off tier` : base
+}
+
+function studioTrackFor(answers: Record<string, string | string[]>): string {
+  const clientsAi = String(answers['clients_use_ai'] ?? '')
+  const signoff = String(answers['partner_signoff_required'] ?? '')
+  const repeatable = String(answers['repeatable_deliverable'] ?? '')
+  if ((signoff === 'All client deliverables' && clientsAi.startsWith('Yes')) || repeatable === 'Recurring advisory memos') {
+    return 'Track 2: Full AI-Native App (complete product architecture)'
   }
+  return 'Track 1: Service App (fast practice-area subscription)'
 }
 
 export function readinessFor(audit: RevenueAudit, answers: Record<string, string | string[]>): ReadinessEstimate {
@@ -241,7 +248,6 @@ export function readinessFor(audit: RevenueAudit, answers: Record<string, string
   }
   const internal: { points: number; max: number } = { points: 0, max: 0 }
   const external: { points: number; max: number } = { points: 0, max: 0 }
-  const internalDims: ReadinessDimensionKey[] = ['documents', 'data', 'decisions', 'delivery']
 
   for (const entry of RUBRIC) {
     const raw = answers[entry.id]
@@ -250,7 +256,7 @@ export function readinessFor(audit: RevenueAudit, answers: Record<string, string
     const points = normalized * entry.weight
     dimPoints[entry.dimension].points += points
     dimPoints[entry.dimension].max += entry.weight
-    if (internalDims.includes(entry.dimension)) { internal.points += points; internal.max += entry.weight }
+    if (INTERNAL_DIMS.includes(entry.dimension)) { internal.points += points; internal.max += entry.weight }
     else { external.points += points; external.max += entry.weight }
     scoredFields.push({ id: entry.id, label: entry.label, answer: answer || 'Not answered', dimension: entry.dimension, normalized, weight: entry.weight, points: Number(points.toFixed(2)) })
   }
@@ -272,42 +278,48 @@ export function readinessFor(audit: RevenueAudit, answers: Record<string, string
   const overallScore = 100 - overallGap
   const weakerHalf = internalGap === externalGap ? 'both' : internalGap > externalGap ? 'internal' : 'external'
 
-  const fallback = weakerHalf === 'external'
-    ? { type: 'External App', name: 'Client-facing Agent Interface', why: 'Your clients need a direct interface in Slack, Telegram, email or the website, connected to your operators.', mcpTools: ['get_company_overview', 'get_contact_options', 'check_audit_availability'] }
-    : { type: 'Internal App', name: 'Internal Agent Workspace', why: 'Your team needs one place where agents read the Company Brain, produce work and route approvals.', mcpTools: ['get_company_overview', 'get_services', 'get_pricing', 'get_faq_answer'] }
+  const repeatable = String(answers['repeatable_deliverable'] ?? '')
+  const candidate = SERVICE_APP_MAP[repeatable] ?? SERVICE_APP_MAP['Contract review & redlining']
+  const unbilled = String(answers['unbilled_quick_questions'] ?? '')
+  const capacity = RECURRING_CAPACITY_MAP[unbilled] ?? { label: 'Not answered', dollars: 0 }
+  const channel = String(answers['approval_channel'] ?? 'Slack') || 'Slack'
+  const clientsAi = String(answers['clients_use_ai'] ?? '')
+  const signoff = String(answers['partner_signoff_required'] ?? '')
 
-  const interactionAnswer = String(answers['external_client_interaction'] ?? '')
-  const agentLadder = LADDER[interactionAnswer] ?? {
-    level: -1,
-    label: 'Not answered',
-    next: 'Answer the client interaction question to place the firm on the agent ladder.',
-  }
-
-  const routingAnswer = String(answers['partner_routing_load'] ?? '')
-  const capacityInfo = PARTNER_CAPACITY_MAP[routingAnswer] ?? { label: 'Not answered', dollars: 0 }
+  const agentLadder = clientsAi.startsWith('Yes')
+    ? { level: 2, label: 'Agent product ready', next: 'Your clients already use AI: expose your first Service App as MCP actions so their agents can subscribe.' }
+    : clientsAi === 'Some do'
+      ? { level: 1, label: 'Agent-produced work', next: 'Package one deliverable as a callable Service App, with a partner sign-off gate.' }
+      : { level: 0, label: 'Human-only', next: 'Start with a single Service App on one repeatable deliverable, read-only first.' }
 
   return {
     overallScore,
     overallGap,
     internalScore,
-    internalGap,
     externalScore,
     externalGap,
+    internalGap,
     severity: severityFor(overallGap),
     weakerHalf,
     dimensions,
     answers,
-    firstApp: fallback,
+    firstApp: { type: 'Service App', name: candidate.label, why: candidate.why, mcpTools: candidate.mcpTools },
     agentLadder,
-    bottleneck: String(answers['throughput_bottleneck'] ?? ''),
+    bottleneck: repeatable,
     currentStack: [],
     scoredFields,
-    formula: 'gap = round(100 × weighted gap points / max points); score = 100 − gap; internal and external halves weighted separately; overall is the weighted average of both',
-    trappedPartnerCapacity: capacityInfo.label,
-    trappedPartnerCapacityDollars: capacityInfo.dollars,
+    formula: 'gap = round(100 × weighted gap points / max points); score = 100 − gap; internal and external halves weighted separately',
+    trappedPartnerCapacity: capacity.label,
+    trappedPartnerCapacityDollars: capacity.dollars,
     internalOpsScore: internalOpsScore(answers),
     externalLegibilityScore: externalLegibilityScore(answers),
-    prescribedFirstDeployment: prescribedFirstDeployment(answers),
-    approvalChannel: String(answers['approval_channel'] ?? 'Slack') || 'Slack',
+    prescribedFirstDeployment: {
+      step1: 'Install Permissioned Company Brain over your document, email and communication systems. Zero migration: we structure what you already have.',
+      step2: `Deploy ${candidate.label} via MCP Server. Tools: ${candidate.mcpTools.join(', ')}.`,
+      step3: `Wire ${channel} approval gate: Approve · Edit · Reject on every release${signoff ? ` (${signoff.toLowerCase()})` : ''}, with clickable citations.`,
+    },
+    approvalChannel: channel,
+    monetizationModel: monetizationFor(answers),
+    studioTrack: studioTrackFor(answers),
   }
 }

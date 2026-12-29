@@ -6,6 +6,7 @@ import { WhyChooseUs } from '@/components/why-choose-us'
 import { LifecycleLayers } from '@/components/lifecycle-layers'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
+import { ServiceTracks } from '@/components/service-tracks'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { CalibrationLoop } from '@/components/calibration-loop'
@@ -69,30 +70,30 @@ export function HomepageOrg() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
               <span className="layer-dot" />
-              <span className="font-tech">[ 01 // FORWARD-DEPLOYED AI-NATIVE SYSTEMS DESIGN FIRM · THROUGHPUT ENGINEERING ]</span>
-              <span className="ml-1 hidden sm:inline">INTERNAL + EXTERNAL · YOUR INFRASTRUCTURE</span>
+              <span className="font-tech">[ FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO ]</span>
+              <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE · YOUR INFRASTRUCTURE</span>
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[34ch] font-semibold">
-              <span className="font-tech text-[#0D4A36]">AI-Native Operations</span> for document-heavy firms, deployed in your own infrastructure.
+              We turn your firm’s expertise into <span className="font-tech text-[#0D4A36]">Service Apps</span> that your clients’ AI agents subscribe to.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              As a Forward-Deployed AI-Native Systems Design Firm, we map the operational constraint capping your firm’s capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint domain-trained Agent Jobs. We build the AI systems that run your internal and external document operations—turning live data and files into verified decisions that agents execute through human approval gates.
+              We do not build generic agents. Our Forward-Deployed Architects embed with your experts to package proprietary rules and precedents into callable service software, with human approval gates on every high-stakes action.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
-                Find Your Throughput Bottleneck (3 min) →
+                Audit Your Service-as-Software Potential (3 min) →
               </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
               {[
-                'Throughput Engineering in 3 minutes',
-                'Internal + external operations',
-                'Company Brain, Company Harness, Agent Factory',
-                'Human approval on every high-stakes action',
+                'Service-as-Software audit in 3 minutes',
+                'Two tracks: Service Apps + Full AI-Native Apps',
+                'Partner sign-off gates on every release',
+                'MCP service software your clients’ agents call',
                 'Deployed in your own infrastructure',
               ].map((pill) => (
                 <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
@@ -168,6 +169,8 @@ export function HomepageOrg() {
       <AgentWorkforceShowcase />
 
       <DeliveryModelShift />
+
+      <ServiceTracks />
 
       <ArchitectureSpotlight />
 

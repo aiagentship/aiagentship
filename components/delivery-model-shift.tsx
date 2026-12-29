@@ -1,15 +1,15 @@
-const legacy = [
-  { title: 'Partner Review Time Caps Revenue', body: 'Every project funnels through partner review. You cannot take on more clients because senior review time is the bottleneck.' },
-  { title: 'Junior Coordination Layer', body: 'Intake, coordination, status reporting, and QA land on junior staff who lack judgment, creating rework and delays.' },
-  { title: 'Missing Client Inputs Stall Projects', body: 'Documents, approvals, and credentials go missing. Work stalls before it starts, and milestone billing slips.' },
-  { title: 'Tribal Memory Walks Out the Door', body: 'When staff leave or switch projects, institutional context resets. Output quality fluctuates and every new hire relearns from scratch.' },
+const billableHours = [
+  { title: 'Capacity Capped by Partner Time', body: 'Every client question, review and clarification runs through a partner or senior associate. Revenue scales only with headcount.' },
+  { title: 'Quick Questions Go Unbilled', body: 'Clients ask in Slack, email and calls. Most answers are never metered, so your best expertise is given away.' },
+  { title: 'Knowledge Walks Out the Door', body: 'Your proprietary rules and precedents live in people’s heads. When they leave, the firm relearns from scratch.' },
+  { title: 'Clients Already Ask AI First', body: 'Your clients use ChatGPT, Claude and Copilot for first-pass work. If you are not the agent they call, someone else is.' },
 ]
 
-const forwardDeployed = [
-  { title: 'Throughput Engineering', body: 'A Forward-Deployed Architect embeds with your firm, identifies the single operational bottleneck capping capacity, and installs an owned Company Brain, Company Harness, and Agent Factory in your environment.' },
-  { title: 'Agent Jobs at Your Bottleneck', body: 'Governed digital roles—Input Recovery Analyst, Scope-Guard Associate, Billing Readiness Officer—deployed directly at your constraint to run intake, scope protection, and billing prep 24/7.' },
-  { title: 'Compounding Institutional Memory', body: 'Every human edit in Slack or Telegram updates SKILL.md and golden eval sets, making the next run sharper. Context compounds instead of resetting.' },
-  { title: 'Payroll Leverage', body: 'Senior experts hold strategy and final sign-off while Agent Jobs handle routine execution. Revenue capacity per partner increases without linear headcount.' },
+const serviceAsSoftware = [
+  { title: 'Expertise as Callable Software', body: 'Your practice area becomes a Service App: MCP service software your clients’ AI agents subscribe to, running on rules you own.' },
+  { title: 'Recurring Agent-Callable Revenue', body: 'Metered calls and workspace subscriptions replace one-off billable hours. Revenue scales without linearly scaling partners.' },
+  { title: 'Rules Compound, Not Reset', body: 'Every partner edit on an Approve · Edit · Reject card updates SKILL.md and golden eval sets. The Service App gets sharper with each call.' },
+  { title: 'Sign-Off Stays Human', body: 'Agents handle first-pass work; a partner approves anything that leaves the firm. Liability is gated, not bypassed.' },
 ]
 
 export function DeliveryModelShift() {
@@ -17,22 +17,22 @@ export function DeliveryModelShift() {
     <section className="py-20 px-6" aria-labelledby="delivery-shift-h">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-4xl">
-          <span className="section-eyebrow font-tech">[ THE OPERATING MODEL SHIFT ]</span>
-          <h2 id="delivery-shift-h" className="mt-3">From People-Led Bottlenecks to Forward-Deployed Throughput.</h2>
+          <span className="section-eyebrow font-tech">[ BILLABLE HOURS VS SERVICE-AS-SOFTWARE ]</span>
+          <h2 id="delivery-shift-h" className="mt-3">From billable hours to subscriptions your clients’ agents call.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Traditional firms rely on senior experts guiding strategy while junior headcount handles research, coordination, and routine execution. The result: partner review time caps revenue. We replace the fragile junior coordination layer with an owned Company Brain, Company Harness, and Agent Factory—minting governed Agent Jobs that clear your throughput constraint. Your senior talent focuses on high judgment client work while Agent Jobs run intake, document synthesis, scope protection, and billing prep inside your Company Harness.
+            Traditional firms sell time through people, so partner capacity caps the business. We package your expertise as Service Apps: callable software your clients’ AI agents subscribe to, with partner sign-off gates. Your people keep the judgment; your rules become revenue that runs without you.
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
           <article className="rounded-2xl border border-slate-200 bg-[#F5F5F7] p-6 md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">PEOPLE-LED BOTTLENECKS // LEGACY MODEL</p>
+              <p className="font-tech text-[11px] uppercase tracking-wide text-slate-500">BILLABLE HOURS // LEGACY MODEL</p>
               <span className="font-tech rounded-full border border-slate-300 bg-white px-2 py-1 text-[9px] text-slate-500">LEGACY</span>
             </div>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">Senior experts guide strategy while junior staff handle research, intake, coordination, and routine execution. Revenue is capped by partner review time.</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">Revenue is hours times people. Partner capacity is the ceiling, and every answer is custom work.</p>
             <ul className="mt-5 space-y-3">
-              {legacy.map((item) => (
+              {billableHours.map((item) => (
                 <li key={item.title} className="flex gap-3">
                   <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-[12px] font-bold text-slate-400">!</span>
                   <span>
@@ -46,12 +46,12 @@ export function DeliveryModelShift() {
 
           <article className="rounded-2xl border-2 border-[#0D4A36] bg-white p-6 shadow-[0_16px_40px_rgba(13,74,54,.10)] md:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-tech text-[11px] uppercase tracking-wide text-[#0D4A36]">FORWARD-DEPLOYED THROUGHPUT // AGENT FACTORY MODEL</p>
+              <p className="font-tech text-[11px] uppercase tracking-wide text-[#0D4A36]">SERVICE-AS-SOFTWARE // SUBSCRIPTION MODEL</p>
               <span className="font-tech rounded-full border border-[#0D4A36]/30 bg-[#F7FAF8] px-2 py-1 text-[9px] text-[#0D4A36]">RECOMMENDED ARCHITECTURE</span>
             </div>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">A Forward-Deployed Architect installs your Company Brain, Company Harness, and Agent Factory—minting Agent Jobs that run at your bottleneck with human approval gates.</p>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-slate-600">Your expertise becomes a Service App your clients’ agents subscribe to, with human sign-off gates.</p>
             <ul className="mt-5 space-y-3">
-              {forwardDeployed.map((item) => (
+              {serviceAsSoftware.map((item) => (
                 <li key={item.title} className="flex gap-3">
                   <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#0D4A36] text-[12px] font-bold text-white">✓</span>
                   <span>
@@ -65,8 +65,8 @@ export function DeliveryModelShift() {
         </div>
 
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center">
-          <p className="max-w-4xl text-[15px] leading-relaxed text-slate-700">Value is anchored to organizational throughput, revenue capacity per partner, and payroll leverage—never “saving hours on tasks.”</p>
-          <a href="/diagnostics/ai-native-ops" className="glass-button shrink-0">Find Your Throughput Bottleneck →</a>
+          <p className="max-w-4xl text-[15px] leading-relaxed text-slate-700">Whether you run a 5-person boutique or a 200-person firm, the constraint is the same: partner time. Service-as-Software turns that expertise into software your clients’ agents can call.</p>
+          <a href="/diagnostics/ai-native-ops" className="glass-button shrink-0">Audit Your Service-as-Software Potential →</a>
         </div>
       </div>
     </section>
