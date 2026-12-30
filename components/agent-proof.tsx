@@ -22,7 +22,7 @@ export function AgentProof() {
   }
 
   return (
-    <section className="py-14 px-6" aria-labelledby="agent-proof-h">
+    <section id="agent-proof" className="py-14 px-6 scroll-mt-24" aria-labelledby="agent-proof-h">
       <div className="mx-auto max-w-5xl rounded-2xl border border-slate-900 bg-white p-6 shadow-sm md:p-10">
         <span className="section-eyebrow font-tech">AGENT-TO-AGENT // LIVE PROOF</span>
         <h2 id="agent-proof-h" className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">

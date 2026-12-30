@@ -71,34 +71,33 @@ export function HomepageOrg() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="layer-tag">
               <span className="layer-dot" />
-              <span className="font-tech">[ FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO ]</span>
-              <span className="ml-1 hidden sm:inline">SERVICE-AS-SOFTWARE · YOUR INFRASTRUCTURE</span>
+              <span className="font-tech">[ FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO · SERVICE-AS-SOFTWARE ]</span>
             </span>
 
-            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[34ch] font-semibold">
-              We turn your firm’s expertise into <span className="font-tech text-[#0D4A36]">Service Apps</span> that your clients’ AI agents subscribe to.
+            <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[38ch] font-semibold">
+              <span className="font-tech text-[#0D4A36]">Service-as-Software:</span> Package your services into Service Apps and get paid whenever humans delegate work to AI agents that call your service.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We do not build generic agents. Our Forward-Deployed Architects embed with your experts to package proprietary rules and precedents into callable service software, with human approval gates on every high-stakes action.
+              Humans no longer do the legwork. They delegate tasks to their AI agents. We deploy owned service infrastructure around your firm’s expertise so those agents subscribe to, call, and pay for your Service Apps to complete the job, with human sign-off on high-stakes decisions.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
+              <a href="#harness-audit" className="glass-button glass-button--primary">
                 Audit Your Service-as-Software Potential →
-              </Link>
+              </a>
+              <a href="#agent-proof" className="glass-button">
+                Have Your Agent Call Our Studio →
+              </a>
             </div>
 
-            <div className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Proof">
-              {[
-                'Service-as-Software audit in 3 minutes',
-                'Two tracks: Service Apps + Full AI-Native Apps',
-                'Partner sign-off gates on every release',
-                'MCP service software your clients’ agents call',
-                'Deployed in your own infrastructure',
-              ].map((pill) => (
-                <span key={pill} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
-                  {pill}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Value chain">
+              {['Human Delegates', 'Agent Calls Service App', 'Partner Signs Off', 'You Get Paid'].map((step, index) => (
+                <span key={step} className="flex items-center gap-2">
+                  <span className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
+                    {step}
+                  </span>
+                  {index < 3 && <span aria-hidden="true" className="text-slate-400">→</span>}
                 </span>
               ))}
             </div>
