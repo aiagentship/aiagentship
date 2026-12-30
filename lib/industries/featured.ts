@@ -27,11 +27,6 @@ export const FEATURED_VERTICALS: FeaturedVertical[] = [
     href: '/who-we-serve/consulting-advisory',
   },
   {
-    name: 'IT Services & Managed Service Providers (MSPs)',
-    description: 'Client asset documents, onboarding files, SOP versions and ticket evidence.',
-    href: '/who-we-serve/it-services-msps',
-  },
-  {
     name: 'BPOs & Back Office Operations Firms',
     description: 'Client document batches, QA samples, exception logs and SLA evidence.',
     href: '/who-we-serve/bpo-back-office-operations',

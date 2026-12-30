@@ -364,7 +364,7 @@ export const agentDefinitionsMarkdown = (companyBrainPackaged = false) => `# Fou
 - **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **Diagnostics:** AI-Native Ops (${absoluteUrl('/diagnostics/ai-native-ops')}), AI-Native Website Audit (${absoluteUrl('/diagnostics/ai-native-website')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
-- **Scoping call:** ${BOOKING_URL}. A 15-minute session that turns a diagnostic score into a two-week deployment plan for the first AI Expert Agent, plus a phased expansion sequence.
+- **Scoping call:** ${BOOKING_URL}. A 30-minute session that turns a diagnostic score into a deployment plan for your first Service App, plus a phased expansion sequence.
 - **${FEATURED_VERTICALS.length} focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
 - **ICP:** Professional Services Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Regulatory & Compliance practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
 - **Workflows library:** ${absoluteUrl('/workflows')}
