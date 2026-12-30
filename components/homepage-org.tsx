@@ -8,6 +8,7 @@ import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
 import { DistributionLayer } from '@/components/distribution-layer'
 import { ServiceTracks } from '@/components/service-tracks'
+import { WhopSection } from '@/components/whop-section'
 import { SellExpertise } from '@/components/sell-expertise'
 import { AgentProof } from '@/components/agent-proof'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
@@ -180,6 +181,8 @@ export function HomepageOrg() {
       <DistributionLayer />
 
       <ServiceTracks />
+
+      <WhopSection />
 
       <SellExpertise />
 

@@ -65,19 +65,6 @@ export function ServiceTracks() {
           ))}
         </div>
 
-        <div id="revenue-model" className="mt-8 scroll-mt-24 rounded-2xl border border-slate-900 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow font-tech">MONETIZATION &amp; DISTRIBUTION // POWERED BY WHOP</span>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight">From partner expertise to a live paid subscription on Whop.</h3>
-          <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-slate-600">
-            You do not spend months building SaaS billing portals or license managers. We deploy your Service App on your own server and launch your storefront on Whop, so your clients can start a trial, subscribe, receive an MCP access key, and call your expertise inside Claude or Codex from Day 1.
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a href="https://whop.com/ai-agentship-com/" target="_blank" rel="noopener noreferrer" className="glass-button glass-button--primary">
-              See our own Agentship Intel &amp; Builder Engine on Whop ($250/mo) →
-            </a>
-            <span className="text-[13px] text-slate-500">Subscribers can credit their $250/mo toward a custom Studio build.</span>
-          </div>
-        </div>
       </div>
     </section>
   )
