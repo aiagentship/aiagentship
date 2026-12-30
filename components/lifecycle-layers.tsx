@@ -29,8 +29,8 @@ export function LifecycleLayers() {
     <section className="py-20 px-6" aria-labelledby="lifecycle-h">
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
         <span className="section-eyebrow font-tech">[ SERVICE AS SOFTWARE ]</span>
-        <h2 id="lifecycle-h" className="mt-3">Three lifecycles, one operating system.</h2>
-        <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">The client lifecycle, the delivery lifecycle and the revenue lifecycle meet in one operating system. Agents sit at each handoff so work does not wait, scope does not slip, and billing does not lag. That is how a service firm becomes a Service-as-Software business: expertise delivered like software, without linear headcount.</p>
+        <h2 id="lifecycle-h" className="mt-3">Three lifecycles, one Service App.</h2>
+        <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">The client, delivery and revenue lifecycles are each a set of tasks an agent can delegate. We package the handoffs into one Service App your clients’ agents call, on your Company Brain and Company Harness. Work does not wait, scope does not slip, billing does not lag, and every call is metered.</p>
         <div className="mt-8 space-y-3">
           {lifecycles.map((lifecycle) => (
             <article key={lifecycle.name} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" style={{ '--lifecycle-color': lifecycle.color } as CSSProperties}>
@@ -50,7 +50,7 @@ export function LifecycleLayers() {
             </article>
           ))}
         </div>
-        <p className="mt-5 text-[12.5px] font-semibold text-slate-500">Every handoff is a place where billable time, documents, or cash can disappear. The Harness puts an owner and an approval there.</p>
+        <p className="mt-5 text-[12.5px] font-semibold text-slate-500">Every handoff is a place where billable time, documents, or cash can disappear. The Service App puts an owner, an approval and a meter there.</p>
       </div>
     </section>
   )

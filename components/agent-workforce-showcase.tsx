@@ -62,9 +62,9 @@ export function AgentWorkforceShowcase() {
     <section id="agentic-workforce" className="agent-showcase-section scroll-mt-28 py-20 px-6" aria-labelledby="agent-workforce-h">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-eyebrow font-tech">[ THE DECISION INTELLIGENCE TEAM ]</span>
-          <h2 id="agent-workforce-h" className="mt-3 text-3xl font-semibold tracking-[-.03em] md:text-4xl">Meet your decision intelligence team.</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{agents.length} roles, one Company Brain, one governed Harness. Every role reads the same evidence, cites its sources, and pauses for human approval in Slack or Telegram.</p>
+          <span className="section-eyebrow font-tech">[ THE SERVICE APP FACTORY ]</span>
+          <h2 id="agent-workforce-h" className="mt-3 text-3xl font-semibold tracking-[-.03em] md:text-4xl">Meet the roles inside your Service App.</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{agents.length} Agent Job roles, one Company Brain, one governed Company Harness. Each reads the same evidence, cites its sources, and pauses for partner approval in Slack or Telegram.</p>
         </div>
         <div className="agent-grid mt-12">
           {agents.map((agent) => (

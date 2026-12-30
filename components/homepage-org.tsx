@@ -252,9 +252,9 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="departments-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Inside Track 2 · Delivery OS modules.</span>
-          <h2 id="departments-h" className="mt-3">Onboarding, Delivery and Handoff. One shared brain.</h2>
-          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Start with the module where decisions stall most, then expand without rebuilding the brain, permissions, or approval model.</p>
+          <span className="section-eyebrow">The Service App factory · example Agent Jobs.</span>
+          <h2 id="departments-h" className="mt-3">Mint Agent Jobs at the bottlenecks every firm shares.</h2>
+          <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Three examples of the governed digital roles a Service App can mint. Each runs on your Company Brain inside your Company Harness, and each pauses for partner sign-off.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {analysts.map((a) => (
               <article key={a.title} className="group rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-[0_18px_40px_rgba(0,0,0,.06)]">
@@ -269,17 +269,17 @@ export function HomepageOrg() {
               </article>
             ))}
           </div>
-          <Link href="/delivery-os" className="mt-6 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore the Client Delivery OS →</Link>
+          <Link href="/agent-factory" className="mt-6 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore Agent Jobs →</Link>
         </div>
       </section>
 
       <section className="py-20 px-6" aria-labelledby="pm-before-after-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">INSIDE THE DELIVERY MODULE</span>
-          <h2 id="pm-before-after-h" className="mt-3">Before vs. After: the project manager becomes a delivery agent.</h2>
+          <span className="section-eyebrow">INSIDE A SERVICE APP</span>
+          <h2 id="pm-before-after-h" className="mt-3">Before vs. After: the review queue becomes an agent-callable service.</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Before · Partner as router</span>
+              <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Before · Billable hours</span>
               <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-muted-foreground">
                 <li>• Senior PMs spend hours a week chasing Slack threads.</li>
                 <li>• Scope creep is noticed in a client call, if at all.</li>
@@ -288,12 +288,12 @@ export function HomepageOrg() {
               </ul>
             </article>
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
-              <span className="inline-block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">After · Delivery Agent</span>
+              <span className="inline-block rounded-full border border-slate-900 bg-slate-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">After · Service App</span>
               <ul className="mt-3 space-y-2 text-[14.5px] leading-relaxed text-muted-foreground">
-                <li>• Reads the SOW, the kickoff and the project threads.</li>
-                <li>• Catches an unbilled feature request in Slack and cites Clause 4.2.</li>
-                <li>• Drafts the change order and the client status brief.</li>
-                <li>• Routes an Approve · Edit · Reject card to the right human.</li>
+                <li>• The client’s agent calls the Scope-Guard tool with the request.</li>
+                <li>• The Service App checks it against the SOW and cites Clause 4.2.</li>
+                <li>• It drafts the change order and the status brief, then returns them.</li>
+                <li>• An Approve · Edit · Reject card goes to the partner for sign-off.</li>
               </ul>
               <div aria-hidden="true" className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] leading-relaxed text-slate-500">Slack / Telegram card<br />Scope-creep alert · SOW Clause 4.2<br />Change-order memo attached<br />[ Approve ] [ Edit ] [ Reject ]</div>
             </article>
@@ -302,7 +302,7 @@ export function HomepageOrg() {
             {[
               ['Partner hours', 'Routing time moves back to judgment.'],
               ['Cycle time', 'Days from kickoff to deliverable.'],
-              ['Unbilled scope', 'Caught before the invoice, not after.'],
+              ['Metered revenue', 'Every agent call is priced and billed.'],
             ].map(([title, body]) => (
               <article key={title} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{title}</p>
@@ -318,8 +318,8 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="harness-layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Under the Hood: The 8-Layer Company Harness</span>
-          <h2 id="harness-layers-h" className="mt-3">Eight layers between a raw document and an approved action.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every Delivery OS module runs on these eight layers. Each one removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
+          <h2 id="harness-layers-h" className="mt-3">Eight layers between an agent call and a partner-approved answer.</h2>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Every Service App runs on these eight layers. Each one removes a specific failure mode. Skip one and the agent still demos, but the work does not survive scrutiny.</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {harnessLayers.map(([title, body, outcome], index) => (
               <article key={title} className="group rounded-xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-900 hover:shadow-[0_18px_40px_rgba(0,0,0,.06)]">
