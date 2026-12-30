@@ -1,5 +1,6 @@
 const DATA_PARTNERSHIP_URL = 'https://company.micro1.ai/register/?referralCode=a856d39e-4349-4502-be9a-5c82c3d755fe&utm_source=referral&utm_medium=share&utm_campaign=job_referral'
 const EXPERTS_REFERRAL_URL = 'https://refer.micro1.ai/referral/jobs?referralCode=a856d39e-4349-4502-be9a-5c82c3d755fe&utm_source=referral&utm_medium=share&utm_campaign=job_referral'
+const AFFILIATE_URL = 'https://refer.micro1.ai/register/?affiliateCode=a856d39e-4349-4502-be9a-5c82c3d755fe&utm_source=referral&utm_medium=share&utm_campaign=job_referral'
 
 const CARDS = [
   {
@@ -17,6 +18,14 @@ const CARDS = [
     points: ['Refer domain experts', 'Track your referrals', 'No delivery obligation'],
     cta: 'See the micro1 Experts Referral →',
     href: EXPERTS_REFERRAL_URL,
+  },
+  {
+    label: 'SECONDARY MONETIZATION · AFFILIATE',
+    title: 'Become a micro1 affiliate',
+    body: 'Earn by referring companies and experts into micro1’s network. Register as an affiliate, share your link, and get credited when your referrals join.',
+    points: ['Open to anyone', 'Company and expert referrals', 'Register in minutes'],
+    cta: 'Register as a micro1 affiliate →',
+    href: AFFILIATE_URL,
   },
 ]
 

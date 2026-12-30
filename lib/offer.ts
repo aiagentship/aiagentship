@@ -677,7 +677,7 @@ export const NAV_LINKS = [
     url: '/skills',
     children: [
       { label: 'Connect via MCP', tag: 'STREAMABLE HTTP', description: 'Copy our JSON MCP server config and connect your agent.', url: '/skills#mcp' },
-      { label: 'Email Darla', tag: 'ASYNC AGENT', description: 'darla-agent@agentmail.to - research, niche validation and blueprints by email.', url: 'mailto:darla-agent@agentmail.to' },
+      { label: 'Email Darla', tag: 'AGENT PRODUCT LEADER', description: 'darla-agent@agentmail.to - research, niche validation and blueprints by email.', url: '/darla' },
       { label: 'Live MCP Manifest', tag: 'DISCOVERY', description: 'The MCP manifest endpoint.', url: '/.well-known/mcp.json' },
       { label: 'llms.txt & agents.txt', tag: 'MACHINE-READABLE', description: 'Direct links to the machine-readable docs.', url: '/llms.txt' },
     ],

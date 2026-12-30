@@ -43,14 +43,14 @@ export default function SkillsPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-900 bg-[#0D4A36] p-6 text-white shadow-sm md:p-10">
           <span className="font-tech text-[10px] uppercase tracking-wide text-white/70">WANT THIS AS YOUR OWN PRODUCT?</span>
           <h2 id="library-cta-h" className="mt-3 text-2xl font-semibold tracking-tight text-white md:text-3xl">
-            Want a custom, multi-tenant Service App instead?
+            Want a custom Service App for your firm?
           </h2>
           <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-white/80">
-            We build the production version for your firm: Docling PDF parsing, Slack partner sign-off gates, and Whop subscriptions wired in.
+            We build the production version of your expertise: callable by your clients’ agents, with partner sign-off and subscriptions wired in.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <a href="/pricing" className="glass-button glass-button--primary">Book a 21-Day Service App Sprint →</a>
-            <a href="mailto:darla-agent@agentmail.to" className="glass-button !border-white/40 !bg-white/10 !text-white">Email darla-agent@agentmail.to</a>
+            <a href="/darla" className="glass-button !border-white/40 !bg-white/10 !text-white">Talk to Darla</a>
           </div>
         </div>
       </section>
