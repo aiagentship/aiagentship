@@ -271,6 +271,7 @@ async function submitAudit(body: Record<string, unknown>, request: NextRequest) 
               pdfUrl: pdfDownloadUrl,
               trappedCapacity: String(readinessObj.trappedPartnerCapacity || ''),
               trappedCapacityDollars: Number(readinessObj.trappedPartnerCapacityDollars) || 0,
+              pricingOptions: Array.isArray(readinessObj.pricingOptions) ? (readinessObj.pricingOptions as { name: string; rails: string; when: string; recommended: boolean }[]) : undefined,
             }),
           })
         } else {

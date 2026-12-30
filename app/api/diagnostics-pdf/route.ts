@@ -248,10 +248,25 @@ async function renderBlueprintPdf(model: AnyRecord): Promise<Uint8Array> {
   }
 
   prescription('1', 'Top Service App candidate', firstApp.name, firstApp.why + (Array.isArray(firstApp.mcpTools) && firstApp.mcpTools.length ? ' MCP tools: ' + firstApp.mcpTools.join(', ') + '.' : ''))
-  prescription('2', 'Recommended monetization model', monetization, 'Priced per call and per workspace, with a tier that includes partner sign-off. You set the price; the retainer tunes the rules.')
+  prescription('2', 'Recommended pricing model', monetization, 'Whop is the storefront and access rail (subscription, license key, prepaid credits). Stripe is the billing engine for postpaid metered calls.')
   prescription('3', 'Recommended studio track', studioTrack, studioTrack.startsWith('Track 2')
     ? 'Your risk gate and client adoption justify the full product: internal workspace, external interfaces and agent-native apps on one foundation.'
-    : 'Start with one Service App: fastest path to a live subscription, then expand on the same foundation.')
+    : 'Start with one Service App in the 21-day sprint: fastest path to a live subscription, then expand on the same foundation.')
+
+  // Ways to price a Service App
+  const pricingOptions: AnyRecord[] = Array.isArray(r.pricingOptions) ? r.pricingOptions : []
+  if (pricingOptions.length) {
+    ensure(40)
+    text('WAYS TO PRICE YOUR SERVICE APP', { size: 8, bold: true, color: GREEN, gap: 4 })
+    for (const option of pricingOptions) {
+      ensure(22)
+      const mark = option.recommended ? '[recommended] ' : '- '
+      page.drawText(clean(mark + String(option.name || '') + ' (' + String(option.rails || '') + ')'), { x: M, y: y - 9, size: 9, font: bold, color: option.recommended ? GREEN : INK })
+      y -= 12
+      text(String(option.when || ''), { size: 8.4, color: MUTED, indent: 12, gap: 2 })
+    }
+    y -= 4
+  }
 
   ensure(70)
   page.drawRectangle({ x: M, y: y - 58, width: CW, height: 58, color: SOFT, borderColor: LINE, borderWidth: 0.8 })

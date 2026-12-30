@@ -35,6 +35,7 @@ export function buildDiagnosticEmail(input: {
   pdfUrl?: string
   trappedCapacity?: string
   trappedCapacityDollars?: number
+  pricingOptions?: { name: string; rails: string; when: string; recommended: boolean }[]
 }): string {
   const name = escapeHtml(input.firstName)
   const company = escapeHtml(input.companyName)
@@ -49,6 +50,19 @@ export function buildDiagnosticEmail(input: {
   const severityGap = severity ? ', with a <strong>' + severity + '</strong> capacity gap' : ''
   const capacity = input.trappedCapacityDollars
     ? '<p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#3F3F46;">Estimated <strong>recurring revenue capacity: $' + Number(input.trappedCapacityDollars).toLocaleString('en-US') + '/yr</strong>' + (input.trappedCapacity ? ' (' + escapeHtml(input.trappedCapacity) + ' of partner routing)' : '') + '.</p>'
+    : ''
+
+  const pricingSection = input.pricingOptions && input.pricingOptions.length
+    ? '<div style="margin:0 0 18px;">' +
+      '<p style="margin:0 0 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#0D4A36;font-weight:700;">Ways to price your Service App</p>' +
+      input.pricingOptions.map((o) =>
+        '<p style="margin:0 0 6px;font-size:13px;line-height:1.5;color:#3F3F46;">' +
+        (o.recommended ? '<strong style="color:#0D4A36;">[recommended] ' : '- ') +
+        escapeHtml(o.name) + ' (' + escapeHtml(o.rails) + ')' + (o.recommended ? '</strong>' : '') +
+        '<br><span style="color:#6E6E73;">' + escapeHtml(o.when) + '</span></p>',
+      ).join('') +
+      '<p style="margin:0;font-size:12px;line-height:1.6;color:#6E6E73;">Whop is the storefront and access rail. Stripe is the billing engine for postpaid metered calls.</p>' +
+      '</div>'
     : ''
 
   const pdfSection = input.pdfUrl
@@ -75,6 +89,7 @@ export function buildDiagnosticEmail(input: {
     cell('Overall', String(overall)) +
     '</tr></table>' +
     capacity +
+    pricingSection +
     '<p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#3F3F46;">Your weaker half is <strong>' + escapeHtml(weaker) + '</strong>' + severityGap + '. Scores come from your answers only, with no external benchmark.</p>' +
     pdfSection +
     '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;"><tr><td style="border-radius:12px;background:#0D4A36;">' +

@@ -55,7 +55,10 @@ export type ReadinessEstimate = {
   // Service-as-Software prescriptions
   monetizationModel: string
   studioTrack: string
+  pricingOptions: PricingOption[]
 }
+
+export type PricingOption = { name: string; rails: string; when: string; recommended: boolean }
 
 // ── Recurring revenue capacity by unbilled-question frequency ──
 const RECURRING_CAPACITY_MAP: Record<string, { label: string; dollars: number }> = {
@@ -214,16 +217,47 @@ function externalLegibilityScore(answers: Record<string, string | string[]>): nu
   return Math.round((aiScore + buyerScore) / 2)
 }
 
-function monetizationFor(answers: Record<string, string | string[]>): string {
+// Service Apps can be priced several ways. Whop is the storefront and access
+// rail (subscription, license key, prepaid credit packs); Stripe is the billing
+// engine for true postpaid metered calls.
+function pricingFor(answers: Record<string, string | string[]>): { headline: string; options: PricingOption[] } {
   const clientsAi = String(answers['clients_use_ai'] ?? '')
   const unbilled = String(answers['unbilled_quick_questions'] ?? '')
   const signoff = String(answers['partner_signoff_required'] ?? '')
-  const base = clientsAi.startsWith('Yes')
-    ? 'Whop: workspace subscription + metered agent calls'
-    : unbilled === 'Daily' || unbilled === 'Constantly'
-      ? 'Whop: metered agent calls (per question)'
-      : 'Whop: workspace subscription'
-  return signoff === 'All client deliverables' ? `${base}, with a partner human sign-off tier` : base
+  const size = String(answers['firm_size'] ?? '')
+  const enterprise = size.startsWith('200') || size.startsWith('51')
+  const heavyMeter = unbilled === 'Daily' || unbilled === 'Constantly'
+
+  const options: PricingOption[] = [
+    {
+      name: 'Workspace subscription',
+      rails: 'Whop',
+      when: 'Clients pay monthly for access; one MCP key per workspace. Fastest launch.',
+      recommended: !heavyMeter && !clientsAi.startsWith('Yes'),
+    },
+    {
+      name: 'Metered calls',
+      rails: enterprise ? 'Stripe' : 'Whop credits + your meter',
+      when: 'Per-question pricing, invoiced monthly. Needs a meter in the Service App.',
+      recommended: heavyMeter && !clientsAi.startsWith('Yes'),
+    },
+    {
+      name: 'Prepaid credit packs',
+      rails: 'Whop',
+      when: 'Sell packs of agent calls; the app draws down credits. No invoicing needed.',
+      recommended: false,
+    },
+    {
+      name: 'Hybrid: subscription + metered overage',
+      rails: 'Whop + Stripe',
+      when: 'Base workspace fee, metered overage, and a tier that includes partner sign-off.',
+      recommended: clientsAi.startsWith('Yes') || signoff === 'All client deliverables',
+    },
+  ]
+  if (!options.some((o) => o.recommended)) options[0].recommended = true
+  const recommended = options.find((o) => o.recommended) as PricingOption
+  const tier = signoff === 'All client deliverables' ? ', with a partner sign-off tier' : ''
+  return { headline: `${recommended.name} (${recommended.rails})${tier}`, options }
 }
 
 function studioTrackFor(answers: Record<string, string | string[]>): string {
@@ -285,6 +319,7 @@ export function readinessFor(audit: RevenueAudit, answers: Record<string, string
   const channel = String(answers['approval_channel'] ?? 'Slack') || 'Slack'
   const clientsAi = String(answers['clients_use_ai'] ?? '')
   const signoff = String(answers['partner_signoff_required'] ?? '')
+  const pricing = pricingFor(answers)
 
   const agentLadder = clientsAi.startsWith('Yes')
     ? { level: 2, label: 'Agent product ready', next: 'Your clients already use AI: expose your first Service App as MCP actions so their agents can subscribe.' }
@@ -319,7 +354,8 @@ export function readinessFor(audit: RevenueAudit, answers: Record<string, string
       step3: `Wire ${channel} approval gate: Approve · Edit · Reject on every release${signoff ? ` (${signoff.toLowerCase()})` : ''}, with clickable citations.`,
     },
     approvalChannel: channel,
-    monetizationModel: monetizationFor(answers),
+    monetizationModel: pricing.headline,
     studioTrack: studioTrackFor(answers),
+    pricingOptions: pricing.options,
   }
 }

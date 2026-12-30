@@ -283,8 +283,18 @@ Firm: ${firm}
           <p className="mt-2 text-[12px] text-slate-500">MCP tools: {preview.firstApp.mcpTools.join(', ')}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2. Recommended Whop Subscription Model</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2. Recommended Pricing for Your Service App</p>
           <p className="mt-1 text-lg font-semibold text-slate-900">{preview.monetizationModel}</p>
+          <ul className="mt-3 space-y-2">
+            {preview.pricingOptions.map((o) => (
+              <li key={o.name} className={`rounded-lg border px-3 py-2 text-[12.5px] ${o.recommended ? 'border-[#0D4A36] bg-[#F1F7F3]' : 'border-slate-200'}`}>
+                <span className="font-semibold text-slate-900">{o.name}</span>
+                <span className="ml-2 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-500">{o.rails}</span>
+                {o.recommended && <span className="ml-2 text-[10px] font-bold text-[#0D4A36]">RECOMMENDED</span>}
+                <span className="mt-1 block text-slate-600">{o.when}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">3. Recommended Studio Track</p>
