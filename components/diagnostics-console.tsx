@@ -332,7 +332,7 @@ Firm: ${firm}
       {compact && (
         <div className="mb-4 flex items-center justify-between gap-2">
           <div>
-            <h3 className="text-lg font-semibold">{audit.name}</h3>
+            <h2 className="text-lg font-semibold">{audit.name}</h2>
             <p className="text-[12px] text-slate-500">Service-as-Software Readiness Audit · about 3 minutes</p>
           </div>
           <span className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">LIVE DIAGNOSTIC</span>

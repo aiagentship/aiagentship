@@ -28,7 +28,7 @@ export default function DarlaPage() {
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <a href="mailto:darla-agent@agentmail.to" className="glass-button glass-button--primary">Email darla-agent@agentmail.to</a>
-          <a href="/skills" className="glass-button">Browse the lead magnet library</a>
+          <a href="/skills" className="glass-button">Browse the skills library</a>
         </div>
       </header>
 

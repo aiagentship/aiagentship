@@ -7,8 +7,58 @@ export function GET() {
         name: 'AI Agentship Agentic Resource Discovery',
         description: 'Agentic resources for AI Agentship: MCP servers, agent skills, A2A agent card, and public APIs.',
         homepage: absoluteUrl(),
-        updated: '2026-12-26',
+        updated: '2026-12-30',
       },
+      entries: [
+        {
+          identifier: 'urn:air:aiagentship:mcp',
+          displayName: 'Agentship MCP',
+          mediaType: 'application/json',
+          url: absoluteUrl('/api/mcp'),
+          description: 'Read tools, the free website agent audit, the Service-as-Software Readiness Audit and the lead magnet library.',
+          trustManifest: {
+            identity: absoluteUrl('/#organization'),
+            schema: 'https://ai-catalog.io/trust/v1',
+            attestations: [{ type: 'domain-verified', contributor: absoluteUrl(), evidence: 'DNS-controlled domain' }],
+          },
+        },
+        {
+          identifier: 'urn:air:aiagentship:docs-mcp',
+          displayName: 'Agentship Docs MCP',
+          mediaType: 'application/json',
+          url: absoluteUrl('/api/docs-mcp'),
+          description: 'Search and read the AI Agentship documentation.',
+          trustManifest: {
+            identity: absoluteUrl('/#organization'),
+            schema: 'https://ai-catalog.io/trust/v1',
+            attestations: [{ type: 'domain-verified', contributor: absoluteUrl(), evidence: 'DNS-controlled domain' }],
+          },
+        },
+        {
+          identifier: 'urn:air:aiagentship:agent-card',
+          displayName: 'AI Agentship Agent Card',
+          mediaType: 'application/json',
+          url: absoluteUrl('/.well-known/agent-card.json'),
+          description: 'A2A agent card describing AI Agentship agent capabilities.',
+          trustManifest: {
+            identity: absoluteUrl('/#organization'),
+            schema: 'https://ai-catalog.io/trust/v1',
+            attestations: [{ type: 'domain-verified', contributor: absoluteUrl(), evidence: 'DNS-controlled domain' }],
+          },
+        },
+        {
+          identifier: 'urn:air:aiagentship:skills',
+          displayName: 'AI Agentship Skills Library',
+          mediaType: 'text/markdown',
+          url: absoluteUrl('/skills'),
+          description: 'Free SKILL.md playbooks, department skills and vertical teardowns.',
+          trustManifest: {
+            identity: absoluteUrl('/#organization'),
+            schema: 'https://ai-catalog.io/trust/v1',
+            attestations: [{ type: 'domain-verified', contributor: absoluteUrl(), evidence: 'DNS-controlled domain' }],
+          },
+        },
+      ],
       resources: {
         mcp_servers: [
           {

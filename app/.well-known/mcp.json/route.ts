@@ -9,6 +9,7 @@ export function GET() {
     description: BRAND.metaDescription,
     homepage: absoluteUrl(),
     documentation: absoluteUrl('/agents'),
+    icons: [{ src: absoluteUrl('/logo.png'), mimeType: 'image/png', sizes: ['any'] }],
     remoteHttpMcpServer: { url: absoluteUrl('/api/mcp'), protocol: 'mcp', transport: 'streamable-http', readOnly: true },
     execution: {
       type: 'browser-webmcp',

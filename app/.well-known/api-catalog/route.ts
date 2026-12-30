@@ -14,6 +14,12 @@ export function GET() {
             { href: absoluteUrl('/auth.md'), rel: ['service-doc'] },
             { href: absoluteUrl('/openapi.json'), rel: ['service-desc'] },
           ],
+          item: [
+            { href: absoluteUrl('/openapi.json'), rel: ['service-desc'], title: 'AI Agentship API (OpenAPI)' },
+            { href: absoluteUrl('/api/mcp'), rel: ['service-desc'], title: 'Agentship MCP' },
+            { href: absoluteUrl('/api/docs-mcp'), rel: ['service-desc'], title: 'Agentship Docs MCP' },
+            { href: absoluteUrl('/agents.txt'), rel: ['service-doc'], title: 'Agent access guide' },
+          ],
         },
         {
           anchor: absoluteUrl('/api'),
