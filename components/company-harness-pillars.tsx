@@ -80,8 +80,8 @@ export function CompanyHarnessPillars() {
     <section className="py-20 px-6" aria-labelledby="pillars-h">
       <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
         <span className="section-eyebrow">What We Ship</span>
-        <h2 id="pillars-h" className="mt-3">Agents do the work. People make the calls.</h2>
-        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">The Delivery OS is staffed by domain-trained agents that use your tools, read your documents and run the repeatable work. Your people set policy, approve what leaves the firm and keep the client relationship.</p>
+        <h2 id="pillars-h" className="mt-3">Service Apps do the work. Partners make the calls.</h2>
+        <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Your Service App is staffed by domain-trained Agent Jobs that use your tools, read your documents and run the repeatable work. Your partners set policy, approve what leaves the firm and keep the client relationship.</p>
         <div className="mt-8 grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Pillars and fine-tuning capability">
           {pillars.map((p) => (
             <button key={p.id} type="button" role="tab" aria-selected={active === p.id} aria-controls={`pillar-${p.id}`} onClick={() => setActive(p.id)} className={`flex h-full flex-col rounded-xl border p-5 text-left shadow-sm transition-colors ${active === p.id ? 'border-slate-900 bg-white' : 'border-slate-200 bg-white hover:border-slate-900 hover:bg-slate-50'}`}>

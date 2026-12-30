@@ -44,11 +44,14 @@ const analysts = [
 ]
 
 const harnessLayers = [
-  ['01. Company Brain (Permissioned Firm Memory)', 'Markdown and graph memory we structure over your Drive, Notion, Slack, and transcripts—zero migration. The shared domain memory every Agent Job reads from.', 'Zero context repetition; every Agent Job operates from verified firm truth.'],
-  ['02. Company Harness & Agent Factory', 'The governed runtime we install in your environment: sandboxed compute, Model Router, Precision RAG, deterministic verification, FinOps guardrails, and Slack/Telegram approval gates. Mints, evaluates, and retrains Agent Jobs from human edits.', 'The role minting engine behind every governed Agent Job.'],
-  ['03. Agent Jobs (Domain-Trained Digital Roles)', 'Purpose-built roles minted at your bottleneck—Input Recovery Analyst, Scope-Guard Associate, Due Diligence Reader, Billing Readiness Officer. Each has explicit inputs, outputs, quality bars, permissions, and a human feedback loop.', 'Deployed directly at your firm’s throughput constraint.'],
-  ['04. Agentic Document Processing', 'Human-grade visual parsing of messy PDFs, tables, contracts, invoices, and data rooms with bounding-box citations and deterministic tie-outs.', 'Every document field traced to a source page with clickable citations.'],
-  ['05. Slack & Telegram Approval Gates', 'One-click Approve, Edit, or Reject cards with clickable citations. Every human edit or rejection feeds directly back into SKILL.md and the training loop.', 'Humans stay in command of every external email, SOW, or financial sign-off.'],
+  ['01. Company Brain (Permissioned Firm Memory)', 'Markdown and graph memory we structure over your Drive, Notion, Slack and transcripts, zero migration. The shared memory every Agent Job reads from.', 'Every Agent Job operates from verified firm truth.'],
+  ['02. Model Router, Precision RAG & Fine-Tuning', 'Routes each task across frontier and domain-tuned models, retrieves from your live Company Brain, and fine-tunes only where evaluation proves it pays.', 'Grounded answers at the best accuracy per dollar.'],
+  ['03. Sandboxed Agent Computer', 'Isolated, client-owned compute for long-running document work, code and browser tasks.', 'Heavy work finishes without touching your machines.'],
+  ['04. Agent Factory (Role Minting)', 'Mints, benchmarks, versions and retires Agent Jobs from SKILL.md blueprints and Company Brain context.', 'New governed roles ship in hours, not hiring cycles.'],
+  ['05. SKILL.md Playbooks', 'Role instructions, pricing boundaries, escalation rules and house-style rubrics as plain text.', 'Predictable output that follows your exact style.'],
+  ['06. Governed MCP Tool Mesh', 'Scoped read/write connectors into Slack, Teams, Drive, CRM, ERP and data rooms, with audit logs.', 'Agents work inside your stack with zero rip-and-replace.'],
+  ['07. Deterministic Verification & FinOps Guardrails', 'Math checks, citation validators, rate limits and per-task cost tracking.', 'No silent wrong numbers, no runaway spend.'],
+  ['08. Slack & Telegram Approval Gates', 'One-click Approve, Edit or Reject cards with clickable citations, feeding SKILL.md and the eval set.', 'Partners stay in command of every external send, SOW and sign-off.'],
 ]
 
 const layerPains = [
@@ -183,7 +186,7 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="calibration-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">[ 03 // TASK + WORKFLOW TRAINING LOOPS ]</span>
-          <h2 id="calibration-h" className="mt-3">Your experts correct the agent. The agent keeps the correction.</h2>
+          <h2 id="calibration-h" className="mt-3">Your experts correct the Agent Job. The Service App keeps the correction.</h2>
           <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Most AI deployments lose the correction. Ours captures every edit, exception, and rejection into SKILL.md and a golden evaluation set, so the same mistake does not come back next week. We train on your existing domain knowledge or build the knowledge architecture from scratch for the exact task.</p>
           <CalibrationLoop />
         </div>
@@ -230,19 +233,19 @@ export function HomepageOrg() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-xl border border-slate-900 bg-white p-6 shadow-sm">
               <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">01 · INPUT RECOVERY</span>
-              <h3 className="mt-3 text-lg font-semibold">Client Input Recovery Agent</h3>
+              <h3 className="mt-3 text-lg font-semibold">Input Recovery Service App</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Captures every client request, identifies missing documents, approvals, credentials, or decisions, chases the right person, and routes complete work to the right owner.</p>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> A clean intake record, missing-item list, automated follow-ups, and an audit trail for scope and billing.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">02 · SCOPE PROTECTION</span>
-              <h3 className="mt-3 text-lg font-semibold">Scope-Guard Agent</h3>
+              <h3 className="mt-3 text-lg font-semibold">Scope-Guard Service App</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Classifies incoming requests against the approved SOW or retainer, drafts a change-order response, logs approved changes, and flags margin risk.</p>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Cited scope alerts, change-order drafts, and a client-level margin-risk list for one-click approval in Slack or Telegram.</p>
             </article>
             <article className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
               <span className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">03 · BILLING &amp; CASH</span>
-              <h3 className="mt-3 text-lg font-semibold">Billing Readiness Agent</h3>
+              <h3 className="mt-3 text-lg font-semibold">Billing Readiness Service App</h3>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Job:</span> Consolidates time, approved changes, expenses, and deliverables into invoice-ready packets, checks for write-downs and missing evidence, and drafts collections follow-up.</p>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground"><span className="font-semibold text-slate-700">The Output:</span> Audit-ready billing packets, dispute evidence, and receivables follow-up delivered in Slack or Telegram with human sign-off.</p>
             </article>
