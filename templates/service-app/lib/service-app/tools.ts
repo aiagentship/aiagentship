@@ -1,6 +1,8 @@
 // The service registry: each tool is one service the firm sells to agents.
 // Replace the examples with the firm's real services.
 
+import { completionMetrics, getTask } from './tasks'
+
 export type ServiceTool = {
   name: string
   description: string
@@ -32,6 +34,35 @@ export const SERVICE_TOOLS: ServiceTool[] = [
       return {
         content: `Position: ${risky ? 'push back' : 'acceptable'}. Risk: ${risky ? 'high' : 'low'}. Precedent: firm playbook, standard positions.`,
         structured: { position: risky ? 'push back' : 'acceptable', risk: risky ? 'high' : 'low', citations: ['knowledge/company-rules.md'] },
+      }
+    },
+  },
+  {
+    name: 'get_task_status',
+    description: 'Check the state of one delegated task by its id: requested, needs_approval, completed, rejected or failed.',
+    inputSchema: {
+      type: 'object',
+      properties: { task_id: { type: 'string', maxLength: 64, description: 'The task id returned by a service tool call.' } },
+      required: ['task_id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    execute: async (input) => {
+      const task = getTask(String(input.task_id ?? ''))
+      if (!task) return { content: 'No task with that id.', structured: { found: false } }
+      return { content: `Task ${task.id}: ${task.state}. Tool: ${task.tool}. Sources read: ${task.sources.length ? task.sources.join(', ') : 'none recorded'}.`, structured: { found: true, ...task } }
+    },
+  },
+  {
+    name: 'get_task_metrics',
+    description: 'Read the task completion metrics: the north star for this Service App.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+    execute: async () => {
+      const metrics = completionMetrics()
+      return {
+        content: `Tasks: ${metrics.completed}/${metrics.total} completed. Completion rate: ${metrics.completion_rate === null ? 'n/a' : Math.round(metrics.completion_rate * 100) + '%'}.`,
+        structured: metrics,
       }
     },
   },

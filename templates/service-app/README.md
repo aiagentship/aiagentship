@@ -2,6 +2,8 @@
 
 The per-client package we deploy: a firm's expertise exposed as an MCP service its clients' AI agents subscribe to. Code is the interface.
 
+**The MCP server is a task completion server.** Every tool call is a delegated task: the agent sends work, the server returns completed work, an approval request, or a failure - always tied to a task id that can be followed with `get_task_status`.
+
 ## What a Service App contains
 
 ```
@@ -15,6 +17,23 @@ templates/service-app/
   evals/cases.json               Golden eval set (real examples)
   evals/run.mjs                  Eval runner with a pass bar
 ```
+
+## North star: task completion
+
+We delegate the work to AI agents, so the only metric that matters is whether the task completed:
+
+- Every `tools/call` opens a **task** in the ledger (`lib/service-app/tasks.ts`) with the tool, caller and the data/document **sources** it read.
+- The task moves `requested -> needs_approval -> completed | rejected | failed`.
+- `completion_rate = completed / (completed + rejected + failed)` - exposed through the `get_task_metrics` tool.
+- Service-as-Software pricing scales on completed tasks, not seats or tokens.
+
+## Agent operations
+
+The agent is connected to the firm's data and document sources; the Service App is the service it calls:
+
+- `sources` on a tool call names what the agent read (Drive, SharePoint, data rooms, CRM). The task ledger records it for every completed task.
+- The meter (`meter.ts`) records calls and credits per caller for subscription and metered-call pricing.
+- The approval gate (`approval.ts`) keeps a partner in the loop before a result leaves the firm.
 
 ## The interface contract (for the agent, not a human)
 

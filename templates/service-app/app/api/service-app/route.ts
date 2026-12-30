@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { SERVICE_TOOLS, toolByName } from '@/lib/service-app/tools'
 import { requestPartnerApproval } from '@/lib/service-app/approval'
 import { readCaller, recordCall } from '@/lib/service-app/meter'
+import { openTask, transition } from '@/lib/service-app/tasks'
 
 export const runtime = 'nodejs'
 export const maxDuration = 60
@@ -11,11 +12,11 @@ export const maxDuration = 60
 const SERVER_INFO = {
   name: 'com.example/service-app',
   version: '1.0.0',
-  description: 'Firm expertise delivered as MCP service software for AI agents.',
+  description: 'A task completion server: one firm\'s expertise, completed as delegated tasks for AI agents.',
 }
 
 const INSTRUCTIONS =
-  'This MCP server exposes one professional services firm\'s expertise as callable services. Use tools/list to see them. Results that leave the firm require partner sign-off. All read tools are safe to call freely.'
+  'This is a task completion server. Each tool call is a delegated task: you send the work, it returns completed work, an approval request, or a failure with a task id. Use tools/list to see the services, and get_task_status to follow a task. Results that leave the firm require partner sign-off.'
 
 function rpc(id: unknown, result: unknown) {
   return NextResponse.json({ jsonrpc: '2.0', id, result })
@@ -65,29 +66,43 @@ export async function POST(request: NextRequest) {
 
     const caller = readCaller(request)
     const usage = recordCall(caller, 1)
+    const task = openTask({
+      tool: tool.name,
+      caller,
+      sources: Array.isArray(args.sources) ? (args.sources as unknown[]).map(String) : [],
+    })
 
     try {
       const result = await tool.execute(args)
       if (tool.requiresApproval) {
+        transition(task.id, 'needs_approval')
         const approval = await requestPartnerApproval({
           tool: tool.name,
           summary: result.content.slice(0, 240),
           channel: process.env.SERVICE_APP_APPROVAL_CHANNEL || 'Slack',
         })
         if (approval.decision === 'reject') {
-          return rpc(body.id, { content: [{ type: 'text', text: 'Rejected by partner. Nothing was released.' }], isError: true })
+          transition(task.id, 'rejected')
+          return rpc(body.id, {
+            content: [{ type: 'text', text: 'Rejected by partner. Nothing was released.' }],
+            isError: true,
+            _meta: { task: { id: task.id, state: 'rejected' } },
+          })
         }
       }
+      transition(task.id, 'completed')
       return rpc(body.id, {
         content: [{ type: 'text', text: result.content }],
         structuredContent: result.structured,
         isError: false,
-        _meta: { usage },
+        _meta: { usage, task: { id: task.id, state: 'completed' } },
       })
     } catch (error) {
+      transition(task.id, 'failed')
       return rpc(body.id, {
         content: [{ type: 'text', text: error instanceof Error ? error.message : 'Tool execution failed.' }],
         isError: true,
+        _meta: { task: { id: task.id, state: 'failed' } },
       })
     }
   }
