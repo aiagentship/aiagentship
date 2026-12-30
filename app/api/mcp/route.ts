@@ -3,6 +3,9 @@ import { toolExecutors, TOOL_DESCRIPTORS } from '@/lib/webmcp-tools'
 import { absoluteUrl } from '@/lib/site-discovery'
 import { crawlSite } from '@/lib/audit/crawler'
 import { runChecks, categoryScore, totalScore, buildFixList } from '@/lib/audit/engine'
+import { LEAD_MAGNETS, getLeadMagnet, leadMagnetMarkdown } from '@/lib/lead-magnets'
+import { readinessFor } from '@/lib/diagnostics'
+import { REVENUE_AUDITS } from '@/content/revenue-audits'
 
 export const runtime = 'nodejs'
 export const maxDuration = 30
@@ -115,6 +118,54 @@ export async function POST(request: NextRequest) {
           annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
         },
         {
+          name: 'audit_ai_native_website',
+          description: 'Free AI-Native Website Audit: inspects a target URL for agent-readability (llms.txt, agents.txt, MCP readiness, structured data) and returns a 0-100 readiness score with an action plan. Read-only.',
+          inputSchema: {
+            type: 'object',
+            properties: { url: { type: 'string', maxLength: 300, description: 'Website URL to audit, for example acme.com.' } },
+            required: ['url'],
+            additionalProperties: false,
+          },
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+        },
+        {
+          name: 'evaluate_service_readiness',
+          description: 'Score a professional services firm for Service-as-Software readiness and return the prescription: first Service App, pricing options, studio track and recurring capacity estimate. Compute-only: stores nothing, sends nothing.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              firm_type: { type: 'string', maxLength: 120, description: 'Firm type.' },
+              firm_size: { type: 'string', maxLength: 40, description: 'Team size.' },
+              who_buys: { type: 'string', maxLength: 120, description: 'Who buys: enterprise teams running AI tools, SMBs, regulated organizations, or a mix.' },
+              repeatable_deliverable: { type: 'string', maxLength: 120, description: 'The repeatable advisory deliverable.' },
+              unbilled_quick_questions: { type: 'string', maxLength: 40, description: 'How often partners answer unbilled quick questions: Rarely, Weekly, Daily or Constantly.' },
+              missing_docs_days: { type: 'string', maxLength: 40, description: 'Days stalled on missing client inputs.' },
+              clients_use_ai: { type: 'string', maxLength: 120, description: 'Whether clients already use AI for first-pass reviews.' },
+              partner_signoff_required: { type: 'string', maxLength: 120, description: 'Which outputs require partner sign-off.' },
+              approval_channel: { type: 'string', maxLength: 40, description: 'Slack, Microsoft Teams, Telegram or Email.' },
+            },
+            additionalProperties: false,
+          },
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+        },
+        {
+          name: 'list_lead_magnets',
+          description: 'List the free SKILL.md playbooks and vertical teardowns in the lead magnet library, with slug, title, category and summary. Read-only.',
+          inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+        },
+        {
+          name: 'get_lead_magnet',
+          description: 'Download one lead magnet as raw Markdown by its slug (from list_lead_magnets). Read-only.',
+          inputSchema: {
+            type: 'object',
+            properties: { slug: { type: 'string', maxLength: 120, description: 'Lead magnet slug, e.g. contract-redline-guard.' } },
+            required: ['slug'],
+            additionalProperties: false,
+          },
+          annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+        },
+        {
           name: 'plan_service_app_deployment',
           description: 'Generate a phased Service App deployment plan for a professional services firm, designed to run in the firm’s own infrastructure: Company Brain connectors over their systems, MCP tools, approval gates and a 30-day launch sequence. Compute-only: stores nothing, sends nothing.',
           inputSchema: {
@@ -186,7 +237,54 @@ export async function POST(request: NextRequest) {
       }
       return rpc(body.id, { content: [{ type: 'text', text: JSON.stringify(plan) }], structuredContent: plan, isError: false }, headers)
     }
-    if (name === 'audit_website') {
+    if (name === 'list_lead_magnets') {
+      const catalog = LEAD_MAGNETS.map((magnet) => ({
+        slug: magnet.slug,
+        kind: magnet.kind,
+        title: magnet.title,
+        category: magnet.category,
+        target_buyer: magnet.target_buyer,
+        monetization_model: magnet.monetization_model,
+        summary: magnet.summary,
+        raw_markdown: absoluteUrl(`/api/skills/${magnet.slug}.md`),
+      }))
+      return rpc(body.id, { content: [{ type: 'text', text: JSON.stringify(catalog) }], structuredContent: { count: catalog.length, magnets: catalog }, isError: false }, headers)
+    }
+    if (name === 'get_lead_magnet') {
+      const magnet = getLeadMagnet(String(args.slug ?? '').trim())
+      if (!magnet) return rpc(body.id, { content: [{ type: 'text', text: 'Unknown slug. Call list_lead_magnets to see the available ones.' }], isError: true }, headers)
+      return rpc(body.id, { content: [{ type: 'text', text: leadMagnetMarkdown(magnet) }], isError: false }, headers)
+    }
+    if (name === 'evaluate_service_readiness') {
+      const audit = REVENUE_AUDITS[0]
+      const estimate = readinessFor(audit, {
+        firm_type: String(args.firm_type ?? ''),
+        firm_size: String(args.firm_size ?? ''),
+        who_buys: String(args.who_buys ?? ''),
+        repeatable_deliverable: String(args.repeatable_deliverable ?? ''),
+        unbilled_quick_questions: String(args.unbilled_quick_questions ?? ''),
+        missing_docs_days: String(args.missing_docs_days ?? ''),
+        clients_use_ai: String(args.clients_use_ai ?? ''),
+        partner_signoff_required: String(args.partner_signoff_required ?? ''),
+        approval_channel: String(args.approval_channel ?? ''),
+      })
+      const evaluation = {
+        service: 'Service-as-Software Readiness Audit',
+        internal_ops_score: estimate.internalOpsScore,
+        external_legibility_score: estimate.externalLegibilityScore,
+        overall_score: estimate.overallScore,
+        severity: estimate.severity,
+        first_service_app: estimate.firstApp,
+        pricing_options: estimate.pricingOptions,
+        studio_track: estimate.studioTrack,
+        recurring_capacity_usd_per_year: estimate.trappedPartnerCapacityDollars,
+        prescribed_deployment: estimate.prescribedFirstDeployment,
+        approval_channel: estimate.approvalChannel,
+        note: 'Compute-only. Nothing stored or sent. Estimates are planning ranges, not guarantees.',
+      }
+      return rpc(body.id, { content: [{ type: 'text', text: JSON.stringify(evaluation) }], structuredContent: evaluation, isError: false }, headers)
+    }
+    if (name === 'audit_website' || name === 'audit_ai_native_website') {
       if (overLimit(`crawl:${ip}`, CRAWL_LIMIT)) {
         return rpc(body.id, { content: [{ type: 'text', text: 'Crawl rate limit reached (10 per 15 minutes). Try again later.' }], isError: true }, headers)
       }

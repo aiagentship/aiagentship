@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingRoot: process.cwd(),
+  // The lead magnet library is read from disk at request time; make sure the
+  // markdown files ship with the serverless output.
+  outputFileTracingIncludes: {
+    '/**': ['./content/skills/**', './content/teardowns/**'],
+  },
   turbopack: { root: process.cwd() },
   images: {
     unoptimized: true,

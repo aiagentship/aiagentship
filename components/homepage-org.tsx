@@ -7,6 +7,7 @@ import { LifecycleLayers } from '@/components/lifecycle-layers'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
 import { ServiceTracks } from '@/components/service-tracks'
+import { SellExpertise } from '@/components/sell-expertise'
 import { AgentProof } from '@/components/agent-proof'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
@@ -86,7 +87,7 @@ export function HomepageOrg() {
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <a href="#harness-audit" className="glass-button glass-button--primary">
+              <a href="#audit" className="glass-button glass-button--primary">
                 Audit Your Service-as-Software Potential →
               </a>
               <a href="#agent-proof" className="glass-button">
@@ -106,7 +107,7 @@ export function HomepageOrg() {
             </div>
           </div>
 
-          <div id="harness-audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24 px-3 sm:px-0">
+          <div id="audit" className="audit-console mx-auto mt-12 w-full scroll-mt-24 px-3 sm:px-0">
             <DiagnosticsConsole initialType="ai_native_readiness" compact />
           </div>
 
@@ -176,6 +177,8 @@ export function HomepageOrg() {
       <DeliveryModelShift />
 
       <ServiceTracks />
+
+      <SellExpertise />
 
       <ArchitectureSpotlight />
 

@@ -643,26 +643,45 @@ export const FINAL_CTA = {
     'Start with the free Service-as-Software Readiness Audit. It names the practice area to launch first as a Service App, the Whop subscription model to use, and the studio track to take, with partner sign-off on every high-stakes release.',
 } as const
 
-// NAVIGATION
+// NAVIGATION: 6 items + the primary CTA button.
 export const NAV_LINKS = [
   {
     label: 'What We Ship',
-    url: '/services',
+    url: '/#lifecycles',
     children: [
-      { label: 'Service Apps', tag: 'TRACK 1 · FAST SUBSCRIPTION', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/services' },
-      { label: 'Full AI-Native Apps', tag: 'TRACK 2 · COMPLETE PRODUCT', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/delivery-os' },
-      { label: 'Delivery OS', tag: 'FLAGSHIP · 3 MODULES', description: 'Onboarding, Delivery and Handoff modules running Agent Jobs.', url: '/delivery-os' },
-      { label: 'Company Brain', tag: 'PERMISSIONED FIRM MEMORY', description: 'Zero-migration Markdown and graph memory over your Drive, Notion, Slack, and transcripts.', url: '/what-we-ship/company-brain' },
-      { label: 'Company Harness', tag: 'DOMAIN-SPECIFIC HARNESS', description: 'The cog of your AI infrastructure: sandboxed compute, verification, and approval gates.', url: '/company-harness' },
-      { label: 'Agent Factory & Agent Jobs', tag: 'ROLE MINTING ENGINE', description: 'Mints, evaluates, and retrains governed Agent Jobs from human edits.', url: '/agent-factory' },
-      { label: 'AI-Native Websites', tag: 'AGENT-READY FRONT DOOR', description: 'llms.txt, agents.txt, WebMCP actions, and agent-native intake.', url: '/what-we-ship/ai-native-websites' },
+      { label: 'Service Apps for AI Agents', tag: 'TRACK 1 · 21-DAY SPRINT', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/#lifecycles' },
+      { label: 'Full AI-Native Apps', tag: 'TRACK 2 · FULL LIFECYCLE', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/#lifecycles' },
     ],
   },
-  { label: 'Service-as-Software Audit', url: '/diagnostics/ai-native-ops' },
-  { label: 'Skills', url: '/skills' },
-  { label: 'Workflows', url: '/workflows' },
+  {
+    label: 'Audits',
+    url: '/diagnostics',
+    children: [
+      { label: 'Service-as-Software Audit', tag: '3 MIN · WEB + MCP', description: 'Find your first Service App, pricing model and studio track. Also callable as an MCP tool.', url: '/#audit' },
+      { label: 'AI-Native Website Audit', tag: 'AGENT-READABILITY · MCP', description: 'Checks llms.txt, MCP readiness and how agents read your site.', url: '/diagnostics/ai-native-website' },
+    ],
+  },
+  {
+    label: 'Sell Your Expertise',
+    url: '/#thesis',
+    children: [
+      { label: 'The Service-as-Software Thesis', tag: 'THE THESIS', description: 'How firms turn proprietary judgment into recurring agent subscriptions.', url: '/#thesis' },
+      { label: 'Monetize via Whop', tag: 'SECONDARY LAYER', description: 'Launch subscriptions, trials and access keys without building billing code.', url: '/#revenue-model' },
+      { label: 'License Data via micro1', tag: 'DATA PARTNERSHIP', description: 'Turn proprietary or historical datasets into AI lab data partnerships.', url: '/#data-partnerships' },
+    ],
+  },
   { label: 'Who We Serve', url: '/who-we-serve' },
   { label: 'Pricing', url: '/pricing' },
+  {
+    label: 'For Agents',
+    url: '/skills',
+    children: [
+      { label: 'Connect via MCP', tag: 'STREAMABLE HTTP', description: 'Copy our JSON MCP server config and connect your agent.', url: '/skills#mcp' },
+      { label: 'Email Darla', tag: 'ASYNC AGENT', description: 'darla-agent@agentmail.to - research, niche validation and blueprints by email.', url: 'mailto:darla-agent@agentmail.to' },
+      { label: 'Live MCP Manifest', tag: 'DISCOVERY', description: 'The MCP manifest endpoint.', url: '/.well-known/mcp.json' },
+      { label: 'llms.txt & agents.txt', tag: 'MACHINE-READABLE', description: 'Direct links to the machine-readable docs.', url: '/llms.txt' },
+    ],
+  },
 ] as const
 
 // TRUST & GUARDRAILS (claims discipline), 

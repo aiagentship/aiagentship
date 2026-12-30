@@ -34,7 +34,7 @@ const TRACKS = [
 
 export function ServiceTracks() {
   return (
-    <section className="py-20 px-6" aria-labelledby="tracks-h">
+    <section id="lifecycles" className="py-20 px-6 scroll-mt-24" aria-labelledby="tracks-h">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-4xl">
           <span className="section-eyebrow font-tech">[ TWO DEVELOPMENT LIFECYCLES ]</span>
@@ -65,7 +65,7 @@ export function ServiceTracks() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-slate-900 bg-white p-6 shadow-sm md:p-10">
+        <div id="revenue-model" className="mt-8 scroll-mt-24 rounded-2xl border border-slate-900 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">MONETIZATION &amp; DISTRIBUTION // POWERED BY WHOP</span>
           <h3 className="mt-3 text-2xl font-semibold tracking-tight">From partner expertise to a live paid subscription on Whop.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-slate-600">

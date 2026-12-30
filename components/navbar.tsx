@@ -46,9 +46,15 @@ export function Navbar() {
                     <button type="button" className="nav-link" aria-haspopup="menu" aria-expanded="false">{link.label} ▾</button>
                     <div className="invisible absolute left-0 top-full z-50 min-w-56 max-w-[min(22rem,calc(100vw-32px))] rounded-xl border border-[#E2E8F0] bg-white p-2 pt-4 opacity-0 shadow-sm transition-[visibility,opacity] duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       {children.map((child) => (
-                        <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#111111] hover:bg-[#F8FAFC]" onClick={() => { goTop(); track('nav_link_click', { label: child.label, url: child.url }) }}>
-                          {child.label}
-                        </Link>
+                        child.url.startsWith('mailto:') ? (
+                          <a key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#111111] hover:bg-[#F8FAFC]" onClick={() => track('nav_link_click', { label: child.label, url: child.url })}>
+                            {child.label}
+                          </a>
+                        ) : (
+                          <Link key={child.url} href={child.url} className="block min-w-0 rounded-lg px-3 py-2.5 text-[15px] font-semibold text-[#111111] hover:bg-[#F8FAFC]" onClick={() => { goTop(); track('nav_link_click', { label: child.label, url: child.url }) }}>
+                            {child.label}
+                          </Link>
+                        )
                       ))}
                     </div>
                   </div>
@@ -79,7 +85,11 @@ export function Navbar() {
                 <div key={link.url + link.label}>
                   <Link href={link.url} className="nav-link block" onClick={() => { goTop(); setMobileOpen(false) }}>{link.label}</Link>
                   {children.map((child) => (
-                    <Link key={child.url} href={child.url} className="nav-link block pl-6" onClick={() => { goTop(); setMobileOpen(false) }}>{child.label}</Link>
+                    child.url.startsWith('mailto:') ? (
+                      <a key={child.url} href={child.url} className="nav-link block pl-6" onClick={() => setMobileOpen(false)}>{child.label}</a>
+                    ) : (
+                      <Link key={child.url} href={child.url} className="nav-link block pl-6" onClick={() => { goTop(); setMobileOpen(false) }}>{child.label}</Link>
+                    )
                   ))}
                 </div>
               )

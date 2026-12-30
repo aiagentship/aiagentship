@@ -14,7 +14,7 @@ const serviceAsSoftware = [
 
 export function DeliveryModelShift() {
   return (
-    <section className="py-20 px-6" aria-labelledby="delivery-shift-h">
+    <section id="thesis" className="py-20 px-6 scroll-mt-24" aria-labelledby="delivery-shift-h">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-4xl">
           <span className="section-eyebrow font-tech">[ BILLABLE HOURS VS SERVICE-AS-SOFTWARE ]</span>
