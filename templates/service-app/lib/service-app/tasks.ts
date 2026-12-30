@@ -5,7 +5,7 @@
 // Production stores this in a durable table. The template keeps it in memory
 // so the metric model is visible in the code.
 
-export type TaskState = 'requested' | 'needs_approval' | 'completed' | 'rejected' | 'failed'
+export type TaskState = 'requested' | 'in_progress' | 'needs_approval' | 'completed' | 'rejected' | 'failed'
 
 export type TaskRecord = {
   id: string
@@ -55,7 +55,7 @@ export function completionMetrics() {
   const rejected = count('rejected')
   const failed = count('failed')
   const needsApproval = count('needs_approval')
-  const inFlight = count('requested')
+  const inFlight = count('requested') + count('in_progress')
   const resolved = completed + rejected + failed
   const byTool: Record<string, { total: number; completed: number }> = {}
   for (const task of all) {

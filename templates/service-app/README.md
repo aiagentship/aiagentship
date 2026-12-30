@@ -27,6 +27,16 @@ We delegate the work to AI agents, so the only metric that matters is whether th
 - `completion_rate = completed / (completed + rejected + failed)` - exposed through the `get_task_metrics` tool.
 - Service-as-Software pricing scales on completed tasks, not seats or tokens.
 
+## Long-running services (research intelligence)
+
+Some services take minutes, not milliseconds - research briefs, data-room reads, market scans. The task ledger is built for that:
+
+1. `tools/call` starts the work and returns the task id with state `in_progress`.
+2. The agent polls `get_task_status` with that id.
+3. The task ends `completed` (with the deliverable and its sources), `needs_approval`, `rejected` or `failed`.
+
+A research-intelligence product like Agentship Intel MCP slots in as a preset pack on this chassis: its tools are the research tasks, its sources are recorded per task, and its completion rate is the same north star.
+
 ## Agent operations
 
 The agent is connected to the firm's data and document sources; the Service App is the service it calls:
