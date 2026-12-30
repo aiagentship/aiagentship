@@ -252,7 +252,7 @@ export function HomepageOrg() {
 
       <section className="py-20 px-6" aria-labelledby="departments-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">Three modules. One delivery department.</span>
+          <span className="section-eyebrow">Inside Track 2 · Delivery OS modules.</span>
           <h2 id="departments-h" className="mt-3">Onboarding, Delivery and Handoff. One shared brain.</h2>
           <p className="mt-4 max-w-3xl text-lg text-muted-foreground">Start with the module where decisions stall most, then expand without rebuilding the brain, permissions, or approval model.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -344,7 +344,7 @@ export function HomepageOrg() {
           <h2 id="closing-h" className="text-3xl font-semibold tracking-[-.03em] md:text-5xl">Package the expertise. Subscribe the agents. Own the stack.</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-muted-foreground">One AI-native operating stack: the Delivery OS, the Company Brain, the Company Harness, the Agent Factory, Agentic Document Processing and the AI-native website, all owned by you.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Score my AI-Native Ops →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
             <Link href="/delivery-os" className="glass-button">Explore the Delivery OS →</Link>
             <Link href="/workflows" className="glass-button">Production Workflows</Link>
           </div>

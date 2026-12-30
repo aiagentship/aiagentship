@@ -64,7 +64,7 @@ export default function AboutPage() {
         image="/agents/sales.png"
         accent="#F0B7A6"
         href="/diagnostics/ai-native-ops"
-        cta="Run AI-Native Ops Diagnostics →"
+        cta="Audit Your Service-as-Software Potential →"
       >
         We are a Forward-Deployed AI-Native Systems Design Firm, not a product catalog. If you want to know where a Service-as-Software deployment would start for your firm, the AI-Native Ops Diagnostics is the fastest honest answer.
       </GuidedByAgent>

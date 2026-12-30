@@ -43,7 +43,7 @@ export default function AiDepartmentsPage() {
         <div className="mt-6 flex flex-wrap gap-2" aria-label="Scope">{[`${AI_DEPARTMENTS.length} departments`, 'Company Brain', 'Agent Factory', 'Slack & Telegram gates'].map((item) => <span key={item} className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">{item}</span>)}</div>
         <div className="mt-7 flex flex-wrap gap-3">
           <Link href="/agent-factory" className="glass-button glass-button--primary">Browse Agent Factory Use Cases →</Link>
-          <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button">Audit Your Service-as-Software Potential →</Link>
         </div>
       </header>
       <section className="py-6 px-6" aria-labelledby="anchor-h">

@@ -349,7 +349,7 @@ export function CookbookClient() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
-              Run AI-Native Ops Diagnostics
+              Audit Your Service-as-Software Potential
             </Link>
             <Link href="/services" className="glass-button">
               See what a build includes

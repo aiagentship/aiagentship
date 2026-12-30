@@ -124,7 +124,7 @@ export default async function WhoWeServePage({ params }: Props) {
             </article>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
             <Link href="/agent-factory" className="glass-button">Agent Factory Use Cases</Link>
           </div>
         </div>
@@ -192,7 +192,7 @@ export default async function WhoWeServePage({ params }: Props) {
             </div>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
           </div>
         </div>
       </section>
@@ -218,7 +218,7 @@ export default async function WhoWeServePage({ params }: Props) {
         image={guide.image}
         accent={guide.accent}
         href="/diagnostics/ai-native-ops"
-        cta="Run AI-Native Ops Diagnostics →"
+        cta="Audit Your Service-as-Software Potential →"
       >
         For {v.name}, we start with one high-value workflow, prove it against your real documents, and expand from evidence. This page is a map of the work, not a promise of a specific business outcome.
       </GuidedByAgent>
@@ -230,7 +230,7 @@ export default async function WhoWeServePage({ params }: Props) {
             Start with one high-value workflow. We map your Company Brain, scope the document pipeline, and show you exactly what runs first. No rip-and-replace.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
             <Link href="/pricing" className="glass-button">See pricing</Link>
           </div>
         </div>

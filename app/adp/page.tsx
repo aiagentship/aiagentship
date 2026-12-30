@@ -134,7 +134,7 @@ export default function AdpPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="#document-workflow-audit" className="glass-button glass-button--primary">Run the document workflow audit →</Link>
-            <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">Audit Your Service-as-Software Potential →</Link>
           </div>
         </div>
       </section>

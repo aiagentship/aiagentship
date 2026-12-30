@@ -125,7 +125,7 @@ export function CompanyBrainAuditQuiz({ initialCompanyName = '', initialWebsiteU
           <div><p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Vault &amp; Permission Schema</p><p className="mt-1 text-[13px] text-slate-700">company-brain/ + {permission || 'permission model'} + {primaryInterface || 'primary interface'}</p></div>
           <div className="flex flex-wrap gap-2">
             <Link href={bookingUrl} className="glass-button glass-button--primary">Book Your Company Brain Scoping Call →</Link>
-            <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">Audit Your Service-as-Software Potential →</Link>
             <Link href="/workflows" className="glass-button">Explore Production Workflows →</Link>
           </div>
         </div>}

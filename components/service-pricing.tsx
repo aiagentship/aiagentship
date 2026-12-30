@@ -62,7 +62,7 @@ export function ServicePricing() {
               Book 15-minute scoping call
             </Link>
             <Link href="/diagnostics/ai-native-ops" className="glass-button">
-              Run AI-Native Ops Diagnostics
+              Audit Your Service-as-Software Potential
             </Link>
           </div>
         </div>

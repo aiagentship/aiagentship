@@ -28,7 +28,7 @@ export default function WhoWeServeIndexPage() {
           Built for multi-client, partner-owned firms across law, accounting and tax, consulting, agencies, IT services and MSPs, regulatory and compliance, recruitment and BPO operations. You keep the client relationship and the judgment. Agents carry the documents, files and repeatable work through human approval gates.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics (3 min) →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential (3 min) →</Link>
           <Link href="/workflows" className="glass-button">See document operations workflows →</Link>
         </div>
       </header>
@@ -58,7 +58,7 @@ export default function WhoWeServeIndexPage() {
           <h2 className="text-2xl font-semibold md:text-3xl">Find where your firm is on the document operations chain.</h2>
           <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">The free AI-Native Ops Diagnostics scores your internal and external operations, names the weaker half and points to the first AI-Native App to build.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
             <Link href="/workflows" className="glass-button">Browse document operations workflows</Link>
           </div>
         </div>

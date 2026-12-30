@@ -17,7 +17,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Pricing', href: '/pricing' },
   ],
   Explore: [
-    { label: 'AI-Native Ops Diagnostics', href: '/diagnostics/ai-native-ops' },
+    { label: 'Service-as-Software Audit', href: '/diagnostics/ai-native-ops' },
     { label: 'AI-Native Website Audit', href: '/diagnostics/ai-native-website' },
     { label: 'All Diagnostics', href: '/diagnostics' },
     { label: 'How it works', href: '/how-it-works' },

@@ -31,7 +31,7 @@ export default function HowItWorksPage() {
         <h1 id="how-h" className="mt-3">We embed, codify your domain, and ship AI-Native Apps inside your stack.</h1>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">Forward-Deployed Architects work inside your firm, not from a distance. We practice Service-as-Software: we find the operational constraint capping your capacity, install an owned Company Brain, Company Harness, and Agent Factory in your environment, and mint governed Agent Jobs to clear it. Zero rip-and-replace: keep Drive, Notion, Slack, Telegram, CRM, ERP, and the tools your team already trusts.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
           <Link href="/agent-factory" className="glass-button">Browse Expert Agent Use Cases →</Link>
         </div>
       </header>

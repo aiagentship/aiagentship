@@ -113,7 +113,7 @@ export default function WorkflowsPage() {
         <p className="mx-auto mt-5 max-w-3xl text-lg text-slate-600">AI-Native Operations start with the documents. Every workflow here is a unit of document operations a firm can run on a Company Brain: intake, client document recovery, file organization, extraction, review, approval and client delivery.</p>
         <p className="mx-auto mt-4 max-w-3xl text-[15px] leading-relaxed text-muted-foreground">Built for document-heavy firms: law, accounting, consulting, agencies, MSPs, compliance, recruitment and BPO. Search {ICP_WORKFLOW_COUNT.toLocaleString()} workflows across {ICP_WORKFLOW_ICPS.length} verticals, plus {WORKFLOWS.length} flagship blueprints, each with a copyable SKILL.md, deterministic checks and an approval gate.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics (3 min) →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential (3 min) →</Link>
           <Link href="/who-we-serve" className="glass-button">See who we serve →</Link>
         </div>
       </header>

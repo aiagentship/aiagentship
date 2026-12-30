@@ -174,7 +174,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Recommended MCP connectors:</strong> ${recommendedMcpConnectors.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Skills Packs:</strong> ${customSkillsPacks.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
     </table>
-    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://www.aiagentship.com/diagnostics/ai-native-ops">Run AI-Native Ops Diagnostics (3 min)</a> · <a href="https://www.aiagentship.com/diagnostics/ai-native-website">Run the AI-Native Website Audit (2 min)</a></p>
+    <p style="font-size:13px;color:#52525b;line-height:1.6;"><a href="https://www.aiagentship.com/diagnostics/ai-native-ops">Audit Your Service-as-Software Potential (3 min)</a> · <a href="https://www.aiagentship.com/diagnostics/ai-native-website">Run the AI-Native Website Audit (2 min)</a></p>
     <hr style="border:none;border-top:1px solid #e4e4e7;margin:24px 0;" />
     <p style="font-size:12px;color:#71717a;"><strong>AI Agentship · Company Harness Infrastructure Deployment</strong><br/>www.aiagentship.com | chat@aiagentship.com</p>
   </div>`

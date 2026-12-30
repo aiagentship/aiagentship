@@ -126,7 +126,7 @@ export default function ServicesPage() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
-            Run AI-Native Ops Diagnostics
+            Audit Your Service-as-Software Potential
           </Link>
           <Link href="/pricing" className="glass-button">
             See pricing
@@ -286,7 +286,7 @@ export default function ServicesPage() {
         image="/agents/operations.png"
         accent="#9AD9A8"
         href="/diagnostics/ai-native-ops"
-        cta="Run AI-Native Ops Diagnostics →"
+        cta="Audit Your Service-as-Software Potential →"
       >
         This page is about the work we actually install: Internal, External and Agent Apps on a decision foundation, with the Company Brain, the 8-Layer Harness, Agent Factory roles, and Agentic Document Processing underneath.
       </GuidedByAgent>

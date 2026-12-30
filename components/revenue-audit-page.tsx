@@ -7,7 +7,7 @@ export function RevenueAuditPage({ audit, prefill }: { audit: RevenueAudit; pref
   return (
     <ContentShell>
       <header className="page-hero page-hero--center !px-0 !pt-0" aria-labelledby="revenue-audit-h">
-        <span className="section-eyebrow font-tech">AI-Native Ops Diagnostics // INTERNAL + EXTERNAL</span>
+        <span className="section-eyebrow font-tech">Service-as-Software Readiness Audit // SERVICE APPS</span>
         <h1 id="revenue-audit-h" className="mt-3 max-w-4xl">{audit.headline}</h1>
         <p className="mt-5 max-w-3xl text-lg text-slate-600">{audit.subheadline}</p>
         <div className="mt-4 flex flex-wrap gap-2">

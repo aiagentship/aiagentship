@@ -128,7 +128,7 @@ export function CompanyHarnessSections() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/adp" className="glass-button glass-button--primary">Explore ADP Document Harnesses →</Link>
-            <Link href="/diagnostics/ai-native-ops" className="glass-button">Run AI-Native Ops Diagnostics →</Link>
+            <Link href="/diagnostics/ai-native-ops" className="glass-button">Audit Your Service-as-Software Potential →</Link>
           </div>
         </div>
       </section>

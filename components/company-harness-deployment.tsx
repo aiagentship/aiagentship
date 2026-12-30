@@ -13,7 +13,7 @@ export function CompanyHarnessDeployment({ niche, harnessName }: { niche: string
           The harness researches {niche.toLowerCase()} pain, evidence, and workflows inside {niche}, then prepares cited Domain-Trained Expert Agent output for approval. Its specialized document-reconciliation module can be added as the ADP Document Harness inside Company Harness for high-volume documents, evidence, and reconciliation. AI Departments, not AI Employees.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Run AI-Native Ops Diagnostics →</Link>
+          <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">Audit Your Service-as-Software Potential →</Link>
         </div>
       </div>
     </section>
