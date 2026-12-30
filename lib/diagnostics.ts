@@ -219,11 +219,11 @@ function monetizationFor(answers: Record<string, string | string[]>): string {
   const unbilled = String(answers['unbilled_quick_questions'] ?? '')
   const signoff = String(answers['partner_signoff_required'] ?? '')
   const base = clientsAi.startsWith('Yes')
-    ? 'Hybrid: workspace subscription + metered calls'
+    ? 'Whop: workspace subscription + metered agent calls'
     : unbilled === 'Daily' || unbilled === 'Constantly'
-      ? 'Metered calls (per agent question)'
-      : 'Workspace subscription'
-  return signoff === 'All client deliverables' ? `${base}, with partner sign-off tier` : base
+      ? 'Whop: metered agent calls (per question)'
+      : 'Whop: workspace subscription'
+  return signoff === 'All client deliverables' ? `${base}, with a partner human sign-off tier` : base
 }
 
 function studioTrackFor(answers: Record<string, string | string[]>): string {
@@ -233,7 +233,7 @@ function studioTrackFor(answers: Record<string, string | string[]>): string {
   if ((signoff === 'All client deliverables' && clientsAi.startsWith('Yes')) || repeatable === 'Recurring advisory memos') {
     return 'Track 2: Full AI-Native App (complete product architecture)'
   }
-  return 'Track 1: Service App (fast practice-area subscription)'
+  return 'Track 1: 21-Day Service App Sprint (launch on Whop, fast practice-area subscription)'
 }
 
 export function readinessFor(audit: RevenueAudit, answers: Record<string, string | string[]>): ReadinessEstimate {

@@ -6,6 +6,7 @@ import { readinessFor } from '@/lib/diagnostics'
 import { BOOKING_URL } from '@/lib/offer'
 
 const FIRM_TYPES = [
+  'B2B Expert Operators / Fractional Leaders',
   'Management & Boutique Consulting Firms',
   'Accounting, Tax & Bookkeeping Firms',
   'Law Firms & Legal Operations',
@@ -282,7 +283,7 @@ Firm: ${firm}
           <p className="mt-2 text-[12px] text-slate-500">MCP tools: {preview.firstApp.mcpTools.join(', ')}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2. Recommended Monetization Model</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">2. Recommended Whop Subscription Model</p>
           <p className="mt-1 text-lg font-semibold text-slate-900">{preview.monetizationModel}</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-6">

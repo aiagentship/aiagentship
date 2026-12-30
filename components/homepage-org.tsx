@@ -7,6 +7,7 @@ import { LifecycleLayers } from '@/components/lifecycle-layers'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
 import { ServiceTracks } from '@/components/service-tracks'
+import { AgentProof } from '@/components/agent-proof'
 import { CompanyHarnessFaq } from '@/components/company-harness-faq'
 import { CompanyHarnessPillars } from '@/components/company-harness-pillars'
 import { CalibrationLoop } from '@/components/calibration-loop'
@@ -84,7 +85,7 @@ export function HomepageOrg() {
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
-                Audit Your Service-as-Software Potential (3 min) →
+                Audit Your Service-as-Software Potential →
               </Link>
             </div>
 
@@ -112,6 +113,8 @@ export function HomepageOrg() {
           </div>
         </div>
       </section>
+
+      <AgentProof />
 
       <section className="py-16 px-6" aria-labelledby="framework-h">
         <div className="mx-auto max-w-7xl">

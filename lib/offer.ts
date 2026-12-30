@@ -162,7 +162,7 @@ export const BRAND = {
   ],
   subheadline:
     'We do not build generic agents. Our Forward-Deployed Architects embed with your experts to package proprietary rules and precedents into callable service software, with human approval gates on every high-stakes action.',
-  corePromise: 'Decide faster. Keep the judgment. Own the stack.',
+  corePromise: 'Package your expertise. Subscribe your clients’ agents. Own the stack.',
   heroEyebrow: 'FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO · SERVICE-AS-SOFTWARE',
   fddNote:
     'A Forward-Deployed Architect embeds with your experts, extracts the proprietary rules behind your advisory work, and packages them into Service Apps: callable software your clients’ AI agents subscribe to, with partner sign-off gates on anything that leaves the firm.',
@@ -237,7 +237,7 @@ export const THREE_AUDIENCES = [
 // The one booking link used by every 15-minute scoping-call button on the site.
 export const BOOKING_URL = 'https://cal.com/rajivbhusalapp/ai-native-app-scope'
 export const CTAS = {
-  primary: { label: 'Audit Your Service-as-Software Potential (3 min) →', url: '/diagnostics/ai-native-ops' },
+  primary: { label: 'Audit Your Service-as-Software Potential →', url: '/diagnostics/ai-native-ops' },
   delivery: { label: 'Audit Your Service-as-Software Potential →', url: '/diagnostics/ai-native-ops' },
   secondary: { label: 'See the two build tracks', url: '/services' },
   auditRun: { label: 'Run the Service-as-Software Audit →', url: '/diagnostics/ai-native-ops' },
@@ -347,16 +347,24 @@ export const AUDIENCES = {
   h2: 'Built for firms that sell expertise.',
   cards: [
     {
-      title: 'Consulting firms',
-      body: 'Turn a repeatable advisory deliverable into a Service App your clients’ AI agents subscribe to.',
+      title: 'B2B Expert Operators',
+      body: 'Package your proprietary frameworks as a Service App your clients’ AI agents subscribe to.',
     },
     {
-      title: 'Accounting, legal & advisory firms',
-      body: 'Sell your expertise as software: metered calls and workspace subscriptions, with partner sign-off gates.',
+      title: 'Fractional CFOs & Strategists',
+      body: 'Turn recurring advisory work into metered agent calls with a partner sign-off tier.',
     },
     {
-      title: 'Agencies',
-      body: 'Protect retainer margin: package your methods once, then serve every client agent from the same Service App.',
+      title: 'Boutique Regulatory & Tax Firms',
+      body: 'Evidence checks, filings and positions as callable services, cited and versioned.',
+    },
+    {
+      title: 'Legal Practices',
+      body: 'Contract review and precedent lookup as MCP tools, gated by partner approval.',
+    },
+    {
+      title: 'AI-Native Service Founders',
+      body: 'Launch a Service App on Whop in a 21-day sprint, then grow into a full AI-Native App.',
     },
   ],
 } as const
@@ -630,9 +638,9 @@ export const FAQS = [
 ] as const
 
 export const FINAL_CTA = {
-  h2: 'Score your readiness. Close the gap. Own the stack.',
+  h2: 'Package your expertise. Subscribe your clients’ agents. Own the stack.',
   subheadline:
-    'Start with the free AI-Native Ops Diagnostics. It scores your internal systems and your client-facing operation, names the weaker half, and points to the first system to deploy, with Slack or Telegram approval on every high-stakes action.',
+    'Start with the free Service-as-Software Readiness Audit. It names the practice area to launch first as a Service App, the Whop subscription model to use, and the studio track to take, with partner sign-off on every high-stakes release.',
 } as const
 
 // NAVIGATION

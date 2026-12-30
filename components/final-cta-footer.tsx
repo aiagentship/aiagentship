@@ -36,6 +36,7 @@ const FOOTER_NAV: Record<string, { label: string; href: string }[]> = {
     { label: 'Agent access & MCP tools', href: '/agents' },
   ],
   'For agents': [
+    { label: 'darla-agent@agentmail.to', href: 'mailto:darla-agent@agentmail.to' },
     { label: 'API Documentation', href: '/api/mcp' },
     { label: 'Developer Docs', href: '/agents' },
     { label: 'agents.txt', href: '/agents.txt' },
@@ -61,9 +62,9 @@ export function Footer() {
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
       <p className="max-w-4xl font-tech text-[15px] leading-relaxed text-slate-600">
-        <span className="text-slate-900">Professional Services Firms Building an Agent Workforce</span>
+        <span className="text-slate-900">B2B Experts &amp; Professional Services Firms Packaging Expertise as Software</span>
         <span aria-hidden="true"> · </span>
-        Law, Accounting, Agencies, Consulting, and Regulatory &amp; Compliance practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
+        B2B Expert Operators, Fractional CFOs &amp; Strategists, Boutique Regulatory &amp; Tax Firms, Legal Practices, and AI-Native Service Founders turning proprietary knowledge into Service Apps their clients’ AI agents subscribe to.
       </p>
       <Link href="/who-we-serve" className="mt-3 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore who we serve →</Link>
     </div>
@@ -75,7 +76,7 @@ export function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-muted-foreground">{BRAND.corePromise}</p>
             <Link href="/diagnostics/ai-native-ops" className="glass-button glass-button--primary">
-              Score My AI-Native Ops
+              Audit Your Service-as-Software Potential →
             </Link>
           </div>
           {Object.entries(FOOTER_NAV).map(([section, links]) => (
@@ -83,9 +84,15 @@ export function Footer() {
               <p className="section-eyebrow mb-4">{section}</p>
               <div className="flex flex-col gap-3">
                 {links.map((link) => (
-                  <Link key={link.href} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">
-                    {link.label}
-                  </Link>
+                  link.href.startsWith('mailto:') ? (
+                    <a key={link.href} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link key={link.href} href={link.href} className="text-sm text-muted-foreground hover:text-foreground">
+                      {link.label}
+                    </Link>
+                  )
                 ))}
               </div>
             </nav>

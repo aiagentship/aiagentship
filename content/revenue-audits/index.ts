@@ -78,6 +78,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
         label: 'Firm type',
         type: 'single',
         options: [
+          'B2B Expert Operators / Fractional Leaders',
           'Management & Boutique Consulting Firms',
           'Accounting, Tax & Bookkeeping Firms',
           'Law Firms & Legal Operations',
