@@ -1,0 +1,20 @@
+[
+  {
+    "id": "indemnity-unlimited",
+    "tool": "review_contract_clause",
+    "input": { "clause_text": "Client shall indemnify Provider for all losses without limitation.", "contract_type": "MSA" },
+    "expect": { "position": "push back", "risk": "high" }
+  },
+  {
+    "id": "mutual-notice",
+    "tool": "review_contract_clause",
+    "input": { "clause_text": "Either party may terminate with 60 days written notice.", "contract_type": "MSA" },
+    "expect": { "position": "acceptable", "risk": "low" }
+  },
+  {
+    "id": "rate-card",
+    "tool": "get_firm_rates",
+    "input": { "practice_area": "Corporate" },
+    "expect": { "discount_ceiling_needs_approval": true }
+  }
+]
