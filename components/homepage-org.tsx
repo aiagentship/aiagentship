@@ -6,6 +6,7 @@ import { WhyChooseUs } from '@/components/why-choose-us'
 import { LifecycleLayers } from '@/components/lifecycle-layers'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
+import { DistributionLayer } from '@/components/distribution-layer'
 import { ServiceTracks } from '@/components/service-tracks'
 import { SellExpertise } from '@/components/sell-expertise'
 import { AgentProof } from '@/components/agent-proof'
@@ -175,6 +176,8 @@ export function HomepageOrg() {
       <AgentWorkforceShowcase />
 
       <DeliveryModelShift />
+
+      <DistributionLayer />
 
       <ServiceTracks />
 
