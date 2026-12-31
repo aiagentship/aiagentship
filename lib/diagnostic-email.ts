@@ -82,7 +82,7 @@ export function buildDiagnosticEmail(input: {
     '</div>' +
     '<div style="background:#FFFFFF;padding:26px;border-radius:0 0 18px 18px;border:1px solid #E5E5EA;border-top:0;">' +
     '<p style="margin:0 0 8px;font-size:15px;line-height:1.6;">Hi ' + name + ',</p>' +
-    '<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#3F3F46;">Thanks for running the ' + audit + ' for <strong>' + company + '</strong>. Here is where your firm stands today.</p>' +
+    '<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#3F3F46;">Thanks for running the ' + audit + ' for <strong>' + company + '</strong>. Here is where your firm stands today, and which headless Service App to launch first.</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:8px 0;margin:0 0 14px;"><tr>' +
     cell('Internal Ops', String(internal)) +
     cell('External Legibility', String(external)) +

@@ -333,7 +333,7 @@ Firm: ${firm}
         <div className="mb-4 flex items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-semibold">{audit.name}</h2>
-            <p className="text-[12px] text-slate-500">Service-as-Software Readiness Audit · about 3 minutes</p>
+            <p className="text-[12px] text-slate-500">Headless Service Apps · Readiness Audit · about 3 minutes</p>
           </div>
           <span className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">LIVE DIAGNOSTIC</span>
         </div>
@@ -352,8 +352,8 @@ Firm: ${firm}
           <div key={step} className="diagnostic-step mt-5 space-y-5">
             {step === 0 && <>
               <div>
-                <h3 className="text-xl font-semibold tracking-tight">Let’s see which of your services can become software.</h3>
-                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We package firm expertise into Service Apps your clients’ AI agents subscribe to. Three quick facts first.</p>
+                <h3 className="text-xl font-semibold tracking-tight">Let’s productize your service.</h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-slate-600">We build headless Service Apps around your firm’s proprietary rules. Three quick facts, then we name the practice area to launch first, the pricing model and your studio track.</p>
               </div>
               {fieldset('Firm type', FIRM_TYPES, firmType, setFirmType)}
               <div className="grid gap-3 sm:grid-cols-2 mt-4">

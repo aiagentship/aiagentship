@@ -40,7 +40,7 @@ export function ServiceTracks() {
           <span className="section-eyebrow font-tech">[ TWO DEVELOPMENT LIFECYCLES ]</span>
           <h2 id="tracks-h" className="mt-3">Two ways to ship: a Service App in weeks, or the full AI-Native App.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">
-            Same studio, same rules engine, different scope. Track 1 turns one repeatable advisory deliverable into a subscription fast. Track 2 builds the complete commercial product around your firm.
+            Same studio, same rules engine, different scope. Both tracks ship <strong className="text-slate-800">headless Service Apps</strong>: no client UI to build, just MCP tools their agents call. Track 1 turns one repeatable advisory deliverable into a subscription fast. Track 2 builds the complete commercial product around your firm.
           </p>
         </div>
         <div className="mt-10 grid gap-5 lg:grid-cols-2">

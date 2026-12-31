@@ -81,11 +81,11 @@ export function HomepageOrg() {
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[38ch] font-semibold">
-              <span className="font-tech text-[#0D4A36]">Service-as-Software:</span> Package your services into Service Apps and get paid whenever humans delegate work to AI agents that call your service.
+              Productize your service as <span className="font-tech text-[#0D4A36]">Agent Apps</span> and get paid whenever AI agents call your expertise.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              Humans no longer do the legwork. They delegate tasks to their AI agents. We deploy owned service infrastructure around your firm’s expertise so those agents subscribe to, call, and pay for your Service Apps to complete the job, with human sign-off on high-stakes decisions.
+              We build headless Service Apps around your firm’s proprietary rules. When humans delegate tasks to their AI agents, those agents subscribe to, call, and pay for your service directly, with human sign-off on high-stakes decisions.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -234,8 +234,8 @@ export function HomepageOrg() {
       <section className="py-20 px-6" aria-labelledby="solution-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">THE SOLUTION</span>
-          <h2 id="solution-h" className="mt-3">Service Apps, subscribed.</h2>
-          <h3 className="mt-3 text-lg font-semibold">Your expertise packaged as callable software your clients’ agents subscribe to.</h3>
+          <h2 id="solution-h" className="mt-3">Agent Apps, subscribed.</h2>
+          <h3 className="mt-3 text-lg font-semibold">Your expertise, productized as headless Service Apps your clients’ agents subscribe to.</h3>
           <p className="mt-4 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">
             We extract the proprietary rules behind your advisory work into an owned Company Brain, then ship a Service App on a domain-specific Company Harness: MCP service software with named tools your clients’ agents call. An Agent Factory mints and retrains the Agent Jobs inside it, Agentic Document Processing reads the messy files, and partner approval gates control every release. You earn per call and per workspace, not per hour, and your people stay in control of client communication, pricing, legal judgment and high-risk decisions.
           </p>

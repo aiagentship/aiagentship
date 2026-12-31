@@ -153,15 +153,15 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Forward-Deployed Architect',
-  headline: 'We turn your firm’s expertise into Service Apps that your clients’ AI agents subscribe to.',
+  headline: 'Productize your service as Agent Apps and get paid whenever AI agents call your expertise.',
   headlineVariations: [
-    'We turn your firm’s expertise into Service Apps that your clients’ AI agents subscribe to.',
-    'Forward-Deployed AI Application Development: package your expertise into callable service software.',
+    'Productize your service as Agent Apps and get paid whenever AI agents call your expertise.',
+    'We build headless Service Apps around your firm’s proprietary rules.',
     'Your practice area, as an agent subscription your clients’ agents can call.',
     'Service-as-Software: from billable hours to recurring agent-callable revenue.',
   ],
   subheadline:
-    'We do not build generic agents. Our Forward-Deployed Architects embed with your experts to package proprietary rules and precedents into callable service software, with human approval gates on every high-stakes action.',
+    'We build headless Service Apps around your firm’s proprietary rules. When humans delegate tasks to their AI agents, those agents subscribe to, call, and pay for your service directly, with human sign-off on high-stakes decisions.',
   corePromise: 'Package your expertise. Subscribe your clients’ agents. Own the stack.',
   heroEyebrow: 'FORWARD-DEPLOYED AI APPLICATION DEVELOPMENT STUDIO · SERVICE-AS-SOFTWARE',
   fddNote:

@@ -186,7 +186,7 @@ async function renderBlueprintPdf(model: AnyRecord): Promise<Uint8Array> {
   scoreBox(48 + (boxW + 8) * 3, coverTop, boxW, 78, 'Studio track', studioTrack.startsWith('Track 2') ? 'Track 2' : 'Track 1')
 
   let cy = coverTop - 118
-  const coverBody = 'This blueprint turns your expertise into software: a Service App your clients\' AI agents subscribe to. It names the practice area to launch first, how to monetize it, and which studio track fits.'
+  const coverBody = 'This blueprint turns your expertise into software: a headless Service App your clients\' AI agents subscribe to and call. It names the practice area to launch first, how to monetize it, and which studio track fits.'
   for (const line of wrap(coverBody, regular, 10.5, W - 96)) { page.drawText(line, { x: 48, y: cy, size: 10.5, font: regular, color: rgb(0.86, 0.93, 0.9) }); cy -= 17 }
   cy -= 10
 
