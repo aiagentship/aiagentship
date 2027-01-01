@@ -1,5 +1,4 @@
-import fs from 'node:fs'
-import path from 'node:path'
+import { CONTENT_INSIGHTS } from './content-generated'
 
 export type Insight = {
   slug: string
@@ -14,21 +13,18 @@ export type Insight = {
   body: string
 }
 
-const INSIGHTS_DIR = path.join(process.cwd(), 'content', 'insights')
-
 function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/)
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
   if (!match) return { meta: {}, body: raw.trim() }
   const meta: Record<string, string> = {}
-  for (const line of match[1].split('\n')) {
+  for (const line of match[1].split(/\r?\n/)) {
     const entry = line.match(/^([A-Za-z_]+):\s*(.*)$/)
     if (entry) meta[entry[1]] = entry[2].trim().replace(/^["']|["']$/g, '')
   }
   return { meta, body: match[2].trim() }
 }
 
-function readInsight(fileName: string): Insight {
-  const raw = fs.readFileSync(path.join(INSIGHTS_DIR, fileName), 'utf8')
+function readInsight(fileName: string, raw: string): Insight {
   const { meta, body } = parseFrontmatter(raw)
   const slug = meta.slug || fileName.replace(/\.md$/, '')
   const tags = meta.tags ? meta.tags.replace(/^\[|\]$/g, '').split(',').map((tag) => tag.trim()).filter(Boolean) : []
@@ -49,11 +45,9 @@ function readInsight(fileName: string): Insight {
 
 /** Every published insight, newest first. Files are the source of truth. */
 export function getAllInsights(): Insight[] {
-  if (!fs.existsSync(INSIGHTS_DIR)) return []
-  return fs
-    .readdirSync(INSIGHTS_DIR)
+  return Object.keys(CONTENT_INSIGHTS)
     .filter((file) => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
-    .map(readInsight)
+    .map((fileName) => readInsight(fileName, CONTENT_INSIGHTS[fileName]))
     .filter((insight) => insight.title && insight.date)
     .sort((a, b) => b.date.localeCompare(a.date))
 }

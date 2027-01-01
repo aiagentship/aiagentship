@@ -36,3 +36,6 @@ data/
 # Local code-analysis cache
 .enola/
 .env*
+/dist/
+.vinext/
+.cloudflare/
