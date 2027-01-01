@@ -25,11 +25,12 @@ A 40-person accounting firm. Tax season caps the partner review queue, recurring
 - Metered calls: 1 credit per return-review call
 - Partner sign-off tier: includes a human review of anything that leaves the firm, priced per seat
 
-## 21-day sprint
-- Week 1: extract the partner's review rules, build the golden eval set from 5 past returns, name the signing partner
-- Week 2: Company Brain over the tax drive + prior returns; Service App MCP with `review_return_section` and `cross_check_figures`
-- Week 3: Wire Slack Approve / Edit / Reject; launch on Whop with trial → subscribe → access key; onboard one client agent
-- Week 4: Measure calls, approvals, edits; add `flag_positions` and the R&D screener
+## 5-day sprint
+- Day 1: extract the partner's review rules, build the golden eval set from 5 past returns, name the signing partner
+- Day 2: Company Brain over the tax drive and prior returns; connect sources read-only
+- Day 3: ship `review_return_section` and `cross_check_figures` with Slack Approve · Edit · Reject
+- Day 4: add `flag_positions` and the R&D screener; run the golden eval; launch on Whop (trial → subscribe → access key)
+- Day 5: onboard one client agent, UAT, handoff; measure calls, approvals and edits
 
 ## North-star metrics
 - Task completion rate per tool

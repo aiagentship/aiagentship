@@ -49,7 +49,7 @@ export default function SkillsPage() {
             We build the production version of your expertise: callable by your clients’ agents, with partner sign-off and subscriptions wired in.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <a href="/pricing" className="glass-button glass-button--primary">Book a 21-Day Service App Sprint →</a>
+            <a href="/pricing" className="glass-button glass-button--primary">Book a 5-Day Service App Sprint →</a>
             <a href="/darla" className="glass-button !border-white/40 !bg-white/10 !text-white">Talk to Darla</a>
           </div>
         </div>

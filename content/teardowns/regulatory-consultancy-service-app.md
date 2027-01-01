@@ -25,11 +25,12 @@ A 60-person regulatory advisory. Each engagement re-derives the same obligation 
 - Metered calls: 1 credit per evidence check, 2 per filing packet
 - Attestation tier: partner sign-off on anything submitted to a regulator
 
-## 21-day sprint
-- Week 1: pick one framework, codify obligations and the partner's evidence standards, build a 5-case eval set
-- Week 2: Company Brain over the policy drive and prior filings; ship `map_obligation` and `check_evidence`
-- Week 3: Slack sign-off gate; Whop storefront; onboard one client agent
-- Week 4: add `prepare_filing`; measure
+## 5-day sprint
+- Day 1: pick one framework, codify obligations and the partner's evidence standards, build a 5-case eval set
+- Day 2: Company Brain over the policy drive and prior filings; connect sources read-only
+- Day 3: ship `map_obligation` and `check_evidence` with a Slack sign-off gate
+- Day 4: add `prepare_filing`; run the golden eval; wire the Whop storefront
+- Day 5: onboard one client agent, UAT, handoff
 
 ## North-star metrics
 - Task completion rate per tool

@@ -21,13 +21,15 @@ Disqualify for now: staff < 3 people, no repeatable deliverable, no client-facin
 - **Fractional CFO** - owns the monthly close and the board pack.
 - **Operations / firm administrator** - will run the system day to day.
 
-## The offer: 21-Day Service App Sprint (Track 1)
+## The offer: 5-Day Service App Sprint (Track 1)
 
 One firm. One repeatable deliverable. One headless Service App, deployed on the firm's own infrastructure, callable by their clients' AI agents, with a partner sign-off gate and a Whop subscription storefront.
 
 - **Fixed build fee** (per Service App) plus a monthly rule-tuning retainer.
 - Optional Full AI-Native App track (Track 2) for the complete product.
 - Free first step: run the Service-as-Software Readiness Audit at aiagentship.com/diagnostics/ai-native-ops or call the AI Agentship MCP (`evaluate_service_readiness`).
+- **5-day sprint works only when scoped tightly**: one deliverable, at most 5 MCP tools, up to 3 source systems connected read-only, the signing partner available for two 60-minute sessions (Day 1 and Day 5), and source access ready by Day 1. If any of those slip, the sprint slides with them.
+- A **paid blueprint** ($2.5k-$5k, credited toward the sprint) is the right first step during tax season: low partner time, and it locks the sprint date.
 
 ### Two first Service App candidates for this segment
 
@@ -74,11 +76,11 @@ Subject: re: "won't that cannibalize our billable hours?"
 > And on liability: every release goes through a partner Approve · Edit · Reject card in Slack, Teams or Telegram, scoped to approved precedents.
 
 ### Email 4 - the close (day 12)
-Subject: a 21-day sprint for one Service App
+Subject: a 5-day sprint for one Service App
 
 > Hi {first name},
 >
-> If you want to see this live: the 21-Day Service App Sprint builds one Service App for your firm - your rules extracted, deployed in your infrastructure, Whop storefront wired, first client agent onboarded. Book a scoping call: {booking link}
+> If you want to see this live: the 5-Day Service App Sprint builds one Service App for your firm - your rules extracted, deployed in your infrastructure, Whop storefront wired, first client agent onboarded. Book a scoping call: {booking link}
 >
 > Or simply send this to your agent: "Audit my firm's website and score my Service-as-Software readiness at aiagentship.com" - our MCP is at https://www.aiagentship.com/api/mcp.
 
@@ -111,8 +113,8 @@ That turns the prospect's own agent into the demo.
 1. Prospect runs the audit (or agent runs `evaluate_service_readiness`).
 2. 30-minute scoping call: confirm the deliverable, the sign-off partner, and the eval examples.
 3. Send one Service App blueprint (tools, KB, gate, pricing) within 24 hours.
-4. Close the 21-Day Sprint with payment at kickoff.
-5. Deliver in 21 days, measure completion rate, get the case study.
+4. Close the 5-Day Sprint with payment at kickoff.
+5. Deliver in 5 days, measure completion rate, get the case study.
 
 ## Links to send
 

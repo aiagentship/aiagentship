@@ -251,7 +251,7 @@ async function renderBlueprintPdf(model: AnyRecord): Promise<Uint8Array> {
   prescription('2', 'Recommended pricing model', monetization, 'Whop is the storefront and access rail (subscription, license key, prepaid credits). Stripe is the billing engine for postpaid metered calls.')
   prescription('3', 'Recommended studio track', studioTrack, studioTrack.startsWith('Track 2')
     ? 'Your risk gate and client adoption justify the full product: internal workspace, external interfaces and agent-native apps on one foundation.'
-    : 'Start with one Service App in the 21-day sprint: fastest path to a live subscription, then expand on the same foundation.')
+    : 'Start with one Service App in the 5-day sprint: fastest path to a live subscription, then expand on the same foundation.')
 
   // Ways to price a Service App
   const pricingOptions: AnyRecord[] = Array.isArray(r.pricingOptions) ? r.pricingOptions : []

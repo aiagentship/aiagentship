@@ -267,7 +267,7 @@ function studioTrackFor(answers: Record<string, string | string[]>): string {
   if ((signoff === 'All client deliverables' && clientsAi.startsWith('Yes')) || repeatable === 'Recurring advisory memos') {
     return 'Track 2: Full AI-Native App (complete product architecture)'
   }
-  return 'Track 1: 21-Day Service App Sprint (launch on Whop, fast practice-area subscription)'
+  return 'Track 1: 5-Day Service App Sprint (launch on Whop, fast practice-area subscription)'
 }
 
 export function readinessFor(audit: RevenueAudit, answers: Record<string, string | string[]>): ReadinessEstimate {

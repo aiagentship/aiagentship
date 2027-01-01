@@ -364,7 +364,7 @@ export const AUDIENCES = {
     },
     {
       title: 'AI-Native Service Founders',
-      body: 'Launch a Service App on Whop in a 21-day sprint, then grow into a full AI-Native App.',
+      body: 'Launch a Service App on Whop in a 5-day sprint, then grow into a full AI-Native App.',
     },
   ],
 } as const
@@ -649,7 +649,7 @@ export const NAV_LINKS = [
     label: 'What We Ship',
     url: '/#lifecycles',
     children: [
-      { label: 'Service Apps for AI Agents', tag: 'TRACK 1 · 21-DAY SPRINT', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/#lifecycles' },
+      { label: 'Service Apps for AI Agents', tag: 'TRACK 1 · 5-DAY SPRINT', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/#lifecycles' },
       { label: 'Full AI-Native Apps', tag: 'TRACK 2 · FULL LIFECYCLE', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/#lifecycles' },
     ],
   },

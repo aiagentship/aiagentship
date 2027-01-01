@@ -33,11 +33,12 @@ The CFO is the ceiling. Every client wants this month's report and last month's 
 - Metered calls: 1 credit per report build, 1 per board question
 - CFO sign-off tier: includes review of anything sent to the board or a lender
 
-## 21-day sprint
-- Week 1: map the firm's chart-of-accounts conventions, materiality thresholds and report format; build the golden eval set from 5 past board packs
-- Week 2: Company Brain over templates, prior board packs and policies; ship `pull_ledger`, `reconcile_accounts` and `build_management_pack`
-- Week 3: Slack/Teams approval gate on outbound reports; Whop storefront with trial, subscription and MCP access key; onboard one client agent
-- Week 4: add `forecast_cash` and `answer_board_question`; measure completion rate and CFO hours saved per client
+## 5-day sprint
+- Day 1: map the firm's chart-of-accounts conventions, materiality thresholds and report format; collect 5 past board packs for the golden eval set
+- Day 2: Company Brain over templates, prior board packs and policies; connect QuickBooks/Xero and bank data read-only
+- Day 3: ship `pull_ledger`, `reconcile_accounts` and `build_management_pack` with a Slack/Teams approval gate on outbound reports
+- Day 4: run the golden eval on 5 past board packs and fix failures; wire the Whop storefront (trial, subscription, MCP access key)
+- Day 5: onboard one client agent, UAT, handoff; measure completion rate and CFO hours per client
 
 ## North-star metrics
 - Task completion rate per tool

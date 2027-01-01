@@ -33,11 +33,12 @@ That work is rule-heavy, document-heavy and sign-off-gated. Exactly what an agen
 - Metered calls: 1 credit per screening, 2 per full workpaper
 - Sign-off tier: includes a partner review of anything that leaves the firm
 
-## 21-day sprint
-- Week 1: extract the firm's screening rules and 5 past credit studies; build the golden eval set
-- Week 2: Company Brain over past studies, templates and tax docs; ship `screen_rd_credit` and `classify_components`
-- Week 3: Slack/Teams Approve · Edit · Reject gate; Whop storefront with trial, subscription and MCP access key; onboard one client agent
-- Week 4: add `build_wage_base` and `draft_credit_workpaper`; measure completion rate and partner review hours
+## 5-day sprint
+- Day 1: extract the firm's screening rules, name the signing partner, and collect 5 past credit studies for the golden eval set
+- Day 2: Company Brain over past studies, templates and tax docs; connect sources read-only
+- Day 3: ship `screen_rd_credit`, `classify_components`, `build_wage_base` and `draft_credit_workpaper` on the MCP server with a Slack/Teams Approve · Edit · Reject gate
+- Day 4: run the golden eval on the 5 studies and fix failures; wire the Whop storefront (trial, subscription, MCP access key)
+- Day 5: onboard one client agent, UAT, handoff; measure completion rate and partner review hours
 
 ## North-star metrics
 - Task completion rate per tool

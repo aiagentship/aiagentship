@@ -10,7 +10,7 @@ const TRACKS = [
       'Subscription or metered-call monetization',
       'SKILL.md rules extracted from your experts',
       'Approve · Edit · Reject cards in Slack, Teams or Telegram',
-      '21-day sprint to first live subscription',
+      '5-day sprint to first live subscription',
     ],
     cta: 'Launch one Service App',
     accent: '#0D4A36',
