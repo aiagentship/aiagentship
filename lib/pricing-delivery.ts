@@ -18,8 +18,9 @@ export const DELIVERY_ENGINE_PRICING = {
       name: '01 // Service Apps Lifecycle',
       badge: 'TRACK 1 · AGENT SUBSCRIPTIONS',
       price: '$10,000',
+      foundingOffer: 'Founding offer: 50% off ($5,000) for the first 10 clients, in exchange for a public case study.',
       meta: 'Fixed build fee per Service App · monthly rule-tuning retainer',
-      body: 'We package one practice area as a Service App: MCP service software your clients’ AI agents call, with your proprietary rules in the Company Brain and partner sign-off gates on every release. Fast to launch, recurring revenue from day one.',
+      body: 'We package one practice area as a Service App: MCP service software your clients’ AI agents call, with your proprietary rules in the Company Brain and partner sign-off gates on every release. Fast to launch, recurring revenue from day one. The 5-Day Service App Sprint ships the first version.',
       bestFor: 'Firms with one repeatable, rule-based advisory deliverable and clients already using AI tools.',
       monthly: 'Monthly rule-tuning retainer quoted in writing. Optional support retainer.',
       popular: true,
@@ -60,6 +61,7 @@ export const DELIVERY_ENGINE_PRICING = {
   ],
   faqs: [
     { q: 'What is free?', a: 'The diagnostics are free: the Service-as-Software Readiness Audit and the AI-Native Website Audit. Each returns a score, your first Service App candidate and a monetization model.' },
+    { q: 'Is there a founding offer?', a: 'Yes. The Service App Sprint is $10,000, and the first 10 clients get 50% off ($5,000) in exchange for a public case study.' },
     { q: 'Won’t selling to AI agents cannibalize our billable hours?', a: 'It shifts where revenue comes from. Agents handle first-pass questions on metered calls; partners keep judgment and sign-off. You set the price per call and the tier that includes partner review.' },
     { q: 'How do we protect liability when an agent calls our expertise?', a: 'Partner sign-off gates on every release, responses scoped to approved precedents in the Company Brain, and an audit trail on every call. Nothing external is sent without human approval.' },
     { q: 'Do our clients need special software to subscribe?', a: 'No. A Service App is an MCP service their existing AI agent (Claude, ChatGPT, Copilot or a custom harness) can call. Nothing new to install.' },

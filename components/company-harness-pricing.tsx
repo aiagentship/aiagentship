@@ -6,6 +6,7 @@ type Tier = {
   name: string
   badge: string
   price: string
+  foundingOffer?: string
   meta: string
   body: string
   bestFor: string
@@ -32,6 +33,9 @@ function TierCard({ tier }: { tier: Tier }) {
       </div>
       <h4 className="mt-4 text-xl font-semibold">{tier.name}</h4>
       <p className="mt-2 text-3xl font-bold tracking-tight">{tier.price}</p>
+      {tier.foundingOffer && (
+        <p className="mt-2 rounded-xl border border-[#0D4A36]/25 bg-[#F7FAF8] px-3 py-2 text-[12.5px] font-semibold leading-relaxed text-[#0D4A36]">{tier.foundingOffer}</p>
+      )}
       <p className="mt-1 text-[12px] font-semibold uppercase tracking-wide text-slate-500">{tier.meta}</p>
       <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{tier.body}</p>
       <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-[13px] leading-relaxed text-slate-600"><strong>Best for:</strong> {tier.bestFor}</p>

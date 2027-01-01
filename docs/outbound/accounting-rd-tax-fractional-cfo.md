@@ -25,7 +25,8 @@ Disqualify for now: staff < 3 people, no repeatable deliverable, no client-facin
 
 One firm. One repeatable deliverable. One headless Service App, deployed on the firm's own infrastructure, callable by their clients' AI agents, with a partner sign-off gate and a Whop subscription storefront.
 
-- **Fixed build fee** (per Service App) plus a monthly rule-tuning retainer.
+- **$10,000 fixed build fee** per Service App, plus a monthly rule-tuning retainer.
+- **Founding offer: 50% off ($5,000)** for the first 10 clients, in exchange for a public case study.
 - Optional Full AI-Native App track (Track 2) for the complete product.
 - Free first step: run the Service-as-Software Readiness Audit at aiagentship.com/diagnostics/ai-native-ops or call the AI Agentship MCP (`evaluate_service_readiness`).
 - **5-day sprint works only when scoped tightly**: one deliverable, at most 5 MCP tools, up to 3 source systems connected read-only, the signing partner available for two 60-minute sessions (Day 1 and Day 5), and source access ready by Day 1. If any of those slip, the sprint slides with them.
