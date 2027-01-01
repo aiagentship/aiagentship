@@ -52,9 +52,9 @@ const metrics = [
 ]
 
 const offers = [
-  { name: 'AI-Native Company', price: '$10,000', note: 'internal + external build, 2-payment plan' },
-  { name: 'AI-Native Apps', price: 'Custom', note: 'AI product build + optional retainer' },
-  { name: 'AI-Native Partnership', price: '$7,500/mo', note: 'continuous app development and runtime' },
+  { name: '5-Day Service App Sprint', price: '$25,000', note: '$12,500 Founding Firm rate (50% off · first 8 firms) · 2 payments of $6,250' },
+  { name: 'Full AI-Native App', price: 'From $50,000', note: 'Custom scoped · milestone-based' },
+  { name: 'Agentship Intel & Builder Engine', price: '$250/mo', note: 'via Whop · free trial available' },
 ]
 
 const faqs = [

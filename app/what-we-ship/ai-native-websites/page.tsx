@@ -22,7 +22,7 @@ const includes = [
 
 const steps = [
   ['Audit', 'Run the free AI-Native Website Audit. You get the score, the hosting fingerprint and the priority fix list instantly, plus the full report by email.'],
-  ['Build', 'We implement the discovery files, structured content, WebMCP actions and intake for your highest-value funnel. Fixed scope, one to two weeks.'],
+  ['Build', 'We implement the discovery files, structured content, WebMCP actions and intake for your highest-value funnel. Fixed scope, delivered in 5 business days.'],
   ['Verify', 'We re-run the audit, test each agent action, and hand over the files and the runbook. Your team owns it.'],
 ]
 
@@ -89,7 +89,7 @@ export default function AiNativeWebsitesPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow">Commercial Model</span>
           <h2 id="commercial-h" className="mt-3">Two scopes: Launch and Full.</h2>
-          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Launch covers the discovery files, structured content and one WebMCP action on your main funnel. Full adds the multi-page pass, AI-native intake and the full action set. Both are fixed scope, delivered in one to two weeks, and both start with the free audit. The audit report tells you which one you need.</p>
+          <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-muted-foreground">Launch covers the discovery files, structured content and one WebMCP action on your main funnel. Full adds the multi-page pass, AI-native intake and the full action set. Both are fixed scope, delivered in 5 business days, and both start with the free audit. The audit report tells you which one you need.</p>
           <div className="mt-6 flex flex-wrap gap-2">
             <Link href="/diagnostics/ai-native-website" className="glass-button glass-button--primary">Run the free AI-Native Website Audit →</Link>
             <Link href="/pricing" className="glass-button">See Pricing</Link>

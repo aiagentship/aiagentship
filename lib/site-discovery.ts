@@ -304,7 +304,7 @@ export const agentDefinitionsMarkdown = (companyBrainPackaged = false) => `# Fou
 
 **Copy Angle:** Eliminates fragmented silos. Structures SOPs, call transcripts, pricing rules, past deals, and firm frameworks into a governed, permissioned, version-controlled memory layer with zero forced migration off existing tools (Drive, Notion, Slack).
 
-**Exact Deliverable Boundaries (Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, ${companyBrainPackaged ? 'included inside the AI-Native Company build.\n\nCompany Brain is not sold standalone. It ships as a component of the AI-Native Company build.' : 'delivered in two weeks.'}
+**Exact Deliverable Boundaries (Company Brain):** Includes up to 10 connected sources (Google Drive, Notion, Slack/Telegram), up to 100 core SOPs/playbooks/transcripts structured into Markdown + Graph memory, department permission rules, and 5 live MCP integrations, ${companyBrainPackaged ? 'included inside the AI-Native Company build.\n\nCompany Brain is not sold standalone. It ships as a component of the AI-Native Company build.' : 'delivered inside the 5-Day Service App Sprint.'}
 
 - Page: ${absoluteUrl('/what-we-ship/company-brain')}
 
@@ -360,13 +360,13 @@ export const agentDefinitionsMarkdown = (companyBrainPackaged = false) => `# Fou
 ## Infrastructure facts
 
 - **8-Layer Company Harness Architecture:** Company Brain; Model Router, Precision RAG & Fine-Tuning; Sandboxed Agent Computer; Agent Factory; Departmental Skills Packs (SKILL.md); Governed MCP Tool Mesh; Deterministic Verification & FinOps Guardrails; Slack & Telegram Approval Gates.
-- **Engagements:** the AI-Native Company build, AI-Native Apps, and optional retainers. See ${absoluteUrl('/pricing')}.
-- **Company Harness & Agent Factory:** custom scope, one to two weeks. **Agentic Document Processing:** custom volume/pipeline scope, one to two weeks.
+- **Engagements:** the 5-Day Service App Sprint ($25,000 standard, $12,500 Founding Firm rate, 50% off for the first 8 firms in January 2027), the Full AI-Native App (from $50,000), Agentship Intel & Builder Engine ($250/month via Whop), and optional retainers. See ${absoluteUrl('/pricing')}.
+- **Company Harness & Agent Factory:** scoped to the 5-Day Service App Sprint. **Agentic Document Processing:** scoped to the 5-Day Service App Sprint or the Full AI-Native App.
 - **Approvals:** Slack & Telegram human-in-the-loop gates. Every approval, edit, or rejection feeds the training loop. Nothing external sends without approval.
 - **Diagnostics:** AI-Native Ops (${absoluteUrl('/diagnostics/ai-native-ops')}), AI-Native Website Audit (${absoluteUrl('/diagnostics/ai-native-website')}). Each bookable diagnostic resolves a Cal.com booking link with name and email prefilled.
 - **Scoping call:** ${BOOKING_URL}. A 30-minute session that turns a diagnostic score into a deployment plan for your first Service App, plus a phased expansion sequence.
 - **${FEATURED_VERTICALS.length} focus verticals:** ${FEATURED_VERTICALS.map((vertical) => vertical.name).join('; ')}. ${absoluteUrl('/who-we-serve')}
-- **ICP:** Professional Services Firms Building an Agent Workforce. Law, Accounting, Agencies, Consulting, and Regulatory & Compliance practices deploying domain-trained agents across client intake, scope protection, delivery, and billing.
+- **ICP:** Professional Services Firms Building an Agent Workforce. Primary example showcase: Accounting, R&D Tax Credit & Fractional CFO advisory firms. Open to all document-heavy professional services firms: law, agencies, consulting, regulatory & compliance, recruitment and M&A.
 - **Workflows library:** ${absoluteUrl('/workflows')}
 - **Agent Factory use case library:** ${absoluteUrl('/agent-factory')} (use cases across every department)
 - **AI Departments:** ${absoluteUrl('/ai-departments')} (role-by-role operating model on one Company Harness)
@@ -398,12 +398,13 @@ ${SERVICES.body}
 
 ## Flagship entry use case
 
-While our Company Brain and 8-Layer Harness power departments across many verticals, our fastest two-week deployment wedge for service firms is the Domain-Trained Project Management & Delivery Expert Agent, automating SOW tracking, scope-creep detection, and client status reporting.
+While our Company Brain and 8-Layer Harness power departments across many verticals, our fastest 5-day deployment wedge for service firms is the 5-Day Service App Sprint: restructure 1 core practice area into a headless Service App in 5 business days.
 
 ## Offers
 
-- AI-Native Company: internal and external apps for one department. See ${absoluteUrl('/pricing')}.
-- AI-Native Apps (MCP tools, AI Plugins, A2A apps, AI Assistants): custom, quoted in writing. See ${absoluteUrl('/pricing')}.
+- Track 1 · 5-Day Service App Sprint: $25,000 standard, $12,500 Founding Firm rate (50% off, first 8 firms, January 2027). $6,250 upfront and $6,250 on Day 5 after passing your historical test files. See ${absoluteUrl('/pricing')}.
+- Track 2 · Full AI-Native App: starting at $50,000, custom scoped and milestone-based. See ${absoluteUrl('/pricing')}.
+- Entry tier · Agentship Intel & Builder Engine: $250/month via Whop with a free trial; 100% credits toward a custom Studio sprint. See ${absoluteUrl('/pricing')}.
 - Optional retainers and Enterprise/Private VPC: see ${absoluteUrl('/pricing')}.
 - AI-Native Websites: an External App or an Agent App. Start with the free audit: ${absoluteUrl('/diagnostics/ai-native-website')}.
 - Company Harness & Agent Factory: the governed runtime under every build.
@@ -426,18 +427,46 @@ export const pricingMarkdown = () => `# Pricing
 
 ${agentDefinitionsMarkdown(true)}
 
-## Two ways to buy
+## Core promise
 
-- **AI-Native Company:** $10,000 one-off, paid as 2 x $5,000. Internal and External Apps for one department on one Company Brain and Harness.
-- **AI-Native Apps:** custom build plus subscription. MCP tools, AI Plugins, A2A apps and AI Assistants, quoted in writing.
-- **Optional retainers:** $2,500/mo support, or the $7,500/mo AI-Native Partnership.
-- **Enterprise & Private VPC:** from $50,000.
-- **Self-serve entry:** the $250/mo Agentship Intel MCP on Whop.
-- **Free diagnostics:** AI-Native Ops Diagnostics (${absoluteUrl('/diagnostics/ai-native-ops')}) and AI-Native Website Audit (${absoluteUrl('/diagnostics/ai-native-website')}).
+Restructure your service firm for AI agents in 5 days. Productize your service as Agent Apps.
+
+## Q1 2027 Founding Firm Offer
+
+**Q1 2027 FOUNDING FIRM COHORT · 8 SPOTS ONLY.** We are selecting 8 Accounting, R&D Tax, and Fractional CFO advisory firms in January 2027 to restructure for AI agents at 50% off ($12,500) in exchange for anonymized deployment benchmarks.
+
+## Track 1 · 5-Day Service App Sprint (Most Popular)
+
+- **Standard price:** $25,000
+- **Founding Firm rate:** $12,500 (50% off · first 8 firms)
+- **Payment terms:** $6,250 upfront to lock your sprint week · $6,250 on Day 5 after passing your historical test files.
+- Restructure 1 core practice area (e.g., R&D Tax Credit studies or Fractional CFO monthly close) into a headless Service App in 5 business days.
+- Private knowledge vault (company-brain/ + SKILL.md rules) extracted from your partners, 100% owned on your server.
+- Deterministic PDF & financial table shredding with bounding-box page citations.
+- Dual-door agent access: MCP endpoint (Claude, Codex, Cursor) + async AgentMail / Slack interface.
+- 1-click Approve · Edit · Reject partner sign-off cards in Slack or Telegram.
+- Turnkey subscription & credit gating via Whop so your clients’ AI agents can subscribe from Day 5.
+
+## Track 2 · Full AI-Native App (Full Lifecycle)
+
+- **Price:** Starting at $50,000 (Custom Scoped · Milestone-Based)
+- Everything in Track 1 across multiple practice areas.
+- Custom client-facing web portal & internal partner approval cockpit.
+- Deep CRM, ERP, and accounting software integrations + custom SLA & ongoing lifecycle retainer.
+
+## Entry Tier · Agentship Intel & Builder Engine (DIY Builders)
+
+- **Price:** $250 / month (via Whop · Free Trial Available)
+- For technical founders and DIY builders testing our document intelligence, market research, and SKILL.md builder tools inside Claude Code or OpenCode. 100% of your subscription credits toward a custom Studio sprint.
+
+## Free diagnostics
+
+- AI-Native Ops Diagnostics: ${absoluteUrl('/diagnostics/ai-native-ops')}
+- AI-Native Website Audit: ${absoluteUrl('/diagnostics/ai-native-website')}
 
 ## What is included
 
-The build covers the Company Brain, the governed Company Harness, approval gates, connectors, one internal app and one external app. You own the stack at handoff, and retainers are optional.
+You own the Company Brain, the Company Harness configuration, the app code and the infrastructure. Retainers are optional.
 
 Source: ${absoluteUrl('/pricing.md')}
 Updated: ${SITE_UPDATED}
@@ -503,7 +532,7 @@ Source: ${absoluteUrl('/contact.md')}
 Updated: ${SITE_UPDATED}
 `
 
-const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Ops Diagnostics for a readiness score and a two-week rollout plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at ${BOOKING_URL} when you want a human walkthrough.`
+const CONTACT_MD_BODY = `${BRAND.corePromise}. Start with the free AI-Native Ops Diagnostics for a readiness score and a 5-day Service App Sprint plan, or scope a Company Harness, Agent Factory, or Agentic Document Processing engagement through its audit. Open a scoping call at ${BOOKING_URL} when you want a human walkthrough.`
 
 export const homeMarkdown = () => `# ${BRAND.name}
 
@@ -529,7 +558,7 @@ ${AUDIENCES.cards.map((card) => `- **${card.title}:** ${card.body}`).join('\n')}
 
 ## Pricing
 
-Two ways to buy: the AI-Native Company build, or an AI-Native App as a product. Retainers are optional. See ${absoluteUrl('/pricing')}.
+Restructure your service firm for AI agents in 5 days. The 5-Day Service App Sprint is $25,000 standard, or $12,500 for the first 8 firms in the Q1 2027 Founding Firm cohort (50% off, January 2027). The Full AI-Native App starts at $50,000, and Agentship Intel & Builder Engine is $250/month via Whop. Retainers are optional. See ${absoluteUrl('/pricing')}.
 
 ${agentDefinitionsMarkdown()}
 
@@ -553,7 +582,7 @@ ${CATEGORY_LANGUAGE.join(', ')}.
 
 ## Offers
 
-- [AI-Native Company and AI-Native Apps](${absoluteUrl('/pricing')}): the two ways to buy, plus optional retainers and Enterprise/Private VPC.
+- [Pricing](${absoluteUrl('/pricing')}): Restructure your service firm for AI agents in 5 days. **5-Day Service App Sprint (Track 1):** $25,000 standard, $12,500 Founding Firm rate (50% off · first 8 firms · January 2027); $6,250 upfront and $6,250 on Day 5 after passing your historical test files. **Full AI-Native App (Track 2):** starting at $50,000, custom scoped and milestone-based. **Agentship Intel & Builder Engine (entry tier):** $250/month via Whop with a free trial; 100% credits toward a Studio sprint. Optional retainers and Enterprise/Private VPC are listed on the pricing page.
 - [Company Harness & Agent Factory](${absoluteUrl('/what-we-ship/company-harness')}): the governed runtime under every build.
 - [Agentic Document Processing](${absoluteUrl('/what-we-ship/document-processing')}): scoped by document volume and pipeline.
 - [AI-Native Websites](${absoluteUrl('/what-we-ship/ai-native-websites')}): an External App or an Agent App. Start with the free audit at ${absoluteUrl('/diagnostics/ai-native-website')}.
@@ -680,7 +709,7 @@ export const PUBLIC_PAGES = [
   { path: '/ai-cost-estimator', title: `Free AI Cost Estimator | ${BRAND.name}`, description: 'Compare what your monthly workload costs across LLMs, add tooling, and see the break-even against the human hours it replaces. Free, no sign-up.' },
   { path: '/model-recommender', title: `Free AI Model Recommender | ${BRAND.name}`, description: 'Set your priorities for intelligence, speed, cost and context and get a ranked list of the best AI models for your use case. Free, no sign-up.' },
   { path: '/agent-cookbook', title: `Free Agent Cookbook | ${BRAND.name}`, description: 'A filterable library of copy-ready agent recipes with trigger, tools, time-to-value, handoff flow, SKILL.md and workflow JSON. Generate a custom recipe for your own workflow. Free, no sign-up.' },
-  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Two ways to buy: the AI-Native Company build, internal and external, or an AI-Native App as a product. Optional retainers, Enterprise and Private VPC, and the self-serve Agentship Intel MCP. Start with the free AI-Native Ops Diagnostics.' },
+  { path: '/pricing', title: `Pricing | ${BRAND.name}`, description: 'Restructure your service firm for AI agents in 5 days. 5-Day Service App Sprint: $25,000 standard, $12,500 Founding Firm rate (50% off, first 8 firms, January 2027). Full AI-Native App from $50,000. Agentship Intel & Builder Engine $250/month via Whop.' },
   { path: '/company-harness', title: `Company Harness & Domain-Trained Expert Agents | ${BRAND.name}`, description: 'The Company Harness that gives every department a Domain-Trained Expert Agent: Company Brain, Model Router, sandboxed compute, Agent Factory, SKILL.md packs, governed MCP, deterministic verification, and Slack & Telegram approval gates.' },
   { path: '/what-we-ship/company-brain', title: `Company Brain | ${BRAND.name}`, description: 'One governed, permissioned, version-controlled Company Brain shared by every agent. Zero forced migration off Drive, Notion, or Slack.' },
   { path: '/what-we-ship/company-harness', title: `Company Harness & Agent Factory | ${BRAND.name}`, description: 'The 8-layer Company Harness and the Agent Factory that mints, evaluates, versions, and deploys departmental Domain-Trained Expert Agents.' },
@@ -694,7 +723,7 @@ export const PUBLIC_PAGES = [
   { path: '/workflows/insights', title: `Insights | ${BRAND.name}`, description: 'Field notes on the decision foundation, client input, scope control, agent-led delivery, Company Brain, and the Agent Factory. Written for people and published as Markdown for agents.' },
   { path: '/agent-factory', title: `Agent Factory Use Cases | ${BRAND.name}`, description: 'Departmental Domain-Trained Expert Agent use cases across every department, each with job, Company Brain sources, tools, output, approval gate, and metric.' },
   { path: '/ai-departments', title: `AI Departments | ${BRAND.name}`, description: 'The department operating model on one Company Harness: mission, owned work, minted analysts, and evaluation metrics.' },
-  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: 'two weeks delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
+  { path: '/how-it-works', title: `How It Works | ${BRAND.name}`, description: '5-day Service App Sprint delivery with forward-deployed engineering inside your stack. Zero rip-and-replace. Slack & Telegram approval gates.' },
   { path: '/glossary', title: `AI Agent Glossary | ${BRAND.name}`, description: 'Plain definitions of AI-Native App, Internal, External and Agent Apps, agent-to-agent delivery, the decision foundation, Company Brain, Company Harness, Agent Factory, Domain-Trained Expert Agent, Precision RAG, Domain Fine-Tuning, ADP, Forward-Deployed Architect, Service-as-Software, HITL, SKILL.md, MCP, Client-to-Cash, and Billable-Hour Leak as a historical term.' },
   { path: '/privacy', title: `Privacy Policy | ${BRAND.name}`, description: 'How we collect, use, store, and protect diagnostic, document, agent, and analytics data. We do not sell personal information.' },
   { path: '/terms', title: `Terms & Conditions | ${BRAND.name}`, description: 'Terms for the site, audits, Company Brain, Company Harness and Agent Factory, and Agentic Document Processing.' },

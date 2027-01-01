@@ -10,7 +10,7 @@ export const metadata: Metadata = metadataForPage(`FAQ | ${BRAND.name}`, 'Servic
 export default function FaqPage() {
   return (
     <ContentShell>
-      <header className="page-hero !px-0 !pt-0"><span className="section-eyebrow">FAQ</span><h1 className="mt-3">Questions about AI-Native Ops, Company Brain, Company Harness and Agentic Document Processing, answered.</h1><p className="mt-4 max-w-3xl text-muted-foreground">The AI-native era. Two weeks delivery. Forward-Deployed Architects embedded in your stack. Zero rip-and-replace. Slack &amp; Telegram HITL calibration. Free AI-Native Ops Diagnostics first. Current engagement and runtime pricing lives on the Pricing page.</p></header>
+      <header className="page-hero !px-0 !pt-0"><span className="section-eyebrow">FAQ</span><h1 className="mt-3">Questions about AI-Native Ops, Company Brain, Company Harness and Agentic Document Processing, answered.</h1><p className="mt-4 max-w-3xl text-muted-foreground">The AI-native era. 5-day sprint delivery. Forward-Deployed Architects embedded in your stack. Zero rip-and-replace. Slack &amp; Telegram HITL calibration. Free AI-Native Ops Diagnostics first. Current engagement and runtime pricing lives on the Pricing page.</p></header>
       <CompanyHarnessFaq />
       <FaqSection />
       <FinalCta />

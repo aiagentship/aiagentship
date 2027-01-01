@@ -181,7 +181,7 @@ export function ShipOsSection() {
           <div className="max-w-xl">
                 <h3 className="text-xl font-semibold text-foreground">Ready to clear your throughput bottleneck?</h3>
             <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-              Book a Service-as-Software scoping call. We diagnose, map, and install your first Agent Job in two weeks.
+              Book a Service-as-Software scoping call. We diagnose, map, and install your first Service App in 5 days.
             </p>
           </div>
           <a

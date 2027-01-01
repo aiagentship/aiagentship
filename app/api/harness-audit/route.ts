@@ -9,9 +9,9 @@ export const runtime = 'nodejs'
 const WEEKS_PER_YEAR = 48
 const AUTOMATION_RATE = 0.75
 const HOURLY_RATE_USD = 75
-const HARNESS_CORE_PRICE = '$10,000'
+const HARNESS_CORE_PRICE = '$25,000'
 const HARNESS_MULTI_DEPARTMENT_PRICE = 'Custom'
-const DELIVERY_DAYS = 14
+const DELIVERY_DAYS = 5
 
 const MCP_MAP: Record<string, string[]> = {
   'Google Workspace / Drive': ['Google Workspace', 'Google Drive'],
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
     : { spec: '2 vCPU / 4GB RAM', monthlyComputeEstimate: '~$65/mo compute', monthlyComputeUsd: 65 }
   const fixedDeploymentQuote = multiDepartment
     ? { price: HARNESS_MULTI_DEPARTMENT_PRICE, label: 'multi-department program, quoted in writing', deliveryDays: DELIVERY_DAYS }
-    : { price: HARNESS_CORE_PRICE, label: 'AI-Native Company build', deliveryDays: DELIVERY_DAYS }
+    : { price: HARNESS_CORE_PRICE, label: '5-Day Service App Sprint', deliveryDays: DELIVERY_DAYS }
 
   const score = Math.max(0, Math.min(100, Math.round(
     35 +
@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
 
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;color:#18181b;">
     <h1 style="font-size:22px;">Your Custom Company Harness &amp; Domain-Trained Expert Agent Blueprint</h1>
-    <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Thanks ${escapeHtml(fullName)}. We are deploying a governed Company Harness inside your stack in two weeks, with mandatory human approval gates.</p>
+    <p style="font-size:15px;line-height:1.6;color:#3f3f46;">Thanks ${escapeHtml(fullName)}. We are deploying a governed Company Harness inside your stack in 5 days with the 5-Day Service App Sprint, with mandatory human approval gates.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:16px 0;background:#fafafa;border:1px solid #e4e4e7;border-radius:8px;">
       <tr><td style="padding:12px 16px;"><strong>Company:</strong> ${escapeHtml(companyName)}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Organization stage:</strong> ${escapeHtml(organizationStage || 'Not provided')}</td></tr>
@@ -170,7 +170,7 @@ export async function POST(request: NextRequest) {
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Annual hours reclaimed:</strong> ${annualHoursReclaimed.toLocaleString()} hrs/yr</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Estimated dollar value reclaimed:</strong> $${estimatedDollarValueReclaimed.toLocaleString()}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Sandboxed Agent Computer:</strong> ${agentComputer.spec}, ${agentComputer.monthlyComputeEstimate}</td></tr>
-      <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Fixed two weeks quote:</strong> ${fixedDeploymentQuote.price} ${escapeHtml(fixedDeploymentQuote.label)}</td></tr>
+      <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Fixed 5-day sprint quote:</strong> ${fixedDeploymentQuote.price} ${escapeHtml(fixedDeploymentQuote.label)}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Recommended MCP connectors:</strong> ${recommendedMcpConnectors.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
       <tr><td style="padding:12px 16px;border-top:1px solid #e4e4e7;"><strong>Skills Packs:</strong> ${customSkillsPacks.map(escapeHtml).join(', ') || 'To be scoped'}</td></tr>
     </table>

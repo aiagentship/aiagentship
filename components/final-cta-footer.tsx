@@ -62,9 +62,9 @@ export function Footer() {
         <div>
       <p className="section-eyebrow mb-4" style={{ color: '#111111' }}>Who We Serve</p>
       <p className="max-w-4xl font-tech text-[15px] leading-relaxed text-slate-600">
-        <span className="text-slate-900">B2B Experts &amp; Professional Services Firms Packaging Expertise as Software</span>
+        <span className="text-slate-900">Primary example showcase: Accounting, R&amp;D Tax Credit &amp; Fractional CFO advisory firms</span>
         <span aria-hidden="true"> · </span>
-        B2B Expert Operators, Fractional CFOs &amp; Strategists, Boutique Regulatory &amp; Tax Firms, Legal Practices, and AI-Native Service Founders turning proprietary knowledge into Service Apps their clients’ AI agents subscribe to.
+        Open to all document-heavy professional services firms: B2B expert operators, legal practices, agencies, consulting, regulatory &amp; compliance, recruitment and M&amp;A advisory, turning proprietary knowledge into Service Apps their clients’ AI agents subscribe to.
       </p>
       <Link href="/who-we-serve" className="mt-3 inline-flex text-[13px] font-semibold text-slate-900 hover:underline">Explore who we serve →</Link>
     </div>

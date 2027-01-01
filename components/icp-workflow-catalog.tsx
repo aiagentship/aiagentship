@@ -10,7 +10,7 @@ import {
 } from '@/content/workflows/icp-catalog'
 
 const PAGE = 48
-const modeLabel = (mode: string) => (mode === 'Onboarding' ? 'Build · two-week' : 'Operated · monthly')
+const modeLabel = (mode: string) => (mode === 'Onboarding' ? 'Build · 5-day' : 'Operated · monthly')
 
 export function IcpWorkflowCatalog() {
   const [query, setQuery] = useState('')

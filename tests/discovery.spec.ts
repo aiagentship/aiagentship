@@ -16,7 +16,8 @@ test('SEO and AEO resources share canonical pages and current offers', async ({ 
   expect(agents).toContain('WebMCP')
   expect(agents).toContain('get_company_overview')
   const full = await (await page.request.get('/llms-full.txt')).text()
-  expect(full).toContain('$2,500 one time')
+  expect(full).toContain('$25,000')
+  expect(full).toContain('$12,500')
   expect(full).toContain('AI-Native Website Audit')
   expect(full).toContain('No false guarantees')
   const index = await (await page.request.get('/ai-index.json')).json()
@@ -67,11 +68,12 @@ test('MCP manifest and endpoint expose the read-only tool layer', async ({ page 
   const list = await (await page.request.post('/api/mcp', {
     data: { jsonrpc: '2.0', id: 2, method: 'tools/list' },
   })).json()
-  expect(list.result.tools.length).toBe(10)
+  expect(list.result.tools.length).toBe(19)
   const call = await (await page.request.post('/api/mcp', {
     data: { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'get_pricing', arguments: {} } },
   })).json()
-  expect(JSON.stringify(call.result.structuredContent)).toContain('2,500')
+  expect(JSON.stringify(call.result.structuredContent)).toContain('25,000')
+  expect(JSON.stringify(call.result.structuredContent)).toContain('12,500')
   const hitl = await (await page.request.post('/api/mcp', {
     data: { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_faq_answer', arguments: { question: 'Do you guarantee AI citations?' } } },
   })).json()

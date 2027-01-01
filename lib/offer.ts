@@ -68,8 +68,8 @@ export const HIGH_VELOCITY_VERTICALS = [
 ] as const
 
 export const COMPANY_HARNESS_PRICING = {
-  h2: 'Two ways to buy. One is the company, one is the app.',
-  body: 'Start with the free AI-Native Ops Diagnostics. Build the AI-Native Company itself, internal and external, for $10,000 with a 2-payment plan, or build an AI-Native App as an AI product, custom. Retainers are optional and you own the stack.',
+  h2: 'Restructure your service firm for AI agents in 5 days.',
+  body: 'Productize your service as Agent Apps. The 5-Day Service App Sprint is $25,000 standard, and the first 8 firms in the Q1 2027 Founding Firm cohort get 50% off ($12,500). The Full AI-Native App starts at $50,000, and Agentship Intel & Builder Engine is $250/month via Whop. Retainers are optional and you own the stack.',
   financialFootnote: 'Zero LLM provider markup. You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw rates directly. Retainers are optional, and every scope is quoted in writing.',
 } as const
 
@@ -78,10 +78,10 @@ export const FREE_DIAGNOSTICS = [
   { name: 'AI-Native Website Audit', href: '/diagnostics/ai-native-website', body: 'Whether AI agents can discover, understand and act on your website.' },
 ] as const
 
-export const BUILD_PRICE = '$10,000'
-export const BUILD_TIER_LABEL = 'ADP Production Harness'
-export const FOUNDING_COHORT_PRICE = '$5,000'
-export const DELIVERY_DAYS = 14
+export const BUILD_PRICE = '$25,000'
+export const BUILD_TIER_LABEL = '5-Day Service App Sprint'
+export const FOUNDING_COHORT_PRICE = '$12,500'
+export const DELIVERY_DAYS = 5
 
 export const ADP_PRICING = {
   h2: 'Document-to-Decision Infrastructure. 100% Owned by Your Firm.',
@@ -107,7 +107,7 @@ export const ADP_PRICING = {
     },
     {
       name: BUILD_TIER_LABEL,
-      badge: 'MOST POPULAR · two-week DELIVERY',
+      badge: 'MOST POPULAR · 5-DAY SERVICE APP SPRINT',
       bestFor: 'Accounting, Tax & Audit firms, PE/VC deal teams, Commercial Insurance brokers, Logistics forwarders, B2B RevOps, Construction/CRE firms, Legal & Compliance Operations, Recruitment & Talent Networks, Wealth Management & Family Offices, and Mortgage Lenders & Title Companies drowning in inbox chasing and PDF copy-pasting.',
       upfront: `Starting at ${BUILD_PRICE} one-time`,
       monthly: 'Optional $1,000/month maintenance, API monitoring & Company Brain updates',
@@ -120,7 +120,7 @@ export const ADP_PRICING = {
         'Deterministic cross-document reconciliation & exception handling',
         'Automated cross-document validation with side-by-side PDF proof',
         'Verified output synced directly to Excel (.xlsx), Google Sheets, CRM, or ERP',
-        'two-week Delivery Guarantee: Live in two weeks or we keep working free until it runs',
+        '5-Day Sprint Guarantee: Live in 5 business days or we keep working free until it runs',
       ],
       cta: '60s document workflow audit',
     },
@@ -147,7 +147,7 @@ export const ADP_PRICING = {
 
 
 export const SITE_ORIGIN = 'https://www.aiagentship.com'
-export const SITE_UPDATED = '2026-12-15'
+export const SITE_UPDATED = '2027-01-01'
 export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 
 export const BRAND = {
@@ -507,19 +507,19 @@ export const OFFERS: Offer[] = [
       'Estimated hours and margin unlocked',
       'Your agent-interface posture: agent to agent, agent product, agent-produced work, or human-only',
       'The first system to deploy',
-      'A two-week plan for the first agent',
+      'A 5-day plan for your first Service App',
     ],
     cta: CTAS.primary.label,
     ctaUrl: CTAS.primary.url,
   },
   {
     id: 'company',
-    name: 'AI-Native Company',
-    price: 'See pricing',
-    pricingLogic: 'One-off build · 2-payment plan',
-    bestFor: 'Firms ready to operate as an AI-native company',
+    name: '5-Day Service App Sprint',
+    price: '$25,000',
+    pricingLogic: '$25,000 standard · $12,500 Founding Firm (50% off, first 8 firms)',
+    bestFor: 'Accounting, R&D Tax Credit & Fractional CFO advisory firms ready to productize one practice area',
     purpose:
-      'Internal and external AI-Native Apps for one department, on one Company Brain and Harness. Retainers are optional.',
+      'Restructure 1 core practice area into a headless Service App in 5 business days. $6,250 upfront and $6,250 on Day 5 after passing your historical test files. Retainers are optional.',
     includes: [
       'Company Brain: structured, permissioned, version-controlled',
       'Governed Company Harness with deterministic verification',
@@ -534,12 +534,12 @@ export const OFFERS: Offer[] = [
   },
   {
     id: 'apps',
-    name: 'AI-Native Apps',
-    price: 'Custom',
-    pricingLogic: 'Build plus subscription',
-    bestFor: 'Firms turning one repeatable capability into an AI product',
+    name: 'Full AI-Native App',
+    price: 'From $50,000',
+    pricingLogic: 'Starting at $50,000 · Custom scoped · Milestone-based',
+    bestFor: 'Firms that want the complete AI-Native App across multiple practice areas',
     purpose:
-      'An MCP tool, AI Plugin, A2A app or AI Assistant that runs long and unattended, with the Company Brain as the cog.',
+      'Everything in Track 1 across multiple practice areas, plus a client-facing web portal, internal partner approval cockpit, deep CRM/ERP/accounting integrations, custom SLA and an ongoing lifecycle retainer.',
     includes: [
       'MCP tool, AI Plugin, A2A app or AI Assistant',
       'Separate long-running environment, not a local app',
@@ -652,10 +652,10 @@ export const FINAL_CTA = {
 export const NAV_LINKS = [
   {
     label: 'What We Ship',
-    url: '/#lifecycles',
+    url: '/#pricing',
     children: [
-      { label: 'Service Apps for AI Agents', tag: 'TRACK 1 · 5-DAY SPRINT', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/#lifecycles' },
-      { label: 'Full AI-Native Apps', tag: 'TRACK 2 · FULL LIFECYCLE', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/#lifecycles' },
+      { label: 'Service Apps for AI Agents', tag: 'TRACK 1 · 5-DAY SPRINT', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/#pricing' },
+      { label: 'Full AI-Native Apps', tag: 'TRACK 2 · FULL LIFECYCLE', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/#pricing' },
     ],
   },
   {

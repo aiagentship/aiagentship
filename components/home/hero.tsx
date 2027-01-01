@@ -108,7 +108,7 @@ function AgentLayerPreview() {
         </div>
         <div className="agent-line">
           <span className="t-dim">→</span>
-          <span className="t-val">&#123; &quot;price&quot;: &quot;From $2,500&quot;, &quot;type&quot;: &quot;project fee&quot; &#125;</span>
+          <span className="t-val">&#123; &quot;price&quot;: &quot;From $25,000&quot;, &quot;type&quot;: &quot;5-day sprint&quot; &#125;</span>
         </div>
         <div className="agent-line mt-1.5">
           <span className="t-dim">status</span>

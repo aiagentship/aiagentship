@@ -7,7 +7,7 @@ import { LifecycleLayers } from '@/components/lifecycle-layers'
 import { DiagnosticsConsole } from '@/components/diagnostics-console'
 import { DeliveryModelShift } from '@/components/delivery-model-shift'
 import { DistributionLayer } from '@/components/distribution-layer'
-import { ServiceTracks } from '@/components/service-tracks'
+import { CompanyHarnessPricing } from '@/components/company-harness-pricing'
 import { WhopSection } from '@/components/whop-section'
 import { SellExpertise } from '@/components/sell-expertise'
 import { AgentProof } from '@/components/agent-proof'
@@ -85,17 +85,24 @@ export function HomepageOrg() {
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">
-              We build headless Service Apps around your firm’s proprietary rules. When humans delegate tasks to their AI agents, those agents subscribe to, call, and pay for your service directly, with human sign-off on high-stakes decisions.
+              Productize your service as Agent Apps. We build headless Service Apps around your firm’s proprietary rules: when humans delegate tasks to their AI agents, those agents subscribe to, call, and pay for your service directly, with human sign-off on high-stakes decisions.
             </p>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a href="#audit" className="glass-button glass-button--primary">
                 Audit Your Service-as-Software Potential →
               </a>
+              <a href="#pricing" className="glass-button">
+                See the 5-Day Sprint Pricing →
+              </a>
               <a href="#agent-proof" className="glass-button">
                 Have Your Agent Call Our Studio →
               </a>
             </div>
+
+            <p className="mx-auto mt-5 max-w-3xl text-[12.5px] font-semibold uppercase tracking-wide text-[#0D4A36]">
+              Primary example showcase: Accounting, R&D Tax Credit &amp; Fractional CFO advisory firms · open to all document-heavy professional services firms
+            </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Value chain">
               {['Human Delegates', 'Agent Calls Service App', 'Partner Signs Off', 'You Get Paid'].map((step, index) => (
@@ -180,7 +187,7 @@ export function HomepageOrg() {
 
       <DistributionLayer />
 
-      <ServiceTracks />
+      <CompanyHarnessPricing />
 
       <WhopSection />
 

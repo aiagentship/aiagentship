@@ -68,6 +68,6 @@ export function fallbackDeploymentPricingFor(slug: string): { tier: string; pric
   return {
     tier: 'Company Brain + Agentic Document Processing',
     price: 'See pricing',
-    body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+    body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
   }
 }

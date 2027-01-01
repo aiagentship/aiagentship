@@ -179,7 +179,7 @@ export default function WorkflowsPage() {
         <div className="mx-auto max-w-7xl">
           <span className="section-eyebrow font-tech">[ WORKFLOW LIBRARY ]</span>
           <h2 id="icp-workflows-h" className="mt-2">{ICP_WORKFLOW_COUNT.toLocaleString()} document operations workflows across {ICP_WORKFLOW_ICPS.length} verticals.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each workflow is composed for one industry from its harness, document types, agent roles and deterministic checks, covering intake, client document recovery, file organization, extraction, review, approval and client delivery. Every archetype ships in two modes: a two-week Build with an internal and external app, or an Operated monthly service. Filter by industry, stage, mode or layer.</p>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each workflow is composed for one industry from its harness, document types, agent roles and deterministic checks, covering intake, client document recovery, file organization, extraction, review, approval and client delivery. Every archetype ships in two modes: a 5-day Service App Sprint build with an internal and external app, or an Operated monthly service. Filter by industry, stage, mode or layer.</p>
           <div className="mt-6"><IcpWorkflowCatalog /></div>
         </div>
       </section>

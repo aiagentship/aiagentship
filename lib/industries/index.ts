@@ -32,7 +32,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -77,7 +77,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -122,7 +122,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -145,7 +145,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Contract & Matter Harness",
     category: "regulated",
     heroSub:
-      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in two weeks, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof.",
+      "We install an owned AI contract and matter harness inside your DMS, Google Drive, and Slack in 5 days, auditing MSAs, extracting obligations, and compiling matter intake packets with clickable page-level proof.",
     revenueEngine: "Billable hours and fixed-fee matter engagements where realization rates and malpractice protection depend on fast contract turnaround and zero missed obligations.",
     keyActivities: [
       "Chasing clients and counterparties over email for signed agreements, corporate formation docs, KYC/AML records, missing exhibits.",
@@ -167,7 +167,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -190,7 +190,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     harnessName: "The Candidate & Placement Harness",
     category: "standard",
     heroSub:
-      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in two weeks, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically.",
+      "We install an owned AI talent pipeline inside your ATS, Google Drive, and Slack in 5 days, parsing messy CVs, verifying credentials, and generating client-ready candidate dossiers automatically.",
     revenueEngine: "Placement fees and contractor markups where speed-to-submit wins exclusive requisitions and rapid credential verification prevents delayed start dates.",
     keyActivities: [
       "Manually re-keying unstructured PDF resumes, portfolios, work histories into ATS/CRM and standardized templates.",
@@ -212,7 +212,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with a two weeks Company Brain deployment, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {

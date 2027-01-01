@@ -352,7 +352,7 @@ const ARCHETYPES: Archetype[] = [
 ]
 
 const MODES: { mode: WorkflowMode; note: string }[] = [
-  { mode: 'Onboarding', note: 'Delivered as a two-week onboarding and build inside the firm.' },
+  { mode: 'Onboarding', note: 'Delivered as the 5-Day Service App Sprint inside the firm.' },
   { mode: 'Delivery', note: 'Operated monthly by the AI Agentship delivery team.' },
 ]
 

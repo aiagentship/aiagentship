@@ -92,7 +92,7 @@ export default function CompanyHarnessPage() {
 
       <section className="!py-16" aria-labelledby="layers-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">two-week Deployment</span>
+          <span className="section-eyebrow">5-Day Service App Sprint</span>
           <h2 id="layers-h" className="mt-3">Inside the 8-Layer Company Harness Architecture</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {layers.map(([title, body, tag]) => (

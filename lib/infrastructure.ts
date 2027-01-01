@@ -50,14 +50,23 @@ export const PRECISION_RAG_FINE_TUNING = {
   audit: '/diagnostics/ai-native-ops',
 } as const
 
-export const CURRENT_OFFERS = DELIVERY_ENGINE_PRICING.tiers.map((tier) => ({
-  name: tier.name,
-  price: tier.price,
-  meta: tier.meta,
-  body: tier.body,
-  bestFor: tier.bestFor,
-  includes: [...tier.includes],
-  cta: tier.cta,
-}))
+export const CURRENT_OFFERS = DELIVERY_ENGINE_PRICING.tiers.map((tier) => {
+  const withFounding = tier as typeof tier & { standardPrice?: string; foundingPrice?: string; foundingLabel?: string }
+  return {
+    id: tier.id,
+    name: tier.name,
+    badge: tier.badge,
+    price: tier.price,
+    standardPrice: withFounding.standardPrice,
+    foundingPrice: withFounding.foundingPrice,
+    foundingLabel: withFounding.foundingLabel,
+    meta: tier.meta,
+    body: tier.body,
+    bestFor: tier.bestFor,
+    includes: [...tier.includes],
+    cta: tier.cta,
+    href: tier.href,
+  }
+})
 
 export const OWNERSHIP_NOTE = COMPANY_HARNESS_PRICING.financialFootnote
