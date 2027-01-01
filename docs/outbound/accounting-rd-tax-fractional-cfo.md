@@ -14,6 +14,16 @@ First segment to take to market. Why: repeated, rule-based deliverables, documen
 
 Disqualify for now: staff < 3 people, no repeatable deliverable, no client-facing advisory service.
 
+## Why now: the AI-native firm is already here
+
+Use this in every conversation. It is not hypothetical:
+
+- **Billow (thebillow.ai)** is a Y Combinator and Precursor Ventures-backed AI-native accounting firm. It sells bookkeeping, bank/card reconciliations, month-end close, AP/AR, accruals, FP&A and board reporting to startups (Series B+ / 25-50+ people), working inside NetSuite, QuickBooks Online, Microsoft Dynamics 365 and Excel, with CPA review on entries and supporting documents.
+- Its pricing page lists a $199 30-day Accounting Pilot and a $2,000/month Super Bookkeeper plan, with custom fixed monthly fees for larger scopes. It also offers white-label bookkeeping to accounting firms.
+- It runs a public documentation MCP (`thebillow.ai/mcp`) and a paid workspace MCP (`backend.thebillow.ai/mcp`, OAuth) so clients' assistants can check close status.
+
+**The line to use:** "AI-native accounting firms like Billow are already selling your services to companies on a fixed monthly fee. The question is not whether your clients' agents will call someone - it is whether they call your firm. We package your rules into a Service App so they subscribe to you, not a competitor."
+
 ## Buyer personas
 
 - **Managing Partner / Practice Owner** - owns revenue and margin, decides the build.
@@ -47,6 +57,8 @@ Subject: your R&D credit screen could be an agent subscription
 > Hi {first name},
 >
 > I looked at {domain} - you sell {R&D credit studies | fractional CFO advisory} to {clients}.
+>
+> AI-native firms like Billow (thebillow.ai, YC-backed) are already selling bookkeeping and close to startups at a fixed monthly fee. Your clients' agents will call someone.
 >
 > Every one of those engagements follows rules you already wrote down: the same screening questions, the same evidence checks, the same review before a partner signs. That is exactly what a client's AI agent can call.
 >

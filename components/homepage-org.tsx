@@ -81,7 +81,7 @@ export function HomepageOrg() {
             </span>
 
             <h1 id="hero-h" className="hero-title mx-auto mt-6 max-w-[38ch] font-semibold">
-              Productize your service as <span className="font-tech text-[#0D4A36]">Agent Apps</span> and get paid whenever AI agents call your expertise.
+              Restructure your service firm for <span className="font-tech text-[#0D4A36]">AI agents</span> in 5 days.
             </h1>
 
             <p className="hero-lede mx-auto mt-6 max-w-3xl text-base text-slate-600 md:text-lg">

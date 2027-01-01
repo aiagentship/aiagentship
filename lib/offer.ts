@@ -153,9 +153,10 @@ export const absoluteUrl = (path = '/') => new URL(path, SITE_ORIGIN).href
 export const BRAND = {
   name: 'AI Agentship',
   founderRole: 'Forward-Deployed Architect',
-  headline: 'Productize your service as Agent Apps and get paid whenever AI agents call your expertise.',
+  headline: 'Restructure your service firm for AI agents in 5 days.',
   headlineVariations: [
-    'Productize your service as Agent Apps and get paid whenever AI agents call your expertise.',
+    'Restructure your service firm for AI agents in 5 days.',
+    'Restructure your service firm for AI agents.',
     'We build headless Service Apps around your firm’s proprietary rules.',
     'Your practice area, as an agent subscription your clients’ agents can call.',
     'Service-as-Software: from billable hours to recurring agent-callable revenue.',
@@ -169,7 +170,7 @@ export const BRAND = {
   proofLine:
     'Built for 20-200 person consulting, accounting, legal, agency, compliance and M&A firms ready to sell expertise as software.',
   metaDescription:
-    'AI Agentship is a Forward-Deployed AI Application Development Studio. We turn your firm’s expertise into Service Apps that your clients’ AI agents subscribe to: callable service software with human approval gates.',
+    'Restructure your service firm for AI agents in 5 days. AI Agentship builds headless Service Apps around your firm’s proprietary rules: your clients’ AI agents subscribe to, call, and pay for your expertise, with human sign-off on high-stakes decisions.',
   category: 'AI application development',
   positioningNote:
     'AI Agentship is a Forward-Deployed AI Application Development Studio. We package firm expertise into Service Apps for clients’ AI agents: our architects embed with your experts, extract proprietary rules and precedents, and ship callable service software with partner sign-off gates. Two tracks: Service Apps (fast practice-area subscriptions) and Full AI-Native Apps (complete commercial software or a firm operating system). Underneath sits the technical foundation: Company Brain, Company Harness, Agent Factory and Agent Jobs, which keeps every agent grounded, governed and auditable.',
@@ -612,8 +613,12 @@ export const FAQS = [
     a: 'No. A Service App is an MCP service their existing AI agent (Claude, ChatGPT, Copilot or a custom harness) can call. Their agent subscribes to your service; the client does not install anything new.',
   },
   {
+    q: 'What if AI-native accounting firms start serving our clients directly?',
+    a: 'That is already happening. AI-native firms such as Billow (thebillow.ai, backed by Y Combinator and Precursor Ventures) sell bookkeeping, month-end close, accruals and reporting to startups with CPA review on a fixed monthly fee. The answer for an established firm is to productize its own expertise into a Service App so its clients’ AI agents subscribe to it, not to a competitor. AI Agentship installs that Service App in your own infrastructure.',
+  },
+  {
     q: 'How do we know which offer fits our firm?',
-    a: 'Start with the free AI-Native Ops Diagnostics. It scores the internal systems and the client-facing side, then points to the first system to deploy. From there we scope the Delivery OS, the Company Harness runtime, or a department-level engagement, and you own the code, the Markdown Company Brain and the infrastructure either way.',
+    a: 'Start with the free Service-as-Software Readiness Audit. It names the practice area to launch first as a Service App, the pricing model to use, and whether you should start with Track 1 (5-Day Service App Sprint) or Track 2 (Full AI-Native App). You own the stack either way.',
   },
   {
     q: 'What does the Company Brain deployment include?',

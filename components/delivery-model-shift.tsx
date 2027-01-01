@@ -64,6 +64,13 @@ export function DeliveryModelShift() {
           </article>
         </div>
 
+        <div className="mt-6 rounded-2xl border border-slate-900 bg-[#F7FAF8] p-6 shadow-sm md:p-8">
+          <p className="font-tech text-[10px] uppercase tracking-wide text-[#0D4A36]">THE AI-NATIVE FIRM IS ALREADY HERE</p>
+          <p className="mt-2 max-w-4xl text-[15px] leading-relaxed text-slate-700">
+            <strong>Billow</strong> (thebillow.ai, backed by Y Combinator and Precursor Ventures) already sells bookkeeping, month-end close, accruals and reporting to startups with CPA review on a fixed monthly fee. The question for an established firm is not whether AI-native firms will serve its clients, but whether its own expertise is the Service App those clients’ agents call. That is the twist: we arm your firm instead of replacing it.
+          </p>
+        </div>
+
         <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:flex-row md:items-center">
           <p className="max-w-4xl text-[15px] leading-relaxed text-slate-700">Whether you run a 5-person boutique or a 200-person firm, the constraint is the same: partner time. Service-as-Software turns that expertise into software your clients’ agents can call.</p>
           <a href="/diagnostics/ai-native-ops" className="glass-button shrink-0">Audit Your Service-as-Software Potential →</a>
