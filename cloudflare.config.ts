@@ -2,9 +2,11 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
   worker: defineWorker({
-    name: "my-project",
+    name: "aiagentship-com",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-31",
+    workersDev: true,
+    domains: ["aiagentship.com", "www.aiagentship.com"],
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
