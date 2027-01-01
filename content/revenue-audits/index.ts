@@ -79,6 +79,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
         type: 'single',
         options: [
           'B2B Expert Operators / Fractional Leaders',
+          'AI-Native Accounting, Tax & CFO Firms',
           'Accounting, Tax & Bookkeeping Firms',
           'R&D Tax & Credit Advisory Firms',
           'Fractional CFO Advisory Firms',

@@ -124,7 +124,7 @@ const diagnosticSubmitSchema = {
 const readinessAnswersSchema = {
   type: 'object',
   properties: {
-    firm_type: { type: 'string', maxLength: 120, description: 'Firm type, one of: Management & Boutique Consulting Firms; Accounting, Tax & Bookkeeping Firms; Law Firms & Legal Operations; Marketing, Creative & Growth Agencies; Regulatory Compliance & Advisory Firms; Recruitment & Executive Search Firms; M&A, PE & Due Diligence Advisory.' },
+    firm_type: { type: 'string', maxLength: 120, description: 'Firm type, one of: B2B Expert Operators / Fractional Leaders; AI-Native Accounting, Tax & CFO Firms; Accounting, Tax & Bookkeeping Firms; R&D Tax & Credit Advisory Firms; Fractional CFO Advisory Firms; Management & Boutique Consulting Firms; Law Firms & Legal Operations; Marketing, Creative & Growth Agencies; Regulatory Compliance & Advisory Firms; Recruitment & Executive Search Firms; M&A, PE & Due Diligence Advisory.' },
     firm_size: { type: 'string', maxLength: 40, description: 'Team size: 1–10 people, 11–50 people, 51–200 people, or 200+ people.' },
     who_buys: { type: 'string', maxLength: 120, description: 'Who buys from the firm: Enterprise teams already running AI tools; SMBs; Regulated organizations; or A mix of all.' },
     repeatable_deliverable: { type: 'string', maxLength: 120, description: 'Repeatable advisory deliverable: Contract review & redlining; Tax return prep & review; Due diligence data rooms; Compliance evidence & filings; Financial statement tie-outs; Proposal & RFP responses; or Recurring advisory memos.' },
