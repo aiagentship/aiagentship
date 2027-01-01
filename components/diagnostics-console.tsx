@@ -7,8 +7,10 @@ import { BOOKING_URL } from '@/lib/offer'
 
 const FIRM_TYPES = [
   'B2B Expert Operators / Fractional Leaders',
-  'Management & Boutique Consulting Firms',
   'Accounting, Tax & Bookkeeping Firms',
+  'R&D Tax & Credit Advisory Firms',
+  'Fractional CFO Advisory Firms',
+  'Management & Boutique Consulting Firms',
   'Law Firms & Legal Operations',
   'Marketing, Creative & Growth Agencies',
   'Regulatory Compliance & Advisory Firms',
