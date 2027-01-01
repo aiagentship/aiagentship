@@ -331,6 +331,10 @@ export async function POST(request: NextRequest) {
 }
 
 export async function GET() {
+  // MCP Streamable HTTP: this server does not offer an SSE stream on GET, so per
+  // the spec it must answer 405 Method Not Allowed. Returning 200 JSON here made
+  // MCP clients (Claude Code, opencode, ora) reconnect in a tight loop and burn
+  // Fluid Active CPU.
   return NextResponse.json({
     ...SERVER_INFO,
     protocol: 'mcp',
@@ -340,5 +344,13 @@ export async function GET() {
     tools: TOOL_DESCRIPTORS.map((tool) => tool.name),
     boundaries:
       'Tools inspect public data only. They do not complete purchases, send messages, submit forms, or book appointments.',
-  }, { headers: rateLimitHeaders() })
+    error: 'GET is not supported: no SSE stream is offered on this endpoint. Use POST with JSON-RPC 2.0.',
+  }, {
+    status: 405,
+    headers: {
+      Allow: 'POST',
+      'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300',
+      ...rateLimitHeaders(),
+    },
+  })
 }
