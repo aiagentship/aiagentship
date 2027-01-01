@@ -132,6 +132,16 @@ Communities and pages:
 
 For R&D tax specifically: **The R&D Community (UK)**, **TaxProXchange**, **TaxProTalk**, and the R&D-credit threads in r/Accounting and r/taxpros.
 
+## 5b. Reading the room: salary megathreads are intel, not leads
+
+Thread reviewed: "2027 Accounting Salaries" - https://www.reddit.com/r/Accounting/comments/1yxha3c/2027_accounting_salaries/ (r/Accounting, posted by u/Prestigious_Way_738)
+
+- Format: a template of Title, Firm Size, Firm Industry, Pay, 2027 percent increase, Years Experience, Location.
+- Content: salary comparisons (US vs Canada, manager pay around $130k-$170k, senior associate around $125k, CPA premium), cost of living.
+- AI mentions: zero from participants (only Reddit's own "Check for AI" UI buttons).
+- Verdict: do NOT pitch in salary threads. It would break the subreddit norm, bring no replies, and the participants are employees, not firm owners. Use it to calibrate the trapped-capacity math (partner/manager time is expensive) and to see pay pressure.
+- Where to engage instead: r/taxpros, r/Tax_Acct_FirmOwners, r/fractionalcfo, r/CFO, or owner LinkedIn groups - and only with a useful answer, no links.
+
 ## 6. The angle per room
 
 - r/taxpros / r/Accounting: "What do you require before signing a return with a third-party R&D study?" -> partner sign-off, citations, audit-ready workpapers.
