@@ -5,7 +5,7 @@ export default defineConfig({
     name: "aiagentship-com",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-31",
-    workersDev: true,
+    workersDev: false,
     domains: ["aiagentship.com", "www.aiagentship.com"],
     assets: {
       htmlHandling: "none",
