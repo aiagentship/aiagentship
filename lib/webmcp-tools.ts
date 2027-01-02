@@ -61,7 +61,7 @@ const serviceSchema = {
 const planSchema = {
   type: 'object',
   properties: {
-    plan: { type: 'string', enum: ['service-app-sprint', 'full-ai-native-app', 'agentship-intel'], description: 'Which offer to describe: service-app-sprint (Track 1, 5-Day Service App Sprint), full-ai-native-app (Track 2), or agentship-intel (entry tier).' },
+    plan: { type: 'string', enum: ['service-app-sprint', 'full-ai-native-firm', 'agentship-intel'], description: 'Which offer to describe: service-app-sprint (Track 1, 5-Day AI-Native Service Firm Sprint), full-ai-native-firm (Track 2), or agentship-intel (entry tier).' },
   },
   additionalProperties: false,
 }
@@ -156,7 +156,7 @@ const descriptor = (
 export const TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is, what the company brain and agent workforce offer is, and the core promise.'),
   descriptor('get_services', 'Read AI Agentship service descriptions, optionally filtered by words in a query.', optionalQuery),
-  descriptor('get_pricing', 'Read current pricing and inclusions: 5-Day Service App Sprint ($25,000 standard, $12,500 Founding Firm rate, 50% off for the first 8 firms in January 2027), Full AI-Native App (from $50,000), Agentship Intel & Builder Engine ($250/month via Whop), plus the free diagnostics.', planSchema),
+  descriptor('get_pricing', 'Read current pricing and inclusions: 5-Day AI-Native Service Firm Sprint ($25,000 standard, $12,500 Founding Firm rate, 50% off for the first 10 firms in January 2027), Full AI-Native Firm (from $50,000), Agentship Intel & Builder Engine ($250/month via Whop), plus the free diagnostics.', planSchema),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content, with the source page.', questionSchema),
   descriptor('get_contact_options', 'Read approved contact and next-step options. Does not send messages or book calls.'),
   descriptor('check_audit_availability', 'List the free throughput diagnostics and their URLs. Does not start an audit.'),
@@ -173,7 +173,7 @@ export const TOOL_DESCRIPTORS = [
 export const WEBMCP_TOOL_DESCRIPTORS = [
   descriptor('get_company_overview', 'Read who AI Agentship is and what the company brain and agent workforce offer is.', empty, 'webmcp'),
   descriptor('get_service_details', 'Read details of one AI Agentship service.', serviceSchema, 'webmcp'),
-  descriptor('get_pricing', 'Read current pricing and inclusions: 5-Day Service App Sprint ($25,000 standard, $12,500 Founding Firm rate, 50% off for the first 8 firms in January 2027), Full AI-Native App (from $50,000), Agentship Intel & Builder Engine ($250/month via Whop), plus the free diagnostics.', planSchema, 'webmcp'),
+  descriptor('get_pricing', 'Read current pricing and inclusions: 5-Day AI-Native Service Firm Sprint ($25,000 standard, $12,500 Founding Firm rate, 50% off for the first 10 firms in January 2027), Full AI-Native Firm (from $50,000), Agentship Intel & Builder Engine ($250/month via Whop), plus the free diagnostics.', planSchema, 'webmcp'),
   descriptor('get_faq_answer', 'Answer a question about AI Agentship from approved public content.', questionSchema, 'webmcp'),
   descriptor(
     'start_audit_request',
@@ -230,7 +230,7 @@ export const ALL_TOOL_DESCRIPTORS = [...TOOL_DESCRIPTORS, ...WEBMCP_TOOL_DESCRIP
 const noInput = z.object({}).strict()
 const queryInput = z.object({ query: z.string().trim().max(160).optional() }).strict()
 const questionInput = z.object({ question: z.string().trim().min(1).max(200) }).strict()
-const planInput = z.object({ plan: z.enum(['service-app-sprint', 'full-ai-native-app', 'agentship-intel']).optional() }).strict()
+const planInput = z.object({ plan: z.enum(['service-app-sprint', 'full-ai-native-firm', 'agentship-intel']).optional() }).strict()
 const serviceInput = z.object({ service: z.enum(SERVICES.items.map((item) => item.slug) as [string, ...string[]]) }).strict()
 const auditInput = z.object({ url: z.string().trim().min(1).max(300) }).strict()
 const factoryInput = z.object({ department: z.string().trim().max(80).optional(), industry: z.string().trim().max(80).optional(), query: z.string().trim().max(160).optional() }).strict()
@@ -318,12 +318,12 @@ export function companyOverview() {
     positioning: BRAND.positioningNote,
     proofLine: BRAND.proofLine,
     pricing: {
-      sprint: '5-Day Service App Sprint',
+      sprint: '5-Day AI-Native Service Firm Sprint',
       standardPrice: FOUNDING_FIRM_OFFER.standardPrice,
       foundingPrice: FOUNDING_FIRM_OFFER.foundingPrice,
       foundingOffer: FOUNDING_FIRM_OFFER.discountLabel,
       cohort: FOUNDING_FIRM_OFFER.badge,
-      fullApp: 'Full AI-Native App from $50,000',
+      fullApp: 'Full AI-Native Firm from $50,000',
       entry: 'Agentship Intel & Builder Engine $250/month via Whop',
       details: absoluteUrl('/pricing'),
     },
@@ -354,7 +354,7 @@ export function pricingDetails(plan?: string) {
     },
     offers: matched.length > 0 ? matched : CURRENT_OFFERS,
     ownership: OWNERSHIP_NOTE,
-    note: 'Track 1 is the 5-Day Service App Sprint: $25,000 standard, $12,500 Founding Firm rate (50% off, first 8 firms, January 2027), paid $6,250 upfront and $6,250 on Day 5 after passing your historical test files. Track 2 is the Full AI-Native App from $50,000. The entry tier is Agentship Intel & Builder Engine at $250/month via Whop with a free trial. Everything is published at /pricing.',
+    note: 'Track 1 is the 5-Day AI-Native Service Firm Sprint: $25,000 standard, $12,500 Founding Firm rate (50% off, first 10 firms, January 2027), paid $6,250 upfront and $6,250 on Day 5 after passing your historical test files. Track 2 is the Full AI-Native Firm from $50,000. The entry tier is Agentship Intel & Builder Engine at $250/month via Whop with a free trial. Everything is published at /pricing.',
     disclaimer: 'Published prices describe current offers. Confirm scope before purchasing.',
     source: absoluteUrl('/pricing'),
   }

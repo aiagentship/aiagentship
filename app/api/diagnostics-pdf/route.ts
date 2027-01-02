@@ -338,7 +338,7 @@ async function renderBlueprintPdf(model: AnyRecord): Promise<Uint8Array> {
   }
   const isTrack2 = studioTrack.startsWith('Track 2')
   track('Track 1', 'Service Apps for AI Agents', 'One practice area as callable service software: your clients\' agents subscribe, call, and pay. Fast to launch.', ['MCP service endpoints with named tools', 'Subscription or metered-call monetization', 'Partner sign-off gates in Slack, Teams or Telegram', 'Weeks, not quarters, to first live subscription'], !isTrack2)
-  track('Track 2', 'Full AI-Native Apps', 'The complete product: internal workspace, client interfaces and agent-native apps on one foundation.', ['Internal agent workspace for your team', 'Client-facing interfaces and Agent Apps', 'Company Brain + domain-specific Company Harness', 'Full lifecycle from architecture to retainer'], isTrack2)
+  track('Track 2', 'Full AI-Native Firms', 'The complete product: internal workspace, client interfaces and agent-native apps on one foundation.', ['Internal agent workspace for your team', 'Client-facing interfaces and Agent Apps', 'Company Brain + domain-specific Company Harness', 'Full lifecycle from architecture to retainer'], isTrack2)
 
   // ── 05 Launch plan ───────────────────────────────────────────────────
   addPage('AI Agentship · Service-as-Software Blueprint · 30-day launch plan')

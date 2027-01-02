@@ -52,8 +52,8 @@ const metrics = [
 ]
 
 const offers = [
-  { name: '5-Day Service App Sprint', price: '$25,000', note: '$12,500 Founding Firm rate (50% off · first 8 firms) · 2 payments of $6,250' },
-  { name: 'Full AI-Native App', price: 'From $50,000', note: 'Custom scoped · milestone-based' },
+  { name: '5-Day AI-Native Service Firm Sprint', price: '$25,000', note: '$12,500 Founding Firm rate (50% off · first 10 firms) · 2 payments of $6,250' },
+  { name: 'Full AI-Native Firm', price: 'From $50,000', note: 'Custom scoped · milestone-based' },
   { name: 'Agentship Intel & Builder Engine', price: '$250/mo', note: 'via Whop · free trial available' },
 ]
 

@@ -32,7 +32,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with the 5-Day AI-Native Service Firm Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -77,7 +77,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with the 5-Day AI-Native Service Firm Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -122,7 +122,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
+      body: 'Start with the 5-Day AI-Native Service Firm Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates, and no forced migration.',
     },
     faqs: [
       {
@@ -167,7 +167,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with the 5-Day AI-Native Service Firm Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {
@@ -212,7 +212,7 @@ export const INDUSTRIES: IndustryVertical[] = [
     deploymentPricing: {
       tier: 'Company Brain + Agentic Document Processing',
       price: 'See pricing',
-      body: 'Start with the 5-Day Service App Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
+      body: 'Start with the 5-Day AI-Native Service Firm Sprint, then scope the ADP Document Harness or a full Company Harness. 100% owned infrastructure, Slack & Telegram approval gates. Private VPC deployment available inside your own AWS/Azure/GCP VPC with zero external data movement.',
     },
     faqs: [
       {

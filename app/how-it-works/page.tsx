@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
 
       <section className="py-16 px-6" aria-labelledby="phases-h">
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-          <span className="section-eyebrow">The 5-Day Service App Sprint</span>
+          <span className="section-eyebrow">The 5-Day AI-Native Service Firm Sprint</span>
           <h2 id="phases-h" className="mt-3">Embed, codify, calibrate, hand over.</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-3">{phases.map(([n, title, body]) => <article key={n} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><p className="font-mono text-[12px] text-slate-500">{n}</p><h3 className="mt-2 text-lg font-semibold">{title}</h3><p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{body}</p></article>)}</div>
         </div>

@@ -68,7 +68,7 @@ export default function AiDepartmentsPage() {
         <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-10">
           <span className="section-eyebrow font-tech">[ VERTICAL + WORKFLOW COVERAGE ]</span>
           <h2 id="departments-coverage-h" className="mt-3">{AI_DEPARTMENTS.length} departments, {VERTICAL_INDEX.length} verticals, {ICP_WORKFLOW_COUNT.toLocaleString()} workflows.</h2>
-          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each department role below is exercised by the Internal + External App workflow catalog. A workflow is one department job, for one vertical, delivered as a 5-Day Service App Sprint or operated as an ongoing delivery service.</p>
+          <p className="mt-3 max-w-4xl text-[15px] leading-relaxed text-muted-foreground">Each department role below is exercised by the Internal + External App workflow catalog. A workflow is one department job, for one vertical, delivered as a 5-Day AI-Native Service Firm Sprint or operated as an ongoing delivery service.</p>
           <div className="mt-6 flex flex-wrap gap-2" aria-label="Verticals">{VERTICAL_INDEX.map((vertical) => <Link key={vertical.slug} href={vertical.href} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[12px] font-semibold text-slate-600 hover:border-slate-900">{vertical.name}</Link>)}</div>
           <div className="mt-8 grid gap-3 md:grid-cols-2">
             {ARCHETYPE_INDEX.map((archetype) => (

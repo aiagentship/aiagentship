@@ -326,7 +326,7 @@ export function OrgAuditResult({ initial, sample = false }: { initial: ResultPay
           We already drafted{' '}
           {(payload.brainPreview as { status: string }[]).filter((c) => c.status !== 'needs_input').length}/
           {(payload.brainPreview as { status: string }[]).length}
-          of {payload.domain}&apos;s Company Brain from public pages. In a 5-day Service App Sprint, we extract the remaining{' '}
+          of {payload.domain}&apos;s Company Brain from public pages. In a 5-Day AI-Native Service Firm Sprint, we extract the remaining{' '}
           {(payload.brainPreview as { status: string }[]).filter((c) => c.status === 'needs_input').length} internal
           collections and deploy your live{' '}
           {(() => {

@@ -69,7 +69,7 @@ export const HIGH_VELOCITY_VERTICALS = [
 
 export const COMPANY_HARNESS_PRICING = {
   h2: 'Restructure your service firm for AI agents in 5 days.',
-  body: 'Productize your service as Agent Apps. The 5-Day Service App Sprint is $25,000 standard, and the first 8 firms in the Q1 2027 Founding Firm cohort get 50% off ($12,500). The Full AI-Native App starts at $50,000, and Agentship Intel & Builder Engine is $250/month via Whop. Retainers are optional and you own the stack.',
+  body: 'Productize your service as Agent Apps. The 5-Day AI-Native Service Firm Sprint is $25,000 standard, and the first 10 firms in the Q1 2027 Founding Firm cohort get 50% off ($12,500). The Full AI-Native Firm starts at $50,000, and Agentship Intel & Builder Engine is $250/month via Whop. Retainers are optional and you own the stack.',
   financialFootnote: 'Zero LLM provider markup. You connect your own Anthropic, OpenAI, or Google provider accounts and pay raw rates directly. Retainers are optional, and every scope is quoted in writing.',
 } as const
 
@@ -79,7 +79,7 @@ export const FREE_DIAGNOSTICS = [
 ] as const
 
 export const BUILD_PRICE = '$25,000'
-export const BUILD_TIER_LABEL = '5-Day Service App Sprint'
+export const BUILD_TIER_LABEL = '5-Day AI-Native Service Firm Sprint'
 export const FOUNDING_COHORT_PRICE = '$12,500'
 export const DELIVERY_DAYS = 5
 
@@ -107,7 +107,7 @@ export const ADP_PRICING = {
     },
     {
       name: BUILD_TIER_LABEL,
-      badge: 'MOST POPULAR · 5-DAY SERVICE APP SPRINT',
+      badge: 'MOST POPULAR · 5-DAY AI-NATIVE SERVICE FIRM SPRINT',
       bestFor: 'Accounting, Tax & Audit firms, PE/VC deal teams, Commercial Insurance brokers, Logistics forwarders, B2B RevOps, Construction/CRE firms, Legal & Compliance Operations, Recruitment & Talent Networks, Wealth Management & Family Offices, and Mortgage Lenders & Title Companies drowning in inbox chasing and PDF copy-pasting.',
       upfront: `Starting at ${BUILD_PRICE} one-time`,
       monthly: 'Optional $1,000/month maintenance, API monitoring & Company Brain updates',
@@ -173,7 +173,7 @@ export const BRAND = {
     'Restructure your service firm for AI agents in 5 days. AI Agentship builds headless Service Apps around your firm’s proprietary rules: your clients’ AI agents subscribe to, call, and pay for your expertise, with human sign-off on high-stakes decisions.',
   category: 'AI application development',
   positioningNote:
-    'AI Agentship is a Forward-Deployed AI Application Development Studio. We package firm expertise into Service Apps for clients’ AI agents: our architects embed with your experts, extract proprietary rules and precedents, and ship callable service software with partner sign-off gates. Two tracks: Service Apps (fast practice-area subscriptions) and Full AI-Native Apps (complete commercial software or a firm operating system). Underneath sits the technical foundation: Company Brain, Company Harness, Agent Factory and Agent Jobs, which keeps every agent grounded, governed and auditable.',
+    'AI Agentship is a Forward-Deployed AI Application Development Studio. We package firm expertise into Service Apps for clients’ AI agents: our architects embed with your experts, extract proprietary rules and precedents, and ship callable service software with partner sign-off gates. Two tracks: Service Apps (fast practice-area subscriptions) and Full AI-Native Firms (complete commercial software or a firm operating system). Underneath sits the technical foundation: Company Brain, Company Harness, Agent Factory and Agent Jobs, which keeps every agent grounded, governed and auditable.',
 } as const
 export const CATEGORY_LANGUAGE = [
   'AI-Native Operations',
@@ -266,7 +266,7 @@ export const SOLUTION = {
   eyebrow: 'Service-as-Software · Two tracks',
   h2: 'Package your expertise into Service Apps your clients’ agents subscribe to.',
   body:
-    'Forward-Deployed Architects embed with your experts, extract the proprietary rules and precedents behind your advisory work, and ship callable service software with human approval gates. Track 1 ships one Service App fast; Track 2 builds the full AI-Native App. Underneath, the Company Brain, Company Harness and Agent Factory keep every agent grounded, governed and auditable.',
+    'Forward-Deployed Architects embed with your experts, extract the proprietary rules and precedents behind your advisory work, and ship callable service software with human approval gates. Track 1 ships one headless Service App in 5 days; Track 2 builds the Full AI-Native Firm. Underneath, the Company Brain, Company Harness and Agent Factory keep every agent grounded, governed and auditable.',
   pillars: [
     {
       title: 'Service Apps (Track 1)',
@@ -274,7 +274,7 @@ export const SOLUTION = {
       icon: 'agent',
     },
     {
-      title: 'Full AI-Native Apps (Track 2)',
+      title: 'Full AI-Native Firms (Track 2)',
       summary: 'Complete commercial software or a firm operating system: internal workspace, client-facing interfaces and agent-native apps on one foundation.',
       icon: 'context',
     },
@@ -365,7 +365,7 @@ export const AUDIENCES = {
     },
     {
       title: 'AI-Native Service Founders',
-      body: 'Launch a Service App on Whop in a 5-day sprint, then grow into a full AI-Native App.',
+      body: 'Launch a Service App on Whop in the 5-Day AI-Native Service Firm Sprint, then grow into the Full AI-Native Firm.',
     },
   ],
 } as const
@@ -514,9 +514,9 @@ export const OFFERS: Offer[] = [
   },
   {
     id: 'company',
-    name: '5-Day Service App Sprint',
+    name: '5-Day AI-Native Service Firm Sprint',
     price: '$25,000',
-    pricingLogic: '$25,000 standard · $12,500 Founding Firm (50% off, first 8 firms)',
+    pricingLogic: '$25,000 standard · $12,500 Founding Firm (50% off, first 10 firms)',
     bestFor: 'Accounting, R&D Tax Credit & Fractional CFO advisory firms ready to productize one practice area',
     purpose:
       'Restructure 1 core practice area into a headless Service App in 5 business days. $6,250 upfront and $6,250 on Day 5 after passing your historical test files. Retainers are optional.',
@@ -534,7 +534,7 @@ export const OFFERS: Offer[] = [
   },
   {
     id: 'apps',
-    name: 'Full AI-Native App',
+    name: 'Full AI-Native Firm',
     price: 'From $50,000',
     pricingLogic: 'Starting at $50,000 · Custom scoped · Milestone-based',
     bestFor: 'Firms that want the complete AI-Native App across multiple practice areas',
@@ -618,7 +618,7 @@ export const FAQS = [
   },
   {
     q: 'How do we know which offer fits our firm?',
-    a: 'Start with the free Service-as-Software Readiness Audit. It names the practice area to launch first as a Service App, the pricing model to use, and whether you should start with Track 1 (5-Day Service App Sprint) or Track 2 (Full AI-Native App). You own the stack either way.',
+    a: 'Start with the free Service-as-Software Readiness Audit. It names the practice area to launch first as a Service App, the pricing model to use, and whether you should start with Track 1 (5-Day AI-Native Service Firm Sprint) or Track 2 (Full AI-Native Firm). You own the stack either way.',
   },
   {
     q: 'What does the Company Brain deployment include?',
@@ -655,7 +655,7 @@ export const NAV_LINKS = [
     url: '/#pricing',
     children: [
       { label: 'Service Apps for AI Agents', tag: 'TRACK 1 · 5-DAY SPRINT', description: 'Your expertise packaged as a callable service your clients’ AI agents subscribe to.', url: '/#pricing' },
-      { label: 'Full AI-Native Apps', tag: 'TRACK 2 · FULL LIFECYCLE', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/#pricing' },
+      { label: 'Full AI-Native Firms', tag: 'TRACK 2 · FULL LIFECYCLE', description: 'Complete commercial software or firm operating systems, internal and external.', url: '/#pricing' },
     ],
   },
   {

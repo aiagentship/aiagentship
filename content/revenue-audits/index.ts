@@ -60,7 +60,7 @@ export const REVENUE_AUDITS: RevenueAudit[] = [
       'Estimated recurring revenue capacity (annual $)',
       'Top Service App candidate with MCP tool list',
       'Recommended monetization model',
-      'Recommended studio track: Service App or Full AI-Native App',
+      'Recommended studio track: Service App or Full AI-Native Firm',
       'Approval gate channel and interactive Approve · Edit · Reject preview',
     ],
     minutes: 'About 3 minutes',

@@ -160,7 +160,7 @@ export const BATCH_6: Article[] = [
       },
       {
         q: 'How long does it take to build the first version?',
-        a: 'A public-surface draft can be mapped in the free audit in minutes. A confirmed first version for one workflow usually takes days of owner input, not months. The delivery engagement packages extraction, structure, and handoff in a 5-Day Service App Sprint.',
+        a: 'A public-surface draft can be mapped in the free audit in minutes. A confirmed first version for one workflow usually takes days of owner input, not months. The delivery engagement packages extraction, structure, and handoff in a 5-Day AI-Native Service Firm Sprint.',
       },
     ],
     related: ['what-is-an-ai-native-organization', 'how-to-build-an-agent-workforce', 'ai-native-org-readiness-checklist'],
@@ -322,7 +322,7 @@ export const BATCH_6: Article[] = [
         h2: 'What to do with your score',
         paragraphs: [
           'Strong on knowledge, weak on agents: you are ready to ship the first workflow. Strong on agents, weak on governance: stop expanding until approval gates and logs exist. Weak everywhere: start with the free [AI-Native Ops Diagnostics](/diagnostics/ai-native-ops) for a blueprint, or the [AI-Native Website Audit](/diagnostics/ai-native-website) if the public site is the bottleneck.',
-          'When you want the system built for you, the [engagement options](/pricing) covers brain, first agent, roadmap, and handoff in a 5-Day Service App Sprint.',
+          'When you want the system built for you, the [engagement options](/pricing) covers brain, first agent, roadmap, and handoff in a 5-Day AI-Native Service Firm Sprint.',
         ],
       },
     ],

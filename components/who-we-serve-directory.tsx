@@ -11,7 +11,7 @@ const PILLARS: Pillar[] = ['All Niches', 'Company Brain', 'Agent Factory Harness
 type Stage = 'Startup / Boutique' | 'Growth Business' | 'Enterprise'
 const STAGES: Stage[] = ['Startup / Boutique', 'Growth Business', 'Enterprise']
 const STAGE_GUIDE: Record<Stage, string> = {
-  'Startup / Boutique': 'Start with one high-value Service App. One workflow, a 5-Day Service App Sprint, and pricing is on the Pricing page.',
+  'Startup / Boutique': 'Start with one high-value Service App. One workflow, a 5-Day AI-Native Service Firm Sprint, and pricing is on the Pricing page.',
   'Growth Business': 'Layer on departmental Domain-Trained Expert Agents in the Company Harness as the first workflow proves quality and cost per completed task.',
   Enterprise: 'Deploy private VPC Company Harnesses with Precision RAG & Fine-Tuning, governed MCP, and Agentic Document Processing across departments.',
 }

@@ -90,7 +90,7 @@ export function CompanyHarnessPricing({ sectionId = 'pricing', showHeading = tru
       <div className="mx-auto max-w-7xl">
         {showHeading && (
           <div className="mx-auto max-w-4xl text-center">
-            <span className="section-eyebrow font-tech">[ PRICING // 5-DAY SERVICE APP SPRINT ]</span>
+            <span className="section-eyebrow font-tech">[ PRICING // 5-DAY AI-NATIVE SERVICE FIRM SPRINT ]</span>
             <h2 id="pricing-tracks-h" className="mt-3">{h2}</h2>
             <p className="mx-auto mt-4 max-w-3xl text-lg text-muted-foreground">{body}</p>
           </div>
