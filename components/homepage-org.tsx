@@ -104,15 +104,18 @@ export function HomepageOrg() {
               Primary example showcase: Accounting, R&D Tax Credit &amp; Fractional CFO advisory firms · open to all document-heavy professional services firms
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Value chain">
-              {['Human Delegates', 'Agent Calls Service App', 'Partner Signs Off', 'You Get Paid'].map((step, index) => (
-                <span key={step} className="flex items-center gap-2">
-                  <span className="glass-chip rounded-full border border-slate-200 bg-white px-3 py-1 text-[12px] font-semibold text-slate-600">
-                    {step}
-                  </span>
-                  {index < 3 && <span aria-hidden="true" className="text-slate-400">→</span>}
-                </span>
-              ))}
+            <div className="mt-6">
+              <p className="font-tech text-[10px] uppercase tracking-wide text-slate-500">[ THE VALUE CHAIN ]</p>
+              <ol className="mt-2 flex flex-wrap items-center justify-center gap-2" aria-label="The Service-as-Software value chain">
+                {['Human Delegates', 'Client Agent Calls Your Service App', 'Partner Signs Off High-Stakes', 'Service-as-Software'].map((step, index) => (
+                  <li key={step} className="flex items-center gap-2">
+                    <span className={`glass-chip rounded-full border px-3 py-1 text-[12px] font-semibold ${index === 3 ? 'border-[#0D4A36]/30 bg-[#F7FAF8] text-[#0D4A36]' : 'border-slate-200 bg-white text-slate-600'}`}>
+                      {step}
+                    </span>
+                    {index < 3 && <span aria-hidden="true" className="text-slate-400">→</span>}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
 
